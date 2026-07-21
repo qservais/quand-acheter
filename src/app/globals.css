@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+:root {
+  --color-tiny-black: #000000;
+  --color-tiny-white: #ffffff;
+  --color-tiny-grey: #8c8c8c;
+  --color-tiny-line: rgba(0, 0, 0, 0.08);
+}
+
+@theme inline {
+  --color-tiny-black: var(--color-tiny-black);
+  --color-tiny-white: var(--color-tiny-white);
+  --color-tiny-grey: var(--color-tiny-grey);
+  --font-sans: var(--font-sans);
+  --font-serif: var(--font-serif);
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+html {
+  overflow-x: hidden;
+}
+
+body {
+  background: var(--color-tiny-white);
+  color: var(--color-tiny-black);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+}
+
+.lenis {
+  height: auto;
+}
+
+::selection {
+  background: var(--color-tiny-black);
+  color: var(--color-tiny-white);
+}
+
+@keyframes grain-shift {
+  0%, 100% { transform: translate(0, 0); }
+  10% { transform: translate(-1%, -2%); }
+  30% { transform: translate(2%, 1%); }
+  50% { transform: translate(-2%, 2%); }
+  70% { transform: translate(1%, -1%); }
+  90% { transform: translate(-1%, 2%); }
+}

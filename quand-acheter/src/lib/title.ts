@@ -1,0 +1,18 @@
+// Sépare le modèle (grand) de ses caractéristiques (petit).
+const COLOR = /^(noir|noire|blanc|blanche|gris|argent|argenté|bleu|rouge|vert|rose|or|violet|mauve|orange|beige|crème|jaune|titane|bordeaux|graphite|anthracite|minuit|lumière|bronze|black|white|grey|silver|pearl|menthe|turquoise|brun|cerise|acier|inox|zwart|lavande|squad)$/i;
+export function split(name: string, brand?: string | null): { base: string; specs: string[] } {
+  let t = name.replace(/\s+/g, " ").trim(); const specs: string[] = [];
+  if (brand && t.toLowerCase().startsWith(brand.toLowerCase() + " ") && t.length > brand.length + 4 && t.slice(brand.length + 1).split(" ")[0].length > 2) t = t.slice(brand.length + 1);
+  t = t.replace(/\s*\(([^)]*)\)/g, (m, x: string) => { if (/^\d{4}$/.test(x) || /^\d(?:e|er|ère)? ?gén/i.test(x)) return m; specs.push(x.replace(/\s*\/\s*/g, " / ")); return " "; }).replace(/\s+/g, " ").trim();
+  // Références longues et mentions descriptives : utiles, mais secondaires.
+  t = t.replace(/(?<=\S+ )\b(?=[A-Z0-9/.-]*\d[A-Z0-9/.-]*\d[A-Z0-9/.-]*\d)(?=[A-Z0-9/.-]*[A-Z])[A-Z0-9][A-Z0-9/.-]{7,}\b/g, (m) => { specs.push(m); return ""; }).replace(/\s+/g, " ").trim();
+  const ex = t.search(/(?<=\s)(?:Casque\b|Écouteurs\b|Enceintes?\b|Lecteur\b|Incurvé\b|avec\s|Édition\s|Réduction de Bruit|Multicuiseur)/i);
+  if (ex > 3) { specs.push(t.slice(ex).trim().replace(/^./, (x) => x.toUpperCase())); t = t.slice(0, ex).trim(); }
+  const at = t.search(/(?<=\s)(?:\d+\s?(?:Go|To|GB|TB)\b|\d{2}\s?mm\b|AZERTY\b|QWERTY\b|[45]G\b|Wifi\b|Cellular\b|\+ )/i);
+  let base = at > 0 ? t.slice(0, at).trim() : t, rest = at > 0 ? t.slice(at).trim() : "";
+  // Couleur en fin de nom.
+  const w = base.split(" "); let k = w.length; while (k > 1 && (COLOR.test(w[k - 1].replace(/[,/].*/, "")) || (/^(clair|foncé|sombre|stellaire|rose|de|\/)$/i.test(w[k - 1]) && COLOR.test(w[k - 2] ?? "")))) k--;
+  if (k < w.length) { rest = `${w.slice(k).join(" ")} ${rest}`.trim(); base = w.slice(0, k).join(" "); }
+  if (rest) { const parts = rest.match(/\d+\s?(?:Go|To|GB|TB)(?:\s?\/\s?\d+\s?(?:Go|To|GB|TB))?|\d{2}\s?mm|AZERTY|QWERTY|[45]G\b|Wifi(?:\s\+\s5G)?|Cellular|\+ .+$|[^\s].*?(?=\s(?:\d+\s?(?:Go|To|GB|TB|mm)|AZERTY|QWERTY|[45]G\b|Wifi|Cellular|\+ )|$)/gi) ?? [rest]; specs.push(...parts.map((x) => x.trim().replace(/^\+ /, "avec ")).filter(Boolean)); }
+  return { base: base.replace(/[\s,/–-]+$/, ""), specs };
+}

@@ -1,3 +1,4 @@
+import { page as share } from "@/lib/share";
 import type { Metadata } from "next";
 import { SITE_URL } from "../../../../config/site.mjs";
 import { notFound } from "next/navigation";
@@ -12,9 +13,9 @@ export const dynamicParams = false;
 export function generateStaticParams() { return categories.map((c) => ({ cat: c.slug })); }
 export async function generateMetadata({ params }: { params: Promise<{ cat: string }> }): Promise<Metadata> {
   const c = category((await params).cat); if (!c) return {};
-  return { title: `Quand acheter ${c.one} ? Meilleur moment ${new Date().getFullYear()}`,
+  return share({ title: `Quand acheter ${c.one} ? Meilleur moment ${new Date().getFullYear()}`,
     description: `Le meilleur moment pour acheter ${c.one} au meilleur prix en Belgique : mois favorables, prix du jour et historique, produit par produit.`,
-    alternates: { canonical: `/meilleur-moment-pour-acheter/${c.slug}/` } };
+    path: `/meilleur-moment-pour-acheter/${c.slug}/`, img: `rayon-${c.slug}` });
 }
 export default async function Page({ params }: { params: Promise<{ cat: string }> }) {
   const c = category((await params).cat); if (!c) notFound();

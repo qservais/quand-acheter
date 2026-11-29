@@ -1,7 +1,8 @@
+import { page as share } from "@/lib/share";
 import { families, members } from "@/lib/families";
 import { navCategories, inStock } from "@/lib/data";
 import { set } from "@/lib/market";
-export const metadata = { title: "Quand acheter ? iPhone, PS5, TV, MacBook…", description: "Le meilleur moment pour acheter un iPhone, une PS5, une TV, un MacBook ou un Dyson en Belgique : mois favorables, prix du jour et plus bas connus.", alternates: { canonical: "/quand-acheter/" } };
+export const metadata = share({ title: "Quand acheter ? iPhone, PS5, TV, MacBook…", description: "Le meilleur moment pour acheter un iPhone, une PS5, une TV, un MacBook ou un Dyson en Belgique : mois favorables, prix du jour et plus bas connus.", path: "/quand-acheter/", img: "quand-acheter" });
 export default function Page() {
   return (<><h1>Quand acheter quoi ?</h1>
     {navCategories.map((c) => { const fs = families.filter((f) => f.cat === c.slug); return <section key={c.slug} className="topic"><h2>{c.name}</h2><div className="gl">

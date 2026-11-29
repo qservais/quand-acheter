@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-export type Scene = { slug: string; name: string; image: string; tone: string; category: string; points: { d: string; p: number }[] };
+export type Scene = { slug: string; name: string; image: string; tone: string; category: string; base: string; specs: string; points: { d: string; p: number }[] };
 const eur = (n: number) => n.toLocaleString("fr-BE", { style: "currency", currency: "EUR", maximumFractionDigits: n % 1 ? 2 : 0, minimumFractionDigits: n % 1 ? 2 : 0 });
 const when = (d: string) => new Date(d).toLocaleDateString("fr-BE", { month: "long", year: "numeric", timeZone: "UTC" });
 function Spark({ pts }: { pts: Scene["points"] }) {
@@ -40,7 +40,7 @@ export default function Hero({ scenes, children }: { scenes: Scene[]; children: 
     <div className="hv-dock">
       <button type="button" className="hv-arrow" aria-label="Produit précédent" onClick={() => go(n - 1)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
       <a className="hv-card" href={`/produit/${s.slug}/`} key={s.slug}>
-        <span className="hv-name"><small>{s.category}</small>{s.name}</span>
+        <span className="hv-name"><small>{s.category}</small>{s.base}{s.specs && <em>{s.specs}</em>}</span>
         {s.points.length > 1 && d !== 0 && <Spark pts={s.points} />}
         <span className="hv-price"><b>{eur(last.p)}</b>{d !== 0 && <small className={d < 0 ? "down" : "up"}>{d < 0 ? "−" : "+"}{eur(Math.abs(d))} depuis {when(first.d)}</small>}</span>
       </a>

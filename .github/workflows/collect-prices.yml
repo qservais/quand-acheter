@@ -9,7 +9,7 @@ concurrency: { group: collect, cancel-in-progress: false }
 jobs:
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 130
+    timeout-minutes: 175
     defaults: { run: { working-directory: quand-acheter } }
     steps:
       - uses: actions/checkout@v4
@@ -19,6 +19,11 @@ jobs:
         continue-on-error: true
         run: node scripts/collect.mjs
         env: { DISCOVER: "${{ inputs.decouverte && '1' || '' }}", PER_CATEGORY: "60", MAX_MINUTES: "105" }
+      - name: Prix des autres marchands
+        continue-on-error: true
+        timeout-minutes: 50
+        run: node scripts/offers.mjs
+        env: { DISCOVER: "${{ inputs.decouverte && '1' || '' }}", OFFER_MINUTES: "35" }
       - name: Commit des nouveaux prix (déclenche le redéploiement Cloudflare Pages)
         run: |
           git config user.name "quandacheter-bot"

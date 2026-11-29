@@ -17,7 +17,7 @@ const body = Hanken_Grotesk({ subsets: ["latin"], variable: "--body" });
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: `J’achète ou j’attends ? Prix high-tech en Belgique | ${SITE_NAME}`, template: `%s | ${SITE_NAME}` },
-  openGraph: { type: "website", locale: "fr_BE", siteName: SITE_NAME },
+  openGraph: { type: "website", locale: "fr_BE", siteName: SITE_NAME, images: [{ url: "/partage/accueil.png", width: 1200, height: 630, alt: SITE_NAME }] },
   twitter: { card: "summary_large_image" },
   description: "Historique des prix et verdict « acheter maintenant ou attendre » pour les produits high-tech en Belgique.",
 };

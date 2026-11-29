@@ -1,5 +1,8 @@
+import { page as share } from "@/lib/share";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import Name from "@/components/Name";
+import { best, others } from "@/lib/offers";
 import Remind from "@/components/Remind";
 import ProductCard from "@/components/ProductCard";
 import { families, rows } from "@/lib/families";
@@ -14,7 +17,7 @@ const nb = (t: string) => t.replace(/ ([?!:;])/g, "\u00a0$1");
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const f = get((await params).slug); if (!f) return {};
   const r = rows(f).filter((x) => x.stock), min = r.length ? Math.min(...r.map((x) => x.p.v.current)) : 0;
-  return { title: `Quand acheter ${f.one} ? Prix et meilleur moment`, description: `Meilleur moment pour acheter ${f.one} en Belgique : mois favorables, prix du jour${min ? ` dès ${eur(min)}` : ""} et plus bas connus, modèle par modèle.`, alternates: { canonical: `/quand-acheter/${f.slug}/` } };
+  return share({ title: `Quand acheter ${f.one} ? Prix et meilleur moment`, description: `Meilleur moment pour acheter ${f.one} en Belgique : mois favorables, prix du jour${min ? ` dès ${eur(min)}` : ""} et plus bas connus, modèle par modèle.`, path: `/quand-acheter/${f.slug}/`, img: `quand-${f.slug}` });
 }
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const f = get((await params).slug); if (!f) notFound();
@@ -43,7 +46,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     <ol className="year">{MONTHS.map((n, i) => { const on = f.months.includes(i + 1); return <li key={n} className={`${on ? "best" : ""}${m === i + 1 ? " now" : ""}`}><span>{n[0].toUpperCase() + n.slice(1)}</span>{on && <small>favorable</small>}{m === i + 1 && !on && <small>ce mois-ci</small>}</li>; })}</ol>
     <h2>Prix par modèle</h2>
     <div className="qa-wrap" tabIndex={0} role="group" aria-label={`Prix : ${f.name}`}><table className="qa-table"><thead><tr><th scope="col">Modèle</th><th scope="col">Aujourd’hui</th><th scope="col">Plus bas connu</th><th scope="col">Écart</th></tr></thead>
-      <tbody>{all.slice(0, 60).map((x) => <tr key={x.p.id}><th scope="row"><a href={`/produit/${x.p.slug}/`}>{x.p.name}</a></th><td>{x.stock ? <b>{eur(x.p.v.current)}</b> : <small>Indisponible</small>}</td><td>{x.known ? <>{eur(x.lo)}<small>{date(x.low.d)}</small></> : <small>Premier relevé</small>}</td><td>{!x.known || !x.stock ? "–" : x.gap < 0.005 ? <span className="lowtag">Au plus bas</span> : `+${Math.round(x.gap * 100)} %`}</td></tr>)}</tbody></table></div>
+      <tbody>{all.slice(0, 60).map((x) => <tr key={x.p.id}><th scope="row"><a href={`/produit/${x.p.slug}/`}><Name name={x.p.name} /></a></th><td>{(() => { const o = best(x.p); return o.stock ? <><b>{eur(o.price)}</b>{others(x.p) > 0 && <small>{o.name}</small>}</> : <small>Indisponible</small>; })()}</td><td>{x.known ? <>{eur(x.lo)}<small>{date(x.low.d)}</small></> : <small>Premier relevé</small>}</td><td>{!x.known || !x.stock ? "–" : x.gap < 0.005 ? <span className="lowtag">Au plus bas</span> : `+${Math.round(x.gap * 100)} %`}</td></tr>)}</tbody></table></div>
     <section className="pp-faq qa-faq"><h2>Questions fréquentes</h2>{faq.map((x, i) => <details key={x.q} className="acc" open={i === 0}><summary>{nb(x.q)}</summary><p>{x.a}</p></details>)}</section>
     {here.length > 1 && <><h2>Modèles en stock</h2><div className="products">{here.filter((x) => x.p.image).slice(0, 8).map((x) => <ProductCard key={x.p.id} p={x.p} />)}</div></>}
     {guides.length > 0 && <><h2>Bien choisir</h2><div className="gl">{guides.map((g) => <a key={g.slug} href={`/guides/${g.slug}/`}><span><b>{g.title}</b><small>{g.description}</small></span></a>)}</div></>}

@@ -1,8 +1,9 @@
+import { page as share } from "@/lib/share";
 import { live, inStock, navCategories, deal, meta, eur } from "@/lib/data";
 import { deals } from "@/lib/deals";
 import { ldJson } from "@/lib/market";
 import { SITE_NAME, SITE_URL } from "../../../config/site.mjs";
-export const metadata = { title: "Baromètre des prix high-tech en Belgique", description: "Part des produits au plus bas connu, écart médian avec le plus bas et prix médian, rayon par rayon, mis à jour à chaque relevé.", alternates: { canonical: "/barometre/" } };
+export const metadata = share({ title: "Baromètre des prix high-tech en Belgique", description: "Part des produits au plus bas connu, écart médian avec le plus bas et prix médian, rayon par rayon, mis à jour à chaque relevé.", path: "/barometre/", img: "barometre" });
 const med = (a: number[]) => { const s = a.toSorted((x, y) => x - y), k = s.length >> 1; return s.length ? (s.length % 2 ? s[k] : (s[k - 1] + s[k]) / 2) : 0; };
 export default function Page() {
   const day = meta().lastRun?.slice(0, 10) ?? "", date = new Date(day).toLocaleDateString("fr-BE", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });

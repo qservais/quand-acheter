@@ -1,6 +1,7 @@
+import { page as share } from "@/lib/share";
 import type { Metadata } from "next";
 import { navCategories, MONTHS } from "@/lib/data";
-export const metadata: Metadata = { title: "Calendrier : quel mois acheter quoi ?", description: "Le calendrier des meilleurs moments pour acheter TV, smartphones, ordinateurs, consoles et électroménager en Belgique.", alternates: { canonical: "/calendrier/" } };
+export const metadata = share({ title: "Calendrier : quel mois acheter quoi ?", description: "Le calendrier des meilleurs moments pour acheter TV, smartphones, ordinateurs, consoles et électroménager en Belgique.", path: "/calendrier/", img: "calendrier" });
 const EVENTS: Record<number, string[]> = { 1: ["Soldes d’hiver, dès le 3 janvier"], 3: ["Nouveaux téléviseurs"], 7: ["Soldes d’été, dès le 1er juillet", "Prime Day"], 8: ["Rentrée scolaire"], 9: ["Nouveaux iPhone"], 11: ["Singles Day", "Black Friday", "Cyber Monday"], 12: ["Fêtes de fin d’année"] };
 export default function Page() {
   const now = new Date().getMonth();

@@ -5,8 +5,9 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=()
 /api/*
   Access-Control-Allow-Origin: *
-/opengraph-image*
+/partage/*
   Content-Type: image/png
+  Cache-Control: public, max-age=86400
 /_next/static/*
   Cache-Control: public, max-age=31536000, immutable
 /apple-icon*

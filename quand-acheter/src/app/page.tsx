@@ -4,6 +4,7 @@ import Hero from "@/components/Hero";
 import "./hero.css";
 import Search from "@/components/Search";
 import { live, inStock, navCategories, withVerdict, eur, MONTHS, byCategory } from "@/lib/data";
+import { searchPages } from "@/lib/pages";
 import { deals } from "@/lib/deals";
 import { families } from "@/lib/families";
 import { FEATURED, GUIDES } from "@/lib/guides";
@@ -38,7 +39,7 @@ export default function Home() {
       <h1><span className="sr">J’achète ou j’attends ? Prix high-tech en Belgique</span>
         {["J’achète", "ou j’attends ?"].map((l, n) => <span key={l} className="big" aria-hidden="true">{[...l].map((x, i) => <Fragment key={i}>{x === " " ? "\u00a0" : <span style={{ "--i": n * 6 + i } as React.CSSProperties}>{x}</span>}</Fragment>)}</span>)}
       </h1>
-      <Search items={ps.map((p) => ({ slug: p.slug, name: p.name, price: eur(p.v.current) }))} />
+      <Search pages={searchPages} items={[...ps].sort((a, b) => Number(b.id.match(/\d+$/)![0]) - Number(a.id.match(/\d+$/)![0])).map((p) => ({ slug: p.slug, name: p.name, price: eur(p.v.current), cat: navCategories.find((c) => c.slug === p.category)?.name ?? "", stock: inStock(p) }))} />
     </Hero>
     <section className="tabs full" aria-label="Produits par catégorie">
       {tabs.map((t, i) => <input key={t.id} className="sr" type="radio" name="rayon" id={`t-${t.id}`} defaultChecked={i === 0} />)}

@@ -1,15 +1,20 @@
 "use client";
-import { useState } from "react";
-type Item = { slug: string; name: string; price: string };
-const norm = (t: string) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
-export default function Search({ items }: { items: Item[] }) {
-  const [q, setQ] = useState("");
-  const words = norm(q).split(/\s+/).filter(Boolean);
-  const found = words.length ? items.filter((i) => words.every((w) => norm(i.name).includes(w))).slice(0, 8) : [];
+import { useMemo, useState } from "react";
+import { query, score, search, words } from "@/lib/search";
+export type Item = { slug: string; name: string; price: string; cat: string; stock: boolean };
+export type Page = { href: string; label: string; keys: string };
+export default function Search({ items, pages }: { items: Item[]; pages: Page[] }) {
+  const [q, setQ] = useState(""), [on, setOn] = useState(false);
+  // L'index n'est construit qu'au premier usage.
+  const idx = useMemo(() => on ? { it: new Map(items.map((i) => [i.slug, words(`${i.name} ${i.cat}`)])), pg: new Map(pages.map((p) => [p.href, words(p.keys)])) } : null, [on, items, pages]);
+  const w = query(q), { list, exact } = idx && w.length ? search(q, items, (i) => idx.it.get(i.slug)!, (i) => i.stock ? 3 : 0) : { list: [], exact: true };
+  const pg = idx && w.length && exact ? pages.map((p) => ({ p, s: score(w, idx.pg.get(p.href)!, true), n: idx.pg.get(p.href)!.length })).filter((x) => x.s > 0).sort((a, b) => b.s - a.s || a.n - b.n).slice(0, 2).map((x) => x.p) : [];
   return (<form className="search" role="search" action="/produits/">
     <label htmlFor="q">Quel produit voulez-vous acheter ?</label>
-    <input id="q" name="q" type="search" enterKeyHint="search" autoCorrect="off" spellCheck={false} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Quel produit voulez-vous acheter ?" autoComplete="off" />
-    {words.length > 0 && <ul role="list">{found.map((i) => <li key={i.slug}><a href={`/produit/${i.slug}/`}><span>{i.name}</span><b>{i.price}</b></a></li>)}
-      {!found.length && <li className="empty">Aucun produit suivi ne correspond. Essayez une marque ou un modèle.</li>}</ul>}
+    <input id="q" name="q" type="search" enterKeyHint="search" autoCorrect="off" spellCheck={false} value={q} onFocus={() => setOn(true)} onChange={(e) => { setOn(true); setQ(e.target.value); }} placeholder="Quel produit voulez-vous acheter ?" autoComplete="off" />
+    {w.length > 0 && idx && <ul role="list">{pg.map((p) => <li key={p.href} className="pg"><a href={p.href}><span>{p.label}</span></a></li>)}
+      {!exact && list.length > 0 && <li className="empty">Pas de résultat exact. Les plus proches :</li>}
+      {list.slice(0, 8 - pg.length).map((i) => <li key={i.slug}><a href={`/produit/${i.slug}/`}><span>{i.name}</span><b>{i.stock ? i.price : "Indisponible"}</b></a></li>)}
+      {!list.length && !pg.length && <li className="empty">Aucun produit suivi ne correspond. Essayez une marque ou un modèle.</li>}</ul>}
   </form>);
 }

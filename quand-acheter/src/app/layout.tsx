@@ -37,7 +37,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <a className="skip" href="#contenu">Aller au contenu</a>
           <nav aria-label="Catégories principales">{navCategories.slice(0, 4).map((c) => <a key={c.slug} href={`/meilleur-moment-pour-acheter/${c.slug}/`}>{c.name}</a>)}</nav>
           <a href="/" aria-label={`${SITE_NAME}, accueil`} className="brand"><Logo /></a>
-          <nav aria-label="Outils" className="tools"><a href="/baisses/">Baisses</a><a href="/produits/">Produits</a><a href="/quand-acheter/">Quand acheter</a><a href="/guides/">Guides</a></nav>
+          <nav aria-label="Outils" className="tools"><a href="/baisses/">Baisses</a><a href="/moins-cher/">Moins cher</a><a href="/comparer/" className="t-x">Comparer</a><a href="/quand-acheter/">Quand acheter</a><a href="/guides/">Guides</a></nav>
         </header>
         <main id="contenu" tabIndex={-1}>{children}</main>
         <footer className="site-foot">

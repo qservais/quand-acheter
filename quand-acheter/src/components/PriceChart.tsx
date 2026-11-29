@@ -49,7 +49,7 @@ export default function PriceChart({ history, merchant }: { history: Point[]; me
       <text className="axis" x={x1 === x0 ? X(x0) : P.l} y={H - 8} textAnchor={x1 === x0 ? "middle" : "start"}>{day(pts[0].d)}</text>
       {x1 > x0 && <text className="axis" x={W - P.r} y={H - 8} textAnchor="end">{day(pts.at(-1)!.d)}</text>}
     </svg>
-    {history.length < 2 && <p className="muted">Premier relevé effectué. La courbe se trace à partir du deuxième.</p>}
+    {history.length < 2 && <p className="muted">Un seul prix pour l’instant.</p>}
     <details><summary>Voir tous les relevés</summary><table><thead><tr><th>Date</th><th>Prix</th></tr></thead>
       <tbody>{[...history].reverse().map((h) => <tr key={h.d}><td>{day(h.d, true)}</td><td>{eur(h.p)}</td></tr>)}</tbody></table></details>
   </figure>);

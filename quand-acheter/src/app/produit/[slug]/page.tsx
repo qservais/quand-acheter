@@ -45,7 +45,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         <div className={`call ${v.tone}`}>
           <span>Notre avis</span><strong>{v.label}</strong>
           <p>{v.reason}</p>
-          {v.tone === "none" && <p>{c.bestMonths.includes(month) ? `En attendant : ${MONTHS[month - 1]} est en général un mois favorable pour les ${c.name.toLowerCase()}.` : `En attendant : les mois favorables pour les ${c.name.toLowerCase()} sont en général ${c.bestMonths.map((x) => MONTHS[x - 1]).join(", ")}.`}</p>}
+          {v.tone === "none" && <p>{c.bestMonths.includes(month) ? `${MONTHS[month - 1][0].toUpperCase() + MONTHS[month - 1].slice(1)} est souvent un bon mois pour les ${c.name.toLowerCase()}.` : `Bons mois pour les ${c.name.toLowerCase()} : ${c.bestMonths.map((x) => MONTHS[x - 1]).join(", ")}.`}</p>}
           {v.fakePromo && <p><b>Promo à relativiser :</b> le prix a été remonté ces 30 derniers jours avant de baisser. Plus bas sur 90 jours : {eur(v.min90)}.</p>}
         </div>
         {v.days >= 14 && high > v.minAll && <div className="gauge"><div><i style={{ left: `${((v.current - v.minAll) / (high - v.minAll)) * 100}%` }} /></div><span>Plus bas {eur(v.minAll)}</span><span>Plus haut {eur(high)}</span></div>}

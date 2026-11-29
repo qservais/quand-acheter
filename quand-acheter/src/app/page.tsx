@@ -1,7 +1,7 @@
 import Link from "next/link";
 import ProductCard from "@/components/ProductCard";
 import Search from "@/components/Search";
-import { allProducts, categories, withVerdict, meta, eur, MONTHS, byCategory } from "@/lib/data";
+import { allProducts, categories, withVerdict, eur, MONTHS, byCategory } from "@/lib/data";
 import { quote } from "@/lib/market";
 
 export default function Home() {
@@ -18,7 +18,6 @@ export default function Home() {
         <svg className="tall" viewBox="0 0 400 445" aria-hidden="true"><text x="0" y="190" textLength="400" lengthAdjust="spacingAndGlyphs">J’ACHÈTE</text><text x="0" y="402" textLength="400" lengthAdjust="spacingAndGlyphs">J’ATTENDS ?</text></svg>
       </h1>
       <Search items={ps.map((p) => ({ slug: p.slug, name: p.name, price: eur(p.v.current) }))} />
-      <p>{ps.length} produits high-tech cotés chaque jour en Belgique.{meta().lastRun && ` Dernier relevé : ${new Date(meta().lastRun!).toLocaleDateString("fr-BE", { day: "numeric", month: "long" })}.`}</p>
     </section>
     {drops.length > 0 && <section><h2>En baisse au dernier relevé</h2><div className="products">{drops.map((p) => <ProductCard key={p.id} p={p} />)}</div></section>}
     {good.length > 0 && <section><h2>Au plus bas relevé</h2><div className="products">{good.map((p) => <ProductCard key={p.id} p={p} />)}</div></section>}

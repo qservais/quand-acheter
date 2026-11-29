@@ -9,11 +9,9 @@ export default function Page() {
   const fake = ps.filter((p) => p.v.fakePromo), real = ps.filter((p) => p.v.tone === "good");
   return (<>
     <h1>Black Friday {y} : vraie promo ou pas ?</h1>
-    <p>Depuis 2022, la directive européenne Omnibus impose d'afficher le prix le plus bas des 30 jours précédant une réduction. Nous allons plus loin :
-      chaque prix est comparé à tout l'historique que nous avons relevé, pour repérer les prix gonflés juste avant l'événement.</p>
     <h2>Vraiment au plus bas ({real.length})</h2>
-    {real.length ? <div className="products">{real.map((p) => <ProductCard key={p.id} p={p} />)}</div> : <p className="muted">Pas encore assez d'historique.</p>}
+    {real.length ? <div className="products">{real.map((p) => <ProductCard key={p.id} p={p} />)}</div> : <p className="muted">Aucun produit pour l'instant.</p>}
     <h2>Promos à relativiser ({fake.length})</h2>
-    {fake.length ? <div className="products">{fake.map((p) => <ProductCard key={p.id} p={p} />)}</div> : <p className="muted">Aucune détectée pour l'instant (il faut au moins 45 jours de suivi).</p>}
+    {fake.length ? <div className="products">{fake.map((p) => <ProductCard key={p.id} p={p} />)}</div> : <p className="muted">Aucune pour l'instant.</p>}
   </>);
 }

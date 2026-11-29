@@ -1,6 +1,8 @@
 // Plan du site lisible par les assistants, régénéré à chaque relevé.
 import { navCategories, byCategory, live, meta } from "@/lib/data";
 import { families } from "@/lib/families";
+import { kind } from "@/lib/collections";
+import { duels, ready, verdict } from "@/lib/versus";
 import { GUIDES } from "@/lib/guides";
 import { SITE_URL } from "../../../config/site.mjs";
 export const dynamic = "force-static";
@@ -20,6 +22,14 @@ ${navCategories.map((c) => `- [${c.name}](${SITE_URL}/meilleur-moment-pour-achet
 
 ${families.map((x) => `- [Quand acheter ${x.one} ?](${SITE_URL}/quand-acheter/${x.slug}/): ${x.answer}`).join("\n")}
 
+## Comparer deux modèles
+
+${duels().filter(ready).map((d) => `- [${d.a.full} ou ${d.b.full}](${SITE_URL}/comparer/${d.slug}/): ${verdict(d)}`).join("\n")}
+
+## Par budget
+
+${kind("budget").map((c) => `- [${c.h1}](${SITE_URL}${c.path}): ${c.items.length} produits en stock`).join("\n")}
+
 ## Guides
 
 ${GUIDES.map((g) => `- [${g.title}](${SITE_URL}/guides/${g.slug}/): ${g.answer}`).join("\n")}
@@ -28,6 +38,7 @@ ${GUIDES.map((g) => `- [${g.title}](${SITE_URL}/guides/${g.slug}/): ${g.answer}`
 ## Données
 
 - [Baisses vérifiées](${SITE_URL}/baisses/): produits au plus bas prix connu
+- [Écarts entre magasins](${SITE_URL}/moins-cher/): même produit, prix différents
 - [Baromètre](${SITE_URL}/barometre/): part des produits au plus bas, par rayon
 - [Tous les produits](${SITE_URL}/produits/): prix du jour
 - [Liste des prix (JSON)](${SITE_URL}/api/products.json): nom, prix actuel, plus bas relevé, disponibilité

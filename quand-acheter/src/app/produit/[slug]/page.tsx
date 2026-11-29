@@ -7,6 +7,9 @@ import { families } from "@/lib/families";
 import Remind from "@/components/Remind";
 import Name from "@/components/Name";
 import { listed, offers } from "@/lib/offers";
+import { all as models } from "@/lib/models";
+import { duels } from "@/lib/versus";
+import { kind } from "@/lib/collections";
 import { split } from "@/lib/title";
 import { previous } from "@/lib/previous";
 import Share from "@/components/Share";
@@ -38,10 +41,13 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const date = (d: string) => new Date(d).toLocaleDateString("fr-BE", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
   const low = p.history.findLast((h) => h.p === lo)!, high = p.history.findLast((h) => h.p === hi)!;
   const list = offers(p), top = list[0], inS = list.filter((o) => o.stock), gapTo = inS.length > 1 ? Math.round((inS.at(-1)!.price - inS[0].price) * 100) / 100 : 0, old = previous(p);
+  const model = models().find((m) => m.list.some((x) => x.id === p.id)), vers = (model?.list ?? []).filter((x) => x.id !== p.id).slice(0, 24);
+  const vs = model ? duels().filter((d) => d.a === model || d.b === model).slice(0, 6) : [], brand = kind("marque").find((x) => x.items.some((y) => y.id === p.id) || x.h1.toLowerCase() === (p.brand ?? "").toLowerCase()), bud = kind("budget").find((x) => x.cat === p.category && top.stock && top.price <= x.max!);
   const fam = families.filter((x) => x.cat === p.category && x.match.test(p.name)).at(-1);
   const faq = [
     { q: `Est-ce le bon moment pour acheter ${p.name} ?`, a: `${v.label}. ${v.reason}` },
     { q: `Quel est le prix le plus bas de ${p.name} ?`, a: `Le plus bas prix connu chez ${m.name} est ${eur(lo)}, le ${date(low.d)}${low.a ? " (ancien prix)" : ""}.` },
+    ...(inS.length > 1 ? [{ q: "Quel magasin en stock est le moins cher ?", a: `${inS[0].name}, à ${eur(inS[0].price)} en stock au ${date(inS[0].date)}${gapTo > 0 ? `, contre ${eur(inS.at(-1)!.price)} chez ${inS.at(-1)!.name}` : ""}.` }] : []),
     { q: `Quand acheter ${fam?.one ?? c.one} ?`, a: `En général : ${c.bestMonths.map((x) => MONTHS[x - 1]).join(", ")}. ${fam?.answer ?? c.why}` },
   ];
   const near = byCategory(p.category).filter((x) => x.id !== p.id).map(withVerdict).sort((a, b) => Math.abs(a.v.current - v.current) - Math.abs(b.v.current - v.current)).slice(0, 4);
@@ -81,6 +87,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         </section>
       </div>
     </div>
+    {vers.length > 0 && <section className="pp-sec" aria-labelledby="versions"><h2 id="versions">Autres versions</h2><div className="vers">{vers.map((x) => { const o = offers(x)[0]; return <a key={x.id} href={`/produit/${x.slug}/`}><span>{split(x.name, x.brand).specs.join(", ") || x.name}</span><b>{o.stock ? eur(o.price) : "Indisponible"}</b></a>; })}</div></section>}
     <section className="pp-sec" aria-labelledby="prix"><h2 id="prix">Évolution du prix</h2>
       <p className="pp-lead">{p.name} {stale(p) ? "coûtait" : "coûte"} {eur(v.current)} chez {m.name} au {date(p.lastSeen)}. {p.history.length > 1 ? `Depuis le ${date(first.d)}, les prix vont de ${eur(lo)} à ${eur(hi)}.` : ""}</p>
       <PriceChart key={p.slug} history={p.history} merchant={m.name} /></section>
@@ -92,6 +99,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       <section className="pp-faq" aria-labelledby="faq"><h2 id="faq">Questions fréquentes</h2>{faq.map((f, i) => <details key={f.q} className="acc" open={i === 0}><summary>{f.q}</summary><p>{f.a}</p></details>)}</section>
     </div>
     <div className="buybar"><div><b>{stale(p) && top.own ? "n. c." : eur(top.price)}</b><small>{top.stock ? (list.length > 1 ? "Le moins cher" : "En stock") : "Indisponible"}</small></div><a className="pp-buy" href={top.url} rel={`${top.own ? "sponsored " : ""}nofollow noopener`} target="_blank">{top.stock ? "Voir" : "Vérifier"} chez {top.name} <span aria-hidden="true">↗</span></a><Share title={p.name} /></div>
+    {(vs.length > 0 || brand || bud) && <section className="pp-sec" aria-labelledby="aller"><h2 id="aller">Pour comparer</h2><div className="chips">{vs.map((d) => <a key={d.slug} href={`/comparer/${d.slug}/`}>{d.a.full} ou {d.b.full}</a>)}{bud && <a href={bud.path}>{bud.h1}</a>}{brand && <a href={brand.path}>Tous les prix {brand.h1}</a>}</div></section>}
     {fam && <p className="pp-fam"><a href={`/quand-acheter/${fam.slug}/`}>Quand acheter {fam.one} ?</a></p>}
     {near.length > 0 && <section className="pp-sec" aria-labelledby="proches"><h2 id="proches">Dans le même budget</h2><div className="products">{near.map((x) => <ProductCard key={x.id} p={x} />)}</div></section>}
     {(before || after) && <nav className="pp-next" aria-label={`Autres produits : ${c.name}`}>{[[before, "Produit précédent", "prev"], [after, "Produit suivant", "next"]].map((x) => { const [q, l, r] = x as [typeof before, string, string]; return q && <Link key={r} href={`/produit/${q.slug}`} rel={r}>{q.image && <img src={q.image} srcSet={set(q.image)} sizes="84px" alt="" width={84} height={84} loading="lazy" />}<span><small>{l}</small>{q.name}</span></Link>; })}</nav>}

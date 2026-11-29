@@ -56,7 +56,7 @@ async function main() {
         if (!(same(p.name, `${x.name} ${x.mpn}`) || same(p.name, `${decodeURIComponent(s.slug(u))} ${x.mpn}`)) || x.price < p.price * 0.55 || x.price > p.price * 1.8) continue;
         if (x.seller && !flat(x.seller).includes(flat(s.name))) continue; // vendeurs tiers écartés
         if (!best || (x.stock && !best.s) || (x.stock === !!best.s && x.price < best.p)) best = { u, p: x.price, s: !x.stock ? 0 : s.store ? 2 : 1, d: today }; }
-      if (best) { list[s.id] = best; kept++; } else if (!blocked) delete list[s.id]; }
+      if (best) { const h = list[s.id]?.h ?? []; best.h = h.length && h.at(-1)[1] === best.p ? h : [...h, [today, best.p]].slice(-120); list[s.id] = best; kept++; } else if (!blocked) delete list[s.id]; }
     console.log(`[${s.id}] ${n} pages lues, ${kept} offres${blocked >= 3 ? ", accès refusé" : ""}`);
     await fs.writeFile(file, JSON.stringify(db));
   }

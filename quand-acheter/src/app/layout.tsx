@@ -1,10 +1,12 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Hanken_Grotesk } from "next/font/google";
 import Logo, { Wordmark } from "@/components/Logo";
 import { GUIDES } from "@/lib/guides";
 import Motion from "@/components/Motion";
 import Ticker from "@/components/Ticker";
+import TabBar from "@/components/TabBar";
 import "./globals.css";
+import "./mobile.css";
 import { SITE_NAME, SITE_URL } from "../../config/site.mjs";
 import { inStock, live, navCategories, withVerdict } from "@/lib/data";
 import { quote } from "@/lib/market";
@@ -18,11 +20,13 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
   description: "Historique des prix et verdict « acheter maintenant ou attendre » pour les produits high-tech en Belgique.",
 };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#e8190c" };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const quotes = live().filter(inStock).map(withVerdict).map(quote).sort((a, b) => Math.abs(b.changePct) - Math.abs(a.changePct)).filter((q, i, all) => q.change !== 0 || all.filter((x, j) => j < i && x.category === q.category).length < 2).slice(0, 16);
   return (
     <html lang="fr-BE" suppressHydrationWarning className={body.variable}>
       <body>
+        <link rel="preconnect" href="https://image.coolblue.nl" />
         <script dangerouslySetInnerHTML={{ __html: 'document.documentElement.dataset.scrolled=scrollY>60?"1":"0"' }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@graph": [
           { "@type": "Organization", "@id": `${SITE_URL}/#org`, name: SITE_NAME, url: `${SITE_URL}/`, logo: `${SITE_URL}/logo.svg` },
@@ -44,6 +48,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </div>
           <Wordmark className="foot-mark" />
         </footer>
+        <TabBar />
         <Motion />
         <script type="speculationrules" dangerouslySetInnerHTML={{ __html: JSON.stringify({ prefetch: [{ where: { href_matches: "/*" }, eagerness: "moderate" }] }) }} />
       </body>

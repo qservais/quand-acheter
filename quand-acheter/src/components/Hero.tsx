@@ -14,7 +14,7 @@ function shape(pts: Scene["points"]) {
 }
 export default function Hero({ scenes, children }: { scenes: Scene[]; children: React.ReactNode }) {
   const [n, setN] = useState(0), [at, setAt] = useState<number | null>(null), [play, setPlay] = useState(false);
-  const box = useRef<HTMLElement>(null), touched = useRef(false);
+  const box = useRef<HTMLElement>(null), touched = useRef(false), down = useRef<number | null>(null);
   useEffect(() => { setPlay(scenes.length > 1 && !matchMedia("(prefers-reduced-motion: reduce)").matches); }, [scenes.length]);
   useEffect(() => {
     if (!play) return;
@@ -22,7 +22,13 @@ export default function Hero({ scenes, children }: { scenes: Scene[]; children: 
     return () => clearInterval(id);
   }, [play, scenes.length]);
   const s = scenes[n], g = shape(s.points), last = s.points.length - 1, i = at ?? last, now = s.points[last], first = s.points[0], d = now.p - first.p;
+  const start = (e: React.PointerEvent) => { down.current = e.clientX; move(e); };
+  const end = (e: React.PointerEvent) => {
+    const dx = e.clientX - (down.current ?? e.clientX); down.current = null;
+    if (e.pointerType === "touch") { leave(); if (Math.abs(dx) > 45) go((n + (dx < 0 ? 1 : -1) + scenes.length) % scenes.length); }
+  };
   const move = (e: React.PointerEvent) => {
+    if (e.pointerType === "touch") return;
     const r = box.current!.getBoundingClientRect(), fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
     if (e.pointerType === "mouse") { box.current!.style.setProperty("--mx", String(fx - 0.5)); box.current!.style.setProperty("--my", String(fy - 0.5)); }
     touched.current = true;
@@ -32,7 +38,7 @@ export default function Hero({ scenes, children }: { scenes: Scene[]; children: 
   const leave = () => { touched.current = false; setAt(null); };
   const go = (k: number) => { setN(k); setAt(null); setPlay(false); };
   return (<section ref={box} className="hero hx full" style={{ "--tint": INKS[n % INKS.length] } as React.CSSProperties} onPointerLeave={leave} onPointerCancel={leave}>
-    <div className="hx-stage" onPointerMove={move} onPointerDown={move} aria-hidden="true">
+    <div className="hx-stage" onPointerMove={move} onPointerDown={start} onPointerUp={end} aria-hidden="true">
       <svg key={s.slug} viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none"><path className="hx-area" d={g.area} /><path className="hx-line" d={g.line} /></svg>
       {g.xy.map(([x, y], k) => <i key={`${s.slug}${k}`} className={k === i ? "on" : ""} style={{ left: `${x / 10}%`, top: `calc(var(--ct) + ${y / H} * var(--ch))` }} />)}
       {scenes.map((x, k) => <img key={x.slug} className={k === n ? "on" : ""} src={x.image} alt="" width={500} height={500} loading={k ? "lazy" : "eager"} fetchPriority={k ? "low" : "high"} />)}

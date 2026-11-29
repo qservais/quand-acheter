@@ -1,0 +1,21 @@
+import { CONTACT_EMAIL, SITE_NAME } from "../../../config/site.mjs";
+export const metadata = { title: "Politique de confidentialité" };
+export default function Page() {
+  return (<><h1>Politique de confidentialité</h1>
+    <p className="muted">Dernière mise à jour : 29 novembre 2026</p>
+    <h2>Le site</h2>
+    <p>{SITE_NAME} ne demande aucun compte, ne dépose pas de cookie et n’utilise pas d’outil de mesure d’audience.
+      Le site est hébergé par Cloudflare, qui traite des données techniques (dont l’adresse IP) pour livrer les pages et les protéger.
+      Les images des produits peuvent être chargées depuis les serveurs des marchands, qui reçoivent alors votre adresse IP.</p>
+    <h2>Les liens affiliés</h2>
+    <p>Certains liens vers les marchands peuvent être affiliés : si vous cliquez, le réseau d’affiliation et le marchand
+      peuvent déposer des cookies pour attribuer l’achat. Leurs propres politiques s’appliquent.</p>
+    <h2>L’extension navigateur</h2>
+    <p>L’extension lit l’adresse et le code produit (GTIN) des pages Coolblue que vous visitez, uniquement pour afficher le verdict.
+      La comparaison se fait sur votre appareil : ces informations ne nous sont pas envoyées. L’extension télécharge la liste publique
+      des produits depuis {SITE_NAME} et la garde en cache localement pendant 6 heures. Elle ne collecte, ne vend et ne partage aucune donnée personnelle.</p>
+    <h2>Vos droits</h2>
+    <p>Si vous nous écrivez, votre message sert uniquement à vous répondre. Pour accéder à vos données, les corriger ou les faire supprimer,
+      écrivez à <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Vous pouvez aussi saisir
+      l’<a href="https://www.autoriteprotectiondonnees.be">Autorité de protection des données</a>.</p></>);
+}

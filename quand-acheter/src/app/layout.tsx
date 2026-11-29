@@ -23,7 +23,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main>{children}</main>
         <footer>
           Prix relevés automatiquement chaque jour sur les sites des marchands. Les liens vers les marchands peuvent être affiliés :
-          nous touchons alors une commission, sans surcoût pour vous. <Link href="/robot">Notre robot</Link>.
+          nous touchons alors une commission, sans surcoût pour vous. <Link href="/robot">Notre robot</Link> · <Link href="/confidentialite">Confidentialité</Link> · <Link href="/contact">Contact</Link>
         </footer>
       </body>
     </html>

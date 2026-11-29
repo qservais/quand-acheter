@@ -26,10 +26,10 @@ h2{font-size:22px;margin:56px 0 18px}
 .tag{position:absolute;left:10px;top:10px;background:#fff;font-size:12px;padding:3px 9px}.tag.good{background:var(--good);color:#fff}.tag.wait{background:var(--red);color:#fff}.tag.ok{color:var(--amber)}
 .line1{display:flex;justify-content:space-between;gap:12px;font-size:15px}.line1 b{white-space:nowrap;font-variant-numeric:tabular-nums}
 .delta{font-size:14px;font-variant-numeric:tabular-nums}.delta.down{color:var(--good)}.delta.up{color:#c3140a}.delta.flat{color:var(--muted)}
-.season-wrap{background:var(--sand);padding:clamp(12px,2.5vw,32px)}.season{width:100%;border-collapse:collapse}.season th[scope=row]{text-align:left;font-size:clamp(15px,1.6vw,20px);font-weight:600;padding:12px 12px 12px 0}.season a{text-decoration:none}.season a:hover{text-decoration:underline;text-underline-offset:4px}
+.season-wrap{background:var(--sand);padding:clamp(12px,2.5vw,32px)}.season{width:100%;table-layout:fixed;border-collapse:collapse}.season th[scope=row]{text-align:left;font-size:clamp(15px,1.6vw,20px);font-weight:600;padding:12px 12px 12px 0}.season thead th:first-child{width:26%}.season thead .say{width:15%}.season a{text-decoration:none}.season a:hover{text-decoration:underline;text-underline-offset:4px}
 .season thead th{font-weight:400;color:var(--muted);padding-bottom:8px}.season abbr{text-decoration:none}.season thead .now{color:#fff;background:var(--ink);padding:4px 0}.season td{padding:0 2px;text-align:center}.season td.now{background:#e4dfd1}
 .season i{display:block;height:6px;background:#cfc9ba}.season i.best{height:26px;background:var(--red)}.season .say{text-align:right;padding-left:18px;white-space:nowrap;color:var(--muted)}.season .say.on{color:var(--good);font-weight:600}
-@media (max-width:760px){.season .say{display:none}.season td{padding:0 1px}.season thead th{font-size:12px}}
+@media (max-width:760px){.season .say{display:none}.season thead th:first-child{width:44%}.season td{padding:0 1px}.season thead th{font-size:12px}}
 .crumb{margin:24px 0 12px}.sheet{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:start}
 h1.name{font-size:clamp(32px,4vw,58px);margin:0 0 22px}h2.where{margin:28px 0 8px}
 .call{padding:22px 24px;background:var(--sand)}.call>span{font-size:14px}.call strong{display:block;font-family:var(--display),serif;font-weight:400;font-size:clamp(32px,4vw,52px);line-height:1.05}.call p{margin:8px 0 0}

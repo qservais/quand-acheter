@@ -10,6 +10,7 @@ export function quote(p: Product & { v: Verdict }): Quote {
 export const elsewhere = (name: string) => { const q = encodeURIComponent(name); return [
   { name: "bol", aff: true, url: `https://partner.bol.com/click/click?p=2&t=url&s=1565503&f=TXL&url=${encodeURIComponent(`https://www.bol.com/be/fr/s/?searchtext=${q}`)}&name=fiche` },
   { name: "Amazon.com.be", aff: true, url: `https://www.amazon.com.be/s?k=${q}&tag=quandacheter-21` },
+  { name: "MediaMarkt", aff: false, url: `https://www.mediamarkt.be/fr/search.html?query=${q}` },
   { name: "Alternate", aff: false, url: `https://www.alternate.be/listing.xhtml?q=${q}` },
 ]; };
 // JSON-LD : « < » échappé, un nom de produit ne peut pas fermer la balise script.

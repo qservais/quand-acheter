@@ -4,6 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       decouverte: { description: "Relire tout le catalogue", type: boolean, default: false }
+      offres_seules: { description: "Seulement les autres magasins", type: boolean, default: false }
 permissions: { contents: write, actions: write }
 concurrency: { group: collect, cancel-in-progress: false }
 jobs:
@@ -16,6 +17,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - id: releve
+        if: ${{ !inputs.offres_seules }}
         continue-on-error: true
         run: node scripts/collect.mjs
         env: { DISCOVER: "${{ inputs.decouverte && '1' || '' }}", PER_CATEGORY: "60", MAX_MINUTES: "105" }

@@ -36,14 +36,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <header className="site-head">
           <nav aria-label="Catégories">{navCategories.slice(0, 4).map((c) => <a key={c.slug} href={`/meilleur-moment-pour-acheter/${c.slug}/`}>{c.name}</a>)}</nav>
           <a href="/" aria-label={`${SITE_NAME}, accueil`} className="brand"><Logo /></a>
-          <nav aria-label="Outils" className="tools"><a href="/produits/">Produits</a><a href="/guides/">Guides</a><a href="/black-friday/">Black Friday</a><a href="/suivi/">Mes suivis</a></nav>
+          <nav aria-label="Outils" className="tools"><a href="/produits/">Produits</a><a href="/guides/">Guides</a><a href="/calendrier/">Calendrier</a></nav>
         </header>
         <main id="contenu">{children}</main>
         <footer className="site-foot">
           <div className="foot">
-            <div><p className="foot-title">Acheter au bon moment</p><a className="btn" href="/suivi/">Mes prix suivis</a></div>
+            <div><p className="foot-title">Acheter au bon moment</p><a className="btn" href="/produits/">Tous les produits</a></div>
             <nav aria-label="Catégories, pied de page"><p>Catégories</p>{navCategories.map((c) => <a key={c.slug} href={`/meilleur-moment-pour-acheter/${c.slug}/`}>{c.name}</a>)}</nav>
-            <nav aria-label="Guides, pied de page"><p>Guides</p><a href="/calendrier/">Calendrier des achats</a><a href="/black-friday/">Black Friday</a>{GUIDES.map((g) => <a key={g.slug} href={`/guides/${g.slug}/`}>{g.short}</a>)}</nav>
+            <nav aria-label="Guides, pied de page"><p>Guides</p><a href="/calendrier/">Calendrier des achats</a>{GUIDES.map((g) => <a key={g.slug} href={`/guides/${g.slug}/`}>{g.short}</a>)}</nav>
             <nav aria-label="Informations"><p>Infos</p><a href="/produits/">Tous les produits</a><a href="/contact/">Contact</a><a href="/confidentialite/">Confidentialité</a><a href="/robot/">Robot</a><a href="/mentions-legales/">Mentions légales</a></nav>
           </div>
           <Wordmark className="foot-mark" />

@@ -3,7 +3,6 @@ import "../../chart.css";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Share from "@/components/Share";
-import Follow from "@/components/Follow";
 import ProductCard from "@/components/ProductCard";
 import { SITE_URL } from "../../../../config/site.mjs";
 import PriceChart from "@/components/PriceChart";
@@ -71,12 +70,11 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
             {aff && <small className="pp-aff">Lien affilié</small>}</div>
           <ul className="pp-else" aria-label="Comparer aussi">{elsewhere(p.name).map((o) => <li key={o.name}><a href={o.url} rel={`${o.aff ? "sponsored " : ""}nofollow noopener`} target="_blank"><span>Chercher chez <b>{o.name}</b></span>{o.aff && <small className="pp-aff">Lien affilié</small>}<span className="go" aria-hidden="true">↗</span></a></li>)}</ul>
         </section>
-        <Follow slug={p.slug} name={p.name} price={v.current} />
       </div>
     </div>
-    <section className="pp-sec" aria-labelledby="prix"><h2 id="prix">Évolution du prix</h2>
+    {p.history.length > 1 && <section className="pp-sec" aria-labelledby="prix"><h2 id="prix">Évolution du prix</h2>
       <p className="pp-lead">{p.name} {stale(p) ? "coûtait" : "coûte"} {eur(v.current)} chez {m.name} au {date(p.lastSeen)}. {p.history.length > 1 ? `Depuis le ${date(first.d)}, les prix vont de ${eur(lo)} à ${eur(hi)}.` : ""}</p>
-      <PriceChart key={p.slug} history={p.history} merchant={m.name} slug={p.slug} /></section>
+      <PriceChart key={p.slug} history={p.history} merchant={m.name} /></section>}
     <div className="pp-two">
       <section aria-labelledby="fiche"><h2 id="fiche">Fiche produit</h2><table className="pp-facts"><tbody>{facts.map(([k, x]) => <tr key={k}><th scope="row">{k}</th><td>{k === "Catégorie" ? <Link href={`/meilleur-moment-pour-acheter/${c.slug}`}>{x}</Link> : x}</td></tr>)}</tbody></table></section>
       <section className="pp-faq" aria-labelledby="faq"><h2 id="faq">Questions fréquentes</h2>{faq.map((f) => <details key={f.q} open><summary>{f.q}</summary><p>{f.a}</p></details>)}</section>

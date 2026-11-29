@@ -23,11 +23,12 @@ export default function Home() {
     {drops.length > 0 && <section><h2>En baisse au dernier relevé</h2><div className="products">{drops.map((p) => <ProductCard key={p.id} p={p} />)}</div></section>}
     {good.length > 0 && <section><h2>Au plus bas relevé</h2><div className="products">{good.map((p) => <ProductCard key={p.id} p={p} />)}</div></section>}
     <section><h2>Faut-il acheter en {MONTHS[m - 1]} ?</h2>
-      <div className="seasons">{cats.map((c) => { const on = c.bestMonths.includes(m); return (
-        <Link key={c.slug} href={`/meilleur-moment-pour-acheter/${c.slug}`} className={on ? "on" : ""}>
-          <b>{c.name}</b><span>{on ? "Mois favorable" : `Plutôt ${MONTHS[(c.bestMonths.find((x) => x > m) ?? Math.min(...c.bestMonths)) - 1]}`}</span>
-          <span className="months" aria-hidden="true">{MONTHS.map((n, i) => <i key={n} className={`${c.bestMonths.includes(i + 1) ? "best" : ""} ${i + 1 === m ? "now" : ""}`} />)}</span>
-        </Link>); })}</div></section>
+      <div className="season-wrap"><table className="season"><caption className="sr">Mois favorables par catégorie</caption>
+        <thead><tr><th scope="col"><span className="sr">Catégorie</span></th>{MONTHS.map((n, i) => <th key={n} scope="col" className={i + 1 === m ? "now" : ""}><abbr title={n}>{n[0].toUpperCase()}</abbr></th>)}<th scope="col" className="say"><span className="sr">Conseil</span></th></tr></thead>
+        <tbody>{cats.map((c) => { const on = c.bestMonths.includes(m); return (<tr key={c.slug}>
+          <th scope="row"><Link href={`/meilleur-moment-pour-acheter/${c.slug}`}>{c.name}</Link></th>
+          {MONTHS.map((n, i) => { const best = c.bestMonths.includes(i + 1); return <td key={n} className={i + 1 === m ? "now" : ""}><i className={best ? "best" : ""} /><span className="sr">{best ? "favorable" : ""}</span></td>; })}
+          <td className={`say ${on ? "on" : ""}`}>{on ? "Mois favorable" : `Plutôt ${MONTHS[(c.bestMonths.find((x) => x > m) ?? Math.min(...c.bestMonths)) - 1]}`}</td></tr>); })}</tbody></table></div></section>
     <section><h2>À suivre</h2><div className="products">{picks.map((p) => <ProductCard key={p.id} p={p} />)}</div></section>
   </>);
 }

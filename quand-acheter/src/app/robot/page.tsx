@@ -1,5 +1,6 @@
+import { page as share } from "@/lib/share";
 import Doc from "@/components/Doc";
-export const metadata = { title: "Notre robot de relevé de prix", description: "QuandAcheterBot : fréquence des relevés, respect de robots.txt et demande de retrait.", alternates: { canonical: "/robot/" } };
+export const metadata = share({ title: "Notre robot de relevé de prix", description: "QuandAcheterBot : fréquence des relevés, respect de robots.txt et demande de retrait.", path: "/robot/", img: "accueil" });
 export default function Page() {
   return (<Doc title="QuandAcheterBot">
     <section><h2>Ce qu’il lit</h2><p>Le prix public des produits suivis, à partir des données structurées (schema.org) des pages produits.</p></section>

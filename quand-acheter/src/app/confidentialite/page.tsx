@@ -1,6 +1,7 @@
+import { page as share } from "@/lib/share";
 import { CONTACT_EMAIL, SITE_NAME } from "../../../config/site.mjs";
 import Doc from "@/components/Doc";
-export const metadata = { title: "Politique de confidentialité", alternates: { canonical: "/confidentialite/" } };
+export const metadata = share({ title: "Politique de confidentialité", path: "/confidentialite/", img: "accueil" });
 export default function Page() {
   return (<Doc title="Politique de confidentialité" note={<>Mise à jour le <time dateTime="2026-11-29">29 novembre 2026</time></>}>
     <section><h2>Le site</h2>

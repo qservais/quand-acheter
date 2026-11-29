@@ -1,16 +1,18 @@
+import { page as share } from "@/lib/share";
 import { Fragment } from "react";
 import ProductCard from "@/components/ProductCard";
 import Hero from "@/components/Hero";
 import "./hero.css";
 import Search from "@/components/Search";
 import { live, inStock, navCategories, withVerdict, eur, MONTHS, byCategory } from "@/lib/data";
+import { split } from "@/lib/title";
 import { searchPages } from "@/lib/pages";
 import { deals } from "@/lib/deals";
 import { families } from "@/lib/families";
 import { FEATURED, GUIDES } from "@/lib/guides";
 import { quote, set } from "@/lib/market";
 
-export const metadata = { alternates: { canonical: "/" } };
+export const metadata = share({ path: "/", absolute: true, title: "J’achète ou j’attends ? Prix high-tech en Belgique | QuandAcheter", description: "Historique des prix et verdict « acheter maintenant ou attendre » pour les produits high-tech en Belgique." });
 // Une seule couleur par modèle dans les carrousels.
 const PACK = /pack|complete|combo|\bset\b|sonic| \+ |\bet\b|\bavec\b/i;
 const stem = (n: string) => n.split(" ").slice(0, 3).join(" ").toLowerCase();
@@ -26,7 +28,7 @@ export default function Home() {
   const WANTED = /oled evo 55|nintendo switch 2 \(|iphone 17 pro max|dyson v15|airpods pro|ipad|fenix 8|macbook|surface laptop|alpha|saros|odyssey|sonos move|airfryer/i;
   const picks = [...photo.filter((p) => drop(p) < -0.05).sort((x, y) => drop(x) - drop(y)), ...photo.filter((p) => WANTED.test(p.name)).sort((x, y) => y.v.current - x.v.current), ...photo];
   const chosen = navCategories.map((c) => picks.find((p) => p.category === c.slug)).filter((p) => !!p).slice(0, 9).sort((x, y) => drop(x) - drop(y));
-  const scenes = chosen.map((p) => ({ slug: p.slug, name: p.name, image: p.image!, tone: p.v.tone, category: navCategories.find((c) => c.slug === p.category)!.name, points: p.history.map(({ d, p: x }) => ({ d, p: x })) }));
+  const scenes = chosen.map((p) => ({ slug: p.slug, name: p.name, base: split(p.name).base, specs: split(p.name).specs.join(", "), image: p.image!, tone: p.v.tone, category: navCategories.find((c) => c.slug === p.category)!.name, points: p.history.map(({ d, p: x }) => ({ d, p: x })) }));
   const star = scenes[0];
   // Grille des catégories : un visuel simple (pas de lot), deux cases larges si besoin pour finir les rangées de quatre.
   const covers = navCategories.map((c) => { const all = byCategory(c.slug), here = photo.filter((p) => p.category === c.slug), plain = here.filter((p) => !PACK.test(p.name));

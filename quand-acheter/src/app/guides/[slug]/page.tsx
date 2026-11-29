@@ -1,3 +1,4 @@
+import { page as share } from "@/lib/share";
 import { notFound } from "next/navigation";
 import { GUIDES } from "@/lib/guides";
 import ProductCard from "@/components/ProductCard";
@@ -9,7 +10,7 @@ export const generateStaticParams = () => GUIDES.map((g) => ({ slug: g.slug }));
 const get = (s: string) => GUIDES.find((g) => g.slug === s);
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const g = get((await params).slug); if (!g) return {};
-  return { title: g.title, description: g.description, alternates: { canonical: `/guides/${g.slug}/` } };
+  return share({ title: g.title, description: g.description, path: `/guides/${g.slug}/`, img: `guide-${g.slug}` });
 }
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const g = get((await params).slug); if (!g) notFound();

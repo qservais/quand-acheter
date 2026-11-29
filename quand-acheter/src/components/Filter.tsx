@@ -13,7 +13,7 @@ export default function Filter({ pages }: { pages: Page[] }) {
   }, []);
   useEffect(() => {
     const w = query(q), on = w.length > 0; document.getElementById("liste")?.toggleAttribute("data-q", on);
-    rows.current ??= [...document.querySelectorAll<HTMLElement>("#liste section")].flatMap((s) => { const cat = s.querySelector("h2")?.textContent ?? ""; return [...s.querySelectorAll<HTMLElement>(".product")].map((el) => ({ el, hay: words(`${el.querySelector(".line1 span")?.textContent ?? ""} ${cat}`) })); });
+    rows.current ??= [...document.querySelectorAll<HTMLElement>("#liste section")].flatMap((s) => { const cat = s.querySelector("h2")?.textContent ?? ""; return [...s.querySelectorAll<HTMLElement>(".product")].map((el) => ({ el, hay: words(`${el.querySelector(".line1 .nm")?.textContent ?? ""} ${cat}`) })); });
     const r = on ? search(q, rows.current, (x) => x.hay) : { list: rows.current, exact: true }, keep = new Set(r.list.map((x) => x.el));
     // Les meilleurs résultats remontent dans leur rayon, et le rayon le plus pertinent passe en tête.
     const rank = new Map(r.list.map((x, i) => [x.el, i]));

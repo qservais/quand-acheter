@@ -1,6 +1,7 @@
+import { page as share } from "@/lib/share";
 import { CONTACT_EMAIL, SITE_NAME } from "../../../config/site.mjs";
 import Doc from "@/components/Doc";
-export const metadata = { title: "Mentions légales", alternates: { canonical: "/mentions-legales/" } };
+export const metadata = share({ title: "Mentions légales", path: "/mentions-legales/", img: "accueil" });
 export default function Page() {
   return (<Doc title="Mentions légales">
     <section><h2>Éditeur</h2><p>{SITE_NAME} est édité par un particulier, à titre personnel, en Belgique.</p>

@@ -1,7 +1,8 @@
+import { page as share } from "@/lib/share";
 import { GUIDES, TOPICS, FEATURED } from "@/lib/guides";
 import { live, inStock } from "@/lib/data";
 import { set } from "@/lib/market";
-export const metadata = { title: "Guides d’achat high-tech en Belgique", description: "Téléviseurs, smartphones, ordinateurs, maison, promotions et droits : les guides pour acheter au bon prix en Belgique.", alternates: { canonical: "/guides/" } };
+export const metadata = share({ title: "Guides d’achat high-tech en Belgique", description: "Téléviseurs, smartphones, ordinateurs, maison, promotions et droits : les guides pour acheter au bon prix en Belgique.", path: "/guides/", img: "guides" });
 const id = (t: string) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z]+/g, "-");
 export default function Page() {
   const photo = (c?: string | null) => c ? live().find((p) => p.category === c && p.image && inStock(p))?.image : null;

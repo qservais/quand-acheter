@@ -1,0 +1,41 @@
+import { allProducts, categories, deal, eur, meta, stale, withVerdict } from "./data";
+import { best } from "./offers";
+import { deals } from "./deals";
+import { families, rows } from "./families";
+import { GUIDES } from "./guides";
+import { split } from "./title";
+import { SITE_NAME } from "../../config/site.mjs";
+// Aperçus affichés quand un lien est partagé (Messenger, WhatsApp, iMessage, LinkedIn, Discord…).
+export type Card = { over: string; title: string; sub?: string; price?: string; tag?: string; good?: boolean; months?: number[]; points?: number[]; list?: { name: string; price: string; off: string }[] };
+const nb = (t: string) => t.replace(/ ([?!:;])/g, " $1");
+const day = () => (meta().lastRun ?? new Date().toISOString()).slice(0, 10);
+const fr = (d: string) => d.split("-").reverse().join("/");
+const fixed: Record<string, () => Card> = {
+  accueil: () => ({ over: "Prix high-tech en Belgique", title: nb("J’achète ou j’attends ?"), sub: `${allProducts().filter((p) => !stale(p)).length.toLocaleString("fr-BE")} produits suivis` }),
+  baisses: () => ({ over: `Relevé du ${fr(day())}`, title: "Les vraies baisses du jour", list: deals.slice(0, 3).map((x) => ({ name: split(x.p.name).base, price: eur(x.p.v.current), off: `−${Math.round(x.d.off * 100)} %` })) }),
+  barometre: () => ({ over: "Belgique", title: "Le baromètre des prix high-tech" }),
+  guides: () => ({ over: `${GUIDES.length} guides`, title: "Acheter au bon prix en Belgique" }),
+  "quand-acheter": () => ({ over: "iPhone, PS5, TV, MacBook, Dyson", title: nb("Quand acheter ?") }),
+  produits: () => ({ over: `Relevé du ${fr(day())}`, title: "Tous les produits et leurs prix" }),
+  calendrier: () => ({ over: "Calendrier", title: nb("Quel mois acheter quoi ?") }),
+};
+let all: Map<string, () => Card> | null = null;
+export const cards = () => all ??= new Map<string, () => Card>([
+  ...Object.entries(fixed),
+  ...GUIDES.map((g): [string, () => Card] => [`guide-${g.slug}`, () => ({ over: g.topic, title: nb(g.title) })]),
+  ...families.map((f): [string, () => Card] => [`quand-${f.slug}`, () => { const r = rows(f).filter((x) => x.stock), min = r.length ? Math.min(...r.map((x) => best(x.p).price)) : 0; return { over: "Le meilleur moment", title: nb(`Quand acheter ${f.one} ?`), price: min ? `dès ${eur(min)}` : undefined, months: f.months }; }]),
+  ...categories.map((c): [string, () => Card] => [`rayon-${c.slug}`, () => ({ over: "Le meilleur moment", title: nb(`Quand acheter ${c.one} ?`), months: c.bestMonths })]),
+  ...allProducts().map((p): [string, () => Card] => [`produit-${p.slug}`, () => {
+    const s = split(p.name, p.brand), v = withVerdict(p).v, o = best(p), d = deal(p), h = p.history.map((x) => x.p), ok = o.stock && !stale(p);
+    return { over: p.brand ?? SITE_NAME, title: s.base, sub: s.specs.join(", "), price: ok ? eur(o.price) : undefined, tag: ok ? (d && o.price <= d.low ? "Au plus bas connu" : v.label === "Suivi récent" ? undefined : v.label) : undefined, good: v.tone === "good" || (!!d && o.price <= d.low), points: h.length > 2 && new Set(h).size > 1 ? h : undefined };
+  }]),
+]);
+export function page(x: { path: string; title: string; description?: string; img?: string; absolute?: boolean; feed?: string }) {
+  const alt = x.title, img = { url: `/partage/${x.img ?? "accueil"}.png?v=${day().replaceAll("-", "")}`, width: 1200, height: 630, type: "image/png", alt };
+  return {
+    title: x.absolute ? { absolute: x.title } : x.title, ...(x.description ? { description: x.description } : {}),
+    alternates: { canonical: x.path, ...(x.feed ? { types: { "application/rss+xml": x.feed } } : {}) },
+    openGraph: { type: "website" as const, locale: "fr_BE", siteName: SITE_NAME, url: x.path, title: x.title, ...(x.description ? { description: x.description } : {}), images: [img] },
+    twitter: { card: "summary_large_image" as const, title: x.title, ...(x.description ? { description: x.description } : {}), images: [img] },
+  };
+}

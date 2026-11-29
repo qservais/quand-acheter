@@ -1,9 +1,10 @@
+import { page as share } from "@/lib/share";
 import ProductCard from "@/components/ProductCard";
 import { deals, moves } from "@/lib/deals";
 import { navCategories, eur, meta } from "@/lib/data";
 import { ldJson } from "@/lib/market";
 import { SITE_URL } from "../../../config/site.mjs";
-export const metadata = { title: "Les vraies baisses de prix du jour", description: `${deals.length} produits high-tech au plus bas connu en Belgique, vérifiés sur leur historique de prix.`, alternates: { canonical: "/baisses/", types: { "application/rss+xml": "/baisses.xml" } } };
+export const metadata = share({ title: "Les vraies baisses de prix du jour", description: `${deals.length} produits high-tech au plus bas connu en Belgique, vérifiés sur leur historique de prix.`, path: "/baisses/", img: "baisses", feed: "/baisses.xml" });
 export default function Page() {
   const day = meta().lastRun?.slice(0, 10) ?? "";
   const card = (x: (typeof deals)[number]) => <div key={x.p.id} className="deal"><ProductCard p={x.p} /><p><b>−{Math.round(x.d.off * 100)} %</b> sous le prix médian connu, {eur(x.d.median)}</p></div>;

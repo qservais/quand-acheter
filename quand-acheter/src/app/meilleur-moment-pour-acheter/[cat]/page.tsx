@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { SITE_URL } from "../../../../config/site.mjs";
 import { kind } from "@/lib/collections";
 import { duels } from "@/lib/versus";
+import Sort from "@/components/Sort";
 import { notFound } from "next/navigation";
 import Remind from "@/components/Remind";
 import ProductCard from "@/components/ProductCard";
@@ -32,7 +33,7 @@ export default async function Page({ params }: { params: Promise<{ cat: string }
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson({ "@context": "https://schema.org", "@type": "ItemList", name: c.name, itemListElement: ps.map((p, i) => ({ "@type": "ListItem", position: i + 1, name: p.name, url: `${SITE_URL}/produit/${p.slug}/` })) }) }} />
     {navCategories.some((x) => x.slug === c.slug) && <Remind id={`rayon-${c.slug}`} months={c.bestMonths} />}
     <nav className="rail" aria-label="Autres catégories">{navCategories.map((x) => { const f = byCategory(x.slug).find((p) => p.image && !/apple tv|shield/i.test(p.name)); return <a key={x.slug} href={`/meilleur-moment-pour-acheter/${x.slug}/`} aria-current={x.slug === c.slug ? "page" : undefined}>{f?.image && <i><img src={f.image} srcSet={set(f.image)} sizes="132px" alt="" width={132} height={132} loading="lazy" /></i>}<span>{x.name}</span></a>; })}</nav>
-    {ps.length ? <div className="products edge full">{ps.map((p, i) => <ProductCard key={p.id} p={p} lead={i < 2} />)}</div> : <p className="muted">Les premiers produits arrivent avec le prochain relevé.</p>}
+    {ps.length ? <><Sort id="rayon" brands={[...new Set(ps.map((p) => p.brand ?? "").filter(Boolean))].sort((a, b) => a.localeCompare(b, "fr"))} /><div id="rayon" className="products edge full">{ps.map((p, i) => <ProductCard key={p.id} p={p} lead={i < 2} data />)}</div></> : <p className="muted">Les premiers produits arrivent avec le prochain relevé.</p>}
     {families.some((x) => x.cat === c.slug) && <><h2>Par modèle</h2><div className="chips">{families.filter((x) => x.cat === c.slug).map((x) => <a key={x.slug} href={`/quand-acheter/${x.slug}/`}>Quand acheter {x.one}</a>)}</div></>}
     {kind("budget").some((x) => x.cat === c.slug) && <><h2>Par budget</h2><div className="chips">{kind("budget").filter((x) => x.cat === c.slug).map((x) => <a key={x.slug} href={x.path}>{x.short}</a>)}</div></>}
     {duels().some((d) => d.a.cat === c.slug) && <><h2>Comparer</h2><div className="chips">{duels().filter((d) => d.a.cat === c.slug).slice(0, 14).map((d) => <a key={d.slug} href={`/comparer/${d.slug}/`}>{d.a.full} ou {d.b.full}</a>)}</div></>}

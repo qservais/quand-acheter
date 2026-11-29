@@ -10,7 +10,7 @@
 .pp-buy{flex:0 0 100%;display:flex;justify-content:center;align-items:center;gap:10px;min-height:60px;padding:10px 20px;background:var(--ink);color:#fff;font-size:18px;font-weight:600;text-align:center;text-decoration:none;transition:background .25s}.pp-buy:hover{background:var(--red)}.pp-buy span,.pp-else .go{transition:transform .25s}.pp-buy:hover span,.pp-else a:hover .go{transform:translate(3px,-3px)}
 .pp-aff{font-size:13px!important;color:var(--muted);white-space:nowrap}.pp-offer .pp-aff{flex:0 0 100%;margin-top:-8px;text-align:center}
 .pp-else{list-style:none;margin:20px 0 0;padding:0;border-top:1px solid var(--line)}.pp-else li{border-bottom:1px solid var(--line)}.pp-else a{display:flex;align-items:center;gap:12px;min-height:56px;text-decoration:none;transition:background .2s}.pp-else a:hover{background:var(--soft)}.pp-else a>span:first-child{flex:1}
-.pp .follow{margin-top:28px}.pp-sec{margin-top:clamp(56px,7vw,104px)}.pp-lead{font-size:18px;max-width:68ch;margin:0 0 22px}
+.pp-sec{margin-top:clamp(56px,7vw,104px)}.pp-lead{font-size:18px;max-width:68ch;margin:0 0 22px}
 .pp-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(40px,6vw,96px);margin-top:clamp(56px,7vw,104px)}
 .pp-facts{width:100%;border-collapse:collapse;border-top:1px solid var(--line)}.pp-facts th,.pp-facts td{padding:13px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;overflow-wrap:anywhere}.pp-facts th{font-weight:400;color:var(--muted);width:42%;padding-right:16px}
 .pp-faq details p{margin:4px 0 10px;max-width:65ch}
@@ -30,8 +30,8 @@
 .qc-tip{position:absolute;left:0;top:0;z-index:2;pointer-events:none;padding:10px 14px;background:var(--ink);color:#fff;font-size:14px;line-height:1.4}.qc-tip b{display:block;font-size:20px;font-variant-numeric:tabular-nums}.qc-tip span{display:block}
 .qc-legend{display:flex;flex-wrap:wrap;gap:6px 22px;list-style:none;margin:14px 0 0;padding:0;font-size:14px;color:var(--muted)}.qc-legend li{display:flex;align-items:center;gap:8px}.qc-legend i{width:11px;height:11px;border-radius:50%;background:var(--red)}.qc-legend .arch{background:none;border:2px solid var(--red)}.qc-legend .band{width:20px;border-radius:0;background:color-mix(in srgb,var(--good) 18%,#fff)}
 .qc details{border:0;padding-bottom:0}.qc table{border-collapse:collapse;width:100%;max-width:560px}.qc th,.qc td{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
-.qc-single{display:block}.qc-scale{position:relative;margin:34px 0 22px;padding:30px 0}.qc-track{position:relative;height:6px;background:#dedbd3}.qc-track i{position:absolute;top:50%}.qc-track .gap{top:0;height:100%;background:var(--ink);opacity:.25;transition:left .3s,width .3s}.qc-track .now{width:20px;height:20px;margin:-10px;border-radius:50%;background:var(--red);border:3px solid var(--soft);transition:left .3s}.qc-track .aim{width:3px;height:26px;margin:-13px -1.5px;background:var(--ink);transition:left .3s}
-.qc-end{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap;font-size:14px;color:var(--muted);transition:left .3s;width:150px;text-align:center}.qc-end b{color:var(--ink);font-variant-numeric:tabular-nums}.qc-end:last-child{top:auto;bottom:0}
+
+
 @container (max-width:519.5px){.qc-plot{height:270px}.qc-ranges{width:100%;overflow-x:auto}.qc-ranges button{flex:1}}
 @media (max-width:900px){.pp,.pp-two{grid-template-columns:minmax(0,1fr)}.pp-shot{position:relative;top:0;aspect-ratio:4/3}}
 @media (max-width:520px){.pp-call{padding:18px}}

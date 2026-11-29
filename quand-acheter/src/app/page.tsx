@@ -17,12 +17,12 @@ export default function Home() {
   const good = stock.filter((p) => p.v.tone === "good").slice(0, 12);
   const cats = [...navCategories].sort((a, b) => Number(b.bestMonths.includes(m)) - Number(a.bestMonths.includes(m)));
   const of = (slug: string) => byCategory(slug).filter((p) => p.image).map(withVerdict).sort((a, b) => Number(inStock(b)) - Number(inStock(a)) || rank[a.v.tone] - rank[b.v.tone] || b.v.current - a.v.current);
-  // Scènes du hero : produits en stock dont le prix a vraiment bougé, plus un dont le prix a monté.
-  const moved = stock.filter((p) => p.image && p.history.length > 1 && p.history.at(-1)!.p !== p.history[0].p).map((p) => ({ p, r: p.v.current / p.history[0].p - 1 }));
-  const pick = (list: typeof moved, k: number, seen: Set<string>) => { const out: typeof moved = []; for (const x of list) { const key = x.p.name.split(" ").slice(0, 2).join(" "); if (out.length < k && !seen.has(key)) { seen.add(key); out.push(x); } } return out; };
-  const seen = new Set<string>(), falls = pick(moved.filter((x) => x.r < 0).sort((x, y) => x.r - y.r), 4, seen), rises = pick(moved.filter((x) => x.r > 0).sort((x, y) => y.r - x.r), 1, seen);
-  const chosen = [...falls, ...rises].map((x) => x.p), scenes = (chosen.length ? chosen : stock.filter((p) => p.image).slice(0, 4))
-    .map((p) => ({ slug: p.slug, name: p.name, image: p.image!, points: p.history.map(({ d, p: x }) => ({ d, p: x })) }));
+  // Scènes du hero : une par rayon. D'abord les plus fortes baisses connues, puis les produits les plus recherchés.
+  const photo = stock.filter((p) => p.image), drop = (p: (typeof ps)[number]) => p.v.current / p.history[0].p - 1;
+  const WANTED = /oled evo 55|nintendo switch 2 \(|iphone 17 pro max|dyson v15|airpods pro|ipad|fenix 8|macbook|surface laptop|alpha|saros|odyssey|sonos move|airfryer/i;
+  const picks = [...photo.filter((p) => drop(p) < -0.05).sort((x, y) => drop(x) - drop(y)), ...photo.filter((p) => WANTED.test(p.name)).sort((x, y) => y.v.current - x.v.current), ...photo];
+  const chosen = navCategories.map((c) => picks.find((p) => p.category === c.slug)).filter((p) => !!p).slice(0, 9).sort((x, y) => drop(x) - drop(y));
+  const scenes = chosen.map((p) => ({ slug: p.slug, name: p.name, image: p.image!, tone: p.v.tone, category: navCategories.find((c) => c.slug === p.category)!.name, points: p.history.map(({ d, p: x }) => ({ d, p: x })) }));
   const star = scenes[0];
   const tabs = [...(drops.length > 3 ? [{ id: "baisses", name: "En baisse", items: drops }] : []), ...(good.length > 3 ? [{ id: "plus-bas", name: "Au plus bas", items: good }] : []),
     ...cats.map((c) => ({ id: c.slug, name: c.name, items: of(c.slug).filter((p, i, all) => all.findIndex((x) => stem(x.name) === stem(p.name)) === i).slice(0, 10) }))].slice(0, 8);

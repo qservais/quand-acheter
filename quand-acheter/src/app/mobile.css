@@ -13,7 +13,7 @@ body{font-size:16px;font-weight:400;padding-bottom:var(--bar)}main,.site-head,.s
 .tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:13px;line-height:1;text-decoration:none;color:var(--muted)}.tabbar a[aria-current]{color:var(--red);font-weight:600}.tabbar a:active{background:var(--sand)}
 .buybar{position:fixed;inset:auto 0 0;z-index:21;display:flex;align-items:center;gap:4px;height:calc(72px + env(safe-area-inset-bottom));padding:0 8px env(safe-area-inset-bottom) var(--g);background:#fff;box-shadow:0 -1px 0 #0000001f}.buybar b{font-size:22px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}.buybar small{display:block;font-size:13px;color:var(--muted);font-weight:400}.buybar .pp-buy{flex:1;min-height:52px;margin-left:12px;font-size:16px;padding:8px 10px}
 body:has(.buybar) .tabbar{display:none}body:has(.buybar){--bar:calc(72px + env(safe-area-inset-bottom))}
-body:has(input[type=search]:focus,#cible:focus) :is(.tabbar,.buybar){display:none}
+body:has(input[type=search]:focus) :is(.tabbar,.buybar){display:none}
 #liste>section{scroll-margin-top:0}h1{margin:28px 0 20px;font-size:32px}h2{margin-top:52px}
 .line1{font-size:15px}.line1>span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.line1 b{font-weight:600;font-size:16px}
 .row .product{flex-basis:62vw}.row .product .shot{aspect-ratio:4/5}.tab-head{padding-inline:0}.tab-head h2{padding-inline:var(--g)}.tab-head>div{flex-wrap:nowrap;width:100%;overflow-x:auto;padding-inline:var(--g);scrollbar-width:none}.tab-head label{flex:none}

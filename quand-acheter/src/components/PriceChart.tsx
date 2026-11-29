@@ -1,6 +1,5 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { read } from "@/lib/watch";
 type Point = { d: string; p: number; s: number; a?: 1 };
 type Dom = [x0: number, x1: number, y0: number, y1: number];
 const DAY = 864e5, ALL = 1e5;
@@ -25,30 +24,8 @@ function ticks(a: number, b: number, n: number) {
   return out;
 }
 
-function Single({ h, merchant, slug }: { h: Point; merchant: string; slug: string }) {
-  const [target, setTarget] = useState(Math.floor(h.p * 0.9));
-  useEffect(() => {
-    const w = read().find((x) => x.slug === slug); if (w) setTarget(w.target);
-    const on = (e: Event) => setTarget((e as CustomEvent<number>).detail);
-    addEventListener("qa-cible", on); return () => removeEventListener("qa-cible", on);
-  }, [slug]);
-  const lo = Math.min(target, h.p), hi = Math.max(target, h.p), pad = Math.max(hi - lo, h.p * 0.08) * 0.35;
-  const at = (v: number) => ((v - lo + pad) / (hi - lo + 2 * pad)) * 100;
-  const reached = target >= h.p;
-  return (<figure className="qc qc-single">
-    <div><span className="qc-sub">{merchant} · {day(h.d)}</span><strong className="qc-price">{eur(h.p)}</strong>
-      {!h.s && <span className="qc-sub">Indisponible à cette date</span>}</div>
-    <div className="qc-scale">
-      <span className="qc-end" style={{ left: `clamp(75px, ${at(h.p)}%, calc(100% - 75px))` }}>Prix actuel <b>{eur(h.p)}</b></span>
-      <div className="qc-track"><i className="gap" style={{ left: `${at(lo)}%`, width: `${at(hi) - at(lo)}%` }} /><i className="now" style={{ left: `${at(h.p)}%` }} /><i className="aim" style={{ left: `${at(target)}%` }} /></div>
-      <span className="qc-end" style={{ left: `clamp(75px, ${at(target)}%, calc(100% - 75px))` }}>Prix cible <b>{eur(target)}</b></span>
-    </div>
-    <figcaption>{reached ? "Le prix actuel est sous le prix cible." : <>Encore <b>▼ −{eur(h.p - target)} ({pct((target / h.p - 1) * 100)})</b> pour atteindre le prix cible.</>}</figcaption>
-  </figure>);
-}
-
-export default function PriceChart(props: { history: Point[]; merchant: string; slug: string }) {
-  return props.history.length < 2 ? <Single h={props.history[0]} merchant={props.merchant} slug={props.slug} /> : <Chart {...props} />;
+export default function PriceChart(props: { history: Point[]; merchant: string }) {
+  return props.history.length < 2 ? null : <Chart {...props} />;
 }
 
 function Chart({ history, merchant }: { history: Point[]; merchant: string }) {

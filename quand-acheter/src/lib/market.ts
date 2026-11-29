@@ -13,4 +13,5 @@ export const elsewhere = (name: string) => { const q = encodeURIComponent(name);
   { name: "Alternate", aff: false, url: `https://www.alternate.be/listing.xhtml?q=${q}` },
 ]; };
 // JSON-LD : « < » échappé, un nom de produit ne peut pas fermer la balise script.
+export const set = (u: string) => u.includes("/500x500/") ? `${u.replace("/500x500/", "/300x300/")} 300w, ${u} 500w` : undefined;
 export const ldJson = (x: unknown) => JSON.stringify(x).replace(/</g, "\\u003c");

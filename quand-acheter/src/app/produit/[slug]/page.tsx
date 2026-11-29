@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "../../chart.css";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import Share from "@/components/Share";
 import Follow from "@/components/Follow";
 import ProductCard from "@/components/ProductCard";
 import { SITE_URL } from "../../../../config/site.mjs";
@@ -80,6 +81,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       <section aria-labelledby="fiche"><h2 id="fiche">Fiche produit</h2><table className="pp-facts"><tbody>{facts.map(([k, x]) => <tr key={k}><th scope="row">{k}</th><td>{k === "Catégorie" ? <Link href={`/meilleur-moment-pour-acheter/${c.slug}`}>{x}</Link> : x}</td></tr>)}</tbody></table></section>
       <section className="pp-faq" aria-labelledby="faq"><h2 id="faq">Questions fréquentes</h2>{faq.map((f) => <details key={f.q} open><summary>{f.q}</summary><p>{f.a}</p></details>)}</section>
     </div>
+    <div className="buybar"><div><b>{stale(p) ? "n. c." : eur(v.current)}</b><small>{aff ? "Lien affilié" : latest.s ? "En stock" : "Indisponible"}</small></div><a className="pp-buy" href={href} rel="sponsored nofollow noopener" target="_blank">{latest.s ? "Voir" : "Vérifier"} chez {m.name} <span aria-hidden="true">↗</span></a><Share title={p.name} /></div>
     {near.length > 0 && <section className="pp-sec" aria-labelledby="proches"><h2 id="proches">Dans le même budget</h2><div className="products">{near.map((x) => <ProductCard key={x.id} p={x} />)}</div></section>}
     {(before || after) && <nav className="pp-next" aria-label={`Autres produits : ${c.name}`}>{before ? <Link href={`/produit/${before.slug}`} rel="prev"><small>← Précédent</small>{before.name}</Link> : <span />}{after && <Link href={`/produit/${after.slug}`} rel="next"><small>Suivant →</small>{after.name}</Link>}</nav>}
   </>);

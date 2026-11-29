@@ -9,6 +9,6 @@ export default function Follow({ slug, name, price }: { slug: string; name: stri
   const submit = (e: React.FormEvent) => { e.preventDefault(); const target = Number(t.replace(",", "."));
     if (!(target > 0)) { setMsg("Indiquez un prix supérieur à 0 €."); return; }
     const ok = save([...read().filter((x) => x.slug !== slug), { slug, name, target, from: price }]); setOn(ok); setMsg(ok ? "Prix suivi sur cet appareil." : "Votre navigateur bloque l’enregistrement."); };
-  return (<form className="follow" onSubmit={submit}><label htmlFor="cible">Mon prix cible</label><div><input id="cible" inputMode="decimal" value={t} onChange={(e) => setT(e.target.value)} /><span>€</span><button type="submit">{on ? "Modifier" : "Suivre"}</button></div>
+  return (<form className="follow" onSubmit={submit}><label htmlFor="cible">Mon prix cible</label><div><input id="cible" inputMode="decimal" enterKeyHint="done" value={t} onChange={(e) => setT(e.target.value)} /><span>€</span><button type="submit">{on ? "Modifier" : "Suivre"}</button></div>
     <p aria-live="polite">{msg} {on && <a href="/suivi/">Voir mes suivis</a>}</p></form>);
 }

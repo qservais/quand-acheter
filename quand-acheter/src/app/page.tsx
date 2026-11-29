@@ -5,7 +5,7 @@ import "./hero.css";
 import Search from "@/components/Search";
 import { live, inStock, navCategories, withVerdict, eur, MONTHS, byCategory } from "@/lib/data";
 import { GUIDES } from "@/lib/guides";
-import { quote } from "@/lib/market";
+import { quote, set } from "@/lib/market";
 
 export const metadata = { alternates: { canonical: "/" } };
 // Une seule couleur par modèle dans les carrousels.
@@ -38,7 +38,7 @@ export default function Home() {
       <div className="tab-head"><h2>Les prix du moment</h2><div>{tabs.map((t) => <label key={t.id} htmlFor={`t-${t.id}`}>{t.name}</label>)}</div></div>
       <div className="panels">{tabs.map((t) => <div key={t.id} className="row" tabIndex={0} role="group" aria-label={t.name}>{t.items.map((p) => <ProductCard key={p.id} p={p} />)}</div>)}</div>
     </section>
-    <nav className="tiles full" aria-label="Catégories">{cats.map((c) => { const f = of(c.slug).find((p) => p.slug !== star?.slug); return <a key={c.slug} href={`/meilleur-moment-pour-acheter/${c.slug}/`}>{f?.image && <img src={f.image} alt="" width={500} height={500} loading="lazy" />}<span>{c.name}</span></a>; })}</nav>
+    <nav className="tiles full" aria-label="Catégories">{cats.map((c) => { const f = of(c.slug).find((p) => p.slug !== star?.slug); return <a key={c.slug} href={`/meilleur-moment-pour-acheter/${c.slug}/`}>{f?.image && <img src={f.image} srcSet={set(f.image)} sizes="(max-width:760px) 34vw, 26vw" alt="" width={500} height={500} loading="lazy" />}<span>{c.name}</span></a>; })}</nav>
     <section><h2>Faut-il acheter en {MONTHS[m - 1]} ?</h2>
       <div className="season-wrap"><table className="season"><caption className="sr">Mois favorables par catégorie</caption>
         <thead><tr><th scope="col"><span className="sr">Catégorie</span></th>{MONTHS.map((n, i) => <th key={n} scope="col" className={i + 1 === m ? "now" : ""}><abbr title={n}>{n[0].toUpperCase()}</abbr></th>)}<th scope="col" className="say"><span className="sr">Conseil</span></th></tr></thead>

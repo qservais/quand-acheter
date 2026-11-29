@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "QuandAcheter – acheter maintenant ou attendre ?",
+  "version": "1.0.0",
+  "description": "Affiche l'historique du prix et le verdict QuandAcheter directement sur les pages produits.",
+  "permissions": ["storage"],
+  "host_permissions": ["https://quandacheter.com/*"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [{ "matches": ["https://www.coolblue.be/*", "https://www.mediamarkt.be/*", "https://www.bol.com/*", "https://www.amazon.fr/*", "https://www.vandenborre.be/*", "https://www.krefel.be/*"], "js": ["content.js"] }]
+}

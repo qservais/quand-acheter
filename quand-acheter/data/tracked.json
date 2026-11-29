@@ -1,0 +1,30 @@
+{
+ "coolblue": {
+  "consoles": [
+   "https://www.coolblue.be/fr/produit/838252/nintendo-switch-rouge-bleu.html",
+   "https://www.coolblue.be/fr/produit/882297/nintendo-switch-lite-bleu.html",
+   "https://www.coolblue.be/fr/produit/886497/nintendo-switch-oled-blanc.html",
+   "https://www.coolblue.be/fr/produit/886498/nintendo-switch-oled-bleu-rouge.html"
+  ],
+  "ordinateurs-portables": [],
+  "ecouteurs-casques": [
+   "https://www.coolblue.be/fr/produit/941274/sony-playstation-pulse-explore-ecouteurs-gamer.html",
+   "https://www.coolblue.be/fr/produit/944593/trust-fayzo-gxt491-casque-sans-fil-pc-playstation-noir.html",
+   "https://www.coolblue.be/fr/produit/944594/trust-fayzo-gxt491-casque-sans-fil-pc-playstation-blanc.html",
+   "https://www.coolblue.be/fr/produit/930335/sony-wf-1000xm5-noir.html"
+  ],
+  "smartphones": [
+   "https://www.coolblue.be/fr/produit/935188/apple-iphone-15-128-go-noir.html",
+   "https://www.coolblue.be/fr/produit/935195/apple-iphone-15-256-go-rose.html",
+   "https://www.coolblue.be/fr/produit/952114/apple-iphone-16-128-go-noir.html",
+   "https://www.coolblue.be/fr/produit/952116/apple-iphone-16-128-go-vert.html"
+  ],
+  "televiseurs": [
+   "https://www.coolblue.be/fr/produit/852079/nvidia-shield-tv-pro.html",
+   "https://www.coolblue.be/fr/produit/987682/apple-tv-4k-2026-128-go.html"
+  ],
+  "aspirateurs-robots": [
+   "https://www.coolblue.be/fr/produit/977526/roborock-h60-hub.html"
+  ]
+ }
+}

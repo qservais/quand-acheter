@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const p0 = product((await params).slug); if (!p0) notFound();
   const p = withVerdict(p0), v = p.v, c = category(p.category)!, m = merchant(p.merchant);
-  const month = new Date().getMonth() + 1, high = Math.max(...p.history.map((h) => h.p));
+  const own = p.history.filter((h) => !h.a), month = new Date().getMonth() + 1, high = Math.max(...own.map((h) => h.p));
   const faq = [
     { q: `Est-ce le bon moment pour acheter ${p.name} ?`, a: `${v.label}. ${v.reason}` },
     { q: `Quel est le prix le plus bas de ${p.name} ?`, a: `Le plus bas prix relevé chez ${m.name} est ${eur(v.minAll)} (suivi depuis ${v.days} jours).` },
@@ -51,7 +51,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         {v.days >= 14 && high > v.minAll && <div className="gauge"><div><i style={{ left: `${((v.current - v.minAll) / (high - v.minAll)) * 100}%` }} /></div><span>Plus bas {eur(v.minAll)}</span><span>Plus haut {eur(high)}</span></div>}
         <h2 className="where">Où l’acheter</h2>
         <ul className="offers">
-          <li className="best"><span><b>{m.name}</b><small>{!p.history.at(-1)!.s ? "Indisponible au dernier relevé" : p.history.length > 1 ? `${p.history.length} relevés` : "Premier relevé"}</small></span><b>{eur(v.current)}</b><a className="btn" href={buyUrl(p)} rel="sponsored nofollow noopener" target="_blank">Voir chez {m.name}</a></li>
+          <li className="best"><span><b>{m.name}</b><small>{!p.history.at(-1)!.s ? "Indisponible au dernier relevé" : own.length > 1 ? `${own.length} relevés` : "Premier relevé"}</small></span><b>{eur(v.current)}</b><a className="btn" href={buyUrl(p)} rel="sponsored nofollow noopener" target="_blank">Voir chez {m.name}</a></li>
           {elsewhere(p.name).map((o) => <li key={o.name}><span><b>{o.name}</b><small>Prix non relevé</small></span><a href={o.url} rel="nofollow noopener" target="_blank">Comparer le prix</a></li>)}
         </ul>
       </div>

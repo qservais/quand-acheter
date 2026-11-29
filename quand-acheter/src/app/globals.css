@@ -47,3 +47,4 @@ h1.name{font-size:clamp(32px,4vw,58px);margin:0 0 22px}h2.where{margin:28px 0 8p
 details{padding:14px 0;border-bottom:1px solid var(--line)}.market details{border:0;padding-bottom:0}summary{cursor:pointer;font-weight:600}
 footer{margin-top:80px;padding-block:40px 48px;background:var(--sand);font-size:15px}
 @media (max-width:760px){.sheet{grid-template-columns:1fr}.sheet .shot{aspect-ratio:4/3}.hero .wide{display:none}.hero .tall{display:block}.line1{flex-direction:column;gap:2px}.market .axis{font-size:26px}header nav{gap:4px 16px}}
+.market .arch{fill:var(--sand);stroke:var(--ink);stroke-width:2}

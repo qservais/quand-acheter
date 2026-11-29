@@ -20,4 +20,4 @@ jobs:
           git config user.name "quandacheter-bot"
           git config user.email "actions@users.noreply.github.com"
           git add data
-          git diff --cached --quiet || (git commit -m "Relevé des prix $(date -u +%F)" && git push)
+          git diff --cached --quiet || (git commit -m "Relevé des prix $(date -u +%F)" && git pull --rebase --autostash && git push)

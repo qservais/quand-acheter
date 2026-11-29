@@ -6,7 +6,7 @@ export const CATEGORIES = [
     minPrice: 150, bestMonths: [11, 12], why: "Les packs console + jeu sont les plus avantageux autour du Black Friday et avant Noël." },
   { slug: "televiseurs", one: "une TV", max: 120, name: "Téléviseurs", match: /(qled|oled|neo-qled|mini-led|\bqe\d{2}|\boled\d{2}|\bkd-\d{2}|\bxr-\d{2}|\bkq\d{2}|\bud\d{2}|téléviseur|televiseur|\btv\b|\d{2}pu[sh]\d|\d{2}oled|samsung-.*\b\d{2}(q|qn|s|u|du)\d{2}|bravia|(samsung|lg|philips|tcl|hisense|panasonic)-.*(led|4k|8k).*-202\d|the-frame|crystal-uhd|\bk-\d{2}|(tcl|hisense)-\d{2}|(tcl|hisense).*-\d{2}[a-z]\d)/i,
     minPrice: 120, bestMonths: [1, 3, 11], why: "Les nouveaux modèles sortent au printemps : les modèles de l'année précédente baissent fortement entre novembre et mars." },
-  { slug: "smartphones", one: "un smartphone", max: 150, name: "Smartphones", match: /(iphone-\d|galaxy-s\d|galaxy-a\d|galaxy-z|pixel-\d|xiaomi-\d|redmi|oneplus|nothing-phone|smartphone)/i,
+  { slug: "smartphones", one: "un smartphone", max: 220, name: "Smartphones", match: /(iphone-\d|galaxy-s\d|galaxy-a\d|galaxy-z|pixel-\d|xiaomi-\d|redmi|oneplus|nothing-phone|smartphone)/i,
     minPrice: 120, bestMonths: [9, 11, 1], why: "La sortie du nouveau modèle (iPhone en septembre, Galaxy S en février) fait baisser la génération précédente." },
   { slug: "ordinateurs-portables", one: "un ordinateur portable", max: 110, name: "Ordinateurs portables", match: /(macbook|laptop|ordinateur-portable|chromebook|thinkpad|zenbook|vivobook|ideapad|pavilion|aspire|surface-laptop|rog-strix|rog-zephyrus|legion-\d|legion-pro)/i,
     minPrice: 250, bestMonths: [7, 8, 11], why: "Les promotions de la rentrée et le Black Friday sont les deux temps forts ; les MacBook baissent après une nouvelle génération." },
@@ -16,7 +16,7 @@ export const CATEGORIES = [
     minPrice: 40, bestMonths: [7, 11], why: "Les grandes marques font leurs plus fortes remises au Prime Day et au Black Friday." },
   { slug: "tablettes", one: "une tablette", max: 90, name: "Tablettes", match: /(ipad|galaxy-tab|tablette|xiaomi-pad|lenovo-tab)/i,
     minPrice: 120, bestMonths: [7, 8, 11], why: "La rentrée et le Black Friday concentrent les remises ; les iPad baissent après une nouvelle génération." },
-  { slug: "montres-connectees", one: "une montre connectée", max: 120, name: "Montres connectées", match: /(apple-watch|galaxy-watch|pixel-watch|garmin-(fenix|forerunner|venu|epix|instinct|vivoactive|approach|lily)|fitbit|montre-connectee)/i,
+  { slug: "montres-connectees", one: "une montre connectée", max: 190, name: "Montres connectées", match: /(apple-watch|galaxy-watch|pixel-watch|garmin-(fenix|forerunner|venu|epix|instinct|vivoactive|approach|lily)|fitbit|montre-connectee)/i,
     minPrice: 80, bestMonths: [9, 11], why: "Les générations précédentes baissent à l’automne, puis au Black Friday." },
   { slug: "ecrans", one: "un écran PC", name: "Écrans PC", match: /(ultragear|odyssey|smart-monitor|philips-\d{2}[mbe]\d|evnia|(^|-)aoc-|zenscreen|rog-swift|rog-strix-(oled-)?(xg|pg)|proart-pa|msi-(mag|mpg|pro-mp)-|legion-pro-\d{2}[a-z]|samsung-g\d-g|moniteur|ecran-pc|predator-x)/i,
     minPrice: 90, bestMonths: [8, 11], why: "Rentrée et Black Friday sont les périodes les plus promotionnelles." },
@@ -38,7 +38,9 @@ const ORDER = [...CATEGORIES].sort((a, b) => rank(a) - rank(b));
 function rank(c) { return c.slug === "ecrans" || c.slug === "consoles" ? 0 : c.slug === "televiseurs" ? 2 : 1; }
 export function categorize(text, price) {
   const t = norm(text);
-  if (EXCLUDE.test(t)) return null;
+  // Le nom d'une Apple Watch cite son bracelet : ce n'est pas un bracelet vendu seul.
+  const watch = /(^|-)apple-watch-(series|se|ultra)-/.test(t) && !/bracelet.*apple-watch-(series|se|ultra)/.test(t.split("produit-").pop());
+  if (EXCLUDE.test(watch ? t.replace(/bracelet/g, "") : t)) return null;
   const c = ORDER.find((c) => c.match.test(t));
   if (!c || (price != null && price < c.minPrice)) return null;
   return c.slug;

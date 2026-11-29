@@ -24,8 +24,20 @@ function ticks(a: number, b: number, n: number) {
   return out;
 }
 
+// Un seul prix connu : le point est placé au bout d'un mois vide, la courbe se construit au relevé suivant.
+function First({ h, merchant }: { h: Point; merchant: string }) {
+  const t = Date.parse(h.d), Y = [h.p * 1.1, h.p, h.p * 0.9];
+  return (<figure className="qc">
+    <div className="qc-head"><div><span className="qc-sub">{merchant} · {day(h.d)}</span><strong className="qc-price">{eur(h.p)}</strong><div className="qc-changes"><span>Premier relevé</span></div></div></div>
+    <div className="qc-plot qc-first" role="img" aria-label={`${merchant}, premier relevé le ${day(h.d)} : ${eur(h.p)}`}>
+      {Y.map((v, k) => <span key={k} className={`qc-y${k === 1 ? " on" : ""}`} style={{ top: `${14 + k * 34}%` }}>{short(Math.round(v))}</span>)}
+      <i className="qc-dot" /><span className="qc-now">Actuel {short(h.p)}</span>
+      <div className="qc-x">{[30, 20, 10, 0].map((d) => <span key={d}>{fmt(t - d * DAY, { day: "numeric", month: "short" })}</span>)}</div>
+    </div></figure>);
+}
+
 export default function PriceChart(props: { history: Point[]; merchant: string }) {
-  return props.history.length < 2 ? null : <Chart {...props} />;
+  return props.history.length < 2 ? <First h={props.history[0]} merchant={props.merchant} /> : <Chart {...props} />;
 }
 
 function Chart({ history, merchant }: { history: Point[]; merchant: string }) {
@@ -49,7 +61,7 @@ function Chart({ history, merchant }: { history: Point[]; merchant: string }) {
     const carry = start > 0 && !history[start].a && !history[start - 1].a ? [history[start - 1].p] : [];
     const v = [...history.slice(start).map((h) => h.p), ...carry], a = Math.min(...v), b = Math.max(...v), pad = (b - a) * 0.16 || b * 0.04;
     const x0 = range === ALL ? ts[0] : Math.max(ts[0], last - range * DAY);
-    return [x0, last === x0 ? last + DAY : last, a - pad, b + pad];
+    return [x0, last === x0 ? last + DAY : last, a - pad * 2.1, b + pad];
   }, [history, ts, range, start, last]);
 
   // Transition entre deux périodes : on interpole les bornes des axes.
@@ -84,6 +96,9 @@ function Chart({ history, merchant }: { history: Point[]; merchant: string }) {
 
   const all = history.map((h) => h.p), min = Math.min(...all), third = min + (Math.max(...all) - min) / 3;
   const bandTop = Math.max(P.t, Y(third)), bandH = B - bandTop, band = n > 3 && third > min && bandH > 0;
+  // Le moins cher de la période affichée (le plus récent à égalité).
+  const best = hi > lo ? start + view.findLastIndex((h) => h.p === lo) : -1, bx = best < 0 ? 0 : X(ts[best]), by = best < 0 ? 0 : Y(lo);
+  const bl = best < 0 ? "" : `${short(lo)}, ${day(history[best].d)}`, bw = bl.length * 6.9 + 22, bxl = Math.max(2, Math.min(Math.max(bx - bw / 2, P.l + 4), R - bw - 4));
   const now = history[n - 1], mark = (k: string, v: number) => ({ k, v, y: Y(v), ly: Y(v) });
   const marks = hi === lo ? [mark("Prix", hi)] : [mark("Haut", hi), mark("Moy.", avg), mark("Bas", lo), ...(w >= 520 && now.p !== hi && now.p !== lo ? [mark("Actuel", now.p)] : [])];
   marks.sort((a, b) => a.y - b.y);
@@ -112,7 +127,8 @@ function Chart({ history, merchant }: { history: Point[]; merchant: string }) {
     <div className="qc-head">
       <div><span className="qc-sub">{merchant} · {day(now.d)}</span><strong className="qc-price">{eur(now.p)}</strong>
         <div className="qc-changes"><Change from={prev.p} to={now.p} label={`depuis le ${day(prev.d)}${prev.a ? " (ancien prix)" : ""}`} />
-          {view.length > 2 && <Change from={view[0].p} to={now.p} label={`sur la période, depuis le ${day(view[0].d)}`} />}</div></div>
+          {view.length > 2 && <Change from={view[0].p} to={now.p} label={`sur la période, depuis le ${day(view[0].d)}`} />}</div>
+        {best >= 0 && <p className="qc-best">{now.p === lo ? <><b>Prix le plus bas</b> de la période, chez {merchant}</> : <>Le moins cher : <b>{eur(lo)}</b> chez {merchant}, le {day(history[best].d)}</>}</p>}</div>
       {usable.length > 1 && <div className="qc-ranges" role="group" aria-label="Période">{usable.map(([l, d]) =>
         <button key={l} type="button" aria-pressed={range === d} onClick={() => { setRange(d); setAt(null); }}>{l}</button>)}</div>}
     </div>
@@ -130,6 +146,7 @@ function Chart({ history, merchant }: { history: Point[]; merchant: string }) {
           <path d={area} fill="url(#qc-fill)" /><path className="qc-dash" d={dash.join("")} /><path className="qc-line" d={solid.join("")} />
           {history.map((h, k) => (h.a || n < 40 || k === n - 1) && <circle key={k} className={h.a ? "qc-arch" : "qc-own"} cx={X(ts[k])} cy={Y(h.p)} r={h.a ? 4.5 : 5} />)}
         </g></g>
+        {best >= 0 && <g className="qc-low"><line x1={bx} x2={bx} y1={by} y2={B} /><circle cx={bx} cy={by} r={8} /><rect x={bxl} y={by + 13} width={bw} height={25} rx={12.5} /><text x={bxl + bw / 2} y={by + 30} textAnchor="middle">{bl}</text></g>}
         {marks.map((m) => <g key={m.k}>{m.k === "Moy." && <line className="qc-avg" x1={P.l} x2={R} y1={m.y} y2={m.y} />}
           <path className="qc-lead" d={`M${R + 4},${m.y}L${R + 14},${m.ly}`} /><text className={m.k === "Moy." ? "" : "qc-strong"} x={R + 18} y={m.ly + 5}>{m.k} {short(m.v)}</text></g>)}
         {at !== null && <><line className="qc-cross" x1={sx} x2={sx} y1={P.t} y2={B} /><line className="qc-cross" x1={P.l} x2={R} y1={sy} y2={sy} /><circle className={`qc-focus${sel.a ? " a" : ""}`} cx={sx} cy={sy} r={7} /></>}
@@ -141,6 +158,7 @@ function Chart({ history, merchant }: { history: Point[]; merchant: string }) {
     </div>
     <ul className="qc-legend">
       {history.some((h) => !h.a) && <li><i className="own" />Prix relevé</li>}{history.some((h) => h.a) && <li><i className="arch" />Ancien prix</li>}
+      {best >= 0 && <li><i className="low" />Le moins cher</li>}
       {band && <li><i className="band" />Zone bon prix : jusqu’à {short(third)}</li>}
     </ul>
     <figcaption className="sr">{merchant}, du {day(view[0].d)} au {day(now.d)} : {view.length} prix, entre {eur(lo)} et {eur(hi)}, moyenne {eur(avg)}. Prix actuel {eur(now.p)}.</figcaption>

@@ -23,7 +23,7 @@ export default function Home() {
     <section className="hero full">
       {star?.image && <a className="star" href={`/produit/${star.slug}/`}><img src={star.image} alt="" width={500} height={500} fetchPriority="high" /><span><span>{star.name}</span><b>{eur(star.v.current)}</b></span></a>}
       <h1><span className="sr">J’achète ou j’attends ? Prix high-tech en Belgique</span>
-        {["J’ACHÈTE", "J’ATTENDS ?"].map((l, n) => <span key={l} className="big" aria-hidden="true">{[...l].map((x, i) => <Fragment key={i}>{x === " " ? "\u00a0" : <span style={{ "--i": n * 6 + i } as React.CSSProperties}>{x}</span>}</Fragment>)}</span>)}
+        {["J’ACHÈTE", "OU J’ATTENDS ?"].map((l, n) => <span key={l} className="big" aria-hidden="true">{[...l].map((x, i) => <Fragment key={i}>{x === " " ? "\u00a0" : <span style={{ "--i": n * 6 + i } as React.CSSProperties}>{x}</span>}</Fragment>)}</span>)}
       </h1>
       <Search items={ps.map((p) => ({ slug: p.slug, name: p.name, price: eur(p.v.current) }))} />
     </section>

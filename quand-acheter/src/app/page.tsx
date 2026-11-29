@@ -4,6 +4,7 @@ import Hero from "@/components/Hero";
 import "./hero.css";
 import Search from "@/components/Search";
 import { live, inStock, navCategories, withVerdict, eur, MONTHS, byCategory } from "@/lib/data";
+import { families } from "@/lib/families";
 import { FEATURED, GUIDES } from "@/lib/guides";
 import { quote, set } from "@/lib/market";
 
@@ -48,6 +49,7 @@ export default function Home() {
         <span className="bt"><b>{c.name}</b><small>{n} produits</small></span>
         {f?.image && <img src={f.image} srcSet={set(f.image)} sizes="(max-width:760px) 40vw, 22vw" alt="" width={500} height={500} loading="lazy" decoding="async" />}
         <span className="bp">dès {eur(min)}</span></a>)}</nav></section>
+    <section className="cats"><h2>Quand acheter quoi ?</h2><div className="chips">{families.slice(0, 22).map((x) => <a key={x.slug} href={`/quand-acheter/${x.slug}/`}>{x.name}</a>)}<a href="/quand-acheter/">Tout voir</a></div></section>
     <section><h2>Faut-il acheter en {MONTHS[m - 1]} ?</h2>
       <div className="season-wrap"><table className="season"><caption className="sr">Mois favorables par catégorie</caption>
         <thead><tr><th scope="col"><span className="sr">Catégorie</span></th>{MONTHS.map((n, i) => <th key={n} scope="col" className={i + 1 === m ? "now" : ""}><abbr title={n}>{n[0].toUpperCase()}</abbr></th>)}<th scope="col" className="say"><span className="sr">Conseil</span></th></tr></thead>

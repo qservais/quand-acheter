@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "../../chart.css";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { families } from "@/lib/families";
 import Share from "@/components/Share";
 import ProductCard from "@/components/ProductCard";
 import { SITE_URL } from "../../../../config/site.mjs";
@@ -30,10 +31,11 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const all = p.history.map((h) => h.p), lo = Math.min(...all), hi = Math.max(...all), first = p.history[0];
   const date = (d: string) => new Date(d).toLocaleDateString("fr-BE", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
   const low = p.history.findLast((h) => h.p === lo)!, high = p.history.findLast((h) => h.p === hi)!;
+  const fam = families.filter((x) => x.cat === p.category && x.match.test(p.name)).at(-1);
   const faq = [
     { q: `Est-ce le bon moment pour acheter ${p.name} ?`, a: `${v.label}. ${v.reason}` },
     { q: `Quel est le prix le plus bas de ${p.name} ?`, a: `Le plus bas prix connu chez ${m.name} est ${eur(lo)}, le ${date(low.d)}${low.a ? " (ancien prix)" : ""}.` },
-    { q: `Quand acheter des ${c.name.toLowerCase()} ?`, a: `En général : ${c.bestMonths.map((x) => MONTHS[x - 1]).join(", ")}. ${c.why}` },
+    { q: `Quand acheter ${fam?.one ?? c.one} ?`, a: `En général : ${c.bestMonths.map((x) => MONTHS[x - 1]).join(", ")}. ${fam?.answer ?? c.why}` },
   ];
   const near = byCategory(p.category).filter((x) => x.id !== p.id).map(withVerdict).sort((a, b) => Math.abs(a.v.current - v.current) - Math.abs(b.v.current - v.current)).slice(0, 4);
   const list = byCategory(p.category), pos = list.findIndex((x) => x.id === p.id), before = list[pos - 1], after = list[pos + 1];
@@ -79,6 +81,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       <section className="pp-faq" aria-labelledby="faq"><h2 id="faq">Questions fréquentes</h2>{faq.map((f, i) => <details key={f.q} className="acc" open={i === 0}><summary>{f.q}</summary><p>{f.a}</p></details>)}</section>
     </div>
     <div className="buybar"><div><b>{stale(p) ? "n. c." : eur(v.current)}</b><small>{latest.s ? "En stock" : "Indisponible"}</small></div><a className="pp-buy" href={href} rel="sponsored nofollow noopener" target="_blank">{latest.s ? "Voir" : "Vérifier"} chez {m.name} <span aria-hidden="true">↗</span></a><Share title={p.name} /></div>
+    {fam && <p className="pp-fam"><a href={`/quand-acheter/${fam.slug}/`}>Quand acheter {fam.one} ?</a></p>}
     {near.length > 0 && <section className="pp-sec" aria-labelledby="proches"><h2 id="proches">Dans le même budget</h2><div className="products">{near.map((x) => <ProductCard key={x.id} p={x} />)}</div></section>}
     {(before || after) && <nav className="pp-next" aria-label={`Autres produits : ${c.name}`}>{[[before, "Produit précédent", "prev"], [after, "Produit suivant", "next"]].map((x) => { const [q, l, r] = x as [typeof before, string, string]; return q && <Link key={r} href={`/produit/${q.slug}`} rel={r}>{q.image && <img src={q.image} srcSet={set(q.image)} sizes="84px" alt="" width={84} height={84} loading="lazy" />}<span><small>{l}</small>{q.name}</span></Link>; })}</nav>}
   </>);

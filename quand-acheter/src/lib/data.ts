@@ -9,7 +9,7 @@ export type Product = {
   id: string; slug: string; merchant: string; url: string; category: string; name: string;
   brand: string | null; image: string | null; gtin: string | null; firstSeen: string; lastSeen: string; history: Point[];
 };
-export type Category = { slug: string; name: string; bestMonths: number[]; why: string; minPrice: number };
+export type Category = { slug: string; name: string; one: string; bestMonths: number[]; why: string; minPrice: number };
 
 const DIR = path.join(process.cwd(), "data", "products");
 let cache: Product[] | null = null;

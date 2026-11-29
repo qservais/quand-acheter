@@ -1,8 +1,10 @@
 import { CONTACT_EMAIL, SITE_NAME } from "../../../config/site.mjs";
-export const metadata = { title: "Contact", alternates: { canonical: "/contact/" } };
+import Doc from "@/components/Doc";
+export const metadata = { title: "Contact", description: `Écrire à ${SITE_NAME} : erreur de prix, question ou flux produit.`, alternates: { canonical: "/contact/" } };
 export default function Page() {
-  return (<><h1>Contact</h1>
-    <p>{SITE_NAME} est un site indépendant édité à titre personnel en Belgique.</p>
-    <p>Une question, une erreur de prix, une demande de retrait d’un marchand ou une proposition de flux produit ?
-      Écrivez à <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p></>);
+  return (<Doc title="Contact" note={`${SITE_NAME} est un site indépendant édité à titre personnel en Belgique.`}>
+    <a className="mail" href={`mailto:${CONTACT_EMAIL}`}><small>Écrire un e-mail</small><b>{CONTACT_EMAIL}</b></a>
+    <section><h2>Erreur de prix</h2><p>Indiquez le lien de la fiche et le prix que vous voyez chez le marchand.</p></section>
+    <section><h2>Marchands</h2><p>Pour retirer vos produits ou proposer un flux, écrivez à la même adresse.</p></section>
+  </Doc>);
 }

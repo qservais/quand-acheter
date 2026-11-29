@@ -8,6 +8,7 @@ import { live, inStock, navCategories, withVerdict, eur, MONTHS, byCategory } fr
 import { split } from "@/lib/title";
 import Gaps from "@/components/Gaps";
 import { gapList, gaps, kind } from "@/lib/collections";
+import { cyberMonday, nextSales } from "@/lib/events";
 import { duels } from "@/lib/versus";
 import { deals } from "@/lib/deals";
 import { families } from "@/lib/families";
@@ -31,6 +32,9 @@ export default function Home() {
   const picks = [...photo.filter((p) => drop(p) < -0.05).sort((x, y) => drop(x) - drop(y)), ...photo.filter((p) => WANTED.test(p.name)).sort((x, y) => y.v.current - x.v.current), ...photo];
   const chosen = navCategories.map((c) => picks.find((p) => p.category === c.slug)).filter((p) => !!p).slice(0, 9).sort((x, y) => drop(x) - drop(y));
   const scenes = chosen.map((p) => ({ slug: p.slug, name: p.name, base: split(p.name).base, specs: split(p.name).specs.join(", "), image: p.image!, tone: p.v.tone, category: navCategories.find((c) => c.slug === p.category)!.name, points: p.history.map(({ d, p: x }) => ({ d, p: x })) }));
+  // Le rendez-vous du moment, seulement quand il approche.
+  const near = (d: string, before: number, after: number) => { const x = (Date.parse(d) - Date.now()) / 864e5; return x <= before && x >= -after; }, y = new Date().getUTCFullYear(), sale = nextSales();
+  const soon = near(cyberMonday(y), 6, 1.2) ? { href: "/cyber-monday/", name: `Cyber Monday ${y}` } : near(sale.from, 21, 28) ? { href: "/soldes/", name: sale.name } : new Date().getUTCMonth() === 11 && new Date().getUTCDate() < 25 ? { href: "/idees-cadeaux/", name: "Idées cadeaux" } : null;
   const gapTop = gapList(5);
   const star = scenes[0];
   // Grille des catégories : un visuel simple (pas de lot), deux cases larges si besoin pour finir les rangées de quatre.
@@ -50,7 +54,7 @@ export default function Home() {
       {tabs.map((t, i) => <input key={t.id} className="sr" type="radio" name="rayon" id={`t-${t.id}`} defaultChecked={i === 0} />)}
       <div className="tab-head"><h2>Les prix du moment</h2><div tabIndex={0} role="group" aria-label="Choisir une catégorie">{tabs.map((t) => <label key={t.id} htmlFor={`t-${t.id}`}>{t.name}</label>)}</div></div>
       <div className="panels">{tabs.map((t) => <div key={t.id} className="row" tabIndex={0} role="group" aria-label={t.name}>{t.items.map((p) => <ProductCard key={p.id} p={p} />)}</div>)}</div>
-      <p className="all pad"><a className="btn" href="/baisses/">Les {deals.length} vraies baisses</a></p>
+      <p className="all pad"><a className="btn" href="/baisses/">Les {deals.length} vraies baisses</a>{soon && <a className="btn ghost" href={soon.href}>{soon.name}</a>}</p>
     </section>
     {gapTop.length > 3 && <section><h2>Même produit, moins cher ailleurs</h2><Gaps list={gapTop} /><p className="all"><a className="btn" href="/moins-cher/">Les {gaps().length} écarts du jour</a></p></section>}
     <section className="cats" aria-labelledby="rayons"><h2 id="rayons">Toutes les catégories</h2>

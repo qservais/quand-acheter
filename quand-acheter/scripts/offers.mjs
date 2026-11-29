@@ -35,6 +35,7 @@ export function product(html) {
 async function main() {
   const P = []; for (const f of await fs.readdir(path.join(DATA, "products"))) { const r = await json(path.join(DATA, "products", f)); if (r?.history?.length) P.push({ id: r.id, name: r.name.replace(/\s+/g, " "), brand: (r.brand || "").toLowerCase(), price: r.history.at(-1).p }); }
   const file = path.join(DATA, "offers.json"), db = await json(file, { seen: {}, map: {}, offers: {} });
+  for (const k of Object.keys(db.map)) if (!SELLERS.some((s) => s.id === k)) { delete db.map[k]; delete db.seen[k]; for (const o of Object.values(db.offers)) delete o[k]; }
   // Index par marque pour éviter de comparer chaque adresse à chaque produit.
   const by = {}; for (const p of P) for (const k of new Set([toks(p.name)[0], toks(p.brand)[0]].filter(Boolean))) (by[k] ||= []).push(p);
   for (const s of SELLERS) {

@@ -1,13 +1,15 @@
 "use client";
 import { useMemo, useState } from "react";
 import { query, score, search, words } from "@/lib/search";
-export type Item = { slug: string; name: string; price: string; cat: string; stock: boolean };
+export type Item = { slug: string; name: string; price: string; cat: string; stock: boolean; img: string; via: string };
 export type Page = { href: string; label: string; keys: string };
-let load: Promise<{ items: Item[]; pages: Page[] }> | null = null;
-const NONE = { items: [] as Item[], pages: [] as Page[] };
+export type Db = { items: Item[]; pages: Page[] };
+let load: Promise<Db> | null = null;
+export const index = () => (load ??= fetch("/api/recherche.json").then((r) => r.json() as Promise<Db>).catch((e) => { load = null; throw e; }));
+const NONE: Db = { items: [], pages: [] };
 export default function Search() {
-  const [q, setQ] = useState(""), [db, setDb] = useState<typeof NONE | null>(null), on = !!db, { items, pages } = db ?? NONE;
-  const start = () => { if (db) return; load ??= fetch("/api/recherche.json").then((r) => r.json()); load.then(setDb, () => { load = null; }); };
+  const [q, setQ] = useState(""), [db, setDb] = useState<Db | null>(null), on = !!db, { items, pages } = db ?? NONE;
+  const start = () => { if (db) return; index().then(setDb, () => {}); };
   // L'index n'est construit qu'au premier usage.
   const idx = useMemo(() => on ? { it: new Map(items.map((i) => [i.slug, words(`${i.name} ${i.cat}`)])), pg: new Map(pages.map((p) => [p.href, words(p.keys)])) } : null, [on, items, pages]);
   const w = query(q), { list, exact } = idx && w.length ? search(q, items, (i) => idx.it.get(i.slug)!, (i) => i.stock ? 3 : 0) : { list: [], exact: true };

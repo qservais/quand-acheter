@@ -3,7 +3,7 @@ import ProductCard from "@/components/ProductCard";
 import { allProducts, withVerdict } from "@/lib/data";
 const y = new Date().getFullYear();
 export const metadata: Metadata = { title: `Black Friday ${y} : vraies et fausses promos`,
-  description: `Les promos du Black Friday ${y} sont-elles vraiment intéressantes ? Nous comparons chaque prix à son historique réel.`, alternates: { canonical: "/black-friday" } };
+  description: `Les promos du Black Friday ${y} sont-elles vraiment intéressantes ? Nous comparons chaque prix à son historique réel.`, alternates: { canonical: "/black-friday/" } };
 export default function Page() {
   const ps = allProducts().map(withVerdict);
   const fake = ps.filter((p) => p.v.fakePromo), real = ps.filter((p) => p.v.tone === "good");

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Gloock, Hanken_Grotesk } from "next/font/google";
-import Logo from "@/components/Logo";
+import Logo, { Wordmark } from "@/components/Logo";
+import { GUIDES } from "@/lib/guides";
 import Ticker from "@/components/Ticker";
 import "./globals.css";
 import { SITE_NAME, SITE_URL } from "../../config/site.mjs";
@@ -14,6 +15,8 @@ const body = Hanken_Grotesk({ subsets: ["latin"], variable: "--body" });
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: `${SITE_NAME} – Le bon moment pour acheter`, template: `%s | ${SITE_NAME}` },
+  openGraph: { type: "website", locale: "fr_BE", siteName: SITE_NAME },
+  twitter: { card: "summary_large_image" },
   description: "Historique des prix et verdict « acheter maintenant ou attendre » pour les produits high-tech en Belgique.",
 };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -21,17 +24,26 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="fr-BE" className={`${display.variable} ${body.variable}`}>
       <body>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@graph": [
+          { "@type": "Organization", "@id": `${SITE_URL}/#org`, name: SITE_NAME, url: `${SITE_URL}/`, logo: `${SITE_URL}/logo.svg` },
+          { "@type": "WebSite", "@id": `${SITE_URL}/#site`, name: SITE_NAME, url: `${SITE_URL}/`, inLanguage: "fr-BE", publisher: { "@id": `${SITE_URL}/#org` } }] }) }} />
         <Ticker items={quotes} />
+        <a className="skip" href="#contenu">Aller au contenu</a>
         <header>
-          <Link href="/" aria-label={`${SITE_NAME}, accueil`}><Logo /></Link>
-          <nav>
-            {categories.slice(0, 4).map((c) => <Link key={c.slug} href={`/meilleur-moment-pour-acheter/${c.slug}`}>{c.name}</Link>)}
-            <Link href="/black-friday">Black Friday</Link><Link href="/calendrier">Calendrier</Link>
-          </nav>
+          <nav aria-label="Catégories">{categories.slice(0, 4).map((c) => <Link key={c.slug} href={`/meilleur-moment-pour-acheter/${c.slug}`}>{c.name}</Link>)}</nav>
+          <Link href="/" aria-label={`${SITE_NAME}, accueil`} className="brand"><Logo /></Link>
+          <nav aria-label="Outils" className="tools"><Link href="/produits">Produits</Link><Link href="/guides">Guides</Link><Link href="/black-friday">Black Friday</Link><Link href="/suivi">Mes suivis</Link></nav>
         </header>
-        <main>{children}</main>
+        <main id="contenu">{children}</main>
         <footer>
-          Certains liens sont affiliés et nous rapportent une commission. <Link href="/robot">Robot</Link> · <Link href="/confidentialite">Confidentialité</Link> · <Link href="/contact">Contact</Link>
+          <div className="foot">
+            <div><p className="foot-title">Acheter au bon moment</p><Link className="btn" href="/suivi">Mes prix suivis</Link></div>
+            <nav aria-label="Catégories, pied de page"><p>Catégories</p>{categories.map((c) => <Link key={c.slug} href={`/meilleur-moment-pour-acheter/${c.slug}`}>{c.name}</Link>)}</nav>
+            <nav aria-label="Guides, pied de page"><p>Guides</p><Link href="/calendrier">Calendrier des achats</Link><Link href="/black-friday">Black Friday</Link>{GUIDES.map((g) => <Link key={g.slug} href={`/guides/${g.slug}`}>{g.short}</Link>)}</nav>
+            <nav aria-label="Informations"><p>Infos</p><Link href="/produits">Tous les produits</Link><Link href="/contact">Contact</Link><Link href="/confidentialite">Confidentialité</Link><Link href="/robot">Robot</Link></nav>
+          </div>
+          <Wordmark className="foot-mark" />
+          <p className="legal">Certains liens sont affiliés et nous rapportent une commission.</p>
         </footer>
       </body>
     </html>

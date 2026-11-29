@@ -1,5 +1,5 @@
 import { CONTACT_EMAIL, SITE_NAME } from "../../../config/site.mjs";
-export const metadata = { title: "Contact" };
+export const metadata = { title: "Contact", alternates: { canonical: "/contact/" } };
 export default function Page() {
   return (<><h1>Contact</h1>
     <p>{SITE_NAME} est un site indépendant édité à titre personnel en Belgique.</p>

@@ -28,7 +28,13 @@ async function get(url) {
 }
 
 async function robots(origin) {
-  const txt = (await get(origin + "/robots.txt")) || "";
+  let txt = "";
+  try {
+    const r = await fetch(origin + "/robots.txt", { headers: { "User-Agent": UA } });
+    // Sans robots.txt lisible (403, 5xx…), on ne relève rien. Un 404 signifie « pas de règles ».
+    if (r.ok) txt = await r.text(); else if (r.status !== 404) { console.log(`[robots] ${origin} : HTTP ${r.status}, marchand ignoré.`); return null; }
+  } catch { console.log(`[robots] ${origin} injoignable, marchand ignoré.`); return null; }
+  if (/<html/i.test(txt)) { console.log(`[robots] ${origin} : réponse invalide, marchand ignoré.`); return null; }
   const rules = []; let applies = false;
   for (const line of txt.split("\n")) {
     const [k, ...v] = line.split(":"); const val = v.join(":").trim();
@@ -96,6 +102,7 @@ async function main() {
   for (const m of MERCHANTS.filter((m) => !m.disabled)) {
     const origin = m.origin;
     const allowed = await robots(origin);
+    if (!allowed) continue;
     const t = (tracked[m.id] ||= {});
     const need = Object.fromEntries(CATEGORIES.map((c) => [c.slug, PER_CATEGORY - (t[c.slug]?.length || 0)]));
     if (Object.values(need).some((n) => n > 0)) {
@@ -104,8 +111,10 @@ async function main() {
       console.log(`[${m.id}] découverte :`, Object.fromEntries(Object.entries(t).map(([k, v]) => [k, v.length])));
     }
 
-    for (const [cat, urls] of Object.entries(t)) {
-      for (const url of urls) {
+    // Les catégories changent d'ordre chaque jour : si le temps manque, ce ne sont pas toujours les mêmes qui attendent.
+    const entries = Object.entries(t), k = entries.length ? Math.floor(Date.now() / 864e5) % entries.length : 0;
+    for (const [cat, urls] of [...entries.slice(k), ...entries.slice(0, k)]) {
+      for (const url of [...urls]) {
         if ((Date.now() - started) / 60000 > MAX_MINUTES) { console.log("Temps max atteint, reprise demain."); break; }
         const id = `${m.id}-${(url.match(/\/(\d{4,})\b/) || [, slugify(url)])[1]}`;
         const file = path.join(DATA, "products", `${id}.json`);
@@ -119,6 +128,10 @@ async function main() {
         if (!realCat) { rejected.add(url); t[cat] = t[cat].filter((u) => u !== url); await fs.rm(file, { force: true }); continue; } // accessoire : on arrête de suivre
         const out = rec || { id, slug: `${slugify(p.name)}-${id.split("-").pop()}`, merchant: m.id, url, category: cat, firstSeen: today, history: [] };
         Object.assign(out, { name: p.name, brand: p.brand, image: p.image, gtin: p.gtin || out.gtin || null, mpn: p.mpn, category: realCat, lastSeen: today });
+        // Prix douteux : un écart de plus de 40 % doit être confirmé au relevé suivant.
+        const prev = out.history.filter((h) => !h.a).at(-1)?.p;
+        if (prev && Math.abs(p.price - prev) / prev > 0.4 && out.doubt !== p.price) { out.doubt = p.price; await fs.writeFile(file, JSON.stringify(out)); console.log(`[doute] ${p.name} : ${prev} -> ${p.price}`); continue; }
+        delete out.doubt;
         out.history.push({ d: today, p: p.price, s: p.inStock ? 1 : 0 });
         await fs.writeFile(file, JSON.stringify(out));
         updated++;

@@ -1,0 +1,7 @@
+# QuandAcheter
+> Prix high-tech relevés en Belgique et périodes favorables à l'achat.
+
+- [Produits](https://quandacheter.com/produits/): prix du jour
+- [Calendrier](https://quandacheter.com/calendrier/): mois favorables par catégorie
+- [Guides](https://quandacheter.com/guides/): soldes, promotions, faux sites
+- [Données](https://quandacheter.com/api/products.json): liste des prix

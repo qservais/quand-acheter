@@ -1,5 +1,5 @@
 // Classement par mots-clés dans le nom/URL du produit (les marchands n'exposent pas toujours la catégorie).
-export const EXCLUDE = /(coque|housse|etui|étui|support|socle|cable|câble|chargeur|adaptateur|protection|film|verre-trempe|sacoche|telecommande|télécommande|fixation|station-de-charge|manette-de-charge|skin|reconditionn|protege|protège|dragonne|joy-con|jeu-|-jeu|game-|carte-|abonnement|sac-|bracelet|embout|filtre|brosse|sacs|pied|meuble|barre-de-son|manette|shield|apple-tv|fire-tv|chromecast|google-tv-streamer|boitier)/i;
+export const EXCLUDE = /(coque|housse|etui|étui|support|socle|cable|câble|chargeur|adaptateur|protection|film|verre-trempe|sacoche|telecommande|télécommande|fixation|station-de-charge|manette-de-charge|skin|reconditionn|protege|protège|dragonne|joy-con|jeu-|-jeu|game-|carte-|abonnement|sac-|bracelet|embout|filtre|brosse|sacs|pied|meuble|barre-de-son|manette|shield|apple-tv|fire-tv|chromecast|google-tv-streamer|boitier|kit-|bras-|clamp|pastille|moule|pack-voiture|batterie|-case|-cover|detartrant|city-navigator|drivesmart|dezl|volant|sleeve|clavier|stylet|pencil|oreillette|-lot-de-|kit$)/i;
 
 export const CATEGORIES = [
   { slug: "consoles", name: "Consoles", match: /(playstation-5|ps5|xbox-series|nintendo-switch|switch-2|switch-oled|steam-deck|rog-ally|xbox-ally|legion-go)/i,
@@ -14,6 +14,22 @@ export const CATEGORIES = [
     minPrice: 150, bestMonths: [3, 7, 11], why: "Marché très promotionnel : Prime Day (juillet) et Black Friday donnent souvent les plus bas prix." },
   { slug: "ecouteurs-casques", name: "Écouteurs & casques", match: /(airpods|galaxy-buds|wf-1000|wh-1000|quietcomfort|ecouteurs|écouteurs|casque-sans-fil|casque-audio|pixel-buds|soundcore|jabra)/i,
     minPrice: 40, bestMonths: [7, 11], why: "Les grandes marques font leurs plus fortes remises au Prime Day et au Black Friday." },
+  { slug: "tablettes", name: "Tablettes", match: /(ipad|galaxy-tab|tablette|xiaomi-pad|lenovo-tab)/i,
+    minPrice: 120, bestMonths: [7, 8, 11], why: "La rentrée et le Black Friday concentrent les remises ; les iPad baissent après une nouvelle génération." },
+  { slug: "montres-connectees", name: "Montres connectées", match: /(apple-watch|galaxy-watch|pixel-watch|garmin-(fenix|forerunner|venu|epix|instinct|vivoactive|approach|lily)|fitbit|montre-connectee)/i,
+    minPrice: 80, bestMonths: [9, 11], why: "Les générations précédentes baissent à l’automne, puis au Black Friday." },
+  { slug: "ecrans", name: "Écrans PC", match: /(ultragear|odyssey-g|odyssey-oled|predator-x|-rog-swift)/i,
+    minPrice: 90, bestMonths: [8, 11], why: "Rentrée et Black Friday sont les périodes les plus promotionnelles." },
+  { slug: "appareils-photo", name: "Appareils photo", match: /(appareil-photo|canon-eos|nikon-z|sony-a7|sony-alpha|fujifilm-x|gopro|dji-osmo)/i,
+    minPrice: 150, bestMonths: [5, 11], why: "Remises différées des marques au printemps et à l’automne." },
+  { slug: "machines-a-cafe", name: "Machines à café", match: /(delonghi-magnifica|delonghi-eletta|philips-ep|philips-lattego|jura-|sage-barista|machine-espresso|machine-a-expresso|nespresso-)/i,
+    minPrice: 80, bestMonths: [11, 12], why: "Black Friday et fêtes de fin d’année." },
+  { slug: "aspirateurs-balais", name: "Aspirateurs balais", match: /(dyson-v\d|dyson-gen|aspirateur-balai|bosch-unlimited|rowenta-x-force)/i,
+    minPrice: 120, bestMonths: [7, 11], why: "Prime Day et Black Friday donnent souvent les plus fortes remises." },
+  { slug: "friteuses-air", name: "Friteuses à air", match: /(airfryer|air-fryer|friteuse-a-air|ninja-foodi)/i,
+    minPrice: 50, bestMonths: [7, 11], why: "Prime Day et Black Friday donnent souvent les plus fortes remises." },
+  { slug: "enceintes", name: "Enceintes", match: /(sonos-|enceinte|jbl-charge|jbl-flip|jbl-xtreme|marshall-emberton|bose-soundlink)/i,
+    minPrice: 50, bestMonths: [7, 11], why: "Prime Day et Black Friday donnent souvent les plus fortes remises." },
 ];
 
 const norm = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-");

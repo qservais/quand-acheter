@@ -7,7 +7,7 @@ export default function Motion() {
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     let wait: HTMLElement[] = [];
     if (!still && !CSS.supports("animation-timeline: view()")) {
-      wait = [...document.querySelectorAll<HTMLElement>(".products .product, .tiles a, .guides a, .row, .season-wrap, .foot-mark")].filter((e) => e.getBoundingClientRect().top > innerHeight);
+      wait = [...document.querySelectorAll<HTMLElement>(".products .product, .bento a, .guides a, .row, .season-wrap, .foot-mark")].filter((e) => e.getBoundingClientRect().top > innerHeight);
       wait.forEach((e) => e.classList.add("pre"));
     }
     const tick = () => {

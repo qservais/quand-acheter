@@ -24,6 +24,11 @@ export default function Home() {
   const chosen = navCategories.map((c) => picks.find((p) => p.category === c.slug)).filter((p) => !!p).slice(0, 9).sort((x, y) => drop(x) - drop(y));
   const scenes = chosen.map((p) => ({ slug: p.slug, name: p.name, image: p.image!, tone: p.v.tone, category: navCategories.find((c) => c.slug === p.category)!.name, points: p.history.map(({ d, p: x }) => ({ d, p: x })) }));
   const star = scenes[0];
+  // Grille des catégories : un visuel simple (pas de lot), deux cases larges si besoin pour finir les rangées de quatre.
+  const PACK = /pack|complete|combo|\bset\b|sonic| \+ |\bet\b|\bavec\b/i;
+  const covers = navCategories.map((c) => { const all = byCategory(c.slug), here = photo.filter((p) => p.category === c.slug), plain = here.filter((p) => !PACK.test(p.name));
+    return { c, n: all.length, min: Math.min(...(here.length ? here : all.map(withVerdict)).map((p) => p.v.current)), f: plain.find((p) => WANTED.test(p.name)) ?? plain[0] ?? here[0] }; });
+  const wide = [0, 9, 4].slice(0, (4 - (covers.length % 4)) % 4);
   const tabs = [...(drops.length > 3 ? [{ id: "baisses", name: "En baisse", items: drops }] : []), ...(good.length > 3 ? [{ id: "plus-bas", name: "Au plus bas", items: good }] : []),
     ...cats.map((c) => ({ id: c.slug, name: c.name, items: of(c.slug).filter((p, i, all) => all.findIndex((x) => stem(x.name) === stem(p.name)) === i).slice(0, 10) }))].slice(0, 8);
   return (<>
@@ -38,7 +43,11 @@ export default function Home() {
       <div className="tab-head"><h2>Les prix du moment</h2><div>{tabs.map((t) => <label key={t.id} htmlFor={`t-${t.id}`}>{t.name}</label>)}</div></div>
       <div className="panels">{tabs.map((t) => <div key={t.id} className="row" tabIndex={0} role="group" aria-label={t.name}>{t.items.map((p) => <ProductCard key={p.id} p={p} />)}</div>)}</div>
     </section>
-    <nav className="tiles full" aria-label="Catégories">{cats.map((c) => { const f = of(c.slug).find((p) => p.slug !== star?.slug); return <a key={c.slug} href={`/meilleur-moment-pour-acheter/${c.slug}/`}>{f?.image && <img src={f.image} srcSet={set(f.image)} sizes="(max-width:760px) 34vw, 26vw" alt="" width={500} height={500} loading="lazy" />}<span>{c.name}</span></a>; })}</nav>
+    <section className="cats" aria-labelledby="rayons"><h2 id="rayons">Toutes les catégories</h2>
+      <nav className="bento" aria-label="Catégories">{covers.map(({ c, f, n, min }, i) => <a key={c.slug} className={wide.includes(i) ? "w" : undefined} href={`/meilleur-moment-pour-acheter/${c.slug}/`}>
+        <span className="bt"><b>{c.name}</b><small>{n} produits</small></span>
+        {f?.image && <img src={f.image} srcSet={set(f.image)} sizes="(max-width:760px) 40vw, 22vw" alt="" width={500} height={500} loading="lazy" decoding="async" />}
+        <span className="bp">dès {eur(min)}</span></a>)}</nav></section>
     <section><h2>Faut-il acheter en {MONTHS[m - 1]} ?</h2>
       <div className="season-wrap"><table className="season"><caption className="sr">Mois favorables par catégorie</caption>
         <thead><tr><th scope="col"><span className="sr">Catégorie</span></th>{MONTHS.map((n, i) => <th key={n} scope="col" className={i + 1 === m ? "now" : ""}><abbr title={n}>{n[0].toUpperCase()}</abbr></th>)}<th scope="col" className="say"><span className="sr">Conseil</span></th></tr></thead>

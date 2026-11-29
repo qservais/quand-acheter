@@ -1,23 +1,33 @@
 import Link from "next/link";
 import ProductCard from "@/components/ProductCard";
-import { allProducts, categories, withVerdict, meta, MONTHS } from "@/lib/data";
+import Search from "@/components/Search";
+import { allProducts, categories, withVerdict, eur, MONTHS, byCategory } from "@/lib/data";
+import { quote } from "@/lib/market";
 
 export default function Home() {
-  const ps = allProducts().map(withVerdict);
-  const good = ps.filter((p) => p.v.tone === "good").slice(0, 12);
-  const m = new Date().getMonth() + 1;
-  const now = categories.filter((c) => c.bestMonths.includes(m));
+  const ps = allProducts().map(withVerdict), m = new Date().getMonth() + 1;
+  const rank = { good: 0, ok: 1, none: 2, wait: 3 };
+  const drops = ps.filter((p) => quote(p).change < 0).sort((a, b) => quote(a).changePct - quote(b).changePct).slice(0, 8);
+  const good = ps.filter((p) => p.v.tone === "good").slice(0, 8);
+  const cats = [...categories].sort((a, b) => Number(b.bestMonths.includes(m)) - Number(a.bestMonths.includes(m)));
+  const picks = cats.map((c) => byCategory(c.slug).map(withVerdict).sort((a, b) => rank[a.v.tone] - rank[b.v.tone]).slice(0, 2)).flat().slice(0, 12);
   return (<>
-    <h1>Acheter maintenant ou attendre ?</h1>
-    <p className="muted">Nous relevons chaque jour le prix de {ps.length} produits pour vous dire si c'est le bon moment.
-      {meta().lastRun && ` Dernier relevé : ${new Date(meta().lastRun!).toLocaleString("fr-BE")}.`}</p>
-    {now.length > 0 && <><h2>Bon mois pour acheter ({MONTHS[m - 1]})</h2>
-      <p>{now.map((c, i) => <span key={c.slug}>{i ? " · " : ""}<Link href={`/meilleur-moment-pour-acheter/${c.slug}`}>{c.name}</Link></span>)}</p></>}
-    {good.length > 0 && <><h2>Au plus bas en ce moment</h2><div className="grid-cards">{good.map((p) => <ProductCard key={p.id} p={p} />)}</div></>}
-    <h2>Par catégorie</h2>
-    <div className="grid-cards">{categories.map((c) => (
-      <Link key={c.slug} className="card" href={`/meilleur-moment-pour-acheter/${c.slug}`}>
-        <div><strong>{c.name}</strong><span className="muted">Meilleurs mois : {c.bestMonths.map((x) => MONTHS[x - 1]).join(", ")}</span></div>
-      </Link>))}</div>
+    <section className="hero full">
+      <h1><span className="sr">J’achète ou j’attends ?</span>
+        <svg className="wide" viewBox="0 0 1200 300" aria-hidden="true"><text x="0" y="268" textLength="1200" lengthAdjust="spacingAndGlyphs">J’ACHÈTE OU J’ATTENDS ?</text></svg>
+        <svg className="tall" viewBox="0 0 400 445" aria-hidden="true"><text x="0" y="190" textLength="400" lengthAdjust="spacingAndGlyphs">J’ACHÈTE</text><text x="0" y="402" textLength="400" lengthAdjust="spacingAndGlyphs">J’ATTENDS ?</text></svg>
+      </h1>
+      <Search items={ps.map((p) => ({ slug: p.slug, name: p.name, price: eur(p.v.current) }))} />
+    </section>
+    {drops.length > 0 && <section><h2>En baisse au dernier relevé</h2><div className="products">{drops.map((p) => <ProductCard key={p.id} p={p} />)}</div></section>}
+    {good.length > 0 && <section><h2>Au plus bas relevé</h2><div className="products">{good.map((p) => <ProductCard key={p.id} p={p} />)}</div></section>}
+    <section><h2>Faut-il acheter en {MONTHS[m - 1]} ?</h2>
+      <div className="season-wrap"><table className="season"><caption className="sr">Mois favorables par catégorie</caption>
+        <thead><tr><th scope="col"><span className="sr">Catégorie</span></th>{MONTHS.map((n, i) => <th key={n} scope="col" className={i + 1 === m ? "now" : ""}><abbr title={n}>{n[0].toUpperCase()}</abbr></th>)}<th scope="col" className="say"><span className="sr">Conseil</span></th></tr></thead>
+        <tbody>{cats.map((c) => { const on = c.bestMonths.includes(m); return (<tr key={c.slug}>
+          <th scope="row"><Link href={`/meilleur-moment-pour-acheter/${c.slug}`}>{c.name}</Link></th>
+          {MONTHS.map((n, i) => { const best = c.bestMonths.includes(i + 1); return <td key={n} className={i + 1 === m ? "now" : ""}><i className={best ? "best" : ""} /><span className="sr">{best ? "favorable" : ""}</span></td>; })}
+          <td className={`say ${on ? "on" : ""}`}>{on ? "Mois favorable" : `Plutôt ${MONTHS[(c.bestMonths.find((x) => x > m) ?? Math.min(...c.bestMonths)) - 1]}`}</td></tr>); })}</tbody></table></div></section>
+    <section><h2>À suivre</h2><div className="products">{picks.map((p) => <ProductCard key={p.id} p={p} />)}</div></section>
   </>);
 }

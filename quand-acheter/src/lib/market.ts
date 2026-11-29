@@ -1,0 +1,13 @@
+import type { Product } from "./data";
+import type { Verdict } from "./score";
+export type Quote = { slug: string; name: string; image: string | null; category: string; price: number; change: number; changePct: number; label: string; tone: Verdict["tone"] };
+// Variation entre les deux derniers relevés.
+export function quote(p: Product & { v: Verdict }): Quote {
+  const a = p.history.at(-2)?.p ?? p.v.current, change = Math.round((p.v.current - a) * 100) / 100;
+  return { slug: p.slug, name: p.name, image: p.image, category: p.category, price: p.v.current, change, changePct: a ? (change / a) * 100 : 0, label: p.v.label, tone: p.v.tone };
+}
+// Marchands où vérifier le prix à la main tant que nous ne le relevons pas.
+export const elsewhere = (name: string) => { const q = encodeURIComponent(name); return [
+  { name: "bol", url: `https://www.bol.com/be/fr/s/?searchtext=${q}` },
+  { name: "Amazon.com.be", url: `https://www.amazon.com.be/s?k=${q}` },
+]; };

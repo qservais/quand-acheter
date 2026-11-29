@@ -9,14 +9,15 @@ import { quote, set } from "@/lib/market";
 
 export const metadata = { alternates: { canonical: "/" } };
 // Une seule couleur par modèle dans les carrousels.
+const PACK = /pack|complete|combo|\bset\b|sonic| \+ |\bet\b|\bavec\b/i;
 const stem = (n: string) => n.split(" ").slice(0, 3).join(" ").toLowerCase();
 export default function Home() {
   const ps = live().map(withVerdict), stock = ps.filter(inStock), m = new Date().getMonth() + 1;
   const rank = { good: 0, ok: 1, none: 2, wait: 3 };
   const drops = stock.filter((p) => quote(p).change < 0).sort((a, b) => quote(a).changePct - quote(b).changePct).slice(0, 12);
   const good = stock.filter((p) => p.v.tone === "good").slice(0, 12);
-  const cats = [...navCategories].sort((a, b) => Number(b.bestMonths.includes(m)) - Number(a.bestMonths.includes(m)));
-  const of = (slug: string) => byCategory(slug).filter((p) => p.image).map(withVerdict).sort((a, b) => Number(inStock(b)) - Number(inStock(a)) || rank[a.v.tone] - rank[b.v.tone] || b.v.current - a.v.current);
+  const cats = navCategories.toSorted((a, b) => Number(b.bestMonths.includes(m)) - Number(a.bestMonths.includes(m)));
+  const of = (slug: string) => byCategory(slug).filter((p) => p.image).map(withVerdict).sort((a, b) => Number(inStock(b)) - Number(inStock(a)) || Number(PACK.test(a.name)) - Number(PACK.test(b.name)) || rank[a.v.tone] - rank[b.v.tone] || b.v.current - a.v.current);
   // Scènes du hero : une par rayon. D'abord les plus fortes baisses connues, puis les produits les plus recherchés.
   const photo = stock.filter((p) => p.image), drop = (p: (typeof ps)[number]) => p.v.current / p.history[0].p - 1;
   const WANTED = /oled evo 55|nintendo switch 2 \(|iphone 17 pro max|dyson v15|airpods pro|ipad|fenix 8|macbook|surface laptop|alpha|saros|odyssey|sonos move|airfryer/i;
@@ -25,7 +26,6 @@ export default function Home() {
   const scenes = chosen.map((p) => ({ slug: p.slug, name: p.name, image: p.image!, tone: p.v.tone, category: navCategories.find((c) => c.slug === p.category)!.name, points: p.history.map(({ d, p: x }) => ({ d, p: x })) }));
   const star = scenes[0];
   // Grille des catégories : un visuel simple (pas de lot), deux cases larges si besoin pour finir les rangées de quatre.
-  const PACK = /pack|complete|combo|\bset\b|sonic| \+ |\bet\b|\bavec\b/i;
   const covers = navCategories.map((c) => { const all = byCategory(c.slug), here = photo.filter((p) => p.category === c.slug), plain = here.filter((p) => !PACK.test(p.name));
     return { c, n: all.length, min: Math.min(...(here.length ? here : all.map(withVerdict)).map((p) => p.v.current)), f: plain.find((p) => WANTED.test(p.name)) ?? plain[0] ?? here[0] }; });
   const wide = [0, 9, 4].slice(0, (4 - (covers.length % 4)) % 4);
@@ -40,11 +40,11 @@ export default function Home() {
     </Hero>
     <section className="tabs full" aria-label="Produits par catégorie">
       {tabs.map((t, i) => <input key={t.id} className="sr" type="radio" name="rayon" id={`t-${t.id}`} defaultChecked={i === 0} />)}
-      <div className="tab-head"><h2>Les prix du moment</h2><div>{tabs.map((t) => <label key={t.id} htmlFor={`t-${t.id}`}>{t.name}</label>)}</div></div>
+      <div className="tab-head"><h2>Les prix du moment</h2><div tabIndex={0} role="group" aria-label="Choisir une catégorie">{tabs.map((t) => <label key={t.id} htmlFor={`t-${t.id}`}>{t.name}</label>)}</div></div>
       <div className="panels">{tabs.map((t) => <div key={t.id} className="row" tabIndex={0} role="group" aria-label={t.name}>{t.items.map((p) => <ProductCard key={p.id} p={p} />)}</div>)}</div>
     </section>
     <section className="cats" aria-labelledby="rayons"><h2 id="rayons">Toutes les catégories</h2>
-      <nav className="bento" aria-label="Catégories">{covers.map(({ c, f, n, min }, i) => <a key={c.slug} className={wide.includes(i) ? "w" : undefined} href={`/meilleur-moment-pour-acheter/${c.slug}/`}>
+      <nav className="bento" aria-label="Toutes les catégories">{covers.map(({ c, f, n, min }, i) => <a key={c.slug} className={wide.includes(i) ? "w" : undefined} href={`/meilleur-moment-pour-acheter/${c.slug}/`}>
         <span className="bt"><b>{c.name}</b><small>{n} produits</small></span>
         {f?.image && <img src={f.image} srcSet={set(f.image)} sizes="(max-width:760px) 40vw, 22vw" alt="" width={500} height={500} loading="lazy" decoding="async" />}
         <span className="bp">dès {eur(min)}</span></a>)}</nav></section>

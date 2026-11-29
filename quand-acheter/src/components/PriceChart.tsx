@@ -145,6 +145,6 @@ function Chart({ history, merchant }: { history: Point[]; merchant: string }) {
     </ul>
     <figcaption className="sr">{merchant}, du {day(view[0].d)} au {day(now.d)} : {view.length} prix, entre {eur(lo)} et {eur(hi)}, moyenne {eur(avg)}. Prix actuel {eur(now.p)}.</figcaption>
     <details><summary>Voir tous les prix</summary><table><thead><tr><th scope="col">Date</th><th scope="col">Prix</th><th scope="col">Type</th></tr></thead>
-      <tbody>{[...history].reverse().map((h, k) => <tr key={k}><td>{day(h.d)}</td><td>{eur(h.p)}</td><td>{h.a ? "Ancien prix" : "Relevé"}</td></tr>)}</tbody></table></details>
+      <tbody>{history.toReversed().map((h, k) => <tr key={k}><td>{day(h.d)}</td><td>{eur(h.p)}</td><td>{h.a ? "Ancien prix" : "Relevé"}</td></tr>)}</tbody></table></details>
   </figure>);
 }

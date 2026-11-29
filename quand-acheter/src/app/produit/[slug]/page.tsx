@@ -81,6 +81,6 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     </div>
     <div className="buybar"><div><b>{stale(p) ? "n. c." : eur(v.current)}</b><small>{aff ? "Lien affilié" : latest.s ? "En stock" : "Indisponible"}</small></div><a className="pp-buy" href={href} rel="sponsored nofollow noopener" target="_blank">{latest.s ? "Voir" : "Vérifier"} chez {m.name} <span aria-hidden="true">↗</span></a><Share title={p.name} /></div>
     {near.length > 0 && <section className="pp-sec" aria-labelledby="proches"><h2 id="proches">Dans le même budget</h2><div className="products">{near.map((x) => <ProductCard key={x.id} p={x} />)}</div></section>}
-    {(before || after) && <nav className="pp-next" aria-label={`Autres produits : ${c.name}`}>{before ? <Link href={`/produit/${before.slug}`} rel="prev"><small>← Précédent</small>{before.name}</Link> : <span />}{after && <Link href={`/produit/${after.slug}`} rel="next"><small>Suivant →</small>{after.name}</Link>}</nav>}
+    {(before || after) && <nav className="pp-next" aria-label={`Autres produits : ${c.name}`}>{before ? <Link href={`/produit/${before.slug}`} rel="prev"><small>Produit précédent</small>{before.name}</Link> : <span />}{after && <Link href={`/produit/${after.slug}`} rel="next"><small>Produit suivant</small>{after.name}</Link>}</nav>}
   </>);
 }

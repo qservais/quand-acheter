@@ -120,3 +120,4 @@ details{padding:14px 0;border-bottom:1px solid var(--line)}.market details{borde
 @media (prefers-reduced-motion:reduce){@view-transition{navigation:none}html{scroll-behavior:auto}*,::before,::after{transition:none!important;animation:none!important}.ticker{overflow-x:auto}.ticker-stop{display:none}.product:hover img,.tiles a:hover img,.tiles a:hover span,.star:hover img,.rail a:hover i{transform:none!important}}
 
 .hero .big{font-size:.74em;line-height:1.02}
+@media (min-width:901px) and (max-width:1075px){.site-head{gap:0 16px}.site-head nav{gap:0 16px;font-size:13px}.site-head nav:first-of-type a:nth-child(4){display:none}}

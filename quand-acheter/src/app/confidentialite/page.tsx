@@ -1,5 +1,5 @@
 import { CONTACT_EMAIL, SITE_NAME } from "../../../config/site.mjs";
-export const metadata = { title: "Politique de confidentialité" };
+export const metadata = { title: "Politique de confidentialité", alternates: { canonical: "/confidentialite/" } };
 export default function Page() {
   return (<><h1>Politique de confidentialité</h1>
     <p className="muted">Dernière mise à jour : 29 novembre 2026</p>

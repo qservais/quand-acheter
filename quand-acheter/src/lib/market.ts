@@ -10,4 +10,5 @@ export function quote(p: Product & { v: Verdict }): Quote {
 export const elsewhere = (name: string) => { const q = encodeURIComponent(name); return [
   { name: "bol", url: `https://www.bol.com/be/fr/s/?searchtext=${q}` },
   { name: "Amazon.com.be", url: `https://www.amazon.com.be/s?k=${q}` },
+  { name: "Alternate", url: `https://www.alternate.be/listing.xhtml?q=${q}` },
 ]; };

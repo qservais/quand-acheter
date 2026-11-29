@@ -128,6 +128,10 @@ async function main() {
         if (!realCat) { rejected.add(url); t[cat] = t[cat].filter((u) => u !== url); await fs.rm(file, { force: true }); continue; } // accessoire : on arrête de suivre
         const out = rec || { id, slug: `${slugify(p.name)}-${id.split("-").pop()}`, merchant: m.id, url, category: cat, firstSeen: today, history: [] };
         Object.assign(out, { name: p.name, brand: p.brand, image: p.image, gtin: p.gtin || out.gtin || null, mpn: p.mpn, category: realCat, lastSeen: today });
+        // Prix douteux : un écart de plus de 40 % doit être confirmé au relevé suivant.
+        const prev = out.history.filter((h) => !h.a).at(-1)?.p;
+        if (prev && Math.abs(p.price - prev) / prev > 0.4 && out.doubt !== p.price) { out.doubt = p.price; await fs.writeFile(file, JSON.stringify(out)); console.log(`[doute] ${p.name} : ${prev} -> ${p.price}`); continue; }
+        delete out.doubt;
         out.history.push({ d: today, p: p.price, s: p.inStock ? 1 : 0 });
         await fs.writeFile(file, JSON.stringify(out));
         updated++;

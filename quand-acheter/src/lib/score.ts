@@ -1,7 +1,7 @@
 // Verdict « acheter maintenant ? » calculé uniquement à partir de l'historique réellement relevé.
 type Point = { d: string; p: number; s: number };
 export type Verdict = {
-  label: "Bon moment" | "Prix correct" | "Attendre" | "Historique trop court";
+  label: "Bon moment" | "Prix correct" | "Attendre" | "Suivi récent";
   tone: "good" | "ok" | "wait" | "none";
   reason: string; current: number; min30: number; min90: number; minAll: number; max90: number; days: number;
   fakePromo: boolean;
@@ -24,8 +24,8 @@ export function verdict(h: Point[], cat?: { bestMonths: number[]; name: string }
   const fakePromo = days >= 45 && peak > min90 * 1.08 && current < peak * 0.95 && current >= min90 * 1.02;
   const base = { current, min30, min90, minAll, max90, days, fakePromo };
   const nextMonth = cat?.bestMonths.map((m) => m).find((m) => m >= new Date().getMonth() + 1) ?? cat?.bestMonths[0];
-  if (days < 14) return { ...base, label: "Historique trop court", tone: "none",
-    reason: `Suivi depuis ${days} jour(s). Le verdict sera disponible après 2 semaines de relevés.` };
+  if (days < 14) return { ...base, label: "Suivi récent", tone: "none",
+    reason: `Avis dans ${14 - days} jour${14 - days > 1 ? "s" : ""}.` };
   const pos = max90 === minAll ? 0 : (current - minAll) / (max90 - minAll);
   if (current <= minAll * 1.01) return { ...base, label: "Bon moment", tone: "good", reason: "Prix actuel au plus bas jamais relevé." };
   if (pos <= 0.35) return { ...base, label: "Prix correct", tone: "ok", reason: `Proche du plus bas relevé (${Math.round((current / minAll - 1) * 100)} % au-dessus).` };

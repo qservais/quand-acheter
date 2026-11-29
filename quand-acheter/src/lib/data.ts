@@ -32,5 +32,6 @@ export function merchant(id: string) { return MERCHANTS.find((m) => m.id === id)
 export const buyUrl = (p: Product) => merchant(p.merchant).affiliate(p.url);
 export const withVerdict = (p: Product): Product & { v: Verdict } => ({ ...p, v: verdict(p.history.filter((h) => !h.a), category(p.category)) });
 export const meta = (): { lastRun?: string } => { try { return JSON.parse(fs.readFileSync(path.join(process.cwd(), "data", "meta.json"), "utf8")); } catch { return {}; } };
+export const indexable = (p: Product) => new Set(p.history.map((h) => h.d)).size >= 3;
 export const eur = (n: number) => n.toLocaleString("fr-BE", { style: "currency", currency: "EUR" });
 export const MONTHS = ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];

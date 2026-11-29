@@ -43,17 +43,17 @@ export default function PriceChart({ history, merchant }: { history: Point[]; me
       onPointerMove={(e) => pick(e.clientX, e.currentTarget)} onPointerDown={(e) => pick(e.clientX, e.currentTarget)} onPointerLeave={() => setAt(null)} onBlur={() => setAt(null)}
       onKeyDown={(e) => { const s = e.key === "ArrowLeft" ? -1 : e.key === "ArrowRight" ? 1 : 0; if (s) { e.preventDefault(); setAt(Math.max(0, Math.min(pts.length - 1, i + s))); } }}>
       <line className="grid" x1={P.l} x2={W - P.r} y1={H - P.b} y2={H - P.b} />
-      {own.length > 1 && <><path className="area" d={`${line}V${H - P.b}H${X(own[0].x)}Z`} /><path className="line" d={line} /></>}
+      {own.length > 3 && <><path className="area" d={`${line}V${H - P.b}H${X(own[0].x)}Z`} /><path className="line" d={line} pathLength={1} /></>}
       <line className="low" x1={P.l} x2={W - P.r} y1={Y(lo)} y2={Y(lo)} /><text className="axis" x={W - P.r + 10} y={Y(lo) + 5}>bas {Math.round(lo)} €</text>
       {hi > lo && <><line className="grid" x1={P.l} x2={W - P.r} y1={Y(hi)} y2={Y(hi)} /><text className="axis" x={W - P.r + 10} y={Y(hi) + 5}>haut {Math.round(hi)} €</text></>}
       {at !== null && <line className="cross" x1={X(xs[i])} x2={X(xs[i])} y1={P.t} y2={H - P.b} />}
-      {pts.map((h, k) => h.a && <circle key={h.d} className="arch" cx={X(xs[k])} cy={Y(h.p)} r={6} />)}
+      {pts.map((h, k) => (h.a || own.length < 4) && <circle key={h.d} className="arch" cx={X(xs[k])} cy={Y(h.p)} r={6} />)}
       <circle className="dot" cx={X(xs[i])} cy={Y(cur.p)} r={7} />
       <text className="axis" x={x1 === x0 ? X(x0) : P.l} y={H - 8} textAnchor={x1 === x0 ? "middle" : "start"}>{day(pts[0].d)}</text>
       {x1 > x0 && <text className="axis" x={W - P.r} y={H - 8} textAnchor="end">{day(pts.at(-1)!.d)}</text>}
     </svg>
-    {history.some((h) => h.a) && <p className="muted">○ Prix archivés par la <a href="https://web.archive.org" rel="noopener" target="_blank">Wayback Machine</a>, donnés à titre indicatif et non pris en compte dans l’avis.</p>}
-    {history.filter((h) => !h.a).length < 2 && <p className="muted">Premier relevé effectué. La courbe se trace à partir du deuxième.</p>}
+    {history.some((h) => h.a) && <p className="muted">○ Prix archivés par la <a href="https://web.archive.org" rel="noopener" target="_blank">Wayback Machine</a>.</p>}
+    {history.filter((h) => !h.a).length < 2 && <p className="muted">Un seul relevé pour l’instant.</p>}
     <details><summary>Voir tous les relevés</summary><table><thead><tr><th>Date</th><th>Prix</th></tr></thead>
       <tbody>{[...history].reverse().map((h) => <tr key={h.d}><td>{day(h.d, true)}</td><td>{eur(h.p)}{h.a ? " (archivé)" : ""}</td></tr>)}</tbody></table></details>
   </figure>);

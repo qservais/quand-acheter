@@ -9,8 +9,7 @@ main,header,footer{padding-inline:clamp(16px,3vw,48px)}main{max-width:1500px;mar
 .ticker a{padding:10px 22px;text-decoration:none;white-space:nowrap}.ticker a:focus-visible{outline-color:#fff;outline-offset:-4px}.ticker b{font-variant-numeric:tabular-nums}.ticker i{font-style:normal;margin-left:8px}
 @keyframes tape{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.ticker-track{animation:none}.ticker{overflow-x:auto}html{scroll-behavior:auto}}
-header{display:flex;gap:16px 32px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-block:18px;background:var(--ink);color:#fff}
-header a{text-decoration:none}.logo{display:flex;gap:9px;align-items:center;color:#ff4a3d;font-weight:800;font-size:23px;letter-spacing:-.04em}
+header a{text-decoration:none}
 header nav{display:flex;gap:8px 22px;flex-wrap:wrap;font-size:15px}header nav a{padding:4px 0}header nav a:hover{text-decoration:underline;text-underline-offset:5px}
 h1,h2{font-weight:400}h1{font-family:var(--display),serif;font-size:clamp(38px,6vw,84px);line-height:1;letter-spacing:-.02em;margin:40px 0 20px;text-wrap:balance}
 h2{font-size:22px;margin:56px 0 18px}
@@ -45,6 +44,35 @@ h1.name{font-size:clamp(32px,4vw,58px);margin:0 0 22px}h2.where{margin:28px 0 8p
 .market table{border-collapse:collapse;width:100%;max-width:480px}.market th,.market td{text-align:left;padding:7px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
 .cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}.cal>div{background:var(--sand);padding:16px}.cal .best{background:var(--red);color:#fff}.cal>div>div{margin-top:8px;font-size:15px}
 details{padding:14px 0;border-bottom:1px solid var(--line)}.market details{border:0;padding-bottom:0}summary{cursor:pointer;font-weight:600}
-footer{margin-top:80px;padding-block:40px 48px;background:var(--sand);font-size:15px}
+
 @media (max-width:760px){.sheet{grid-template-columns:1fr}.sheet .shot{aspect-ratio:4/3}.hero .wide{display:none}.hero .tall{display:block}.line1{flex-direction:column;gap:2px}.market .axis{font-size:26px}header nav{gap:4px 16px}}
 .market .arch{fill:var(--sand);stroke:var(--ink);stroke-width:2}
+/* Cibles tactiles et navigation */
+header nav a,footer a,.offers a:not(.btn),.season a,.crumb a,summary{display:inline-flex;align-items:center;min-height:44px}summary{display:list-item;padding-block:10px;min-height:0}
+.ranges{gap:8px}.ranges button{min-height:44px;min-width:44px}.ticker a{min-height:44px;display:inline-flex;align-items:center;gap:6px}
+.search input::placeholder{color:#5f5d58;opacity:1}
+.ticker{position:relative}.ticker.off .ticker-track{animation-play-state:paused}.ticker.off{overflow-x:auto}
+.ticker-stop{position:sticky;float:right;right:0;z-index:1;width:44px;height:44px;margin-left:-44px;border:0;background:var(--red);color:#fff;font:inherit;cursor:pointer;display:grid;place-items:center}
+.ticker-stop:focus-visible{outline-color:#fff;outline-offset:-4px}
+.btn,.product,.season a{transition:background .2s,opacity .2s}.btn:active,.product:active{opacity:.75}
+@media (max-width:760px){header nav{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding-inline:16px;width:calc(100% + 32px);scrollbar-width:none}header nav a{white-space:nowrap}header{gap:4px 16px;padding-block:12px 4px}.offers .btn{width:100%;text-align:center}}
+@media (prefers-reduced-motion:reduce){.ticker-stop{display:none}.product:hover img{transform:none}}
+
+[hidden]{display:none!important}.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;z-index:20;background:#fff;color:#000;padding:12px}
+header{position:sticky;top:0;z-index:10;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px 32px;padding-block:12px;background:var(--ink);color:#fff}header nav{display:flex;gap:8px 22px;font-size:15px}header nav a{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 72%/0 1px no-repeat;transition:background-size .25s}header nav a:hover{background-size:100% 1px;text-decoration:none}.tools{justify-content:flex-end}
+.logo{display:block;width:clamp(170px,15vw,220px);height:auto}.brand{display:flex;align-items:center;min-height:44px}.wm-1{stroke:#fff}.wm-2{stroke:#ff3b2c}
+footer{margin-top:96px;padding-block:56px 28px;background:var(--sand);overflow:hidden}.foot{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px 32px;max-width:1500px;margin:auto}.foot nav{display:flex;flex-direction:column;align-items:flex-start}.foot nav p,.foot-title{font-size:20px;margin:0 0 10px}.foot-title{font-family:var(--display),serif;font-size:clamp(30px,3.4vw,50px);line-height:1.05;max-width:10ch;margin-bottom:22px}.foot a:not(.btn){text-decoration:none}.foot a:not(.btn):hover{text-decoration:underline;text-underline-offset:4px}
+.foot-mark{display:block;width:100%;height:auto;margin:64px 0 20px}.foot-mark g{stroke:var(--red)}.legal{font-size:14px;color:var(--muted);margin:0}
+.products{grid-template-columns:repeat(auto-fill,minmax(min(260px,44vw),1fr));gap:36px 12px}.product .shot{aspect-ratio:4/5}
+.rail{display:flex;gap:8px 28px;overflow-x:auto;padding:18px 0;border-bottom:1px solid var(--line);scrollbar-width:thin}.rail a{display:flex;align-items:center;gap:12px;min-height:64px;white-space:nowrap;text-decoration:none}.rail img{width:56px;height:56px;object-fit:contain;mix-blend-mode:multiply;transition:transform .25s}.rail a:hover img{transform:translateY(-4px)}.rail [aria-current]{font-weight:700}
+.lead{font-size:clamp(18px,1.6vw,22px);max-width:68ch}.guides{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}.guides a{background:var(--sand);padding:28px;text-decoration:none;transition:background .2s,color .2s}.guides a:hover{background:var(--red);color:#fff}.guides h2,.guides h3{font-family:var(--display),serif;font-weight:400;font-size:28px;line-height:1.1;margin:0 0 12px}.guide{max-width:820px}.guide li a{display:inline-block;padding:8px 0}.chips{display:flex;flex-wrap:wrap;gap:8px}.chips a{background:var(--sand);padding:11px 16px;text-decoration:none}
+.sheet>.shot{position:sticky;top:90px}.follow{margin-top:20px;padding:20px 24px;background:var(--soft)}.follow div{display:flex;align-items:center;gap:8px;margin-top:6px}.follow input{font:inherit;font-size:20px;width:120px;min-height:48px;padding:0 12px;border:1px solid #77736a;background:#fff;color:var(--ink)}.follow button,.offers button{font:inherit;min-height:48px;padding:0 22px;border:0;background:var(--ink);color:#fff;cursor:pointer}.follow button:hover,.offers button:hover{background:var(--red)}.follow p{margin:8px 0 0}.also a{display:inline-block;padding:10px 0}.hit{background:#e5f2ec;padding-inline:14px!important}.wide-search{margin-bottom:24px}.wide-search input{border-bottom:2px solid var(--ink)}
+@view-transition{navigation:auto}
+@media (prefers-reduced-motion:no-preference){
+.hero text{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}.tall text+text{animation-delay:.1s}@keyframes rise{from{transform:translateY(60px);opacity:0}}
+.market .line{stroke-dasharray:1;animation:draw 1.4s ease-out both}@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.season .best{transform-origin:bottom;animation:grow .5s ease-out both}@keyframes grow{from{transform:scaleY(.2)}}
+@supports (animation-timeline:view()){.product,.guides a{animation:reveal linear both;animation-timeline:view();animation-range:entry 0% entry 45%}@keyframes reveal{from{opacity:.25;transform:translateY(34px)}}
+.foot-mark path{animation:up linear both;animation-timeline:view();animation-range:entry 0% entry 80%}@keyframes up{from{transform:translateY(70px)}}.foot-mark g:last-child path{animation-range:entry 10% entry 95%}}}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+@media (max-width:900px){header{grid-template-columns:1fr auto;gap:0 16px;padding-block:6px}header .brand{grid-row:1}header .tools{grid-row:1;grid-column:2;width:auto;margin:0;padding:0}header .tools a:not(:last-child){display:none}header nav:first-of-type{grid-column:1/-1;grid-row:2}.foot{grid-template-columns:1fr 1fr}.foot>div{grid-column:1/-1}.sheet>.shot{position:relative;top:0}}

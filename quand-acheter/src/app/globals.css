@@ -117,7 +117,7 @@ details{padding:14px 0;border-bottom:1px solid var(--line)}.market details{borde
 .season .best{transform-origin:bottom;animation:grow .5s ease-out both}@keyframes grow{from{transform:scaleY(.2)}}
 .pre{opacity:0;transform:translateY(40px)}.seen{transition:opacity .6s var(--ease),transform .6s var(--ease)}
 @supports (animation-timeline:view()){
-.products .product,.guides a,.bento a,.season-wrap{animation:reveal linear both;animation-timeline:view();animation-range:entry 0% entry 45%}@keyframes reveal{from{opacity:.2;transform:translateY(48px)}}
+.products .product,.guides a,.bento a,.season-wrap{animation:reveal linear both;animation-timeline:view();animation-range:entry 0% entry 45%}@keyframes reveal{from{transform:translateY(48px)}}
 .products .product:nth-child(4n+2),.bento a:nth-child(4n+2){animation-range:entry 5% entry 52%}.products .product:nth-child(4n+3),.bento a:nth-child(4n+3){animation-range:entry 10% entry 59%}.products .product:nth-child(4n){animation-range:entry 15% entry 66%}
 .foot-mark path{animation:up linear both;animation-timeline:view();animation-range:entry 0% entry 80%}@keyframes up{from{transform:translateY(90px)}}.foot-mark g:last-child path{animation-range:entry 10% entry 95%}}}
 @media (prefers-reduced-motion:reduce){@view-transition{navigation:none}html{scroll-behavior:auto}*,::before,::after{transition:none!important;animation:none!important}.ticker{overflow-x:auto}.ticker-stop{display:none}.product:hover img,.star:hover img,.rail a:hover i{transform:none!important}}

@@ -72,7 +72,12 @@ async function discover(m, need, rejected, known) {
   console.log(`[${m.id}] adresses lues par sitemap :`, stats.length, "fichiers,", stats.reduce((a, b) => a + b, 0), "adresses");
   // Les références les plus récentes d'abord : ce sont celles que l'on cherche et qui restent en vente.
   const num = (u) => Number(u.match(/\/(\d{4,})\b/)?.[1] ?? 0);
-  for (const c in found) found[c] = found[c].sort((a, b) => num(b) - num(a)).slice(0, need[c]);
+  // Un tour par modèle avant les autres couleurs et capacités, pour ne pas remplir un rayon avec un seul produit.
+  const model = (u) => u.split("/").pop().split("-").slice(0, 4).join("-");
+  for (const c in found) {
+    const turn = {}, list = found[c].sort((a, b) => num(b) - num(a)).map((u) => { const k = model(u); turn[k] = (turn[k] ?? -1) + 1; return [turn[k], u]; });
+    found[c] = list.sort((a, b) => a[0] - b[0] || num(b[1]) - num(a[1])).slice(0, need[c]).map((x) => x[1]);
+  }
   if (missed.length) console.log(`[${m.id}] téléviseurs possibles non classés :`, missed.join(" "));
   return found;
 }

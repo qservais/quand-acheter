@@ -32,13 +32,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           { "@type": "Organization", "@id": `${SITE_URL}/#org`, name: SITE_NAME, url: `${SITE_URL}/`, logo: `${SITE_URL}/logo.svg` },
           { "@type": "WebSite", "@id": `${SITE_URL}/#site`, name: SITE_NAME, url: `${SITE_URL}/`, inLanguage: "fr-BE", publisher: { "@id": `${SITE_URL}/#org` } }] }) }} />
         <Ticker items={quotes} />
-        <a className="skip" href="#contenu">Aller au contenu</a>
         <header className="site-head">
-          <nav aria-label="Catégories">{navCategories.slice(0, 4).map((c) => <a key={c.slug} href={`/meilleur-moment-pour-acheter/${c.slug}/`}>{c.name}</a>)}</nav>
+          <a className="skip" href="#contenu">Aller au contenu</a>
+          <nav aria-label="Catégories principales">{navCategories.slice(0, 4).map((c) => <a key={c.slug} href={`/meilleur-moment-pour-acheter/${c.slug}/`}>{c.name}</a>)}</nav>
           <a href="/" aria-label={`${SITE_NAME}, accueil`} className="brand"><Logo /></a>
           <nav aria-label="Outils" className="tools"><a href="/produits/">Produits</a><a href="/guides/">Guides</a><a href="/calendrier/">Calendrier</a></nav>
         </header>
-        <main id="contenu">{children}</main>
+        <main id="contenu" tabIndex={-1}>{children}</main>
         <footer className="site-foot">
           <div className="foot">
             <div><p className="foot-title">Acheter au bon moment</p><a className="btn" href="/produits/">Tous les produits</a></div>

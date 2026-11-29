@@ -23,7 +23,7 @@ export function verdict(h: Point[], cat?: { bestMonths: number[]; name: string }
   const peak = Math.max(current, ...ps(last30));
   const fakePromo = days >= 45 && peak > min90 * 1.08 && current < peak * 0.95 && current >= min90 * 1.02;
   const base = { current, min30, min90, minAll, max90, days, fakePromo };
-  const nextMonth = cat && [...cat.bestMonths].sort((a, b) => a - b).find((m) => m >= new Date().getMonth() + 1) || (cat && Math.min(...cat.bestMonths));
+  const nextMonth = cat && cat.bestMonths.toSorted((a, b) => a - b).find((m) => m >= new Date().getMonth() + 1) || (cat && Math.min(...cat.bestMonths));
   if (days < 14) return { ...base, label: "Suivi récent", tone: "none",
     reason: `Avis dans ${14 - days} jour${14 - days > 1 ? "s" : ""}.` };
   const pos = max90 === minAll ? 0 : (current - minAll) / (max90 - minAll);

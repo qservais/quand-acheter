@@ -15,7 +15,7 @@ const body = Hanken_Grotesk({ subsets: ["latin"], variable: "--body" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: `${SITE_NAME} – Le bon moment pour acheter`, template: `%s | ${SITE_NAME}` },
+  title: { default: `J’achète ou j’attends ? Prix high-tech en Belgique | ${SITE_NAME}`, template: `%s | ${SITE_NAME}` },
   openGraph: { type: "website", locale: "fr_BE", siteName: SITE_NAME },
   twitter: { card: "summary_large_image" },
   description: "Historique des prix et verdict « acheter maintenant ou attendre » pour les produits high-tech en Belgique.",
@@ -29,8 +29,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="preconnect" href="https://image.coolblue.nl" />
         <script dangerouslySetInnerHTML={{ __html: 'document.documentElement.dataset.scrolled=scrollY>60?"1":"0"' }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@graph": [
-          { "@type": "Organization", "@id": `${SITE_URL}/#org`, name: SITE_NAME, url: `${SITE_URL}/`, logo: `${SITE_URL}/logo.svg` },
-          { "@type": "WebSite", "@id": `${SITE_URL}/#site`, name: SITE_NAME, url: `${SITE_URL}/`, inLanguage: "fr-BE", publisher: { "@id": `${SITE_URL}/#org` } }] }) }} />
+          { "@type": "Organization", "@id": `${SITE_URL}/#org`, name: SITE_NAME, url: `${SITE_URL}/`, logo: `${SITE_URL}/apple-icon`, description: "Prix high-tech relevés chaque jour en Belgique et historique des prix.", areaServed: "BE" },
+          { "@type": "WebSite", "@id": `${SITE_URL}/#site`, name: SITE_NAME, url: `${SITE_URL}/`, inLanguage: "fr-BE", potentialAction: { "@type": "SearchAction", target: `${SITE_URL}/produits/?q={search_term_string}`, "query-input": "required name=search_term_string" }, publisher: { "@id": `${SITE_URL}/#org` } }] }) }} />
         <Ticker items={quotes} />
         <header className="site-head">
           <a className="skip" href="#contenu">Aller au contenu</a>

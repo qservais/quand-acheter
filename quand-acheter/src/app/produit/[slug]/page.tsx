@@ -16,8 +16,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const p = product((await params).slug); if (!p) return {};
   const v = withVerdict(p).v;
   return {
-    title: `${p.name} : historique du prix et bon moment pour acheter`,
-    description: `${p.name} à ${eur(v.current)} chez ${merchant(p.merchant).name}. Plus bas relevé : ${eur(v.minAll)}. Verdict : ${v.label}.`,
+    title: `${p.name} : prix et historique`,
+    description: `${p.name} à ${eur(v.current)} chez ${merchant(p.merchant).name}. Plus bas relevé : ${eur(v.minAll)}. Historique des prix et bons mois pour l’acheter en Belgique.`,
     alternates: { canonical: `/produit/${p.slug}/` },
     robots: { index: indexable(p), follow: true }, // au moins 3 dates de prix réelles
   };

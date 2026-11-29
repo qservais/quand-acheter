@@ -1,0 +1,9 @@
+import Gaps from "@/components/Gaps";
+import { gaps, gapList } from "@/lib/collections";
+import { eur, meta } from "@/lib/data";
+import { date } from "@/lib/market";
+import { page as share } from "@/lib/share";
+const n = gaps().length;
+export const metadata = share({ title: "Même produit, moins cher ailleurs : les écarts du jour", description: `${n} produits high-tech vendus à des prix différents selon le magasin en Belgique : Coolblue, MediaMarkt, Gomibo, Alternate.`, path: "/moins-cher/", img: "moins-cher" });
+export default function Page() { const l = gapList(60), day = meta().lastRun?.slice(0, 10) ?? "";
+  return (<><h1>Moins cher ailleurs</h1>{l.length > 0 ? <><p className="lead">{n} produits ont un prix différent selon le magasin. Le plus grand écart du jour : {eur(gaps()[0].gap)}.</p><p className="stat">Prix en stock, relevés au <time dateTime={day}>{date(day)}</time>.</p><Gaps list={l} /></> : <p className="lead">Les prochains écarts arrivent avec le relevé.</p>}</>); }

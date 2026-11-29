@@ -1,6 +1,8 @@
 import { page as share } from "@/lib/share";
 import type { Metadata } from "next";
 import { SITE_URL } from "../../../../config/site.mjs";
+import { kind } from "@/lib/collections";
+import { duels } from "@/lib/versus";
 import { notFound } from "next/navigation";
 import Remind from "@/components/Remind";
 import ProductCard from "@/components/ProductCard";
@@ -32,6 +34,8 @@ export default async function Page({ params }: { params: Promise<{ cat: string }
     <nav className="rail" aria-label="Autres catégories">{navCategories.map((x) => { const f = byCategory(x.slug).find((p) => p.image && !/apple tv|shield/i.test(p.name)); return <a key={x.slug} href={`/meilleur-moment-pour-acheter/${x.slug}/`} aria-current={x.slug === c.slug ? "page" : undefined}>{f?.image && <i><img src={f.image} srcSet={set(f.image)} sizes="132px" alt="" width={132} height={132} loading="lazy" /></i>}<span>{x.name}</span></a>; })}</nav>
     {ps.length ? <div className="products edge full">{ps.map((p, i) => <ProductCard key={p.id} p={p} lead={i < 2} />)}</div> : <p className="muted">Les premiers produits arrivent avec le prochain relevé.</p>}
     {families.some((x) => x.cat === c.slug) && <><h2>Par modèle</h2><div className="chips">{families.filter((x) => x.cat === c.slug).map((x) => <a key={x.slug} href={`/quand-acheter/${x.slug}/`}>Quand acheter {x.one}</a>)}</div></>}
+    {kind("budget").some((x) => x.cat === c.slug) && <><h2>Par budget</h2><div className="chips">{kind("budget").filter((x) => x.cat === c.slug).map((x) => <a key={x.slug} href={x.path}>{x.short}</a>)}</div></>}
+    {duels().some((d) => d.a.cat === c.slug) && <><h2>Comparer</h2><div className="chips">{duels().filter((d) => d.a.cat === c.slug).slice(0, 14).map((d) => <a key={d.slug} href={`/comparer/${d.slug}/`}>{d.a.full} ou {d.b.full}</a>)}</div></>}
     {GUIDES.some((g) => g.cat === c.slug) && <><h2>Bien choisir</h2><div className="gl">{GUIDES.filter((g) => g.cat === c.slug).map((g) => <a key={g.slug} href={`/guides/${g.slug}/`}><span><b>{g.title}</b><small>{g.description}</small></span></a>)}</div></>}
     <h2>Les mois les plus favorables</h2>
     <ol className="year">{MONTHS.map((m, i) => { const on = c.bestMonths.includes(i + 1), now = new Date().getMonth() === i; return <li key={m} className={`${on ? "best" : ""}${now ? " now" : ""}`}><span>{m[0].toUpperCase() + m.slice(1)}</span>{on && <small>favorable</small>}{now && !on && <small>ce mois-ci</small>}</li>; })}</ol>

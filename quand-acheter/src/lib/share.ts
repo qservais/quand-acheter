@@ -4,6 +4,9 @@ import { deals } from "./deals";
 import { families, rows } from "./families";
 import { GUIDES } from "./guides";
 import { split } from "./title";
+import { collections, facts, gaps, gapList, kind } from "./collections";
+import { duels } from "./versus";
+import { nextCyber, nextSales } from "./events";
 import { SITE_NAME } from "../../config/site.mjs";
 // Aperçus affichés quand un lien est partagé (Messenger, WhatsApp, iMessage, LinkedIn, Discord…).
 export type Card = { over: string; title: string; sub?: string; price?: string; tag?: string; good?: boolean; months?: number[]; points?: number[]; list?: { name: string; price: string; off: string }[] };
@@ -19,9 +22,18 @@ const fixed: Record<string, () => Card> = {
   produits: () => ({ over: `Relevé du ${fr(day())}`, title: "Tous les produits et leurs prix" }),
   calendrier: () => ({ over: "Calendrier", title: nb("Quel mois acheter quoi ?") }),
 };
+const extra = (): [string, () => Card][] => [
+  ["idees-cadeaux", () => ({ over: "Par budget", title: "Idées cadeaux high-tech par budget" })],
+  ["comparer", () => ({ over: "Modèle contre modèle", title: nb("Lequel acheter ?") })],
+  ["cyber-monday", () => ({ over: fr(nextCyber()), title: `Cyber Monday ${nextCyber().slice(0, 4)}`, list: deals.slice(0, 3).map((x) => ({ name: split(x.p.name).base, price: eur(x.p.v.current), off: `−${Math.round(x.d.off * 100)} %` })) })],
+  ["soldes", () => { const s = nextSales(); return { over: "Belgique", title: `${s.name} ${s.from.slice(0, 4)}`, sub: `Du ${fr(s.from)} au ${fr(s.to)}` }; }],
+  ["moins-cher", () => ({ over: `${gaps().length} écarts de prix`, title: "Même produit, moins cher ailleurs", list: gapList(3).map((x) => ({ name: split(x.p.name).base, price: eur(x.from.price), off: `−${eur(x.gap)}` })) })],
+  ...collections().map((c): [string, () => Card] => [`${c.kind === "marque" ? "marque" : "selection"}-${c.slug}`, () => { const f = facts(c.items); return { over: c.kind === "marque" ? "Prix en Belgique" : "Prix du jour", title: c.h1, sub: `${f.here.length} en stock`, price: f.min ? `dès ${eur(f.min)}` : undefined }; }]),
+  ...duels().map((d): [string, () => Card] => [`duel-${d.slug}`, () => ({ over: nb("Lequel acheter ?"), title: nb(`${d.a.full} ou ${d.b.full} ?`), list: [d.a, d.b].map((m) => ({ name: m.full, price: m.on ? `dès ${eur(m.min)}` : "Indisponible", off: "" })) })]),
+];
 let all: Map<string, () => Card> | null = null;
 export const cards = () => all ??= new Map<string, () => Card>([
-  ...Object.entries(fixed),
+  ...Object.entries(fixed), ...extra(),
   ...GUIDES.map((g): [string, () => Card] => [`guide-${g.slug}`, () => ({ over: g.topic, title: nb(g.title) })]),
   ...families.map((f): [string, () => Card] => [`quand-${f.slug}`, () => { const r = rows(f).filter((x) => x.stock), min = r.length ? Math.min(...r.map((x) => best(x.p).price)) : 0; return { over: "Le meilleur moment", title: nb(`Quand acheter ${f.one} ?`), price: min ? `dès ${eur(min)}` : undefined, months: f.months }; }]),
   ...categories.map((c): [string, () => Card] => [`rayon-${c.slug}`, () => ({ over: "Le meilleur moment", title: nb(`Quand acheter ${c.one} ?`), months: c.bestMonths })]),

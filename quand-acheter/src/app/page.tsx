@@ -6,7 +6,9 @@ import "./hero.css";
 import Search from "@/components/Search";
 import { live, inStock, navCategories, withVerdict, eur, MONTHS, byCategory } from "@/lib/data";
 import { split } from "@/lib/title";
-import { searchPages } from "@/lib/pages";
+import Gaps from "@/components/Gaps";
+import { gapList, gaps, kind } from "@/lib/collections";
+import { duels } from "@/lib/versus";
 import { deals } from "@/lib/deals";
 import { families } from "@/lib/families";
 import { FEATURED, GUIDES } from "@/lib/guides";
@@ -29,6 +31,7 @@ export default function Home() {
   const picks = [...photo.filter((p) => drop(p) < -0.05).sort((x, y) => drop(x) - drop(y)), ...photo.filter((p) => WANTED.test(p.name)).sort((x, y) => y.v.current - x.v.current), ...photo];
   const chosen = navCategories.map((c) => picks.find((p) => p.category === c.slug)).filter((p) => !!p).slice(0, 9).sort((x, y) => drop(x) - drop(y));
   const scenes = chosen.map((p) => ({ slug: p.slug, name: p.name, base: split(p.name).base, specs: split(p.name).specs.join(", "), image: p.image!, tone: p.v.tone, category: navCategories.find((c) => c.slug === p.category)!.name, points: p.history.map(({ d, p: x }) => ({ d, p: x })) }));
+  const gapTop = gapList(5);
   const star = scenes[0];
   // Grille des catégories : un visuel simple (pas de lot), deux cases larges si besoin pour finir les rangées de quatre.
   const covers = navCategories.map((c) => { const all = byCategory(c.slug), here = photo.filter((p) => p.category === c.slug), plain = here.filter((p) => !PACK.test(p.name));
@@ -41,7 +44,7 @@ export default function Home() {
       <h1><span className="sr">J’achète ou j’attends ? Prix high-tech en Belgique</span>
         {["J’achète", "ou j’attends ?"].map((l, n) => <span key={l} className="big" aria-hidden="true">{[...l].map((x, i) => <Fragment key={i}>{x === " " ? "\u00a0" : <span style={{ "--i": n * 6 + i } as React.CSSProperties}>{x}</span>}</Fragment>)}</span>)}
       </h1>
-      <Search pages={searchPages} items={[...ps].sort((a, b) => Number(b.id.match(/\d+$/)![0]) - Number(a.id.match(/\d+$/)![0])).map((p) => ({ slug: p.slug, name: p.name, price: eur(p.v.current), cat: navCategories.find((c) => c.slug === p.category)?.name ?? "", stock: inStock(p) }))} />
+      <Search />
     </Hero>
     <section className="tabs full" aria-label="Produits par catégorie">
       {tabs.map((t, i) => <input key={t.id} className="sr" type="radio" name="rayon" id={`t-${t.id}`} defaultChecked={i === 0} />)}
@@ -49,12 +52,15 @@ export default function Home() {
       <div className="panels">{tabs.map((t) => <div key={t.id} className="row" tabIndex={0} role="group" aria-label={t.name}>{t.items.map((p) => <ProductCard key={p.id} p={p} />)}</div>)}</div>
       <p className="all pad"><a className="btn" href="/baisses/">Les {deals.length} vraies baisses</a></p>
     </section>
+    {gapTop.length > 3 && <section><h2>Même produit, moins cher ailleurs</h2><Gaps list={gapTop} /><p className="all"><a className="btn" href="/moins-cher/">Les {gaps().length} écarts du jour</a></p></section>}
     <section className="cats" aria-labelledby="rayons"><h2 id="rayons">Toutes les catégories</h2>
       <nav className="bento" aria-label="Toutes les catégories">{covers.map(({ c, f, n, min }, i) => <a key={c.slug} className={wide.includes(i) ? "w" : undefined} href={`/meilleur-moment-pour-acheter/${c.slug}/`}>
         <span className="bt"><b>{c.name}</b><small>{n} produits</small></span>
         {f?.image && <img src={f.image} srcSet={set(f.image)} sizes="(max-width:760px) 40vw, 22vw" alt="" width={500} height={500} loading="lazy" decoding="async" />}
         <span className="bp">dès {eur(min)}</span></a>)}</nav></section>
     <section className="cats"><h2>Quand acheter quoi ?</h2><div className="chips">{families.slice(0, 22).map((x) => <a key={x.slug} href={`/quand-acheter/${x.slug}/`}>{x.name}</a>)}<a href="/quand-acheter/">Tout voir</a></div></section>
+    <section className="cats"><h2>Idées cadeaux</h2><div className="chips">{kind("cadeau").map((c) => <a key={c.slug} href={c.path}>{c.short}</a>)}</div></section>
+    <section className="cats"><h2>Comparer avant d’acheter</h2><div className="chips">{duels().filter((d) => /iphone|galaxy s|pixel|watch|ipad|macbook|airpods/i.test(d.a.full)).slice(0, 14).map((d) => <a key={d.slug} href={`/comparer/${d.slug}/`}>{d.a.full} ou {d.b.full}</a>)}<a href="/comparer/">Tout comparer</a></div></section>
     <section><h2>Faut-il acheter en {MONTHS[m - 1]} ?</h2>
       <div className="season-wrap"><table className="season"><caption className="sr">Mois favorables par catégorie</caption>
         <thead><tr><th scope="col"><span className="sr">Catégorie</span></th>{MONTHS.map((n, i) => <th key={n} scope="col" className={i + 1 === m ? "now" : ""}><abbr title={n}>{n[0].toUpperCase()}</abbr></th>)}<th scope="col" className="say"><span className="sr">Conseil</span></th></tr></thead>

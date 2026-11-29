@@ -31,6 +31,9 @@ jobs:
           git add data
           git diff --cached --quiet || (git commit -m "Relevé des prix $(date -u +%F)")
           for i in 1 2 3 4; do git pull --rebase --autostash && git push && exit 0; sleep 15; done; exit 1
+      - name: Signaler les pages mises à jour (IndexNow)
+        continue-on-error: true
+        run: sleep 300 && node scripts/indexnow.mjs
       - name: Empêcher la mise en veille du planning (GitHub, 60 jours)
         if: always()
         continue-on-error: true

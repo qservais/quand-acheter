@@ -4,7 +4,7 @@ import { CATEGORIES } from "../../config/categories.mjs";
 import { MERCHANTS } from "../../config/merchants.mjs";
 import { verdict, type Verdict } from "./score";
 
-export type Point = { d: string; p: number; s: number; a?: 1 }; // a: prix archivé (Wayback Machine)
+export type Point = { d: string; p: number; s: number; a?: 1 }; // a: prix archivé
 export type Product = {
   id: string; slug: string; merchant: string; url: string; category: string; name: string;
   brand: string | null; image: string | null; gtin: string | null; firstSeen: string; lastSeen: string; history: Point[];
@@ -25,6 +25,8 @@ export function allProducts(): Product[] {
 const used = () => new Set(allProducts().map((p) => p.category));
 // Seules les catégories qui ont des produits sont affichées.
 export const categories = (CATEGORIES as unknown as Category[]).filter((c) => used().has(c.slug));
+// Rayons assez fournis pour la navigation ; les autres gardent leur page.
+export const navCategories = categories.filter((c) => allProducts().filter((p) => p.category === c.slug).length >= 4);
 export const category = (slug: string) => categories.find((c) => c.slug === slug);
 export const product = (slug: string) => allProducts().find((p) => p.slug === slug);
 export const byCategory = (slug: string) => allProducts().filter((p) => p.category === slug);

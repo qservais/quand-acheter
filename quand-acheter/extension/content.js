@@ -10,7 +10,11 @@
     const a = document.createElement("a");
     a.href = `https://quandacheter.com/produit/${p.slug}`; a.target = "_blank";
     a.style.cssText = `position:fixed;right:16px;bottom:16px;z-index:2147483647;background:#fff;color:#16181d;border:2px solid ${color};border-radius:12px;padding:10px 14px;font:14px system-ui;box-shadow:0 4px 16px rgba(0,0,0,.15);text-decoration:none`;
-    a.innerHTML = `<b style="color:${color}">⏱ ${p.label}</b><br>Plus bas relevé : ${p.min} € · ${p.days} j de suivi`;
+    const b = document.createElement("b");
+    b.style.color = color;
+    b.textContent = `⏱ ${p.label}`;
+    a.rel = "noopener";
+    a.append(b, document.createElement("br"), `Plus bas relevé : ${p.min} € · ${p.days} j de suivi`);
     document.body.appendChild(a);
   });
 })();

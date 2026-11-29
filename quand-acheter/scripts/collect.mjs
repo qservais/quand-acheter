@@ -50,10 +50,11 @@ const locs = (xml) => [...xml.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)].map((m) 
 
 async function discover(m, need, rejected) {
   // Parcourt l'index de sitemaps jusqu'à trouver assez de produits par catégorie.
-  const found = {}; const queue = [m.sitemapIndex]; let seen = 0;
+  const found = {}; const queue = [m.sitemapIndex, ...(m.sitemaps || [])], stats = []; let seen = 0;
   while (queue.length && seen < 60) {
     const xml = await get(queue.shift()); seen++; await sleep(500);
     if (!xml) continue;
+    stats.push(locs(xml).length);
     for (const u of locs(xml)) {
       if (/\.xml(\.gz)?$/.test(u)) { queue.push(u); continue; }
       if (!m.productUrl.test(u) || rejected.has(u)) continue;
@@ -63,6 +64,7 @@ async function discover(m, need, rejected) {
     }
     if (Object.values(need).every((n) => n <= 0)) break;
   }
+  console.log(`[${m.id}] adresses lues par sitemap :`, stats.join(", "));
   return found;
 }
 

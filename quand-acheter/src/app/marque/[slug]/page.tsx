@@ -1,0 +1,22 @@
+import { notFound } from "next/navigation";
+import Listing from "@/components/Listing";
+import { categories, eur } from "@/lib/data";
+import { collections, facts, kind, price } from "@/lib/collections";
+import { families, members } from "@/lib/families";
+import { duels } from "@/lib/versus";
+import { page as share } from "@/lib/share";
+const mine = () => collections().filter((c) => c.kind === "marque");
+const get = (s: string) => mine().find((c) => c.slug === s);
+export const dynamicParams = false;
+export const generateStaticParams = () => mine().map((c) => ({ slug: c.slug }));
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const c = get((await params).slug); if (!c) return {}; const f = facts(c.items);
+  return { ...share({ title: c.title, description: `${f.here.length} produits ${c.h1} en stock en Belgique, de ${eur(f.min ?? 0)} à ${eur(f.max ?? 0)}${f.low.length ? `, dont ${f.low.length} au plus bas prix connu` : ""}.`, path: c.path, img: `marque-${c.slug}` }), robots: { index: c.ok, follow: true } };
+}
+export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
+  const c = get((await params).slug); if (!c) notFound();
+  const f = facts(c.items), cats = categories.filter((x) => c.items.some((p) => p.category === x.slug)), ids = new Set(c.items.map((p) => p.id));
+  const fam = families.filter((x) => { const m = members(x); return m.length > 0 && m.filter((p) => ids.has(p.id)).length >= 1 && m.every((p) => (p.brand ?? "").toLowerCase().includes(c.h1.toLowerCase()) || ids.has(p.id)); });
+  const faq = [...(f.cheap ? [{ q: `Quel est le produit ${c.h1} le moins cher ?`, a: `${f.cheap.name}, à ${eur(price(f.cheap))}.` }] : []), ...(f.top ? [{ q: `Quelle est la plus forte baisse ${c.h1} ?`, a: `${f.top.name}, à ${eur(price(f.top))} : ${Math.round(f.off(f.top) * 100)} % sous son prix médian connu.` }] : [])];
+  return <Listing h1={`${c.h1} : prix et baisses en Belgique`} crumb={[{ href: "/", label: "Accueil" }, { href: "/marque/", label: "Marques" }]} items={c.items} faq={faq} what={`produits ${c.h1}`} links={[{ title: "Quand acheter", list: fam.map((x) => ({ href: `/quand-acheter/${x.slug}/`, label: x.name })) }, { title: "Comparer", list: duels().filter((d) => d.a.brand.toLowerCase() === c.h1.toLowerCase()).slice(0, 12).map((d) => ({ href: `/comparer/${d.slug}/`, label: `${d.a.full} ou ${d.b.full}` })) }, { title: "Rayons", list: cats.map((x) => ({ href: `/meilleur-moment-pour-acheter/${x.slug}/`, label: x.name })) }, { title: "Autres marques", list: kind("marque").filter((x) => x.slug !== c.slug).map((x) => ({ href: x.path, label: x.h1 })) }]} />;
+}

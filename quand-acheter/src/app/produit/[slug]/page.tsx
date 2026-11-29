@@ -6,7 +6,7 @@ import { notFound } from "next/navigation";
 import { families } from "@/lib/families";
 import Remind from "@/components/Remind";
 import Name from "@/components/Name";
-import { offers } from "@/lib/offers";
+import { listed, offers } from "@/lib/offers";
 import { split } from "@/lib/title";
 import { previous } from "@/lib/previous";
 import Share from "@/components/Share";
@@ -14,7 +14,7 @@ import ProductCard from "@/components/ProductCard";
 import { SITE_URL } from "../../../../config/site.mjs";
 import PriceChart from "@/components/PriceChart";
 import { elsewhere, ldJson, set } from "@/lib/market";
-import { allProducts, product, category, withVerdict, buyUrl, merchant, eur, indexable, byCategory, navCategories, stale, MONTHS } from "@/lib/data";
+import { allProducts, product, category, withVerdict, buyUrl, merchant, eur, byCategory, navCategories, stale, MONTHS } from "@/lib/data";
 
 export const dynamicParams = false;
 export function generateStaticParams() { return allProducts().map((p) => ({ slug: p.slug })); }
@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: `${p.name} : prix et historique`,
     description: `${p.name} à ${eur(v.current)} chez ${merchant(p.merchant).name}. Plus bas relevé : ${eur(v.minAll)}. Historique des prix et bons mois pour l’acheter en Belgique.`,
     path: `/produit/${p.slug}/`, img: `produit-${p.slug}` }),
-    robots: { index: indexable(p), follow: true }, // au moins 3 dates de prix réelles
+    robots: { index: listed(p), follow: true }, // au moins 3 dates de prix réelles
   };
 }
 

@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { SELLERS } from "../../config/sellers.mjs";
-import { buyUrl, inStock, merchant, stale, withVerdict, type Product } from "./data";
+import { buyUrl, indexable, inStock, merchant, stale, withVerdict, type Product } from "./data";
 export type Offer = { id: string; name: string; url: string; price: number; stock: boolean; store?: boolean; date: string; own: boolean };
 type Raw = { u: string; p: number; s: number; d: string };
 let db: Record<string, Record<string, Raw>> | null = null;
@@ -16,3 +16,5 @@ export function offers(p: Product): Offer[] {
 export const best = (p: Product) => offers(p)[0];
 export const others = (p: Product) => Object.keys(load()[p.id] ?? {}).length;
 export type Priced = ReturnType<typeof withVerdict>;
+// Page utile aux moteurs : un vrai historique, ou au moins deux marchands à comparer.
+export const listed = (p: Product) => indexable(p) || (!stale(p) && offers(p).filter((o) => o.stock).length > 1);

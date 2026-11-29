@@ -1,0 +1,40 @@
+import { category, deal, eur, inStock, live, navCategories, withVerdict } from "./data";
+import { best, offers } from "./offers";
+import { split } from "./title";
+export type Item = ReturnType<typeof withVerdict>;
+export type Collection = { slug: string; kind: "budget" | "cadeau" | "marque"; path: string; title: string; h1: string; short: string; cat?: string; max?: number; items: Item[]; ok: boolean };
+export const slugify = (t: string) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[’']/g, "-").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const price = (p: Item) => best(p).price;
+const buyable = (p: Item) => best(p).stock;
+const off = (p: Item) => { const d = deal(p, 2); return d && price(p) <= d.low * 1.005 ? d.off : 0; };
+// D'abord les vraies baisses, puis du moins cher au plus cher.
+const order = (a: Item, b: Item) => Number(buyable(b)) - Number(buyable(a)) || off(b) - off(a) || price(a) - price(b);
+// Une seule couleur par modèle et par prix.
+const solo = (l: Item[]) => { const seen = new Set<string>(); return l.filter((p) => { const k = `${split(p.name).base}|${(p.name.match(/\d+\s?(?:Go|To|mm)/gi) ?? []).join()}`.toLowerCase(); return !seen.has(k) && !!seen.add(k); }); };
+const all = () => live().map(withVerdict);
+const BUDGETS: Record<string, number[]> = { smartphones: [200, 300, 400, 500, 800], televiseurs: [500, 800, 1000, 1500], "ordinateurs-portables": [500, 800, 1000, 1500], "ecouteurs-casques": [100, 150, 200], tablettes: [300, 500, 800], "montres-connectees": [200, 300, 500], ecrans: [200, 300, 500], "aspirateurs-robots": [300, 500, 800], "aspirateurs-balais": [300, 500], "appareils-photo": [500, 1000], "machines-a-cafe": [150, 300, 500], "friteuses-air": [100, 150], enceintes: [100, 200, 300], consoles: [300, 500] };
+const GIFT = new Set(["ecouteurs-casques", "enceintes", "montres-connectees", "consoles", "tablettes", "friteuses-air", "machines-a-cafe", "appareils-photo", "smartphones"]);
+let cache: Collection[] | null = null;
+export const collections = (): Collection[] => cache ??= (() => {
+  const ps = all(), out: Collection[] = [];
+  for (const [cat, steps] of Object.entries(BUDGETS)) { const c = category(cat); if (!c) continue; const mine = ps.filter((p) => p.category === cat && buyable(p));
+    for (const max of steps) { const items = solo(mine.filter((p) => price(p) <= max).sort(order)); if (!items.length) continue; const ok = items.length >= 4 && items.length <= solo(mine).length * 0.95;
+      const n = c.name.toLowerCase(); out.push({ slug: `${cat}-moins-de-${max}-euros`, kind: "budget", path: `/selection/${cat}-moins-de-${max}-euros/`, title: `${c.name} à moins de ${max} € : prix du jour en Belgique`, h1: `${c.name} à moins de ${max} €`, short: `Moins de ${max} €`, cat, max, items, ok }); if (!n) break; } }
+  for (const max of [50, 100, 150, 200, 300, 500]) { const items = solo(ps.filter((p) => GIFT.has(p.category) && buyable(p) && price(p) <= max && price(p) >= max * 0.35).sort(order)).slice(0, 48); if (!items.length) continue;
+    out.push({ slug: `idees-cadeaux-moins-de-${max}-euros`, kind: "cadeau", path: `/selection/idees-cadeaux-moins-de-${max}-euros/`, title: `Idées cadeaux high-tech à moins de ${max} € en Belgique`, h1: `Idées cadeaux à moins de ${max} €`, short: `Moins de ${max} €`, max, items, ok: items.length >= 6 }); }
+  const by = new Map<string, Item[]>(); for (const p of ps) { const b = (p.brand ?? "").replace(/^Soundcore by Anker$/i, "Soundcore").trim(); if (b) by.set(b, [...(by.get(b) ?? []), p]); }
+  for (const [b, l] of by) { const items = solo(l.toSorted(order)); if (l.length < 4) continue; out.push({ slug: slugify(b), kind: "marque", path: `/marque/${slugify(b)}/`, title: `${b} : prix, baisses et bons moments en Belgique`, h1: b, short: b, items, ok: l.filter(inStock).length >= 5 && items.length >= 5 }); }
+  return out;
+})();
+export const kind = (k: Collection["kind"]) => collections().filter((c) => c.kind === k && c.ok);
+export function facts(items: Item[]) {
+  const here = items.filter(buyable), ps = here.map(price).sort((a, b) => a - b), low = here.filter((p) => off(p) >= 0.05).sort((a, b) => off(b) - off(a)), cheap = here.toSorted((a, b) => price(a) - price(b))[0];
+  return { here, min: ps[0], max: ps.at(-1), median: ps[Math.floor(ps.length / 2)], low, cheap, top: low[0], off };
+}
+// Même produit, prix différents selon le marchand.
+export type Gap = { p: Item; from: ReturnType<typeof offers>[number]; to: ReturnType<typeof offers>[number]; gap: number; pct: number; n: number };
+let g0: Gap[] | null = null;
+export const gaps = (): Gap[] => g0 ??= all().flatMap((p): Gap[] => { const l = offers(p).filter((o) => o.stock); if (l.length < 2) return []; const from = l[0], to = l.at(-1)!, gap = Math.round((to.price - from.price) * 100) / 100; return gap >= 5 && gap / to.price >= 0.03 ? [{ p, from, to, gap, pct: gap / to.price, n: l.length }] : []; }).sort((a, b) => b.gap - a.gap);
+export const gapList = (n: number) => { const seen = new Set<string>(); return gaps().filter((x) => { const k = split(x.p.name).base; return !seen.has(k) && !!seen.add(k); }).slice(0, n); };
+export const catChips = () => navCategories;
+export { price, buyable, eur };

@@ -134,7 +134,7 @@ async function main() {
     const t = (tracked[m.id] ||= {});
     await reconcile(m, t, rejected);
     const total = Object.values(t).flat().length;
-    const need = Object.fromEntries(CATEGORIES.map((c) => [c.slug, PER_CATEGORY - (t[c.slug]?.length || 0)]));
+    const need = Object.fromEntries(CATEGORIES.map((c) => [c.slug, (c.max ?? PER_CATEGORY) - (t[c.slug]?.length || 0)]));
     // La lecture des sitemaps est longue pour le marchand : une fois par semaine suffit.
     const age = (Date.now() - Date.parse(state[m.id] ?? 0)) / 864e5;
     if (Object.values(need).some((n) => n > 0) && (age >= 6.5 || total < 50 || process.env.DISCOVER === "1")) {

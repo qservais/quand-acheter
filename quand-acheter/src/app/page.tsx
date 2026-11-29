@@ -4,7 +4,7 @@ import Hero from "@/components/Hero";
 import "./hero.css";
 import Search from "@/components/Search";
 import { live, inStock, navCategories, withVerdict, eur, MONTHS, byCategory } from "@/lib/data";
-import { GUIDES } from "@/lib/guides";
+import { FEATURED, GUIDES } from "@/lib/guides";
 import { quote, set } from "@/lib/market";
 
 export const metadata = { alternates: { canonical: "/" } };
@@ -55,6 +55,6 @@ export default function Home() {
           <th scope="row"><a href={`/meilleur-moment-pour-acheter/${c.slug}/`}>{c.name}</a></th>
           {MONTHS.map((n, i) => { const best = c.bestMonths.includes(i + 1); return <td key={n} className={i + 1 === m ? "now" : ""}><i className={best ? "best" : ""} /><span className="sr">{best ? "favorable" : ""}</span></td>; })}
           <td className={`say ${on ? "on" : ""}`}>{on ? "Mois favorable" : `Plutôt ${MONTHS[(c.bestMonths.find((x) => x > m) ?? Math.min(...c.bestMonths)) - 1]}`}</td></tr>); })}</tbody></table></div></section>
-    <section><h2>Bien acheter</h2><div className="guides">{GUIDES.map((g) => <a key={g.slug} href={`/guides/${g.slug}/`}><h3>{g.title}</h3><p>{g.answer}</p></a>)}</div></section>
+    <section><h2>Bien acheter</h2><div className="guides">{FEATURED.map((g) => <a key={g.slug} href={`/guides/${g.slug}/`}><h3>{g.title}</h3><p>{g.description}</p></a>)}</div><p className="all"><a className="btn" href="/guides/">Les {GUIDES.length} guides</a></p></section>
   </>);
 }

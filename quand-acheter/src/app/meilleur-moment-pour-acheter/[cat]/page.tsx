@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { SITE_URL } from "../../../../config/site.mjs";
 import { notFound } from "next/navigation";
 import ProductCard from "@/components/ProductCard";
+import { GUIDES } from "@/lib/guides";
 import { ldJson, set } from "@/lib/market";
 import { inStock, categories, navCategories, category, byCategory, withVerdict, eur, MONTHS } from "@/lib/data";
 
@@ -26,6 +27,7 @@ export default async function Page({ params }: { params: Promise<{ cat: string }
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson({ "@context": "https://schema.org", "@type": "ItemList", name: c.name, itemListElement: ps.map((p, i) => ({ "@type": "ListItem", position: i + 1, name: p.name, url: `${SITE_URL}/produit/${p.slug}/` })) }) }} />
     <nav className="rail" aria-label="Autres catégories">{navCategories.map((x) => { const f = byCategory(x.slug).find((p) => p.image && !/apple tv|shield/i.test(p.name)); return <a key={x.slug} href={`/meilleur-moment-pour-acheter/${x.slug}/`} aria-current={x.slug === c.slug ? "page" : undefined}>{f?.image && <i><img src={f.image} srcSet={set(f.image)} sizes="132px" alt="" width={132} height={132} loading="lazy" /></i>}<span>{x.name}</span></a>; })}</nav>
     {ps.length ? <div className="products edge full">{ps.map((p, i) => <ProductCard key={p.id} p={p} lead={i < 2} />)}</div> : <p className="muted">Les premiers produits arrivent avec le prochain relevé.</p>}
+    {GUIDES.some((g) => g.cat === c.slug) && <><h2>Bien choisir</h2><div className="gl">{GUIDES.filter((g) => g.cat === c.slug).map((g) => <a key={g.slug} href={`/guides/${g.slug}/`}><span><b>{g.title}</b><small>{g.description}</small></span></a>)}</div></>}
     <h2>Les mois les plus favorables</h2>
     <ol className="year">{MONTHS.map((m, i) => { const on = c.bestMonths.includes(i + 1), now = new Date().getMonth() === i; return <li key={m} className={`${on ? "best" : ""}${now ? " now" : ""}`}><span>{m[0].toUpperCase() + m.slice(1)}</span>{on && <small>favorable</small>}{now && !on && <small>ce mois-ci</small>}</li>; })}</ol>
   </>);

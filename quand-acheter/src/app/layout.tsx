@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Hanken_Grotesk } from "next/font/google";
 import Logo, { Wordmark } from "@/components/Logo";
-import { GUIDES } from "@/lib/guides";
+import { FEATURED } from "@/lib/guides";
 import Motion from "@/components/Motion";
 import Ticker from "@/components/Ticker";
 import TabBar from "@/components/TabBar";
@@ -44,7 +44,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <div className="foot">
             <div><p className="foot-title">Acheter au bon moment</p><a className="btn" href="/produits/">Tous les produits</a></div>
             <nav aria-label="Catégories, pied de page"><p>Catégories</p>{navCategories.map((c) => <a key={c.slug} href={`/meilleur-moment-pour-acheter/${c.slug}/`}>{c.name}</a>)}</nav>
-            <nav aria-label="Guides, pied de page"><p>Guides</p><a href="/calendrier/">Calendrier des achats</a>{GUIDES.map((g) => <a key={g.slug} href={`/guides/${g.slug}/`}>{g.short}</a>)}</nav>
+            <nav aria-label="Guides, pied de page"><p>Guides</p><a href="/calendrier/">Calendrier des achats</a><a href="/guides/">Tous les guides</a>{FEATURED.slice(0, 4).map((g) => <a key={g.slug} href={`/guides/${g.slug}/`}>{g.short}</a>)}</nav>
             <nav aria-label="Informations"><p>Infos</p><a href="/produits/">Tous les produits</a><a href="/contact/">Contact</a><a href="/confidentialite/">Confidentialité</a><a href="/robot/">Robot</a><a href="/mentions-legales/">Mentions légales</a></nav>
           </div>
           <Wordmark className="foot-mark" />

@@ -1,0 +1,50 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import ProductCard from "@/components/ProductCard";
+import { families, rows } from "@/lib/families";
+import { GUIDES } from "@/lib/guides";
+import { category, eur, MONTHS } from "@/lib/data";
+import { ldJson } from "@/lib/market";
+import { SITE_URL } from "../../../../config/site.mjs";
+export const dynamicParams = false;
+export const generateStaticParams = () => families.map((f) => ({ slug: f.slug }));
+const get = (s: string) => families.find((f) => f.slug === s);
+const nb = (t: string) => t.replace(/ ([?!:;])/g, "\u00a0$1");
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const f = get((await params).slug); if (!f) return {};
+  const r = rows(f).filter((x) => x.stock), min = r.length ? Math.min(...r.map((x) => x.p.v.current)) : 0;
+  return { title: `Quand acheter ${f.one} ? Prix et meilleur moment`, description: `Meilleur moment pour acheter ${f.one} en Belgique : mois favorables, prix du jour${min ? ` dès ${eur(min)}` : ""} et plus bas connus, modèle par modèle.`, alternates: { canonical: `/quand-acheter/${f.slug}/` } };
+}
+export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
+  const f = get((await params).slug); if (!f) notFound();
+  const c = category(f.cat)!, all = rows(f), here = all.filter((x) => x.stock), prices = here.map((x) => x.p.v.current).sort((a, b) => a - b), m = new Date().getMonth() + 1;
+  const day = all.map((x) => x.p.lastSeen).sort().at(-1)!, date = (d: string) => new Date(d).toLocaleDateString("fr-BE", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+  const cheap = [...here].sort((a, b) => a.p.v.current - b.p.v.current)[0], floor = all.filter((x) => x.known).sort((a, b) => a.lo - b.lo)[0];
+  const atLow = here.filter((x) => x.known && x.gap < 0.01), next = f.months.toSorted((a, b) => a - b).find((x) => x >= m) ?? Math.min(...f.months);
+  const faq = [
+    { q: `Quel est le meilleur moment pour acheter ${f.one} ?`, a: f.answer },
+    { q: `Faut-il acheter ${f.one} en ${MONTHS[m - 1]} ?`, a: f.months.includes(m) ? `${MONTHS[m - 1][0].toUpperCase() + MONTHS[m - 1].slice(1)} fait partie des mois favorables. Vérifiez la courbe du modèle avant d’acheter.` : `Ce n’est pas une période particulièrement favorable. La prochaine est en général ${MONTHS[next - 1]}.` },
+    ...(cheap ? [{ q: `Quel est le prix le plus bas aujourd’hui ?`, a: `${cheap.p.name} à ${eur(cheap.p.v.current)}, au ${date(cheap.p.lastSeen)}.${floor ? ` Le plus bas prix connu de la famille est ${eur(floor.lo)} (${floor.p.name}, le ${date(floor.low.d)}).` : ""}` }] : []),
+    ...f.points.map(([q, a]) => ({ q, a })),
+  ];
+  const sib = families.filter((x) => x.cat === f.cat && x.slug !== f.slug), guides = GUIDES.filter((g) => g.cat === f.cat).slice(0, 4);
+  const ld = [{ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Accueil", item: `${SITE_URL}/` }, { "@type": "ListItem", position: 2, name: "Quand acheter", item: `${SITE_URL}/quand-acheter/` }, { "@type": "ListItem", position: 3, name: f.name }] },
+    { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map((x) => ({ "@type": "Question", name: x.q, acceptedAnswer: { "@type": "Answer", text: x.a } })) },
+    { "@context": "https://schema.org", "@type": "ItemList", name: f.name, itemListElement: all.slice(0, 30).map((x, i) => ({ "@type": "ListItem", position: i + 1, name: x.p.name, url: `${SITE_URL}/produit/${x.p.slug}/` })) }];
+  return (<>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(ld) }} />
+    <nav className="pp-crumb" aria-label="Fil d’Ariane"><a href="/">Accueil</a><span aria-hidden="true">/</span><a href="/quand-acheter/">Quand acheter</a><span aria-hidden="true">/</span><a href={`/meilleur-moment-pour-acheter/${c.slug}/`}>{c.name}</a></nav>
+    <h1 className="qa-h1">Quand acheter {f.one}{"\u00a0"}?</h1>
+    <p className="lead">{f.answer}</p>
+    {here.length > 0 && <p className="stat">{here.length} modèle{here.length > 1 ? "s" : ""} en stock, de {eur(prices[0])} à {eur(prices.at(-1)!)}{atLow.length ? `, dont ${atLow.length} au plus bas connu` : ""}. Prix du <time dateTime={day}>{date(day)}</time>.</p>}
+    <h2>Les mois favorables</h2>
+    <ol className="year">{MONTHS.map((n, i) => { const on = f.months.includes(i + 1); return <li key={n} className={`${on ? "best" : ""}${m === i + 1 ? " now" : ""}`}><span>{n[0].toUpperCase() + n.slice(1)}</span>{on && <small>favorable</small>}{m === i + 1 && !on && <small>ce mois-ci</small>}</li>; })}</ol>
+    <h2>Prix par modèle</h2>
+    <div className="qa-wrap" tabIndex={0} role="group" aria-label={`Prix : ${f.name}`}><table className="qa-table"><thead><tr><th scope="col">Modèle</th><th scope="col">Aujourd’hui</th><th scope="col">Plus bas connu</th><th scope="col">Écart</th></tr></thead>
+      <tbody>{all.slice(0, 30).map((x) => <tr key={x.p.id}><th scope="row"><a href={`/produit/${x.p.slug}/`}>{x.p.name}</a></th><td>{x.stock ? <b>{eur(x.p.v.current)}</b> : <small>Indisponible</small>}</td><td>{x.known ? <>{eur(x.lo)}<small>{date(x.low.d)}</small></> : <small>Premier relevé</small>}</td><td>{!x.known || !x.stock ? "–" : x.gap < 0.005 ? <span className="lowtag">Au plus bas</span> : `+${Math.round(x.gap * 100)} %`}</td></tr>)}</tbody></table></div>
+    <section className="pp-faq qa-faq"><h2>Questions fréquentes</h2>{faq.map((x, i) => <details key={x.q} className="acc" open={i === 0}><summary>{nb(x.q)}</summary><p>{x.a}</p></details>)}</section>
+    {here.length > 1 && <><h2>Modèles en stock</h2><div className="products">{here.filter((x) => x.p.image).slice(0, 8).map((x) => <ProductCard key={x.p.id} p={x.p} />)}</div></>}
+    {guides.length > 0 && <><h2>Bien choisir</h2><div className="gl">{guides.map((g) => <a key={g.slug} href={`/guides/${g.slug}/`}><span><b>{g.title}</b><small>{g.description}</small></span></a>)}</div></>}
+    <h2>Voir aussi</h2><div className="chips"><a href={`/meilleur-moment-pour-acheter/${c.slug}/`}>Quand acheter {c.one}</a>{sib.map((x) => <a key={x.slug} href={`/quand-acheter/${x.slug}/`}>Quand acheter {x.one}</a>)}</div>
+  </>);
+}

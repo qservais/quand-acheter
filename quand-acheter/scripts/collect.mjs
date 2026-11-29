@@ -66,11 +66,13 @@ async function discover(m, need, rejected, known) {
       if (!cat && missed.length < 40 && /(samsung|lg-|sony|philips|tcl|hisense|panasonic).*(\b4k|\b8k|led|uhd|-tv)/i.test(u)) missed.push(u.split("/").pop());
       if (!cat || (need[cat] ?? 0) <= 0 || known.has(u)) continue;
       known.add(u);
-      (found[cat] ||= []).push(u); need[cat]--;
+      (found[cat] ||= []).push(u);
     }
-    if (Object.values(need).every((n) => n <= 0)) break;
   }
   console.log(`[${m.id}] adresses lues par sitemap :`, stats.length, "fichiers,", stats.reduce((a, b) => a + b, 0), "adresses");
+  // Les références les plus récentes d'abord : ce sont celles que l'on cherche et qui restent en vente.
+  const num = (u) => Number(u.match(/\/(\d{4,})\b/)?.[1] ?? 0);
+  for (const c in found) found[c] = found[c].sort((a, b) => num(b) - num(a)).slice(0, need[c]);
   if (missed.length) console.log(`[${m.id}] téléviseurs possibles non classés :`, missed.join(" "));
   return found;
 }

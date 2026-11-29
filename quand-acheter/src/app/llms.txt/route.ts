@@ -1,5 +1,6 @@
 // Plan du site lisible par les assistants, régénéré à chaque relevé.
 import { navCategories, byCategory, live, meta } from "@/lib/data";
+import { families } from "@/lib/families";
 import { GUIDES } from "@/lib/guides";
 import { SITE_URL } from "../../../config/site.mjs";
 export const dynamic = "force-static";
@@ -14,6 +15,10 @@ Pour citer un prix, donner sa date de relevé et le lien de la fiche. Un prix ma
 ## Catégories
 
 ${navCategories.map((c) => `- [${c.name}](${SITE_URL}/meilleur-moment-pour-acheter/${c.slug}/): ${byCategory(c.slug).length} produits. ${c.why}`).join("\n")}
+
+## Quand acheter
+
+${families.map((x) => `- [Quand acheter ${x.one} ?](${SITE_URL}/quand-acheter/${x.slug}/): ${x.answer}`).join("\n")}
 
 ## Guides
 

@@ -96,7 +96,7 @@ function Chart({ history, merchant }: { history: Point[]; merchant: string }) {
 
   const [x0, x1, y0, y1] = dom, R = w - P.r, B = H - P.b;
   const X = (t: number) => P.l + ((t - x0) / (x1 - x0)) * (R - P.l), Y = (v: number) => P.t + (1 - (v - y0) / (y1 - y0)) * (B - P.t);
-  // Trait plein en escalier entre nos relevés ; pointillé dès qu'un prix archivé est concerné ou qu'il y a trop peu de points.
+  // Trait plein en escalier entre nos relevés ; pointillé dès qu'un ancien prix est concerné ou qu'il y a trop peu de points.
   const solid: string[] = [], dash: string[] = [];
   let area = `M${X(ts[0])},${Y(history[0].p)}`;
   for (let k = 1; k < n; k++) {
@@ -134,13 +134,13 @@ function Chart({ history, merchant }: { history: Point[]; merchant: string }) {
   return (<figure className="qc">
     <div className="qc-head">
       <div><span className="qc-sub">{merchant} · {day(now.d)}</span><strong className="qc-price">{eur(now.p)}</strong>
-        <div className="qc-changes"><Change from={prev.p} to={now.p} label={`depuis le ${day(prev.d)}${prev.a ? " (prix archivé)" : ""}`} />
+        <div className="qc-changes"><Change from={prev.p} to={now.p} label={`depuis le ${day(prev.d)}${prev.a ? " (ancien prix)" : ""}`} />
           {view.length > 2 && <Change from={view[0].p} to={now.p} label={`sur la période, depuis le ${day(view[0].d)}`} />}</div></div>
       {usable.length > 1 && <div className="qc-ranges" role="group" aria-label="Période">{usable.map(([l, d]) =>
         <button key={l} type="button" aria-pressed={range === d} onClick={() => { setRange(d); setAt(null); }}>{l}</button>)}</div>}
     </div>
     <div ref={box} className="qc-plot" tabIndex={0} role="slider" aria-label="Parcourir les prix, flèches gauche et droite" aria-valuemin={1} aria-valuemax={view.length} aria-valuenow={i - start + 1}
-      aria-valuetext={`${day(sel.d)} : ${eur(sel.p)}${sel.a ? ", prix archivé" : ""}${sel.s ? "" : ", indisponible"}`}
+      aria-valuetext={`${day(sel.d)} : ${eur(sel.p)}${sel.a ? ", ancien prix" : ""}${sel.s ? "" : ", indisponible"}`}
       onPointerDown={pick} onPointerMove={pick} onPointerLeave={() => setAt(null)} onPointerCancel={() => setAt(null)} onFocus={() => setAt((v) => v ?? n - 1)} onBlur={() => setAt(null)} onKeyDown={key}>
       <svg viewBox={`0 0 ${w} ${H}`} aria-hidden="true">
         <defs><linearGradient id="qc-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="var(--red)" stopOpacity=".2" /><stop offset="1" stopColor="var(--red)" stopOpacity="0" /></linearGradient>
@@ -160,14 +160,14 @@ function Chart({ history, merchant }: { history: Point[]; merchant: string }) {
       {at !== null && <div className="qc-tip" aria-hidden="true" style={{ width: tipW, transform: `translate(${Math.round(sx + 14 + tipW > w ? Math.max(0, sx - 14 - tipW) : sx + 14)}px, ${Math.round(sy > H / 2 ? Math.max(0, sy - 112) : sy + 14)}px)` }}>
         <b>{eur(sel.p)}</b><span>{day(sel.d)}</span>
         {i > start && <span>{sel.p < view[0].p ? "▼" : sel.p > view[0].p ? "▲" : "="} {pct((sel.p / view[0].p - 1) * 100)}{w < 520 ? "" : " sur la période"}</span>}
-        {sel.a && <span>○ Prix archivé</span>}{!sel.s && <span>Indisponible</span>}</div>}
+        {sel.a && <span>○ Ancien prix</span>}{!sel.s && <span>Indisponible</span>}</div>}
     </div>
     <ul className="qc-legend">
-      {history.some((h) => !h.a) && <li><i className="own" />Prix relevé</li>}{history.some((h) => h.a) && <li><i className="arch" />Prix archivé</li>}
+      {history.some((h) => !h.a) && <li><i className="own" />Prix relevé</li>}{history.some((h) => h.a) && <li><i className="arch" />Ancien prix</li>}
       {band && <li><i className="band" />Zone bon prix : jusqu’à {short(third)}</li>}
     </ul>
     <figcaption className="sr">{merchant}, du {day(view[0].d)} au {day(now.d)} : {view.length} prix, entre {eur(lo)} et {eur(hi)}, moyenne {eur(avg)}. Prix actuel {eur(now.p)}.</figcaption>
     <details><summary>Voir tous les prix</summary><table><thead><tr><th scope="col">Date</th><th scope="col">Prix</th><th scope="col">Type</th></tr></thead>
-      <tbody>{[...history].reverse().map((h, k) => <tr key={k}><td>{day(h.d)}</td><td>{eur(h.p)}</td><td>{h.a ? "Prix archivé" : "Relevé"}</td></tr>)}</tbody></table></details>
+      <tbody>{[...history].reverse().map((h, k) => <tr key={k}><td>{day(h.d)}</td><td>{eur(h.p)}</td><td>{h.a ? "Ancien prix" : "Relevé"}</td></tr>)}</tbody></table></details>
   </figure>);
 }

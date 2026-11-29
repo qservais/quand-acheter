@@ -9,6 +9,6 @@ export default function WatchList() {
   if (w === null) return null;
   if (!w.length) return <p>Aucun prix suivi. <a href="/produits/">Choisir un produit</a></p>;
   return (<>{err && <p role="alert">Les prix n’ont pas pu être chargés. Rechargez la page.</p>}<ul className="offers">{w.map((x) => { const i = p[x.slug], hit = i && i.price <= x.target; return (<li key={x.slug} className={hit ? "hit" : ""}>
-    <span><a href={`/produit/${x.slug}/`}>{x.name}</a><small>{hit ? `Prix cible atteint (${eur(x.target)})` : `Cible : ${eur(x.target)}`}{i && !i.stock ? " · indisponible" : ""}</small></span><b>{i ? eur(i.price) : "…"}</b>
+    <span><a href={`/produit/${x.slug}/`}>{x.name}</a><small>{hit ? `Prix cible atteint (${eur(x.target)})` : `Cible : ${eur(x.target)}`}{i && !i.stock ? " · indisponible" : ""}</small></span><b>{i ? eur(i.price) : Object.keys(p).length ? "Plus suivi" : "…"}</b>
     <button type="button" onClick={() => { const n = w.filter((y) => y.slug !== x.slug); save(n); setW(n); }}>Retirer</button></li>); })}</ul></>);
 }

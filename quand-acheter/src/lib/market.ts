@@ -12,3 +12,5 @@ export const elsewhere = (name: string) => { const q = encodeURIComponent(name);
   { name: "Amazon.com.be", aff: true, url: `https://www.amazon.com.be/s?k=${q}&tag=quandacheter-21` },
   { name: "Alternate", aff: false, url: `https://www.alternate.be/listing.xhtml?q=${q}` },
 ]; };
+// JSON-LD : « < » échappé, un nom de produit ne peut pas fermer la balise script.
+export const ldJson = (x: unknown) => JSON.stringify(x).replace(/</g, "\\u003c");

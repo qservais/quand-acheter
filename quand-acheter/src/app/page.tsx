@@ -1,7 +1,7 @@
 import { Fragment } from "react";
 import ProductCard from "@/components/ProductCard";
 import Search from "@/components/Search";
-import { allProducts, navCategories, withVerdict, eur, MONTHS, byCategory } from "@/lib/data";
+import { live, inStock, navCategories, withVerdict, eur, MONTHS, byCategory } from "@/lib/data";
 import { GUIDES } from "@/lib/guides";
 import { quote } from "@/lib/market";
 
@@ -9,14 +9,14 @@ export const metadata = { alternates: { canonical: "/" } };
 // Une seule couleur par modèle dans les carrousels.
 const stem = (n: string) => n.split(" ").slice(0, 3).join(" ").toLowerCase();
 export default function Home() {
-  const ps = allProducts().map(withVerdict), m = new Date().getMonth() + 1;
+  const ps = live().map(withVerdict), stock = ps.filter(inStock), m = new Date().getMonth() + 1;
   const rank = { good: 0, ok: 1, none: 2, wait: 3 };
-  const drops = ps.filter((p) => quote(p).change < 0).sort((a, b) => quote(a).changePct - quote(b).changePct).slice(0, 12);
-  const good = ps.filter((p) => p.v.tone === "good").slice(0, 12);
+  const drops = stock.filter((p) => quote(p).change < 0).sort((a, b) => quote(a).changePct - quote(b).changePct).slice(0, 12);
+  const good = stock.filter((p) => p.v.tone === "good").slice(0, 12);
   const cats = [...navCategories].sort((a, b) => Number(b.bestMonths.includes(m)) - Number(a.bestMonths.includes(m)));
-  const of = (slug: string) => byCategory(slug).filter((p) => p.image).map(withVerdict).sort((a, b) => rank[a.v.tone] - rank[b.v.tone] || b.v.current - a.v.current);
+  const of = (slug: string) => byCategory(slug).filter((p) => p.image).map(withVerdict).sort((a, b) => Number(inStock(b)) - Number(inStock(a)) || rank[a.v.tone] - rank[b.v.tone] || b.v.current - a.v.current);
   // Le produit vedette : la plus forte baisse illustrée, sinon une console connue.
-  const star = drops.find((p) => p.image) ?? good.find((p) => p.image) ?? ps.find((p) => p.image && /^playstation 5 slim/i.test(p.name)) ?? ps.find((p) => p.image);
+  const star = drops.find((p) => p.image) ?? good.find((p) => p.image) ?? stock.find((p) => p.image && /^(apple airpods pro|nintendo switch 2|playstation 5 slim)/i.test(p.name)) ?? stock.find((p) => p.image) ?? ps.find((p) => p.image);
   const tabs = [...(drops.length > 3 ? [{ id: "baisses", name: "En baisse", items: drops }] : []), ...(good.length > 3 ? [{ id: "plus-bas", name: "Au plus bas", items: good }] : []),
     ...cats.map((c) => ({ id: c.slug, name: c.name, items: of(c.slug).filter((p, i, all) => all.findIndex((x) => stem(x.name) === stem(p.name)) === i).slice(0, 10) }))].slice(0, 8);
   return (<>

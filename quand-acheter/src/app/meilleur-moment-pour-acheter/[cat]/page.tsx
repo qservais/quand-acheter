@@ -22,6 +22,6 @@ export default async function Page({ params }: { params: Promise<{ cat: string }
     <h2>Les mois les plus favorables</h2>
     <div className="cal">{MONTHS.map((m, i) => <div key={m} className={c.bestMonths.includes(i + 1) ? "best" : ""}>{m}{c.bestMonths.includes(i + 1) && " ✓"}</div>)}</div>
     <h2>Verdict produit par produit ({ps.length})</h2>
-    {ps.length ? <div className="grid-cards">{ps.map((p) => <ProductCard key={p.id} p={p} />)}</div> : <p className="muted">Les premiers produits arrivent avec le prochain relevé.</p>}
+    {ps.length ? <div className="products">{ps.map((p) => <ProductCard key={p.id} p={p} />)}</div> : <p className="muted">Les premiers produits arrivent avec le prochain relevé.</p>}
   </>);
 }

@@ -1,5 +1,9 @@
 {
- "lastRun": "2026-11-29T14:21:39.695Z",
- "updated": 374,
- "failed": 1
+ "lastRun": "2026-11-29T15:28:30.981Z",
+ "updated": 153,
+ "failed": 0,
+ "gone": 1,
+ "discovered": {
+  "coolblue": "2026-11-29T15:07:02.015Z"
+ }
 }

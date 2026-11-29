@@ -60,7 +60,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         <ul className="offers">
           <li className="best"><span><b>{m.name}</b><small>{!p.history.at(-1)!.s ? "Indisponible au dernier relevé" : own.length > 1 ? `${own.length} relevés` : "Premier relevé"}</small></span><b>{eur(v.current)}</b><a className="btn" href={buyUrl(p)} rel="sponsored nofollow noopener" target="_blank">Voir chez {m.name}</a></li>
         </ul>
-        <p className="also">Comparer aussi : {elsewhere(p.name).map((o, i) => <span key={o.name}>{i > 0 && " · "}<a href={o.url} rel="nofollow noopener" target="_blank">{o.name}</a></span>)}</p>
+        <p className="also">Comparer aussi : {elsewhere(p.name).map((o, i) => <span key={o.name}>{i > 0 && " · "}<a href={o.url} rel={`${o.aff ? "sponsored " : ""}nofollow noopener`} target="_blank">{o.name}</a></span>)}</p>
         <Follow slug={p.slug} name={p.name} price={v.current} />
       </div>
     </div>

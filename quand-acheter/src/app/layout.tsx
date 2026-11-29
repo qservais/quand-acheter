@@ -43,7 +43,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <nav aria-label="Informations"><p>Infos</p><Link href="/produits">Tous les produits</Link><Link href="/contact">Contact</Link><Link href="/confidentialite">Confidentialité</Link><Link href="/robot">Robot</Link></nav>
           </div>
           <Wordmark className="foot-mark" />
-          <p className="legal">Certains liens sont affiliés et nous rapportent une commission.</p>
+          <p className="legal">Certains liens sont affiliés et nous rapportent une commission. En tant que Partenaire Amazon, nous réalisons un bénéfice sur les achats remplissant les conditions requises.</p>
         </footer>
       </body>
     </html>

@@ -10,8 +10,8 @@ export default function Page() {
   return (<>
     <h1>Black Friday {y} : vraie promo ou pas ?</h1>
     <h2>Vraiment au plus bas ({real.length})</h2>
-    {real.length ? <div className="products">{real.map((p) => <ProductCard key={p.id} p={p} />)}</div> : <p className="muted">Aucun produit pour l'instant.</p>}
+    {real.length ? <div className="products edge full">{real.map((p) => <ProductCard key={p.id} p={p} />)}</div> : <p className="muted">Aucun produit pour l'instant.</p>}
     <h2>Promos à relativiser ({fake.length})</h2>
-    {fake.length ? <div className="products">{fake.map((p) => <ProductCard key={p.id} p={p} />)}</div> : <p className="muted">Aucune pour l'instant.</p>}
+    {fake.length ? <div className="products edge full">{fake.map((p) => <ProductCard key={p.id} p={p} />)}</div> : <p className="muted">Aucune pour l'instant.</p>}
   </>);
 }

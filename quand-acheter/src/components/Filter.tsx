@@ -8,7 +8,7 @@ export default function Filter() {
   useEffect(() => {
     const w = norm(q).split(/\s+/).filter(Boolean); let k = 0;
     document.querySelectorAll<HTMLElement>("#liste section").forEach((s) => { let shown = 0;
-      s.querySelectorAll<HTMLElement>(".product").forEach((p) => { const ok = w.every((x) => norm(p.textContent ?? "").includes(x)); p.hidden = !ok; if (ok) shown++; });
+      s.querySelectorAll<HTMLElement>(".product").forEach((p) => { const ok = w.every((x) => norm(p.querySelector(".line1")?.textContent ?? "").includes(x)); p.hidden = !ok; if (ok) shown++; });
       s.hidden = !shown; k += shown; });
     setN(k);
   }, [q]);

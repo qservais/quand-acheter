@@ -7,8 +7,6 @@ export const MERCHANTS = [
     country: "BE",
     origin: "https://www.coolblue.be",
     sitemapIndex: "https://sitemaps.coolblue.be/www.coolblue.be/fr/products_1.xml",
-    // Le catalogue est réparti sur plusieurs fichiers : un seul ne contient qu'une partie des produits.
-    sitemaps: Array.from({ length: 12 }, (_, i) => `https://sitemaps.coolblue.be/www.coolblue.be/fr/products_${i + 2}.xml`),
     productUrl: /coolblue\.be\/fr\/produit\//,
     // Coolblue passe par Awin : https://www.awin1.com/cread.php?awinmid=<MID>&awinaffid=<AFFID>&ued=<url>
     affiliate: (url) => {

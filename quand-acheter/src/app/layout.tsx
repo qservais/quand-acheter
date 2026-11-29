@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Gloock, Hanken_Grotesk } from "next/font/google";
 import Logo, { Wordmark } from "@/components/Logo";
 import { GUIDES } from "@/lib/guides";
+import Motion from "@/components/Motion";
 import Ticker from "@/components/Ticker";
 import "./globals.css";
 import { SITE_NAME, SITE_URL } from "../../config/site.mjs";
-import { allProducts, categories, withVerdict } from "@/lib/data";
+import { allProducts, navCategories, withVerdict } from "@/lib/data";
 import { quote } from "@/lib/market";
 
 const display = Gloock({ weight: "400", subsets: ["latin"], variable: "--display" });
@@ -22,29 +22,31 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const quotes = allProducts().map(withVerdict).map(quote).sort((a, b) => Math.abs(b.changePct) - Math.abs(a.changePct)).slice(0, 16);
   return (
-    <html lang="fr-BE" className={`${display.variable} ${body.variable}`}>
+    <html lang="fr-BE" suppressHydrationWarning className={`${display.variable} ${body.variable}`}>
       <body>
+        <script dangerouslySetInnerHTML={{ __html: 'document.documentElement.dataset.scrolled=scrollY>60?"1":"0"' }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@graph": [
           { "@type": "Organization", "@id": `${SITE_URL}/#org`, name: SITE_NAME, url: `${SITE_URL}/`, logo: `${SITE_URL}/logo.svg` },
           { "@type": "WebSite", "@id": `${SITE_URL}/#site`, name: SITE_NAME, url: `${SITE_URL}/`, inLanguage: "fr-BE", publisher: { "@id": `${SITE_URL}/#org` } }] }) }} />
         <Ticker items={quotes} />
         <a className="skip" href="#contenu">Aller au contenu</a>
-        <header>
-          <nav aria-label="Catégories">{categories.slice(0, 4).map((c) => <Link key={c.slug} href={`/meilleur-moment-pour-acheter/${c.slug}`}>{c.name}</Link>)}</nav>
-          <Link href="/" aria-label={`${SITE_NAME}, accueil`} className="brand"><Logo /></Link>
-          <nav aria-label="Outils" className="tools"><Link href="/produits">Produits</Link><Link href="/guides">Guides</Link><Link href="/black-friday">Black Friday</Link><Link href="/suivi">Mes suivis</Link></nav>
+        <header className="site-head">
+          <nav aria-label="Catégories">{navCategories.slice(0, 4).map((c) => <a key={c.slug} href={`/meilleur-moment-pour-acheter/${c.slug}/`}>{c.name}</a>)}</nav>
+          <a href="/" aria-label={`${SITE_NAME}, accueil`} className="brand"><Logo /></a>
+          <nav aria-label="Outils" className="tools"><a href="/produits/">Produits</a><a href="/guides/">Guides</a><a href="/black-friday/">Black Friday</a><a href="/suivi/">Mes suivis</a></nav>
         </header>
         <main id="contenu">{children}</main>
-        <footer>
+        <footer className="site-foot">
           <div className="foot">
-            <div><p className="foot-title">Acheter au bon moment</p><Link className="btn" href="/suivi">Mes prix suivis</Link></div>
-            <nav aria-label="Catégories, pied de page"><p>Catégories</p>{categories.map((c) => <Link key={c.slug} href={`/meilleur-moment-pour-acheter/${c.slug}`}>{c.name}</Link>)}</nav>
-            <nav aria-label="Guides, pied de page"><p>Guides</p><Link href="/calendrier">Calendrier des achats</Link><Link href="/black-friday">Black Friday</Link>{GUIDES.map((g) => <Link key={g.slug} href={`/guides/${g.slug}`}>{g.short}</Link>)}</nav>
-            <nav aria-label="Informations"><p>Infos</p><Link href="/produits">Tous les produits</Link><Link href="/contact">Contact</Link><Link href="/confidentialite">Confidentialité</Link><Link href="/robot">Robot</Link></nav>
+            <div><p className="foot-title">Acheter au bon moment</p><a className="btn" href="/suivi/">Mes prix suivis</a></div>
+            <nav aria-label="Catégories, pied de page"><p>Catégories</p>{navCategories.map((c) => <a key={c.slug} href={`/meilleur-moment-pour-acheter/${c.slug}/`}>{c.name}</a>)}</nav>
+            <nav aria-label="Guides, pied de page"><p>Guides</p><a href="/calendrier/">Calendrier des achats</a><a href="/black-friday/">Black Friday</a>{GUIDES.map((g) => <a key={g.slug} href={`/guides/${g.slug}/`}>{g.short}</a>)}</nav>
+            <nav aria-label="Informations"><p>Infos</p><a href="/produits/">Tous les produits</a><a href="/contact/">Contact</a><a href="/confidentialite/">Confidentialité</a><a href="/robot/">Robot</a><a href="/mentions-legales/">Mentions légales</a></nav>
           </div>
           <Wordmark className="foot-mark" />
-          <p className="legal">Certains liens sont affiliés et nous rapportent une commission. En tant que Partenaire Amazon, nous réalisons un bénéfice sur les achats remplissant les conditions requises.</p>
         </footer>
+        <Motion />
+        <script type="speculationrules" dangerouslySetInnerHTML={{ __html: JSON.stringify({ prefetch: [{ where: { href_matches: "/*" }, eagerness: "moderate" }] }) }} />
       </body>
     </html>
   );

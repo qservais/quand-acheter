@@ -1,3 +1,5 @@
+import { kind } from "@/lib/collections";
+import { duels } from "@/lib/versus";
 import { page as share } from "@/lib/share";
 import { notFound } from "next/navigation";
 import { GUIDES } from "@/lib/guides";
@@ -23,6 +25,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     {g.sections.map((s) => <section key={s.h}><h2>{s.h}</h2>{s.p.map((t) => <p key={t}>{t}</p>)}</section>)}
     {g.sources.length > 0 && <section className="sources"><h2>Sources</h2><ul role="list">{g.sources.map((s) => <li key={s.url}><a href={s.url} rel="noopener">{s.name}</a></li>)}</ul></section>}
         {c && picks.length > 1 && <div className="g-buy"><h2>{c.name} : les prix du moment</h2><p className="stat">{here.length} en stock, de {eur(prices[0])} à {eur(prices.at(-1)!)}. Prix médian : {eur(prices[Math.floor(prices.length / 2)])}.</p><div className="products">{picks.map((p) => <ProductCard key={p.id} p={p} />)}</div><p className="all"><a className="btn" href={`/meilleur-moment-pour-acheter/${c.slug}/`}>Tous les produits : {c.name.toLowerCase()}</a></p></div>}
+    {c && <><h2>Par budget et par modèle</h2><div className="chips">{kind("budget").filter((x) => x.cat === c.slug).map((x) => <a key={x.slug} href={x.path}>{x.h1}</a>)}{duels().filter((d) => d.a.cat === c.slug).slice(0, 6).map((d) => <a key={d.slug} href={`/comparer/${d.slug}/`}>{d.a.full} ou {d.b.full}</a>)}<a href={`/meilleur-moment-pour-acheter/${c.slug}/`}>Quand acheter {c.one}</a></div></>}
     <h2>À lire aussi</h2><div className="gl two">{near.map((x) => <a key={x.slug} href={`/guides/${x.slug}/`}><span><b>{x.title}</b><small>{x.description}</small></span></a>)}</div>
     {!c && <><h2>Par catégorie</h2><div className="chips">{navCategories.map((x) => <a key={x.slug} href={`/meilleur-moment-pour-acheter/${x.slug}/`}>{x.name}</a>)}</div></>}
   </article>);

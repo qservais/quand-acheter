@@ -1,3 +1,4 @@
+import { duels } from "@/lib/versus";
 import { page as share } from "@/lib/share";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -50,6 +51,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     <section className="pp-faq qa-faq"><h2>Questions fréquentes</h2>{faq.map((x, i) => <details key={x.q} className="acc" open={i === 0}><summary>{nb(x.q)}</summary><p>{x.a}</p></details>)}</section>
     {here.length > 1 && <><h2>Modèles en stock</h2><div className="products">{here.filter((x) => x.p.image).slice(0, 8).map((x) => <ProductCard key={x.p.id} p={x.p} />)}</div></>}
     {guides.length > 0 && <><h2>Bien choisir</h2><div className="gl">{guides.map((g) => <a key={g.slug} href={`/guides/${g.slug}/`}><span><b>{g.title}</b><small>{g.description}</small></span></a>)}</div></>}
+    {(() => { const l = duels().filter((d) => [d.a, d.b].some((m) => m.list.some((x) => all.some((y) => y.p.id === x.id)))).slice(0, 10); return l.length > 0 && <><h2>Comparer</h2><div className="chips">{l.map((d) => <a key={d.slug} href={`/comparer/${d.slug}/`}>{d.a.full} ou {d.b.full}</a>)}</div></>; })()}
     <h2>Voir aussi</h2><div className="chips"><a href={`/meilleur-moment-pour-acheter/${c.slug}/`}>Quand acheter {c.one}</a>{sib.map((x) => <a key={x.slug} href={`/quand-acheter/${x.slug}/`}>Quand acheter {x.one}</a>)}</div>
   </>);
 }

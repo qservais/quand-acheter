@@ -55,7 +55,7 @@ body:has(.hero) .site-head{margin-bottom:calc(var(--hh)*-1)}
 .bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .bento a{position:relative;display:flex;flex-direction:column;height:clamp(280px,25vw,400px);padding:26px 26px 22px;border-radius:26px;background:#f4f4f5;text-decoration:none;overflow:clip;isolation:isolate;transition:background .35s}
 .bento .bt{display:flex;flex-direction:column;gap:2px}.bento b{font-size:clamp(18px,1.5vw,23px);font-weight:600;line-height:1.2;letter-spacing:-.02em}.bento small{font-size:14px;color:var(--muted)}
-.bento img{flex:1;min-height:0;width:100%;margin:14px 0 10px;object-fit:contain;mix-blend-mode:multiply;transition:scale .6s cubic-bezier(.22,1,.36,1),translate .6s cubic-bezier(.22,1,.36,1)}
+.bento img{flex:1;min-width:0;max-width:100%;min-height:0;width:100%;margin:14px 0 10px;object-fit:contain;mix-blend-mode:multiply;transition:scale .6s cubic-bezier(.22,1,.36,1),translate .6s cubic-bezier(.22,1,.36,1)}
 .bento .bp{align-self:flex-start;padding:6px 14px;border-radius:99px;background:#fff;font-size:14px;font-weight:500;font-variant-numeric:tabular-nums;transition:background .3s,color .3s}
 .bento .w{grid-column:span 2}.bento .w img{position:absolute;right:26px;top:26px;width:56%;height:calc(100% - 52px);margin:0}.bento .w b{font-size:clamp(24px,2.4vw,36px);letter-spacing:-.03em}.bento .w .bp{margin-top:auto}
 @media (hover:hover){.bento a:hover{background:#ececee}.bento a:hover img{scale:1.05;translate:0 -4px}.bento a:hover .bp{background:var(--ink);color:#fff}}

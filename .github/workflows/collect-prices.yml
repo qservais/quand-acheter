@@ -15,7 +15,7 @@ jobs:
         with: { node-version: 22 }
       - run: node scripts/collect.mjs
         env: { PER_CATEGORY: "60", MAX_MINUTES: "45" }
-      - name: Commit des nouveaux prix (déclenche le redéploiement Vercel)
+      - name: Commit des nouveaux prix (déclenche le redéploiement Cloudflare Pages)
         run: |
           git config user.name "quandacheter-bot"
           git config user.email "actions@users.noreply.github.com"

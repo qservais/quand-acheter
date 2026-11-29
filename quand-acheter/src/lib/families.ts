@@ -3,7 +3,10 @@ import { live, inStock, withVerdict, type Product } from "./data";
 export type Family = { slug: string; name: string; one: string; cat: string; match: RegExp; months: number[]; answer: string; points: [string, string][] };
 export const members = (f: Family) => live().filter((p) => (p.category === f.cat || (f.slug === "bose" && p.category === "enceintes")) && f.match.test(p.name));
 export const families = (FAMILIES as unknown as Family[]).filter((f) => members(f).length >= 3);
-// Prix actuel et plus bas connu de chaque modèle, les baisses les plus fortes d'abord.
-export const rows = (f: Family) => members(f).map(withVerdict).map((p) => { const all = p.history, lo = Math.min(...all.map((h) => h.p)), low = all.findLast((h) => h.p === lo)!; return { p, lo, low, stock: inStock(p), gap: lo ? p.v.current / lo - 1 : 0, known: all.length > 1 }; })
-  .sort((a, b) => Number(b.stock) - Number(a.stock) || Number(b.known) - Number(a.known) || a.gap - b.gap);
+// Au plus bas connu d'abord, puis les modèles les plus récents.
+const num = (id: string) => Number(id.match(/\d+$/)?.[0] ?? 0);
+// Modèles récents d'abord ; à modèle égal, du moins cher au plus cher.
+export const rows = (f: Family) => { const ms = members(f), base = (n: string) => n.replace(/ \d+ (Go|To|mm).*$/i, ""), top = (p: { name: string }) => Math.max(...ms.filter((x) => base(x.name) === base(p.name)).map((x) => num(x.id)));
+  return ms.map(withVerdict).map((p) => { const all = p.history, lo = Math.min(...all.map((h) => h.p)), low = all.findLast((h) => h.p === lo)!; return { p, lo, low, stock: inStock(p), gap: lo ? p.v.current / lo - 1 : 0, known: all.length > 1 }; })
+  .sort((a, b) => Number(b.stock) - Number(a.stock) || Number(b.known && b.gap < 0.005) - Number(a.known && a.gap < 0.005) || top(b.p) - top(a.p) || a.p.v.current - b.p.v.current); };
 export type Row = ReturnType<typeof rows>[number]; export type { Product };

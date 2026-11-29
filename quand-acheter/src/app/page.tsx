@@ -4,6 +4,7 @@ import Hero from "@/components/Hero";
 import "./hero.css";
 import Search from "@/components/Search";
 import { live, inStock, navCategories, withVerdict, eur, MONTHS, byCategory } from "@/lib/data";
+import { deals } from "@/lib/deals";
 import { families } from "@/lib/families";
 import { FEATURED, GUIDES } from "@/lib/guides";
 import { quote, set } from "@/lib/market";
@@ -16,7 +17,7 @@ export default function Home() {
   const ps = live().map(withVerdict), stock = ps.filter(inStock), m = new Date().getMonth() + 1;
   const rank = { good: 0, ok: 1, none: 2, wait: 3 };
   const drops = stock.filter((p) => quote(p).change < 0).sort((a, b) => quote(a).changePct - quote(b).changePct).slice(0, 12);
-  const good = stock.filter((p) => p.v.tone === "good").slice(0, 12);
+  const good = deals.map((x) => x.p).slice(0, 12);
   const cats = navCategories.toSorted((a, b) => Number(b.bestMonths.includes(m)) - Number(a.bestMonths.includes(m)));
   const of = (slug: string) => byCategory(slug).filter((p) => p.image).map(withVerdict).sort((a, b) => Number(inStock(b)) - Number(inStock(a)) || Number(PACK.test(a.name)) - Number(PACK.test(b.name)) || rank[a.v.tone] - rank[b.v.tone] || b.v.current - a.v.current);
   // Scènes du hero : une par rayon. D'abord les plus fortes baisses connues, puis les produits les plus recherchés.
@@ -43,6 +44,7 @@ export default function Home() {
       {tabs.map((t, i) => <input key={t.id} className="sr" type="radio" name="rayon" id={`t-${t.id}`} defaultChecked={i === 0} />)}
       <div className="tab-head"><h2>Les prix du moment</h2><div tabIndex={0} role="group" aria-label="Choisir une catégorie">{tabs.map((t) => <label key={t.id} htmlFor={`t-${t.id}`}>{t.name}</label>)}</div></div>
       <div className="panels">{tabs.map((t) => <div key={t.id} className="row" tabIndex={0} role="group" aria-label={t.name}>{t.items.map((p) => <ProductCard key={p.id} p={p} />)}</div>)}</div>
+      <p className="all pad"><a className="btn" href="/baisses/">Les {deals.length} vraies baisses</a></p>
     </section>
     <section className="cats" aria-labelledby="rayons"><h2 id="rayons">Toutes les catégories</h2>
       <nav className="bento" aria-label="Toutes les catégories">{covers.map(({ c, f, n, min }, i) => <a key={c.slug} className={wide.includes(i) ? "w" : undefined} href={`/meilleur-moment-pour-acheter/${c.slug}/`}>

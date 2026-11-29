@@ -3,12 +3,13 @@ import "../../chart.css";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { families } from "@/lib/families";
+import Remind from "@/components/Remind";
 import Share from "@/components/Share";
 import ProductCard from "@/components/ProductCard";
 import { SITE_URL } from "../../../../config/site.mjs";
 import PriceChart from "@/components/PriceChart";
 import { elsewhere, ldJson, set } from "@/lib/market";
-import { allProducts, product, category, withVerdict, buyUrl, merchant, eur, indexable, byCategory, stale, MONTHS } from "@/lib/data";
+import { allProducts, product, category, withVerdict, buyUrl, merchant, eur, indexable, byCategory, navCategories, stale, MONTHS } from "@/lib/data";
 
 export const dynamicParams = false;
 export function generateStaticParams() { return allProducts().map((p) => ({ slug: p.slug })); }
@@ -69,6 +70,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         <section aria-labelledby="ou"><h2 id="ou">Où l’acheter</h2>
           <div className="pp-offer"><div><b>{m.name}</b><small>{latest.s && !stale(p) ? "En stock" : "Indisponible"} · {date(p.lastSeen)}</small></div><strong>{stale(p) ? "n. c." : eur(v.current)}</strong>
             <a className="pp-buy" href={href} rel="sponsored nofollow noopener" target="_blank">{latest.s ? "Voir" : "Vérifier"} chez {m.name} <span aria-hidden="true">↗</span></a></div>
+          {v.tone !== "good" && (fam || navCategories.some((x) => x.slug === c.slug)) && <Remind id={fam ? fam.slug : `rayon-${c.slug}`} months={fam ? fam.months : c.bestMonths} />}
           <ul className="pp-else" aria-label="Comparer aussi">{elsewhere(p.name).map((o) => <li key={o.name}><a href={o.url} rel={`${o.aff ? "sponsored " : ""}nofollow noopener`} target="_blank"><span>Chercher chez <b>{o.name}</b></span><span className="go" aria-hidden="true">↗</span></a></li>)}</ul>
         </section>
       </div>

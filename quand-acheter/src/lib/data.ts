@@ -37,8 +37,24 @@ export const product = (slug: string) => allProducts().find((p) => p.slug === sl
 export const byCategory = (slug: string) => live().filter((p) => p.category === slug);
 export function merchant(id: string) { return MERCHANTS.find((m) => m.id === id)!; }
 export const buyUrl = (p: Product) => merchant(p.merchant).affiliate(p.url);
+// Position du prix actuel par rapport aux prix connus, archives comprises : au moins 3 prix antérieurs, sur 2 mois différents.
+export type Deal = { off: number; median: number; low: number; n: number; since: string };
+export function deal(p: Product, min = 3): Deal | null {
+  const cur = p.history.at(-1)!, prev = p.history.slice(0, -1), months = new Set(p.history.map((h) => h.d.slice(0, 7)));
+  if (stale(p) || !cur.s || prev.length < min || months.size < 2) return null;
+  const a = prev.map((h) => h.p).sort((x, y) => x - y), k = a.length >> 1, median = a.length % 2 ? a[k] : (a[k - 1] + a[k]) / 2;
+  return { off: 1 - cur.p / median, median, low: a[0], n: prev.length, since: p.history[0].d };
+}
+const month = (d: string) => new Date(d).toLocaleDateString("fr-BE", { month: "long", year: "numeric", timeZone: "UTC" });
+// Avant 14 jours de relevés, l'historique archivé suffit parfois à trancher.
+function early(p: Product, v: Verdict): Verdict {
+  const d = v.label === "Suivi récent" ? deal(p) : null; if (!d) return v;
+  if (v.current <= d.low && d.off >= 0.05) return { ...v, label: "Prix bas", tone: "good", reason: `${Math.round(d.off * 100)} % sous le prix médian des ${d.n} prix connus depuis ${month(d.since)}.` };
+  if (v.current >= d.low * 1.1 && d.off <= -0.03) return { ...v, label: "Prix haut", tone: "wait", reason: `${Math.round((v.current / d.low - 1) * 100)} % au-dessus du plus bas connu (${eur(d.low)}).` };
+  return v;
+}
 export const withVerdict = (p: Product): Product & { v: Verdict } => ({ ...p, v: stale(p) ? { ...verdict(own(p), category(p.category)), label: "Plus suivi", tone: "none", reason: "Prix plus disponible chez le marchand.", fakePromo: false }
-  : !inStock(p) ? { ...verdict(own(p), category(p.category)), label: "Indisponible", tone: "none", reason: "Le marchand n’en a plus en stock.", fakePromo: false } : verdict(own(p), category(p.category)) });
+  : !inStock(p) ? { ...verdict(own(p), category(p.category)), label: "Indisponible", tone: "none", reason: "Le marchand n’en a plus en stock.", fakePromo: false } : early(p, verdict(own(p), category(p.category))) });
 const own = (p: Product) => { const h = p.history.filter((x) => !x.a); return h.length ? h : p.history; };
 export const meta = (): { lastRun?: string } => { try { return JSON.parse(fs.readFileSync(path.join(process.cwd(), "data", "meta.json"), "utf8")); } catch { return {}; } };
 export const indexable = (p: Product) => !stale(p) && new Set(p.history.map((h) => h.d)).size >= 3;

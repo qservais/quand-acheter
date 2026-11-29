@@ -37,7 +37,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <a className="skip" href="#contenu">Aller au contenu</a>
           <nav aria-label="Catégories principales">{navCategories.slice(0, 4).map((c) => <a key={c.slug} href={`/meilleur-moment-pour-acheter/${c.slug}/`}>{c.name}</a>)}</nav>
           <a href="/" aria-label={`${SITE_NAME}, accueil`} className="brand"><Logo /></a>
-          <nav aria-label="Outils" className="tools"><a href="/produits/">Produits</a><a href="/quand-acheter/">Quand acheter</a><a href="/guides/">Guides</a><a href="/calendrier/">Calendrier</a></nav>
+          <nav aria-label="Outils" className="tools"><a href="/baisses/">Baisses</a><a href="/produits/">Produits</a><a href="/quand-acheter/">Quand acheter</a><a href="/guides/">Guides</a></nav>
         </header>
         <main id="contenu" tabIndex={-1}>{children}</main>
         <footer className="site-foot">
@@ -45,7 +45,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <div><p className="foot-title">Acheter au bon moment</p><a className="btn" href="/produits/">Tous les produits</a></div>
             <nav aria-label="Catégories, pied de page"><p>Catégories</p>{navCategories.map((c) => <a key={c.slug} href={`/meilleur-moment-pour-acheter/${c.slug}/`}>{c.name}</a>)}</nav>
             <nav aria-label="Guides, pied de page"><p>Guides</p><a href="/quand-acheter/">Quand acheter</a><a href="/calendrier/">Calendrier des achats</a><a href="/guides/">Tous les guides</a>{FEATURED.slice(0, 4).map((g) => <a key={g.slug} href={`/guides/${g.slug}/`}>{g.short}</a>)}</nav>
-            <nav aria-label="Informations"><p>Infos</p><a href="/produits/">Tous les produits</a><a href="/contact/">Contact</a><a href="/confidentialite/">Confidentialité</a><a href="/robot/">Robot</a><a href="/mentions-legales/">Mentions légales</a></nav>
+            <nav aria-label="Informations"><p>Infos</p><a href="/baisses/">Baisses du jour</a><a href="/barometre/">Baromètre</a><a href="/produits/">Tous les produits</a><a href="/contact/">Contact</a><a href="/confidentialite/">Confidentialité</a><a href="/robot/">Robot</a><a href="/mentions-legales/">Mentions légales</a></nav>
           </div>
           <Wordmark className="foot-mark" />
         </footer>

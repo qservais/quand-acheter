@@ -1,0 +1,23 @@
+name: Relevé quotidien des prix
+on:
+  schedule: [{ cron: "17 4 * * *" }]   # chaque jour à 04:17 UTC
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: { group: collect, cancel-in-progress: false }
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    defaults: { run: { working-directory: quand-acheter } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node scripts/collect.mjs
+        env: { PER_CATEGORY: "60", MAX_MINUTES: "45" }
+      - name: Commit des nouveaux prix (déclenche le redéploiement Cloudflare Pages)
+        run: |
+          git config user.name "quandacheter-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet || (git commit -m "Relevé des prix $(date -u +%F)" && git push)

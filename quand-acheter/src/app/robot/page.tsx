@@ -1,8 +1,10 @@
-import Link from "next/link";
-export const metadata = { title: "Notre robot de relevé de prix", alternates: { canonical: "/robot/" } };
+import Doc from "@/components/Doc";
+export const metadata = { title: "Notre robot de relevé de prix", description: "QuandAcheterBot : fréquence des relevés, respect de robots.txt et demande de retrait.", alternates: { canonical: "/robot/" } };
 export default function Page() {
-  return (<><h1>QuandAcheterBot</h1>
-    <p>Notre robot relève une fois par jour le prix public des produits suivis, à partir des données structurées (schema.org) des pages produits.
-      Il respecte le fichier robots.txt, s'identifie clairement et espace ses requêtes (au maximum une toutes les 1,5 seconde par site).</p>
-    <p>Marchand souhaitant être retiré ou proposer un flux produit : <Link href="/contact">contactez-nous</Link>.</p></>);
+  return (<Doc title="QuandAcheterBot">
+    <section><h2>Ce qu’il lit</h2><p>Le prix public des produits suivis, à partir des données structurées (schema.org) des pages produits.</p></section>
+    <section><h2>À quel rythme</h2><p>Un relevé par jour, au maximum une requête toutes les 1,5 seconde par site.</p></section>
+    <section><h2>Ses règles</h2><p>Il respecte le fichier robots.txt et s’identifie clairement.</p></section>
+    <section><h2>Retrait ou flux produit</h2><p>Marchand ? <a href="/contact/">Contactez-nous</a>.</p></section>
+  </Doc>);
 }

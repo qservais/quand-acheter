@@ -6,7 +6,7 @@ import Share from "@/components/Share";
 import ProductCard from "@/components/ProductCard";
 import { SITE_URL } from "../../../../config/site.mjs";
 import PriceChart from "@/components/PriceChart";
-import { elsewhere, ldJson } from "@/lib/market";
+import { elsewhere, ldJson, set } from "@/lib/market";
 import { allProducts, product, category, withVerdict, buyUrl, merchant, eur, indexable, byCategory, stale, MONTHS } from "@/lib/data";
 
 export const dynamicParams = false;
@@ -77,10 +77,10 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       <PriceChart key={p.slug} history={p.history} merchant={m.name} /></section>}
     <div className="pp-two">
       <section aria-labelledby="fiche"><h2 id="fiche">Fiche produit</h2><table className="pp-facts"><tbody>{facts.map(([k, x]) => <tr key={k}><th scope="row">{k}</th><td>{k === "Catégorie" ? <Link href={`/meilleur-moment-pour-acheter/${c.slug}`}>{x}</Link> : x}</td></tr>)}</tbody></table></section>
-      <section className="pp-faq" aria-labelledby="faq"><h2 id="faq">Questions fréquentes</h2>{faq.map((f) => <details key={f.q} open><summary>{f.q}</summary><p>{f.a}</p></details>)}</section>
+      <section className="pp-faq" aria-labelledby="faq"><h2 id="faq">Questions fréquentes</h2>{faq.map((f, i) => <details key={f.q} className="acc" open={i === 0}><summary>{f.q}</summary><p>{f.a}</p></details>)}</section>
     </div>
     <div className="buybar"><div><b>{stale(p) ? "n. c." : eur(v.current)}</b><small>{aff ? "Lien affilié" : latest.s ? "En stock" : "Indisponible"}</small></div><a className="pp-buy" href={href} rel="sponsored nofollow noopener" target="_blank">{latest.s ? "Voir" : "Vérifier"} chez {m.name} <span aria-hidden="true">↗</span></a><Share title={p.name} /></div>
     {near.length > 0 && <section className="pp-sec" aria-labelledby="proches"><h2 id="proches">Dans le même budget</h2><div className="products">{near.map((x) => <ProductCard key={x.id} p={x} />)}</div></section>}
-    {(before || after) && <nav className="pp-next" aria-label={`Autres produits : ${c.name}`}>{before ? <Link href={`/produit/${before.slug}`} rel="prev"><small>Produit précédent</small>{before.name}</Link> : <span />}{after && <Link href={`/produit/${after.slug}`} rel="next"><small>Produit suivant</small>{after.name}</Link>}</nav>}
+    {(before || after) && <nav className="pp-next" aria-label={`Autres produits : ${c.name}`}>{[[before, "Produit précédent", "prev"], [after, "Produit suivant", "next"]].map((x) => { const [q, l, r] = x as [typeof before, string, string]; return q && <Link key={r} href={`/produit/${q.slug}`} rel={r}>{q.image && <img src={q.image} srcSet={set(q.image)} sizes="84px" alt="" width={84} height={84} loading="lazy" />}<span><small>{l}</small>{q.name}</span></Link>; })}</nav>}
   </>);
 }

@@ -18,22 +18,29 @@ export function allProducts(): Product[] {
   if (cache) return cache;
   const files = fs.existsSync(DIR) ? fs.readdirSync(DIR).filter((f) => f.endsWith(".json")) : [];
   cache = files.map((f) => JSON.parse(fs.readFileSync(path.join(DIR, f), "utf8")) as Product)
+    .map((p) => ({ ...p, name: p.name.replace(/\s+/g, " ") }))
     .filter((p) => p.history?.length)
     .sort((a, b) => a.name.localeCompare(b.name, "fr"));
   return cache;
 }
-const used = () => new Set(allProducts().map((p) => p.category));
+// Plus de prix depuis 10 jours : on n'affiche plus ce prix comme actuel.
+export const stale = (p: Product) => Date.now() - Date.parse(p.lastSeen) > 10 * 864e5;
+export const live = () => allProducts().filter((p) => !stale(p));
+export const inStock = (p: Product) => !!p.history.at(-1)?.s;
+const used = () => new Set(live().map((p) => p.category));
 // Seules les catégories qui ont des produits sont affichées.
 export const categories = (CATEGORIES as unknown as Category[]).filter((c) => used().has(c.slug));
 // Rayons assez fournis pour la navigation ; les autres gardent leur page.
-export const navCategories = categories.filter((c) => allProducts().filter((p) => p.category === c.slug).length >= 4);
-export const category = (slug: string) => categories.find((c) => c.slug === slug);
+export const navCategories = categories.filter((c) => live().filter((p) => p.category === c.slug).length >= 4);
+export const category = (slug: string) => (CATEGORIES as unknown as Category[]).find((c) => c.slug === slug);
 export const product = (slug: string) => allProducts().find((p) => p.slug === slug);
-export const byCategory = (slug: string) => allProducts().filter((p) => p.category === slug);
+export const byCategory = (slug: string) => live().filter((p) => p.category === slug);
 export function merchant(id: string) { return MERCHANTS.find((m) => m.id === id)!; }
 export const buyUrl = (p: Product) => merchant(p.merchant).affiliate(p.url);
-export const withVerdict = (p: Product): Product & { v: Verdict } => ({ ...p, v: verdict(p.history.filter((h) => !h.a), category(p.category)) });
+export const withVerdict = (p: Product): Product & { v: Verdict } => ({ ...p, v: stale(p) ? { ...verdict(own(p), category(p.category)), label: "Plus suivi", tone: "none", reason: "Prix plus disponible chez le marchand.", fakePromo: false }
+  : !inStock(p) ? { ...verdict(own(p), category(p.category)), label: "Indisponible", tone: "none", reason: "Le marchand n’en a plus en stock.", fakePromo: false } : verdict(own(p), category(p.category)) });
+const own = (p: Product) => { const h = p.history.filter((x) => !x.a); return h.length ? h : p.history; };
 export const meta = (): { lastRun?: string } => { try { return JSON.parse(fs.readFileSync(path.join(process.cwd(), "data", "meta.json"), "utf8")); } catch { return {}; } };
-export const indexable = (p: Product) => new Set(p.history.map((h) => h.d)).size >= 3;
+export const indexable = (p: Product) => !stale(p) && new Set(p.history.map((h) => h.d)).size >= 3;
 export const eur = (n: number) => n.toLocaleString("fr-BE", { style: "currency", currency: "EUR" });
 export const MONTHS = ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];

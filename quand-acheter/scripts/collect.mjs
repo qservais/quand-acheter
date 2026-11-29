@@ -15,12 +15,13 @@ const started = Date.now();
 const today = new Date().toISOString().slice(0, 10);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+const GONE = Symbol("gone"); // page supprimée par le marchand
 async function get(url) {
   for (let i = 0; i < 3; i++) {
     try {
-      const r = await fetch(url, { headers: { "User-Agent": UA, "Accept-Language": "fr-BE,fr;q=0.9" }, redirect: "follow" });
+      const r = await fetch(url, { headers: { "User-Agent": UA, "Accept-Language": "fr-BE,fr;q=0.9" }, redirect: "follow", signal: AbortSignal.timeout(20000) });
       if (r.ok) return await r.text();
-      if (r.status === 404 || r.status === 410) return null;
+      if (r.status === 404 || r.status === 410) return GONE;
     } catch {}
     await sleep(3000 * (i + 1));
   }
@@ -30,41 +31,47 @@ async function get(url) {
 async function robots(origin) {
   let txt = "";
   try {
-    const r = await fetch(origin + "/robots.txt", { headers: { "User-Agent": UA } });
+    const r = await fetch(origin + "/robots.txt", { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(20000) });
     // Sans robots.txt lisible (403, 5xx…), on ne relève rien. Un 404 signifie « pas de règles ».
     if (r.ok) txt = await r.text(); else if (r.status !== 404) { console.log(`[robots] ${origin} : HTTP ${r.status}, marchand ignoré.`); return null; }
   } catch { console.log(`[robots] ${origin} injoignable, marchand ignoré.`); return null; }
   if (/<html/i.test(txt)) { console.log(`[robots] ${origin} : réponse invalide, marchand ignoré.`); return null; }
-  const rules = []; let applies = false;
-  for (const line of txt.split("\n")) {
+  const rules = []; let applies = false, inAgents = false;
+  for (const raw of txt.split("\n")) {
+    const line = raw.replace(/#.*/, "").trim();
     const [k, ...v] = line.split(":"); const val = v.join(":").trim();
-    if (/^user-agent$/i.test(k.trim())) applies = val === "*" || /quandacheter/i.test(val);
-    else if (applies && /^disallow$/i.test(k.trim()) && val) rules.push(val);
+    // Plusieurs User-agent à la suite partagent les mêmes règles.
+    if (/^user-agent$/i.test(k.trim())) { const me = val === "*" || /quandacheter/i.test(val); applies = inAgents ? applies || me : me; inAgents = true; continue; }
+    if (k.trim()) inAgents = false;
+    if (applies && /^disallow$/i.test(k.trim()) && val) rules.push(val);
   }
   const toRe = (r) => new RegExp("^" + r.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, ".*").replace(/\\\$$/, "$"));
   const res = rules.map(toRe);
-  return (u) => { const p = new URL(u).pathname; return !res.some((re) => re.test(p)); };
+  return (u) => { const x = new URL(u), p = x.pathname + x.search; return !res.some((re) => re.test(p)); };
 }
 
 const locs = (xml) => [...xml.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)].map((m) => m[1].replace(/&amp;/g, "&"));
 
-async function discover(m, need, rejected) {
+async function discover(m, need, rejected, known) {
   // Parcourt l'index de sitemaps jusqu'à trouver assez de produits par catégorie.
-  const found = {}; const queue = [m.sitemapIndex, ...(m.sitemaps || [])], stats = []; let seen = 0;
-  while (queue.length && seen < 750) {
+  const found = {}; const queue = [m.sitemapIndex, ...(m.sitemaps || [])], stats = [], missed = []; let seen = 0;
+  while (queue.length && seen < 750 && Date.now() - started < 25 * 60000) {
     const xml = await get(queue.shift()); seen++; await sleep(500);
-    if (!xml) continue;
+    if (!xml || xml === GONE) continue;
     stats.push(locs(xml).length);
     for (const u of locs(xml)) {
       if (/\.xml(\.gz)?$/.test(u)) { queue.push(u); continue; }
       if (!m.productUrl.test(u) || rejected.has(u)) continue;
       const cat = categorize(decodeURIComponent(u));
-      if (!cat || (need[cat] ?? 0) <= 0) continue;
+      if (!cat && missed.length < 40 && /(samsung|lg-|sony|philips|tcl|hisense|panasonic).*(\b4k|\b8k|led|uhd|-tv)/i.test(u)) missed.push(u.split("/").pop());
+      if (!cat || (need[cat] ?? 0) <= 0 || known.has(u)) continue;
+      known.add(u);
       (found[cat] ||= []).push(u); need[cat]--;
     }
     if (Object.values(need).every((n) => n <= 0)) break;
   }
   console.log(`[${m.id}] adresses lues par sitemap :`, stats.length, "fichiers,", stats.reduce((a, b) => a + b, 0), "adresses");
+  if (missed.length) console.log(`[${m.id}] téléviseurs possibles non classés :`, missed.join(" "));
   return found;
 }
 
@@ -79,7 +86,7 @@ function extractProduct(html) {
       const price = Number(String(o.price ?? "").replace(",", "."));
       if (!price) continue;
       return {
-        name: String(x.name || "").trim(),
+        name: String(x.name || "").replace(/\s+/g, " ").trim(),
         brand: typeof x.brand === "string" ? x.brand : x.brand?.name || null,
         image: [].concat(x.image || [])[0] || null,
         gtin: x.gtin13 || x.gtin || x.gtin12 || x.ean || null,
@@ -95,35 +102,66 @@ function extractProduct(html) {
 const slugify = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 80);
 const readJson = async (f, d) => { try { return JSON.parse(await fs.readFile(f, "utf8")); } catch { return d; } };
 
+// Quand les règles de classement changent, les produits déjà suivis sont rangés à nouveau.
+async function reconcile(m, t, rejected) {
+  const old = Object.entries(t).flatMap(([c, us]) => us.map((u) => [c, u])), next = {};
+  let moved = 0, out = 0;
+  for (const [c, u] of old) {
+    const file = path.join(DATA, "products", `${idOf(m, u)}.json`), rec = await readJson(file, null);
+    const cat = categorize(`${rec?.name ?? ""} ${decodeURIComponent(u)}`);
+    if (!cat) { rejected.add(u); out++; if (rec) await fs.rm(file, { force: true }); continue; }
+    if (cat !== c) moved++;
+    if (rec && rec.category !== cat) { rec.category = cat; await fs.writeFile(file, JSON.stringify(rec)); }
+    if (!(next[cat] ||= []).includes(u)) next[cat].push(u);
+  }
+  for (const c of Object.keys(t)) delete t[c];
+  Object.assign(t, next);
+  if (moved || out) console.log(`[${m.id}] reclassés : ${moved}, retirés : ${out}`);
+}
+const idOf = (m, url) => `${m.id}-${(url.match(/\/(\d{4,})\b/) || [, slugify(url)])[1]}`;
+
 async function main() {
   await fs.mkdir(path.join(DATA, "products"), { recursive: true });
   const tracked = await readJson(path.join(DATA, "tracked.json"), {});
   const rejected = new Set(await readJson(path.join(DATA, "rejected.json"), [])); // { merchantId: { cat: [urls] } }
-  let updated = 0, failed = 0;
+  const state = (await readJson(path.join(DATA, "meta.json"), {})).discovered ?? {};
+  let updated = 0, failed = 0, gone = 0, doneToday = false;
 
   for (const m of MERCHANTS.filter((m) => !m.disabled)) {
     const origin = m.origin;
     const allowed = await robots(origin);
     if (!allowed) continue;
     const t = (tracked[m.id] ||= {});
+    await reconcile(m, t, rejected);
+    const total = Object.values(t).flat().length;
     const need = Object.fromEntries(CATEGORIES.map((c) => [c.slug, PER_CATEGORY - (t[c.slug]?.length || 0)]));
-    if (Object.values(need).some((n) => n > 0)) {
-      const found = await discover(m, need, rejected);
+    // La lecture des sitemaps est longue pour le marchand : une fois par semaine suffit.
+    const age = (Date.now() - Date.parse(state[m.id] ?? 0)) / 864e5;
+    if (Object.values(need).some((n) => n > 0) && (age >= 6.5 || total < 50 || process.env.DISCOVER === "1")) {
+      state[m.id] = new Date().toISOString();
+      const found = await discover(m, need, rejected, new Set(Object.values(t).flat()));
       for (const [cat, urls] of Object.entries(found)) t[cat] = [...new Set([...(t[cat] || []), ...urls.filter(allowed)])];
       console.log(`[${m.id}] découverte :`, Object.fromEntries(Object.entries(t).map(([k, v]) => [k, v.length])));
     }
 
     // Les catégories changent d'ordre chaque jour : si le temps manque, ce ne sont pas toujours les mêmes qui attendent.
     const entries = Object.entries(t), k = entries.length ? Math.floor(Date.now() / 864e5) % entries.length : 0;
-    for (const [cat, urls] of [...entries.slice(k), ...entries.slice(0, k)]) {
+    loop: for (const [cat, urls] of [...entries.slice(k), ...entries.slice(0, k)]) {
       for (const url of [...urls]) {
-        if ((Date.now() - started) / 60000 > MAX_MINUTES) { console.log("Temps max atteint, reprise demain."); break; }
-        const id = `${m.id}-${(url.match(/\/(\d{4,})\b/) || [, slugify(url)])[1]}`;
+        if ((Date.now() - started) / 60000 > MAX_MINUTES) { console.log("Temps max atteint, reprise demain."); break loop; }
+        const id = idOf(m, url);
         const file = path.join(DATA, "products", `${id}.json`);
         const rec = await readJson(file, null);
-        if (rec?.history?.at(-1)?.d === today) continue; // déjà relevé aujourd'hui
+        if (rec?.history?.at(-1)?.d === today) { doneToday = true; continue; } // déjà relevé aujourd'hui
         const html = allowed(url) ? await get(url) : null;
         await sleep(DELAY);
+        if (html === GONE) {
+          // Trois jours d'absence : le produit n'est plus vendu, on libère sa place. Son historique reste en ligne.
+          gone++;
+          if (rec && rec.missDay !== today) { rec.miss = (rec.miss ?? 0) + 1; rec.missDay = today; await fs.writeFile(file, JSON.stringify(rec)); }
+          if (!rec || rec.miss >= 3) { t[cat] = t[cat].filter((u) => u !== url); rejected.add(url); }
+          continue;
+        }
         const p = html && extractProduct(html);
         if (!p) { failed++; continue; }
         const realCat = categorize(p.name + " " + url, p.price);
@@ -132,8 +170,8 @@ async function main() {
         Object.assign(out, { name: p.name, brand: p.brand, image: p.image, gtin: p.gtin || out.gtin || null, mpn: p.mpn, category: realCat, lastSeen: today });
         // Prix douteux : un écart de plus de 40 % doit être confirmé au relevé suivant.
         const prev = out.history.filter((h) => !h.a).at(-1)?.p;
-        if (prev && Math.abs(p.price - prev) / prev > 0.4 && out.doubt !== p.price) { out.doubt = p.price; await fs.writeFile(file, JSON.stringify(out)); console.log(`[doute] ${p.name} : ${prev} -> ${p.price}`); continue; }
-        delete out.doubt;
+        if (prev && Math.abs(p.price - prev) / prev > 0.4 && !(out.doubt && out.doubtDay !== today && Math.abs(out.doubt - p.price) / p.price < 0.1)) { out.doubt = p.price; out.doubtDay = today; await fs.writeFile(file, JSON.stringify(out)); console.log(`[doute] ${p.name} : ${prev} -> ${p.price}`); continue; }
+        delete out.doubt; delete out.doubtDay; delete out.miss; delete out.missDay;
         out.history.push({ d: today, p: p.price, s: p.inStock ? 1 : 0 });
         await fs.writeFile(file, JSON.stringify(out));
         updated++;
@@ -142,7 +180,10 @@ async function main() {
   }
   await fs.writeFile(path.join(DATA, "tracked.json"), JSON.stringify(tracked, null, 1));
   await fs.writeFile(path.join(DATA, "rejected.json"), JSON.stringify([...rejected]));
-  await fs.writeFile(path.join(DATA, "meta.json"), JSON.stringify({ lastRun: new Date().toISOString(), updated, failed }, null, 1));
+  await fs.writeFile(path.join(DATA, "meta.json"), JSON.stringify({ lastRun: updated ? new Date().toISOString() : (await readJson(path.join(DATA, "meta.json"), {})).lastRun, updated, failed, gone, discovered: state }, null, 1));
+  // Échec massif : les prix lus sont gardés, mais le relevé passe en rouge et GitHub prévient par e-mail.
+  if (failed + updated > 20 && failed > updated) process.exitCode = 2;
+  if (!updated && Object.keys(tracked).length && !doneToday) process.exitCode = 2;
   console.log(`Terminé : ${updated} prix relevés, ${failed} échecs.`);
 }
 main().catch((e) => { console.error(e); process.exit(1); });

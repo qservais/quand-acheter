@@ -27,6 +27,8 @@ ${GUIDES.map((g) => `- [${g.title}](${SITE_URL}/guides/${g.slug}/): ${g.answer}`
 
 ## Données
 
+- [Baisses vérifiées](${SITE_URL}/baisses/): produits au plus bas prix connu
+- [Baromètre](${SITE_URL}/barometre/): part des produits au plus bas, par rayon
 - [Tous les produits](${SITE_URL}/produits/): prix du jour
 - [Liste des prix (JSON)](${SITE_URL}/api/products.json): nom, prix actuel, plus bas relevé, disponibilité
 

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { SITE_URL } from "../../../../config/site.mjs";
 import { notFound } from "next/navigation";
+import Remind from "@/components/Remind";
 import ProductCard from "@/components/ProductCard";
 import { families } from "@/lib/families";
 import { GUIDES } from "@/lib/guides";
@@ -26,6 +27,7 @@ export default async function Page({ params }: { params: Promise<{ cat: string }
     <p className="lead">Les meilleurs mois pour acheter des {c.name.toLowerCase()} sont en général {c.bestMonths.map((x) => MONTHS[x - 1]).join(", ")}. {c.why}</p>
     {here.length > 2 && <p className="stat">{here.length} {c.name.toLowerCase()} en stock, de {eur(prices[0])} à {eur(prices.at(-1)!)}. Prix médian : {eur(prices[Math.floor(prices.length / 2)])}, au <time dateTime={day}>{new Date(day).toLocaleDateString("fr-BE", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}</time>.</p>}
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson({ "@context": "https://schema.org", "@type": "ItemList", name: c.name, itemListElement: ps.map((p, i) => ({ "@type": "ListItem", position: i + 1, name: p.name, url: `${SITE_URL}/produit/${p.slug}/` })) }) }} />
+    {navCategories.some((x) => x.slug === c.slug) && <Remind id={`rayon-${c.slug}`} months={c.bestMonths} />}
     <nav className="rail" aria-label="Autres catégories">{navCategories.map((x) => { const f = byCategory(x.slug).find((p) => p.image && !/apple tv|shield/i.test(p.name)); return <a key={x.slug} href={`/meilleur-moment-pour-acheter/${x.slug}/`} aria-current={x.slug === c.slug ? "page" : undefined}>{f?.image && <i><img src={f.image} srcSet={set(f.image)} sizes="132px" alt="" width={132} height={132} loading="lazy" /></i>}<span>{x.name}</span></a>; })}</nav>
     {ps.length ? <div className="products edge full">{ps.map((p, i) => <ProductCard key={p.id} p={p} lead={i < 2} />)}</div> : <p className="muted">Les premiers produits arrivent avec le prochain relevé.</p>}
     {families.some((x) => x.cat === c.slug) && <><h2>Par modèle</h2><div className="chips">{families.filter((x) => x.cat === c.slug).map((x) => <a key={x.slug} href={`/quand-acheter/${x.slug}/`}>Quand acheter {x.one}</a>)}</div></>}

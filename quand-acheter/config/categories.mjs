@@ -1,5 +1,5 @@
 // Classement par mots-clés dans le nom/URL du produit (les marchands n'exposent pas toujours la catégorie).
-export const EXCLUDE = /(coque|housse|etui|étui|support|socle|cable|câble|chargeur|adaptateur|protection|film|verre-trempe|sacoche|telecommande|télécommande|fixation|station-de-charge|manette-de-charge|skin|reconditionn|protege|protège|dragonne|joy-con|jeu-|-jeu|game-|carte-|abonnement|sac-|bracelet|embout|filtre|brosse|sacs|pied|meuble|barre-de-son|manette|shield|apple-tv|fire-tv|chromecast|google-tv-streamer|boitier|kit-|bras-|clamp|pastille|moule|pack-voiture|batterie|-case|-cover|detartrant|city-navigator|drivesmart|dezl|volant|sleeve|clavier|stylet|pencil|oreillette|thrustmaster|bravia-theatre|marmitek|stadler|tv-speaker|triactive|performer|projector|projecteur|videoproj|tcl-[a-z]\d+-(24|27|32|34)[a-z]|tamron|objectif|macro-|p-a-g|cool-control|mousseur|sonos-port|house-of-marley|geforce|radeon|-gaming-wifi|-dock|rog-strix-gs-|aspire-(tc|xc|c\d)|tout-en-un|all-in-one|-lot-de-|kit$)/i;
+export const EXCLUDE = /(coque|housse|etui|étui|support|socle|cable|câble|chargeur|adaptateur|protection|film|verre-trempe|sacoche|telecommande|télécommande|fixation|station-de-charge|manette-de-charge|skin|reconditionn|protege|protège|dragonne|joy-con|jeu-|-jeu|game-|carte-|abonnement|sac-|bracelet|embout|filtre|brosse|sacs|pied|meuble|barre-de-son|manette|shield|apple-tv|fire-tv|chromecast|google-tv-streamer|boitier|kit-|bras-|clamp|pastille|moule|pack-voiture|batterie|-case|-cover|detartrant|city-navigator|drivesmart|dezl|volant|sleeve|clavier|stylet|pencil|oreillette|thrustmaster|-ssd-|collector|bravia-theatre|marmitek|stadler|tv-speaker|triactive|performer|projector|projecteur|videoproj|tcl-[a-z]\d+-(24|27|32|34)[a-z]|tamron|objectif|macro-|p-a-g|cool-control|mousseur|sonos-port|house-of-marley|geforce|radeon|-gaming-wifi|-dock|rog-strix-gs-|aspire-(tc|xc|c\d)|tout-en-un|all-in-one|-lot-de-|kit$)/i;
 
 export const CATEGORIES = [
   { slug: "consoles", one: "une console", name: "Consoles", match: /(playstation-5|ps5|xbox-series|nintendo-switch|switch-2|switch-oled|steam-deck|rog-ally|xbox-ally|legion-go)/i,
@@ -12,7 +12,7 @@ export const CATEGORIES = [
     minPrice: 250, bestMonths: [7, 8, 11], why: "Les promotions de la rentrée et le Black Friday sont les deux temps forts ; les MacBook baissent après une nouvelle génération." },
   { slug: "aspirateurs-robots", one: "un aspirateur robot", name: "Aspirateurs robots", match: /(roborock|roomba|robot-aspirateur|aspirateur-robot|robot-laveur|deebot|dreame-l\d|dreame-x\d)/i,
     minPrice: 150, bestMonths: [3, 7, 11], why: "Marché très promotionnel : Prime Day (juillet) et Black Friday donnent souvent les plus bas prix." },
-  { slug: "ecouteurs-casques", one: "des écouteurs ou un casque", max: 100, name: "Écouteurs & casques", match: /(airpods|sonos-ace|galaxy-buds|wf-1000|wh-1000|quietcomfort|ecouteurs|écouteurs|casque-sans-fil|casque-audio|pixel-buds|soundcore|jabra)/i,
+  { slug: "ecouteurs-casques", one: "des écouteurs ou un casque", max: 100, name: "Écouteurs & casques", match: /(airpods|sonos-ace|galaxy-buds|wf-1000|wh-1000|casque-gam|inzone|hyperx|quietcomfort|ecouteurs|écouteurs|casque-sans-fil|casque-audio|pixel-buds|soundcore|jabra)/i,
     minPrice: 40, bestMonths: [7, 11], why: "Les grandes marques font leurs plus fortes remises au Prime Day et au Black Friday." },
   { slug: "tablettes", one: "une tablette", max: 90, name: "Tablettes", match: /(ipad|galaxy-tab|tablette|xiaomi-pad|lenovo-tab)/i,
     minPrice: 120, bestMonths: [7, 8, 11], why: "La rentrée et le Black Friday concentrent les remises ; les iPad baissent après une nouvelle génération." },
@@ -41,7 +41,7 @@ export function categorize(text, price) {
   // Le nom d'une Apple Watch cite son bracelet : ce n'est pas un bracelet vendu seul.
   const watch = /(^|-)apple-watch-(series|se|ultra)-/.test(t) && !/bracelet.*apple-watch-(series|se|ultra)/.test(t.split("produit-").pop());
   if (EXCLUDE.test(watch ? t.replace(/bracelet/g, "") : t)) return null;
-  const c = ORDER.find((c) => c.match.test(t));
+  const c = ORDER.find((c) => c.match.test(t) && !(c.slug === "consoles" && /(^|-)(casque|headset|ecouteur|ssd|disque|collector|inzone|hyperx|micro|webcam|lunettes-xr$)/.test(t)));
   if (!c || (price != null && price < c.minPrice)) return null;
   return c.slug;
 }

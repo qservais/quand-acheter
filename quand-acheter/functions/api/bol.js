@@ -1,6 +1,6 @@
 // Prix bol en direct pour une fiche : /api/bol?fiche=<slug>. Muet (204) tant que BOL_CLIENT_ID et BOL_CLIENT_SECRET manquent.
 // bol demande un prix toujours à jour : la réponse vit 5 minutes. Seule la correspondance produit (EAN) est gardée une semaine.
-import { same } from "../../scripts/match.mjs";
+import { sameBol, recherches } from "../../scripts/match-bol.mjs";
 const API = "https://api.bol.com/marketing/catalog/v1", SITE = "1565503";
 const H = { "Content-Type": "application/json; charset=utf-8", "X-Content-Type-Options": "nosniff", "X-Robots-Tag": "noindex" };
 const rep = (status, body, age = 0) => new Response(body ? JSON.stringify(body) : null, { status, headers: { ...H, "Cache-Control": age ? `public, max-age=${age}` : "no-store" } });
@@ -31,11 +31,8 @@ async function bol(env, path, origin) {
   }
   return null;
 }
-// Même modèle ou rien, et un prix plausible.
-export function choisir(p, results) {
-  const ok = (results ?? []).filter((x) => /^\d{13}$/.test(x.ean ?? "") && x.offer?.price >= p.price * 0.55 && x.offer.price <= p.price * 1.8 && same(p.name, x.title ?? ""));
-  return ok[0]?.ean ?? null;
-}
+// Même modèle ou rien, et un prix plausible. Trois références au plus, dans l'ordre de bol.
+export const choisir = (p, results) => (results ?? []).filter((x) => /^\d{13}$/.test(x.ean ?? "") && x.offer?.price >= p.price * 0.55 && x.offer.price <= p.price * 1.8 && sameBol(p.name, x.title ?? "")).slice(0, 3).map((x) => [x.ean, x.title]);
 export async function onRequestGet({ request, env }) {
   if (!env.BOL_CLIENT_ID || !env.BOL_CLIENT_SECRET) return rep(204);
   const url = new URL(request.url), slug = url.searchParams.get("fiche") ?? "";
@@ -43,20 +40,25 @@ export async function onRequestGet({ request, env }) {
   try {
     const c = caches.default, kr = new Request(`${url.origin}/api/bol?fiche=${slug}`), hit = await c.match(kr); if (hit) return hit;
     const fin = async (r) => { await c.put(kr, r.clone()); return r; };
-    const km = new Request(`${url.origin}/api/bol-ean2/${slug}`), known = await c.match(km); const k = known ? await known.json() : {}; let ean = k.ean, vus = k.vus;
-    if (ean === undefined) {
+    const km = new Request(`${url.origin}/api/bol-ean3/${slug}`), known = await c.match(km); let l = known ? (await known.json()).l : null;
+    if (!l) {
       const list = await (await env.ASSETS.fetch(new URL("/api/products.json", url))).json(), p = list.items.find((x) => x.slug === slug);
       if (!p) return rep(404, { erreur: "inconnu" });
-      const s = await bol(env, `/products/search?country-code=BE&page-size=24&include-offer=true&search-term=${encodeURIComponent(p.name.replace(/\s+/g, " ").slice(0, 120))}`, url.origin);
-      ean = choisir(p, s?.results); vus = ean ? undefined : (s?.results ?? []).slice(0, 6).map((x) => [x.title, x.offer?.price]); await c.put(km, rep(200, { ean, vus }, ean ? 604800 : 86400));
+      l = [];
+      for (const q of recherches(p.name)) { const s = await bol(env, `/products/search?country-code=BE&page-size=50&include-offer=true&search-term=${encodeURIComponent(q)}`, url.origin); l = choisir(p, s?.results); if (l.length) break; }
+      await c.put(km, rep(200, { l }, l.length ? 604800 : 86400));
     }
-    if (!ean) return fin(rep(200, { prix: null, raison: "introuvable", vus }, 3600));
-    const o = await bol(env, `/products/${ean}/offers/best?country-code=BE&include-seller=true`, url.origin);
-    if (o?.seller?.name && !/^bol(\.com)?$/i.test(o.seller.name.trim())) return fin(rep(200, { prix: null, raison: "vendeur", vendeur: o.seller.name }, 300));
-    if (!o || !(o.price > 0) || (o.condition && o.condition !== "NEW") || o.isPreOrder || (o.seller?.name && !/^bol(\.com)?$/i.test(o.seller.name.trim()))) return fin(rep(200, { prix: null }, 300));
-    // Lien de confiance uniquement : une adresse bol.com, sinon la page produit est ignorée.
-    let u; try { u = new URL(o.url); } catch { return fin(rep(200, { prix: null }, 300)); }
-    if (u.protocol !== "https:" || !/(^|\.)bol\.com$/.test(u.hostname)) return fin(rep(200, { prix: null }, 300));
-    return fin(rep(200, { prix: o.price, url: u.hostname === "partner.bol.com" ? u.href : lien(u.href) }, 300));
+    if (!l.length) return fin(rep(200, { prix: null, raison: "introuvable" }, 3600));
+    let raison = "indisponible";
+    for (const [ean, titre] of l) {
+      const o = await bol(env, `/products/${ean}/offers/best?country-code=BE&include-seller=true`, url.origin);
+      if (!o || !(o.price > 0) || (o.condition && o.condition !== "NEW") || o.isPreOrder) continue;
+      if (o.seller?.name && !/^bol(\.com)?$/i.test(o.seller.name.trim())) { raison = "vendeur"; continue; }
+      // Lien de confiance uniquement : une adresse bol.com, sinon l'offre est ignorée.
+      let u; try { u = new URL(o.url); } catch { continue; }
+      if (u.protocol !== "https:" || !/(^|\.)bol\.com$/.test(u.hostname)) continue;
+      return fin(rep(200, { prix: o.price, url: u.hostname === "partner.bol.com" ? u.href : lien(u.href), ean, titre }, 300));
+    }
+    return fin(rep(200, { prix: null, raison }, 300));
   } catch (e) { console.error("bol", String(e)); return rep(503, { erreur: "indisponible" }); }
 }

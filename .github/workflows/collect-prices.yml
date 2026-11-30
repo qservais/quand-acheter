@@ -60,6 +60,11 @@ jobs:
         continue-on-error: true
         run: gh workflow enable collect-prices.yml -R "$GITHUB_REPOSITORY"
         env: { GH_TOKEN: "${{ github.token }}" }
+      - name: Raviver la relance automatique
+        if: always()
+        continue-on-error: true
+        run: gh workflow run relance.yml -R "$GITHUB_REPOSITORY" --ref main
+        env: { GH_TOKEN: "${{ github.token }}" }
       - name: Signaler un relevé raté
         if: steps.releve.outcome == 'failure'
         run: exit 1

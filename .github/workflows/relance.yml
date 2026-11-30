@@ -1,0 +1,35 @@
+name: Relance du relevé
+# L'horaire de GitHub ne se déclenche pas sur ce dépôt. Cette chaîne attend (minuteur de
+# l'environnement « attente », sans machine allumée), lance le relevé s'il manque, puis se relance.
+# Pour l'arrêter : désactiver ce workflow dans l'onglet Actions.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "11 */6 * * *"
+permissions: { contents: read, actions: write }
+# Une seule chaîne à la fois : un doublon en attente est remplacé.
+concurrency: { group: relance, cancel-in-progress: false }
+jobs:
+  tic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: attente
+    env: { GH_TOKEN: "${{ github.token }}", R: "${{ github.repository }}" }
+    steps:
+      - name: Préparer la prochaine relance
+        run: |
+          for i in 1 2 3 4 5; do gh workflow run relance.yml -R "$R" --ref main && exit 0; sleep 20; done; exit 1
+      - name: Lancer le relevé s'il manque
+        if: always()
+        run: |
+          JOUR=$(gh api "repos/$R/contents/quand-acheter/data/meta.json" -H 'Accept: application/vnd.github.raw' | jq -r '.lastRun[:10]' || true)
+          H=$((10#$(date -u +%H)))
+          echo "Dernier relevé : ${JOUR:-inconnu} ; il est $H h UTC."
+          if [ "$JOUR" = "$(date -u +%F)" ]; then echo "Déjà fait."; exit 0; fi
+          if [ "$H" -lt 4 ] || [ "$H" -gt 21 ]; then echo "Trop tôt ou trop tard."; exit 0; fi
+          EN=$(gh run list -R "$R" -w collect-prices.yml -L 10 --json status --jq '[.[]|select(.status!="completed")]|length')
+          if [ "$EN" != "0" ]; then echo "Relevé en cours."; exit 0; fi
+          # Deux échecs aujourd'hui : on n'insiste pas.
+          N=$(gh run list -R "$R" -w collect-prices.yml -L 20 --json createdAt,conclusion --jq "[.[]|select((.createdAt|startswith(\"$(date -u +%F)\")) and .conclusion==\"failure\")]|length")
+          if [ "$N" -ge 2 ]; then echo "Déjà $N échecs aujourd'hui."; exit 0; fi
+          gh workflow run collect-prices.yml -R "$R" --ref main

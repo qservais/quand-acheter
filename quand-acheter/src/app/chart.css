@@ -52,3 +52,4 @@
 @media (hover:hover){.old-g a[href]:hover{background:var(--fog)}}
 @media (max-width:900px){.old-g{grid-template-columns:1fr}}@media (max-width:760px){.po a{padding:10px 18px;gap:10px;}.old-g a{grid-template-columns:96px minmax(0,1fr);gap:2px 16px;padding:20px}.old-g img{width:96px;height:96px}.po strong{font-size:20px}}
 @media (max-width:760px){.po em{display:table;margin:4px 0}}
+.noimg{display:grid;place-items:center;width:100%;min-height:260px;font-size:clamp(28px,4vw,56px);font-weight:700;letter-spacing:-.03em;color:var(--muted)}

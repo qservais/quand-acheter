@@ -22,6 +22,11 @@ jobs:
         run: |
           J=$(node -p "try{JSON.parse(require('fs').readFileSync('data/meta.json')).lastRun.slice(0,10)}catch{''}")
           if [ "${{ github.event_name }}" = "schedule" ] && [ "$J" = "$(date -u +%F)" ]; then echo "oui=1" >> $GITHUB_OUTPUT; echo "Relevé du jour déjà fait."; fi
+      - name: Demandes des visiteurs
+        if: ${{ !inputs.offres_seules && steps.fait.outputs.oui != '1' }}
+        continue-on-error: true
+        timeout-minutes: 8
+        run: node scripts/demandes.mjs
       - id: releve
         if: ${{ !inputs.offres_seules && steps.fait.outputs.oui != '1' }}
         continue-on-error: true

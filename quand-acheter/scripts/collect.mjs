@@ -3,6 +3,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { MERCHANTS } from "../config/merchants.mjs";
+import { parseLink } from "../config/links.mjs";
 import { CATEGORIES, categorize } from "../config/categories.mjs";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
@@ -28,7 +29,7 @@ async function get(url) {
   return null;
 }
 
-async function robots(origin) {
+export async function robots(origin) {
   let txt = "";
   try {
     const r = await fetch(origin + "/robots.txt", { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(20000) });
@@ -82,9 +83,9 @@ async function discover(m, need, rejected, known) {
   return found;
 }
 
-function extractProduct(html) {
+export function extractProduct(html) {
   for (const m of html.matchAll(/<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/g)) {
-    let d; try { d = JSON.parse(m[1].trim()); } catch { continue; }
+    let d; try { d = JSON.parse(m[1].trim().replace(/,(\s*[}\]])/g, "$1")); } catch { continue; }
     const items = [].concat(d["@graph"] || d);
     for (const x of items) {
       if (!x || ![].concat(x["@type"]).includes("Product")) continue;
@@ -106,7 +107,7 @@ function extractProduct(html) {
   return null;
 }
 
-const slugify = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 80);
+export const slugify = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 80);
 const readJson = async (f, d) => { try { return JSON.parse(await fs.readFile(f, "utf8")); } catch { return d; } };
 
 // Quand les règles de classement changent, les produits déjà suivis sont rangés à nouveau.
@@ -115,7 +116,7 @@ async function reconcile(m, t, rejected) {
   let moved = 0, out = 0;
   for (const [c, u] of old) {
     const file = path.join(DATA, "products", `${idOf(m, u)}.json`), rec = await readJson(file, null);
-    const cat = categorize(`${rec?.name ?? ""} ${decodeURIComponent(u)}`);
+    const cat = rec?.asked ? rec.category : categorize(`${rec?.name ?? ""} ${decodeURIComponent(u)}`);
     if (!cat) { rejected.add(u); out++; if (rec) await fs.rm(file, { force: true }); continue; }
     if (cat !== c) moved++;
     if (rec && rec.category !== cat) { rec.category = cat; await fs.writeFile(file, JSON.stringify(rec)); }
@@ -125,7 +126,7 @@ async function reconcile(m, t, rejected) {
   Object.assign(t, next);
   if (moved || out) console.log(`[${m.id}] reclassés : ${moved}, retirés : ${out}`);
 }
-const idOf = (m, url) => `${m.id}-${(url.match(/\/(\d{4,})\b/) || [, slugify(url)])[1]}`;
+export const idOf = (m, url) => m.requestOnly ? parseLink(url).id ?? `${m.id}-${slugify(url)}` : `${m.id}-${(url.match(/\/(\d{4,})\b/) || [, slugify(url)])[1]}`;
 
 async function main() {
   await fs.mkdir(path.join(DATA, "products"), { recursive: true });
@@ -139,12 +140,13 @@ async function main() {
     const allowed = await robots(origin);
     if (!allowed) continue;
     const t = (tracked[m.id] ||= {});
+    if (m.requestOnly && !Object.values(t).flat().length) continue;
     await reconcile(m, t, rejected);
     const total = Object.values(t).flat().length;
     const need = Object.fromEntries(CATEGORIES.map((c) => [c.slug, (c.max ?? PER_CATEGORY) - (t[c.slug]?.length || 0)]));
     // La lecture des sitemaps est longue pour le marchand : une fois par semaine suffit.
     const age = (Date.now() - Date.parse(state[m.id] ?? 0)) / 864e5;
-    if (Object.values(need).some((n) => n > 0) && (age >= 6.5 || total < 50 || process.env.DISCOVER === "1")) {
+    if (!m.requestOnly && Object.values(need).some((n) => n > 0) && (age >= 6.5 || total < 50 || process.env.DISCOVER === "1")) {
       state[m.id] = new Date().toISOString();
       const found = await discover(m, need, rejected, new Set(Object.values(t).flat()));
       for (const [cat, urls] of Object.entries(found)) t[cat] = [...new Set([...(t[cat] || []), ...urls.filter(allowed)])];
@@ -171,7 +173,7 @@ async function main() {
         }
         const p = html && extractProduct(html);
         if (!p) { failed++; continue; }
-        const realCat = categorize(p.name + " " + url, p.price);
+        const realCat = rec?.asked ? rec.category : categorize(p.name + " " + url, p.price);
         if (!realCat) { rejected.add(url); t[cat] = t[cat].filter((u) => u !== url); await fs.rm(file, { force: true }); continue; } // accessoire : on arrête de suivre
         const out = rec || { id, slug: `${slugify(p.name)}-${id.split("-").pop()}`, merchant: m.id, url, category: cat, firstSeen: today, history: [] };
         Object.assign(out, { name: p.name, brand: p.brand, image: p.image, gtin: p.gtin || out.gtin || null, mpn: p.mpn, category: realCat, lastSeen: today });
@@ -193,4 +195,4 @@ async function main() {
   if (!updated && Object.keys(tracked).length && !doneToday) process.exitCode = 2;
   console.log(`Terminé : ${updated} prix relevés, ${failed} échecs.`);
 }
-main().catch((e) => { console.error(e); process.exit(1); });
+if (process.argv[1] && path.resolve(process.argv[1]) === new URL(import.meta.url).pathname) main().catch((e) => { console.error(e); process.exit(1); });

@@ -1,5 +1,5 @@
 // Prix bol en direct pour une fiche : /api/bol?fiche=<slug>. Muet (204) tant que BOL_CLIENT_ID et BOL_CLIENT_SECRET manquent.
-// bol demande un prix toujours à jour : la réponse vit 60 secondes. Seule la correspondance produit (EAN) est gardée une semaine.
+// bol demande un prix toujours à jour : la réponse vit 5 minutes. Seule la correspondance produit (EAN) est gardée une semaine.
 import { same } from "../../scripts/match.mjs";
 const API = "https://api.bol.com/marketing/catalog/v1", SITE = "1565503";
 const H = { "Content-Type": "application/json; charset=utf-8", "X-Content-Type-Options": "nosniff", "X-Robots-Tag": "noindex" };
@@ -16,8 +16,16 @@ async function token(env) {
   })().finally(() => { prises = null; });
   return prises;
 }
-async function bol(env, path) {
+// bol coupe l'accès au-delà de 1 200 appels par heure : on s'arrête bien avant.
+const MAX_HEURE = 500;
+async function compter(origin) {
+  const k = new Request(`${origin}/api/bol-appels/${new Date().toISOString().slice(0, 13)}`), n = Number(await (await caches.default.match(k))?.text()) || 0;
+  if (n >= MAX_HEURE) throw new Error("limite horaire");
+  await caches.default.put(k, new Response(String(n + 1), { headers: { "Cache-Control": "public, max-age=3600" } }));
+}
+async function bol(env, path, origin) {
   for (const lang of ["fr-BE", "nl-BE"]) {
+    await compter(origin);
     const r = await fetch(API + path, { headers: { Authorization: `Bearer ${await token(env)}`, Accept: "application/json", "Accept-Language": lang } });
     if (r.status === 406) continue; if (r.status === 404) return null; if (!r.ok) throw new Error(`bol ${r.status}`); return r.json();
   }
@@ -39,15 +47,15 @@ export async function onRequestGet({ request, env }) {
     if (ean === undefined) {
       const list = await (await env.ASSETS.fetch(new URL("/api/products.json", url))).json(), p = list.items.find((x) => x.slug === slug);
       if (!p) return rep(404, { erreur: "inconnu" });
-      const s = await bol(env, `/products/search?country-code=BE&page-size=24&include-offer=true&search-term=${encodeURIComponent(p.name.replace(/\s+/g, " ").slice(0, 120))}`);
+      const s = await bol(env, `/products/search?country-code=BE&page-size=24&include-offer=true&search-term=${encodeURIComponent(p.name.replace(/\s+/g, " ").slice(0, 120))}`, url.origin);
       ean = choisir(p, s?.results); await c.put(km, rep(200, { ean }, ean ? 604800 : 86400));
     }
     if (!ean) return fin(rep(200, { prix: null }, 3600));
-    const o = await bol(env, `/products/${ean}/offers/best?country-code=BE&include-seller=true`);
-    if (!o || !(o.price > 0) || (o.condition && o.condition !== "NEW") || o.isPreOrder || (o.seller?.name && !/^bol(\.com)?$/i.test(o.seller.name.trim()))) return fin(rep(200, { prix: null }, 60));
+    const o = await bol(env, `/products/${ean}/offers/best?country-code=BE&include-seller=true`, url.origin);
+    if (!o || !(o.price > 0) || (o.condition && o.condition !== "NEW") || o.isPreOrder || (o.seller?.name && !/^bol(\.com)?$/i.test(o.seller.name.trim()))) return fin(rep(200, { prix: null }, 300));
     // Lien de confiance uniquement : une adresse bol.com, sinon la page produit est ignorée.
-    let u; try { u = new URL(o.url); } catch { return fin(rep(200, { prix: null }, 60)); }
-    if (u.protocol !== "https:" || !/(^|\.)bol\.com$/.test(u.hostname)) return fin(rep(200, { prix: null }, 60));
-    return fin(rep(200, { prix: o.price, url: u.hostname === "partner.bol.com" ? u.href : lien(u.href) }, 60));
+    let u; try { u = new URL(o.url); } catch { return fin(rep(200, { prix: null }, 300)); }
+    if (u.protocol !== "https:" || !/(^|\.)bol\.com$/.test(u.hostname)) return fin(rep(200, { prix: null }, 300));
+    return fin(rep(200, { prix: o.price, url: u.hostname === "partner.bol.com" ? u.href : lien(u.href) }, 300));
   } catch (e) { console.error("bol", String(e)); return rep(503, { erreur: "indisponible" }); }
 }

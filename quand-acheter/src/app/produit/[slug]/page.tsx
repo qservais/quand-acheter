@@ -64,10 +64,10 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const facts = [["Marque", p.brand], ["Référence", ref], ["Catégorie", c.name], ["Disponibilité", latest.s && !stale(p) ? "En stock" : "Indisponible"], ["Dernier relevé", date(p.lastSeen)]].filter((f) => f[1]);
   const ld = [
     { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Accueil", item: `${SITE_URL}/` }, { "@type": "ListItem", position: 2, name: c.name, item: `${SITE_URL}/meilleur-moment-pour-acheter/${c.slug}/` }, { "@type": "ListItem", position: 3, name: p.name }] },
-    ...(stale(p) ? [] : [{ "@context": "https://schema.org", "@type": "Product", name: p.name, image: p.image || undefined, gtin13: p.gtin || undefined,
+    ...(stale(p) ? [] : [{ "@context": "https://schema.org", "@type": "Product", name: p.name, image: p.image || undefined, gtin13: p.gtin || undefined, mpn: mpn || undefined, category: c.name, url: `${SITE_URL}/produit/${p.slug}/`, description: `${p.name} : ${inS.length ? `${eur(inS[0].price)} chez ${inS[0].name}.` : "indisponible."}${inS[0]?.own ? ` ${sentence}` : ""} Plus bas prix connu : ${eur(lo)}.`,
       brand: p.brand ? { "@type": "Brand", name: p.brand } : undefined,
-      offers: inS.length > 1 ? { "@type": "AggregateOffer", lowPrice: inS[0].price, highPrice: inS.at(-1)!.price, offerCount: inS.length, priceCurrency: "EUR" } : { "@type": "Offer", price: v.current, priceCurrency: "EUR", url: p.url, seller: { "@type": "Organization", name: m.name },
-        availability: p.history.at(-1)!.s ? "https://schema.org/InStock" : "https://schema.org/OutOfStock" } }]),
+      // Les magasins qui l'ont en stock ; à défaut, le nôtre, indisponible.
+      offers: ((l) => l.length > 1 ? { "@type": "AggregateOffer", lowPrice: inS[0].price, highPrice: inS.at(-1)!.price, offerCount: l.length, priceCurrency: "EUR", offers: l } : l[0])((inS.length ? inS : [top]).map((o) => ({ "@type": "Offer", price: o.price, priceCurrency: "EUR", itemCondition: "https://schema.org/NewCondition", url: o.own ? p.url : o.url, seller: { "@type": "Organization", name: o.name }, availability: `https://schema.org/${o.stock ? "InStock" : "OutOfStock"}` }))) }]),
     { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
   ];
   return (<>

@@ -1,18 +1,22 @@
+// Plan du site, régénéré à chaque relevé. « lastmod » est le jour du dernier vrai changement, pas celui du relevé.
 import { listed } from "@/lib/offers";
 export const dynamic = "force-static";
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "../../config/site.mjs";
-import { allProducts, categories, meta } from "@/lib/data";
-import { families } from "@/lib/families";
+import { allProducts, byCategory, categories } from "@/lib/data";
+import { families, members } from "@/lib/families";
 import { collections } from "@/lib/collections";
 import { duels } from "@/lib/versus";
 import { GUIDES } from "@/lib/guides";
+import { changed, latest, latestAll } from "@/lib/changed";
 export default function sitemap(): MetadataRoute.Sitemap {
-  const u = (p: string) => `${SITE_URL}${p}/`, last = meta().lastRun;
-  return [{ url: u(""), lastModified: last }, { url: u("/produits"), lastModified: last }, { url: u("/calendrier") }, { url: u("/baisses"), lastModified: last }, { url: u("/barometre"), lastModified: last }, { url: u("/guides") }, { url: u("/contact") }, { url: u("/mentions-legales") },
-    { url: u("/quand-acheter"), lastModified: last }, ...families.map((x) => ({ url: u(`/quand-acheter/${x.slug}`), lastModified: last })),
-    ...["/moins-cher", "/cyber-monday", "/soldes", "/idees-cadeaux", "/comparer", "/marque", "/ajouter"].map((x) => ({ url: u(x), lastModified: last })), ...collections().filter((c) => c.ok).map((c) => ({ url: SITE_URL + c.path, lastModified: last })), ...duels().map((d) => ({ url: u(`/comparer/${d.slug}`), lastModified: last })),
+  const u = (p: string) => `${SITE_URL}${p}/`, all = latestAll(), guides = GUIDES.map((g) => g.updated).sort().at(-1);
+  return [...["", "/produits", "/baisses", "/barometre", "/quand-acheter", "/moins-cher", "/cyber-monday", "/soldes", "/idees-cadeaux", "/comparer", "/marque"].map((x) => ({ url: u(x), lastModified: all })),
+    ...["/calendrier", "/ajouter", "/contact", "/mentions-legales", "/confidentialite", "/robot"].map((x) => ({ url: u(x) })), { url: u("/guides"), lastModified: guides },
+    ...categories.map((c) => ({ url: u(`/meilleur-moment-pour-acheter/${c.slug}`), lastModified: latest(byCategory(c.slug)) })),
+    ...families.map((x) => ({ url: u(`/quand-acheter/${x.slug}`), lastModified: latest(members(x)) })),
+    ...collections().filter((c) => c.ok).map((c) => ({ url: SITE_URL + c.path, lastModified: latest(c.items) })),
+    ...duels().map((d) => ({ url: u(`/comparer/${d.slug}`), lastModified: latest([...d.a.list, ...d.b.list]) })),
     ...GUIDES.map((g) => ({ url: u(`/guides/${g.slug}`), lastModified: g.updated })),
-    ...categories.map((c) => ({ url: u(`/meilleur-moment-pour-acheter/${c.slug}`), lastModified: last })),
-    ...allProducts().filter(listed).map((p) => ({ url: u(`/produit/${p.slug}`), lastModified: p.lastSeen }))];
+    ...allProducts().filter(listed).map((p) => ({ url: u(`/produit/${p.slug}`), lastModified: changed(p) }))];
 }

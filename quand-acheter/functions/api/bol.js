@@ -43,15 +43,16 @@ export async function onRequestGet({ request, env }) {
   try {
     const c = caches.default, kr = new Request(`${url.origin}/api/bol?fiche=${slug}`), hit = await c.match(kr); if (hit) return hit;
     const fin = async (r) => { await c.put(kr, r.clone()); return r; };
-    const km = new Request(`${url.origin}/api/bol-ean/${slug}`), known = await c.match(km); let ean = known ? (await known.json()).ean : undefined;
+    const km = new Request(`${url.origin}/api/bol-ean2/${slug}`), known = await c.match(km); const k = known ? await known.json() : {}; let ean = k.ean, vus = k.vus;
     if (ean === undefined) {
       const list = await (await env.ASSETS.fetch(new URL("/api/products.json", url))).json(), p = list.items.find((x) => x.slug === slug);
       if (!p) return rep(404, { erreur: "inconnu" });
       const s = await bol(env, `/products/search?country-code=BE&page-size=24&include-offer=true&search-term=${encodeURIComponent(p.name.replace(/\s+/g, " ").slice(0, 120))}`, url.origin);
-      ean = choisir(p, s?.results); await c.put(km, rep(200, { ean }, ean ? 604800 : 86400));
+      ean = choisir(p, s?.results); vus = ean ? undefined : (s?.results ?? []).slice(0, 6).map((x) => [x.title, x.offer?.price]); await c.put(km, rep(200, { ean, vus }, ean ? 604800 : 86400));
     }
-    if (!ean) return fin(rep(200, { prix: null }, 3600));
+    if (!ean) return fin(rep(200, { prix: null, raison: "introuvable", vus }, 3600));
     const o = await bol(env, `/products/${ean}/offers/best?country-code=BE&include-seller=true`, url.origin);
+    if (o?.seller?.name && !/^bol(\.com)?$/i.test(o.seller.name.trim())) return fin(rep(200, { prix: null, raison: "vendeur", vendeur: o.seller.name }, 300));
     if (!o || !(o.price > 0) || (o.condition && o.condition !== "NEW") || o.isPreOrder || (o.seller?.name && !/^bol(\.com)?$/i.test(o.seller.name.trim()))) return fin(rep(200, { prix: null }, 300));
     // Lien de confiance uniquement : une adresse bol.com, sinon la page produit est ignorée.
     let u; try { u = new URL(o.url); } catch { return fin(rep(200, { prix: null }, 300)); }

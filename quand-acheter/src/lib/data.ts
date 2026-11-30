@@ -61,4 +61,6 @@ const own = (p: Product) => { const h = p.history.filter((x) => !x.a); return h.
 export const meta = (): { lastRun?: string } => { try { return JSON.parse(fs.readFileSync(path.join(process.cwd(), "data", "meta.json"), "utf8")); } catch { return {}; } };
 export const indexable = (p: Product) => !stale(p) && new Set(p.history.map((h) => h.d)).size >= 3;
 export const eur = (n: number) => n.toLocaleString("fr-BE", { style: "currency", currency: "EUR" });
+// Sans les centimes quand ils sont nuls.
+export const rond = (n: number) => (Number.isInteger(n) ? n.toLocaleString("fr-BE", { style: "currency", currency: "EUR", maximumFractionDigits: 0 }) : eur(n));
 export const MONTHS = ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];

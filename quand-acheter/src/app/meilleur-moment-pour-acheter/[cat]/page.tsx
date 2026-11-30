@@ -1,3 +1,4 @@
+import Facts from "@/components/Facts";
 import { page as share } from "@/lib/share";
 import type { Metadata } from "next";
 import { SITE_URL } from "../../../../config/site.mjs";
@@ -9,8 +10,8 @@ import Remind from "@/components/Remind";
 import ProductCard from "@/components/ProductCard";
 import { families } from "@/lib/families";
 import { GUIDES } from "@/lib/guides";
-import { ldJson, set } from "@/lib/market";
-import { inStock, categories, navCategories, category, byCategory, withVerdict, eur, MONTHS } from "@/lib/data";
+import { date, ldJson, set } from "@/lib/market";
+import { inStock, categories, navCategories, category, byCategory, withVerdict, MONTHS, rond } from "@/lib/data";
 
 export const dynamicParams = false;
 export function generateStaticParams() { return categories.map((c) => ({ cat: c.slug })); }
@@ -28,8 +29,8 @@ export default async function Page({ params }: { params: Promise<{ cat: string }
   const here = ps.filter(inStock), prices = here.map((p) => p.v.current).sort((a, b) => a - b), day = ps.map((p) => p.lastSeen).sort().at(-1)!;
   return (<>
     <h1>Quand acheter {c.one} ?</h1>
-    <p className="lead">Les meilleurs mois pour acheter des {c.name.toLowerCase()} sont en général {c.bestMonths.map((x) => MONTHS[x - 1]).join(", ")}. {c.why}</p>
-    {here.length > 2 && <p className="stat">{here.length} {c.name.toLowerCase()} en stock, de {eur(prices[0])} à {eur(prices.at(-1)!)}. Prix médian : {eur(prices[Math.floor(prices.length / 2)])}, au <time dateTime={day}>{new Date(day).toLocaleDateString("fr-BE", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}</time>.</p>}
+    <p className="lead">Les meilleurs mois pour acheter des {c.name.toLowerCase()} sont en général {c.bestMonths.map((x) => MONTHS[x - 1]).join(", ")}. {c.why.replace(/ ([:;?!])/g, "\u00a0$1")}</p>
+    {here.length > 2 && <Facts items={[{ l: "En stock", v: here.length }, { l: "Prix", v: <>{rond(prices[0])} à {rond(prices.at(-1)!)}</> }, { l: "La moitié à moins de", v: rond(prices[Math.floor(prices.length / 2)]) }, { l: "Prix du", v: <time dateTime={day}>{date(day)}</time> }]} />}
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson({ "@context": "https://schema.org", "@type": "ItemList", name: c.name, itemListElement: ps.map((p, i) => ({ "@type": "ListItem", position: i + 1, name: p.name, url: `${SITE_URL}/produit/${p.slug}/` })) }) }} />
     {navCategories.some((x) => x.slug === c.slug) && <Remind id={`rayon-${c.slug}`} months={c.bestMonths} />}
     <nav className="rail" aria-label="Autres catégories">{navCategories.map((x) => { const f = byCategory(x.slug).find((p) => p.image && !/apple tv|shield/i.test(p.name)); return <a key={x.slug} href={`/meilleur-moment-pour-acheter/${x.slug}/`} aria-current={x.slug === c.slug ? "page" : undefined}>{f?.image && <i><img src={f.image} srcSet={set(f.image)} sizes="132px" alt="" width={132} height={132} loading="lazy" /></i>}<span>{x.name}</span></a>; })}</nav>

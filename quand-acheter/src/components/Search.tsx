@@ -7,7 +7,7 @@ export type Db = { items: Item[]; pages: Page[] };
 let load: Promise<Db> | null = null;
 export const index = () => (load ??= fetch("/api/recherche.json").then((r) => r.json() as Promise<Db>).catch((e) => { load = null; throw e; }));
 const NONE: Db = { items: [], pages: [] };
-export default function Search() {
+export default function Search({ id = "q" }: { id?: string }) {
   const [q, setQ] = useState(""), [db, setDb] = useState<Db | null>(null), on = !!db, { items, pages } = db ?? NONE;
   const start = () => { if (db) return; index().then(setDb, () => {}); };
   // L'index n'est construit qu'au premier usage.
@@ -15,9 +15,9 @@ export default function Search() {
   const link = /^(https?:\/\/|www\.)\S+\.\S+/i.test(q.trim()) && q.length < 601;
   const w = query(q), { list, exact } = idx && w.length ? search(q, items, (i) => idx.it.get(i.slug)!, (i) => i.stock ? 3 : 0) : { list: [], exact: true };
   const pg = idx && w.length && exact ? pages.map((p) => ({ p, s: score(w, idx.pg.get(p.href)!, true), n: idx.pg.get(p.href)!.length })).filter((x) => x.s > 0).sort((a, b) => b.s - a.s || a.n - b.n).slice(0, 2).map((x) => x.p) : [];
-  return (<form className="search" role="search" action="/produits/">
-    <label htmlFor="q">Quel produit voulez-vous acheter ?</label>
-    <input id="q" name="q" type="search" enterKeyHint="search" autoCorrect="off" spellCheck={false} value={q} onFocus={start} onChange={(e) => { start(); setQ(e.target.value); }} placeholder="Quel produit voulez-vous acheter ?" autoComplete="off" />
+  return (<form className="search" role="search" aria-label={id === "q" ? "Accueil" : "Raccourcis"} action="/produits/">
+    <label htmlFor={id}>Quel produit voulez-vous acheter ?</label>
+    <input id={id} name="q" type="search" enterKeyHint="search" autoCorrect="off" spellCheck={false} value={q} onFocus={start} onChange={(e) => { start(); setQ(e.target.value); }} placeholder={id === "q" ? "Quel produit voulez-vous acheter ?" : undefined} autoComplete="off" />
     {link && <ul role="list"><li className="pg"><a href={`/ajouter/?u=${encodeURIComponent(q.trim())}`}><span>Analyser ce lien</span></a></li></ul>}
     {!link && w.length > 0 && idx && <ul role="list">{pg.map((p) => <li key={p.href} className="pg"><a href={p.href}><span>{p.label}</span></a></li>)}
       {!exact && list.length > 0 && <li className="empty">Pas de résultat exact. Les plus proches :</li>}

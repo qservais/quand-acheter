@@ -5,10 +5,12 @@ import { FEATURED } from "@/lib/guides";
 import Motion from "@/components/Motion";
 import Ticker from "@/components/Ticker";
 import TabBar from "@/components/TabBar";
+import Dock from "@/components/Dock";
 import "./globals.css";
 import "./mobile.css";
 import "./pages.css";
 import "./scroll.css";
+import "./widgets.css";
 import { SITE_NAME, SITE_URL } from "../../config/site.mjs";
 import { inStock, live, navCategories, withVerdict } from "@/lib/data";
 import { quote } from "@/lib/market";
@@ -51,6 +53,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Wordmark className="foot-mark" />
         </footer>
         <TabBar />
+        <Dock />
         <Motion />
         <script type="speculationrules" dangerouslySetInnerHTML={{ __html: JSON.stringify({ prefetch: [{ where: { href_matches: "/*" }, eagerness: "moderate" }] }) }} />
       </body>

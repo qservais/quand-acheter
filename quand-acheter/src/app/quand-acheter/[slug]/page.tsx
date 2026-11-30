@@ -1,3 +1,4 @@
+import Facts from "@/components/Facts";
 import { duels } from "@/lib/versus";
 import { page as share } from "@/lib/share";
 import type { Metadata } from "next";
@@ -8,7 +9,7 @@ import Remind from "@/components/Remind";
 import ProductCard from "@/components/ProductCard";
 import { families, rows } from "@/lib/families";
 import { GUIDES } from "@/lib/guides";
-import { category, eur, MONTHS } from "@/lib/data";
+import { category, eur, MONTHS, rond } from "@/lib/data";
 import { ldJson } from "@/lib/market";
 import { SITE_URL } from "../../../../config/site.mjs";
 export const dynamicParams = false;
@@ -41,7 +42,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     <nav className="pp-crumb" aria-label="Fil d’Ariane"><a href="/">Accueil</a><span aria-hidden="true">/</span><a href="/quand-acheter/">Quand acheter</a><span aria-hidden="true">/</span><a href={`/meilleur-moment-pour-acheter/${c.slug}/`}>{c.name}</a></nav>
     <h1 className="qa-h1">Quand acheter {f.one}{"\u00a0"}?</h1>
     <p className="lead">{f.answer}</p>
-    {here.length > 0 && <p className="stat">{here.length} modèle{here.length > 1 ? "s" : ""} en stock, de {eur(prices[0])} à {eur(prices.at(-1)!)}{atLow.length ? `, dont ${atLow.length} au plus bas connu` : ""}. Prix du <time dateTime={day}>{date(day)}</time>.</p>}
+    {here.length > 0 && <Facts items={[{ l: "En stock", v: here.length }, { l: "Prix", v: prices[0] === prices.at(-1) ? rond(prices[0]) : <>{rond(prices[0])} à {rond(prices.at(-1)!)}</> }, ...(atLow.length ? [{ l: "Au plus bas connu", v: atLow.length }] : []), { l: "Prix du", v: <time dateTime={day}>{date(day)}</time> }]} />}
     <Remind id={f.slug} months={f.months} />
     <h2>Les mois favorables</h2>
     <ol className="year">{MONTHS.map((n, i) => { const on = f.months.includes(i + 1); return <li key={n} className={`${on ? "best" : ""}${m === i + 1 ? " now" : ""}`}><span>{n[0].toUpperCase() + n.slice(1)}</span>{on && <small>favorable</small>}{m === i + 1 && !on && <small>ce mois-ci</small>}</li>; })}</ol>

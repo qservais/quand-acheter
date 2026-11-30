@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import Select from "./Select";
 // Tri et filtres d'un rayon. Sans JavaScript, la liste complète reste dans son ordre d'origine.
 export default function Sort({ brands, id }: { brands: string[]; id: string }) {
   const [ready, setReady] = useState(false), [by, setBy] = useState(""), [brand, setBrand] = useState(""), [stock, setStock] = useState(false), [max, setMax] = useState(0), [n, setN] = useState(0), [top, setTop] = useState(0);
@@ -11,9 +12,9 @@ export default function Sort({ brands, id }: { brands: string[]; id: string }) {
   if (!ready) return null;
   const steps = top > 0 ? [0.1, 0.2, 0.35, 0.5, 0.75].map((x) => Math.round((top * x) / 50) * 50).filter((x, i, a) => x > 0 && a.indexOf(x) === i) : [];
   return (<div className="sort" role="group" aria-label="Trier et filtrer">
-    <label><span>Trier</span><select value={by} onChange={(e) => setBy(e.target.value)}><option value="">Conseillés</option><option value="prix">Prix croissant</option><option value="cher">Prix décroissant</option><option value="baisse">Plus fortes baisses</option></select></label>
-    {brands.length > 1 && <label><span>Marque</span><select value={brand} onChange={(e) => setBrand(e.target.value)}><option value="">Toutes</option>{brands.map((b) => <option key={b}>{b}</option>)}</select></label>}
-    <label><span>Budget</span><select value={max} onChange={(e) => setMax(Number(e.target.value))}><option value={0}>Tous</option>{steps.map((x) => <option key={x} value={x}>{`Jusqu’à ${x.toLocaleString("fr-BE")} €`}</option>)}</select></label>
+    <Select label="Trier" value={by} onChange={setBy} options={[{ v: "", l: "Conseillés" }, { v: "prix", l: "Prix croissant" }, { v: "cher", l: "Prix décroissant" }, { v: "baisse", l: "Plus fortes baisses" }]} />
+    {brands.length > 1 && <Select label="Marque" value={brand} onChange={setBrand} options={[{ v: "", l: "Toutes" }, ...brands.map((b) => ({ v: b, l: b }))]} />}
+    <Select label="Budget" value={String(max)} onChange={(v) => setMax(Number(v))} options={[{ v: "0", l: "Tous" }, ...steps.map((x) => ({ v: String(x), l: `Jusqu’à ${x.toLocaleString("fr-BE")} €` }))]} />
     <label className="chk"><input type="checkbox" checked={stock} onChange={(e) => setStock(e.target.checked)} /><span>En stock</span></label>
     <p role="status">{n} produit{n > 1 ? "s" : ""}</p></div>);
 }

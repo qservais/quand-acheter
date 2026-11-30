@@ -135,7 +135,7 @@ async function main() {
   const state = (await readJson(path.join(DATA, "meta.json"), {})).discovered ?? {};
   let updated = 0, failed = 0, gone = 0, doneToday = false;
 
-  for (const m of MERCHANTS.filter((m) => !m.disabled)) {
+  for (const m of MERCHANTS.filter((m) => !m.disabled && !m.listOnly)) {
     const origin = m.origin;
     const allowed = await robots(origin);
     if (!allowed) continue;

@@ -7,7 +7,7 @@ type Dom = [x0: number, x1: number, y0: number, y1: number];
 const DAY = 864e5, ALL = 1e5;
 const RANGES = [["7 j", 7], ["1 mois", 30], ["3 mois", 91], ["6 mois", 183], ["1 an", 365], ["2 ans", 730], ["Tout", ALL]] as const;
 // Une couleur fixe par magasin, distinctes deux à deux, daltonisme compris.
-const HUE: Record<string, string> = { coolblue: "#e8190c", gomibo: "#2468e0", alternate: "#782bab", electrodepot: "#eb47a9", artcraft: "#950448", bol: "#0f8a79" };
+const HUE: Record<string, string> = { coolblue: "#e8190c", gomibo: "#2468e0", alternate: "#782bab", electrodepot: "#eb47a9", artcraft: "#950448", bol: "#0f8a79", vandenborre: "#c98a00" };
 const hue = (id: string) => HUE[id] ?? "#5c5c63";
 const eur = (n: number) => n.toLocaleString("fr-BE", { style: "currency", currency: "EUR" });
 const short = (n: number) => `${n.toLocaleString("fr-BE", { maximumFractionDigits: n < 100 ? 2 : 0 })} €`;

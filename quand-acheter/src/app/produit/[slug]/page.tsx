@@ -15,8 +15,9 @@ import Share from "@/components/Share";
 import ProductCard from "@/components/ProductCard";
 import { SITE_URL } from "../../../../config/site.mjs";
 import PriceChart from "@/components/PriceChart";
+import Follow from "@/components/Follow";
 import BolPrice from "@/components/BolPrice";
-import { elsewhere, ldJson, set } from "@/lib/market";
+import { elsewhere, large, ldJson, set } from "@/lib/market";
 import { allProducts, product, category, withVerdict, buyUrl, merchant, eur, rond, byCategory, navCategories, stale, MONTHS } from "@/lib/data";
 
 export const dynamicParams = false;
@@ -64,7 +65,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const facts = [["Marque", p.brand], ["Référence", ref], ["Catégorie", c.name], ["Disponibilité", latest.s && !stale(p) ? "En stock" : "Indisponible"], ["Dernier relevé", date(p.lastSeen)]].filter((f) => f[1]);
   const ld = [
     { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Accueil", item: `${SITE_URL}/` }, { "@type": "ListItem", position: 2, name: c.name, item: `${SITE_URL}/meilleur-moment-pour-acheter/${c.slug}/` }, { "@type": "ListItem", position: 3, name: p.name }] },
-    ...(stale(p) ? [] : [{ "@context": "https://schema.org", "@type": "Product", name: p.name, image: p.image || undefined, gtin13: p.gtin || undefined, mpn: mpn || undefined, category: c.name, url: `${SITE_URL}/produit/${p.slug}/`, description: `${p.name} : ${inS.length ? `${eur(inS[0].price)} chez ${inS[0].name}.` : "indisponible."}${inS[0]?.own ? ` ${sentence}` : ""} Plus bas prix connu : ${eur(lo)}.`,
+    ...(stale(p) ? [] : [{ "@context": "https://schema.org", "@type": "Product", name: p.name, image: p.image ? large(p.image) : undefined, gtin13: p.gtin || undefined, mpn: mpn || undefined, category: c.name, url: `${SITE_URL}/produit/${p.slug}/`, description: `${p.name} : ${inS.length ? `${eur(inS[0].price)} chez ${inS[0].name}.` : "indisponible."}${inS[0]?.own ? ` ${sentence}` : ""} Plus bas prix connu : ${eur(lo)}.`,
       brand: p.brand ? { "@type": "Brand", name: p.brand } : undefined,
       // Les magasins qui l'ont en stock ; à défaut, le nôtre, indisponible.
       offers: ((l) => l.length > 1 ? { "@type": "AggregateOffer", lowPrice: inS[0].price, highPrice: inS.at(-1)!.price, offerCount: l.length, priceCurrency: "EUR", offers: l } : l[0])((inS.length ? inS : [top]).map((o) => ({ "@type": "Offer", price: o.price, priceCurrency: "EUR", itemCondition: "https://schema.org/NewCondition", url: o.own ? p.url : o.url, seller: { "@type": "Organization", name: o.name }, availability: `https://schema.org/${o.stock ? "InStock" : "OutOfStock"}` }))) }]),
@@ -74,7 +75,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(ld) }} />
     <nav className="pp-crumb" aria-label="Fil d’Ariane"><a href="/">Accueil</a><span aria-hidden="true">/</span><a href={`/meilleur-moment-pour-acheter/${c.slug}/`}>{c.name}</a></nav>
     <div className="pp">
-      <div className="pp-shot">{p.image ? <img src={p.image} alt={p.name} width={560} height={560} fetchPriority="high" /> : <b className="noimg" aria-hidden="true">{p.brand ?? m.name}</b>}</div>
+      <div className="pp-shot">{p.image ? <img src={large(p.image)} alt={p.name} width={560} height={560} fetchPriority="high" /> : <b className="noimg" aria-hidden="true">{p.brand ?? m.name}</b>}</div>
       <div className="pp-info">
         {p.brand && <p className="pp-brand">{p.brand}</p>}
         <h1 className="pp-name"><Name name={p.name} brand={p.brand} /></h1>
@@ -88,8 +89,9 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         <section aria-labelledby="ou"><h2 id="ou">Où l’acheter</h2>
           <ul className="po" aria-label="Offres">{list.map((o, i) => <li key={o.id} className={i === 0 && o.stock ? "top" : undefined}><a href={o.url} rel={`${o.own && o.id === "coolblue" ? "sponsored " : ""}nofollow noopener`} target="_blank"><span><b>{o.name}{i === 0 && o.stock && list.length > 1 && <em>{list.some((x) => x.store && x.price < o.price) ? "Le moins cher en stock" : "Le moins cher"}</em>}</b><small>{o.stock ? "En stock" : o.store ? "Stock selon le magasin" : "Indisponible"}, {dm(o.date)}</small></span><strong>{stale(p) && o.own ? "n. c." : eur(o.price)}</strong><i aria-hidden="true">↗</i></a></li>)}</ul>
           {gapTo > 0 && <p className="po-gap">{eur(gapTo)} d’écart entre le moins cher et le plus cher.</p>}
+          <Follow slug={p.slug} price={top.stock ? top.price : v.current} />
           {v.tone !== "good" && (fam || navCategories.some((x) => x.slug === c.slug)) && <Remind id={fam ? fam.slug : `rayon-${c.slug}`} months={fam ? fam.months : c.bestMonths} />}
-          <ul className="pp-else" aria-label="Comparer aussi">{elsewhere(p.name).filter((o) => !list.some((x) => x.name === o.name)).map((o) => <li key={o.name}>{o.name === "bol" ? <BolPrice slug={p.slug} href={o.url} /> : <a href={o.url} rel={`${o.aff ? "sponsored " : ""}nofollow noopener`} target="_blank"><span>Chercher chez <b>{o.name}</b></span><span className="go" aria-hidden="true">↗</span></a>}</li>)}</ul>
+          <ul className="pp-else" aria-label="Comparer aussi">{elsewhere(p.name, p.gtin).filter((o) => !list.some((x) => x.name === o.name)).map((o) => <li key={o.name}>{o.name === "bol" ? <BolPrice slug={p.slug} href={o.url} /> : <a href={o.url} rel={`${o.aff ? "sponsored " : ""}nofollow noopener`} target="_blank"><span>Chercher chez <b>{o.name}</b></span><span className="go" aria-hidden="true">↗</span></a>}</li>)}</ul>
         </section>
       </div>
     </div>

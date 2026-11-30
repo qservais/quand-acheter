@@ -7,14 +7,17 @@ export function quote(p: Product & { v: Verdict }): Quote {
   const a = p.history.filter((h) => !h.a).at(-2)?.p ?? p.v.current, change = Math.round((p.v.current - a) * 100) / 100;
   return { slug: p.slug, name: p.name, image: p.image, category: p.category, price: p.v.current, change, changePct: a ? (change / a) * 100 : 0, label: p.v.label, tone: p.v.tone };
 }
+// Le code-barres, quand il est connu, mène au bon modèle.
 // Marchands où vérifier le prix à la main tant que nous ne le relevons pas.
-export const elsewhere = (name: string) => { const q = encodeURIComponent(name); return [
+export const elsewhere = (name: string, gtin?: string | null) => { const q = encodeURIComponent(gtin && /^\d{13}$/.test(gtin) ? gtin : name); return [
   { name: "bol", aff: true, url: `https://partner.bol.com/click/click?p=2&t=url&s=1565503&f=TXL&url=${encodeURIComponent(`https://www.bol.com/be/fr/s/?searchtext=${q}`)}&name=fiche` },
   { name: "Amazon.com.be", aff: true, url: `https://www.amazon.com.be/s?k=${q}&tag=quandacheter-21` },
   { name: "MediaMarkt", aff: false, url: `https://www.mediamarkt.be/fr/search.html?query=${q}` },
   { name: "Alternate", aff: false, url: `https://www.alternate.be/listing.xhtml?q=${q}` },
 ]; };
 // JSON-LD : « < » échappé, un nom de produit ne peut pas fermer la balise script.
+// Vanden Borre : vignette de 300 px dans les listes, grande image sur la fiche.
+export const large = (u: string) => u.replace("/WEB/images/products/300/", "/WEB/images/products/superzoom/");
 export const set = (u: string) => u.includes("/500x500/") ? `${u.replace("/500x500/", "/300x300/")} 300w, ${u} 500w` : undefined;
 export const crumbs = (...l: [string, string?][]) => ({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: ([["Accueil", "/"], ...l] as [string, string?][]).map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, ...(path ? { item: SITE_URL + path } : {}) })) });
 export const itemList = (name: string, l: [string, string][]) => ({ "@context": "https://schema.org", "@type": "ItemList", name, numberOfItems: l.length, itemListElement: l.map(([n, path], i) => ({ "@type": "ListItem", position: i + 1, name: n, url: SITE_URL + path })) });

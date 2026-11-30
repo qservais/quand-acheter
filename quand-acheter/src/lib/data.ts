@@ -34,6 +34,10 @@ const used = () => new Set(live().map((p) => p.category));
 export const categories = (CATEGORIES as unknown as Category[]).filter((c) => used().has(c.slug));
 // Rayons assez fournis pour la navigation ; les autres gardent leur page.
 export const navCategories = categories.filter((c) => live().filter((p) => p.category === c.slug).length >= 4);
+// Grandes familles de rayons, pour les menus.
+const MAISON = new Set(["machines-a-cafe", "friteuses-air", "robots-cuisine", "blenders", "aspirateurs-robots", "aspirateurs-balais", "aspirateurs-traineaux", "nettoyeurs-sol", "centrales-vapeur", "climatiseurs", "deshumidificateurs", "purificateurs-air"]), SOIN = new Set(["brosses-a-dents", "rasoirs", "seche-cheveux"]);
+const GROS = new Set(["lave-linge", "seche-linge", "lave-linge-sechants", "lave-vaisselle", "refrigerateurs", "congelateurs", "fours", "micro-ondes", "cuisinieres", "taques", "hottes"]);
+export const groups = ([["High-tech", (c: Category) => !MAISON.has(c.slug) && !GROS.has(c.slug) && !SOIN.has(c.slug)], ["Gros électroménager", (c: Category) => GROS.has(c.slug)], ["Maison et cuisine", (c: Category) => MAISON.has(c.slug)], ["Soin et beauté", (c: Category) => SOIN.has(c.slug)]] as [string, (c: Category) => boolean][]).map(([name, f]) => ({ name, list: navCategories.filter(f) })).filter((g) => g.list.length);
 export const category = (slug: string) => (CATEGORIES as unknown as Category[]).find((c) => c.slug === slug);
 export const product = (slug: string) => allProducts().find((p) => p.slug === slug);
 export const byCategory = (slug: string) => live().filter((p) => p.category === slug);

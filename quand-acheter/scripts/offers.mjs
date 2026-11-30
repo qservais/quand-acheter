@@ -16,7 +16,7 @@ async function get(u) {
 }
 const flat = (t) => t.normalize("NFD").replace(/[^a-z0-9]/gi, "").toLowerCase();
 const locs = (x) => [...x.matchAll(/<loc>\s*(?:<!\[CDATA\[)?\s*([^<\]\s]+)/g)].map((m) => m[1].replace(/&amp;/g, "&"));
-async function rules(origin) {
+export async function rules(origin) {
   const t = await get(origin + "/robots.txt"); if (typeof t !== "string" || /<html/i.test(t)) return null;
   const out = []; let on = false, agents = false;
   for (const raw of t.split("\n")) { const l = raw.replace(/#.*/, "").trim(), i = l.indexOf(":"); if (i < 0) continue; const k = l.slice(0, i).trim().toLowerCase(), v = l.slice(i + 1).trim();

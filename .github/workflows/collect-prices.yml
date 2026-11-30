@@ -12,7 +12,7 @@ concurrency: { group: collect, cancel-in-progress: false }
 jobs:
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 175
+    timeout-minutes: 230
     defaults: { run: { working-directory: quand-acheter } }
     steps:
       - uses: actions/checkout@v4
@@ -33,6 +33,11 @@ jobs:
         continue-on-error: true
         run: node scripts/collect.mjs
         env: { DISCOVER: "${{ inputs.decouverte && '1' || '' }}", PER_CATEGORY: "60", MAX_MINUTES: "105" }
+      - name: Vanden Borre (pages de rayon)
+        if: ${{ !inputs.offres_seules && steps.fait.outputs.oui != '1' }}
+        continue-on-error: true
+        timeout-minutes: 45
+        run: node scripts/listes.mjs
       - name: Prix des autres marchands
         if: ${{ steps.fait.outputs.oui != '1' }}
         continue-on-error: true

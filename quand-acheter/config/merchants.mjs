@@ -14,6 +14,9 @@ export const MERCHANTS = [
       return mid && aff ? `https://www.awin1.com/cread.php?awinmid=${mid}&awinaffid=${aff}&ued=${encodeURIComponent(url)}` : url;
     },
   },
+  // Lu par scripts/listes.mjs (pages de rayon), pas par la collecte fiche par fiche.
+  { id: "vandenborre", name: "Vanden Borre", country: "BE", origin: "https://www.vandenborre.be", listOnly: true, productUrl: /vandenborre\.be\/fr\//,
+    affiliate: (url) => { const mid = process.env.AWIN_VANDENBORRE_MID, aff = process.env.AWIN_AFFID || "3171293"; return mid ? `https://www.awin1.com/cread.php?awinmid=${mid}&awinaffid=${aff}&ued=${encodeURIComponent(url)}` : url; } },
   // Suivis seulement à la demande d'un visiteur (pas de découverte de catalogue).
   { id: "gomibo", name: "Gomibo", country: "BE", origin: "https://www.gomibo.be", requestOnly: true, productUrl: /gomibo\.be\/fr\//, affiliate: (u) => u },
   { id: "alternate", name: "Alternate", country: "BE", origin: "https://fr.alternate.be", requestOnly: true, productUrl: /alternate\.be\/.*html\/product\//, affiliate: (u) => u },

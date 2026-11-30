@@ -40,19 +40,20 @@ export async function onRequestGet({ request, env }) {
   try {
     const c = caches.default, kr = new Request(`${url.origin}/api/bol?fiche=${slug}`), hit = await c.match(kr); if (hit) return hit;
     const fin = async (r) => { await c.put(kr, r.clone()); return r; };
-    const km = new Request(`${url.origin}/api/bol-ean3/${slug}`), known = await c.match(km); let l = known ? (await known.json()).l : null;
+    const km = new Request(`${url.origin}/api/bol-ean4/${slug}`), known = await c.match(km); let l = known ? (await known.json()).l : null;
     if (!l) {
       const f = (await (await env.ASSETS.fetch(new URL("/api/fiches.json", url))).json()); if (!Object.hasOwn(f, slug)) return rep(404, { erreur: "inconnu" });
-      const p = { name: f[slug][0], price: f[slug][1] };
-      l = [];
-      for (const q of recherches(p.name)) { const s = await bol(env, `/products/search?country-code=BE&page-size=50&include-offer=true&search-term=${encodeURIComponent(q)}`, url.origin); l = choisir(p, s?.results); if (l.length) break; }
+      const [name, price, gtin] = f[slug], p = { name, price };
+      // Code-barres connu : le bon produit sans recherche.
+      l = /^\d{13}$/.test(gtin ?? "") ? [[gtin, name]] : [];
+      if (!l.length) for (const q of recherches(p.name)) { const s = await bol(env, `/products/search?country-code=BE&page-size=50&include-offer=true&search-term=${encodeURIComponent(q)}`, url.origin); l = choisir(p, s?.results); if (l.length) break; }
       await c.put(km, rep(200, { l }, l.length ? 604800 : 86400));
     }
     if (!l.length) return fin(rep(200, { prix: null, raison: "introuvable" }, 3600));
     let autre = null;
     for (const [ean, titre] of l) {
       const o = await bol(env, `/products/${ean}/offers/best?country-code=BE&include-seller=true`, url.origin);
-      if (!o || !(o.price > 0) || (o.condition && o.condition !== "NEW") || o.isPreOrder) continue;
+      if (!o || !(o.price > 0) || o.price > 1e5 || (o.condition && o.condition !== "NEW") || o.isPreOrder) continue;
       // bol d'abord ; à défaut un vendeur tiers, toujours nommé.
       const v = (o.seller?.name ?? "").trim(), tiers = v && !/^bol(\.com)?$/i.test(v);
       // Lien de confiance uniquement : une adresse bol.com, sinon l'offre est ignorée.

@@ -12,7 +12,7 @@ export default function Page() {
     <p>Si vous envoyez le lien d’un produit, seule l’adresse de la fiche est conservée, 30 jours au plus dans la file, puis avec le résultat de l’analyse.
       Pour limiter les abus, une empreinte de votre adresse IP, salée chaque jour, est gardée 24 heures ; elle n’est reliée ni au produit ni à votre identité.</p></section>
     <section><h2>Les liens affiliés</h2>
-    <p>Certains liens vers les marchands peuvent être affiliés : si vous cliquez, le réseau d’affiliation et le marchand
+    <p>Certains liens vers les marchands, dont Coolblue (réseau Awin), bol et Amazon, sont affiliés : si vous cliquez, le réseau d’affiliation et le marchand
       peuvent déposer des cookies pour attribuer l’achat. Leurs propres politiques s’appliquent.</p></section>
     <section><h2>L’extension navigateur</h2>
     <p>L’extension lit l’adresse et le code produit (GTIN) des pages Coolblue que vous visitez, uniquement pour afficher le verdict.

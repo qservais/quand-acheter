@@ -6,6 +6,7 @@ import Motion from "@/components/Motion";
 import Ticker from "@/components/Ticker";
 import TabBar from "@/components/TabBar";
 import Dock from "@/components/Dock";
+import Menu, { Burger } from "@/components/Menu";
 import "./globals.css";
 import "./mobile.css";
 import "./pages.css";
@@ -38,7 +39,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Ticker items={quotes} />
         <header className="site-head">
           <a className="skip" href="#contenu">Aller au contenu</a>
-          <nav aria-label="Catégories principales">{navCategories.slice(0, 4).map((c) => <a key={c.slug} href={`/meilleur-moment-pour-acheter/${c.slug}/`}>{c.name}</a>)}</nav>
+          <nav aria-label="Catégories principales"><Burger />{navCategories.slice(0, 4).map((c) => <a key={c.slug} href={`/meilleur-moment-pour-acheter/${c.slug}/`}>{c.name}</a>)}</nav>
           <a href="/" aria-label={`${SITE_NAME}, accueil`} className="brand"><Logo /></a>
           <nav aria-label="Outils" className="tools"><a href="/baisses/">Baisses</a><a href="/moins-cher/">Moins cher</a><a href="/comparer/" className="t-x">Comparer</a><a href="/quand-acheter/">Quand acheter</a><a href="/guides/">Guides</a></nav>
         </header>
@@ -54,6 +55,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </footer>
         <TabBar />
         <Dock />
+        <Menu />
         <Motion />
         <script type="speculationrules" dangerouslySetInnerHTML={{ __html: JSON.stringify({ prefetch: [{ where: { href_matches: "/*" }, eagerness: "moderate" }] }) }} />
       </body>

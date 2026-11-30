@@ -16,3 +16,9 @@ export function split(name: string, brand?: string | null): { base: string; spec
   if (rest) { const parts = rest.match(/\d+\s?(?:Go|To|GB|TB)(?:\s?\/\s?\d+\s?(?:Go|To|GB|TB))?|\d{2}\s?mm|AZERTY|QWERTY|[45]G\b|Wifi(?:\s\+\s5G)?|Cellular|\+ .+$|[^\s].*?(?=\s(?:\d+\s?(?:Go|To|GB|TB|mm)|AZERTY|QWERTY|[45]G\b|Wifi|Cellular|\+ )|$)/gi) ?? [rest]; specs.push(...parts.map((x) => x.trim().replace(/^\+ /, "avec ")).filter(Boolean)); }
   return { base: base.replace(/[\s,/–-]+$/, ""), specs };
 }
+
+// Nom court pour les résultats de recherche : sans détails entre parenthèses, coupé à un mot.
+export function brief(name: string, max: number) {
+  const t = name.replace(/\s+/g, " ").replace(/\s*\((?!\d{4}\)|\d(?:e|er|ère)? ?gén)[^)]*\)/gi, "").replace(/(\d) ?pouces/gi, '$1"').replace(/ Réduction de Bruit| Casque (?:Sans Fil|de Bureau|Gamer).*$/i, "").trim();
+  if (t.length <= max) return t; const c = t.slice(0, max + 1); return c.slice(0, Math.max(c.lastIndexOf(" "), max - 14)).replace(/[\s,/+–-]+$/, "");
+}

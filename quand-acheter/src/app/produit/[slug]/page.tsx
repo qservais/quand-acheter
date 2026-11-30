@@ -9,7 +9,7 @@ import { listed, offers, shops } from "@/lib/offers";
 import { all as models } from "@/lib/models";
 import { duels } from "@/lib/versus";
 import { kind } from "@/lib/collections";
-import { split } from "@/lib/title";
+import { brief, split } from "@/lib/title";
 import { previous } from "@/lib/previous";
 import Share from "@/components/Share";
 import ProductCard from "@/components/ProductCard";
@@ -17,18 +17,20 @@ import { SITE_URL } from "../../../../config/site.mjs";
 import PriceChart from "@/components/PriceChart";
 import BolPrice from "@/components/BolPrice";
 import { elsewhere, ldJson, set } from "@/lib/market";
-import { allProducts, product, category, withVerdict, buyUrl, merchant, eur, byCategory, navCategories, stale, MONTHS } from "@/lib/data";
+import { allProducts, product, category, withVerdict, buyUrl, merchant, eur, rond, byCategory, navCategories, stale, MONTHS } from "@/lib/data";
 
 export const dynamicParams = false;
 export function generateStaticParams() { return allProducts().map((p) => ({ slug: p.slug })); }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const p = product((await params).slug); if (!p) return {};
-  const v = withVerdict(p).v;
+  const v = withVerdict(p).v, b = offers(p)[0];
+  const title = b.stock ? `${brief(p.name, 44)} : ${rond(b.price)}, historique` : `${brief(p.name, 44)} : historique des prix`;
   return { ...share({
-    title: `${p.name} : prix et historique`,
-    description: `${p.name} à ${eur(v.current)} chez ${merchant(p.merchant).name}. Plus bas relevé : ${eur(v.minAll)}. Historique des prix et bons mois pour l’acheter en Belgique.`,
+    title,
+    description: `${brief(p.name, 44)} : ${b.stock ? `${rond(b.price)} chez ${b.name}` : "indisponible"}. ${v.tone === "good" ? "Prix bas en ce moment. " : ""}Plus bas relevé : ${rond(b.stock ? Math.min(v.minAll, b.price) : v.minAll)}. Historique et bons mois pour acheter.`,
     path: `/produit/${p.slug}/`, img: `produit-${p.slug}` }),
+    title: { absolute: title },
     robots: { index: listed(p), follow: true }, // au moins 3 dates de prix réelles
   };
 }

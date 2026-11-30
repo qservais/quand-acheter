@@ -20,7 +20,9 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const ld = { "@context": "https://schema.org", "@type": "Article", headline: g.title, description: g.description, dateModified: g.updated, datePublished: g.updated, inLanguage: "fr-BE", mainEntityOfPage: `${SITE_URL}/guides/${g.slug}/`, articleSection: g.topic, author: { "@type": "Organization", name: SITE_NAME, url: `${SITE_URL}/` }, publisher: { "@id": `${SITE_URL}/#org` } };
   const c = g.cat ? category(g.cat) : undefined, here = c ? byCategory(c.slug).filter((p) => inStock(p) && p.image).map(withVerdict) : [], prices = here.map((p) => p.v.current).sort((a, b) => a - b);
   const seen = new Set<string>(), picks = here.filter((p) => { const k = p.name.split(" ").slice(0, 3).join(" "); return !seen.has(k) && !!seen.add(k); }).slice(0, 4);
-  const near = [...GUIDES.filter((x) => x.slug !== g.slug && g.cat && x.cat === g.cat), ...GUIDES.filter((x) => x.slug !== g.slug && x.topic === g.topic && !(g.cat && x.cat === g.cat))].slice(0, 4);
+  // Les suivants du même thème d'abord : chaque guide reçoit ainsi des liens.
+  const at = GUIDES.indexOf(g), turn = [...GUIDES.slice(at + 1), ...GUIDES.slice(0, at)], peer = turn.filter((x) => x.topic === g.topic), kin = turn.filter((x) => g.cat && x.cat === g.cat);
+  const near = [...new Set([...kin.slice(0, 2), ...peer, ...kin, ...turn])].slice(0, 4);
   return (<article className="guide"><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(ld) }} />
     <nav className="pp-crumb" aria-label="Fil d’Ariane"><a href="/">Accueil</a><span aria-hidden="true">/</span><a href="/guides/">Guides</a></nav><h1>{g.title}</h1><p className="muted">Mis à jour le <time dateTime={g.updated}>{new Date(g.updated).toLocaleDateString("fr-BE", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}</time></p><p className="lead">{g.answer}</p>
     {g.sections.map((s) => <section key={s.h}><h2>{s.h}</h2>{s.p.map((t) => <p key={t}>{t}</p>)}</section>)}

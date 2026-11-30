@@ -5,9 +5,13 @@ export const metadata = share({ title: "Politique de confidentialité", path: "/
 export default function Page() {
   return (<Doc title="Politique de confidentialité" note={<>Mise à jour le <time dateTime="2026-11-30">30 novembre 2026</time></>}>
     <section><h2>Le site</h2>
-    <p>{SITE_NAME} ne demande aucun compte, ne dépose pas de cookie et n’utilise pas d’outil de mesure d’audience.
+    <p>{SITE_NAME} ne demande aucun compte, ne dépose pas de cookie et n’affiche pas de publicité.
       Le site est hébergé par Cloudflare, qui traite des données techniques (dont l’adresse IP) pour livrer les pages et les protéger.
       Les images des produits peuvent être chargées depuis les serveurs des marchands, qui reçoivent alors votre adresse IP.</p></section>
+    <section><h2>La mesure d’audience</h2>
+    <p>Le site utilise Google Analytics sans cookie : rien n’est enregistré sur votre appareil. À chaque page, Google reçoit des données techniques
+      (page consultée, type d’appareil et de navigateur, adresse IP le temps de la connexion), y compris hors de l’Union européenne. La publicité et les signaux Google sont désactivés.
+      La mesure est coupée si votre navigateur demande de ne pas être suivi.</p></section>
     <section><h2>Les demandes de suivi</h2>
     <p>Si vous envoyez le lien d’un produit, seule l’adresse de la fiche est conservée, 30 jours au plus dans la file, puis avec le résultat de l’analyse.
       Pour limiter les abus, une empreinte de votre adresse IP, salée chaque jour, est gardée 24 heures ; elle n’est reliée ni au produit ni à votre identité.</p></section>

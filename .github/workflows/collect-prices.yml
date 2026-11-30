@@ -1,7 +1,8 @@
 name: Relevé quotidien des prix
 on:
   # GitHub saute parfois un horaire : on essaie chaque heure, le relevé ne se fait qu'une fois par jour.
-  schedule: [{ cron: "23 4-21 * * *" }]
+  schedule:
+    - cron: "37 4-21 * * *"
   workflow_dispatch:
     inputs:
       decouverte: { description: "Relire tout le catalogue", type: boolean, default: false }

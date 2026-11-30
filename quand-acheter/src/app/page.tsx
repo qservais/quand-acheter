@@ -5,7 +5,7 @@ import ProductCard from "@/components/ProductCard";
 import Hero from "@/components/Hero";
 import "./hero.css";
 import Search from "@/components/Search";
-import { live, inStock, navCategories, withVerdict, eur, MONTHS, byCategory } from "@/lib/data";
+import { live, inStock, navCategories, withVerdict, eur, MONTHS, byCategory, groups } from "@/lib/data";
 import { split } from "@/lib/title";
 import Gaps from "@/components/Gaps";
 import { gapList, gaps, kind } from "@/lib/collections";
@@ -25,7 +25,7 @@ export default function Home() {
   const rank = { good: 0, ok: 1, none: 2, wait: 3 };
   const drops = stock.filter((p) => quote(p).change < 0).sort((a, b) => quote(a).changePct - quote(b).changePct).slice(0, 12);
   const good = deals.map((x) => x.p).slice(0, 12);
-  const cats = navCategories.toSorted((a, b) => Number(b.bestMonths.includes(m)) - Number(a.bestMonths.includes(m)));
+  const cats = groups[0].list.toSorted((a, b) => Number(b.bestMonths.includes(m)) - Number(a.bestMonths.includes(m)));
   const of = (slug: string) => byCategory(slug).filter((p) => p.image).map(withVerdict).sort((a, b) => Number(inStock(b)) - Number(inStock(a)) || Number(PACK.test(a.name)) - Number(PACK.test(b.name)) || rank[a.v.tone] - rank[b.v.tone] || b.v.current - a.v.current);
   // Scènes du hero : une par rayon. D'abord les plus fortes baisses connues, puis les produits les plus recherchés.
   const photo = stock.filter((p) => p.image), drop = (p: (typeof ps)[number]) => p.v.current / p.history[0].p - 1;
@@ -39,7 +39,7 @@ export default function Home() {
   const gapTop = gapList(5);
   const star = scenes[0];
   // Grille des catégories : un visuel simple (pas de lot), deux cases larges si besoin pour finir les rangées de quatre.
-  const covers = navCategories.map((c) => { const all = byCategory(c.slug), here = photo.filter((p) => p.category === c.slug), plain = here.filter((p) => !PACK.test(p.name));
+  const covers = groups[0].list.map((c) => { const all = byCategory(c.slug), here = photo.filter((p) => p.category === c.slug), plain = here.filter((p) => !PACK.test(p.name));
     return { c, n: all.length, min: Math.min(...(here.length ? here : all.map(withVerdict)).map((p) => p.v.current)), f: plain.find((p) => WANTED.test(p.name)) ?? plain[0] ?? here[0] }; });
   const wide = [0, 9, 4].slice(0, (4 - (covers.length % 4)) % 4);
   const tabs = [...(drops.length > 3 ? [{ id: "baisses", name: "En baisse", items: drops }] : []), ...(good.length > 3 ? [{ id: "plus-bas", name: "Au plus bas", items: good }] : []),
@@ -62,7 +62,8 @@ export default function Home() {
       <nav className="bento" aria-label="Toutes les catégories">{covers.map(({ c, f, n, min }, i) => <a key={c.slug} className={wide.includes(i) ? "w" : undefined} href={`/meilleur-moment-pour-acheter/${c.slug}/`}>
         <span className="bt"><b>{c.name}</b><small>{n} produits</small></span>
         {f?.image && <img src={f.image} srcSet={set(f.image)} sizes="(max-width:760px) 40vw, 22vw" alt="" width={500} height={500} loading="lazy" decoding="async" />}
-        <span className="bp">dès {eur(min)}</span></a>)}</nav></section>
+        <span className="bp">dès {eur(min)}</span></a>)}</nav>
+      {groups.slice(1).map((g) => <div key={g.name} className="cat-g"><h3>{g.name}</h3><div className="chips">{g.list.map((c) => <a key={c.slug} href={`/meilleur-moment-pour-acheter/${c.slug}/`}>{c.name} <small>{byCategory(c.slug).length}</small></a>)}</div></div>)}</section>
     <section className="cats"><h2>Quand acheter quoi ?</h2><div className="chips">{families.slice(0, 22).map((x) => <a key={x.slug} href={`/quand-acheter/${x.slug}/`}>{x.name}</a>)}<a href="/quand-acheter/">Tout voir</a></div></section>
     <section className="cats"><h2>Idées cadeaux</h2><div className="chips">{kind("cadeau").map((c) => <a key={c.slug} href={c.path}>{c.short}</a>)}</div></section>
     <section className="cats"><h2>Comparer avant d’acheter</h2><div className="chips">{duels().filter((d) => /iphone|galaxy s|pixel|watch|ipad|macbook|airpods/i.test(d.a.full)).slice(0, 14).map((d) => <a key={d.slug} href={`/comparer/${d.slug}/`}>{d.a.full} ou {d.b.full}</a>)}<a href="/comparer/">Tout comparer</a></div></section>

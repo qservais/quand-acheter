@@ -2,7 +2,7 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import Search from "./Search";
-const L = [["/baisses/", "Baisses du jour", "M3 6l7 7 4-4 7 7M21 10v6h-6"], ["/moins-cher/", "Moins cher ailleurs", "M4 9 6 4h12l2 5M4 9h16M5 9v11h14V9M9 20v-6h6v6"], ["/comparer/", "Comparer", "M8 4v16M16 4v16M4 8h8M12 16h8"], ["/quand-acheter/", "Quand acheter", "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"], ["/idees-cadeaux/", "Idées cadeaux", "M4 9h16v4H4zM6 13v7h12v-7M12 9v11M12 9C8 9 7 4 9.500 4S12 9 12 9s0-5 2.500-5S16 9 12 9"], ["/ajouter/", "Faire suivre un produit", "M12 5v14M5 12h14"]] as const;
+const L = [["/baisses/", "Baisses du jour", "M3 6l7 7 4-4 7 7M21 10v6h-6"], ["/moins-cher/", "Moins cher ailleurs", "M4 9 6 4h12l2 5M4 9h16M5 9v11h14V9M9 20v-6h6v6"], ["/comparer/", "Comparer", "M8 4v16M16 4v16M4 8h8M12 16h8"], ["/quand-acheter/", "Quand acheter", "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"], ["/mes-produits/", "Mes produits", "M6 4h12v17l-6-5-6 5z"], ["/ajouter/", "Faire suivre un produit", "M12 5v14M5 12h14"]] as const;
 // Raccourcis toujours à portée. S'ouvre et se ferme sans JavaScript (popover natif).
 export default function Dock() {
   const p = usePathname(), ref = useRef<HTMLDivElement>(null);

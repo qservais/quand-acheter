@@ -1,7 +1,7 @@
 "use client";
 import { useMemo, useState } from "react";
 import { query, score, search, words } from "@/lib/search";
-export type Item = { slug: string; name: string; price: string; cat: string; stock: boolean; img: string; via: string };
+export type Item = { slug: string; name: string; price: string; cat: string; stock: boolean; img: string; via: string; p: number };
 export type Page = { href: string; label: string; keys: string };
 export type Db = { items: Item[]; pages: Page[] };
 let load: Promise<Db> | null = null;

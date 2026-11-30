@@ -6,7 +6,7 @@ export type Offer = { id: string; name: string; url: string; price: number; stoc
 type Raw = { u: string; p: number; s: number; d: string; h?: [string, number][] };
 let db: Record<string, Record<string, Raw>> | null = null;
 const load = (): Record<string, Record<string, Raw>> => db ??= (() => { try { return JSON.parse(fs.readFileSync(path.join(process.cwd(), "data", "offers.json"), "utf8")).offers ?? {}; } catch { return {}; } })();
-const name = (id: string) => (SELLERS as { id: string; name: string }[]).find((s) => s.id === id)?.name ?? id;
+const name = (id: string) => (SELLERS as { id: string; name: string }[]).find((s) => s.id === id)?.name ?? merchant(id)?.name ?? id;
 // Offres récentes, en stock d'abord, de la moins chère à la plus chère.
 export function offers(p: Product): Offer[] {
   const mine: Offer = { id: p.merchant, name: merchant(p.merchant).name, url: buyUrl(p), price: p.history.at(-1)!.p, stock: inStock(p) && !stale(p), date: p.lastSeen, own: true };

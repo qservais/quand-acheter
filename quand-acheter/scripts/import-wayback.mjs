@@ -23,10 +23,11 @@ function extract(html, id) {
   }
   return null;
 }
+const FIN = Date.now() + Number(process.env.IMPORT_MINUTES || 600) * 60000;
 let added = 0, prods = 0, failed = 0;
 for (const f of await fs.readdir(DIR)) {
   const file = new URL(f, DIR), rec = JSON.parse(await fs.readFile(file, "utf8"));
-  if (rec.merchant !== "coolblue") continue;
+  if (rec.merchant !== "coolblue" || (process.env.SINCE && rec.firstSeen < process.env.SINCE) || Date.now() > FIN) continue;
   const id = rec.url.match(/\/(\d{4,})\//)?.[1]; if (!id) continue;
   const cdx = await get(`https://web.archive.org/cdx/search/cdx?url=${encodeURIComponent(rec.url)}&output=text&fl=timestamp&filter=statuscode:200&collapse=timestamp:8`);
   await sleep(1500);

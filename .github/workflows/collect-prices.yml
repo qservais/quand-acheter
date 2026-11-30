@@ -12,7 +12,7 @@ concurrency: { group: collect, cancel-in-progress: false }
 jobs:
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 230
+    timeout-minutes: 270
     defaults: { run: { working-directory: quand-acheter } }
     steps:
       - uses: actions/checkout@v4
@@ -44,6 +44,11 @@ jobs:
         timeout-minutes: 50
         run: node scripts/offers.mjs
         env: { DISCOVER: "${{ inputs.decouverte && '1' || '' }}", OFFER_MINUTES: "35" }
+      - name: Historique bol
+        if: ${{ !inputs.offres_seules && steps.fait.outputs.oui != '1' }}
+        continue-on-error: true
+        timeout-minutes: 40
+        run: node scripts/bolhist.mjs
       - name: Photographie du baromètre
         if: ${{ steps.fait.outputs.oui != '1' }}
         continue-on-error: true

@@ -18,5 +18,8 @@ export const others = (p: Product) => Object.keys(load()[p.id] ?? {}).length;
 export type Priced = ReturnType<typeof withVerdict>;
 // Page utile aux moteurs : un vrai historique, ou au moins deux marchands à comparer.
 export const listed = (p: Product) => indexable(p) || (!stale(p) && offers(p).filter((o) => o.stock).length > 1);
+// Anciens prix relevés chez bol ; la courbe ne s'affiche qu'avec un prix en direct.
+let bh: Record<string, { h: [string, number][] }> | null = null;
+export const bolPts = (p: Product) => { bh ??= (() => { try { return JSON.parse(fs.readFileSync(path.join(process.cwd(), "data", "bol.json"), "utf8")); } catch { return {}; } })(); return bh![p.id]?.h; };
 // Courbe de chaque autre magasin affiché dans « Où l'acheter ».
 export const shops = (p: Product) => offers(p).filter((o) => !o.own && o.pts).map((o) => ({ id: o.id, name: o.name, pts: o.pts!, d: o.date, stock: o.stock, store: o.store }));

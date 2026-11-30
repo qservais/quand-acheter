@@ -36,7 +36,7 @@ export const CATEGORIES = [
     minPrice: 50, bestMonths: [8, 11], why: "Rentrée et Black Friday sont les périodes les plus promotionnelles." },
   { slug: "projecteurs", one: "un projecteur", name: "Projecteurs", match: /(projecteur|beamer|xgimi|nebula-)/i,
     minPrice: 150, bestMonths: [7, 11], why: "Prime Day et Black Friday donnent souvent les plus fortes remises." },
-  { slug: "brosses-a-dents", one: "une brosse à dents électrique", name: "Brosses à dents électriques", match: /(oral-b|sonicare|brosse-a-dents)/i,
+  { slug: "brosses-a-dents", one: "une brosse à dents électrique", name: "Brosses à dents électriques", match: /^(?!.*(\d-pieces|flosser|jet-dentaire|hydropulseur)).*(oral-b|sonicare|brosse-a-dents)/i,
     minPrice: 40, bestMonths: [7, 11], why: "Prime Day et Black Friday donnent souvent les plus fortes remises." },
 ];
 

@@ -33,7 +33,7 @@ export default function Hero({ scenes, children }: { scenes: Scene[]; children: 
     <div className="hv-top">{children}</div>
     <div className={`hv-stage${drag !== null && moved.current ? " grab" : ""}`} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={() => setDrag(null)} aria-hidden="true">
       {scenes.map((x, k) => { let o = (((k - n) % N) + N) % N; if (o > N / 2) o -= N; const f = o + (drag ?? 0);
-        return <img key={x.slug} draggable={false} src={x.image} srcSet={x.image.includes("/500x500/") ? `${x.image} 500w, ${x.image.replace("/500x500/", "/800x800/")} 800w` : undefined} sizes="(max-width:760px) 80vw, 38vw" alt="" width={500} height={500} loading={k ? "lazy" : "eager"} fetchPriority={k ? "low" : "high"}
+        return <img key={x.slug} draggable={false} src={x.image} srcSet={x.image.includes("/500x500/") ? `${x.image} 500w, ${x.image.replace("/500x500/", "/800x800/")} 800w` : undefined} sizes="(max-width:760px) min(72vw, 285px), 38vw" alt="" width={500} height={500} loading={k ? "lazy" : "eager"} fetchPriority={k ? "low" : "high"}
           style={{ "--o": f, "--a": Math.min(3, Math.abs(f)) } as React.CSSProperties} onClick={() => { if (!moved.current && k !== n) go(k); }} />; })}
       <i className="hv-floor" />
     </div>

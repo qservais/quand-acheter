@@ -42,8 +42,8 @@ export async function onRequestGet({ request, env }) {
     const fin = async (r) => { await c.put(kr, r.clone()); return r; };
     const km = new Request(`${url.origin}/api/bol-ean3/${slug}`), known = await c.match(km); let l = known ? (await known.json()).l : null;
     if (!l) {
-      const list = await (await env.ASSETS.fetch(new URL("/api/products.json", url))).json(), p = list.items.find((x) => x.slug === slug);
-      if (!p) return rep(404, { erreur: "inconnu" });
+      const f = (await (await env.ASSETS.fetch(new URL("/api/fiches.json", url))).json()); if (!Object.hasOwn(f, slug)) return rep(404, { erreur: "inconnu" });
+      const p = { name: f[slug][0], price: f[slug][1] };
       l = [];
       for (const q of recherches(p.name)) { const s = await bol(env, `/products/search?country-code=BE&page-size=50&include-offer=true&search-term=${encodeURIComponent(q)}`, url.origin); l = choisir(p, s?.results); if (l.length) break; }
       await c.put(km, rep(200, { l }, l.length ? 604800 : 86400));

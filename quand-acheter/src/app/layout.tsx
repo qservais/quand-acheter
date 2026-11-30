@@ -11,7 +11,7 @@ import "./mobile.css";
 import "./pages.css";
 import "./scroll.css";
 import "./widgets.css";
-import { GA_ID, GTM_ID, SITE_NAME, SITE_URL } from "../../config/site.mjs";
+import { SITE_NAME, SITE_URL } from "../../config/site.mjs";
 import { inStock, live, navCategories, withVerdict } from "@/lib/data";
 import { quote } from "@/lib/market";
 
@@ -29,11 +29,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const quotes = live().filter(inStock).map(withVerdict).map(quote).sort((a, b) => Math.abs(b.changePct) - Math.abs(a.changePct)).filter((q, i, all) => q.change !== 0 || all.filter((x, j) => j < i && x.category === q.category).length < 2).slice(0, 16);
   return (
     <html lang="fr-BE" suppressHydrationWarning className={body.variable}>
-      <head>
-        {/* Google Analytics sans cookie : tout stockage est refusé avant le chargement de la balise ; rien n'est envoyé si le navigateur demande de ne pas être suivi. */}
-        <script dangerouslySetInnerHTML={{ __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'denied',personalization_storage:'denied'});gtag('set','ads_data_redaction',true);gtag('set','allow_google_signals',false);gtag('set','allow_ad_personalization_signals',false);if(navigator.globalPrivacyControl||navigator.doNotTrack==='1')window['ga-disable-${GA_ID}']=true;gtag('js',new Date());` }} />
-        <script async src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`} />
-      </head>
       <body>
         <link rel="preconnect" href="https://image.coolblue.nl" />
         <script dangerouslySetInnerHTML={{ __html: 'document.documentElement.dataset.scrolled=scrollY>60?"1":"0"' }} />

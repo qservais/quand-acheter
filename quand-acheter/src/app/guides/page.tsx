@@ -2,13 +2,13 @@ import Arrows from "@/components/Arrows";
 import { page as share } from "@/lib/share";
 import { GUIDES, TOPICS, FEATURED } from "@/lib/guides";
 import { live, inStock } from "@/lib/data";
-import { set } from "@/lib/market";
+import { crumbs, itemList, ldJson, set } from "@/lib/market";
 export const metadata = share({ title: "Guides d’achat high-tech en Belgique", description: "Téléviseurs, smartphones, ordinateurs, maison, promotions et droits : les guides pour acheter au bon prix en Belgique.", path: "/guides/", img: "guides" });
 const id = (t: string) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z]+/g, "-");
 export default function Page() {
   const photo = (c?: string | null) => c ? live().find((p) => p.category === c && p.image && inStock(p))?.image : null;
   const top = FEATURED.slice(0, 3);
-  return (<><h1>Guides d’achat</h1>
+  return (<><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson([crumbs(["Guides"]), itemList("Guides d’achat", GUIDES.map((g) => [g.title, `/guides/${g.slug}/`]))]) }} /><h1>Guides d’achat</h1>
     <div className="jump-bar"><nav className="jump" aria-label="Thèmes">{TOPICS.map((t) => <a key={t} href={`#${id(t)}`}>{t}</a>)}</nav><Arrows of=".jump" label="Faire défiler les thèmes" /></div>
     <div className="guides lead3">{top.map((g) => <a key={g.slug} href={`/guides/${g.slug}/`}><h2>{g.title}</h2><p>{g.description}</p></a>)}</div>
     {TOPICS.map((t) => <section key={t} id={id(t)} className="topic"><h2>{t}</h2><div className="gl">{GUIDES.filter((g) => g.topic === t).map((g) => { const im = photo(g.cat); return <a key={g.slug} href={`/guides/${g.slug}/`}>{im ? <img src={im} srcSet={set(im)} sizes="84px" alt="" width={84} height={84} loading="lazy" /> : null}<span><b>{g.title}</b><small>{g.description}</small></span></a>; })}</div></section>)}</>);

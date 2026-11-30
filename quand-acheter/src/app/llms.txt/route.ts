@@ -4,6 +4,8 @@ import { families } from "@/lib/families";
 import { kind } from "@/lib/collections";
 import { duels, ready, verdict } from "@/lib/versus";
 import { GUIDES } from "@/lib/guides";
+import { deals } from "@/lib/deals";
+import { rond } from "@/lib/data";
 import { SITE_URL } from "../../../config/site.mjs";
 export const dynamic = "force-static";
 export function GET() {
@@ -13,6 +15,10 @@ export function GET() {
 > Prix high-tech relevés chaque jour en Belgique (EUR, TVA comprise), avec historique et mois favorables à l'achat. ${live().length} produits, dernier relevé le ${day}.
 
 Pour citer un prix, donner sa date de relevé et le lien de la fiche. Un prix marqué « ancien prix » vient d'une archive publique.
+
+## Meilleurs prix du jour
+
+${deals.slice(0, 25).map(({ p, d }) => `- [${p.name}](${SITE_URL}/produit/${p.slug}/): ${rond(p.v.current)}, ${Math.round(d.off * 100)} % sous le prix médian connu`).join("\n")}
 
 ## Catégories
 
@@ -30,6 +36,10 @@ ${duels().filter(ready).map((d) => `- [${d.a.full} ou ${d.b.full}](${SITE_URL}/c
 
 ${kind("budget").map((c) => `- [${c.h1}](${SITE_URL}${c.path}): ${c.items.length} produits en stock`).join("\n")}
 
+## Marques
+
+${kind("marque").map((c) => `- [${c.h1}](${SITE_URL}${c.path}): ${c.items.length} produits`).join("\n")}
+
 ## Guides
 
 ${GUIDES.map((g) => `- [${g.title}](${SITE_URL}/guides/${g.slug}/): ${g.answer}`).join("\n")}
@@ -41,6 +51,8 @@ ${GUIDES.map((g) => `- [${g.title}](${SITE_URL}/guides/${g.slug}/): ${g.answer}`
 - [Écarts entre magasins](${SITE_URL}/moins-cher/): même produit, prix différents
 - [Baromètre](${SITE_URL}/barometre/): part des produits au plus bas, par rayon
 - [Tous les produits](${SITE_URL}/produits/): prix du jour
+- [Toutes les fiches avec prix (texte)](${SITE_URL}/llms-full.txt): une ligne par produit
+- [Flux RSS des baisses](${SITE_URL}/baisses.xml): mis à jour à chaque relevé
 - [Liste des prix (JSON)](${SITE_URL}/api/products.json): nom, prix actuel, plus bas relevé, disponibilité
 
 ## Informations

@@ -1,3 +1,4 @@
+import { SITE_URL } from "../../config/site.mjs";
 import type { Product } from "./data";
 import type { Verdict } from "./score";
 export type Quote = { slug: string; name: string; image: string | null; category: string; price: number; change: number; changePct: number; label: string; tone: Verdict["tone"] };
@@ -15,5 +16,7 @@ export const elsewhere = (name: string) => { const q = encodeURIComponent(name);
 ]; };
 // JSON-LD : « < » échappé, un nom de produit ne peut pas fermer la balise script.
 export const set = (u: string) => u.includes("/500x500/") ? `${u.replace("/500x500/", "/300x300/")} 300w, ${u} 500w` : undefined;
+export const crumbs = (...l: [string, string?][]) => ({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: ([["Accueil", "/"], ...l] as [string, string?][]).map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, ...(path ? { item: SITE_URL + path } : {}) })) });
+export const itemList = (name: string, l: [string, string][]) => ({ "@context": "https://schema.org", "@type": "ItemList", name, numberOfItems: l.length, itemListElement: l.map(([n, path], i) => ({ "@type": "ListItem", position: i + 1, name: n, url: SITE_URL + path })) });
 export const ldJson = (x: unknown) => JSON.stringify(x).replace(/</g, "\\u003c");
 export const date = (d: string) => new Date(d).toLocaleDateString("fr-BE", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });

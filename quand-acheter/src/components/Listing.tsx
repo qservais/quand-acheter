@@ -1,8 +1,9 @@
+import Facts from "@/components/Facts";
 import { Fragment } from "react";
 import Sort from "./Sort";
 import ProductCard from "./ProductCard";
 import { date, ldJson } from "@/lib/market";
-import { eur, meta } from "@/lib/data";
+import { meta, rond } from "@/lib/data";
 import { facts, type Item } from "@/lib/collections";
 import { SITE_URL } from "../../config/site.mjs";
 export type Link = { href: string; label: string };
@@ -16,8 +17,7 @@ export default function Listing({ h1, crumb, items, faq, links, what, children, 
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(ld) }} />
     <nav className="pp-crumb" aria-label="Fil d’Ariane">{crumb.map((c, i) => <Fragment key={c.href}>{i > 0 && <span aria-hidden="true">/</span>}<a href={c.href}>{c.label}</a></Fragment>)}</nav>
     <h1 className="qa-h1">{nb(h1)}</h1>
-    {f.here.length > 0 && <p className="lead">{f.here.length} {what} en stock, de {eur(f.min!)} à {eur(f.max!)}.{f.low.length > 0 && <> {f.low.length} au plus bas prix connu.</>}</p>}
-    {day && <p className="stat">Prix du <time dateTime={day}>{date(day)}</time>.</p>}
+    {f.here.length > 0 && <Facts items={[{ l: "En stock", v: <>{f.here.length} {what}</> }, { l: "Prix", v: f.min === f.max ? rond(f.min!) : <>{rond(f.min!)} à {rond(f.max!)}</> }, ...(f.low.length ? [{ l: "Au plus bas prix connu", v: f.low.length }] : []), ...(day ? [{ l: "Prix du", v: <time dateTime={day}>{date(day)}</time> }] : [])]} />}
     {children}
     {items.length > 12 && <Sort id="rayon" brands={[...new Set(items.slice(0, max).map((p) => p.brand ?? "").filter(Boolean))].sort((a, b) => a.localeCompare(b, "fr"))} />}
     <div id="rayon" className="products edge full">{items.slice(0, max).map((p, i) => <ProductCard key={p.id} p={p} lead={i < 2} data />)}</div>

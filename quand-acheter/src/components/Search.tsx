@@ -22,6 +22,7 @@ export default function Search() {
     {!link && w.length > 0 && idx && <ul role="list">{pg.map((p) => <li key={p.href} className="pg"><a href={p.href}><span>{p.label}</span></a></li>)}
       {!exact && list.length > 0 && <li className="empty">Pas de résultat exact. Les plus proches :</li>}
       {list.slice(0, 8 - pg.length).map((i) => <li key={i.slug}><a href={`/produit/${i.slug}/`}><span>{i.name}</span><b>{i.stock ? i.price : "Indisponible"}</b></a></li>)}
+      {list.length > 8 - pg.length && <li className="pg"><a href={`/produits/?q=${encodeURIComponent(q.trim())}`}><span>Voir les {list.length} résultats</span></a></li>}
       {!list.length && !pg.length && <li className="empty">Aucun produit suivi ne correspond.</li>}{!list.length && !pg.length && <li className="pg"><a href="/ajouter/"><span>Faire suivre un produit</span></a></li>}</ul>}
   </form>);
 }

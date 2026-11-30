@@ -14,6 +14,8 @@ export function split(name: string, brand?: string | null): { base: string; spec
   const w = base.split(" "); let k = w.length; while (k > 1 && (COLOR.test(w[k - 1].replace(/[,/].*/, "")) || (/^(clair|foncé|sombre|stellaire|rose|de|\/)$/i.test(w[k - 1]) && COLOR.test(w[k - 2] ?? "")))) k--;
   if (k < w.length) { rest = `${w.slice(k).join(" ")} ${rest}`.trim(); base = w.slice(0, k).join(" "); }
   if (rest) { const parts = rest.match(/\d+\s?(?:Go|To|GB|TB)(?:\s?\/\s?\d+\s?(?:Go|To|GB|TB))?|\d{2}\s?mm|AZERTY|QWERTY|[45]G\b|Wifi(?:\s\+\s5G)?|Cellular|\+ .+$|[^\s].*?(?=\s(?:\d+\s?(?:Go|To|GB|TB|mm)|AZERTY|QWERTY|[45]G\b|Wifi|Cellular|\+ )|$)/gi) ?? [rest]; specs.push(...parts.map((x) => x.trim().replace(/^\+ /, "avec ")).filter(Boolean)); }
+  // La marque seule ne suffit pas : « Bosch » devient « Bosch WGG244Z0FG ».
+  if (!/\s/.test(base.trim()) && specs.length && base.trim() === name.trim().split(" ")[0]) base = `${base.trim()} ${specs.shift()}`;
   return { base: base.replace(/[\s,/–-]+$/, ""), specs };
 }
 

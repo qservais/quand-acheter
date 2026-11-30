@@ -32,7 +32,7 @@ export function items(html) {
 const HAUT = new Set("OLED QLED LED UHD HDR TV XL XXL II III IV VI FE SE GPS LTE USB HD FHD EOS RF AEG LG TCL HP JBL MSI AOC DJI BLDC SMEG IS STM OSS PZ".split(" ")), TITRE = { SERIE: "Série", ANTHRACITE: "Anthracite", IPHONE: "iPhone", IPAD: "iPad", MACBOOK: "MacBook", AIRPODS: "AirPods", GARMIN: "Garmin", "DE'LONGHI": "De'Longhi", DELONGHI: "De'Longhi", OPPO: "OPPO", KITCHENAID: "KitchenAid", DREAME: "Dreame", AEG: "AEG", LG: "LG", HP: "HP", TCL: "TCL", BAUKNECHT: "Bauknecht", JVC: "JVC", SMEG: "Smeg", BLACKDECKER: "Black+Decker" };
 const mot = (w) => TITRE[w] ?? (HAUT.has(w) || /\d/.test(w) || !/^[A-ZÀ-Ý'’&+-]{3,}$/.test(w) ? w : w[0] + w.slice(1).toLowerCase());
 export const marque = (b) => String(b ?? "").trim().split(/\s+/).map(mot).join(" ") || null;
-export function nom(n, b) { let t = String(n ?? "").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/\s+/g, " ").trim(); if (b && !t.toUpperCase().startsWith(String(b).toUpperCase())) t = `${b} ${t}`; return t.split(" ").map(mot).join(" ").replace(/^(\S+(?: \S+)?) \1\b/i, "$1"); }
+export function nom(n, b) { let t = String(n ?? "").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/\s+/g, " ").trim(); if (b && !t.toUpperCase().startsWith(String(b).toUpperCase())) t = `${b} ${t}`; return t.split(" ").map(mot).join(" ").replace(/^(\S+(?: \S+)?) \1\b/i, "$1").replace(/®|™/g, "").replace(/^(\S+) - /, "$1 ").replace(/ - (?=[A-Z0-9/.-]*\d[A-Z0-9/.-]*$)/, " "); }
 async function main() {
   const ok = await rules(ORIGINE); if (!ok) { console.log("[vandenborre] robots.txt illisible, ignoré."); return; }
   const P = [], file = new Map(), byGtin = new Map();

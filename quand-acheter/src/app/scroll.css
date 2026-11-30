@@ -1,0 +1,25 @@
+/* Défilement horizontal : une seule barre, un seul fondu, des flèches à la souris. */
+@property --fl{syntax:"<length>";inherits:false;initial-value:0px}
+@property --fr{syntax:"<length>";inherits:false;initial-value:0px}
+@keyframes edges{0%{--fl:0px;--fr:56px}8%{--fl:56px}92%{--fr:56px}100%{--fl:56px;--fr:0px}}
+/* Le fondu n'existe que s'il reste quelque chose à voir de ce côté. */
+@supports (animation-timeline:scroll(self inline)){.jump,.rayons,.tab-head>div:not(.arrows),.wide-search .chips,.qc-ranges,.site-head nav:first-of-type{-webkit-mask-image:linear-gradient(to right,#0000,#000 var(--fl),#000 calc(100% - var(--fr)),#0000);mask-image:linear-gradient(to right,#0000,#000 var(--fl),#000 calc(100% - var(--fr)),#0000);animation:edges linear both!important;animation-timeline:scroll(self inline)!important}}
+/* Barre : zone de prise de 18 px, trait de 4 px qui s'épaissit au survol. */
+.row,.rail,.qa-wrap{--bar-x:0px}.row{--bar-x:var(--g);scroll-snap-type:x proximity;padding-bottom:20px}
+@media (hover:hover){.row,.rail,.qa-wrap{scrollbar-width:auto;scrollbar-color:auto}
+:is(.row,.rail,.qa-wrap)::-webkit-scrollbar{height:18px}
+:is(.row,.rail,.qa-wrap)::-webkit-scrollbar-track{margin-inline:var(--bar-x);background:linear-gradient(var(--line),var(--line)) center/100% 2px no-repeat}
+:is(.row,.rail,.qa-wrap)::-webkit-scrollbar-thumb{border:solid #0000;border-width:7px 0;border-radius:2px/9px;background:var(--ink) padding-box}
+:is(.row,.rail,.qa-wrap)::-webkit-scrollbar-thumb:hover,:is(.row,.rail,.qa-wrap)::-webkit-scrollbar-thumb:active{border-width:5px 0;border-radius:4px/9px}}
+.qc-table{scrollbar-color:var(--faint) #0000}.ticker.off,.ticker{scrollbar-width:none}
+@supports not selector(::-webkit-scrollbar){.row,.rail,.qa-wrap{scrollbar-width:thin;scrollbar-color:var(--ink) var(--line)}}
+/* Flèches : réservées à la souris, le doigt n'en a pas besoin. */
+.arrows.arrows{display:none}
+@media (hover:hover) and (min-width:761px){.arrows.arrows{display:flex;flex:none;gap:8px;visibility:hidden}.arrows[data-on]{visibility:visible}
+.arrows button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:var(--sand);color:var(--ink);cursor:pointer;transition:background .2s,color .2s,opacity .2s}.arrows svg{width:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.arrows button:hover{background:var(--ink);color:var(--paper)}.arrows button[aria-disabled=true]{opacity:.35;background:var(--sand);color:var(--ink);cursor:default}}
+/* Bande de catégories : le fond reste plein, seul le contenu s'estompe. */
+.jump-bar{position:sticky;top:var(--hh);z-index:5;display:flex;align-items:center;gap:12px;margin-inline:calc(var(--g)*-1);padding-right:var(--g);background:var(--paper)}.jump-bar:has(.jump[hidden]){display:none}
+.jump-bar .jump{position:static;flex:1;min-width:0;margin:0;background:none;scroll-padding-inline:56px}
+@media (hover:none),(max-width:760px){.jump-bar{padding-right:0}}@media (max-height:480px) and (orientation:landscape){.jump-bar{top:0}}
+@media (min-width:761px) and (max-width:1700px){.tab-head h2{flex-basis:100%}.tab-head>div:not(.arrows){flex:1;min-width:0}.tab-head>.arrows{align-self:flex-end}}

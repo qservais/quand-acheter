@@ -15,6 +15,7 @@ import Share from "@/components/Share";
 import ProductCard from "@/components/ProductCard";
 import { SITE_URL } from "../../../../config/site.mjs";
 import PriceChart from "@/components/PriceChart";
+import BolPrice from "@/components/BolPrice";
 import { elsewhere, ldJson, set } from "@/lib/market";
 import { allProducts, product, category, withVerdict, buyUrl, merchant, eur, byCategory, navCategories, stale, MONTHS } from "@/lib/data";
 
@@ -83,7 +84,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
           <ul className="po" aria-label="Offres">{list.map((o, i) => <li key={o.id} className={i === 0 && o.stock ? "top" : undefined}><a href={o.url} rel={`${o.own && o.id === "coolblue" ? "sponsored " : ""}nofollow noopener`} target="_blank"><span><b>{o.name}{i === 0 && o.stock && list.length > 1 && <em>{list.some((x) => x.store && x.price < o.price) ? "Le moins cher en stock" : "Le moins cher"}</em>}</b><small>{o.stock ? "En stock" : o.store ? "Stock selon le magasin" : "Indisponible"}, {dm(o.date)}</small></span><strong>{stale(p) && o.own ? "n. c." : eur(o.price)}</strong><i aria-hidden="true">↗</i></a></li>)}</ul>
           {gapTo > 0 && <p className="po-gap">{eur(gapTo)} d’écart entre le moins cher et le plus cher.</p>}
           {v.tone !== "good" && (fam || navCategories.some((x) => x.slug === c.slug)) && <Remind id={fam ? fam.slug : `rayon-${c.slug}`} months={fam ? fam.months : c.bestMonths} />}
-          <ul className="pp-else" aria-label="Comparer aussi">{elsewhere(p.name).filter((o) => !list.some((x) => x.name === o.name)).map((o) => <li key={o.name}><a href={o.url} rel={`${o.aff ? "sponsored " : ""}nofollow noopener`} target="_blank"><span>Chercher chez <b>{o.name}</b></span><span className="go" aria-hidden="true">↗</span></a></li>)}</ul>
+          <ul className="pp-else" aria-label="Comparer aussi">{elsewhere(p.name).filter((o) => !list.some((x) => x.name === o.name)).map((o) => <li key={o.name}>{o.name === "bol" ? <BolPrice slug={p.slug} href={o.url} /> : <a href={o.url} rel={`${o.aff ? "sponsored " : ""}nofollow noopener`} target="_blank"><span>Chercher chez <b>{o.name}</b></span><span className="go" aria-hidden="true">↗</span></a>}</li>)}</ul>
         </section>
       </div>
     </div>

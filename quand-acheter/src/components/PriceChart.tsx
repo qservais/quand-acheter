@@ -1,9 +1,14 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
 type Point = { d: string; p: number; s: number; a?: 1 };
+// Les prix d'un autre magasin : pts = changements de prix, d = dernier relevé.
+export type Shop = { id: string; name: string; pts: [string, number][]; d: string; stock: boolean; store?: boolean };
 type Dom = [x0: number, x1: number, y0: number, y1: number];
 const DAY = 864e5, ALL = 1e5;
 const RANGES = [["7 j", 7], ["1 mois", 30], ["3 mois", 91], ["6 mois", 183], ["1 an", 365], ["2 ans", 730], ["Tout", ALL]] as const;
+// Une couleur fixe par magasin, distinctes deux à deux, daltonisme compris.
+const HUE: Record<string, string> = { coolblue: "#e8190c", gomibo: "#2468e0", alternate: "#782bab", electrodepot: "#eb47a9", artcraft: "#950448", bol: "#0f8a79" };
+const hue = (id: string) => HUE[id] ?? "#5c5c63";
 const eur = (n: number) => n.toLocaleString("fr-BE", { style: "currency", currency: "EUR" });
 const short = (n: number) => `${n.toLocaleString("fr-BE", { maximumFractionDigits: n < 100 ? 2 : 0 })} €`;
 const fmt = (d: string | number, o: Intl.DateTimeFormatOptions) => new Date(d).toLocaleDateString("fr-BE", { timeZone: "UTC", ...o });
@@ -36,16 +41,20 @@ function First({ h, merchant }: { h: Point; merchant: string }) {
     </div></figure>);
 }
 
-export default function PriceChart(props: { history: Point[]; merchant: string }) {
-  return props.history.length < 2 ? <First h={props.history[0]} merchant={props.merchant} /> : <Chart {...props} />;
+type Props = { history: Point[]; merchant: string; id: string; shops: Shop[] };
+export default function PriceChart(props: Props) {
+  return props.history.length < 2 && !props.shops.length ? <First h={props.history[0]} merchant={props.merchant} /> : <Chart {...props} />;
 }
 
-function Chart({ history, merchant }: { history: Point[]; merchant: string }) {
+function Chart({ history, merchant, id, shops }: Props) {
   const box = useRef<HTMLDivElement>(null), [w, setW] = useState(720);
   const [range, setRange] = useState<number>(ALL), [at, setAt] = useState<number | null>(null);
   const ts = useMemo(() => history.map((h) => Date.parse(h.d)), [history]);
-  const n = history.length, last = ts[n - 1], few = n < 4;
-  const H = w < 520 ? 270 : 380, P = w < 520 ? { l: 10, r: 28 + 8 * (short(Math.max(...history.map((h) => h.p))).length + 5), t: 18, b: 34 } : { l: 62, r: 130, t: 20, b: 38 };
+  const multi = shops.length > 0;
+  const lines = useMemo(() => shops.map((x) => ({ ...x, c: hue(x.id), end: Date.parse(x.d), pt: x.pts.map(([d, p]) => ({ t: Date.parse(d), p })), now: x.pts.at(-1)![1] })), [shops]);
+  const n = history.length, last = Math.max(ts[n - 1], ...lines.map((x) => x.end)), few = n < 4;
+  const tags = [{ name: merchant, v: history[n - 1].p }, ...lines.map((x) => ({ name: x.name, v: x.now }))];
+  const H = w < 520 ? 270 : 380, P = w < 520 ? { l: 10, r: multi ? 40 + 8 * Math.max(...tags.map((x) => short(x.v).length)) : 28 + 8 * (short(Math.max(...history.map((h) => h.p))).length + 5), t: 18, b: 34 } : { l: 62, r: multi ? Math.max(130, 46 + 7.6 * Math.max(...tags.map((x) => `${x.name} ${short(x.v)}`.length))) : 130, t: 20, b: 38 };
 
   // Une période n'est proposée que si elle contient au moins deux prix et montre autre chose que la précédente.
   const usable = useMemo(() => {
@@ -59,10 +68,10 @@ function Chart({ history, merchant }: { history: Point[]; merchant: string }) {
   const lo = Math.min(...prices), hi = Math.max(...prices), avg = prices.reduce((a, b) => a + b, 0) / prices.length;
   const goal = useMemo<Dom>(() => {
     const carry = start > 0 && !history[start].a && !history[start - 1].a ? [history[start - 1].p] : [];
-    const v = [...history.slice(start).map((h) => h.p), ...carry], a = Math.min(...v), b = Math.max(...v), pad = (b - a) * 0.16 || b * 0.04;
-    const x0 = range === ALL ? ts[0] : Math.max(ts[0], last - range * DAY);
+    const v = [...history.slice(start).map((h) => h.p), ...carry, ...lines.flatMap((x) => x.pt.filter((q, k) => q.t >= last - range * DAY || k === x.pt.length - 1).map((q) => q.p))], a = Math.min(...v), b = Math.max(...v), pad = (b - a) * 0.16 || b * 0.04;
+    const t0 = Math.min(ts[0], ...lines.map((x) => x.pt[0].t)), x0 = range === ALL ? (t0 === last ? last - 30 * DAY : t0) : Math.max(t0, last - range * DAY);
     return [x0, last === x0 ? last + DAY : last, a - pad * 2.1, b + pad];
-  }, [history, ts, range, start, last]);
+  }, [history, ts, range, start, last, lines]);
 
   // Transition entre deux périodes : on interpole les bornes des axes.
   const [dom, setDom] = useState<Dom>(goal), cur = useRef<Dom>(goal);
@@ -97,10 +106,13 @@ function Chart({ history, merchant }: { history: Point[]; merchant: string }) {
   const all = history.map((h) => h.p), min = Math.min(...all), third = min + (Math.max(...all) - min) / 3;
   const bandTop = Math.max(P.t, Y(third)), bandH = B - bandTop, band = n > 3 && third > min && bandH > 0;
   // Le moins cher de la période affichée (le plus récent à égalité).
-  const best = hi > lo ? start + view.findLastIndex((h) => h.p === lo) : -1, bx = best < 0 ? 0 : X(ts[best]), by = best < 0 ? 0 : Y(lo);
-  const bl = best < 0 ? "" : `${short(lo)}, ${day(history[best].d)}`, bw = bl.length * 6.9 + 22, bxl = Math.max(2, Math.min(Math.max(bx - bw / 2, P.l + 4), R - bw - 4));
-  const now = history[n - 1], mark = (k: string, v: number) => ({ k, v, y: Y(v), ly: Y(v) });
-  const marks = hi === lo ? [mark("Prix", hi)] : [mark("Haut", hi), mark("Moy.", avg), mark("Bas", lo), ...(w >= 520 && now.p !== hi && now.p !== lo ? [mark("Actuel", now.p)] : [])];
+  const from = range === ALL ? -Infinity : last - range * DAY;
+  const pool = [...view.map((h, k) => ({ t: ts[start + k], p: h.p, name: merchant })), ...lines.filter((x) => x.stock || x.store).flatMap((x) => [...x.pt.filter((q) => q.t >= from), { t: x.end, p: x.now }].map((q) => ({ ...q, name: x.name })))];
+  const low = Math.min(...pool.map((q) => q.p)), best = Math.max(...pool.map((q) => q.p)) > low ? pool.filter((q) => q.p === low).reduce((a, b) => (b.t >= a.t ? b : a)) : null;
+  const bx = best ? X(best.t) : 0, by = best ? Y(low) : 0;
+  const bl = best ? `${short(low)}${multi ? `, ${best.name}` : ""}, ${day(best.t)}` : "", bw = bl.length * 6.9 + 22, bxl = Math.max(2, Math.min(Math.max(bx - bw / 2, P.l + 4), R - bw - 4));
+  const now = history[n - 1], mark = (k: string, v: number, c = "") => ({ k, v, c, y: Y(v), ly: Y(v) });
+  const marks = multi ? [mark(merchant, now.p, hue(id)), ...lines.map((x) => mark(x.name, x.now, x.c))] : hi === lo ? [mark("Prix", hi)] : [mark("Haut", hi), mark("Moy.", avg), mark("Bas", lo), ...(w >= 520 && now.p !== hi && now.p !== lo ? [mark("Actuel", now.p)] : [])];
   marks.sort((a, b) => a.y - b.y);
   const GAP = 20;
   marks.forEach((m, k) => { m.ly = Math.max(m.y, k ? marks[k - 1].ly + GAP : P.t); });
@@ -111,30 +123,38 @@ function Chart({ history, merchant }: { history: Point[]; merchant: string }) {
     .map((t) => ({ t, s: spanDays > 300 ? fmt(t, { month: "short", year: "numeric" }) : fmt(t, { day: "numeric", month: "short" }) }))
     .filter((l, k, a) => !k || l.s !== a[k - 1].s);
 
-  const i = at === null ? n - 1 : Math.max(start, Math.min(n - 1, at)), sel = history[i], sx = X(ts[i]), sy = Y(sel.p);
+  // Dates parcourues : celles de tous les magasins.
+  const steps = [...new Set([...ts.slice(start), ...lines.flatMap((x) => [...x.pt.map((q) => q.t), x.end]).filter((t) => t >= x0 && t >= from)])].sort((a, b) => a - b), m = steps.length;
+  const i = at === null ? m - 1 : Math.max(0, Math.min(m - 1, at)), st = steps[i];
+  // Entre deux relevés, notre dernier prix tient ; un ancien prix ne vaut que pour sa date.
+  const mi = ts.findLastIndex((t) => t <= st), sel = mi >= 0 && (ts[mi] === st || !history[mi].a) ? history[mi] : null;
+  const row = [...(sel ? [{ name: merchant, c: hue(id), p: sel.p, note: sel.a ? "ancien prix" : sel.s ? "" : "indisponible" }] : []),
+    ...lines.flatMap((x) => { const q = st <= x.end ? x.pt.findLast((y) => y.t <= st) : undefined; return q ? [{ name: x.name, c: x.c, p: q.p, note: x.stock || st < x.end ? "" : x.store ? "selon le magasin" : "indisponible" }] : []; })].sort((a, b) => a.p - b.p);
+  const sx = X(st), sy = sel ? Y(sel.p) : row.length ? Y(row[0].p) : P.t;
   const pick = (e: React.PointerEvent<HTMLDivElement>) => {
     const x = e.clientX - e.currentTarget.getBoundingClientRect().left;
-    let b = start; for (let k = start; k < n; k++) if (Math.abs(X(ts[k]) - x) <= Math.abs(X(ts[b]) - x)) b = k;
+    let b = 0; for (let k = 0; k < m; k++) if (Math.abs(X(steps[k]) - x) <= Math.abs(X(steps[b]) - x)) b = k;
     setAt(b);
   };
   const key = (e: React.KeyboardEvent) => {
-    const to = ({ ArrowLeft: i - 1, ArrowDown: i - 1, ArrowRight: i + 1, ArrowUp: i + 1, Home: start, End: n - 1 } as Record<string, number>)[e.key];
+    const to = ({ ArrowLeft: i - 1, ArrowDown: i - 1, ArrowRight: i + 1, ArrowUp: i + 1, Home: 0, End: m - 1 } as Record<string, number>)[e.key];
     if (e.key === "Escape") setAt(null);
-    if (to !== undefined) { e.preventDefault(); setAt(Math.max(start, Math.min(n - 1, to))); }
+    if (to !== undefined) { e.preventDefault(); setAt(Math.max(0, Math.min(m - 1, to))); }
   };
-  const prev = history[n - 2], tipW = w < 520 ? 132 : 200;
+  const prev = history[n - 2], tipW = multi ? (w < 520 ? 190 : 230) : w < 520 ? 132 : 200, tipH = multi ? 54 + 24 * row.length : 112;
+  const table = [...history.map((h) => ({ d: h.d, p: h.p, name: merchant, k: h.a ? "Ancien prix" : "Relevé" })), ...shops.flatMap((x) => x.pts.map(([d, p]) => ({ d, p, name: x.name, k: "Relevé" })))].sort((a, b) => b.d.localeCompare(a.d) || a.p - b.p);
   return (<figure className="qc">
     <div className="qc-head">
       <div><span className="qc-sub">{merchant} · {day(now.d)}</span><strong className="qc-price">{eur(now.p)}</strong>
-        <div className="qc-changes"><Change from={prev.p} to={now.p} label={`depuis le ${day(prev.d)}${prev.a ? " (ancien prix)" : ""}`} />
+        <div className="qc-changes">{prev ? <Change from={prev.p} to={now.p} label={`depuis le ${day(prev.d)}${prev.a ? " (ancien prix)" : ""}`} /> : <span>Premier relevé</span>}
           {view.length > 2 && <Change from={view[0].p} to={now.p} label={`sur la période, depuis le ${day(view[0].d)}`} />}</div>
-        {best >= 0 && <p className="qc-best">{now.p === lo ? <><b>Prix le plus bas</b> de la période, chez {merchant}</> : <>Le moins cher : <b>{eur(lo)}</b> chez {merchant}, le {day(history[best].d)}</>}</p>}</div>
+        {best && <p className="qc-best">{best.name === merchant && now.p === low ? <><b>Prix le plus bas</b> de la période, chez {merchant}</> : <>Le moins cher : <b>{eur(low)}</b> chez {best.name}, le {day(best.t)}</>}</p>}</div>
       {usable.length > 1 && <div className="qc-ranges" role="group" aria-label="Période">{usable.map(([l, d]) =>
         <button key={l} type="button" aria-pressed={range === d} onClick={() => { setRange(d); setAt(null); }}>{l}</button>)}</div>}
     </div>
-    <div ref={box} className="qc-plot" tabIndex={0} role="slider" aria-label="Parcourir les prix, flèches gauche et droite" aria-valuemin={1} aria-valuemax={view.length} aria-valuenow={i - start + 1}
-      aria-valuetext={`${day(sel.d)} : ${eur(sel.p)}${sel.a ? ", ancien prix" : ""}${sel.s ? "" : ", indisponible"}`}
-      onPointerDown={pick} onPointerMove={pick} onPointerLeave={() => setAt(null)} onPointerCancel={() => setAt(null)} onFocus={() => setAt((v) => v ?? n - 1)} onBlur={() => setAt(null)} onKeyDown={key}>
+    <div ref={box} className="qc-plot" tabIndex={0} role="slider" aria-label="Parcourir les prix, flèches gauche et droite" aria-valuemin={1} aria-valuemax={m} aria-valuenow={i + 1}
+      aria-valuetext={`${day(st)} : ${row.map((x) => `${multi ? `${x.name} ` : ""}${eur(x.p)}${x.note ? `, ${x.note}` : ""}`).join(" ; ")}`}
+      onPointerDown={pick} onPointerMove={pick} onPointerLeave={() => setAt(null)} onPointerCancel={() => setAt(null)} onFocus={() => setAt((v) => v ?? m - 1)} onBlur={() => setAt(null)} onKeyDown={key}>
       <svg viewBox={`0 0 ${w} ${H}`} aria-hidden="true">
         <defs><linearGradient id="qc-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="var(--red)" stopOpacity=".2" /><stop offset="1" stopColor="var(--red)" stopOpacity="0" /></linearGradient>
           <clipPath id="qc-clip"><rect x={P.l - 8} y={P.t - 10} width={R - P.l + 16} height={B - P.t + 10} /></clipPath></defs>
@@ -143,26 +163,29 @@ function Chart({ history, merchant }: { history: Point[]; merchant: string }) {
         <line className="qc-base" x1={P.l} x2={R} y1={B} y2={B} />
         {xl.map((l, k) => <text key={k} x={X(l.t)} y={H - 10} textAnchor={k === 0 ? "start" : k === count - 1 ? "end" : "middle"}>{l.s}</text>)}
         <g clipPath="url(#qc-clip)"><g className="qc-draw">
-          <path d={area} fill="url(#qc-fill)" /><path className="qc-dash" d={dash.join("")} /><path className="qc-line" d={solid.join("")} />
+          <path d={area} fill="url(#qc-fill)" />
+          {lines.map((x) => <path key={x.id} className="qc-shop" stroke={x.c} d={x.pt.map((q, k) => (k ? `H${X(q.t)}V${Y(q.p)}` : `M${X(q.t)},${Y(q.p)}`)).join("") + `H${X(x.end)}`} />)}<path className="qc-dash" d={dash.join("")} /><path className="qc-line" d={solid.join("")} />
           {history.map((h, k) => (h.a || n < 40 || k === n - 1) && <circle key={k} className={h.a ? "qc-arch" : "qc-own"} cx={X(ts[k])} cy={Y(h.p)} r={h.a ? 4.5 : 5} />)}
+          {lines.map((x) => <g key={x.id}>{x.pt.length < 25 && x.pt.map((q) => <circle key={q.t} className="qc-dotp" fill={x.c} cx={X(q.t)} cy={Y(q.p)} r={5} />)}<circle className="qc-dotp" fill={x.c} cx={X(x.end)} cy={Y(x.now)} r={5.5} /></g>)}
         </g></g>
-        {best >= 0 && <g className="qc-low"><line x1={bx} x2={bx} y1={by} y2={B} /><circle cx={bx} cy={by} r={8} /><rect x={bxl} y={by + 13} width={bw} height={25} rx={12.5} /><text x={bxl + bw / 2} y={by + 30} textAnchor="middle">{bl}</text></g>}
+        {best && <g className="qc-low"><line x1={bx} x2={bx} y1={by} y2={B} /><circle cx={bx} cy={by} r={8} /><rect x={bxl} y={by + 13} width={bw} height={25} rx={12.5} /><text x={bxl + bw / 2} y={by + 30} textAnchor="middle">{bl}</text></g>}
         {marks.map((m) => <g key={m.k}>{m.k === "Moy." && <line className="qc-avg" x1={P.l} x2={R} y1={m.y} y2={m.y} />}
-          <path className="qc-lead" d={`M${R + 4},${m.y}L${R + 14},${m.ly}`} /><text className={m.k === "Moy." ? "" : "qc-strong"} x={R + 18} y={m.ly + 5}>{m.k} {short(m.v)}</text></g>)}
-        {at !== null && <><line className="qc-cross" x1={sx} x2={sx} y1={P.t} y2={B} /><line className="qc-cross" x1={P.l} x2={R} y1={sy} y2={sy} /><circle className={`qc-focus${sel.a ? " a" : ""}`} cx={sx} cy={sy} r={7} /></>}
+          <path className="qc-lead" d={`M${R + 4},${m.y}L${R + 14},${m.ly}`} />{m.c && <circle fill={m.c} cx={R + 20} cy={m.ly} r={5} />}<text className={m.k === "Moy." ? "" : "qc-strong"} x={R + (m.c ? 30 : 18)} y={m.ly + 5}>{m.c && w < 520 ? "" : `${m.k} `}{short(m.v)}</text></g>)}
+        {at !== null && <><line className="qc-cross" x1={sx} x2={sx} y1={P.t} y2={B} />{!multi && <line className="qc-cross" x1={P.l} x2={R} y1={sy} y2={sy} />}{multi ? row.map((x) => <circle key={x.name} className="qc-focus" style={{ fill: x.c }} cx={sx} cy={Y(x.p)} r={7} />) : sel && <circle className={`qc-focus${sel.a ? " a" : ""}`} cx={sx} cy={sy} r={7} />}</>}
       </svg>
-      {at !== null && <div className="qc-tip" aria-hidden="true" style={{ width: tipW, transform: `translate(${Math.round(sx + 14 + tipW > w ? Math.max(0, sx - 14 - tipW) : sx + 14)}px, ${Math.round(sy > H / 2 ? Math.max(0, sy - 112) : sy + 14)}px)` }}>
-        <b>{eur(sel.p)}</b><span>{day(sel.d)}</span>
-        {i > start && <span>{sel.p < view[0].p ? "▼" : sel.p > view[0].p ? "▲" : "="} {pct((sel.p / view[0].p - 1) * 100)}{w < 520 ? "" : " sur la période"}</span>}
-        {sel.a && <span>○ Ancien prix</span>}{!sel.s && <span>Indisponible</span>}</div>}
+      {at !== null && <div className="qc-tip" aria-hidden="true" style={{ width: tipW, transform: `translate(${Math.round(sx + 14 + tipW > w ? Math.max(0, sx - 14 - tipW) : sx + 14)}px, ${Math.round(sy > H / 2 ? Math.max(0, sy - tipH) : sy + 14)}px)` }}>
+        {multi ? <><span>{day(st)}</span>{row.map((x) => <span key={x.name} className="qc-row"><i style={{ background: x.c }} />{x.name}<b>{eur(x.p)}</b>{x.note && <small>{x.note}</small>}</span>)}</>
+          : sel && <><b>{eur(sel.p)}</b><span>{day(st)}</span>
+            {i > 0 && <span>{sel.p < view[0].p ? "▼" : sel.p > view[0].p ? "▲" : "="} {pct((sel.p / view[0].p - 1) * 100)}{w < 520 ? "" : " sur la période"}</span>}
+            {sel.a && <span>○ Ancien prix</span>}{!sel.s && <span>Indisponible</span>}</>}</div>}
     </div>
     <ul className="qc-legend">
-      {history.some((h) => !h.a) && <li><i className="own" />Prix relevé</li>}{history.some((h) => h.a) && <li><i className="arch" />Ancien prix</li>}
-      {best >= 0 && <li><i className="low" />Le moins cher</li>}
+      {multi ? [{ name: merchant, c: hue(id), v: now.p, n: now.s ? "" : "indisponible" }, ...lines.map((x) => ({ name: x.name, c: x.c, v: x.now, n: x.stock ? "" : x.store ? "selon le magasin" : "indisponible" }))].sort((a, b) => a.v - b.v).map((x) => <li key={x.name}><i style={{ background: x.c }} />{x.name} <b>{eur(x.v)}</b>{x.n && ` (${x.n})`}</li>) : history.some((h) => !h.a) && <li><i className="own" />Prix relevé</li>}{history.some((h) => h.a) && <li><i className="arch" />Ancien prix</li>}
+      {best && <li><i className="low" />Le moins cher</li>}
       {band && <li><i className="band" />Zone bon prix : jusqu’à {short(third)}</li>}
     </ul>
-    <figcaption className="sr">{merchant}, du {day(view[0].d)} au {day(now.d)} : {view.length} prix, entre {eur(lo)} et {eur(hi)}, moyenne {eur(avg)}. Prix actuel {eur(now.p)}.</figcaption>
-    <details className="acc"><summary>Voir tous les prix</summary><div className="qc-table" tabIndex={0} role="group" aria-label="Tous les prix"><table><thead><tr><th scope="col">Date</th><th scope="col">Prix</th><th scope="col">Type</th></tr></thead>
-      <tbody>{history.toReversed().map((h, k) => <tr key={k}><td>{day(h.d)}</td><td>{eur(h.p)}</td><td>{h.a ? "Ancien prix" : "Relevé"}</td></tr>)}</tbody></table></div></details>
+    <figcaption className="sr">{merchant}, du {day(view[0].d)} au {day(now.d)} : {view.length} prix, entre {eur(lo)} et {eur(hi)}, moyenne {eur(avg)}. Prix actuel {eur(now.p)}.{lines.map((x) => ` ${x.name} : ${eur(x.now)} le ${day(x.d)}.`).join("")}</figcaption>
+    <details className="acc"><summary>Voir tous les prix</summary><div className="qc-table" tabIndex={0} role="group" aria-label="Tous les prix"><table><thead><tr><th scope="col">Date</th><th scope="col">Prix</th>{multi && <th scope="col">Magasin</th>}<th scope="col">Type</th></tr></thead>
+      <tbody>{table.map((h, k) => <tr key={k}><td>{day(h.d)}</td><td>{eur(h.p)}</td>{multi && <td>{h.name}</td>}<td>{h.k}</td></tr>)}</tbody></table></div></details>
   </figure>);
 }

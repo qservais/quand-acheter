@@ -9,7 +9,7 @@ export default function Page() {
 </section>
     <section><h2>Hébergeur</h2><p>Cloudflare, Inc., États-Unis (cloudflare.com).</p>
 </section>
-    <section><h2>Liens affiliés</h2><p>Certains liens sont affiliés et nous rapportent une commission. En tant que Partenaire Amazon, nous réalisons un bénéfice sur les achats remplissant les conditions requises.</p>
+    <section><h2>Liens affiliés</h2><p>Certains liens, dont ceux vers Coolblue (réseau Awin), bol et Amazon, sont affiliés et nous rapportent une commission. En tant que Partenaire Amazon, nous réalisons un bénéfice sur les achats remplissant les conditions requises.</p>
 </section>
     <section><h2>Données personnelles</h2><p><a href="/confidentialite/">Politique de confidentialité</a></p></section></Doc>);
 }

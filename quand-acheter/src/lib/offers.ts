@@ -2,15 +2,15 @@ import fs from "node:fs";
 import path from "node:path";
 import { SELLERS } from "../../config/sellers.mjs";
 import { buyUrl, indexable, inStock, merchant, stale, withVerdict, type Product } from "./data";
-export type Offer = { id: string; name: string; url: string; price: number; stock: boolean; store?: boolean; date: string; own: boolean };
-type Raw = { u: string; p: number; s: number; d: string };
+export type Offer = { id: string; name: string; url: string; price: number; stock: boolean; store?: boolean; date: string; own: boolean; pts?: [string, number][] };
+type Raw = { u: string; p: number; s: number; d: string; h?: [string, number][] };
 let db: Record<string, Record<string, Raw>> | null = null;
 const load = (): Record<string, Record<string, Raw>> => db ??= (() => { try { return JSON.parse(fs.readFileSync(path.join(process.cwd(), "data", "offers.json"), "utf8")).offers ?? {}; } catch { return {}; } })();
 const name = (id: string) => (SELLERS as { id: string; name: string }[]).find((s) => s.id === id)?.name ?? id;
 // Offres récentes, en stock d'abord, de la moins chère à la plus chère.
 export function offers(p: Product): Offer[] {
   const mine: Offer = { id: p.merchant, name: merchant(p.merchant).name, url: buyUrl(p), price: p.history.at(-1)!.p, stock: inStock(p) && !stale(p), date: p.lastSeen, own: true };
-  const rest = Object.entries(load()[p.id] ?? {}).filter(([, o]) => Date.now() - Date.parse(o.d) < 8 * 864e5).map(([id, o]): Offer => ({ id, name: name(id), url: o.u, price: o.p, stock: o.s === 1, store: o.s === 2, date: o.d, own: false }));
+  const rest = Object.entries(load()[p.id] ?? {}).filter(([, o]) => Date.now() - Date.parse(o.d) < 8 * 864e5).map(([id, o]): Offer => ({ id, name: name(id), url: o.u, price: o.p, stock: o.s === 1, store: o.s === 2, date: o.d, own: false, pts: o.h?.length ? o.h : [[o.d, o.p]] }));
   return [mine, ...rest].sort((a, b) => Number(b.stock) - Number(a.stock) || Number(!!b.store) - Number(!!a.store) || a.price - b.price || Number(b.own) - Number(a.own));
 }
 export const best = (p: Product) => offers(p)[0];
@@ -18,3 +18,5 @@ export const others = (p: Product) => Object.keys(load()[p.id] ?? {}).length;
 export type Priced = ReturnType<typeof withVerdict>;
 // Page utile aux moteurs : un vrai historique, ou au moins deux marchands à comparer.
 export const listed = (p: Product) => indexable(p) || (!stale(p) && offers(p).filter((o) => o.stock).length > 1);
+// Courbe de chaque autre magasin affiché dans « Où l'acheter ».
+export const shops = (p: Product) => offers(p).filter((o) => !o.own && o.pts).map((o) => ({ id: o.id, name: o.name, pts: o.pts!, d: o.date, stock: o.stock, store: o.store }));

@@ -1,5 +1,5 @@
 // Marchands suivis. Collecte : sitemap public -> page produit -> données JSON-LD schema.org (prix public).
-// Affiliation : renseigner l'identifiant via variable d'environnement une fois inscrit au programme.
+// Affiliation : identifiants publics (visibles dans chaque lien), remplaçables par variable d'environnement.
 export const MERCHANTS = [
   {
     id: "coolblue",
@@ -10,7 +10,7 @@ export const MERCHANTS = [
     productUrl: /coolblue\.be\/fr\/produit\//,
     // Coolblue passe par Awin : https://www.awin1.com/cread.php?awinmid=<MID>&awinaffid=<AFFID>&ued=<url>
     affiliate: (url) => {
-      const mid = process.env.AWIN_COOLBLUE_MID, aff = process.env.AWIN_AFFID;
+      const mid = process.env.AWIN_COOLBLUE_MID || "85165", aff = process.env.AWIN_AFFID || "3171293";
       return mid && aff ? `https://www.awin1.com/cread.php?awinmid=${mid}&awinaffid=${aff}&ued=${encodeURIComponent(url)}` : url;
     },
   },

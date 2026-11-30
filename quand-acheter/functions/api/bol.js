@@ -49,16 +49,20 @@ export async function onRequestGet({ request, env }) {
       await c.put(km, rep(200, { l }, l.length ? 604800 : 86400));
     }
     if (!l.length) return fin(rep(200, { prix: null, raison: "introuvable" }, 3600));
-    let raison = "indisponible";
+    let autre = null;
     for (const [ean, titre] of l) {
       const o = await bol(env, `/products/${ean}/offers/best?country-code=BE&include-seller=true`, url.origin);
       if (!o || !(o.price > 0) || (o.condition && o.condition !== "NEW") || o.isPreOrder) continue;
-      if (o.seller?.name && !/^bol(\.com)?$/i.test(o.seller.name.trim())) { raison = "vendeur"; continue; }
+      // bol d'abord ; à défaut un vendeur tiers, toujours nommé.
+      const v = (o.seller?.name ?? "").trim(), tiers = v && !/^bol(\.com)?$/i.test(v);
       // Lien de confiance uniquement : une adresse bol.com, sinon l'offre est ignorée.
       let u; try { u = new URL(o.url); } catch { continue; }
       if (u.protocol !== "https:" || !/(^|\.)bol\.com$/.test(u.hostname)) continue;
-      return fin(rep(200, { prix: o.price, url: u.hostname === "partner.bol.com" ? u.href : lien(u.href), ean, titre }, 300));
+      const r = { prix: o.price, url: u.hostname === "partner.bol.com" ? u.href : lien(u.href), ean, titre };
+      if (!tiers) return fin(rep(200, r, 300));
+      if (!autre || r.prix < autre.prix) autre = { ...r, vendeur: v.slice(0, 40) };
     }
-    return fin(rep(200, { prix: null, raison }, 300));
+    if (autre) return fin(rep(200, autre, 300));
+    return fin(rep(200, { prix: null, raison: "indisponible" }, 300));
   } catch (e) { console.error("bol", String(e)); return rep(503, { erreur: "indisponible" }); }
 }

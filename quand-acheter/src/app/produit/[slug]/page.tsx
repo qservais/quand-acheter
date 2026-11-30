@@ -22,10 +22,13 @@ import { allProducts, product, category, withVerdict, buyUrl, merchant, eur, ron
 export const dynamicParams = false;
 export function generateStaticParams() { return allProducts().map((p) => ({ slug: p.slug })); }
 
+// Variantes qui auraient le même titre une fois raccourcies.
+let tw: Map<string, number> | null = null;
+const twins = () => tw ??= allProducts().reduce((m, p) => m.set(brief(p.name, 44), (m.get(brief(p.name, 44)) ?? 0) + 1), new Map<string, number>());
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const p = product((await params).slug); if (!p) return {};
   const v = withVerdict(p).v, b = offers(p)[0];
-  const title = b.stock ? `${brief(p.name, 44)} : ${rond(b.price)}, historique` : `${brief(p.name, 44)} : historique des prix`;
+  const nom = twins().get(brief(p.name, 44))! > 1 ? brief(p.name, 64) : brief(p.name, 44), title = b.stock ? `${nom} : ${rond(b.price)}, historique` : `${nom} : historique des prix`;
   return { ...share({
     title,
     description: `${brief(p.name, 44)} : ${b.stock ? `${rond(b.price)} chez ${b.name}` : "indisponible"}. ${v.tone === "good" ? "Prix bas en ce moment. " : ""}Plus bas relevé : ${rond(b.stock ? Math.min(v.minAll, b.price) : v.minAll)}. Historique et bons mois pour acheter.`,

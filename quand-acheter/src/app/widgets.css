@@ -45,3 +45,5 @@
 @media (max-width:760px){body:has(.hv) .dock-b{bottom:calc(var(--bar) + 116px)}}
 @media (min-width:1076px) and (max-width:1560px){.site-head nav:first-of-type a:nth-child(5){display:none}}
 @media (min-width:1076px) and (max-width:1240px){.site-head nav:first-of-type a:nth-child(n+4){display:none}}
+/* Longs rayons : les cartes hors écran ne sont pas dessinées. */
+.products.edge>.product:nth-child(n+13){content-visibility:auto;contain-intrinsic-size:auto 440px}

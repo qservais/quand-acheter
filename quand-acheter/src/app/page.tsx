@@ -1,3 +1,4 @@
+import Arrows from "@/components/Arrows";
 import { page as share } from "@/lib/share";
 import { Fragment } from "react";
 import ProductCard from "@/components/ProductCard";
@@ -52,7 +53,7 @@ export default function Home() {
     </Hero>
     <section className="tabs full" aria-label="Produits par catégorie">
       {tabs.map((t, i) => <input key={t.id} className="sr" type="radio" name="rayon" id={`t-${t.id}`} defaultChecked={i === 0} />)}
-      <div className="tab-head"><h2>Les prix du moment</h2><div tabIndex={0} role="group" aria-label="Choisir une catégorie">{tabs.map((t) => <label key={t.id} htmlFor={`t-${t.id}`}>{t.name}</label>)}</div></div>
+      <div className="tab-head"><h2>Les prix du moment</h2><div tabIndex={0} role="group" aria-label="Choisir une catégorie">{tabs.map((t) => <label key={t.id} htmlFor={`t-${t.id}`}>{t.name}</label>)}</div><Arrows of=".panels .row" label="Faire défiler les produits" /></div>
       <div className="panels">{tabs.map((t) => <div key={t.id} className="row" tabIndex={0} role="group" aria-label={t.name}>{t.items.map((p) => <ProductCard key={p.id} p={p} />)}</div>)}</div>
       <p className="all pad"><a className="btn" href="/baisses/">Les {deals.length} vraies baisses</a>{soon && <a className="btn ghost" href={soon.href}>{soon.name}</a>}</p>
     </section>

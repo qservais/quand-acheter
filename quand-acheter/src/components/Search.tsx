@@ -2,9 +2,16 @@
 import { useMemo, useState } from "react";
 import { query, score, search, words } from "@/lib/search";
 import { ouvrir, tel } from "@/lib/ouvrir";
-export type Item = { slug: string; name: string; price: string; cat: string; stock: boolean; img: string; via: string; p: number; b: string; d: number };
+export type Item = { slug: string; name: string; price: string; cat: string; stock: boolean; img: string; via: string; p: number; b: string; d: number; g?: string; gb?: string };
 export type Page = { href: string; label: string; keys: string };
 export type Db = { items: Item[]; pages: Page[] };
+// Une ligne par modèle : la première version rencontrée, avec le nombre de versions de la liste.
+// Par défaut la version en stock la moins chère représente le modèle ; « premier » garde celle que le tri a placée en tête.
+export function parModele(l: Item[], premier = false): (Item & { n: number })[] {
+  const m = new Map<string, Item & { n: number }>(), c = (i: Item) => (i.stock ? 0 : 1e6) + i.p;
+  for (const i of l) { const k = i.g ?? i.slug, x = m.get(k); if (!x) m.set(k, { ...i, n: 1 }); else if (!premier && c(i) < c(x)) m.set(k, { ...i, n: x.n + 1 }); else x.n++; }
+  return [...m.values()];
+}
 let load: Promise<Db> | null = null;
 export const index = () => (load ??= fetch("/api/recherche.json").then((r) => r.json() as Promise<Db>).catch((e) => { load = null; throw e; }));
 const NONE: Db = { items: [], pages: [] };
@@ -14,7 +21,7 @@ export default function Search({ id = "q" }: { id?: string }) {
   // L'index n'est construit qu'au premier usage.
   const idx = useMemo(() => on ? { it: new Map(items.map((i) => [i.slug, words(`${i.name} ${i.cat}`)])), pg: new Map(pages.map((p) => [p.href, words(p.keys)])) } : null, [on, items, pages]);
   const link = /^(https?:\/\/|www\.)\S+\.\S+/i.test(q.trim()) && q.length < 601;
-  const w = query(q), { list, exact } = idx && w.length ? search(q, items, (i) => idx.it.get(i.slug)!, (i) => i.stock ? 3 : 0) : { list: [], exact: true };
+  const w = query(q), { list: tous, exact } = idx && w.length ? search(q, items, (i) => idx.it.get(i.slug)!, (i) => i.stock ? 3 : 0) : { list: [], exact: true }, list = parModele(tous);
   const pg = idx && w.length && exact ? pages.map((p) => ({ p, s: score(w, idx.pg.get(p.href)!, true), n: idx.pg.get(p.href)!.length })).filter((x) => x.s > 0).sort((a, b) => b.s - a.s || a.n - b.n).slice(0, 2).map((x) => x.p) : [];
   const pop = id === "dq", max = pop ? 14 : 8;
   return (<form className="search" role="search" aria-label={id === "q" ? "Accueil" : "Raccourcis"} action="/produits/">
@@ -24,7 +31,7 @@ export default function Search({ id = "q" }: { id?: string }) {
     {pop && q && <button type="button" className="s-c" aria-label="Effacer la recherche" onClick={(e) => { setQ(""); (e.currentTarget.form?.elements.namedItem("q") as HTMLInputElement)?.focus(); }}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button>}
     {!link && w.length > 0 && idx && <ul role="list" onTouchMove={() => { if (pop) (document.activeElement as HTMLElement)?.blur(); }}>{pg.map((p) => <li key={p.href} className="pg"><a href={p.href}><span>{p.label}</span></a></li>)}
       {!exact && list.length > 0 && <li className="empty">Pas de résultat exact. Les plus proches :</li>}
-      {list.slice(0, max - pg.length).map((i) => <li key={i.slug}><a href={`/produit/${i.slug}/`}>{pop && <i className="s-i">{i.img && <img src={i.img} alt="" width={48} height={48} loading="lazy" />}</i>}<span>{i.name}</span><b>{i.stock ? i.price : "Indisponible"}</b></a></li>)}
+      {list.slice(0, max - pg.length).map((i) => <li key={i.slug}><a href={`/produit/${i.slug}/`}>{pop && <i className="s-i">{i.img && <img src={i.img} alt="" width={48} height={48} loading="lazy" />}</i>}<span>{i.n > 1 ? i.gb : i.name}{i.n > 1 && <small> {i.n} versions</small>}</span><b>{i.stock ? i.price : "Indisponible"}</b></a></li>)}
       {list.length > max - pg.length && <li className="pg"><a href={`/produits/?q=${encodeURIComponent(q.trim())}`}><span>Voir les {list.length} résultats</span></a></li>}
       {!list.length && !pg.length && <li className="empty">Aucun produit suivi ne correspond.</li>}{!list.length && !pg.length && <li className="pg"><a href="/ajouter/"><span>Faire suivre un produit</span></a></li>}</ul>}
   </form>);

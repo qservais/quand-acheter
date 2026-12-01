@@ -1,0 +1,48 @@
+// Lit un nom de produit : le modèle d'un côté, ce qui change d'une version à l'autre de l'autre.
+export type Axe = "Taille" | "Écran" | "Stockage" | "Connexion" | "Puce" | "Clavier" | "Couleur" | "Bracelet" | "Tour de poignet" | "Conditionnement";
+export type Lu = { base: string; axes: Partial<Record<Axe, string>> };
+export const ORDRE: Axe[] = ["Taille", "Écran", "Puce", "Stockage", "Connexion", "Conditionnement", "Couleur", "Bracelet", "Tour de poignet", "Clavier"];
+const C1 = "noir|noire|blanc|blanche|gris|grise|argent|argenté|bleu|bleue|rouge|vert|verte|rose|or|violet|violette|mauve|orange|beige|crème|jaune|titane|titanium|bordeaux|graphite|anthracite|minuit|bronze|menthe|turquoise|brun|cerise|acier|inox|naturel|lavande|chrome|ivoire|sable|corail|lilas|taupe|kaki|saumon|céramique|cuivre|champagne|perle|prune|moka|mocca|granite|granit|indigo|fuchsia|olive|marine|black|white|grey|gray|silver|blue|green|red|pink|gold|cream|mint|navy|purple|yellow|sand|copper|zwart|wit|grijs|graphit|obsidian|porcelain";
+const C2 = "lumière stellaire|bleu nuit|noir absolu|gris sidéral|vert d[´'’]eau|bleu azur";
+const C3 = "sidéral|clair|claire|foncé|foncée|sombre|naturel|nuit|mat|matte|brillant|stellaire|pastel|poudré|cosmique|glacé|ciel|minéral|royal|profond|marine|somptueux|brilliant|aluminium|menthe|rosé|toscane|champagne|métal|métallisé|chaud|lumière";
+const COUL = new RegExp(`^(?:${C2}|${C1})$`, "i"), SUITE = new RegExp(`^(?:${C3}|${C1})$`, "i");
+const FR: Record<string, string> = { black: "noir", white: "blanc", grey: "gris", gray: "gris", silver: "argent", blue: "bleu", green: "vert", gold: "or", red: "rouge", pink: "rose", cream: "crème", mint: "menthe", navy: "marine", purple: "violet", yellow: "jaune", sand: "sable", copper: "cuivre", zwart: "noir", wit: "blanc", grijs: "gris", titanium: "titane" };
+const CODE = /^(?=.*\d)[A-Z0-9][A-Z0-9./-]{4,}$/;
+const MODE: Record<string, string[]> = { // rayon -> lectures permises
+  "montres-connectees": ["mm", "co", "br"], smartphones: ["go", "co"], tablettes: ["go", "co", "po"], "ordinateurs-portables": ["go", "po", "cl", "pu"], televiseurs: ["tv"], consoles: ["go"],
+  "litieres-chat": ["kg", "nc"], "jeux-pc": ["rien"],
+};
+const net = (t: string) => t.replace(/\s+/g, " ").replace(/\s+([,)])/g, "$1").replace(/\(\s*\)/g, " ").replace(/^[\s,/+–-]+|[\s,/+–-]+$/g, "").trim();
+export function lire(name: string, cat: string): Lu {
+  const m = MODE[cat] ?? [], axes: Lu["axes"] = {}; let t = name.replace(/\s+/g, " ").trim();
+  if (m.includes("rien")) return { base: t, axes };
+  const prend = (a: Axe, re: RegExp, f: (x: RegExpMatchArray) => string) => { const x = t.match(re); if (!x) return false; axes[a] = f(x); t = net(t.replace(re, " ")); return true; };
+  if (m.includes("mm")) prend("Taille", /\b(\d{2}) ?mm\b/i, (x) => `${x[1]} mm`);
+  if (m.includes("br")) {
+    prend("Connexion", /\b(?:4G|5G|LTE|Cellular)\b/i, () => "Avec 4G"); axes.Connexion ??= "Sans 4G";
+    if (/^Apple Watch/i.test(t)) { prend("Tour de poignet", /\s(S\/M|M\/L|S|M|L)$/, (x) => x[1]); prend("Bracelet", /\s((?:Bracelet|Boucle) [A-ZÉÀa-zéèô]+)\b/, (x) => x[1].replace(/^Bracelet (\w)/, "$1")); t = net(t.replace(/\bAluminium\b/i, " ")); }
+  }
+  if (m.includes("pu")) prend("Puce", /\s*\((CPU[^)]*)\)/i, (x) => x[1]);
+  if (m.includes("co") && cat !== "montres-connectees") {
+    if (cat === "tablettes") { prend("Connexion", /\bWi-?fi \+ (?:4G|5G|Cellular)\b|\b(?:4G|5G|Cellular)\b/i, () => "Wifi et 5G") || prend("Connexion", /\bWi-?fi\b/i, () => "Wifi"); axes.Connexion ??= "Wifi"; }
+    else { prend("Connexion", /\b5G\b/, () => "5G") || prend("Connexion", /\b4G\b/, () => "4G"); axes.Connexion ??= "4G"; }
+  }
+  if (m.includes("go")) prend("Stockage", /\b(\d+) ?(Go|To|GB|TB)(?: ?\/ ?(\d+) ?(Go|To|GB|TB))?(?: (?:SSD|RAM))?\b/i, (x) => { const u = (s: string) => s.replace(/B$/i, "o").replace(/^g/, "G").replace(/^t/, "T"); return `${x[1]} ${u(x[2])}${x[3] ? ` / ${x[3]} ${u(x[4])}` : ""}`; });
+  if (m.includes("po")) prend("Écran", /\b(\d{1,2}(?:[.,]\d)?) ?(?:pouces?\b|''|")/i, (x) => `${x[1]}"`);
+  if (m.includes("cl")) prend("Clavier", /\b(AZERTY|QWERTY)\b/i, (x) => x[1].toUpperCase());
+  if (m.includes("tv")) prend("Écran", /\b(\d{2,3}) ?(?:pouces\b|")/i, (x) => `${x[1]}"`) || prend("Écran", /(?<=\s)(\d{2,3})(?=(?:OLED|PUS|PML|MLED|[A-Z]\d)[A-Z0-9]*\b)/, (x) => `${x[1]}"`) || (/\b(QE|UE|TQ|GQ)\d{2}/.test(t) && prend("Écran", /(?<=\b(?:QE|UE|TQ|GQ))(\d{2})/, (x) => `${x[1]}"`));
+  if (m.includes("kg")) prend("Conditionnement", /\b((?:\d+ ?x ?)?\d+(?:[.,]\d+)? ?(?:kg|l|litres?))\b/i, (x) => x[1].replace(/ ?x ?/, " x ").replace(/(\d) ?(kg|l)/i, "$1 $2"));
+  // Couleur : une suite de mots de couleur, jamais le début du nom ; un code de référence peut la suivre.
+  if (cat !== "televiseurs" && !m.includes("nc")) {
+    const w = t.replace(/ ?\/ ?/g, "/").split(" "); let end = w.length;
+    // « … Noir (2024) » et « … White 18590B »
+    let queue = ""; if (/^\(20\d\d\)$/.test(w[end - 1])) queue = w[--end]; else if (end > 3 && CODE.test(w[end - 1]) && w[end - 2].split("/").every((x) => COUL.test(x))) end--;
+    let k = end; const ok = (x: string, p?: string) => x.split("/").every((y) => COUL.test(y) || SUITE.test(y)) && (x.split("/").some((y) => COUL.test(y)) || !!p);
+    while (k > 1 && ok(w[k - 1], w[k - 2])) k--;
+    while (k < end && !w[k].split("/").some((y) => COUL.test(y)) && !/^lumière$/i.test(w[k])) k++;
+    // Le premier mot retiré doit être une couleur, et il doit rester un vrai nom.
+    if (k < end && k >= 2) { axes.Couleur = w.slice(k, end).join(" ").replace(/\//g, " / ").toLowerCase().split(" ").map((x) => FR[x] ?? x).join(" ").replace(/^./, (x) => x.toUpperCase()); t = net([...w.slice(0, k), queue].filter(Boolean).join(" ")); }
+  }
+  return { base: net(t), axes };
+}
+export const cle = (cat: string, brand: string | null | undefined, l: Lu) => `${cat}|${(brand ?? "").toLowerCase().replace(/ by anker/, "")}|${l.base.toLowerCase().normalize("NFD").replace(/[^a-z0-9"+]+/g, " ").trim()}`;

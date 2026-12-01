@@ -9,12 +9,14 @@ export function quote(p: Product & { v: Verdict }): Quote {
 }
 // Le code-barres, quand il est connu, mène au bon modèle.
 // Marchands où vérifier le prix à la main tant que nous ne le relevons pas.
-export const elsewhere = (name: string, gtin?: string | null) => { const q = encodeURIComponent(gtin && /^\d{13}$/.test(gtin) ? gtin : name); return [
+// Jeux dématérialisés : seul Steam vend cette version. Animaux : pas de magasin d’électronique.
+const ZOO = new Set(["litieres-chat", "bacs-litiere", "fontaines-distributeurs", "arbres-chat"]);
+export const elsewhere = (name: string, gtin?: string | null, cat = "") => { if (cat === "jeux-pc") return []; const q = encodeURIComponent(gtin && /^\d{13}$/.test(gtin) ? gtin : name); return [
   { name: "bol", aff: true, url: `https://partner.bol.com/click/click?p=2&t=url&s=1565503&f=TXL&url=${encodeURIComponent(`https://www.bol.com/be/fr/s/?searchtext=${q}`)}&name=fiche` },
   { name: "Amazon.com.be", aff: true, url: `https://www.amazon.com.be/s?k=${q}&tag=quandacheter-21` },
   { name: "MediaMarkt", aff: false, url: `https://www.mediamarkt.be/fr/search.html?query=${q}` },
   { name: "Alternate", aff: false, url: `https://www.alternate.be/listing.xhtml?q=${q}` },
-]; };
+].filter((x) => !ZOO.has(cat) || x.aff); };
 // JSON-LD : « < » échappé, un nom de produit ne peut pas fermer la balise script.
 // Vanden Borre : vignette de 300 px dans les listes, grande image sur la fiche.
 export const large = (u: string) => u.replace("/WEB/images/products/300/", "/WEB/images/products/superzoom/");

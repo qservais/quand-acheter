@@ -8,7 +8,7 @@ import { noter, slugify } from "./collect.mjs";
 import { same, toks } from "./match.mjs";
 const DATA = path.join(path.resolve(path.dirname(new URL(import.meta.url).pathname), ".."), "data"), DIR = path.join(DATA, "products");
 const UA = "QuandAcheterBot/1.0 (+https://quandacheter.com/robot; suivi d'historique de prix)", today = new Date().toISOString().slice(0, 10), started = Date.now();
-const MAX = Number(process.env.LIST_MINUTES || 40), PAGES = 8, sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const MAX = Number(process.env.LIST_MINUTES || 55), PAGES = 8, sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const json = async (f, d) => { try { return JSON.parse(await fs.readFile(f, "utf8")); } catch { return d; } };
 // « HX7400/06 » n'est pas « HX7400/01 ».
 const kit = (t) => t.match(/\b[A-Z]{2,}\d{3,}[/-](\d{2})\b/i)?.[1] ?? "";
@@ -42,6 +42,7 @@ async function main() {
   let pages = 0, compare = 0, suivis = 0, neufs = 0, vus = new Set();
   const k = Math.floor(Date.now() / 864e5) % LISTES.length;
   loop: for (const [chemin, cat, cree] of [...LISTES.slice(k), ...LISTES.slice(0, k)]) {
+    if (process.env.RAYONS && !process.env.RAYONS.split(",").includes(cat)) continue;
     const seen = new Set();
     for (let n = 1; n <= PAGES; n++) {
       if ((Date.now() - started) / 60000 > MAX || refus >= 3) break loop;

@@ -8,7 +8,7 @@ import { noter, slugify } from "./collect.mjs";
 import { same, toks } from "./match.mjs";
 const DATA = path.join(path.resolve(path.dirname(new URL(import.meta.url).pathname), ".."), "data"), DIR = path.join(DATA, "products");
 const UA = "QuandAcheterBot/1.0 (+https://quandacheter.com/robot; suivi d'historique de prix)", today = new Date().toISOString().slice(0, 10), started = Date.now();
-const MAX = Number(process.env.LIST_MINUTES || 55), PAGES = 8, sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const MAX = Number(process.env.LIST_MINUTES || 80), PAGES = 8, sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const json = async (f, d) => { try { return JSON.parse(await fs.readFile(f, "utf8")); } catch { return d; } };
 // « HX7400/06 » n'est pas « HX7400/01 ».
 const kit = (t) => t.match(/\b[A-Z]{2,}\d{3,}[/-](\d{2})\b/i)?.[1] ?? "";
@@ -53,7 +53,7 @@ async function main() {
         if (vus.has(x.gtin)) continue; vus.add(x.gtin);
         // Un produit déjà suivi ailleurs : même code-barres, sinon même modèle.
         let id = byGtin.get(x.gtin); if (id?.startsWith("vandenborre-")) id = undefined;
-        if (!id) { const pool = new Set(toks(x.name).slice(0, 3).flatMap((w) => by[w] ?? [])), hits = [...pool].filter((p) => x.price >= p.price * 0.55 && x.price <= p.price * 1.8 && same(p.name, x.name) && kit(p.name) === kit(x.name)); if (hits.length === 1) id = hits[0].id; }
+        if (!id) { const pool = new Set(toks(x.name).slice(0, 3).flatMap((w) => by[w] ?? [])), hits = [...pool].filter((p) => x.price >= p.price * 0.55 && x.price <= p.price * 1.8 && same(p.name, x.name) && kit(p.name) === kit(x.name)); if (hits.length === 1) id = hits[0].id; else if (hits.length > 1) continue; }
         if (id) {
           const rf = path.join(DIR, file.get(id)), r = await json(rf); if (r && !r.gtin && !byGtin.has(x.gtin)) { r.gtin = x.gtin; byGtin.set(x.gtin, id); await fs.writeFile(rf, JSON.stringify(r)); }
           const l = (db.offers[id] ||= {}), o = l.vandenborre, hist = o?.h ?? []; l.vandenborre = { u: x.url, p: x.price, s: x.stock ? 1 : 0, d: today, h: hist.length && hist.at(-1)[1] === x.price ? hist : [...hist, [today, x.price]].slice(-120) }; compare++; continue;

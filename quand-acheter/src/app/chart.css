@@ -1,6 +1,7 @@
 /* Fiche produit */
 .pp{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4.5vw,72px);align-items:start}
-.pp-shot{position:sticky;top:96px;display:grid;place-items:center;background:var(--soft);aspect-ratio:1;max-height:calc(100vh - 128px);width:100%;overflow:hidden}.pp-shot img{width:74%;height:74%;object-fit:contain;mix-blend-mode:multiply}
+.pp-shot{position:sticky;top:96px;display:grid;place-items:center;background:var(--soft);aspect-ratio:1;max-height:calc(100vh - 128px);width:100%;overflow:hidden}/* Position absolue : Safari ne calcule pas 100 % de hauteur dans une rangée automatique et coupait l'image. */
+.pp-shot img{position:absolute;inset:13%;width:74%;height:74%;object-fit:contain;mix-blend-mode:multiply}
 .pp-brand{margin:0 0 6px;color:var(--muted)}h1.pp-name{font-size:clamp(34px,3.8vw,58px);line-height:1.02;margin:0 0 24px}
 .pp h2,.pp-two h2,.pp-sec>h2{font-family:var(--body),sans-serif;font-size:clamp(26px,2.6vw,38px);line-height:1.1;margin:0 0 16px}.pp section{margin-top:34px}.pp section h2{font-size:26px}
 .pp-call{padding:22px 24px;background:var(--sand)}.pp-call>span{font-size:14px}.pp-call strong{display:block;font-family:var(--body),sans-serif;font-weight:700;font-size:clamp(34px,3.4vw,50px);line-height:1.08}.pp-call p{margin:8px 0 0}.pp-call.good{background:var(--good);color:var(--paper)}.pp-call.wait{background:var(--red);color:var(--paper)}

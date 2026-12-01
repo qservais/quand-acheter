@@ -47,7 +47,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const all = p.history.map((h) => h.p), lo = Math.min(...all), hi = Math.max(...all), first = p.history[0];
   const date = (d: string) => new Date(d).toLocaleDateString("fr-BE", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
   const dm = (d: string) => new Date(d).toLocaleDateString("fr-BE", { day: "numeric", month: "short", timeZone: "UTC" });
-  const low = p.history.findLast((h) => h.p === lo)!, high = p.history.findLast((h) => h.p === hi)!;
+  const at = (x: number) => p.history.findLast((h) => h.p === x && h.s) ?? p.history.findLast((h) => h.p === x)!, low = at(lo), high = at(hi);
   const list = offers(p), top = list[0], inS = list.filter((o) => o.stock), gapTo = inS.length > 1 ? Math.round((inS.at(-1)!.price - inS[0].price) * 100) / 100 : 0, old = previous(p);
   const model = models().find((m) => m.list.some((x) => x.id === p.id)), vers = (model?.list ?? []).filter((x) => x.id !== p.id).slice(0, 24);
   const vs = model ? duels().filter((d) => d.a === model || d.b === model).slice(0, 6) : [], brand = kind("marque").find((x) => x.items.some((y) => y.id === p.id) || x.h1.toLowerCase() === (p.brand ?? "").toLowerCase()), bud = kind("budget").find((x) => x.cat === p.category && top.stock && top.price <= x.max!);
@@ -85,7 +85,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
           {v.fakePromo && <p><b>Promo à relativiser :</b> le prix a été remonté ces 30 derniers jours avant de baisser. Plus bas sur 90 jours : {eur(v.min90)}.</p>}
         </div>
         {hi > lo && <div className="pp-gauge" role="img" aria-label={`Prix actuel ${eur(v.current)}, entre ${eur(lo)} et ${eur(hi)}`}>
-          <div className="bar"><i style={{ left: `${Math.min(100, Math.max(0, ((v.current - lo) / (hi - lo)) * 100))}%` }} /></div>
+          <div className="bar"><i style={{ left: `clamp(9px, ${Math.min(100, Math.max(0, ((v.current - lo) / (hi - lo)) * 100))}%, calc(100% - 9px))` }} /></div>
           <span>Plus bas <b>{eur(lo)}</b><small>{date(low.d)}</small></span><span>Plus haut <b>{eur(high.p)}</b><small>{date(high.d)}</small></span></div>}
         <section aria-labelledby="ou"><h2 id="ou">Où l’acheter</h2>
           <ul className="po" aria-label="Offres">{list.map((o, i) => <li key={o.id} className={i === 0 && o.stock ? "top" : undefined}><a href={o.url} rel={`${o.own && o.id === "coolblue" ? "sponsored " : ""}nofollow noopener`} target="_blank"><span><b>{o.name}{i === 0 && o.stock && list.length > 1 && <em>{list.some((x) => x.store && x.price < o.price) ? "Le moins cher en stock" : "Le moins cher"}</em>}</b><small>{o.stock ? "En stock" : o.store ? "Stock selon le magasin" : "Indisponible"}, {dm(o.date)}</small></span><strong>{stale(p) && o.own ? "n. c." : eur(o.price)}</strong><i aria-hidden="true">↗</i></a></li>)}</ul>

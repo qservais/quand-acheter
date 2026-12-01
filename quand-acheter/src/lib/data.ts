@@ -16,11 +16,16 @@ let cache: Product[] | null = null;
 
 // Forte hausse pas encore confirmée : on l'affiche quand même, pour ne jamais annoncer un ancien prix plus bas. Une forte baisse attend la confirmation.
 const pending = (p: Product): Product => { const l = p.history?.at(-1); return l && p.doubt && p.doubtDay && p.doubt > l.p && p.doubtDay > l.d ? { ...p, history: [...p.history, { d: p.doubtDay, p: p.doubt, s: l.s }] } : p; };
+// En rupture, un prix affiché très au-dessus de tous les précédents n'engage personne : on garde le dernier prix vu en stock.
+function calme(p: Product): Product {
+  let max = 0, last = 0; const history = p.history.map((h) => { if (!h.s && last && h.p > max * 1.4) return { ...h, p: last }; if (h.s) { last = h.p; max = Math.max(max, h.p); } return h; });
+  return { ...p, history };
+}
 export function allProducts(): Product[] {
   if (cache) return cache;
   const files = fs.existsSync(DIR) ? fs.readdirSync(DIR).filter((f) => f.endsWith(".json")) : [];
   cache = files.map((f) => JSON.parse(fs.readFileSync(path.join(DIR, f), "utf8")) as Product)
-    .map((p) => pending({ ...p, name: p.name.replace(/\s+/g, " ") }))
+    .map((p) => calme(pending({ ...p, name: p.name.replace(/\s+/g, " ") })))
     .filter((p) => p.history?.length)
     .sort((a, b) => a.name.localeCompare(b.name, "fr"));
   return cache;

@@ -3,7 +3,7 @@ import { nomNl } from "./noms-nl.mjs";
 import { FAMILLES, GUIDES, RAYONS, SEGMENTS } from "./adresses-nl.mjs";
 export const SITE_FR = "https://quandacheter.com", SITE_NL = "https://wanneerkopen.com";
 // Les liens entre les deux sites ne s'affichent qu'une fois le second en ligne.
-export const OUVERT = false;
+export const OUVERT = true;
 // Magasins qui vendent en néerlandais. Zooplus (zooplus.nl) et Mr Bricolage n'ont pas de boutique belge néerlandophone.
 export const MARCHANDS_NL = new Set(["coolblue", "vandenborre", "maxizoo", "steam"]);
 const slugify = (t) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/&/g, " ").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 80);

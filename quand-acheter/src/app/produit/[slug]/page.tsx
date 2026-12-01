@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { families } from "@/lib/families";
 import Remind from "@/components/Remind";
 import Name from "@/components/Name";
-import { listed, offers, shops } from "@/lib/offers";
+import { bolPts, listed, offers, shops } from "@/lib/offers";
 import { all as models } from "@/lib/models";
 import { duels } from "@/lib/versus";
 import { kind } from "@/lib/collections";
@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return { ...share({
     title,
     description: `${brief(p.name, 44)} : ${b.stock ? `${rond(b.price)} chez ${b.name}` : "indisponible"}. ${v.tone === "good" ? "Prix bas en ce moment. " : ""}Plus bas relevé : ${rond(b.stock ? Math.min(v.minAll, b.price) : v.minAll)}. Historique et bons mois pour acheter.`,
-    path: `/produit/${p.slug}/`, img: `produit-${p.slug}` }),
+    path: `/produit/${p.slug}/`, img: listed(p) ? `produit-${p.slug}` : `rayon-${p.category}` }),
     title: { absolute: title },
     robots: { index: listed(p), follow: true }, // au moins 3 dates de prix réelles
   };
@@ -99,7 +99,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     {vers.length > 0 && <section className="pp-sec" aria-labelledby="versions"><h2 id="versions">Autres versions</h2><div className="vers">{vers.map((x) => { const o = offers(x)[0]; return <a key={x.id} href={`/produit/${x.slug}/`}><span>{split(x.name, x.brand).specs.join(", ") || x.name}</span><b>{o.stock ? eur(o.price) : "Indisponible"}</b></a>; })}</div></section>}
     <section className="pp-sec" aria-labelledby="prix"><h2 id="prix">Évolution du prix</h2>
       <p className="pp-lead">{p.name} {stale(p) ? "coûtait" : "coûte"} {eur(v.current)} chez {m.name} au {date(p.lastSeen)}. {p.history.length > 1 ? `Depuis le ${date(first.d)}, les prix vont de ${eur(lo)} à ${eur(hi)}.` : ""}</p>
-      <PriceChart key={p.slug} history={p.history} merchant={m.name} id={p.merchant} shops={shops(p)} /></section>
+      <PriceChart key={p.slug} history={p.history} merchant={m.name} id={p.merchant} shops={shops(p)} bol={bolPts(p)} /></section>
     {old && <section className="pp-sec old" aria-labelledby="ancien"><h2 id="ancien">Et la génération précédente ?</h2>
       <div className="old-g">{[{ x: p, l: "Ce modèle" }, { x: old.p, l: "Modèle précédent" }].map(({ x, l }, i) => { const s0 = split(x.name, x.brand), bo = offers(x)[0]; return <a key={x.id} href={i ? `/produit/${x.slug}/` : undefined} className={i ? "" : "me"}><small>{l}</small>{x.image && <img src={x.image} srcSet={set(x.image)} sizes="160px" alt="" width={160} height={160} loading="lazy" />}<b>{s0.base}</b><span>{s0.specs.join(", ")}</span><strong>{bo.stock ? eur(bo.price) : "Indisponible"}</strong><dl><div><dt>Plus bas connu</dt><dd>{eur(Math.min(...x.history.map((h) => h.p)))}</dd></div><div><dt>Suivi depuis</dt><dd>{date(x.history[0].d)}</dd></div></dl></a>; })}</div>
       {(() => { const a = offers(p)[0], z = offers(old.p)[0]; if (!a.stock || !z.stock || !old.same) return null; const g = Math.round((a.price - z.price) * 100) / 100; return <p className="old-say">{g > 0 ? <>Le modèle précédent coûte <b>{eur(g)} de moins</b> ({Math.round((g / a.price) * 100)} %).</> : g < 0 ? <>Le modèle précédent coûte aujourd’hui <b>{eur(-g)} de plus</b> : le plus récent est le meilleur choix.</> : <>Les deux modèles sont au même prix : prenez le plus récent.</>}</p>; })()}</section>}

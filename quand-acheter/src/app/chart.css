@@ -56,3 +56,4 @@
 .noimg{display:grid;place-items:center;width:100%;min-height:260px;font-size:clamp(28px,4vw,56px);font-weight:700;letter-spacing:-.03em;color:var(--muted)}
 .qc-shop{fill:none;stroke-width:2.5;stroke-linejoin:round}.qc-dotp{stroke:var(--soft);stroke-width:2}.qc-legend b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}.qc-tip .qc-row{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:0 8px;padding-top:3px}.qc-tip .qc-row i{width:10px;height:10px;border-radius:50%;box-shadow:0 0 0 2px var(--paper)}.qc-tip .qc-row b{display:inline;font-size:15px}.qc-tip .qc-row small{grid-column:2/-1;font-size:13px;opacity:.8}
 .pp-else small{display:block;font-size:14px;color:var(--muted)}
+.qc-shop.old{stroke-dasharray:2 6;stroke-linecap:round}

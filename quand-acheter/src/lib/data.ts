@@ -16,6 +16,17 @@ let cache: Product[] | null = null;
 
 // Forte hausse pas encore confirmée : on l'affiche quand même, pour ne jamais annoncer un ancien prix plus bas. Une forte baisse attend la confirmation.
 const pending = (p: Product): Product => { const l = p.history?.at(-1); return l && p.doubt && p.doubtDay && p.doubt > l.p && p.doubtDay > l.d ? { ...p, history: [...p.history, { d: p.doubtDay, p: p.doubt, s: l.s }] } : p; };
+// Anciens prix publics retrouvés dans les archives (scripts/archives.mjs), marqués a:1.
+type Ancien = [string, number, number];
+let an: Record<string, Ancien[]> | undefined;
+export function anciens(k: string): Ancien[] {
+  if (!an) try { an = JSON.parse(fs.readFileSync(path.join(process.cwd(), "data", "anciens.json"), "utf8")) as Record<string, Ancien[]>; } catch { an = {}; }
+  return an[k] ?? [];
+}
+function avecAnciens(p: Product): Product {
+  const l = anciens(p.id); if (!l.length || !p.history?.length) return p;
+  const have = new Set(p.history.map((h) => h.d)); return { ...p, history: [...p.history, ...l.filter(([d]) => !have.has(d)).map(([d, x, s]) => ({ d, p: x, s, a: 1 as const }))].sort((a, b) => a.d.localeCompare(b.d)) };
+}
 // En rupture, un prix affiché très au-dessus de tous les précédents n'engage personne : on garde le dernier prix vu en stock.
 function calme(p: Product): Product {
   let max = 0, last = 0; const history = p.history.map((h) => { if (!h.s && last && h.p > max * 1.4) return { ...h, p: last }; if (h.s) { last = h.p; max = Math.max(max, h.p); } return h; });
@@ -25,6 +36,7 @@ export function allProducts(): Product[] {
   if (cache) return cache;
   const files = fs.existsSync(DIR) ? fs.readdirSync(DIR).filter((f) => f.endsWith(".json")) : [];
   cache = files.map((f) => JSON.parse(fs.readFileSync(path.join(DIR, f), "utf8")) as Product)
+    .map(avecAnciens)
     .map((p) => calme(pending({ ...p, name: p.name.replace(/\s+/g, " ") })))
     .filter((p) => p.history?.length)
     .sort((a, b) => a.name.localeCompare(b.name, "fr"));
@@ -51,10 +63,10 @@ export const buyUrl = (p: Product) => merchant(p.merchant).affiliate(p.url);
 // Position du prix actuel par rapport aux prix connus, archives comprises : au moins 3 prix antérieurs, sur 2 mois différents.
 export type Deal = { off: number; median: number; low: number; n: number; since: string };
 export function deal(p: Product, min = 3): Deal | null {
-  const cur = p.history.at(-1)!, prev = p.history.slice(0, -1), months = new Set(p.history.map((h) => h.d.slice(0, 7)));
+  const lim = new Date(Date.now() - 548 * 864e5).toISOString().slice(0, 10), h18 = p.history.filter((h) => h.d >= lim), cur = p.history.at(-1)!, prev = h18.slice(0, -1), months = new Set(h18.map((h) => h.d.slice(0, 7)));
   if (stale(p) || !cur.s || prev.length < min || months.size < 2) return null;
   const a = prev.map((h) => h.p).sort((x, y) => x - y), k = a.length >> 1, median = a.length % 2 ? a[k] : (a[k - 1] + a[k]) / 2;
-  return { off: 1 - cur.p / median, median, low: a[0], n: prev.length, since: p.history[0].d };
+  return { off: 1 - cur.p / median, median, low: Math.min(...p.history.slice(0, -1).map((h) => h.p)), n: prev.length, since: h18[0].d };
 }
 const month = (d: string) => new Date(d).toLocaleDateString("fr-BE", { month: "long", year: "numeric", timeZone: "UTC" });
 // Avant 14 jours de relevés, l'historique archivé suffit parfois à trancher.

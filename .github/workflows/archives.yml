@@ -1,0 +1,26 @@
+name: Anciens prix (archives publiques)
+on:
+  workflow_dispatch:
+    inputs:
+      minutes: { description: "Durée en minutes", default: "290" }
+      source: { description: "cc, wayback ou vide", default: "" }
+permissions: { contents: write }
+concurrency: { group: archives, cancel-in-progress: false }
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    defaults: { run: { working-directory: quand-acheter } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - continue-on-error: true
+        run: node scripts/archives.mjs
+        env: { ARCHIVE_MINUTES: "${{ inputs.minutes || '290' }}", ARCHIVE_ONLY: "${{ inputs.source }}" }
+      - run: |
+          git config user.name "quandacheter-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/anciens.json data/archives.json
+          git diff --cached --quiet || (git commit -m "Anciens prix retrouvés dans les archives")
+          for i in 1 2 3 4; do git pull --rebase --autostash && git push && exit 0; sleep 15; done; exit 1

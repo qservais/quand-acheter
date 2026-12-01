@@ -5,6 +5,8 @@ const API = "https://api.bol.com/marketing/catalog/v1", SITE = "1565503";
 const H = { "Content-Type": "application/json; charset=utf-8", "X-Content-Type-Options": "nosniff", "X-Robots-Tag": "noindex" };
 const rep = (status, body, age = 0) => new Response(body ? JSON.stringify(body) : null, { status, headers: { ...H, "Cache-Control": age ? `public, max-age=${age}` : "no-store" } });
 const lien = (u) => `https://partner.bol.com/click/click?p=2&t=url&s=${SITE}&f=TXL&url=${encodeURIComponent(u)}&name=fiche`;
+// Les fiches sont rangées en 64 paquets (même calcul dans src/app/api/fiches).
+export const paquet = (s) => { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h % 64; };
 let jeton = null, prises = null;
 async function token(env) {
   if (jeton && jeton.fin > Date.now()) return jeton.t;
@@ -42,7 +44,7 @@ export async function onRequestGet({ request, env }) {
     const fin = async (r) => { await c.put(kr, r.clone()); return r; };
     const km = new Request(`${url.origin}/api/bol-ean4/${slug}`), known = await c.match(km); let l = known ? (await known.json()).l : null;
     if (!l) {
-      const f = (await (await env.ASSETS.fetch(new URL("/api/fiches.json", url))).json()); if (!Object.hasOwn(f, slug)) return rep(404, { erreur: "inconnu" });
+      const f = (await (await env.ASSETS.fetch(new URL(`/api/fiches/${paquet(slug)}.json`, url))).json()); if (!Object.hasOwn(f, slug)) return rep(404, { erreur: "inconnu" });
       const [name, price, gtin] = f[slug], p = { name, price };
       // Code-barres connu : le bon produit sans recherche.
       l = /^\d{13}$/.test(gtin ?? "") ? [[gtin, name]] : [];

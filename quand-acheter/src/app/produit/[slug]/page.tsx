@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { families } from "@/lib/families";
 import Remind from "@/components/Remind";
 import Name from "@/components/Name";
-import { bolPts, listed, offers, shops } from "@/lib/offers";
+import { bolPts, illustre, listed, offers, shops } from "@/lib/offers";
 import { all as models } from "@/lib/models";
 import { choix, groupe, uniques } from "@/lib/variantes";
 import { duels } from "@/lib/versus";
@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return { ...share({
     title,
     description: `${brief(p.name, 44)} : ${b.stock ? `${rond(b.price)} chez ${b.name}` : "indisponible"}. ${v.tone === "good" ? "Prix bas en ce moment. " : ""}Plus bas relevé : ${rond(b.stock ? Math.min(v.minAll, b.price) : v.minAll)}. Historique et bons mois pour acheter.`,
-    path: `/produit/${p.slug}/`, img: listed(p) ? `produit-${p.slug}` : `rayon-${p.category}` }),
+    path: `/produit/${p.slug}/`, img: illustre(p) ? `produit-${p.slug}` : `rayon-${p.category}` }),
     title: { absolute: title },
     robots: { index: listed(p), follow: true }, // au moins 3 dates de prix réelles
   };

@@ -10,7 +10,7 @@ const FR: Record<string, string> = { black: "noir", white: "blanc", grey: "gris"
 const CODE = /^(?=.*\d)[A-Z0-9][A-Z0-9./-]{4,}$/;
 const MODE: Record<string, string[]> = { // rayon -> lectures permises
   "montres-connectees": ["mm", "co", "br"], smartphones: ["go", "co"], tablettes: ["go", "co", "po"], "ordinateurs-portables": ["go", "po", "cl", "pu"], televiseurs: ["tv"], consoles: ["go"],
-  "litieres-chat": ["kg", "nc"], "jeux-pc": ["rien"],
+  "litieres-chat": ["kg", "nc"], "croquettes-chat": ["kg", "nc"], "croquettes-chien": ["kg", "nc"], "patees-chat": ["kg", "nc"], "cartes-memoire": ["go"], stockage: ["go"], "jeux-pc": ["rien"],
 };
 const net = (t: string) => t.replace(/\s+/g, " ").replace(/\s+([,)])/g, "$1").replace(/\(\s*\)/g, " ").replace(/^[\s,/+–-]+|[\s,/+–-]+$/g, "").trim();
 export function lire(name: string, cat: string): Lu {
@@ -31,7 +31,7 @@ export function lire(name: string, cat: string): Lu {
   if (m.includes("po")) prend("Écran", /\b(\d{1,2}(?:[.,]\d)?) ?(?:pouces?\b|''|")/i, (x) => `${x[1]}"`);
   if (m.includes("cl")) prend("Clavier", /\b(AZERTY|QWERTY)\b/i, (x) => x[1].toUpperCase());
   if (m.includes("tv")) prend("Écran", /\b(\d{2,3}) ?(?:pouces\b|")/i, (x) => `${x[1]}"`) || prend("Écran", /(?<=\s)(\d{2,3})(?=(?:OLED|PUS|PML|MLED|[A-Z]\d)[A-Z0-9]*\b)/, (x) => `${x[1]}"`) || (/\b(QE|UE|TQ|GQ)\d{2}/.test(t) && prend("Écran", /(?<=\b(?:QE|UE|TQ|GQ))(\d{2})/, (x) => `${x[1]}"`));
-  if (m.includes("kg")) prend("Conditionnement", /\b((?:\d+ ?x ?)?\d+(?:[.,]\d+)? ?(?:kg|l|litres?))\b/i, (x) => x[1].replace(/ ?x ?/, " x ").replace(/(\d) ?(kg|l)/i, "$1 $2"));
+  if (m.includes("kg")) prend("Conditionnement", /\b((?:\d+ ?x ?)?\d+(?:[.,]\d+)? ?(?:kg|l|litres?|g))\b/i, (x) => x[1].replace(/ ?x ?/, " x ").replace(/(\d) ?(kg|l|g)\b/i, "$1 $2"));
   // Couleur : une suite de mots de couleur, jamais le début du nom ; un code de référence peut la suivre.
   if (cat !== "televiseurs" && !m.includes("nc")) {
     const w = t.replace(/ ?\/ ?/g, "/").split(" "); let end = w.length;

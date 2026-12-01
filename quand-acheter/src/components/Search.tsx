@@ -2,6 +2,7 @@
 import { useMemo, useState } from "react";
 import { query, score, search, words } from "@/lib/search";
 import { ouvrir, tel } from "@/lib/ouvrir";
+import { long, photo, type Compact } from "@/lib/index-recherche";
 export type Item = { slug: string; name: string; price: string; cat: string; stock: boolean; img: string; via: string; p: number; b: string; d: number; g?: string; gb?: string };
 export type Page = { href: string; label: string; keys: string };
 export type Db = { items: Item[]; pages: Page[] };
@@ -12,8 +13,9 @@ export function parModele(l: Item[], premier = false): (Item & { n: number })[] 
   for (const i of l) { const k = i.g ?? i.slug, x = m.get(k); if (!x) m.set(k, { ...i, n: 1 }); else if (!premier && c(i) < c(x)) m.set(k, { ...i, n: x.n + 1 }); else x.n++; }
   return [...m.values()];
 }
+const ouvrirIndex = (c: Compact): Db => ({ pages: c.pages, items: c.lignes.map(([name, s, p, r, st, i, via, b, d, g, gb]) => ({ name, slug: long(name, s), p, price: p.toLocaleString("fr-BE", { style: "currency", currency: "EUR" }), cat: c.rayons[r], stock: st === 1, img: photo(i), via, b: c.marques[b], d, g, gb })) });
 let load: Promise<Db> | null = null;
-export const index = () => (load ??= fetch("/api/recherche.json").then((r) => r.json() as Promise<Db>).catch((e) => { load = null; throw e; }));
+export const index = () => (load ??= fetch("/api/recherche.json").then((r) => r.json() as Promise<Compact>).then(ouvrirIndex).catch((e) => { load = null; throw e; }));
 const NONE: Db = { items: [], pages: [] };
 export default function Search({ id = "q" }: { id?: string }) {
   const [q, setQ] = useState(""), [db, setDb] = useState<Db | null>(null), on = !!db, { items, pages } = db ?? NONE;

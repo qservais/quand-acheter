@@ -1,5 +1,5 @@
 import { allProducts, categories, deal, eur, meta, stale, withVerdict } from "./data";
-import { best, listed } from "./offers";
+import { best, illustre, listed } from "./offers";
 import { deals } from "./deals";
 import { families, rows } from "./families";
 import { GUIDES } from "./guides";
@@ -38,7 +38,7 @@ export const cards = () => all ??= new Map<string, () => Card>([
   ...families.map((f): [string, () => Card] => [`quand-${f.slug}`, () => { const r = rows(f).filter((x) => x.stock), min = r.length ? Math.min(...r.map((x) => best(x.p).price)) : 0; return { over: "Le meilleur moment", title: nb(`Quand acheter ${f.one} ?`), price: min ? `dès ${eur(min)}` : undefined, months: f.months }; }]),
   ...categories.map((c): [string, () => Card] => [`rayon-${c.slug}`, () => ({ over: "Le meilleur moment", title: nb(`Quand acheter ${c.one} ?`), months: c.bestMonths })]),
   // Une image par fiche ouverte aux moteurs ; les autres partagent celle de leur rayon.
-  ...allProducts().filter(listed).map((p): [string, () => Card] => [`produit-${p.slug}`, () => {
+  ...allProducts().filter(illustre).map((p): [string, () => Card] => [`produit-${p.slug}`, () => {
     const s = split(p.name, p.brand), v = withVerdict(p).v, o = best(p), d = deal(p), h = p.history.map((x) => x.p), ok = o.stock && !stale(p);
     return { over: p.brand ?? SITE_NAME, title: s.base, sub: s.specs.join(", "), price: ok ? eur(o.price) : undefined, tag: ok ? (d && o.price <= d.low ? "Au plus bas connu" : v.label === "Suivi récent" ? undefined : v.label) : undefined, good: v.tone === "good" || (!!d && o.price <= d.low), points: h.length > 2 && new Set(h).size > 1 ? h : undefined };
   }]),

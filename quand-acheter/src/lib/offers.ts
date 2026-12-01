@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { SELLERS } from "../../config/sellers.mjs";
-import { anciens, buyUrl, indexable, inStock, merchant, stale, withVerdict, type Product } from "./data";
+import { anciens, buyUrl, indexable, inStock, live, merchant, stale, withVerdict, type Product } from "./data";
 export type Pt = [string, number, 1?]; // 1 : ancien prix
 export type Offer = { id: string; name: string; url: string; price: number; stock: boolean; store?: boolean; date: string; at?: string; own: boolean; pts?: Pt[] };
 type Raw = { u: string; p: number; s: number; d: string; h?: [string, number][] };
@@ -21,6 +21,9 @@ export const others = (p: Product) => Object.keys(load()[p.id] ?? {}).length;
 export type Priced = ReturnType<typeof withVerdict>;
 // Page utile aux moteurs : un vrai historique, ou au moins deux marchands à comparer.
 export const listed = (p: Product) => indexable(p) || (!stale(p) && offers(p).filter((o) => o.stock).length > 1);
+// Image de partage propre aux 2 500 fiches les plus fournies ; les autres montrent celle de leur rayon (Cloudflare : 20 000 fichiers au plus).
+let img: Set<string> | null = null;
+export const illustre = (p: Product) => (img ??= new Set(live().filter(listed).map((x) => [x.id, x.history.length + 3 * (offers(x).filter((o) => o.stock).length - 1)] as const).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 2500).map(([id]) => id))).has(p.id);
 // Anciens prix relevés chez bol ; la courbe ne s'affiche qu'avec un prix en direct.
 let bh: Record<string, { h: [string, number][] }> | null = null;
 export const bolPts = (p: Product) => { bh ??= (() => { try { return JSON.parse(fs.readFileSync(path.join(process.cwd(), "data", "bol.json"), "utf8")); } catch { return {}; } })(); return bh![p.id]?.h; };

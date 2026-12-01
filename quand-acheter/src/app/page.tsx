@@ -29,7 +29,7 @@ export default function Home() {
   const cats = groups[0].list.toSorted((a, b) => Number(b.bestMonths.includes(m)) - Number(a.bestMonths.includes(m)));
   const of = (slug: string) => byCategory(slug).filter((p) => p.image).map(withVerdict).sort((a, b) => Number(inStock(b)) - Number(inStock(a)) || Number(PACK.test(a.name)) - Number(PACK.test(b.name)) || rank[a.v.tone] - rank[b.v.tone] || b.v.current - a.v.current);
   // Scènes du hero : une par rayon. D'abord les plus fortes baisses connues, puis les produits les plus recherchés.
-  const photo = stock.filter((p) => p.image), drop = (p: (typeof ps)[number]) => p.v.current / p.history[0].p - 1;
+  const photo = stock.filter((p) => p.image), drop = (p: (typeof ps)[number]) => p.v.current / p.history.find((h) => Date.now() - Date.parse(h.d) < 548 * 864e5)!.p - 1;
   const WANTED = /oled evo 55|nintendo switch 2 \(|iphone 17 pro max|dyson v15|airpods pro|ipad|fenix 8|macbook|surface laptop|alpha|saros|odyssey|sonos move|airfryer/i;
   const picks = [...photo.filter((p) => drop(p) < -0.05).sort((x, y) => drop(x) - drop(y)), ...photo.filter((p) => WANTED.test(p.name)).sort((x, y) => y.v.current - x.v.current), ...photo];
   const chosen = navCategories.map((c) => picks.find((p) => p.category === c.slug)).filter((p) => !!p).slice(0, 9).sort((x, y) => drop(x) - drop(y));

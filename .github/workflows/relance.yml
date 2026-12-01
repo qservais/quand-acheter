@@ -25,6 +25,10 @@ jobs:
           JOUR=$(gh api "repos/$R/contents/quand-acheter/data/meta.json" -H 'Accept: application/vnd.github.raw' | jq -r '.lastRun[:10]' || true)
           H=$((10#$(date -u +%H)))
           echo "Dernier relevé : ${JOUR:-inconnu} ; il est $H h UTC."
+          # Anciens prix : tant que l'import n'est pas fini (ou une fois par mois), un passage à la fois.
+          FINI=$(gh api "repos/$R/contents/quand-acheter/data/archives.json" -H 'Accept: application/vnd.github.raw' 2>/dev/null | jq -r '.fini // ""' || true)
+          AR=$(gh run list -R "$R" -w archives.yml -L 5 --json status --jq '[.[]|select(.status!="completed")]|length' 2>/dev/null || echo 1)
+          if [ "$AR" = "0" ] && { [ -z "$FINI" ] || [ "$FINI" \< "$(date -u -d '30 days ago' +%F)" ]; }; then gh workflow run archives.yml -R "$R" --ref main || true; fi
           if [ "$JOUR" = "$(date -u +%F)" ]; then echo "Déjà fait."; exit 0; fi
           if [ "$H" -lt 4 ] || [ "$H" -gt 21 ]; then echo "Trop tôt ou trop tard."; exit 0; fi
           EN=$(gh run list -R "$R" -w collect-prices.yml -L 10 --json status --jq '[.[]|select(.status!="completed")]|length')

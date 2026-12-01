@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 type Point = { d: string; p: number; s: number; a?: 1 };
 // Les prix d'un autre magasin : pts = changements de prix, d = dernier relevé.
-export type Shop = { id: string; name: string; pts: [string, number][]; d: string; stock: boolean; store?: boolean };
+export type Shop = { id: string; name: string; pts: [string, number, 1?][]; d: string; stock: boolean; store?: boolean };
 type Dom = [x0: number, x1: number, y0: number, y1: number];
 const DAY = 864e5, ALL = 1e5;
 const RANGES = [["7 j", 7], ["1 mois", 30], ["3 mois", 91], ["6 mois", 183], ["1 an", 365], ["2 ans", 730], ["Tout", ALL]] as const;
@@ -56,7 +56,7 @@ function Chart({ history, merchant, id, shops }: Props) {
   const [range, setRange] = useState<number>(ALL), [at, setAt] = useState<number | null>(null);
   const ts = useMemo(() => history.map((h) => Date.parse(h.d)), [history]);
   const multi = shops.length > 0;
-  const lines = useMemo(() => shops.map((x) => ({ ...x, c: hue(x.id), end: Date.parse(x.d), pt: x.pts.map(([d, p]) => ({ t: Date.parse(d), p })), now: x.pts.at(-1)![1] })), [shops]);
+  const lines = useMemo(() => shops.map((x) => ({ ...x, c: hue(x.id), end: Date.parse(x.d), pt: x.pts.map(([d, p, a]) => ({ t: Date.parse(d), p, a })), now: x.pts.at(-1)![1] })), [shops]);
   const n = history.length, last = Math.max(ts[n - 1], ...lines.map((x) => x.end)), few = n < 4;
   const tags = [{ name: merchant, v: history[n - 1].p }, ...lines.map((x) => ({ name: x.name, v: x.now }))];
   const H = w < 520 ? 270 : 380, P = w < 520 ? { l: 10, r: multi ? 40 + 8 * Math.max(...tags.map((x) => short(x.v).length)) : 28 + 8 * (short(Math.max(...history.map((h) => h.p))).length + 5), t: 18, b: 34 } : { l: 62, r: multi ? Math.max(130, 46 + 7.6 * Math.max(...tags.map((x) => `${x.name} ${short(x.v)}`.length))) : 130, t: 20, b: 38 };
@@ -134,7 +134,7 @@ function Chart({ history, merchant, id, shops }: Props) {
   // Entre deux relevés, notre dernier prix tient ; un ancien prix ne vaut que pour sa date.
   const mi = ts.findLastIndex((t) => t <= st), sel = mi >= 0 && (ts[mi] === st || !history[mi].a) ? history[mi] : null;
   const row = [...(sel ? [{ name: merchant, c: hue(id), p: sel.p, note: sel.a ? "ancien prix" : sel.s ? "" : "indisponible" }] : []),
-    ...lines.flatMap((x) => { const q = st <= x.end ? x.pt.findLast((y) => y.t <= st) : undefined; return q ? [{ name: x.name, c: x.c, p: q.p, note: x.stock || st < x.end ? "" : x.store ? "selon le magasin" : "indisponible" }] : []; })].sort((a, b) => a.p - b.p);
+    ...lines.flatMap((x) => { const q = st <= x.end ? x.pt.findLast((y) => y.t <= st) : undefined; return q && (!q.a || q.t === st) ? [{ name: x.name, c: x.c, p: q.p, note: q.a ? "ancien prix" : x.stock || st < x.end ? "" : x.store ? "selon le magasin" : "indisponible" }] : []; })].sort((a, b) => a.p - b.p);
   const sx = X(st), sy = sel ? Y(sel.p) : row.length ? Y(row[0].p) : P.t;
   const pick = (e: React.PointerEvent<HTMLDivElement>) => {
     const x = e.clientX - e.currentTarget.getBoundingClientRect().left;
@@ -147,7 +147,7 @@ function Chart({ history, merchant, id, shops }: Props) {
     if (to !== undefined) { e.preventDefault(); setAt(Math.max(0, Math.min(m - 1, to))); }
   };
   const prev = history[n - 2], tipW = multi ? (w < 520 ? 190 : 230) : w < 520 ? 132 : 200, tipH = multi ? 54 + 24 * row.length : 112;
-  const table = [...history.map((h) => ({ d: h.d, p: h.p, name: merchant, k: h.a ? "Ancien prix" : "Relevé" })), ...shops.flatMap((x) => x.pts.map(([d, p]) => ({ d, p, name: x.name, k: "Relevé" })))].sort((a, b) => b.d.localeCompare(a.d) || a.p - b.p);
+  const table = [...history.map((h) => ({ d: h.d, p: h.p, name: merchant, k: h.a ? "Ancien prix" : "Relevé" })), ...shops.flatMap((x) => x.pts.map(([d, p, a]) => ({ d, p, name: x.name, k: a ? "Ancien prix" : "Relevé" })))].sort((a, b) => b.d.localeCompare(a.d) || a.p - b.p);
   return (<figure className="qc">
     <div className="qc-head">
       <div><span className="qc-sub">{merchant} · {day(now.d)}</span><strong className="qc-price">{eur(now.p)}</strong>
@@ -169,7 +169,7 @@ function Chart({ history, merchant, id, shops }: Props) {
         {xl.map((l, k) => <text key={k} x={X(l.t)} y={H - 10} textAnchor={k === 0 ? "start" : k === count - 1 ? "end" : "middle"}>{l.s}</text>)}
         <g clipPath="url(#qc-clip)"><g className="qc-draw">
           <path d={area} fill="url(#qc-fill)" />
-          {lines.map((x) => <path key={x.id} className="qc-shop" stroke={x.c} d={x.pt.map((q, k) => (k ? `H${X(q.t)}V${Y(q.p)}` : `M${X(q.t)},${Y(q.p)}`)).join("") + `H${X(x.end)}`} />)}<path className="qc-dash" d={dash.join("")} /><path className="qc-line" d={solid.join("")} />
+          {lines.map((x) => <path key={x.id} className="qc-shop" stroke={x.c} d={x.pt.map((q, k) => (k && !x.pt[k - 1].a ? `H${X(q.t)}V${Y(q.p)}` : `M${X(q.t)},${Y(q.p)}`)).join("") + `H${X(x.end)}`} />)}{lines.map((x) => x.pt.some((q) => q.a) && <path key={x.id} className="qc-shop old" stroke={x.c} d={x.pt.map((q, k) => (k && x.pt[k - 1].a ? `M${X(x.pt[k - 1].t)},${Y(x.pt[k - 1].p)}L${X(q.t)},${Y(q.p)}` : "")).join("")} />)}<path className="qc-dash" d={dash.join("")} /><path className="qc-line" d={solid.join("")} />
           {history.map((h, k) => (h.a || n < 40 || k === n - 1) && <circle key={k} className={h.a ? "qc-arch" : "qc-own"} cx={X(ts[k])} cy={Y(h.p)} r={h.a ? 4.5 : 5} />)}
           {lines.map((x) => <g key={x.id}>{x.pt.length < 25 && x.pt.map((q) => <circle key={q.t} className="qc-dotp" fill={x.c} cx={X(q.t)} cy={Y(q.p)} r={5} />)}<circle className="qc-dotp" fill={x.c} cx={X(x.end)} cy={Y(x.now)} r={5.5} /></g>)}
         </g></g>

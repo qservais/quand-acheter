@@ -15,7 +15,7 @@ const DIR = path.join(process.cwd(), "data", "products");
 let cache: Product[] | null = null;
 
 // Forte hausse pas encore confirmée : on l'affiche quand même, pour ne jamais annoncer un ancien prix plus bas. Une forte baisse attend la confirmation.
-const pending = (p: Product): Product => { const l = p.history?.at(-1); return l && p.doubt && p.doubtDay && p.doubt > l.p && p.doubtDay > l.d ? { ...p, history: [...p.history, { d: p.doubtDay, p: p.doubt, s: l.s }] } : p; };
+const pending = (p: Product): Product => { const l = p.history?.at(-1); return l && p.doubt && p.doubtDay && p.doubt > l.p && p.doubt < l.p * 4 && p.doubtDay > l.d ? { ...p, history: [...p.history, { d: p.doubtDay, p: p.doubt, s: l.s }] } : p; };
 // Anciens prix publics retrouvés dans les archives (scripts/archives.mjs), marqués a:1.
 type Ancien = [string, number, number];
 let an: Record<string, Ancien[]> | undefined;

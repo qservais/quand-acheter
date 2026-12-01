@@ -5,6 +5,7 @@ import { best } from "@/lib/offers";
 import { advice, duels, verdict } from "@/lib/versus";
 import type { Model } from "@/lib/models";
 import { date, ldJson, set } from "@/lib/market";
+import DuelCard from "@/components/DuelCard";
 import { kind } from "@/lib/collections";
 import { page as share } from "@/lib/share";
 import { SITE_URL } from "../../../../config/site.mjs";
@@ -27,9 +28,10 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     <nav className="pp-crumb" aria-label="Fil d’Ariane"><a href="/">Accueil</a><span aria-hidden="true">/</span><a href="/comparer/">Comparer</a><span aria-hidden="true">/</span><a href={`/meilleur-moment-pour-acheter/${c.slug}/`}>{c.name}</a></nav>
     <h1 className="qa-h1">{d.a.full} ou {d.b.full}{" "}?</h1>
     <p className="lead">{verdict(d)}</p><p className="stat">{advice(d)}</p>
-    <div className="old-g duel">{[d.a, d.b].map((m) => { const o = best(m.list[0]); return <a key={m.full} href={`/produit/${m.list[0].slug}/`} className={m.on && m.min === Math.min(...[d.a, d.b].filter((x) => x.on).map((x) => x.min)) ? "me" : ""}><small>{m.list.filter((p) => best(p).stock).length} en stock</small>{m.lead.image && <img src={m.lead.image} srcSet={set(m.lead.image)} sizes="160px" alt="" width={160} height={160} />}<b>{m.full}</b><span>{m.on && `chez ${o.name}`}</span><strong>{m.on ? `dès ${eur(m.min)}` : "Indisponible"}</strong><dl><div><dt>Plus bas connu</dt><dd>{eur(m.low)}</dd></div><div><dt>Relevé le</dt><dd>{date(m.lowDate)}</dd></div></dl></a>; })}</div>
+    <div className="old-g duel">{[d.a, d.b].map((m) => { const o = best(m.list[0]); return <a key={m.full} href={`/produit/${m.list[0].slug}/`} className={m.on && m.min === Math.min(...[d.a, d.b].filter((x) => x.on).map((x) => x.min)) ? "me" : ""}><small>{m.list.filter((p) => best(p).stock).length} en stock</small>{m.lead.image && <img src={m.lead.image} srcSet={set(m.lead.image)} sizes="160px" alt="" width={160} height={160} />}<b>{m.full}</b><span>{m.on && `chez ${o.name}`}</span><strong>{m.on ? `dès ${eur(m.min)}` : "Indisponible"}</strong><dl><div><dt>Plus bas connu</dt><dd>{eur(m.low)}</dd></div><div><dt>Relevé le</dt><dd>{date(m.lowDate)}</dd></div></dl></a>; })}<i className="vs-o" aria-hidden="true">ou</i></div>
     {caps.length > 0 && <><h2>Prix par version</h2><div className="qa-wrap" tabIndex={0} role="group" aria-label="Prix par version"><table className="qa-table"><thead><tr><th scope="col">Version</th><th scope="col">{d.a.full}</th><th scope="col">{d.b.full}</th><th scope="col">Écart</th></tr></thead><tbody>{caps.map((n) => { const x = at(d.a, n), y = at(d.b, n); return <tr key={n}><th scope="row">{n}</th>{[x, y].map((v, i) => <td key={i}>{v ? <a href={`/produit/${v.p.slug}/`}>{eur(v.min)}</a> : "–"}</td>)}<td>{x && y ? (x.min === y.min ? "–" : <span className="lowtag">{eur(Math.abs(x.min - y.min))}</span>) : "–"}</td></tr>; })}</tbody></table></div></>}
     <section className="pp-faq qa-faq"><h2>Questions fréquentes</h2>{faq.map((x, i) => <details key={x.q} className="acc" open={i === 0}><summary>{x.q.replace(/ ([?:])/g, " $1")}</summary><p>{x.a}</p></details>)}</section>
-    <h2>Voir aussi</h2><div className="chips">{near.map((x) => <a key={x.slug} href={`/comparer/${x.slug}/`}>{x.a.full} ou {x.b.full}</a>)}{brand && <a href={brand.path}>{brand.h1}</a>}<a href={`/meilleur-moment-pour-acheter/${c.slug}/`}>Quand acheter {c.one}</a></div>
+    {near.length > 0 && <><h2>Autres duels</h2><div className="dcs">{near.slice(0, 6).map((x) => <DuelCard key={x.slug} d={x} />)}</div></>}
+    <h2>Voir aussi</h2><div className="chips"><a href="/comparer/">Choisir deux modèles</a>{brand && <a href={brand.path}>{brand.h1}</a>}<a href={`/meilleur-moment-pour-acheter/${c.slug}/`}>Quand acheter {c.one}</a></div>
   </>);
 }

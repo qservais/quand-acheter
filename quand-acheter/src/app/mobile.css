@@ -21,7 +21,7 @@ body:has(input[type=search]:focus) :is(.tabbar,.buybar){display:none}
 #liste .product:nth-child(n+7){display:none}#liste h2{margin-top:36px}
 .rail a{flex-basis:104px}.rail{margin-inline:calc(var(--g)*-1);padding-inline:var(--g);scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding-left:var(--g)}.rail a{scroll-snap-align:start}
 .guides a{padding:24px 20px 28px}.guides h2,.guides h3{font-size:24px}
-.pp-crumb{margin-block:8px}.pp-shot{aspect-ratio:auto!important;height:min(32svh,260px)}.pp-shot img{height:100%;width:100%;object-fit:contain}.pp-name{font-size:26px!important;margin:0 0 14px!important}.pp-call strong{font-size:28px}.pp-offer .pp-buy{display:none}
+.pp-crumb{margin-block:8px}.pp-shot{aspect-ratio:auto!important;height:min(32svh,260px)}.pp-name{font-size:26px!important;margin:0 0 14px!important}.pp-call strong{font-size:28px}.pp-offer .pp-buy{display:none}
 .qc-ranges button{min-height:44px}.qc-plot{touch-action:pan-y}
 .site-foot{gap:48px;margin-top:64px;padding-block:48px 24px}.foot{gap:32px 16px}}
 @media (max-width:340px){.products{gap:24px 6px}.buybar .pp-buy span{display:none}.tabbar :is(a,button){font-size:12px}}

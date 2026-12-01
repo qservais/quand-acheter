@@ -13,7 +13,7 @@ export function quote(p: Product & { v: Verdict }): Quote {
 const ZOO = new Set(["litieres-chat", "bacs-litiere", "fontaines-distributeurs", "arbres-chat", "croquettes-chat", "croquettes-chien", "patees-chat", "couchages-animaux", "transport-animaux", "perceuses-visseuses", "scies-ponceuses", "tondeuses-gazon", "outils-jardin", "compresseurs", "echelles", "poeles", "piscines"]);
 export const sansBol = (cat: string) => cat === "jeux-pc";
 export const elsewhere = (name: string, gtin?: string | null, cat = "") => { if (cat === "jeux-pc") return []; const q = encodeURIComponent(gtin && /^\d{13}$/.test(gtin) ? gtin : name); return [
-  { name: "bol", aff: true, url: `https://partner.bol.com/click/click?p=2&t=url&s=1565503&f=TXL&url=${encodeURIComponent(`https://www.bol.com/be/fr/s/?searchtext=${q}`)}&name=fiche` },
+  { name: "Bol", aff: true, url: `https://partner.bol.com/click/click?p=2&t=url&s=1565503&f=TXL&url=${encodeURIComponent(`https://www.bol.com/be/fr/s/?searchtext=${q}`)}&name=fiche` },
   { name: "Amazon.com.be", aff: true, url: `https://www.amazon.com.be/s?k=${q}&tag=quandacheter-21` },
   { name: "MediaMarkt", aff: false, url: `https://www.mediamarkt.be/fr/search.html?query=${q}` },
   { name: "Alternate", aff: false, url: `https://www.alternate.be/listing.xhtml?q=${q}` },

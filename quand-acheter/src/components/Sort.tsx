@@ -1,6 +1,9 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import Select, { type Opt } from "./Select";
+// Nombre de fiches montrées d'abord, puis à chaque « Voir plus ».
+const PAS = 24;
 const TRI: Opt[] = [{ v: "", l: "Conseillés" }, { v: "prix", l: "Prix croissant" }, { v: "cher", l: "Prix décroissant" }, { v: "baisse", l: "Plus fortes baisses" }];
 // Choix unique en pastilles, dans le panneau du téléphone.
 function Pick({ name, label, value, options, onChange }: { name: string; label: string; value: string; options: Opt[]; onChange: (v: string) => void }) {
@@ -8,12 +11,14 @@ function Pick({ name, label, value, options, onChange }: { name: string; label: 
 }
 // Tri et filtres d'un rayon. Sans JavaScript, la liste complète reste dans son ordre d'origine.
 export default function Sort({ brands, id }: { brands: string[]; id: string }) {
-  const [ready, setReady] = useState(false), [by, setBy] = useState(""), [brand, setBrand] = useState(""), [stock, setStock] = useState(false), [max, setMax] = useState(0), [n, setN] = useState(0), [top, setTop] = useState(0);
-  useEffect(() => { setReady(true); const ps = [...document.querySelectorAll<HTMLElement>(`#${id} .product`)].map((e) => Number(e.dataset.p)); setTop(Math.ceil(Math.max(...ps) / 50) * 50); }, [id]);
-  useEffect(() => { if (!ready) return; let k = 0;
-    const els = [...document.querySelectorAll<HTMLElement>(`#${id} .product`)];
-    els.forEach((e, i) => { const p = Number(e.dataset.p), ok = (!brand || e.dataset.b === brand) && (!stock || e.dataset.s === "1") && (!max || p <= max); e.hidden = !ok; if (ok) k++; e.style.order = by === "prix" ? String(Math.round(p)) : by === "cher" ? String(-Math.round(p)) : by === "baisse" ? String(Number(e.dataset.d)) : by ? String(i) : ""; });
-    setN(k); }, [ready, by, brand, stock, max, id]);
+  const [ready, setReady] = useState(false), [by, setBy] = useState(""), [brand, setBrand] = useState(""), [stock, setStock] = useState(false), [max, setMax] = useState(0), [n, setN] = useState(0), [top, setTop] = useState(0), [lim, setLim] = useState(PAS), [plus, setPlus] = useState<HTMLElement | null>(null);
+  useEffect(() => { setReady(true); setPlus(document.getElementById(`${id}-plus`)); const ps = [...document.querySelectorAll<HTMLElement>(`#${id} .product`)].map((e) => Number(e.dataset.p)); setTop(Math.ceil(Math.max(...ps) / 50) * 50); }, [id]);
+  useEffect(() => { setLim(PAS); }, [by, brand, stock, max]);
+  useEffect(() => { if (!ready) return;
+    const els = [...document.querySelectorAll<HTMLElement>(`#${id} .product`)], keep: { e: HTMLElement; o: number }[] = [];
+    els.forEach((e, i) => { const p = Number(e.dataset.p), ok = (!brand || e.dataset.b === brand) && (!stock || e.dataset.s === "1") && (!max || p <= max), o = by === "prix" ? p : by === "cher" ? -p : by === "baisse" ? Number(e.dataset.d) : i; e.style.order = by ? String(Math.round(o)) : ""; if (ok) keep.push({ e, o }); else e.hidden = true; });
+    keep.sort((a, b) => a.o - b.o).forEach(({ e }, i) => { e.hidden = i >= lim; });
+    setN(keep.length); }, [ready, by, brand, stock, max, id, lim]);
   const pan = useRef<HTMLDivElement>(null);
   // Le panneau lui-même prend le focus à l'ouverture : pas d'anneau sur « Fermer ».
   useEffect(() => { pan.current?.setAttribute("autofocus", ""); }, [ready]);
@@ -40,5 +45,6 @@ export default function Sort({ brands, id }: { brands: string[]; id: string }) {
         {brands.length > 1 && <Pick name="f-marque" label="Marque" value={brand} onChange={setBrand} options={marques} />}
       </div>
       <div className="fp-end"><button type="button" className="fp-c" onClick={clear} disabled={!on}>Effacer</button><button type="button" className="btn" popoverTarget="filtres" popoverTargetAction="hide" aria-live="polite">{n ? `Voir ${n > 1 ? "les " : ""}${count}` : "Aucun produit"}</button></div>
-    </div></div></>);
+    </div></div>
+    {plus && n > lim && createPortal(<p className="all"><button type="button" className="btn" onClick={() => setLim(lim + PAS * 2)}>Voir plus <small>{Math.min(lim, n)} sur {n}</small></button></p>, plus)}</>);
 }

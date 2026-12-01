@@ -70,13 +70,13 @@ jobs:
         if: ${{ steps.fait.outputs.oui != '1' }}
         continue-on-error: true
         run: node scripts/snapshot.mjs
-      - name: Commit des nouveaux prix (déclenche le redéploiement Cloudflare Pages)
+      - name: Commit des nouveaux prix (la publication suit)
         if: ${{ steps.fait.outputs.oui != '1' }}
         run: |
           git config user.name "quandacheter-bot"
           git config user.email "actions@users.noreply.github.com"
           git add data
-          git diff --cached --quiet || (git commit -m "Relevé des prix $(date -u +%F)")
+          git diff --cached --quiet || (git commit -m "[CF-Pages-Skip] Relevé des prix $(date -u +%F)")
           for i in 1 2 3 4; do git pull --rebase --autostash && git push && exit 0; sleep 15; done; exit 1
       - name: Publier le site
         if: ${{ steps.fait.outputs.oui != '1' }}

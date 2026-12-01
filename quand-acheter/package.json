@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "dev": "next dev",
-    "build": "node scripts/icones.mjs && next build && node scripts/slim.mjs",
+    "build": "node scripts/publier.mjs",
+    "construire": "node scripts/icones.mjs && next build && node scripts/slim.mjs",
     "start": "next start",
     "collect": "node scripts/collect.mjs"
   },

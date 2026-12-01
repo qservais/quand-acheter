@@ -4,6 +4,8 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   output: "export",
   trailingSlash: true,
+  // Identifiant fixe : une page inchangée garde le même contenu, Cloudflare ne la renvoie pas.
+  generateBuildId: () => "qa",
   images: { unoptimized: true },
   turbopack: { root: process.cwd() },
 };

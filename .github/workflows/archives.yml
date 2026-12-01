@@ -4,7 +4,7 @@ on:
     inputs:
       minutes: { description: "Durée en minutes", default: "290" }
       source: { description: "cc, wayback ou vide", default: "" }
-permissions: { contents: write }
+permissions: { contents: write, actions: write }
 concurrency: { group: archives, cancel-in-progress: false }
 jobs:
   import:
@@ -24,3 +24,7 @@ jobs:
           git add data/anciens.json data/archives.json
           git diff --cached --quiet || (git commit -m "Anciens prix retrouvés dans les archives")
           for i in 1 2 3 4; do git pull --rebase --autostash && git push && exit 0; sleep 15; done; exit 1
+      - name: Publier le site
+        continue-on-error: true
+        run: gh workflow run publier.yml -R "$GITHUB_REPOSITORY" --ref main
+        env: { GH_TOKEN: "${{ github.token }}" }

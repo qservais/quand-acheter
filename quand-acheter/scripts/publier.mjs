@@ -4,10 +4,12 @@ import fs from "node:fs";
 import { createHash } from "node:crypto";
 import { execSync } from "node:child_process";
 const run = (c) => execSync(c, { stdio: "inherit" });
+// Deux projets Cloudflare sur ce même dossier : celui de wanneerkopen.com a la variable LANGUE=nl.
+const NL = process.env.LANGUE === "nl";
 async function recuperer() {
   if (!process.env.CF_PAGES || !fs.existsSync("publication.json")) return false;
-  const { fichier, sha256 } = JSON.parse(fs.readFileSync("publication.json", "utf8"));
-  if (!/^site-\d+\.tar\.gz$/.test(fichier ?? "") || !/^[0-9a-f]{64}$/.test(sha256 ?? "")) return false;
+  const d = JSON.parse(fs.readFileSync("publication.json", "utf8")), { fichier, sha256 } = (NL ? d.nl : d) ?? {};
+  if (!(NL ? /^site-nl-\d+\.tar\.gz$/ : /^site-\d+\.tar\.gz$/).test(fichier ?? "") || !/^[0-9a-f]{64}$/.test(sha256 ?? "")) return false;
   for (let i = 0; i < 4; i++) {
     try {
       const r = await fetch(`https://github.com/qservais/quand-acheter/releases/download/site/${fichier}`, { signal: AbortSignal.timeout(240000) });
@@ -23,4 +25,6 @@ async function recuperer() {
   }
   return false;
 }
-if (!(await recuperer())) run("npm run construire");
+// Les fonctions propres au site néerlandais remplacent celles du site français avant leur mise en ligne.
+if (NL) for (const [f, c] of (await import("../nl/patchs.mjs")).FICHIERS) if (f.startsWith("functions/")) fs.writeFileSync(f, c);
+if (!(await recuperer())) { run(NL ? "npm run construire:nl" : "npm run construire"); if (NL) { fs.rmSync("out", { recursive: true, force: true }); fs.cpSync(".nl/out", "out", { recursive: true }); } }

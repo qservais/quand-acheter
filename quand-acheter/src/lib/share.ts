@@ -7,6 +7,7 @@ import { split } from "./title";
 import { collections, facts, gaps, gapList, kind } from "./collections";
 import { duels } from "./versus";
 import { nextCyber, nextSales } from "./events";
+import { langues } from "./langue";
 import { SITE_NAME } from "../../config/site.mjs";
 // Aperçus affichés quand un lien est partagé (Messenger, WhatsApp, iMessage, LinkedIn, Discord…).
 export type Card = { over: string; title: string; sub?: string; price?: string; tag?: string; good?: boolean; months?: number[]; points?: number[]; list?: { name: string; price: string; off: string }[] };
@@ -47,7 +48,7 @@ export function page(x: { path: string; title: string; description?: string; img
   const alt = x.title, img = { url: `/partage/${x.img ?? "accueil"}.png?v=${day().replaceAll("-", "")}`, width: 1200, height: 630, type: "image/png", alt };
   return {
     title: x.absolute ? { absolute: x.title } : x.title, ...(x.description ? { description: x.description } : {}),
-    alternates: { canonical: x.path, ...(x.feed ? { types: { "application/rss+xml": x.feed } } : {}) },
+    alternates: { canonical: x.path, languages: langues(x.path), ...(x.feed ? { types: { "application/rss+xml": x.feed } } : {}) },
     openGraph: { type: "website" as const, locale: "fr_BE", siteName: SITE_NAME, url: x.path, title: x.title, ...(x.description ? { description: x.description } : {}), images: [img] },
     twitter: { card: "summary_large_image" as const, title: x.title, ...(x.description ? { description: x.description } : {}), images: [img] },
   };

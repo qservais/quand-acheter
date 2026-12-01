@@ -7,6 +7,7 @@ import Remind from "@/components/Remind";
 import Name from "@/components/Name";
 import { bolPts, listed, offers, shops } from "@/lib/offers";
 import { all as models } from "@/lib/models";
+import { choix, groupe, uniques } from "@/lib/variantes";
 import { duels } from "@/lib/versus";
 import { kind } from "@/lib/collections";
 import { brief, split } from "@/lib/title";
@@ -51,7 +52,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const dm = (d: string) => new Date(d).toLocaleDateString("fr-BE", { day: "numeric", month: "short", timeZone: "UTC" });
   const at = (x: number) => p.history.findLast((h) => h.p === x && h.s) ?? p.history.findLast((h) => h.p === x)!, low = at(lo), high = at(hi);
   const list = offers(p), top = list[0], inS = list.filter((o) => o.stock), gapTo = inS.length > 1 ? Math.round((inS.at(-1)!.price - inS[0].price) * 100) / 100 : 0, old = previous(p);
-  const model = models().find((m) => m.list.some((x) => x.id === p.id)), vers = (model?.list ?? []).filter((x) => x.id !== p.id).slice(0, 24);
+  const model = models().find((m) => m.list.some((x) => x.id === p.id)), gr = groupe(p), opts = choix(p), vers = gr ? [] : (model?.list ?? []).filter((x) => x.id !== p.id).slice(0, 24);
   const vs = model ? duels().filter((d) => d.a === model || d.b === model).slice(0, 6) : [], brand = kind("marque").find((x) => x.items.some((y) => y.id === p.id) || x.h1.toLowerCase() === (p.brand ?? "").toLowerCase()), bud = kind("budget").find((x) => x.cat === p.category && top.stock && top.price <= x.max!);
   const fam = families.filter((x) => x.cat === p.category && x.match.test(p.name)).at(-1);
   const faq = [
@@ -60,7 +61,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     ...(inS.length > 1 ? [{ q: "Quel magasin en stock est le moins cher ?", a: `${inS[0].name}, à ${eur(inS[0].price)} en stock au ${date(inS[0].date)}${gapTo > 0 ? `, contre ${eur(inS.at(-1)!.price)} chez ${inS.at(-1)!.name}` : ""}.` }] : []),
     { q: `Quand acheter ${fam?.one ?? c.one} ?`, a: `En général : ${c.bestMonths.map((x) => MONTHS[x - 1]).join(", ")}. ${fam?.answer ?? c.why}` },
   ];
-  const near = byCategory(p.category).filter((x) => x.id !== p.id).map(withVerdict).sort((a, b) => Math.abs(a.v.current - v.current) - Math.abs(b.v.current - v.current)).slice(0, 4);
+  const near = uniques(byCategory(p.category).filter((x) => x.id !== p.id && (!gr || groupe(x) !== gr)).map(withVerdict).sort((a, b) => Math.abs(a.v.current - v.current) - Math.abs(b.v.current - v.current))).slice(0, 4);
   const ranked = byCategory(p.category), pos = ranked.findIndex((x) => x.id === p.id), before = ranked[pos - 1], after = ranked[pos + 1];
   const href = buyUrl(p), months = c.bestMonths.map((x) => MONTHS[x - 1]).join(", ");
   const sentence = v.label === "Suivi récent" ? `${v.reason.replace(/\.$/, "")}. ${c.bestMonths.includes(month) ? `${MONTHS[month - 1][0].toUpperCase() + MONTHS[month - 1].slice(1)} est souvent un bon mois.` : `Bons mois : ${months}.`}` : v.reason.split(/(?<=\.) /)[0];
@@ -86,6 +87,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
           {(v.tone === "good" || v.tone === "wait") && <Icon id={v.tone === "good" ? "acheter" : "attendre"} />}<span>Notre avis</span><strong>{v.label}</strong><p>{sentence}</p>
           {v.fakePromo && <p><b>Promo à relativiser :</b> le prix a été remonté ces 30 derniers jours avant de baisser. Plus bas sur 90 jours : {eur(v.min90)}.</p>}
         </div>
+        {opts.length > 0 && <nav className="pp-opt" aria-label="Versions">{opts.map((o) => <div key={o.axe}><p id={`axe-${o.axe.replace(/ /g, "-")}`}>{o.axe}</p><ul aria-labelledby={`axe-${o.axe.replace(/ /g, "-")}`}>{o.list.map((x) => <li key={x.v}><a href={x.href} aria-current={x.on ? "true" : undefined} className={x.stock ? undefined : "nul"}><span>{x.v}</span>{!x.on && <small>{x.stock ? rond(x.prix) : "Indisponible"}</small>}</a></li>)}</ul></div>)}</nav>}
         {hi > lo && <div className="pp-gauge" role="img" aria-label={`Prix actuel ${eur(v.current)}, entre ${eur(lo)} et ${eur(hi)}`}>
           <div className="bar"><i style={{ left: `clamp(9px, ${Math.min(100, Math.max(0, ((v.current - lo) / (hi - lo)) * 100))}%, calc(100% - 9px))` }} /></div>
           <span>Plus bas <b>{eur(lo)}</b><small>{date(low.d)}</small></span><span>Plus haut <b>{eur(high.p)}</b><small>{date(high.d)}</small></span></div>}
@@ -94,7 +96,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
           {gapTo > 0 && <p className="po-gap">{eur(gapTo)} d’écart entre le moins cher et le plus cher.</p>}
           <Follow slug={p.slug} price={top.stock ? top.price : v.current} />
           {v.tone !== "good" && (fam || navCategories.some((x) => x.slug === c.slug)) && <Remind id={fam ? fam.slug : `rayon-${c.slug}`} months={fam ? fam.months : c.bestMonths} />}
-          <ul className="pp-else" aria-label="Comparer aussi">{elsewhere(p.name, p.gtin).filter((o) => !list.some((x) => x.name === o.name)).map((o) => <li key={o.name}>{o.name === "bol" ? <BolPrice slug={p.slug} href={o.url} /> : <a href={o.url} rel={`${o.aff ? "sponsored " : ""}nofollow noopener`} target="_blank"><span>Chercher chez <b>{o.name}</b></span><span className="go" aria-hidden="true">↗</span></a>}</li>)}</ul>
+          <ul className="pp-else" aria-label="Comparer aussi">{elsewhere(p.name, p.gtin, p.category).filter((o) => !list.some((x) => x.name === o.name)).map((o) => <li key={o.name}>{o.name === "bol" ? <BolPrice slug={p.slug} href={o.url} /> : <a href={o.url} rel={`${o.aff ? "sponsored " : ""}nofollow noopener`} target="_blank"><span>Chercher chez <b>{o.name}</b></span><span className="go" aria-hidden="true">↗</span></a>}</li>)}</ul>
         </section>
       </div>
     </div>

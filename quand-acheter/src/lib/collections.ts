@@ -1,6 +1,7 @@
 import { category, deal, eur, inStock, live, navCategories, withVerdict } from "./data";
 import { best, offers } from "./offers";
 import { split } from "./title";
+import { chefs } from "./variantes";
 export type Item = ReturnType<typeof withVerdict>;
 export type Collection = { slug: string; kind: "budget" | "cadeau" | "marque"; path: string; title: string; h1: string; short: string; cat?: string; max?: number; items: Item[]; ok: boolean };
 export const slugify = (t: string) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[’']/g, "-").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -10,7 +11,7 @@ const off = (p: Item) => { const d = deal(p, 2); return d && price(p) <= d.low *
 // D'abord les vraies baisses, puis du moins cher au plus cher.
 const order = (a: Item, b: Item) => Number(buyable(b)) - Number(buyable(a)) || off(b) - off(a) || price(a) - price(b);
 // Une seule couleur par modèle et par prix.
-const solo = (l: Item[]) => { const seen = new Set<string>(); return l.filter((p) => { const k = `${split(p.name).base}|${(p.name.match(/\d+\s?(?:Go|To|mm)/gi) ?? []).join()}`.toLowerCase(); return !seen.has(k) && !!seen.add(k); }); };
+const solo = (l: Item[]) => { l = chefs(l); const seen = new Set<string>(); return l.filter((p) => { const k = `${split(p.name).base}|${(p.name.match(/\d+\s?(?:Go|To|mm)/gi) ?? []).join()}`.toLowerCase(); return !seen.has(k) && !!seen.add(k); }); };
 const all = () => live().map(withVerdict);
 const BUDGETS: Record<string, number[]> = { smartphones: [200, 300, 400, 500, 800], televiseurs: [500, 800, 1000, 1500], "ordinateurs-portables": [500, 800, 1000, 1500], "ecouteurs-casques": [100, 150, 200], tablettes: [300, 500, 800], "montres-connectees": [200, 300, 500], ecrans: [200, 300, 500], "aspirateurs-robots": [300, 500, 800], "aspirateurs-balais": [300, 500], "appareils-photo": [500, 1000], "machines-a-cafe": [150, 300, 500], "friteuses-air": [100, 150], enceintes: [100, 200, 300], consoles: [300, 500] };
 const GIFT = new Set(["ecouteurs-casques", "enceintes", "montres-connectees", "consoles", "tablettes", "friteuses-air", "machines-a-cafe", "appareils-photo", "smartphones"]);

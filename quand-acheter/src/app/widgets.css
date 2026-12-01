@@ -117,3 +117,5 @@ body:has(.fb) .rail{margin-bottom:0}
 @media (min-width:761px){.wide-search:has(~.fa) .muted{display:none}}
 @media (max-width:760px){.fa{display:block;margin-top:0}.fa-a,.fa-s,.fa-h p{display:none}.fa-h{min-height:0;margin-bottom:16px}.fa-h:not(:has(.fa-x)){display:none}.fa-x{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(var(--g)*-1);padding:0 var(--g);scrollbar-width:none}.fa-x button{flex:none}.fa .products{margin:0 calc(var(--g)*-1);padding-inline:var(--g)}}
 @media (forced-colors:active){.fa-c input{appearance:auto}.fa-p input,.fa-x button,.fa-m{border:1px solid}}
+.des{font-weight:400;font-size:13px;color:var(--muted)}.search li small{color:var(--muted)}
+.shot img[src*="steamstatic"],.pp-shot img[src*="steamstatic"]{width:92%;height:auto;inset:auto;border-radius:12px;mix-blend-mode:normal}.pp-shot:has(img[src*="steamstatic"]){display:grid;place-items:center}

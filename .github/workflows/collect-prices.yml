@@ -37,8 +37,18 @@ jobs:
       - name: Vanden Borre (pages de rayon)
         if: ${{ !inputs.offres_seules && !inputs.repasse && steps.fait.outputs.oui != '1' }}
         continue-on-error: true
-        timeout-minutes: 45
+        timeout-minutes: 60
         run: node scripts/listes.mjs
+      - name: Jeux Steam
+        if: ${{ !inputs.offres_seules && !inputs.repasse && steps.fait.outputs.oui != '1' }}
+        continue-on-error: true
+        timeout-minutes: 20
+        run: node scripts/steam.mjs
+      - name: Rayons animaux
+        if: ${{ !inputs.offres_seules && !inputs.repasse && steps.fait.outputs.oui != '1' }}
+        continue-on-error: true
+        timeout-minutes: 35
+        run: node scripts/animaux.mjs
       - name: Prix des autres marchands
         if: ${{ !inputs.repasse && steps.fait.outputs.oui != '1' }}
         continue-on-error: true

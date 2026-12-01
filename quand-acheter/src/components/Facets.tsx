@@ -7,6 +7,7 @@ export type F = { tri: string; stock: boolean; baisse: boolean; min: number; max
 export const VIDE: F = { tri: "", stock: false, baisse: false, min: 0, max: 0, marques: [] };
 export const TRI: Opt[] = [{ v: "", l: "Pertinence" }, { v: "prix", l: "Prix croissant" }, { v: "cher", l: "Prix décroissant" }, { v: "baisse", l: "Plus fortes baisses" }];
 const key = (b: string) => b.toLowerCase(), nb = (x: number) => x.toLocaleString("fr-BE");
+const mod = (i: Item) => i.g ?? i.slug; // on compte les modèles, pas leurs versions
 export const actifs = (f: F) => Number(f.stock) + Number(f.baisse) + Number(f.min > 0 || f.max > 0) + f.marques.length;
 // Garde un produit ; « sauf » ignore un filtre, pour compter ce qu'il donnerait.
 export const garde = (f: F, i: Item, sauf = "") => (sauf === "stock" || !f.stock || i.stock) && (sauf === "baisse" || !f.baisse || i.d <= -30) && (sauf === "prix" || ((!f.min || i.p >= f.min) && (!f.max || i.p <= f.max))) && (sauf === "marque" || !f.marques.length || f.marques.includes(key(i.b)));
@@ -21,8 +22,8 @@ function paliers(l: Item[]): [number, number][] {
   return c.length ? [0, ...c].map((x, i): [number, number] => [x, c[i] ?? 0]) : [];
 }
 function Corps({ all, f, set }: { all: Item[]; f: F; set: (f: F) => void }) {
-  const [tout, setTout] = useState(false), n = (sauf: string, t: (i: Item) => boolean) => all.reduce((a, i) => a + Number(garde(f, i, sauf) && t(i)), 0);
-  const m = new Map<string, { l: string; n: number }>(); for (const i of all) if (i.b) { const o = m.get(key(i.b)) ?? { l: i.b, n: 0 }; o.n += Number(garde(f, i, "marque")); m.set(key(i.b), o); }
+  const [tout, setTout] = useState(false), n = (sauf: string, t: (i: Item) => boolean) => new Set(all.filter((i) => garde(f, i, sauf) && t(i)).map(mod)).size;
+  const m = new Map<string, { l: string; n: number }>(), vu = new Set<string>(); for (const i of all) if (i.b) { const o = m.get(key(i.b)) ?? { l: i.b, n: 0 }; if (garde(f, i, "marque") && !vu.has(mod(i))) { vu.add(mod(i)); o.n++; } m.set(key(i.b), o); }
   const b = [...m].sort((x, y) => y[1].n - x[1].n || x[1].l.localeCompare(y[1].l, "fr")), vus = tout ? b : b.filter(([id], i) => i < 8 || f.marques.includes(id));
   const ps = paliers(all), v = all.map((i) => i.p), lo = Math.floor(Math.min(...v)), hi = Math.ceil(Math.max(...v));
   const champ = (c: "min" | "max", l: string, ph: number) => <label><span>{l}</span><input type="text" inputMode="numeric" autoComplete="off" value={f[c] || ""} placeholder={nb(ph)} onChange={(e) => set({ ...f, [c]: Number(e.target.value.replace(/\D/g, "").slice(0, 6)) })} /><i aria-hidden="true">€</i></label>;

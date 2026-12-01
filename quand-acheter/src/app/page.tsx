@@ -3,6 +3,7 @@ import Arrows from "@/components/Arrows";
 import { page as share } from "@/lib/share";
 import { Fragment } from "react";
 import ProductCard from "@/components/ProductCard";
+import { chefs, uniques } from "@/lib/variantes";
 import Hero from "@/components/Hero";
 import "./hero.css";
 import Search from "@/components/Search";
@@ -24,8 +25,8 @@ const stem = (n: string) => n.split(" ").slice(0, 3).join(" ").toLowerCase();
 export default function Home() {
   const ps = live().map(withVerdict), stock = ps.filter(inStock), m = new Date().getMonth() + 1;
   const rank = { good: 0, ok: 1, none: 2, wait: 3 };
-  const drops = stock.filter((p) => quote(p).change < 0).sort((a, b) => quote(a).changePct - quote(b).changePct).slice(0, 12);
-  const good = deals.map((x) => x.p).slice(0, 12);
+  const drops = stock.filter((p) => quote(p).change < 0).sort((a, b) => quote(a).changePct - quote(b).changePct);
+  const good = uniques(deals.map((x) => x.p)).slice(0, 12);
   const cats = groups[0].list.toSorted((a, b) => Number(b.bestMonths.includes(m)) - Number(a.bestMonths.includes(m)));
   const of = (slug: string) => byCategory(slug).filter((p) => p.image).map(withVerdict).sort((a, b) => Number(inStock(b)) - Number(inStock(a)) || Number(PACK.test(a.name)) - Number(PACK.test(b.name)) || rank[a.v.tone] - rank[b.v.tone] || b.v.current - a.v.current);
   // Scènes du hero : une par rayon. D'abord les plus fortes baisses connues, puis les produits les plus recherchés.
@@ -43,8 +44,8 @@ export default function Home() {
   const covers = groups[0].list.map((c) => { const all = byCategory(c.slug), here = photo.filter((p) => p.category === c.slug), plain = here.filter((p) => !PACK.test(p.name));
     return { c, n: all.length, min: Math.min(...(here.length ? here : all.map(withVerdict)).map((p) => p.v.current)), f: plain.find((p) => WANTED.test(p.name)) ?? plain[0] ?? here[0] }; });
   const wide = [0, 9, 4].slice(0, (4 - (covers.length % 4)) % 4);
-  const tabs = [...(drops.length > 3 ? [{ id: "baisses", name: "En baisse", items: drops }] : []), ...(good.length > 3 ? [{ id: "plus-bas", name: "Au plus bas", items: good }] : []),
-    ...cats.map((c) => ({ id: c.slug, name: c.name, items: of(c.slug).filter((p, i, all) => all.findIndex((x) => stem(x.name) === stem(p.name)) === i).slice(0, 10) }))].slice(0, 8);
+  const tabs = [...(drops.length > 3 ? [{ id: "baisses", name: "En baisse", items: uniques(drops).slice(0, 12) }] : []), ...(good.length > 3 ? [{ id: "plus-bas", name: "Au plus bas", items: good }] : []),
+    ...cats.map((c) => ({ id: c.slug, name: c.name, modele: true, items: chefs(of(c.slug)).filter((p, i, all) => all.findIndex((x) => stem(x.name) === stem(p.name)) === i).slice(0, 10) }))].slice(0, 8);
   return (<>
     <Hero scenes={scenes}>
       <h1><span className="sr">J’achète ou j’attends ? Prix high-tech en Belgique</span>
@@ -55,7 +56,7 @@ export default function Home() {
     <section className="tabs full" aria-label="Produits par catégorie">
       {tabs.map((t, i) => <input key={t.id} className="sr" type="radio" name="rayon" id={`t-${t.id}`} defaultChecked={i === 0} />)}
       <div className="tab-head"><h2>Les prix du moment</h2><div tabIndex={0} role="group" aria-label="Choisir une catégorie">{tabs.map((t) => <label key={t.id} htmlFor={`t-${t.id}`}>{t.name}</label>)}</div><Arrows of=".panels .row" label="Faire défiler les produits" /></div>
-      <div className="panels">{tabs.map((t) => <div key={t.id} className="row" tabIndex={0} role="group" aria-label={t.name}>{t.items.map((p) => <ProductCard key={p.id} p={p} />)}</div>)}</div>
+      <div className="panels">{tabs.map((t) => <div key={t.id} className="row" tabIndex={0} role="group" aria-label={t.name}>{t.items.map((p) => <ProductCard key={p.id} p={p} modele={"modele" in t} />)}</div>)}</div>
       <p className="all pad"><a className="btn" href="/baisses/">Les {deals.length} vraies baisses</a>{soon && <a className="btn ghost" href={soon.href}>{soon.name}</a>}</p>
     </section>
     {gapTop.length > 3 && <section><h2>Même produit, moins cher ailleurs</h2><Gaps list={gapTop} /><p className="all"><a className="btn" href="/moins-cher/">Les {gaps().length} écarts du jour</a></p></section>}

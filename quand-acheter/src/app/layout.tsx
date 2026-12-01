@@ -16,6 +16,8 @@ import "./icons.css";
 import { SITE_NAME, SITE_URL } from "../../config/site.mjs";
 import { inStock, live, navCategories, withVerdict } from "@/lib/data";
 import { quote } from "@/lib/market";
+import { AUTRE, LANGUE } from "@/lib/langue";
+import { OUVERT } from "../../config/langues.mjs";
 
 const body = Hanken_Grotesk({ subsets: ["latin"], variable: "--body" });
 
@@ -35,11 +37,15 @@ function bandeau(): Q[] {
   const vus = new Map<string, number>();
   return cotes = live().filter(inStock).map(withVerdict).map(quote).sort((a, b) => Math.abs(b.changePct) - Math.abs(a.changePct)).filter((q) => { const n = vus.get(q.category) ?? 0; vus.set(q.category, n + 1); return q.change !== 0 || n < 2; }).slice(0, 16);
 }
+// Navigateur réglé en néerlandais (ou en français, sur l'autre site) : même page dans sa langue, une fois. Un choix fait à la main est retenu sur l'appareil.
+// Les moteurs de recherche et les navigateurs dans une autre langue ne sont jamais redirigés.
+const SUIVRE = `(function(){try{var d=document,s=localStorage,u=new URL(location.href),k="langue";if(u.searchParams.has(k)){s.setItem(k,"1");u.searchParams.delete(k);history.replaceState(null,"",u.pathname+u.search+u.hash)}function go(){var a=d.querySelector('link[rel="alternate"][hreflang="${LANGUE === "fr" ? "nl" : "fr"}-BE"]');return a&&a.href}if(!s.getItem(k)){var l=(navigator.languages||[navigator.language]).map(function(x){return x.slice(0,2).toLowerCase()}).filter(function(x){return x==="fr"||x==="nl"})[0];if(l==="${LANGUE === "fr" ? "nl" : "fr"}"&&!/bot|crawl|spider|lighthouse/i.test(navigator.userAgent)){var h=go();if(h){location.replace(h+location.hash);return}}}addEventListener("DOMContentLoaded",function(){var h=go();d.querySelectorAll("a[data-langue]").forEach(function(a){if(h)a.href=h+"?langue=1"})})}catch(e){}})()`;
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const quotes = bandeau();
   return (
     <html lang="fr-BE" suppressHydrationWarning className={body.variable}>
       <body>
+        {OUVERT && <script dangerouslySetInnerHTML={{ __html: SUIVRE }} />}
         <link rel="preconnect" href="https://image.coolblue.nl" />
         <link rel="alternate" type="application/rss+xml" title="Baisses de prix vérifiées" href="/baisses.xml" />
         <script dangerouslySetInnerHTML={{ __html: 'document.documentElement.dataset.scrolled=scrollY>60?"1":"0"' }} />
@@ -52,7 +58,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <nav aria-label="Catégories principales"><Burger />{navCategories.slice(0, 4).map((c) => <a key={c.slug} href={`/meilleur-moment-pour-acheter/${c.slug}/`}>{c.name}</a>)}</nav>
           <button type="button" className="hd-b hd-m" popoverTarget="menu" aria-haspopup="dialog" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16" /></svg></button>
           <a href="/" aria-label={`${SITE_NAME}, accueil`} className="brand"><Logo /></a>
-          <nav aria-label="Outils" className="tools"><a href="/baisses/">Baisses</a><a href="/moins-cher/">Moins cher</a><a href="/comparer/" className="t-x">Comparer</a><a href="/quand-acheter/">Quand acheter</a><a href="/guides/">Guides</a></nav>
+          <nav aria-label="Outils" className="tools"><a href="/baisses/">Baisses</a><a href="/moins-cher/">Moins cher</a><a href="/comparer/" className="t-x">Comparer</a><a href="/quand-acheter/">Quand acheter</a><a href="/guides/">Guides</a>{OUVERT && <a className="lg" data-langue="" href={`${AUTRE}/?langue=1`} hrefLang={LANGUE === "fr" ? "nl" : "fr"} aria-label="Lire ce site en néerlandais">NL</a>}</nav>
           <button type="button" className="hd-b hd-s" popoverTarget="raccourcis" aria-haspopup="dialog" aria-label="Rechercher"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.5 15.5 21 21" /></svg></button>
         </header>
         <main id="contenu" tabIndex={-1}>{children}</main>
@@ -61,7 +67,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <div><p className="foot-title">Acheter au bon moment</p><a className="btn" href="/produits/">Tous les produits</a></div>
             <nav aria-label="Catégories, pied de page"><p>Catégories</p>{navCategories.slice(0, 14).map((c) => <a key={c.slug} href={`/meilleur-moment-pour-acheter/${c.slug}/`}>{c.name}</a>)}<a href="/produits/">Tous les rayons</a></nav>
             <nav aria-label="Guides, pied de page"><p>Guides</p><a href="/quand-acheter/">Quand acheter</a><a href="/calendrier/">Calendrier des achats</a><a href="/guides/">Tous les guides</a>{FEATURED.slice(0, 4).map((g) => <a key={g.slug} href={`/guides/${g.slug}/`}>{g.short}</a>)}</nav>
-            <nav aria-label="Informations"><p>Infos</p><a href="/baisses/">Baisses du jour</a><a href="/moins-cher/">Moins cher ailleurs</a><a href="/comparer/">Comparer</a><a href="/idees-cadeaux/">Idées cadeaux</a><a href="/cyber-monday/">Cyber Monday</a><a href="/soldes/">Soldes</a><a href="/marque/">Marques</a><a href="/ajouter/">Faire suivre un produit</a><a href="/barometre/">Baromètre</a><a href="/produits/">Tous les produits</a><a href="/contact/">Contact</a><a href="/confidentialite/">Confidentialité</a><a href="/robot/">Robot</a><a href="https://www.google.com/preferences/source?q=quandacheter.com" target="_blank" rel="noopener">Nous ajouter à vos sources Google</a><a href="/mentions-legales/">Mentions légales</a></nav>
+            <nav aria-label="Informations"><p>Infos</p>{OUVERT && <a data-langue="" href={`${AUTRE}/?langue=1`} hrefLang={LANGUE === "fr" ? "nl" : "fr"} lang={LANGUE === "fr" ? "nl" : "fr"}>Nederlands</a>}<a href="/baisses/">Baisses du jour</a><a href="/moins-cher/">Moins cher ailleurs</a><a href="/comparer/">Comparer</a><a href="/idees-cadeaux/">Idées cadeaux</a><a href="/cyber-monday/">Cyber Monday</a><a href="/soldes/">Soldes</a><a href="/marque/">Marques</a><a href="/ajouter/">Faire suivre un produit</a><a href="/barometre/">Baromètre</a><a href="/produits/">Tous les produits</a><a href="/contact/">Contact</a><a href="/confidentialite/">Confidentialité</a><a href="/robot/">Robot</a><a href="https://www.google.com/preferences/source?q=quandacheter.com" target="_blank" rel="noopener">Nous ajouter à vos sources Google</a><a href="/mentions-legales/">Mentions légales</a></nav>
           </div>
           <Wordmark className="foot-mark" />
         </footer>

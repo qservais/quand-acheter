@@ -24,6 +24,11 @@ jobs:
       - name: Construire
         run: npm run construire
         env: { SITE_URL: "https://quandacheter.com", NODE_OPTIONS: "--max-old-space-size=6144" }
+      - name: Construire wanneerkopen.com
+        id: nl
+        continue-on-error: true
+        run: npm run construire:nl
+        env: { NODE_OPTIONS: "--max-old-space-size=6144" }
       - name: Déposer les pages
         run: |
           N=$(find out -type f | wc -l); echo "$N fichiers, $(du -sh out | cut -f1)"
@@ -33,7 +38,14 @@ jobs:
           S=$(sha256sum "/tmp/$F" | cut -d' ' -f1)
           gh release view site -R "$R" >/dev/null 2>&1 || gh release create site -R "$R" --prerelease --title "Pages du site" --notes "Pages construites automatiquement, reprises par Cloudflare Pages."
           for i in 1 2 3; do gh release upload site "/tmp/$F" -R "$R" --clobber && break; [ $i = 3 ] && exit 1; sleep 15; done
-          echo "{\"fichier\":\"$F\",\"sha256\":\"$S\"}" > publication.json
+          # Site néerlandais : s'il n'a pas pu être construit, l'ancien reste en ligne.
+          NL=$(node -p 'JSON.stringify(JSON.parse(require("fs").readFileSync("publication.json","utf8")).nl ?? null)')
+          if [ "${{ steps.nl.outcome }}" = "success" ] && [ -f .nl/out/index.html ] && [ "$(find .nl/out -type f | wc -l)" -gt 3000 ]; then
+            G="site-nl-${{ github.run_id }}.tar.gz"; echo "nl : $(find .nl/out -type f | wc -l) fichiers"
+            tar --sort=name --mtime=@0 --owner=0 --group=0 -czf "/tmp/$G" -C .nl/out .
+            for i in 1 2 3; do gh release upload site "/tmp/$G" -R "$R" --clobber && NL="{\"fichier\":\"$G\",\"sha256\":\"$(sha256sum "/tmp/$G" | cut -d' ' -f1)\"}" && break; sleep 15; done
+          fi
+          echo "{\"fichier\":\"$F\",\"sha256\":\"$S\",\"nl\":$NL}" > publication.json
       - name: Prévenir Cloudflare
         run: |
           git config user.name "quandacheter-bot"
@@ -42,4 +54,4 @@ jobs:
           for i in 1 2 3 4; do git pull --rebase --autostash && git push && exit 0; sleep 10; done; exit 1
       - name: Garder les trois derniers dépôts
         continue-on-error: true
-        run: gh release view site -R "$R" --json assets --jq '.assets|sort_by(.createdAt)|reverse|.[3:][].name' | while read -r n; do gh release delete-asset site "$n" -R "$R" -y; done
+        run: gh release view site -R "$R" --json assets --jq '(.assets|map(select(.name|startswith("site-nl-")))|sort_by(.createdAt)|reverse|.[3:][].name),(.assets|map(select(.name|startswith("site-nl-")|not))|sort_by(.createdAt)|reverse|.[3:][].name)' | while read -r n; do gh release delete-asset site "$n" -R "$R" -y; done

@@ -1,0 +1,32 @@
+// Deux sites, un seul catalogue de prix : quandacheter.com (français) et wanneerkopen.com (néerlandais).
+import { nomNl } from "./noms-nl.mjs";
+import { FAMILLES, GUIDES, RAYONS, SEGMENTS } from "./adresses-nl.mjs";
+export const SITE_FR = "https://quandacheter.com", SITE_NL = "https://wanneerkopen.com";
+// Les liens entre les deux sites ne s'affichent qu'une fois le second en ligne.
+export const OUVERT = false;
+// Magasins qui vendent en néerlandais. Zooplus (zooplus.nl) et Mr Bricolage n'ont pas de boutique belge néerlandophone.
+export const MARCHANDS_NL = new Set(["coolblue", "vandenborre", "maxizoo", "steam"]);
+const slugify = (t) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/&/g, " ").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 80);
+// Maxi Zoo : seulement les fiches dont le nom néerlandais est connu.
+export const enNeerlandais = (p, db) => MARCHANDS_NL.has(p.merchant) && (p.merchant !== "maxizoo" || !!db?.p?.[p.id]);
+// db : data/nl.json { p: { id: [nom publié ou null, chemin] } }
+export const nomDe = (p, db) => db?.p?.[p.id]?.[0] || nomNl(p.name, p.merchant);
+export const slugDe = (p, db) => { const fin = p.slug.match(/-(\d{4,})$/)?.[0] ?? "", n = slugify(nomDe(p, db)); return nomDe(p, db) === p.name ? p.slug : n.endsWith(fin) ? n : n + fin; };
+export function urlDe(p, db) {
+  const c = db?.p?.[p.id]?.[1];
+  if (p.merchant === "coolblue") return p.url.replace("/fr/produit/", "/nl/product/");
+  if (p.merchant === "vandenborre" && c) return `https://www.vandenborre.be/${c}`;
+  if (p.merchant === "maxizoo" && c) return `https://www.maxizoo.be/${c}`;
+  if (p.merchant === "steam") return `${p.url}?l=dutch`;
+  return p.url;
+}
+export const offreNl = (u) => u.replace(/^https:\/\/fr\.alternate\.be\//, "https://www.alternate.be/");
+const inv = (o) => Object.fromEntries(Object.entries(o).map(([a, b]) => [b, a])), F = { vers: SEGMENTS, r: RAYONS, g: GUIDES, f: FAMILLES }, N = { vers: inv(SEGMENTS), r: inv(RAYONS), g: inv(GUIDES), f: inv(FAMILLES) };
+const SEULES = new Set(["produits", "baisses", "barometre", "quand-acheter", "moins-cher", "soldes", "idees-cadeaux", "comparer", "marque", "guides", "calendrier", "ajouter", "confidentialite", "mentions-legales", "cyber-monday", "contact", "robot"]);
+// Même page dans l'autre langue, ou null si elle n'existe pas. rayonOk(slug français), fiche(slug) -> slug de l'autre langue ou null.
+export function autrePage(chemin, versNl, { rayonOk, fiche }) {
+  if (chemin === "/") return "/"; const [a, b, c] = chemin.split("/").filter(Boolean), T = versNl ? F : N, fr = versNl ? a : (N.vers[a] ?? a), x = versNl ? (SEGMENTS[a] ?? a) : fr; if (c) return null;
+  if (!b) return SEULES.has(fr) ? `/${x}/` : null;
+  const s = fr === "meilleur-moment-pour-acheter" ? (rayonOk(versNl ? b : N.r[b] ?? b) ? T.r[b] ?? b : null) : fr === "quand-acheter" ? T.f[b] ?? b : fr === "guides" ? T.g[b] ?? b : fr === "produit" ? fiche(b) : null;
+  return s ? `/${x}/${s}/` : null;
+}

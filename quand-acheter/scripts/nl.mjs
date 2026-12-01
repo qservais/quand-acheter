@@ -1,0 +1,79 @@
+// Fabrique le site néerlandais (wanneerkopen.com) dans .nl/ : même code, textes et adresses remplacés par nl/textes.json.
+// Une seule source : le site français. Un texte ajouté en français et pas encore traduit est signalé (et bloque avec STRICT=1).
+import fs from "node:fs";
+import path from "node:path";
+import ts from "typescript";
+import { SEGMENTS, RAYONS as CATS, GUIDES, FAMILLES, MORCEAUX } from "../config/adresses-nl.mjs";
+const RAYONS = { ...CATS, ...GUIDES, ...FAMILLES };
+const RACINE = path.resolve(path.dirname(new URL(import.meta.url).pathname), ".."), DEST = path.join(RACINE, ".nl");
+const TEXTES = JSON.parse(fs.readFileSync(path.join(RACINE, "nl/textes.json"), "utf8"));
+const { PATCHS, FICHIERS } = await import("../nl/patchs.mjs");
+const SEG = new RegExp(`(?<=(?:^|[^\\\\a-z@.])\\\\?/)(${Object.keys(SEGMENTS).sort((a, b) => b.length - a.length).join("|")})(?=\\\\?/|\\.xml|[?#"\`]|$)`, "g");
+const adresse = (t) => { if (Object.hasOwn(RAYONS, t)) return RAYONS[t]; if (/\s/.test(t) && !t.includes("/")) return t; let x = t.replace(SEG, (s) => SEGMENTS[s]); if (!/\s/.test(x)) for (const [a, b] of MORCEAUX) x = x.replaceAll(a, b); return x; };
+const regex = (t) => t.replace(/\bGo\|To\|GB\|TB\b/g, "Go|To|GB|TB").replace(/\bGo\|To\b(?!\|GB)/g, "Go|To|GB|TB").replace(/\bgo\|to\b/g, "go|to|gb|tb").replace(/\bpouces\?/g, "(?:pouces?|inch)").replace(/\bpouces\b(?!\|)/g, "(?:pouces|inch)").replace(SEG, (s) => SEGMENTS[s]);
+const manque = new Map(), vus = new Set();
+const lettres = (t) => /[A-Za-zÀ-ÿ]{2}|à|^\d+ j$/.test(t.replace(/\{\d+\}/g, ""));
+// Un texte montré au visiteur : phrase, mot accentué ou mot à majuscule initiale. Le reste (classes, clés, codes) n'est pas traduit.
+const code = /^(use client|\(function.*|[A-Z][a-zA-Z]+List|Content-Type|.*charset=.*|\(.*(?:width|motion).*|[.#][\w-].*|M?\d*[MmLlHhVvCcSsZz0-9 .,-]+)$/;
+const visible = (t) => /^\d+ j$/.test(t) || lettres(t) && !code.test(t) && !/^https?:\/\//.test(t) && !/^[a-z0-9:_/.?=&#-]+$/.test(t) && (/[À-ÿ’]/.test(t) || /\s\S/.test(t.trim()) || /^\s*[A-ZÀ-Ý][a-zà-ÿ]/.test(t) || /^ /.test(t));
+function chercher(f, k, force) { const t = TEXTES[`${f}::${k}`] ?? TEXTES[k]; if (t !== undefined) { vus.add(k); return t; } if (force || visible(k)) { if (!manque.has(k)) manque.set(k, f); } return undefined; }
+const jsxNet = (t) => { const l = t.split(/\r\n|\n|\r/); if (l.length === 1) return t; return l.map((x, i) => { let y = x.replace(/\t/g, " "); if (i > 0) y = y.replace(/^ +/, ""); if (i < l.length - 1) y = y.replace(/ +$/, ""); return y; }).filter(Boolean).join(" "); };
+function transformer(f, src) {
+  for (const [fi, a, b] of PATCHS) if (fi === f) { if (!src.includes(a)) throw new Error(`nl/patchs.mjs : « ${a.slice(0, 80)} » introuvable dans ${f}`); src = src.replaceAll(a, b); }
+  const sf = ts.createSourceFile(f, src, ts.ScriptTarget.Latest, true, f.endsWith("x") ? ts.ScriptKind.TSX : f.endsWith(".ts") ? ts.ScriptKind.TS : ts.ScriptKind.JS), F = ts.factory;
+  const res = ts.transform(sf, [(ctx) => {
+    // « {1~en} » : l'expression 1, où la marque du pluriel "s" devient "en".
+    const plur = (e, x) => { const g = (n) => ts.isStringLiteral(n) && n.text === "s" ? F.createStringLiteral(x) : ts.visitEachChild(n, g, ctx); return g(e); };
+    const morceaux = (t) => t.split(/(\{\d+(?:~[^}]*)?\})/).filter((x) => x !== "").map((x) => { const m = x.match(/^\{(\d+)(?:~([^}]*))?\}$/); return m ? { i: Number(m[1]), x: m[2] } : { t: x }; });
+    const v = (n) => {
+      if (ts.isImportDeclaration(n) || ts.isLiteralTypeNode(n) && !estAxe(n)) return n;
+      if (ts.isJsxElement(n) || ts.isJsxFragment(n)) {
+        const ch = n.children, brut = []; let k = "", a = false;
+        for (const c of ch) { if (ts.isJsxText(c)) { const t = jsxNet(c.text); if (lettres(t)) a = true; k += t; } else if (ts.isJsxExpression(c) && !c.expression) continue; else if (ts.isJsxExpression(c) && ts.isStringLiteral(c.expression) && !/^\s*$/.test(c.expression.text)) { k += c.expression.text; a ||= lettres(c.expression.text); } else if (ts.isJsxExpression(c) && ts.isStringLiteral(c.expression)) k += c.expression.text; else { k += `{${brut.length}}`; brut.push(c); } }
+        if (a) { const t = chercher(f, k, true); if (t !== undefined) {
+          const kids = morceaux(t).map((m) => m.t !== undefined ? F.createJsxExpression(undefined, F.createStringLiteral(decode(m.t))) : (() => { const c = ts.visitNode(brut[m.i], v); return m.x !== undefined ? plur(c, m.x) : c; })());
+          if (ts.isJsxFragment(n)) return F.updateJsxFragment(n, n.openingFragment, kids, n.closingFragment);
+          return F.updateJsxElement(n, ts.visitNode(n.openingElement, v), kids, n.closingElement); } }
+      }
+      if (ts.isTemplateExpression(n)) {
+        const k = n.head.text + n.templateSpans.map((s, i) => `{${i}}${s.literal.text}`).join(""), t = chercher(f, k);
+        if (t !== undefined) { const m = morceaux(t); let head = "", spans = [], cur = null; for (const x of m) { if (x.t !== undefined) { if (cur) cur.t += x.t; else head += x.t; } else { let e = ts.visitNode(n.templateSpans[x.i].expression, v); if (x.x !== undefined) e = plur(e, x.x); cur = { e, t: "" }; spans.push(cur); } }
+          if (!spans.length) return F.createNoSubstitutionTemplateLiteral(head); return F.createTemplateExpression(F.createTemplateHead(head), spans.map((s, i) => F.createTemplateSpan(s.e, i === spans.length - 1 ? F.createTemplateTail(s.t) : F.createTemplateMiddle(s.t)))); }
+        return F.createTemplateExpression(F.createTemplateHead(adresse(n.head.text)), n.templateSpans.map((s, i) => F.createTemplateSpan(ts.visitNode(s.expression, v), (i === n.templateSpans.length - 1 ? F.createTemplateTail : F.createTemplateMiddle)(adresse(s.literal.text)))));
+      }
+      if (ts.isStringLiteral(n) || ts.isNoSubstitutionTemplateLiteral(n)) {
+        const p = n.parent, attr = p && ts.isJsxAttribute(p) ? p.name.getText() : "";
+        if (/^(className|id|type|rel|name|role|d|viewBox|fill|stroke|method|target|as)$/.test(attr)) return n;
+        const t = chercher(f, n.text); const x = t ?? adresse(n.text); if (x === n.text) return n;
+        return attr ? F.createStringLiteral(x) : ts.isNoSubstitutionTemplateLiteral(n) ? F.createNoSubstitutionTemplateLiteral(x) : F.createStringLiteral(x);
+      }
+      if (ts.isRegularExpressionLiteral(n)) { const x = regex(n.text); return x === n.text ? n : F.createRegularExpressionLiteral(x); }
+      if (ts.isPropertyAssignment(n) && ts.isIdentifier(n.name) && Object.hasOwn(RAYONS, n.name.text) && RAYONS[n.name.text] !== n.name.text) return F.createPropertyAssignment(F.createStringLiteral(RAYONS[n.name.text]), ts.visitNode(n.initializer, v));
+      return ts.visitEachChild(n, v, ctx);
+    };
+    return (s) => ts.visitNode(s, v);
+  }]);
+  return ts.createPrinter({ newLine: ts.NewLineKind.LineFeed }).printFile(res.transformed[0]);
+}
+const decode = (t) => t.replace(/&nbsp;/g, " ").replace(/&amp;/g, "&");
+// Types littéraux « Taille » | « Écran » : traduits avec le reste pour que le code reste cohérent.
+const estAxe = (n) => ts.isStringLiteral(n.literal) && (Object.hasOwn(TEXTES, n.literal.text));
+const IGNORES = new Set(["node_modules", ".next", "out", ".nl", "data", "nl", "extension"]);
+fs.rmSync(path.join(DEST, "src"), { recursive: true, force: true }); fs.rmSync(path.join(DEST, "config"), { recursive: true, force: true }); fs.rmSync(path.join(DEST, "functions"), { recursive: true, force: true }); fs.mkdirSync(DEST, { recursive: true });
+const LANGUE = /^(src\/|config\/(categories|families|icons|site|merchants|sellers)\.mjs$)/;
+const copier = (d) => { for (const e of fs.readdirSync(path.join(RACINE, d), { withFileTypes: true })) {
+  const r = path.posix.join(d, e.name); if (!d && (IGNORES.has(e.name) || /\.(png|tsbuildinfo)$/.test(e.name) || !/^(src|config|public|functions|scripts|package\.json|tsconfig\.json|next\.config\.ts|next-env\.d\.ts)$/.test(e.name))) continue;
+  if (e.isDirectory()) { copier(r); continue; }
+  let cible = r; if (r.startsWith("src/app/")) cible = r.split("/").map((s) => { const x = s.replace(/\.xml$/, ""); return Object.hasOwn(SEGMENTS, x) ? s.replace(x, SEGMENTS[x]) : s; }).join("/");
+  const de = path.join(RACINE, r), a = path.join(DEST, cible); fs.mkdirSync(path.dirname(a), { recursive: true });
+  if (LANGUE.test(r) && /\.(tsx?|mjs)$/.test(r) && !r.endsWith(".d.ts")) fs.writeFileSync(a, transformer(r, fs.readFileSync(de, "utf8")));
+  else if (r === "public/_headers") fs.writeFileSync(a, fs.readFileSync(de, "utf8").replace(SEG, (s) => SEGMENTS[s]));
+  else fs.copyFileSync(de, a);
+} };
+copier("");
+for (const [f, c] of FICHIERS) { const a = path.join(DEST, f); fs.mkdirSync(path.dirname(a), { recursive: true }); fs.writeFileSync(a, c); }
+if (!fs.existsSync(path.join(DEST, "data"))) fs.symlinkSync(path.join("..", "data"), path.join(DEST, "data"));
+const oublies = [...manque].filter(([k]) => visible(k) || true);
+if (process.env.CLES) fs.writeFileSync(process.env.CLES, JSON.stringify(oublies, null, 1));
+console.log(`[nl] ${vus.size} textes traduits, ${oublies.length} manquants`); if (oublies.length) console.log(oublies.slice(0, 15).map(([k, f]) => `  ${f} : ${k.slice(0, 100)}`).join("\n"));
+if (process.env.STRICT && oublies.length) process.exit(1);

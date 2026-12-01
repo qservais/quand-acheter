@@ -126,13 +126,54 @@ async function reconcile(m, t, rejected) {
   Object.assign(t, next);
   if (moved || out) console.log(`[${m.id}] reclassés : ${moved}, retirés : ${out}`);
 }
+// Note le prix lu. Un écart de plus de 40 % doit être revu à un autre passage (deux heures au moins) avant d'être retenu.
+// Le jour n'a qu'un point : un nouveau passage remplace le prix du matin par le prix actuel.
+export function noter(out, p, now = new Date()) {
+  const day = now.toISOString().slice(0, 10), at = now.toISOString().slice(0, 16) + "Z", last = out.history.filter((h) => !h.a).at(-1);
+  if (last && Math.abs(p.price - last.p) / last.p > 0.4) {
+    const vu = out.doubt && Math.abs(out.doubt - p.price) / p.price < 0.1 && now - Date.parse(out.doubtAt ?? `${out.doubtDay}T00:00Z`) > 2 * 36e5;
+    if (!vu) { const meme = out.doubt && Math.abs(out.doubt - p.price) / p.price < 0.1; out.doubt = p.price; if (!meme) { out.doubtDay = day; out.doubtAt = at; } out.lastSeen = day; if (p.price > last.p) out.seenAt = at; return false; }
+  }
+  for (const k of ["doubt", "doubtDay", "doubtAt", "miss", "missDay"]) delete out[k];
+  const pt = { d: day, p: p.price, s: p.inStock ? 1 : 0 };
+  if (last?.d === day) out.history[out.history.indexOf(last)] = pt; else out.history.push(pt);
+  out.lastSeen = day; out.seenAt = at; return true;
+}
+
+// Second passage dans la journée : les fiches Coolblue, en commençant par celles dont le prix peut remonter (sous leur plus haut) ou vient de bouger.
+async function repasser() {
+  const m = MERCHANTS.find((x) => x.id === "coolblue"), allowed = await robots(m.origin), L = [];
+  if (!allowed) { process.exitCode = 2; return; }
+  for (const f of await fs.readdir(path.join(DATA, "products"))) {
+    const r = f.startsWith("coolblue-") && await readJson(path.join(DATA, "products", f), null); if (!r?.history?.length || r.miss) continue;
+    const h = r.history.filter((x) => !x.a).slice(-5), l = h.at(-1); if (!l || (Date.now() - Date.parse(r.lastSeen)) / 864e5 > 3) continue;
+    const bouge = new Set(h.map((x) => x.p)).size > 1, sous = l.p < Math.max(...r.history.map((x) => x.p)) * 0.97;
+    L.push([(r.doubt ? 4 : 0) + (sous ? 2 : 0) + (bouge ? 1 : 0), r, f]);
+  }
+  L.sort((a, b) => b[0] - a[0]);
+  let lus = 0, changes = 0, rates = 0;
+  for (const [, r, f] of L) {
+    if ((Date.now() - started) / 60000 > MAX_MINUTES || (rates >= 15 && rates > lus)) break;
+    if (!allowed(r.url)) continue;
+    const html = await get(r.url); await sleep(DELAY);
+    const p = html && html !== GONE && extractProduct(html); if (!p) { rates++; continue; }
+    lus++; const av = JSON.stringify([r.history.at(-1)?.p, r.history.at(-1)?.s, r.doubt]);
+    noter(r, p);
+    if (JSON.stringify([r.history.at(-1)?.p, r.history.at(-1)?.s, r.doubt]) !== av) { changes++; console.log(`[change] ${r.name} : ${JSON.parse(av)[0]} -> ${p.price}`); }
+    await fs.writeFile(path.join(DATA, "products", f), JSON.stringify(r));
+  }
+  const mf = path.join(DATA, "meta.json"), meta = await readJson(mf, {});
+  await fs.writeFile(mf, JSON.stringify({ ...meta, repasse: new Date().toISOString() }, null, 1));
+  if (rates > lus) process.exitCode = 2;
+  console.log(`Second passage : ${lus} fiches relues sur ${L.length}, ${changes} changements, ${rates} échecs.`);
+}
 export const idOf = (m, url) => m.requestOnly ? parseLink(url).id ?? `${m.id}-${slugify(url)}` : `${m.id}-${(url.match(/\/(\d{4,})\b/) || [, slugify(url)])[1]}`;
 
 async function main() {
   await fs.mkdir(path.join(DATA, "products"), { recursive: true });
   const tracked = await readJson(path.join(DATA, "tracked.json"), {});
   const rejected = new Set(await readJson(path.join(DATA, "rejected.json"), [])); // { merchantId: { cat: [urls] } }
-  const state = (await readJson(path.join(DATA, "meta.json"), {})).discovered ?? {};
+  const avant = await readJson(path.join(DATA, "meta.json"), {}), state = avant.discovered ?? {};
   let updated = 0, failed = 0, gone = 0, doneToday = false;
 
   for (const m of MERCHANTS.filter((m) => !m.disabled && !m.listOnly)) {
@@ -176,23 +217,20 @@ async function main() {
         const realCat = rec?.asked ? rec.category : categorize(p.name + " " + url, p.price);
         if (!realCat) { rejected.add(url); t[cat] = t[cat].filter((u) => u !== url); await fs.rm(file, { force: true }); continue; } // accessoire : on arrête de suivre
         const out = rec || { id, slug: `${slugify(p.name)}-${id.split("-").pop()}`, merchant: m.id, url, category: cat, firstSeen: today, history: [] };
-        Object.assign(out, { name: p.name, brand: p.brand, image: p.image, gtin: p.gtin || out.gtin || null, mpn: p.mpn, category: realCat, lastSeen: today });
-        // Prix douteux : un écart de plus de 40 % doit être confirmé au relevé suivant.
-        const prev = out.history.filter((h) => !h.a).at(-1)?.p;
-        if (prev && Math.abs(p.price - prev) / prev > 0.4 && !(out.doubt && out.doubtDay !== today && Math.abs(out.doubt - p.price) / p.price < 0.1)) { out.doubt = p.price; out.doubtDay = today; await fs.writeFile(file, JSON.stringify(out)); console.log(`[doute] ${p.name} : ${prev} -> ${p.price}`); continue; }
-        delete out.doubt; delete out.doubtDay; delete out.miss; delete out.missDay;
-        out.history.push({ d: today, p: p.price, s: p.inStock ? 1 : 0 });
+        Object.assign(out, { name: p.name, brand: p.brand, image: p.image, gtin: p.gtin || out.gtin || null, mpn: p.mpn, category: realCat });
+        const neuf = noter(out, p);
         await fs.writeFile(file, JSON.stringify(out));
+        if (!neuf) { console.log(`[doute] ${p.name} : ${out.history.filter((h) => !h.a).at(-1)?.p} -> ${p.price}`); continue; }
         updated++;
       }
     }
   }
   await fs.writeFile(path.join(DATA, "tracked.json"), JSON.stringify(tracked, null, 1));
   await fs.writeFile(path.join(DATA, "rejected.json"), JSON.stringify([...rejected]));
-  await fs.writeFile(path.join(DATA, "meta.json"), JSON.stringify({ lastRun: updated ? new Date().toISOString() : (await readJson(path.join(DATA, "meta.json"), {})).lastRun, updated, failed, gone, discovered: state }, null, 1));
+  await fs.writeFile(path.join(DATA, "meta.json"), JSON.stringify({ ...avant, lastRun: updated ? new Date().toISOString() : avant.lastRun, updated, failed, gone, discovered: state }, null, 1));
   // Échec massif : les prix lus sont gardés, mais le relevé passe en rouge et GitHub prévient par e-mail.
   if (failed + updated > 20 && failed > updated) process.exitCode = 2;
   if (!updated && Object.keys(tracked).length && !doneToday) process.exitCode = 2;
   console.log(`Terminé : ${updated} prix relevés, ${failed} échecs.`);
 }
-if (process.argv[1] && path.resolve(process.argv[1]) === new URL(import.meta.url).pathname) main().catch((e) => { console.error(e); process.exit(1); });
+if (process.argv[1] && path.resolve(process.argv[1]) === new URL(import.meta.url).pathname) (process.env.REPASSE === "1" ? repasser : main)().catch((e) => { console.error(e); process.exit(1); });

@@ -7,6 +7,7 @@ on:
     inputs:
       decouverte: { description: "Relire tout le catalogue", type: boolean, default: false }
       offres_seules: { description: "Seulement les autres magasins", type: boolean, default: false }
+      repasse: { description: "Second passage Coolblue", type: boolean, default: false }
 permissions: { contents: write, actions: write }
 concurrency: { group: collect, cancel-in-progress: false }
 jobs:
@@ -24,31 +25,37 @@ jobs:
           J=$(node -p "try{JSON.parse(require('fs').readFileSync('data/meta.json')).lastRun.slice(0,10)}catch{''}")
           if [ "${{ github.event_name }}" = "schedule" ] && [ "$J" = "$(date -u +%F)" ]; then echo "oui=1" >> $GITHUB_OUTPUT; echo "Relevé du jour déjà fait."; fi
       - name: Demandes des visiteurs
-        if: ${{ !inputs.offres_seules && steps.fait.outputs.oui != '1' }}
+        if: ${{ !inputs.offres_seules && !inputs.repasse && steps.fait.outputs.oui != '1' }}
         continue-on-error: true
         timeout-minutes: 8
         run: node scripts/demandes.mjs
       - id: releve
-        if: ${{ !inputs.offres_seules && steps.fait.outputs.oui != '1' }}
+        if: ${{ !inputs.offres_seules && !inputs.repasse && steps.fait.outputs.oui != '1' }}
         continue-on-error: true
         run: node scripts/collect.mjs
         env: { DISCOVER: "${{ inputs.decouverte && '1' || '' }}", PER_CATEGORY: "60", MAX_MINUTES: "105" }
       - name: Vanden Borre (pages de rayon)
-        if: ${{ !inputs.offres_seules && steps.fait.outputs.oui != '1' }}
+        if: ${{ !inputs.offres_seules && !inputs.repasse && steps.fait.outputs.oui != '1' }}
         continue-on-error: true
         timeout-minutes: 45
         run: node scripts/listes.mjs
       - name: Prix des autres marchands
-        if: ${{ steps.fait.outputs.oui != '1' }}
+        if: ${{ !inputs.repasse && steps.fait.outputs.oui != '1' }}
         continue-on-error: true
         timeout-minutes: 50
         run: node scripts/offers.mjs
         env: { DISCOVER: "${{ inputs.decouverte && '1' || '' }}", OFFER_MINUTES: "35" }
       - name: Historique bol
-        if: ${{ !inputs.offres_seules && steps.fait.outputs.oui != '1' }}
+        if: ${{ !inputs.offres_seules && !inputs.repasse && steps.fait.outputs.oui != '1' }}
         continue-on-error: true
         timeout-minutes: 40
         run: node scripts/bolhist.mjs
+      - name: Second passage Coolblue
+        if: ${{ inputs.repasse }}
+        continue-on-error: true
+        timeout-minutes: 60
+        run: node scripts/collect.mjs
+        env: { REPASSE: "1", MAX_MINUTES: "45" }
       - name: Photographie du baromètre
         if: ${{ steps.fait.outputs.oui != '1' }}
         continue-on-error: true

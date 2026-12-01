@@ -4,7 +4,7 @@ import path from "node:path";
 import { LISTES, ORIGINE } from "../config/listes.mjs";
 import { CATEGORIES } from "../config/categories.mjs";
 import { rules } from "./offers.mjs";
-import { slugify } from "./collect.mjs";
+import { noter, slugify } from "./collect.mjs";
 import { same, toks } from "./match.mjs";
 const DATA = path.join(path.resolve(path.dirname(new URL(import.meta.url).pathname), ".."), "data"), DIR = path.join(DATA, "products");
 const UA = "QuandAcheterBot/1.0 (+https://quandacheter.com/robot; suivi d'historique de prix)", today = new Date().toISOString().slice(0, 10), started = Date.now();
@@ -61,10 +61,9 @@ async function main() {
         const nid = `vandenborre-${x.gtin}`, nf = path.join(DIR, `${nid}.json`), rec = await json(nf, null);
         const out = rec ?? { id: nid, slug: `${slugify(x.name)}-${x.gtin.slice(-7)}`, merchant: "vandenborre", url: x.url, category: cat, firstSeen: today, history: [] };
         if (out.history.at(-1)?.d === today) continue;
-        Object.assign(out, { name: x.name, brand: x.brand, image: x.image, gtin: x.gtin, url: x.url, lastSeen: today });
-        const prev = out.history.at(-1)?.p; // même prudence que la collecte : un écart de plus de 40 % attend confirmation
-        if (prev && Math.abs(x.price - prev) / prev > 0.4 && !(out.doubt && out.doubtDay !== today && Math.abs(out.doubt - x.price) / x.price < 0.1)) { out.doubt = x.price; out.doubtDay = today; await fs.writeFile(nf, JSON.stringify(out)); continue; }
-        delete out.doubt; delete out.doubtDay; out.history.push({ d: today, p: x.price, s: x.stock ? 1 : 0 }); await fs.writeFile(nf, JSON.stringify(out)); file.set(nid, `${nid}.json`); byGtin.set(x.gtin, nid); suivis++; if (!rec) neufs++;
+        Object.assign(out, { name: x.name, brand: x.brand, image: x.image, gtin: x.gtin, url: x.url });
+        const neuf = noter(out, { price: x.price, inStock: x.stock }); await fs.writeFile(nf, JSON.stringify(out)); if (!neuf) continue;
+        file.set(nid, `${nid}.json`); byGtin.set(x.gtin, nid); suivis++; if (!rec) neufs++;
       }
       if (!fresh.length || seen.size >= total || list.length < 20) break;
     }

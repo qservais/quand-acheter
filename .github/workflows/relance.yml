@@ -29,7 +29,15 @@ jobs:
           FINI=$(gh api "repos/$R/contents/quand-acheter/data/archives.json" -H 'Accept: application/vnd.github.raw' 2>/dev/null | jq -r '.fini // ""' || true)
           AR=$(gh run list -R "$R" -w archives.yml -L 5 --json status --jq '[.[]|select(.status!="completed")]|length' 2>/dev/null || echo 1)
           if [ "$AR" = "0" ] && { [ -z "$FINI" ] || [ "$FINI" \< "$(date -u -d '30 days ago' +%F)" ]; }; then gh workflow run archives.yml -R "$R" --ref main || true; fi
-          if [ "$JOUR" = "$(date -u +%F)" ]; then echo "Déjà fait."; exit 0; fi
+          if [ "$JOUR" = "$(date -u +%F)" ]; then
+            # Les prix bougent dans la journée : nouveau passage si le dernier date de plus de 3 h 30.
+            DER=$(gh api "repos/$R/contents/quand-acheter/data/meta.json" -H 'Accept: application/vnd.github.raw' | jq -r '[.lastRun, .repasse // ""] | max' || true)
+            AGE=$(( ($(date -u +%s) - $(date -u -d "${DER:-now}" +%s)) / 60 ))
+            OCC=$(gh run list -R "$R" -w collect-prices.yml -L 10 --json status --jq '[.[]|select(.status!="completed")]|length' || echo 1)
+            DEJA=$(gh run list -R "$R" -w collect-prices.yml -L 10 --json createdAt --jq "[.[]|select(.createdAt > \"$(date -u -d '3 hours ago' +%FT%TZ)\")]|length" || echo 1)
+            if [ "$H" -ge 9 ] && [ "$H" -le 19 ] && [ "$AGE" -gt 210 ] && [ "$OCC" = "0" ] && [ "$DEJA" = "0" ]; then gh workflow run collect-prices.yml -R "$R" --ref main -f repasse=true; else echo "Déjà fait, il y a $AGE min."; fi
+            exit 0
+          fi
           if [ "$H" -lt 4 ] || [ "$H" -gt 21 ]; then echo "Trop tôt ou trop tard."; exit 0; fi
           EN=$(gh run list -R "$R" -w collect-prices.yml -L 10 --json status --jq '[.[]|select(.status!="completed")]|length')
           if [ "$EN" != "0" ]; then echo "Relevé en cours."; exit 0; fi

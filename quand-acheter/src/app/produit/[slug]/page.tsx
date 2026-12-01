@@ -46,6 +46,8 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const own = p.history.filter((h) => !h.a), month = new Date().getMonth() + 1, latest = own.at(-1) ?? p.history.at(-1)!;
   const all = p.history.map((h) => h.p), lo = Math.min(...all), hi = Math.max(...all), first = p.history[0];
   const date = (d: string) => new Date(d).toLocaleDateString("fr-BE", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+  // Heure belge du relevé : les prix changent dans la journée.
+  const heure = (at?: string) => at ? ` à ${new Date(at).toLocaleTimeString("fr-BE", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Brussels" }).replace(/^0/, "").replace(":", " h ")}` : "";
   const dm = (d: string) => new Date(d).toLocaleDateString("fr-BE", { day: "numeric", month: "short", timeZone: "UTC" });
   const at = (x: number) => p.history.findLast((h) => h.p === x && h.s) ?? p.history.findLast((h) => h.p === x)!, low = at(lo), high = at(hi);
   const list = offers(p), top = list[0], inS = list.filter((o) => o.stock), gapTo = inS.length > 1 ? Math.round((inS.at(-1)!.price - inS[0].price) * 100) / 100 : 0, old = previous(p);
@@ -63,7 +65,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const href = buyUrl(p), months = c.bestMonths.map((x) => MONTHS[x - 1]).join(", ");
   const sentence = v.label === "Suivi récent" ? `${v.reason.replace(/\.$/, "")}. ${c.bestMonths.includes(month) ? `${MONTHS[month - 1][0].toUpperCase() + MONTHS[month - 1].slice(1)} est souvent un bon mois.` : `Bons mois : ${months}.`}` : v.reason.split(/(?<=\.) /)[0];
   const mpn = (p as { mpn?: string | null }).mpn, ref = mpn ?? p.gtin ?? `${m.name} ${p.id.replace(`${p.merchant}-`, "")}`;
-  const facts = [["Marque", p.brand], ["Référence", ref], ["Catégorie", c.name], ["Disponibilité", latest.s && !stale(p) ? "En stock" : "Indisponible"], ["Dernier relevé", date(p.lastSeen)]].filter((f) => f[1]);
+  const facts = [["Marque", p.brand], ["Référence", ref], ["Catégorie", c.name], ["Disponibilité", latest.s && !stale(p) ? "En stock" : "Indisponible"], ["Dernier relevé", `${date(p.lastSeen)}${heure(p.seenAt)}`]].filter((f) => f[1]);
   const ld = [
     { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Accueil", item: `${SITE_URL}/` }, { "@type": "ListItem", position: 2, name: c.name, item: `${SITE_URL}/meilleur-moment-pour-acheter/${c.slug}/` }, { "@type": "ListItem", position: 3, name: p.name }] },
     ...(stale(p) ? [] : [{ "@context": "https://schema.org", "@type": "Product", name: p.name, image: p.image ? large(p.image) : undefined, gtin13: p.gtin || undefined, mpn: mpn || undefined, category: c.name, url: `${SITE_URL}/produit/${p.slug}/`, description: `${p.name} : ${inS.length ? `${eur(inS[0].price)} chez ${inS[0].name}.` : "indisponible."}${inS[0]?.own ? ` ${sentence}` : ""} Plus bas prix connu : ${eur(lo)}.`,
@@ -88,7 +90,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
           <div className="bar"><i style={{ left: `clamp(9px, ${Math.min(100, Math.max(0, ((v.current - lo) / (hi - lo)) * 100))}%, calc(100% - 9px))` }} /></div>
           <span>Plus bas <b>{eur(lo)}</b><small>{date(low.d)}</small></span><span>Plus haut <b>{eur(high.p)}</b><small>{date(high.d)}</small></span></div>}
         <section aria-labelledby="ou"><h2 id="ou">Où l’acheter</h2>
-          <ul className="po" aria-label="Offres">{list.map((o, i) => <li key={o.id} className={i === 0 && o.stock ? "top" : undefined}><a href={o.url} rel={`${o.own && o.id === "coolblue" ? "sponsored " : ""}nofollow noopener`} target="_blank"><span><b>{o.name}{i === 0 && o.stock && list.length > 1 && <em>{list.some((x) => x.store && x.price < o.price) ? "Le moins cher en stock" : "Le moins cher"}</em>}</b><small>{o.stock ? "En stock" : o.store ? "Stock selon le magasin" : "Indisponible"}, {dm(o.date)}</small></span><strong>{stale(p) && o.own ? "n. c." : eur(o.price)}</strong><i aria-hidden="true">↗</i></a></li>)}</ul>
+          <ul className="po" aria-label="Offres">{list.map((o, i) => <li key={o.id} className={i === 0 && o.stock ? "top" : undefined}><a href={o.url} rel={`${o.own && o.id === "coolblue" ? "sponsored " : ""}nofollow noopener`} target="_blank"><span><b>{o.name}{i === 0 && o.stock && list.length > 1 && <em>{list.some((x) => x.store && x.price < o.price) ? "Le moins cher en stock" : "Le moins cher"}</em>}</b><small>{o.stock ? "En stock" : o.store ? "Stock selon le magasin" : "Indisponible"}, {dm(o.date)}{heure(o.at)}</small></span><strong>{stale(p) && o.own ? "n. c." : eur(o.price)}</strong><i aria-hidden="true">↗</i></a></li>)}</ul>
           {gapTo > 0 && <p className="po-gap">{eur(gapTo)} d’écart entre le moins cher et le plus cher.</p>}
           <Follow slug={p.slug} price={top.stock ? top.price : v.current} />
           {v.tone !== "good" && (fam || navCategories.some((x) => x.slug === c.slug)) && <Remind id={fam ? fam.slug : `rayon-${c.slug}`} months={fam ? fam.months : c.bestMonths} />}

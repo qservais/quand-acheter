@@ -12,6 +12,9 @@ const MAX = Number(process.env.LIST_MINUTES || 80), PAGES = 8, sleep = (ms) => n
 const json = async (f, d) => { try { return JSON.parse(await fs.readFile(f, "utf8")); } catch { return d; } };
 // « HX7400/06 » n'est pas « HX7400/01 ».
 const kit = (t) => t.match(/\b[A-Z]{2,}\d{3,}[/-](\d{2})\b/i)?.[1] ?? "";
+// Certaines pages de rayon mélangent deux types : le type lu dans l’adresse de la fiche décide.
+const PAR_ADRESSE = { "machine-a-laver-sechante": "lave-linge-sechants", "micro-ondes-encastrable": "micro-ondes", "micro-onde": "micro-ondes" };
+export const rayonDe = (url, cat) => PAR_ADRESSE[url.split("/fr/")[1]?.split("/")[0]] ?? cat;
 let refus = 0;
 async function page(u) {
   for (let i = 0; i < 2; i++) {
@@ -60,9 +63,9 @@ async function main() {
         }
         if (!cree || x.price < (min[cat] ?? 0) || !x.image) continue;
         const nid = `vandenborre-${x.gtin}`, nf = path.join(DIR, `${nid}.json`), rec = await json(nf, null);
-        const out = rec ?? { id: nid, slug: `${slugify(x.name)}-${x.gtin.slice(-7)}`, merchant: "vandenborre", url: x.url, category: cat, firstSeen: today, history: [] };
+        const out = rec ?? { id: nid, slug: `${slugify(x.name)}-${x.gtin.slice(-7)}`, merchant: "vandenborre", url: x.url, category: rayonDe(x.url, cat), firstSeen: today, history: [] };
         if (out.history.at(-1)?.d === today) continue;
-        Object.assign(out, { name: x.name, brand: x.brand, image: x.image, gtin: x.gtin, url: x.url });
+        Object.assign(out, { name: x.name, brand: x.brand, image: x.image, gtin: x.gtin, url: x.url, category: rayonDe(x.url, out.category) });
         const neuf = noter(out, { price: x.price, inStock: x.stock }); await fs.writeFile(nf, JSON.stringify(out)); if (!neuf) continue;
         file.set(nid, `${nid}.json`); byGtin.set(x.gtin, nid); suivis++; if (!rec) neufs++;
       }

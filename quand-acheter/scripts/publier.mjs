@@ -1,0 +1,26 @@
+// Construction. Chez Cloudflare (CF_PAGES), on récupère les pages déjà construites par GitHub Actions, vérifiées par leur empreinte ;
+// si elles manquent, on construit tout sur place comme avant.
+import fs from "node:fs";
+import { createHash } from "node:crypto";
+import { execSync } from "node:child_process";
+const run = (c) => execSync(c, { stdio: "inherit" });
+async function recuperer() {
+  if (!process.env.CF_PAGES || !fs.existsSync("publication.json")) return false;
+  const { fichier, sha256 } = JSON.parse(fs.readFileSync("publication.json", "utf8"));
+  if (!/^site-\d+\.tar\.gz$/.test(fichier ?? "") || !/^[0-9a-f]{64}$/.test(sha256 ?? "")) return false;
+  for (let i = 0; i < 4; i++) {
+    try {
+      const r = await fetch(`https://github.com/qservais/quand-acheter/releases/download/site/${fichier}`, { signal: AbortSignal.timeout(240000) });
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      const h = createHash("sha256"), f = fs.createWriteStream("/tmp/site.tar.gz");
+      for await (const b of r.body) { h.update(b); if (!f.write(b)) await new Promise((k) => f.once("drain", k)); }
+      await new Promise((k) => f.end(k));
+      if (h.digest("hex") !== sha256) throw new Error("empreinte différente");
+      fs.rmSync("out", { recursive: true, force: true }); fs.mkdirSync("out"); run("tar -xzf /tmp/site.tar.gz -C out");
+      if (!fs.existsSync("out/index.html")) throw new Error("index absent");
+      console.log(`Pages construites par GitHub : ${fichier}`); return true;
+    } catch (e) { console.log("Récupération :", String(e)); await new Promise((k) => setTimeout(k, 8000)); }
+  }
+  return false;
+}
+if (!(await recuperer())) run("npm run construire");

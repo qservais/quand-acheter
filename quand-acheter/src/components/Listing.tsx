@@ -19,8 +19,9 @@ export default function Listing({ h1, crumb, items, faq, links, what, children, 
     <h1 className="qa-h1">{nb(h1)}</h1>
     {f.here.length > 0 && <Facts items={[{ l: "En stock", v: <>{f.here.length} {what}</> }, { l: "Prix", v: f.min === f.max ? rond(f.min!) : <>{rond(f.min!)} à {rond(f.max!)}</> }, ...(f.low.length ? [{ l: "Au plus bas prix connu", v: f.low.length }] : []), ...(day ? [{ l: "Prix du", v: <time dateTime={day}>{date(day)}</time> }] : [])]} />}
     {children}
+    <div className="rayon-w">
     {items.length > 12 && <Sort id="rayon" brands={[...new Set(items.slice(0, max).map((p) => p.brand ?? "").filter(Boolean))].sort((a, b) => a.localeCompare(b, "fr"))} />}
-    <div id="rayon" className="products edge full">{items.slice(0, max).map((p, i) => <ProductCard key={p.id} p={p} lead={i < 2} data />)}</div>
+    <div id="rayon" className="products edge full">{items.slice(0, max).map((p, i) => <ProductCard key={p.id} p={p} lead={i < 2} data />)}</div><div id="rayon-plus" /></div>
     {faq.length > 0 && <section className="pp-faq qa-faq"><h2>Questions fréquentes</h2>{faq.map((x, i) => <details key={x.q} className="acc" open={i === 0}><summary>{nb(x.q)}</summary><p>{x.a}</p></details>)}</section>}
     {links.filter((l) => l.list.length).map((l) => <section key={l.title}><h2>{l.title}</h2><div className="chips">{l.list.map((x) => <a key={x.href} href={x.href}>{x.label}</a>)}</div></section>)}
   </>);

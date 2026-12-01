@@ -1,3 +1,4 @@
+import Icon from "@/components/Icon";
 import { page as share } from "@/lib/share";
 import type { Metadata } from "next";
 import { navCategories, MONTHS } from "@/lib/data";
@@ -6,7 +7,7 @@ const EVENTS: Record<number, string[]> = { 1: ["Soldes d’hiver, dès le 3 janv
 export default function Page() {
   const now = new Date().getMonth();
   return (<>
-    <h1>Quel mois acheter quoi ?</h1>
+    <h1 className="h-ic"><Icon id="calendrier" className="ic-xl" /><span>Quel mois acheter quoi ?</span></h1>
     <ol className="months">{MONTHS.map((m, i) => { const cats = navCategories.filter((c) => c.bestMonths.includes(i + 1)); return (
       <li key={m} className={`${i === now ? "now" : ""}${cats.length ? "" : " quiet"}`}>
         <h2>{m[0].toUpperCase() + m.slice(1)}{i === now && <small>ce mois-ci</small>}</h2>

@@ -1,3 +1,4 @@
+import Icon from "@/components/Icon";
 import { page as share } from "@/lib/share";
 import ProductCard from "@/components/ProductCard";
 import { deals, moves } from "@/lib/deals";
@@ -9,7 +10,7 @@ export default function Page() {
   const day = meta().lastRun?.slice(0, 10) ?? "";
   const card = (x: (typeof deals)[number]) => <div key={x.p.id} className="deal"><ProductCard p={x.p} /><p><b>−{Math.round(x.d.off * 100)} %</b> sous le prix médian connu, {eur(x.d.median)}</p></div>;
   return (<><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson({ "@context": "https://schema.org", "@type": "ItemList", name: "Baisses de prix", itemListElement: deals.slice(0, 30).map((x, i) => ({ "@type": "ListItem", position: i + 1, name: x.p.name, url: `${SITE_URL}/produit/${x.p.slug}/` })) }) }} />
-    <h1>Les vraies baisses du jour</h1>
+    <h1 className="h-ic"><Icon id="baisses" className="ic-xl" /><span>Les vraies baisses du jour</span></h1>
     <p className="lead">{deals.length} produits en stock au plus bas prix connu.</p>
     <p className="stat">Relevé du <time dateTime={day}>{new Date(day).toLocaleDateString("fr-BE", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}</time>.</p>
     {moves.length > 0 && <section><h2>En baisse depuis le dernier relevé</h2><div className="products">{moves.slice(0, 12).map((x) => <ProductCard key={x.p.id} p={x.p} />)}</div></section>}

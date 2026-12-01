@@ -25,7 +25,7 @@ export function periods(c: Category) {
       1: ["Soldes d’hiver", `${cap(duree(sales(yy)[0].from, sales(yy)[0].to))}.`], 2: ["Creux de l’année", "Peu de demande après les fêtes."], 3: ["Nouvelles gammes", "Les modèles de l’année précédente se vident."], 4: ["Printemps", "Avant les soldes d’été, les stocks tournent."], 5: ["Printemps", "Offres des marques avant l’été."], 6: ["Avant l’été", "Les promotions commencent avant les soldes."],
       7: ["Soldes d’été et Prime Day", `Soldes ${duree(sales(yy)[1].from, sales(yy)[1].to)}.`], 8: ["Rentrée", "Offres pour les études et le bureau."], 9: ["Nouveaux modèles", "La génération précédente baisse."], 10: ["Avant novembre", "Les prix commencent à bouger."], 11: ["Black Friday", `Le ${jour(nextBlackFriday())}, et souvent toute la semaine.`], 12: ["Fêtes", "Offres et packs jusqu’à Noël."] };
     const [title, text] = OWN[c.slug]?.[m] ?? gen[m];
-    return { month: `${cap(MONTHS[m - 1])} ${yy}`, title, text: s || m === 11 ? (OWN[c.slug]?.[m] ? `${text} ${m === 11 ? gen[11][1] : ""}`.trim() : text) : text, on };
+    return { month: `${cap(MONTHS[m - 1])} ${yy}`, title, icon: /soldes/i.test(title) ? "soldes" : /black/i.test(title) ? "black-friday" : /f[êe]te|noël/i.test(title) ? "cadeaux" : /nouve|galaxy|iphone/i.test(title) ? "nouveautes" : /rentrée/i.test(title) ? "rentree" : /saison|creux|printemps/i.test(title) ? "saison" : "calendrier", text: s || m === 11 ? (OWN[c.slug]?.[m] ? `${text} ${m === 11 ? gen[11][1] : ""}`.trim() : text) : text, on };
   });
 }
 // Baisses déjà constatées : du plus haut prix connu au prix du jour, un modèle par ligne.

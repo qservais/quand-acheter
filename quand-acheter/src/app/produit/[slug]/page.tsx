@@ -15,6 +15,7 @@ import Share from "@/components/Share";
 import ProductCard from "@/components/ProductCard";
 import { SITE_URL } from "../../../../config/site.mjs";
 import PriceChart from "@/components/PriceChart";
+import Icon from "@/components/Icon";
 import Follow from "@/components/Follow";
 import BolPrice from "@/components/BolPrice";
 import { elsewhere, large, ldJson, set } from "@/lib/market";
@@ -80,7 +81,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         {p.brand && <p className="pp-brand">{p.brand}</p>}
         <h1 className="pp-name"><Name name={p.name} brand={p.brand} /></h1>
         <div className={`pp-call ${v.tone}`}>
-          <span>Notre avis</span><strong>{v.label}</strong><p>{sentence}</p>
+          {(v.tone === "good" || v.tone === "wait") && <Icon id={v.tone === "good" ? "acheter" : "attendre"} />}<span>Notre avis</span><strong>{v.label}</strong><p>{sentence}</p>
           {v.fakePromo && <p><b>Promo à relativiser :</b> le prix a été remonté ces 30 derniers jours avant de baisser. Plus bas sur 90 jours : {eur(v.min90)}.</p>}
         </div>
         {hi > lo && <div className="pp-gauge" role="img" aria-label={`Prix actuel ${eur(v.current)}, entre ${eur(lo)} et ${eur(hi)}`}>

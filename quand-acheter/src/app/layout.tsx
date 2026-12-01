@@ -12,6 +12,7 @@ import "./mobile.css";
 import "./pages.css";
 import "./scroll.css";
 import "./widgets.css";
+import "./icons.css";
 import { SITE_NAME, SITE_URL } from "../../config/site.mjs";
 import { inStock, live, navCategories, withVerdict } from "@/lib/data";
 import { quote } from "@/lib/market";

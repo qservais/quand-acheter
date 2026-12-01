@@ -5,6 +5,8 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=()
 /api/*
   Access-Control-Allow-Origin: *
+/icones.svg
+  Cache-Control: public, max-age=31536000, immutable
 /partage/*
   Content-Type: image/png
   Cache-Control: public, max-age=86400

@@ -1,3 +1,4 @@
+import Icon from "@/components/Icon";
 import Facts from "@/components/Facts";
 import { page as share } from "@/lib/share";
 import { live, inStock, navCategories, deal, meta, eur, rond } from "@/lib/data";
@@ -20,7 +21,7 @@ export default function Page() {
   for (const l of multi) for (const o of l) { const t = tally.get(o.name) ?? { name: o.name, n: 0, win: 0 }; t.n++; if (o.price === l[0].price) t.win++; tally.set(o.name, t); }
   const shops = [...tally.values()].filter((t) => t.n >= 8).map((t) => ({ ...t, pct: Math.round((t.win / t.n) * 100) })).sort((a, b) => b.pct - a.pct);
   return (<><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson({ "@context": "https://schema.org", "@type": "Dataset", name: "Baromètre des prix high-tech en Belgique", description: metadata.description, url: `${SITE_URL}/barometre/`, dateModified: day, inLanguage: "fr-BE", spatialCoverage: "Belgique", isAccessibleForFree: true, creator: { "@type": "Organization", name: SITE_NAME, url: `${SITE_URL}/` }, distribution: { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: `${SITE_URL}/api/products.json` } }) }} />
-    <h1>Baromètre des prix high-tech</h1>
+    <h1 className="h-ic"><Icon id="barometre" className="ic-xl" /><span>Baromètre des prix high-tech</span></h1>
     <p className="lead">{all.low} % des {all.k} produits en stock à l’historique assez long sont au plus bas connu.</p>
     <Facts items={[{ l: "Produits en stock", v: all.n }, { l: "La moitié à moins de", v: rond(all.price) }, { l: "Baisses vérifiées", v: <a href="/baisses/">{deals.length}</a> }, { l: "Prix du", v: <time dateTime={day}>{date}</time> }]} />
     <div className="baro">{rows.filter((x) => x.r.k >= 5).map(({ c, r }) => <a key={c.slug} href={`/meilleur-moment-pour-acheter/${c.slug}/`}><span>{c.name}</span><i aria-hidden="true"><b style={{ width: `${r.low}%` }} /></i><strong>{r.low} %</strong><small>au plus bas connu, sur {r.k} produits. {r.gap ? `Écart médian : +${r.gap} %. ` : ""}Prix médian : {eur(r.price)}.</small></a>)}</div>

@@ -4,3 +4,5 @@ export const cyberMonday = (y: number) => { const n = at(y, 11, 1), th = 1 + ((4
 export const sales = (y: number) => [{ name: "Soldes d’hiver", from: at(y, 1, 3), to: at(y, 1, 31) }, { name: "Soldes d’été", from: at(y, 7, 1), to: at(y, 7, 31) }].map((s) => { const f = s.from.getUTCDay() === 0 ? new Date(+s.from - 864e5) : s.from; return { name: s.name, from: iso(f), to: iso(s.to) }; });
 export const nextSales = (now = new Date()) => { const t = iso(now), y = now.getUTCFullYear(); return [...sales(y), ...sales(y + 1)].find((s) => s.to >= t)!; };
 export const nextCyber = (now = new Date()) => { const t = iso(now), y = now.getUTCFullYear(), c = cyberMonday(y); return c >= t ? c : cyberMonday(y + 1); };
+export const blackFriday = (y: number) => iso(new Date(Date.parse(cyberMonday(y)) - 3 * 864e5));
+export const nextBlackFriday = (now = new Date()) => { const t = iso(now), y = now.getUTCFullYear(), b = blackFriday(y); return b >= t ? b : blackFriday(y + 1); };

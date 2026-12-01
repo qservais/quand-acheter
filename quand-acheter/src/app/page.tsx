@@ -1,3 +1,4 @@
+import Icon from "@/components/Icon";
 import Arrows from "@/components/Arrows";
 import { page as share } from "@/lib/share";
 import { Fragment } from "react";
@@ -63,7 +64,7 @@ export default function Home() {
         <span className="bt"><b>{c.name}</b><small>{n} produits</small></span>
         {f?.image && <img src={f.image} srcSet={set(f.image)} sizes="(max-width:760px) 40vw, 22vw" alt="" width={500} height={500} loading="lazy" decoding="async" />}
         <span className="bp">dès {eur(min)}</span></a>)}</nav>
-      {groups.slice(1).map((g) => <div key={g.name} className="cat-g"><h3>{g.name}</h3><div className="chips">{g.list.map((c) => <a key={c.slug} href={`/meilleur-moment-pour-acheter/${c.slug}/`}>{c.name} <small>{byCategory(c.slug).length}</small></a>)}</div></div>)}</section>
+      {groups.slice(1).map((g) => <div key={g.name} className="cat-g"><h3>{g.name}</h3><div className="chips">{g.list.map((c) => <a key={c.slug} href={`/meilleur-moment-pour-acheter/${c.slug}/`}><Icon id={c.slug} />{c.name} <small>{byCategory(c.slug).length}</small></a>)}</div></div>)}</section>
     <section className="cats"><h2>Quand acheter quoi ?</h2><div className="chips">{families.slice(0, 22).map((x) => <a key={x.slug} href={`/quand-acheter/${x.slug}/`}>{x.name}</a>)}<a href="/quand-acheter/">Tout voir</a></div></section>
     <section className="cats"><h2>Idées cadeaux</h2><div className="chips">{kind("cadeau").map((c) => <a key={c.slug} href={c.path}>{c.short}</a>)}</div></section>
     <section className="cats"><h2>Comparer avant d’acheter</h2><div className="chips">{duels().filter((d) => /iphone|galaxy s|pixel|watch|ipad|macbook|airpods/i.test(d.a.full)).slice(0, 14).map((d) => <a key={d.slug} href={`/comparer/${d.slug}/`}>{d.a.full} ou {d.b.full}</a>)}<a href="/comparer/">Tout comparer</a></div></section>

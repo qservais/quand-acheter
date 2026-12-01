@@ -9,7 +9,9 @@ let db: Record<string, Record<string, Raw>> | null = null;
 const load = (): Record<string, Record<string, Raw>> => db ??= (() => { try { return JSON.parse(fs.readFileSync(path.join(process.cwd(), "data", "offers.json"), "utf8")).offers ?? {}; } catch { return {}; } })();
 const name = (id: string) => (SELLERS as { id: string; name: string }[]).find((s) => s.id === id)?.name ?? merchant(id)?.name ?? id;
 // Offres récentes, en stock d'abord, de la moins chère à la plus chère.
-export function offers(p: Product): Offer[] {
+const memo = new WeakMap<Product, Offer[]>();
+export function offers(p: Product): Offer[] { let l = memo.get(p); if (!l) memo.set(p, l = calculer(p)); return [...l]; }
+function calculer(p: Product): Offer[] {
   const mine: Offer = { id: p.merchant, name: merchant(p.merchant).name, url: buyUrl(p), price: p.history.at(-1)!.p, stock: inStock(p) && !stale(p), date: p.lastSeen, at: p.seenAt, own: true };
   const rest = Object.entries(load()[p.id] ?? {}).filter(([, o]) => Date.now() - Date.parse(o.d) < 8 * 864e5).map(([id, o]): Offer => ({ id, name: name(id), url: o.u, price: o.p, stock: o.s === 1, store: o.s === 2, date: o.d, own: false, pts: [...anciens(`${p.id}|${id}`).map(([d, x]): Pt => [d, x, 1]), ...(o.h?.length ? o.h : [[o.d, o.p] as Pt])].filter((x, i, t) => i === 0 || x[0] > t[i - 1][0]) }));
   return [mine, ...rest].sort((a, b) => Number(b.stock) - Number(a.stock) || Number(!!b.store) - Number(!!a.store) || a.price - b.price || Number(b.own) - Number(a.own));

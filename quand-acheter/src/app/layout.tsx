@@ -27,8 +27,16 @@ export const metadata: Metadata = {
   description: "Historique des prix et verdict « acheter maintenant ou attendre » pour les produits high-tech en Belgique.",
 };
 export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#e8190c" };
+// Bandeau : calculé une fois pour toutes les pages. Les produits qui ont bougé, sinon deux par rayon.
+type Q = ReturnType<typeof quote>;
+let cotes: Q[] | null = null;
+function bandeau(): Q[] {
+  if (cotes) return cotes;
+  const vus = new Map<string, number>();
+  return cotes = live().filter(inStock).map(withVerdict).map(quote).sort((a, b) => Math.abs(b.changePct) - Math.abs(a.changePct)).filter((q) => { const n = vus.get(q.category) ?? 0; vus.set(q.category, n + 1); return q.change !== 0 || n < 2; }).slice(0, 16);
+}
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  const quotes = live().filter(inStock).map(withVerdict).map(quote).sort((a, b) => Math.abs(b.changePct) - Math.abs(a.changePct)).filter((q, i, all) => q.change !== 0 || all.filter((x, j) => j < i && x.category === q.category).length < 2).slice(0, 16);
+  const quotes = bandeau();
   return (
     <html lang="fr-BE" suppressHydrationWarning className={body.variable}>
       <body>

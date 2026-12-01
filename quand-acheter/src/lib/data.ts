@@ -44,20 +44,22 @@ export function allProducts(): Product[] {
 }
 // Plus de prix depuis 10 jours : on n'affiche plus ce prix comme actuel.
 export const stale = (p: Product) => Date.now() - Date.parse(p.lastSeen) > 10 * 864e5;
-export const live = () => allProducts().filter((p) => !stale(p));
+let vifs: Product[] | null = null;
+export const live = () => vifs ??= allProducts().filter((p) => !stale(p));
 export const inStock = (p: Product) => !!p.history.at(-1)?.s;
-const used = () => new Set(live().map((p) => p.category));
+let parRayon: Map<string, Product[]> | null = null, parSlug: Map<string, Product> | null = null;
+const rayon = (slug: string) => (parRayon ??= Map.groupBy(live(), (p) => p.category)).get(slug) ?? [];
 // Seules les catégories qui ont des produits sont affichées.
-export const categories = (CATEGORIES as unknown as Category[]).filter((c) => used().has(c.slug));
+export const categories = (CATEGORIES as unknown as Category[]).filter((c) => rayon(c.slug).length > 0);
 // Rayons assez fournis pour la navigation ; les autres gardent leur page.
-export const navCategories = categories.filter((c) => live().filter((p) => p.category === c.slug).length >= 4);
+export const navCategories = categories.filter((c) => rayon(c.slug).length >= 4);
 // Grandes familles de rayons, pour les menus.
 const MAISON = new Set(["machines-a-cafe", "friteuses-air", "robots-cuisine", "blenders", "aspirateurs-robots", "aspirateurs-balais", "aspirateurs-traineaux", "nettoyeurs-sol", "centrales-vapeur", "climatiseurs", "deshumidificateurs", "purificateurs-air", "bouilloires", "grille-pain", "grills", "sorbetieres", "machines-eau-petillante", "cafetieres", "chauffages", "nettoyeurs-vapeur", "aspirateurs-main", "barbecues"]), ANIMAUX = new Set(["litieres-chat", "bacs-litiere", "fontaines-distributeurs", "arbres-chat"]), SOIN = new Set(["brosses-a-dents", "rasoirs", "seche-cheveux", "epilateurs"]);
 const GROS = new Set(["lave-linge", "seche-linge", "lave-linge-sechants", "lave-vaisselle", "refrigerateurs", "congelateurs", "fours", "micro-ondes", "cuisinieres", "taques", "hottes", "caves-a-vin"]);
 export const groups = ([["High-tech", (c: Category) => !MAISON.has(c.slug) && !GROS.has(c.slug) && !SOIN.has(c.slug) && !ANIMAUX.has(c.slug)], ["Gros électroménager", (c: Category) => GROS.has(c.slug)], ["Maison et cuisine", (c: Category) => MAISON.has(c.slug)], ["Soin et beauté", (c: Category) => SOIN.has(c.slug)], ["Animaux", (c: Category) => ANIMAUX.has(c.slug)]] as [string, (c: Category) => boolean][]).map(([name, f]) => ({ name, list: navCategories.filter(f) })).filter((g) => g.list.length);
 export const category = (slug: string) => (CATEGORIES as unknown as Category[]).find((c) => c.slug === slug);
-export const product = (slug: string) => allProducts().find((p) => p.slug === slug);
-export const byCategory = (slug: string) => live().filter((p) => p.category === slug);
+export const product = (slug: string) => (parSlug ??= new Map(allProducts().toReversed().map((p) => [p.slug, p]))).get(slug);
+export const byCategory = (slug: string) => [...rayon(slug)];
 export function merchant(id: string) { return MERCHANTS.find((m) => m.id === id)!; }
 export const buyUrl = (p: Product) => merchant(p.merchant).affiliate(p.url);
 // Position du prix actuel par rapport aux prix connus, archives comprises : au moins 3 prix antérieurs, sur 2 mois différents.
@@ -76,10 +78,14 @@ function early(p: Product, v: Verdict): Verdict {
   if (v.current >= d.low * 1.1 && d.off <= -0.03) return { ...v, label: "Prix haut", tone: "wait", reason: `${Math.round((v.current / d.low - 1) * 100)} % au-dessus du plus bas connu (${eur(d.low)}).` };
   return v;
 }
-export const withVerdict = (p: Product): Product & { v: Verdict } => ({ ...p, v: stale(p) ? { ...verdict(own(p), category(p.category)), label: "Plus suivi", tone: "none", reason: "Prix plus disponible chez le marchand.", fakePromo: false }
+// Un avis par produit, calculé une seule fois.
+const avis = new WeakMap<Product, Product & { v: Verdict }>();
+export function withVerdict(p: Product): Product & { v: Verdict } { let x = avis.get(p); if (!x) { x = juger(p); avis.set(p, x); avis.set(x, x); } return x; }
+const juger = (p: Product): Product & { v: Verdict } => ({ ...p, v: stale(p) ? { ...verdict(own(p), category(p.category)), label: "Plus suivi", tone: "none", reason: "Prix plus disponible chez le marchand.", fakePromo: false }
   : !inStock(p) ? { ...verdict(own(p), category(p.category)), label: "Indisponible", tone: "none", reason: "Le marchand n’en a plus en stock.", fakePromo: false } : early(p, verdict(own(p), category(p.category))) });
 const own = (p: Product) => { const h = p.history.filter((x) => !x.a); return h.length ? h : p.history; };
-export const meta = (): { lastRun?: string } => { try { return JSON.parse(fs.readFileSync(path.join(process.cwd(), "data", "meta.json"), "utf8")); } catch { return {}; } };
+let m0: { lastRun?: string } | null = null;
+export const meta = (): { lastRun?: string } => m0 ??= (() => { try { return JSON.parse(fs.readFileSync(path.join(process.cwd(), "data", "meta.json"), "utf8")); } catch { return {}; } })();
 export const indexable = (p: Product) => !stale(p) && new Set(p.history.map((h) => h.d)).size >= 3;
 export const eur = (n: number) => n.toLocaleString("fr-BE", { style: "currency", currency: "EUR" });
 // Sans les centimes quand ils sont nuls.

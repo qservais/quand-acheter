@@ -7,7 +7,7 @@ import { verdict, type Verdict } from "./score";
 export type Point = { d: string; p: number; s: number; a?: 1 }; // a: prix archivé
 export type Product = {
   id: string; slug: string; merchant: string; url: string; category: string; name: string;
-  brand: string | null; image: string | null; gtin: string | null; firstSeen: string; lastSeen: string; history: Point[]; doubt?: number; doubtDay?: string;
+  brand: string | null; image: string | null; gtin: string | null; firstSeen: string; lastSeen: string; history: Point[]; seenAt?: string; doubt?: number; doubtDay?: string;
 };
 export type Category = { slug: string; name: string; one: string; bestMonths: number[]; why: string; minPrice: number };
 
@@ -15,7 +15,7 @@ const DIR = path.join(process.cwd(), "data", "products");
 let cache: Product[] | null = null;
 
 // Forte hausse pas encore confirmée : on l'affiche quand même, pour ne jamais annoncer un ancien prix plus bas. Une forte baisse attend la confirmation.
-const pending = (p: Product): Product => { const l = p.history?.at(-1); return l && p.doubt && p.doubtDay && p.doubt > l.p && p.doubt < l.p * 4 && p.doubtDay > l.d ? { ...p, history: [...p.history, { d: p.doubtDay, p: p.doubt, s: l.s }] } : p; };
+const pending = (p: Product): Product => { const l = p.history?.at(-1); return l && p.doubt && p.doubtDay && p.doubt > l.p && p.doubt < l.p * 4 && p.doubtDay >= l.d ? { ...p, history: [...p.history.filter((h) => h.d !== p.doubtDay), { d: p.doubtDay, p: p.doubt, s: l.s }] } : p; };
 // Anciens prix publics retrouvés dans les archives (scripts/archives.mjs), marqués a:1.
 type Ancien = [string, number, number];
 let an: Record<string, Ancien[]> | undefined;

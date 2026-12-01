@@ -42,7 +42,7 @@ function First({ h, merchant }: { h: Point; merchant: string }) {
 }
 
 type Props = { history: Point[]; merchant: string; id: string; shops: Shop[]; bol?: [string, number][] };
-// Prix bol reçu en direct (BolPrice) : la série n'apparaît qu'avec un prix à jour.
+// Prix bol reçu en direct (Offres) : la série n'apparaît qu'avec un prix à jour.
 export default function PriceChart({ bol, ...p }: Props) {
   const [live, setLive] = useState<{ prix: number; nom: string } | null>(null);
   useEffect(() => { const on = (e: Event) => setLive((e as CustomEvent).detail); addEventListener("qa-bol", on); return () => removeEventListener("qa-bol", on); }, []);

@@ -1,6 +1,7 @@
 "use client";
 import { useMemo, useState } from "react";
 import { query, score, search, words } from "@/lib/search";
+import { ouvrir, tel } from "@/lib/ouvrir";
 export type Item = { slug: string; name: string; price: string; cat: string; stock: boolean; img: string; via: string; p: number };
 export type Page = { href: string; label: string; keys: string };
 export type Db = { items: Item[]; pages: Page[] };
@@ -15,14 +16,16 @@ export default function Search({ id = "q" }: { id?: string }) {
   const link = /^(https?:\/\/|www\.)\S+\.\S+/i.test(q.trim()) && q.length < 601;
   const w = query(q), { list, exact } = idx && w.length ? search(q, items, (i) => idx.it.get(i.slug)!, (i) => i.stock ? 3 : 0) : { list: [], exact: true };
   const pg = idx && w.length && exact ? pages.map((p) => ({ p, s: score(w, idx.pg.get(p.href)!, true), n: idx.pg.get(p.href)!.length })).filter((x) => x.s > 0).sort((a, b) => b.s - a.s || a.n - b.n).slice(0, 2).map((x) => x.p) : [];
+  const pop = id === "dq", max = pop ? 14 : 8;
   return (<form className="search" role="search" aria-label={id === "q" ? "Accueil" : "Raccourcis"} action="/produits/">
     <label htmlFor={id}>Quel produit voulez-vous acheter ?</label>
-    <input id={id} name="q" type="search" enterKeyHint="search" autoCorrect="off" spellCheck={false} value={q} onFocus={start} onChange={(e) => { start(); setQ(e.target.value); }} placeholder={id === "q" ? "Quel produit voulez-vous acheter ?" : undefined} autoComplete="off" />
+    <input id={id} name="q" type="search" enterKeyHint="search" autoCorrect="off" spellCheck={false} value={q} onMouseDown={(e) => { if (!pop && tel() && "showPopover" in e.currentTarget) e.preventDefault(); }} onClick={(e) => { if (!pop && tel() && !ouvrir()) e.currentTarget.focus(); }} onFocus={start} onChange={(e) => { start(); setQ(e.target.value); }} placeholder={pop ? "Rechercher un produit" : "Quel produit voulez-vous acheter ?"} autoComplete="off" />
     {link && <ul role="list"><li className="pg"><a href={`/ajouter/?u=${encodeURIComponent(q.trim())}`}><span>Analyser ce lien</span></a></li></ul>}
-    {!link && w.length > 0 && idx && <ul role="list">{pg.map((p) => <li key={p.href} className="pg"><a href={p.href}><span>{p.label}</span></a></li>)}
+    {pop && q && <button type="button" className="s-c" aria-label="Effacer la recherche" onClick={(e) => { setQ(""); (e.currentTarget.form?.elements.namedItem("q") as HTMLInputElement)?.focus(); }}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button>}
+    {!link && w.length > 0 && idx && <ul role="list" onTouchMove={() => { if (pop) (document.activeElement as HTMLElement)?.blur(); }}>{pg.map((p) => <li key={p.href} className="pg"><a href={p.href}><span>{p.label}</span></a></li>)}
       {!exact && list.length > 0 && <li className="empty">Pas de résultat exact. Les plus proches :</li>}
-      {list.slice(0, 8 - pg.length).map((i) => <li key={i.slug}><a href={`/produit/${i.slug}/`}><span>{i.name}</span><b>{i.stock ? i.price : "Indisponible"}</b></a></li>)}
-      {list.length > 8 - pg.length && <li className="pg"><a href={`/produits/?q=${encodeURIComponent(q.trim())}`}><span>Voir les {list.length} résultats</span></a></li>}
+      {list.slice(0, max - pg.length).map((i) => <li key={i.slug}><a href={`/produit/${i.slug}/`}>{pop && <i className="s-i">{i.img && <img src={i.img} alt="" width={48} height={48} loading="lazy" />}</i>}<span>{i.name}</span><b>{i.stock ? i.price : "Indisponible"}</b></a></li>)}
+      {list.length > max - pg.length && <li className="pg"><a href={`/produits/?q=${encodeURIComponent(q.trim())}`}><span>Voir les {list.length} résultats</span></a></li>}
       {!list.length && !pg.length && <li className="empty">Aucun produit suivi ne correspond.</li>}{!list.length && !pg.length && <li className="pg"><a href="/ajouter/"><span>Faire suivre un produit</span></a></li>}</ul>}
   </form>);
 }

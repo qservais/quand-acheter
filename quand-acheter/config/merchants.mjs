@@ -22,6 +22,8 @@ export const MERCHANTS = [
   { id: "alternate", name: "Alternate", country: "BE", origin: "https://fr.alternate.be", requestOnly: true, productUrl: /alternate\.be\/.*html\/product\//, affiliate: (u) => u },
   // Lus par scripts/animaux.mjs et scripts/steam.mjs.
   { id: "zooplus", name: "Zooplus", country: "BE", origin: "https://www.zooplus.be", listOnly: true, productUrl: /zooplus\.be\/shop\/p\//, affiliate: (u) => u },
+  // Zooplus en néerlandais (livre en Belgique) : fiches propres, affichées seulement sur wanneerkopen.com.
+  { id: "zooplusnl", name: "Zooplus", country: "BE", origin: "https://www.zooplus.nl", listOnly: true, productUrl: /zooplus\.nl\/shop\//, affiliate: (u) => u },
   { id: "maxizoo", name: "Maxi Zoo", country: "BE", origin: "https://www.maxizoo.be", listOnly: true, productUrl: /maxizoo\.be\/fr\/p\//, affiliate: (u) => u },
   { id: "mrbricolage", name: "Mr Bricolage", country: "BE", origin: "https://www.mr-bricolage.be", listOnly: true, productUrl: /mr-bricolage\.be\//, affiliate: (u) => u },
   { id: "steam", name: "Steam", country: "BE", origin: "https://store.steampowered.com", listOnly: true, productUrl: /store\.steampowered\.com\/app\//, affiliate: (u) => u },

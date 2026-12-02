@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { CATEGORIES } from "../../config/categories.mjs";
 import { MERCHANTS } from "../../config/merchants.mjs";
+import { SEULS_NL } from "../../config/langues.mjs";
 import { verdict, type Verdict } from "./score";
 
 export type Point = { d: string; p: number; s: number; a?: 1 }; // a: prix archivé
@@ -37,7 +38,7 @@ export function allProducts(): Product[] {
   const files = fs.existsSync(DIR) ? fs.readdirSync(DIR).filter((f) => f.endsWith(".json")) : [];
   cache = files.map((f) => JSON.parse(fs.readFileSync(path.join(DIR, f), "utf8")) as Product)
     .map(avecAnciens)
-    .map((p) => calme(pending({ ...p, name: p.name.replace(/\s+/g, " ") })))
+    .filter((p) => !SEULS_NL.has(p.merchant)).map((p) => calme(pending({ ...p, name: p.name.replace(/\s+/g, " ") })))
     .filter((p) => p.history?.length)
     .sort((a, b) => a.name.localeCompare(b.name, "fr"));
   return cache;

@@ -4,13 +4,15 @@ import { FAMILLES, GUIDES, RAYONS, SEGMENTS } from "./adresses-nl.mjs";
 export const SITE_FR = "https://quandacheter.com", SITE_NL = "https://wanneerkopen.com";
 // Les liens entre les deux sites ne s'affichent qu'une fois le second en ligne.
 export const OUVERT = true;
-// Magasins qui vendent en néerlandais. Zooplus (zooplus.nl) et Mr Bricolage n'ont pas de boutique belge néerlandophone.
-export const MARCHANDS_NL = new Set(["coolblue", "vandenborre", "maxizoo", "steam"]);
+// Magasins qui vendent en néerlandais. Mr Bricolage n'a pas de boutique néerlandophone ; Zooplus a la sienne (zooplus.nl, qui livre en Belgique).
+export const MARCHANDS_NL = new Set(["coolblue", "vandenborre", "maxizoo", "steam", "zooplusnl"]);
+// Fiches relevées seulement pour le site néerlandais (noms déjà en néerlandais).
+export const SEULS_NL = new Set(["zooplusnl"]);
 const slugify = (t) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/&/g, " ").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 80);
 // Maxi Zoo : seulement les fiches dont le nom néerlandais est connu.
 export const enNeerlandais = (p, db) => MARCHANDS_NL.has(p.merchant) && (p.merchant !== "maxizoo" || !!db?.p?.[p.id]);
 // db : data/nl.json { p: { id: [nom publié ou null, chemin] } }
-export const nomDe = (p, db) => db?.p?.[p.id]?.[0] || nomNl(p.name, p.merchant);
+export const nomDe = (p, db) => SEULS_NL.has(p.merchant) ? p.name : db?.p?.[p.id]?.[0] || nomNl(p.name, p.merchant);
 export const slugDe = (p, db) => { const fin = p.slug.match(/-(\d{4,})$/)?.[0] ?? "", n = slugify(nomDe(p, db)); return nomDe(p, db) === p.name ? p.slug : n.endsWith(fin) ? n : n + fin; };
 export function urlDe(p, db) {
   const c = db?.p?.[p.id]?.[1];

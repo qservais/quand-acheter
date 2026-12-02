@@ -1922,4 +1922,8 @@
 "Évolution du prix": "Prijsverloop",
 "écran LG UltraGear": "LG UltraGear-monitors",
 "écran Samsung Odyssey": "Samsung Odyssey-monitors",
-"○ Ancien prix": "○ Oude prijs"}
+"○ Ancien prix": "○ Oude prijs",
+"Meilleur prix": "Beste prijs",
+"Moins cher qu’ailleurs en ce moment. ": "Nu goedkoper dan elders. ",
+"{0} chez {1}, soit {2} % de moins.": "{0} bij {1}, dat is {2} % minder.",
+"{0} % de moins que chez {1} ({2}).": "{0} % minder dan bij {1} ({2})."}

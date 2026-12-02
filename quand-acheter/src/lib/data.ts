@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { CATEGORIES } from "../../config/categories.mjs";
 import { MERCHANTS } from "../../config/merchants.mjs";
+import { SELLERS } from "../../config/sellers.mjs";
 import { SEULS_NL } from "../../config/langues.mjs";
 import { verdict, type Verdict } from "./score";
 
@@ -74,9 +75,27 @@ export function deal(p: Product, min = 3): Deal | null {
 const month = (d: string) => new Date(d).toLocaleDateString("fr-BE", { month: "long", year: "numeric", timeZone: "UTC" });
 // Avant 14 jours de relevés, l'historique archivé suffit parfois à trancher.
 function early(p: Product, v: Verdict): Verdict {
-  const d = v.label === "Suivi récent" ? deal(p) : null; if (!d) return v;
+  const d = v.label === "Suivi récent" ? deal(p) : null; if (!d) return v.label === "Suivi récent" ? compare(p, v) : v;
   if (v.current <= d.low && d.off >= 0.05) return { ...v, label: "Prix bas", tone: "good", reason: `${Math.round(d.off * 100)} % sous le prix médian des ${d.n} prix connus depuis ${month(d.since)}.` };
   if (v.current >= d.low * 1.1 && d.off <= -0.03) return { ...v, label: "Prix haut", tone: "wait", reason: `${Math.round((v.current / d.low - 1) * 100)} % au-dessus du plus bas connu (${eur(d.low)}).` };
+  return compare(p, v);
+}
+// Prix du jour des autres magasins (en ligne, en stock, relevé depuis moins de 3 jours ; bol : son propre prix, pas celui d'un vendeur tiers).
+type Brut = { p: number; s: number; d: string };
+let autres: { o: Record<string, Record<string, Brut>>; b: Record<string, { v?: string; h?: [string, number][] }> } | null = null;
+const lire = (f: string) => { try { return JSON.parse(fs.readFileSync(path.join(process.cwd(), "data", f), "utf8")); } catch { return {}; } };
+const frais = (d?: string) => !!d && Date.now() - Date.parse(d) < 3 * 864e5;
+function moinsCher(p: Product): { price: number; name: string } | null {
+  autres ??= { o: lire("offers.json").offers ?? {}, b: lire("bol.json") };
+  const l = Object.entries(autres.o[p.id] ?? {}).filter(([, o]) => o.s === 1 && o.p > 0 && frais(o.d)).map(([id, o]) => ({ price: o.p, name: (SELLERS as { id: string; name: string }[]).find((s) => s.id === id)?.name ?? MERCHANTS.find((m) => m.id === id)?.name ?? id }));
+  const b = autres.b[p.id], bp = b?.h?.at(-1)?.[1]; if (bp && frais(b?.v)) l.push({ price: bp, name: "Bol" });
+  return l.sort((a, b) => a.price - b.price)[0] ?? null;
+}
+// Moins de 14 jours de relevés : les prix du jour des autres magasins suffisent à situer celui-ci.
+function compare(p: Product, v: Verdict): Verdict {
+  const o = moinsCher(p); if (!o) return v;
+  if (o.price <= v.current * 0.95) return { ...v, label: "Moins cher ailleurs", tone: "ok", reason: `${eur(o.price)} chez ${o.name}, soit ${Math.round((1 - o.price / v.current) * 100)} % de moins.` };
+  if (v.current <= o.price * 0.97) return { ...v, label: "Meilleur prix", tone: "good", reason: `${Math.round((1 - v.current / o.price) * 100)} % de moins que chez ${o.name} (${eur(o.price)}).` };
   return v;
 }
 // Un avis par produit, calculé une seule fois.

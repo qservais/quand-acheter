@@ -37,7 +37,7 @@ export function seen(ps: P[]) {
   return out.sort((a, b) => b.off - a.off).filter((x) => { const k = split(x.p.name).base; return !done.has(k) && !!done.add(k); }).slice(0, 6);
 }
 export function questions(c: Category, ps: P[], day: string) {
-  const here = ps.filter(inStock), pr = here.map((p) => best(p).price).sort((a, b) => a - b), low = here.filter((p) => p.v.tone === "good").length, m = new Date().getMonth() + 1;
+  const here = ps.filter(inStock), pr = here.map((p) => best(p).price).sort((a, b) => a - b), low = here.filter((p) => p.v.tone === "good" && p.v.label !== "Meilleur prix").length, m = new Date().getMonth() + 1;
   const next = [...c.bestMonths].sort((a, b) => ((a - m + 12) % 12) - ((b - m + 12) % 12)).find((x) => x !== m) ?? c.bestMonths[0], fav = c.bestMonths.includes(m), list = c.bestMonths.map((x) => MONTHS[x - 1]), words = list.length > 1 ? `${list.slice(0, -1).join(", ")} et ${list.at(-1)}` : list[0];
   const q = [{ q: `Quel est le meilleur moment pour acheter ${c.one} ?`, a: `En général ${words}. ${c.why}` },
     { q: `Faut-il acheter ${c.one} en ${MONTHS[m - 1]} ?`, a: `${fav ? `Oui, ${MONTHS[m - 1]} est un mois favorable.` : `Si rien ne presse, ${MONTHS[next - 1]} est le prochain mois favorable.`}${low ? ` Aujourd’hui, ${low} modèle${low > 1 ? "s" : ""} en stock sur ${here.length} ${low > 1 ? "sont" : "est"} déjà à un prix bas.` : ""}` }];

@@ -1,7 +1,7 @@
 // Verdict « acheter maintenant ? » calculé uniquement à partir de l'historique réellement relevé.
 type Point = { d: string; p: number; s: number };
 export type Verdict = {
-  label: "Bon moment" | "Prix correct" | "Attendre" | "Suivi récent" | "Prix bas" | "Prix haut" | "Plus suivi" | "Indisponible";
+  label: "Bon moment" | "Prix correct" | "Attendre" | "Suivi récent" | "Prix bas" | "Prix haut" | "Meilleur prix" | "Moins cher ailleurs" | "Plus suivi" | "Indisponible";
   tone: "good" | "ok" | "wait" | "none";
   reason: string; current: number; min30: number; min90: number; minAll: number; max90: number; days: number;
   fakePromo: boolean;

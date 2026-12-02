@@ -28,7 +28,8 @@ async function page(u) {
 export function items(html) {
   for (const m of html.matchAll(/<script[^>]*ld\+json[^>]*>([\s\S]*?)<\/script>/g)) { if (!m[1].includes('"ItemList"')) continue; let d; try { d = JSON.parse(m[1].replace(/,(\s*[}\]])/g, "$1").replace(/[\u0000-\u001f]+/g, " ")); } catch { continue; }
     return { total: Number(d.numberOfItems) || 0, list: (d.itemListElement ?? []).map((x) => x.item).filter((x) => x && /^\d{13}$/.test(x.gtin13 ?? "") && x.offers?.price > 0 && x.offers.priceCurrency === "EUR" && /^https:\/\/www\.vandenborre\.be\/fr\//.test(x.url ?? ""))
-      .map((x) => ({ name: nom(x.name, x.brand), brand: marque(x.brand), gtin: x.gtin13, url: x.url, image: /^https:\/\/image\.vandenborre\.be\//.test(x.image ?? "") ? x.image.replace("/superzoom/", "/300/") : null, price: Number(x.offers.price), stock: /InStock/i.test(x.offers.availability ?? "") })) }; }
+      // « Délai >3 sem. » (BackOrder) et « Disponibilité limitée » se commandent : seul OutOfStock vaut rupture.
+      .map((x) => ({ name: nom(x.name, x.brand), brand: marque(x.brand), gtin: x.gtin13, url: x.url, image: /^https:\/\/image\.vandenborre\.be\//.test(x.image ?? "") ? x.image.replace("/superzoom/", "/300/") : null, price: Number(x.offers.price), stock: !/OutOfStock|SoldOut|Discontinued/i.test(x.offers.availability ?? "OutOfStock") })) }; }
   return { total: 0, list: [] };
 }
 // « BOSCH WGG244Z0FG SERIE 6 » -> « Bosch WGG244Z0FG Série 6 ».

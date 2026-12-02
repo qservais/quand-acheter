@@ -2,21 +2,24 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { noter, slugify } from "./collect.mjs";
+import { SEULS_NL } from "../config/langues.mjs";
 export const DATA = path.join(path.resolve(path.dirname(new URL(import.meta.url).pathname), ".."), "data"), DIR = path.join(DATA, "products");
 export const UA = "QuandAcheterBot/1.0 (+https://quandacheter.com/robot; suivi d'historique de prix)", today = new Date().toISOString().slice(0, 10);
 export const sleep = (ms) => new Promise((r) => setTimeout(r, ms)), json = async (f, d) => { try { return JSON.parse(await fs.readFile(f, "utf8")); } catch { return d; } };
 export async function ouvrir(marchands) {
   const P = new Map(), gtin = new Map(), OF = path.join(DATA, "offers.json"), db = await json(OF, { seen: {}, map: {}, offers: {} }), n = { suivis: 0, neufs: 0, compares: 0 };
-  for (const f of await fs.readdir(DIR)) { const r = await json(path.join(DIR, f)); if (!r) continue; P.set(r.id, r); if (r.gtin) gtin.set(r.gtin, r.id); }
+  // Les fiches réservées au site néerlandais ont leur propre table de codes-barres : jamais fusionnées avec celles du site français.
+  const gtinNl = new Map(), table = (m) => SEULS_NL.has(m) ? gtinNl : gtin;
+  for (const f of await fs.readdir(DIR)) { const r = await json(path.join(DIR, f)); if (!r) continue; P.set(r.id, r); if (r.gtin) table(r.merchant).set(r.gtin, r.id); }
   async function garder(x, merchant, category, neuve = true) {
     if (!x.image || !x.name) return;
-    const autre = x.gtin && gtin.get(x.gtin);
+    const autre = x.gtin && table(merchant).get(x.gtin);
     if (autre && autre !== x.id && P.get(autre)?.merchant !== merchant) { const l = (db.offers[autre] ||= {}), h = l[merchant]?.h ?? []; l[merchant] = { u: x.url, p: x.price, s: x.inStock ? 1 : 0, d: today, h: h.length && h.at(-1)[1] === x.price ? h : [...h, [today, x.price]].slice(-120) }; n.compares++; return; }
     if (autre && autre !== x.id) return; // doublon chez le même marchand
     const rec = P.get(x.id); if (rec?.history.at(-1)?.d === today || (!rec && !neuve)) return;
     const out = rec ?? { id: x.id, slug: `${slugify(x.name)}-${x.id.split("-").slice(1).join("")}`, merchant, url: x.url, category, firstSeen: today, history: [] };
     Object.assign(out, { name: x.name, brand: x.brand, image: x.image, gtin: x.gtin, url: x.url, category });
-    noter(out, x); await fs.writeFile(path.join(DIR, `${x.id}.json`), JSON.stringify(out)); P.set(x.id, out); if (x.gtin) gtin.set(x.gtin, x.id); n.suivis++; if (!rec) n.neufs++;
+    noter(out, x); await fs.writeFile(path.join(DIR, `${x.id}.json`), JSON.stringify(out)); P.set(x.id, out); if (x.gtin) table(merchant).set(x.gtin, x.id); n.suivis++; if (!rec) n.neufs++;
   }
   async function fermer() { for (const l of Object.values(db.offers)) for (const m of marchands) if (l[m] && Date.now() - Date.parse(l[m].d) > 8 * 864e5) delete l[m]; await fs.writeFile(OF, JSON.stringify(db)); }
   return { P, garder, fermer, n };

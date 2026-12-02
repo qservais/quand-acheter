@@ -18,3 +18,17 @@ export const MAXI = [
   { re: /\/fr\/p\/.*(fontaine--(eau|boire)|distributeur-(automatique|de-nourriture|deau|de-croquettes)|smart-distributeur)/i, cat: "fontaines-distributeurs", non: /filtre|rechange|cureuil|boules|rpandre|graines|bols|oiseau|sacs|rongeur|lapin|cage/i, n: 40 },
   { re: /\/fr\/p\/.*arbre--chat/i, cat: "arbres-chat", non: /rechange|coussin|poteau|corde|remplacement/i, n: 40 },
 ];
+// zooplus.nl, pour le site néerlandais. oui : le nom doit correspondre (pages de rayon mêlées d'accessoires).
+const PIECE_NL = /\bmat\b|matten|schep|zakjes|zakken|filter|vervang|reserve|onderde(e|le)l|navul|spray|geur(?!.*vulling)|hoes|borstel|kussen voor|deksel|wieltjes/i;
+export const ZOO_NL = [
+  { chemin: "katten/kattenvoer_droog", cat: "croquettes-chat", n: 5, non: /voerbak|automaat|container|bewaar|adventskalender/i, min: 5 },
+  { chemin: "honden/hondenvoer_droog", cat: "croquettes-chien", n: 5, non: /voerbak|automaat|container|bewaar|adventskalender/i, min: 5 },
+  { chemin: "katten/kattenvoer_blik", cat: "patees-chat", n: 3, non: /voerbak|automaat/i, min: 5 },
+  { chemin: "honden/slaapplaats/hondenmanden", cat: "couchages-animaux", n: 3, oui: /mand|bed|kussen|sofa|matras|ligplaats|bank/i, non: /hoes|vervang|deken|reserve|voor hondenbench/i, min: 15 },
+  { chemin: "honden/benches/alle_benches", cat: "transport-animaux", n: 2, oui: /bench|transport|box|kooi|draagtas|kennel/i, non: /kussen|deken|hoes|mat\b|vervang|zakje|fietslijn|loopplank/i, min: 15 },
+  { chemin: "katten/kattenbakvulling", cat: "litieres-chat", n: 4, non: /schep|\bmat\b|zakken|spray|deodor|kattenbak met|toilet/i, min: 3 },
+  { chemin: "katten/kattenbak_kattenverzorging/alle_kattenbakken", cat: "bacs-litiere", n: 3, oui: /kattenbak|toilet/i, non: PIECE_NL, min: 8 },
+  { chemin: "katten/voerbak/kattendrenkplaats", cat: "fontaines-distributeurs", n: 2, oui: /fontein/i, non: PIECE_NL, min: 12 },
+  { chemin: "katten/voerbak/voerautomaten", cat: "fontaines-distributeurs", n: 2, oui: /automaat|dispenser|feeder/i, non: /vervang|kommen|\bkom\b|filter|batterij|voerbak slow/i, min: 12 },
+  { chemin: "katten/krabpaal_krabmeubels/bekijk_alles", cat: "arbres-chat", n: 3, oui: /krabpaal|krabboom|kattenboom|kattentoren/i, non: /vervang|onderde(e|le)l|touw|sisal|hangmat|plank|karton|speeltje|reserve/i, min: 25 },
+];

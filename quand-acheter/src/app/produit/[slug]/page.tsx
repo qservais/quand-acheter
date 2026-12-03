@@ -32,10 +32,12 @@ const twins = () => tw ??= allProducts().reduce((m, p) => m.set(brief(p.name, 44
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const p = product((await params).slug); if (!p) return {};
   const v = withVerdict(p).v, b = offers(p)[0];
-  const nom = twins().get(brief(p.name, 44))! > 1 ? brief(p.name, 64) : brief(p.name, 44), title = b.stock ? `${nom} : ${rond(b.price)}, historique` : `${nom} : historique des prix`;
+  const nom = twins().get(brief(p.name, 44))! > 1 ? brief(p.name, 64) : brief(p.name, 44), title = b.stock ? `${nom} : ${rond(b.price)}, historique des prix` : `${nom} : historique des prix`;
+  // « Acheter maintenant ou attendre ? » : la question que posent les recherches, et notre verdict.
+  const conseil = !b.stock || v.tone === "none" ? "" : `Acheter maintenant ou attendre ? ${v.tone === "good" ? "Bon moment pour acheter." : v.tone === "wait" ? "Mieux vaut attendre une baisse." : "Prix correct pour le moment."}`;
   return { ...share({
     title,
-    description: `${brief(p.name, 44)} : ${b.stock ? `${rond(b.price)} chez ${b.name}` : "indisponible"}. ${v.label === "Meilleur prix" ? "Moins cher qu’ailleurs en ce moment. " : v.tone === "good" ? "Prix bas en ce moment. " : ""}Plus bas relevé : ${rond(b.stock ? Math.min(v.minAll, b.price) : v.minAll)}. Historique et bons mois pour acheter.`,
+    description: `${brief(p.name, 44)} : ${b.stock ? `${rond(b.price)} chez ${b.name}` : "indisponible"}. ${conseil ? conseil + " " : ""}Plus bas relevé : ${rond(b.stock ? Math.min(v.minAll, b.price) : v.minAll)}. Historique des prix et bons mois pour acheter.`,
     path: `/produit/${p.slug}/`, img: illustre(p) ? `produit-${p.slug}` : `rayon-${p.category}` }),
     title: { absolute: title },
     robots: { index: listed(p), follow: true }, // au moins 3 dates de prix réelles
@@ -57,7 +59,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const vs = model ? duels().filter((d) => d.a === model || d.b === model).slice(0, 6) : [], brand = kind("marque").find((x) => x.items.some((y) => y.id === p.id) || x.h1.toLowerCase() === (p.brand ?? "").toLowerCase()), bud = kind("budget").find((x) => x.cat === p.category && cheap.stock && cheap.price <= x.max!);
   const fam = families.filter((x) => x.cat === p.category && x.match.test(p.name)).at(-1);
   const faq = [
-    { q: `Est-ce le bon moment pour acheter ${p.name} ?`, a: `${v.label}. ${v.reason}` },
+    { q: `Faut-il acheter ${p.name} maintenant ou attendre ?`, a: `${v.label}. ${v.reason}` },
     { q: `Quel est le prix le plus bas de ${p.name} ?`, a: `Le plus bas prix connu chez ${m.name} est ${eur(lo)}, le ${date(low.d)}${low.a ? " (ancien prix)" : ""}.` },
     ...(inS.length > 1 ? [{ q: "Quel magasin en stock est le moins cher ?", a: `${inS[0].name}, à ${eur(inS[0].price)} en stock au ${date(inS[0].date)}${gapTo > 0 ? `, contre ${eur(inS.at(-1)!.price)} chez ${inS.at(-1)!.name}` : ""}.` }] : []),
     { q: `Quand acheter ${fam?.one ?? c.one} ?`, a: `En général : ${c.bestMonths.map((x) => MONTHS[x - 1]).join(", ")}. ${fam?.answer ?? c.why}` },

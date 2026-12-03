@@ -19,7 +19,7 @@ const nb = (t: string) => t.replace(/ ([?!:;])/g, "\u00a0$1");
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const f = get((await params).slug); if (!f) return {};
   const r = rows(f).filter((x) => x.stock), min = r.length ? Math.min(...r.map((x) => x.p.v.current)) : 0;
-  return share({ title: `Quand acheter ${f.one} ? Prix et meilleur moment`, description: `Meilleur moment pour acheter ${f.one} en Belgique : mois favorables, prix du jour${min ? ` dès ${eur(min)}` : ""} et plus bas connus, modèle par modèle.`, path: `/quand-acheter/${f.slug}/`, img: `quand-${f.slug}` });
+  return share({ title: `Quand acheter ${f.one} ? Meilleur moment pour acheter et prix`, description: `Meilleur moment pour acheter ${f.one} en Belgique : mois favorables, prix du jour${min ? ` dès ${eur(min)}` : ""} et plus bas connus, modèle par modèle.`, path: `/quand-acheter/${f.slug}/`, img: `quand-${f.slug}` });
 }
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const f = get((await params).slug); if (!f) notFound();

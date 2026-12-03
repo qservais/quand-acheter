@@ -26,6 +26,8 @@ export const MERCHANTS = [
   { id: "zooplusnl", name: "Zooplus", country: "BE", origin: "https://www.zooplus.nl", listOnly: true, productUrl: /zooplus\.nl\/shop\//, affiliate: (u) => u },
   { id: "maxizoo", name: "Maxi Zoo", country: "BE", origin: "https://www.maxizoo.be", listOnly: true, productUrl: /maxizoo\.be\/fr\/p\//, affiliate: (u) => u },
   { id: "mrbricolage", name: "Mr Bricolage", country: "BE", origin: "https://www.mr-bricolage.be", listOnly: true, productUrl: /mr-bricolage\.be\//, affiliate: (u) => u },
+  // IKEA : lu par scripts/ikea.mjs (fiches de meubles).
+  { id: "ikea", name: "IKEA", country: "BE", origin: "https://www.ikea.com", listOnly: true, productUrl: /ikea\.com\/be\/fr\/p\//, affiliate: (u) => u },
   { id: "steam", name: "Steam", country: "BE", origin: "https://store.steampowered.com", listOnly: true, productUrl: /store\.steampowered\.com\/app\//, affiliate: (u) => u },
   // MediaMarkt renvoie 403 aux robots : désactivé (à remplacer par son flux Awin une fois inscrit).
   {

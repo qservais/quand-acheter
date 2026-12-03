@@ -1926,4 +1926,16 @@
 "Meilleur prix": "Beste prijs",
 "Moins cher qu’ailleurs en ce moment. ": "Nu goedkoper dan elders. ",
 "{0} chez {1}, soit {2} % de moins.": "{0} bij {1}, dat is {2} % minder.",
-"{0} % de moins que chez {1} ({2}).": "{0} % minder dan bij {1} ({2})."}
+"{0} % de moins que chez {1} ({2}).": "{0} % minder dan bij {1} ({2}).",
+"une armoire": "een kledingkast",
+"Armoires et dressings": "Kledingkasten en inloopkasten",
+"un canapé": "een zetel",
+"Canapés": "Zetels",
+"un matelas": "een matras",
+"Matelas": "Matrassen",
+"un lit": "een bed",
+"Lits": "Bedden",
+"un bureau": "een bureau",
+"Bureaux et chaises de bureau": "Bureaus en bureaustoelen",
+"Meubles": "Meubels"
+}

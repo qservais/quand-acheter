@@ -25,10 +25,10 @@ jobs:
           JOUR=$(gh api "repos/$R/contents/quand-acheter/data/meta.json" -H 'Accept: application/vnd.github.raw' | jq -r '.lastRun[:10]' || true)
           H=$((10#$(date -u +%H)))
           echo "Dernier relevé : ${JOUR:-inconnu} ; il est $H h UTC."
-          # Anciens prix : tant que l'import n'est pas fini (ou une fois par mois), un passage à la fois.
+          # Anciens prix : tant que l'import n'est pas fini (puis chaque semaine, pour les nouveaux produits), un passage à la fois.
           FINI=$(gh api "repos/$R/contents/quand-acheter/data/archives.json" -H 'Accept: application/vnd.github.raw' 2>/dev/null | jq -r '.fini // ""' || true)
           AR=$(gh run list -R "$R" -w archives.yml -L 5 --json status --jq '[.[]|select(.status!="completed")]|length' 2>/dev/null || echo 1)
-          if [ "$AR" = "0" ] && { [ -z "$FINI" ] || [ "$FINI" \< "$(date -u -d '30 days ago' +%F)" ]; }; then gh workflow run archives.yml -R "$R" --ref main || true; fi
+          if [ "$AR" = "0" ] && { [ -z "$FINI" ] || [ "$FINI" \< "$(date -u -d '7 days ago' +%F)" ]; }; then gh workflow run archives.yml -R "$R" --ref main || true; fi
           if [ "$JOUR" = "$(date -u +%F)" ]; then
             # Les prix bougent dans la journée : nouveau passage si le dernier date de plus de 3 h 30.
             DER=$(gh api "repos/$R/contents/quand-acheter/data/meta.json" -H 'Accept: application/vnd.github.raw' | jq -r '[.lastRun, .repasse // ""] | max' || true)

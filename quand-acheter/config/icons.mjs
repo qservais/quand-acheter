@@ -134,6 +134,12 @@ export const ICONS = {
   nouveautes: [["M16 10l1.800 4.200L22 16l-4.200 1.800L16 22l-1.800-4.200L10 16l4.200-1.800z"], [["M16 3v3M16 26v3M3 16h3M26 16h3M7 7l2 2M23 23l2 2M25 7l-2 2M9 23l-2 2", "spin", "16px 16px"]]],
   rentree: [["M8 12a8 8 0 0 1 16 0v15.500H8zM12 5V3h8v2M8 20h16"], [["M13 20v3.500h6V20", "up"]]],
   saison: [[drum(5.5, 16)], [["M16 4v3M16 25v3M4 16h3M25 16h3M7.500 7.500l2.100 2.100M22.400 22.400l2.100 2.100M24.500 7.500l-2.100 2.100M9.600 22.400l-2.100 2.100", "spin", "16px 16px"]]],
+  // Meubles
+  "armoires-dressings": [["M7 3h18v24H7zM16 3v24M8 27v2M24 27v2"], [["M13.500 13v4M18.500 13v4", "pop"]]],
+  canapes: [["M7 14v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4M4 23v-7a2 2 0 0 1 4 0v3h16v-3a2 2 0 0 1 4 0v7zM7 23v3M25 23v3"], [["M8 19h16", "draw"]]],
+  matelas: [["M4 12h24v10H4zM4 17h24"], [[dot(9, 14.5), "blink"], [dot(16, 14.5), "blink"], [dot(23, 14.5), "blink"]]],
+  lits: [["M4 8v19M4 20h24v7M4 16h24v4"], [["M7 12h6v4H7z", "pop"]]],
+  bureaux: [["M3 11h26M6 11v16M26 11v16M18 11v8h8"], [["M20 15h4", "draw"]]],
   // Avis
   acheter: [[drum(12.5, 16)], [["M10 16.500l4.200 4.200 8-9", "draw"]]],
   attendre: [[drum(12.5, 16)], [["M16 9v7l4.500 3", "spin", "16px 16px"]]],

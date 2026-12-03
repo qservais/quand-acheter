@@ -230,6 +230,16 @@ export const CATEGORIES = [
     minPrice: 50, bestMonths: [11, 12], why: "Black Friday et fêtes de fin d’année." },
   { slug: "lave-vitres", one: "un lave-vitres", name: "Lave-vitres", match: /(?!)/, liste: true,
     minPrice: 25, bestMonths: [4, 7, 11], why: "Prime Day et Black Friday donnent souvent les plus fortes remises." },
+  { slug: "armoires-dressings", one: "une armoire", name: "Armoires et dressings", match: /(?!)/, liste: true,
+    minPrice: 60, bestMonths: [1, 7], why: "Les soldes de janvier et de juillet sont les meilleurs moments." },
+  { slug: "canapes", one: "un canapé", name: "Canapés", match: /(?!)/, liste: true,
+    minPrice: 150, bestMonths: [1, 7], why: "Les soldes de janvier et de juillet sont les meilleurs moments." },
+  { slug: "matelas", one: "un matelas", name: "Matelas", match: /(?!)/, liste: true,
+    minPrice: 60, bestMonths: [1, 7], why: "Les soldes de janvier et de juillet sont les meilleurs moments." },
+  { slug: "lits", one: "un lit", name: "Lits", match: /(?!)/, liste: true,
+    minPrice: 60, bestMonths: [1, 7], why: "Les soldes de janvier et de juillet sont les meilleurs moments." },
+  { slug: "bureaux", one: "un bureau", name: "Bureaux et chaises de bureau", match: /(?!)/, liste: true,
+    minPrice: 50, bestMonths: [1, 7], why: "Les soldes de janvier et de juillet sont les meilleurs moments." },
 ];
 
 const norm = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-");

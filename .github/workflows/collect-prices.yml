@@ -72,6 +72,12 @@ jobs:
         timeout-minutes: 60
         run: node scripts/bricolage.mjs
         env: { BRICO_MINUTES: "50" }
+      - name: IKEA (meubles)
+        if: ${{ inputs.repasse }}
+        continue-on-error: true
+        timeout-minutes: 50
+        run: node scripts/ikea.mjs
+        env: { IKEA_MINUTES: "40" }
       - name: Noms néerlandais (wanneerkopen.com)
         if: ${{ inputs.repasse }}
         continue-on-error: true

@@ -14,14 +14,15 @@ import { families } from "@/lib/families";
 import { GUIDES } from "@/lib/guides";
 import { periods, questions, seen } from "@/lib/when";
 import { crumbs, date, ldJson, set } from "@/lib/market";
-import { inStock, categories, navCategories, category, byCategory, withVerdict, MONTHS, rond, groups } from "@/lib/data";
+import { inStock, categories, navCategories, category, byCategory, withVerdict, MONTHS, rond, groups, meta } from "@/lib/data";
 
 export const dynamicParams = false;
 export function generateStaticParams() { return categories.map((c) => ({ cat: c.slug })); }
 export async function generateMetadata({ params }: { params: Promise<{ cat: string }> }): Promise<Metadata> {
   const c = category((await params).cat); if (!c) return {};
   return share({ title: `Quand acheter ${c.one} ? Meilleur moment pour acheter en ${new Date().getMonth() === 11 ? new Date().getFullYear() + 1 : new Date().getFullYear()}`,
-    description: `Meilleur moment pour acheter ${c.one} en Belgique : ${c.bestMonths.map((x) => MONTHS[x - 1]).join(", ")}. Prix du jour, baisses déjà vues et prochaines dates.`,
+    description: (() => { const st = byCategory(c.slug).map(withVerdict).filter(inStock), min = st.length ? Math.min(...st.map((p) => p.v.current)) : 0, bas = st.filter((p) => p.v.tone === "good").length, d = meta().lastRun;
+      return `Meilleur moment pour acheter ${c.one} : ${c.bestMonths.map((x) => MONTHS[x - 1]).join(", ").replace(/, ([^,]+)$/, " et $1")}.${min && d ? ` Prix du ${new Date(d).toLocaleDateString("fr-BE", { day: "numeric", month: "short", timeZone: "UTC" })} dès ${rond(min)}${bas ? `, ${bas} modèles au plus bas` : ""}.` : ""} Baisses déjà vues et prochaines dates.`; })(),
     path: `/meilleur-moment-pour-acheter/${c.slug}/`, img: `rayon-${c.slug}` });
 }
 export default async function Page({ params }: { params: Promise<{ cat: string }> }) {

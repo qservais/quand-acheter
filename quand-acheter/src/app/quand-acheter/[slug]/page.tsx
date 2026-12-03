@@ -9,7 +9,8 @@ import Remind from "@/components/Remind";
 import ProductCard from "@/components/ProductCard";
 import { families, rows } from "@/lib/families";
 import { GUIDES } from "@/lib/guides";
-import { category, eur, MONTHS, rond } from "@/lib/data";
+import { category, eur, meta, MONTHS, rond } from "@/lib/data";
+const court = (d?: string) => d ? new Date(d).toLocaleDateString("fr-BE", { day: "numeric", month: "short", timeZone: "UTC" }) : "";
 import { ldJson } from "@/lib/market";
 import { SITE_URL } from "../../../../config/site.mjs";
 export const dynamicParams = false;
@@ -18,8 +19,12 @@ const get = (s: string) => families.find((f) => f.slug === s);
 const nb = (t: string) => t.replace(/ ([?!:;])/g, "\u00a0$1");
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const f = get((await params).slug); if (!f) return {};
-  const r = rows(f).filter((x) => x.stock), min = r.length ? Math.min(...r.map((x) => x.p.v.current)) : 0;
-  return share({ title: `Quand acheter ${f.one} ? Meilleur moment pour acheter et prix`, description: `Meilleur moment pour acheter ${f.one} en Belgique : mois favorables, prix du jour${min ? ` dès ${eur(min)}` : ""} et plus bas connus, modèle par modèle.`, path: `/quand-acheter/${f.slug}/`, img: `quand-${f.slug}` });
+  // Titre : l'année et le prix du jour ; description : les mois, le prix daté et ce que la page montre en plus.
+  const r = rows(f).filter((x) => x.stock), min = r.length ? Math.min(...r.map((x) => x.p.v.current)) : 0, bas = r.filter((x) => x.known && x.gap < 0.01).length;
+  const an = new Date().getMonth() === 11 ? new Date().getFullYear() + 1 : new Date().getFullYear(), jour = court(meta().lastRun);
+  const mois = f.months.toSorted((a, b) => a - b).map((x) => MONTHS[x - 1]).join(", ").replace(/, ([^,]+)$/, " et $1");
+  return share({ title: min ? `Quand acheter ${f.one} en ${an} ? Meilleur moment, dès ${rond(min)}` : `Quand acheter ${f.one} en ${an} ? Meilleur moment pour acheter`,
+    description: `Meilleur moment pour acheter ${f.one} : ${mois}.${min ? ` Prix du ${jour} dès ${rond(min)}${bas ? `, ${bas} au plus bas connu` : ""}.` : ""} Courbe de prix de chaque modèle.`, path: `/quand-acheter/${f.slug}/`, img: `quand-${f.slug}` });
 }
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const f = get((await params).slug); if (!f) notFound();
@@ -35,7 +40,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   ];
   const sib = families.filter((x) => x.cat === f.cat && x.slug !== f.slug), guides = GUIDES.filter((g) => g.cat === f.cat).slice(0, 4);
   const ld = [{ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Accueil", item: `${SITE_URL}/` }, { "@type": "ListItem", position: 2, name: "Quand acheter", item: `${SITE_URL}/quand-acheter/` }, { "@type": "ListItem", position: 3, name: f.name }] },
-    { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map((x) => ({ "@type": "Question", name: x.q, acceptedAnswer: { "@type": "Answer", text: x.a } })) },
+    { "@context": "https://schema.org", "@type": "FAQPage", dateModified: day, mainEntity: faq.map((x) => ({ "@type": "Question", name: x.q, acceptedAnswer: { "@type": "Answer", text: x.a } })) },
     { "@context": "https://schema.org", "@type": "ItemList", name: f.name, itemListElement: all.slice(0, 30).map((x, i) => ({ "@type": "ListItem", position: i + 1, name: x.p.name, url: `${SITE_URL}/produit/${x.p.slug}/` })) }];
   return (<>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(ld) }} />

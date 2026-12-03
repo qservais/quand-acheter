@@ -1,4 +1,5 @@
-{" (ancien prix)": " (oude prijs)",
+{
+" (ancien prix)": " (oude prijs)",
 " Aujourd’hui : dès {0} chez {1}.": " Vandaag: vanaf {0} bij {1}.",
 " Aujourd’hui, {0} modèle{1} en stock sur {2} {3} déjà à un prix bas.": " Vandaag {3} {0} van de {2} modellen op voorraad al laag geprijsd.",
 " Le plus bas prix connu de la famille est {0} ({1}, le {2}).": " De laagste bekende prijs van de reeks is {0} ({1}, op {2}).",
@@ -2004,5 +2005,14 @@
 "Tbreak": "Tbreak",
 "Samsung Newsroom": "Samsung Newsroom",
 "Nintendo": "Nintendo",
-"Nintendo Life": "Nintendo Life"
+"Nintendo Life": "Nintendo Life",
+"Meilleur moment pour acheter {0} : {1}.{2} Baisses déjà vues et prochaines dates.": "Beste moment om {0} te kopen: {1}.{2} Eerdere dalingen en volgende data.",
+" Prix du {0} dès {1}{2}.": " Prijzen van {0} vanaf {1}{2}.",
+", {0} modèles au plus bas": ", {0} modellen op hun laagste prijs",
+"Quand acheter {0} en {1} ? Meilleur moment, dès {2}": "Wanneer {0} kopen in {1}? Beste moment, vanaf {2}",
+"Quand acheter {0} en {1} ? Meilleur moment pour acheter": "Wanneer {0} kopen in {1}? Beste moment om te kopen",
+"Meilleur moment pour acheter {0} : {1}.{2} Courbe de prix de chaque modèle.": "Beste moment om {0} te kopen: {1}.{2} Prijscurve van elk model.",
+", {0} au plus bas connu": ", {0} op de laagste bekende prijs",
+"{0} {1} en Belgique : dates ({2}) et vrais prix": "{0} {1} in België: data ({2}) en echte prijzen",
+"{0} {1} en Belgique : du {2} au {3}. Dates légales, règles et prix du jour comparés au plus bas connu, pour repérer les vraies remises.": "{0} {1} in België: van {2} tot {3}. Wettelijke data, regels en prijzen van vandaag naast de laagste bekende prijs, om echte kortingen te herkennen."
 }

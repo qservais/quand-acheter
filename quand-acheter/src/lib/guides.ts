@@ -1,13 +1,7 @@
 import { MORE } from "./guides-data";
 export type Guide = { slug: string; topic: string; cat?: string | null; short: string; title: string; description: string; updated: string; answer: string; sections: { h: string; p: string[] }[]; sources: { name: string; url: string }[] };
+// « soldes-belgique » est fusionné dans /soldes/ (redirection 301) : une seule page sur les soldes.
 const FIRST: Guide[] = [
-  { slug: "soldes-belgique", topic: "Prix et promos", short: "Soldes en Belgique", title: "Quand ont lieu les soldes en Belgique ?", updated: "2026-11-29",
-    description: "Dates des soldes d’hiver et d’été en Belgique, et ce qu’elles changent pour l’électronique.",
-    answer: "Les soldes belges ont lieu deux fois par an : du 3 au 31 janvier et du 1er au 31 juillet. Si le 3 janvier ou le 1er juillet tombe un dimanche, elles commencent un jour plus tôt.",
-    sections: [
-      { h: "Les soldes concernent-elles l’électronique ?", p: ["Les périodes légales de soldes visent les vêtements, les chaussures et la maroquinerie. Les marchands d’électronique peuvent faire des promotions toute l’année, et beaucoup en lancent aux mêmes dates."] },
-      { h: "Soldes ou Black Friday ?", p: ["Pour une console, un casque ou un robot aspirateur, les offres se concentrent en novembre. Pour un téléviseur, janvier et mars comptent aussi, quand les modèles de l’année précédente laissent la place."] }],
-    sources: [{ name: "SPF Économie", url: "https://economie.fgov.be/fr/themes/ventes" }] },
   { slug: "vraie-promo", topic: "Prix et promos", short: "Reconnaître une vraie promo", title: "Comment reconnaître une vraie promotion ?", updated: "2026-11-29",
     description: "Prix barré, règle des 30 jours et historique : trois vérifications avant d’acheter.",
     answer: "Une vraie promotion se mesure au prix le plus bas des 30 jours précédents, que le vendeur doit prendre comme référence en Europe. Un prix conseillé barré ne prouve pas une baisse.",
@@ -27,4 +21,4 @@ const FIRST: Guide[] = [
 ];
 export const GUIDES: Guide[] = [...FIRST, ...MORE];
 export const TOPICS = [...new Set(GUIDES.map((g) => g.topic))];
-export const FEATURED = ["vraie-promo", "soldes-belgique", "eviter-faux-sites", "garantie-legale", "taille-televiseur", "reconditionne-ou-neuf"].map((s) => GUIDES.find((g) => g.slug === s)!);
+export const FEATURED = ["vraie-promo", "ps5-ou-attendre-ps6", "eviter-faux-sites", "garantie-legale", "taille-televiseur", "reconditionne-ou-neuf"].map((s) => GUIDES.find((g) => g.slug === s)!);

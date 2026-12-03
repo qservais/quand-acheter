@@ -12,6 +12,20 @@ function Spark({ pts }: { pts: Scene["points"] }) {
 export default function Hero({ scenes, children }: { scenes: Scene[]; children: React.ReactNode }) {
   const N = scenes.length, [n, setN] = useState(0), [play, setPlay] = useState(false), [drag, setDrag] = useState<number | null>(null);
   const box = useRef<HTMLElement>(null), x0 = useRef(0), moved = useRef(false), over = useRef(false);
+  // Position animée en JavaScript, pas en transition CSS : pendant une animation CSS, Safari iOS
+  // calcule l'image à part et ignore mix-blend-mode, le fond blanc des photos apparaît.
+  const imgs = useRef<(HTMLImageElement | null)[]>([]), pos = useRef(0), glisse = useRef(0), raf = useRef(0);
+  const place = (k: number, p: number) => { let o = (((k - p) % N) + N) % N; if (o > N / 2) o -= N; return o; };
+  const peindre = () => imgs.current.forEach((el, k) => { if (!el) return; const f = place(k, pos.current) + glisse.current; el.style.setProperty("--o", String(f)); el.style.setProperty("--a", String(Math.min(3, Math.abs(f)))); });
+  const vers = (k: number) => {
+    cancelAnimationFrame(raf.current);
+    let d = (((k - pos.current) % N) + N) % N; if (d > N / 2) d -= N;
+    const from = pos.current, t0 = performance.now();
+    if (Math.abs(d) < 1e-3 || matchMedia("(prefers-reduced-motion: reduce)").matches) { pos.current = (k + N) % N; peindre(); return; }
+    const step = (t: number) => { const x = Math.min(1, (t - t0) / 900); pos.current = x < 1 ? from + d * (1 - (1 - x) ** 4) : (k + N) % N; peindre(); if (x < 1) raf.current = requestAnimationFrame(step); };
+    raf.current = requestAnimationFrame(step);
+  };
+  useEffect(() => { vers(n); return () => cancelAnimationFrame(raf.current); }, [n, N]);
   useEffect(() => { setPlay(N > 1 && !matchMedia("(prefers-reduced-motion: reduce)").matches); }, [N]);
   useEffect(() => {
     if (!play) return;
@@ -25,15 +39,17 @@ export default function Hero({ scenes, children }: { scenes: Scene[]; children: 
     if (drag === null) return;
     const dx = e.clientX - x0.current;
     if (Math.abs(dx) > 8 && !moved.current) { moved.current = true; e.currentTarget.setPointerCapture(e.pointerId); }
-    setDrag(dx / width());
+    setDrag(dx / width()); if (moved.current) { cancelAnimationFrame(raf.current); glisse.current = dx / width(); peindre(); }
   };
-  const up = () => { if (drag === null) return; if (moved.current && Math.abs(drag) > 0.15) go(n - Math.sign(drag) * Math.max(1, Math.round(Math.abs(drag)))); setDrag(null); };
+  // Au lâcher, le glissé devient la position de départ de l'animation : pas de saut.
+  const lacher = () => { pos.current -= glisse.current; glisse.current = 0; };
+  const up = () => { if (drag === null) return; const g = glisse.current; lacher(); if (moved.current && Math.abs(g) > 0.15) go(n - Math.sign(g) * Math.max(1, Math.round(Math.abs(g)))); else vers(n); setDrag(null); };
   const s = scenes[n], last = s.points.at(-1)!, first = s.points[0], d = last.p - first.p;
   return (<section ref={box} className={`hero hv full ${s.tone === "good" ? "buy" : s.tone === "wait" ? "hold" : ""}`} onPointerEnter={() => { over.current = true; }} onPointerLeave={() => { over.current = false; }}>
     <div className="hv-top">{children}</div>
-    <div className={`hv-stage${drag !== null && moved.current ? " grab" : ""}`} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={() => setDrag(null)} aria-hidden="true">
-      {scenes.map((x, k) => { let o = (((k - n) % N) + N) % N; if (o > N / 2) o -= N; const f = o + (drag ?? 0);
-        return <a key={x.slug} href={`/produit/${x.slug}/`} tabIndex={-1} draggable={false} className={k === n ? "on" : undefined} onClick={(e) => { if (moved.current || k !== n) { e.preventDefault(); if (!moved.current) go(k); } }}><img draggable={false} src={x.image} srcSet={x.image.includes("/500x500/") ? `${x.image} 500w, ${x.image.replace("/500x500/", "/800x800/")} 800w` : undefined} sizes="(max-width:760px) min(72vw, 285px), 38vw" alt="" width={500} height={500} loading={k ? "lazy" : "eager"} fetchPriority={k ? "low" : "high"}
+    <div className={`hv-stage${drag !== null && moved.current ? " grab" : ""}`} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={() => { lacher(); vers(n); setDrag(null); }} aria-hidden="true">
+      {scenes.map((x, k) => { const f = place(k, 0); // position de départ (sans JavaScript aussi) ; ensuite peindre() la tient à jour
+        return <a key={x.slug} href={`/produit/${x.slug}/`} tabIndex={-1} draggable={false} className={k === n ? "on" : undefined} onClick={(e) => { if (moved.current || k !== n) { e.preventDefault(); if (!moved.current) go(k); } }}><img ref={(el) => { imgs.current[k] = el; }} draggable={false} src={x.image} srcSet={x.image.includes("/500x500/") ? `${x.image} 500w, ${x.image.replace("/500x500/", "/800x800/")} 800w` : undefined} sizes="(max-width:760px) min(72vw, 285px), 38vw" alt="" width={500} height={500} loading={k ? "lazy" : "eager"} fetchPriority={k ? "low" : "high"}
           style={{ "--o": f, "--a": Math.min(3, Math.abs(f)) } as React.CSSProperties} /></a>; })}
       <i className="hv-floor" />
     </div>

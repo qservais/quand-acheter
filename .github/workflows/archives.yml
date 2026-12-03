@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       minutes: { description: "Durée en minutes", default: "290" }
-      source: { description: "cc, wayback ou vide", default: "" }
+      source: { description: "cc, wayback, ikea (fiches IKEA une à une) ou vide", default: "" }
 permissions: { contents: write, actions: write }
 concurrency: { group: archives, cancel-in-progress: false }
 jobs:

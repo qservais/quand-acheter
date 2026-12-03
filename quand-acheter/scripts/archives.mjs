@@ -10,7 +10,7 @@ const OUT = path.join(DATA, "anciens.json"), ETAT = path.join(DATA, "archives.js
 // Produits suivis, retrouvés par numéro (Coolblue, IKEA), par adresse Vanden Borre ou par adresse exacte (autres magasins).
 const num = new Map(), adr = new Map(), ikea = new Map(), propres = new Map(), P = new Map();
 const rayonCle = (u) => { try { return new URL(u).pathname.replace(/^\/(fr|nl)\//, "").replace(/\/$/, "").toLowerCase(); } catch { return ""; } };
-for (const f of await fs.readdir(path.join(DATA, "products"))) { const r = await json(path.join(DATA, "products", f)); if (!r?.history?.length) continue; const now = r.history.at(-1).p; P.set(r.id, { now, gtin: r.gtin }); if (r.merchant === "coolblue") num.set(r.id.slice(9), r.id); if (r.merchant === "vandenborre") adr.set(rayonCle(r.url), r.id); if (r.merchant === "ikea") ikea.set(r.id.slice(5), r.id); if (!["coolblue", "vandenborre", "ikea", "steam"].includes(r.merchant)) propres.set(r.url, [...(propres.get(r.url) ?? []), r.id]); }
+for (const f of await fs.readdir(path.join(DATA, "products"))) { const r = await json(path.join(DATA, "products", f)); if (!r?.history?.length) continue; const now = r.history.at(-1).p; P.set(r.id, { now, gtin: r.gtin, u: r.url }); if (r.merchant === "coolblue") num.set(r.id.slice(9), r.id); if (r.merchant === "vandenborre") adr.set(rayonCle(r.url), r.id); if (r.merchant === "ikea") ikea.set(r.id.slice(5), r.id); if (!["coolblue", "vandenborre", "ikea", "steam"].includes(r.merchant)) propres.set(r.url, [...(propres.get(r.url) ?? []), r.id]); }
 // Offres des autres magasins : même adresse exacte, rangées sous « produit|magasin ».
 const exact = new Map(), cleUrl = (u) => { try { const x = new URL(u); return x.hostname.replace(/^www\./, "") + x.pathname.replace(/\/$/, "").toLowerCase(); } catch { return ""; } };
 // Une page qui porte plusieurs produits (variantes Zooplus) ne dit pas lequel est archivé : écartée.
@@ -40,7 +40,7 @@ function noter(id, t, x) {
   const d = `${t.slice(0, 4)}-${t.slice(4, 6)}-${t.slice(6, 8)}`, n = P.get(id)?.now; if (!x || !n || x.p < n * 0.3 || x.p > n * 3.5) return false;
   const l = (pts[id] ||= []); if (l.some((y) => y[0] === d)) return false; l.push([d, x.p, x.s]); l.sort((a, b) => a[0].localeCompare(b[0])); return true;
 }
-delete etat.manque; if (etat.fini) { delete etat.fini; delete etat.tours; delete etat.essai; }
+if (ONLY !== "ikea") delete etat.manque; if (etat.fini && ONLY !== "ikea") { delete etat.fini; delete etat.tours; delete etat.essai; }
 let lus = 0, ajout = 0, dernier = Date.now();
 async function garder(force) { if (!force && Date.now() - dernier < 120000) return; dernier = Date.now(); await fs.writeFile(OUT, JSON.stringify(pts)); await fs.writeFile(ETAT, JSON.stringify(etat)); }
 const id = (u) => { const m = u.match(/coolblue\.be(?::80)?\/(?:fr\/produit|nl\/product|en\/product)\/(\d{4,8})\b/i); if (m) return num.get(m[1]); const k = u.match(/ikea\.com(?::80)?\/be\/(?:fr|nl)\/p\/[^?#]*?-(s?\d{8})\/?(?:[?#]|$)/i); if (k) return ikea.get(k[1].toLowerCase()); const v = u.replace(/:80\//, "/"); return (/vandenborre\.be/i.test(v) ? adr.get(rayonCle(v)) : undefined) ?? exact.get(cleUrl(v)); };
@@ -61,14 +61,31 @@ async function liste(prefixe) {
   return { out, fini: false };
 }
 async function wayback() {
-  for (const [nom, pre] of [["nl", "coolblue.be/nl/product/"], ["fr", "coolblue.be/fr/produit/"], ["en", "coolblue.be/en/product/"], ["vdb", "vandenborre.be/fr/"], ["gomibo", "gomibo.be/fr/"], ["alternate", "fr.alternate.be/"], ["electrodepot", "electrodepot.be/fr/"], ["ikea", "ikea.com/be/fr/p/"], ["ikea-nl", "ikea.com/be/nl/p/"], ["bricolage", "mr-bricolage.be/"], ["zooplus", "zooplus.be/shop/"], ["zooplus-nl", "zooplus.nl/shop/"], ["maxizoo", "maxizoo.be/"]]) {
-    if (Date.now() > FIN) return; const { out, fini } = await liste(pre), par = new Map(); console.log(`[wayback ${nom}] ${out.length} captures de nos produits`);
-    if (!fini) etat.manque = true; for (const r of out) (par.get(r[0]) ?? par.set(r[0], []).get(r[0])).push(r);
-    for (const [i, l] of par) for (const [, t, u] of l.sort((a, b) => b[1].localeCompare(a[1]))) {
-      if (Date.now() > FIN) return; if (!neuf(i, t)) continue;
-      const b = await brut(`https://web.archive.org/web/${t}id_/${u}`, { t: 60000 }, 2); await sleep(1500); if (!b) continue; lus++; fait(i, t);
-      if (noter(i, t, prix(b.toString("utf8"), seul(i)))) ajout++; await garder();
-    }
+  for (const [nom, pre] of [["nl", "coolblue.be/nl/product/"], ["fr", "coolblue.be/fr/produit/"], ["en", "coolblue.be/en/product/"], ["vdb", "vandenborre.be/fr/"], ["gomibo", "gomibo.be/fr/"], ["alternate", "fr.alternate.be/"], ["electrodepot", "electrodepot.be/fr/"], ["bricolage", "mr-bricolage.be/"], ["zooplus", "zooplus.be/shop/"], ["zooplus-nl", "zooplus.nl/shop/"], ["maxizoo", "maxizoo.be/"]]) {
+    if (Date.now() > FIN) return; const { out, fini } = await liste(pre); console.log(`[wayback ${nom}] ${out.length} captures de nos produits`);
+    if (!fini) etat.manque = true; await lire(out);
+  }
+}
+// Captures lues des plus récentes aux plus anciennes : une par produit et par mois.
+async function lire(out) {
+  const par = new Map(); for (const r of out) (par.get(r[0]) ?? par.set(r[0], []).get(r[0])).push(r);
+  for (const [i, l] of par) for (const [, t, u] of l.sort((a, b) => b[1].localeCompare(a[1]))) {
+    if (Date.now() > FIN) return; if (!neuf(i, t)) continue;
+    const b = await brut(`https://web.archive.org/web/${t}id_/${u}`, { t: 60000 }, 2); await sleep(1500); if (!b) continue; lus++; fait(i, t);
+    if (noter(i, t, prix(b.toString("utf8"), seul(i)))) ajout++; await garder();
+  }
+}
+// IKEA seul (ARCHIVE_ONLY=ikea) : captures de nos numéros, quel que soit le texte de l'adresse, en fr et en nl.
+// Filtre limité au nom de gamme (« vretstorp-… ») : sur tout ikea.com/be/fr/p/, le serveur abandonne (504).
+async function ikeaSeul() {
+  const nl = (await json(path.join(DATA, "nl.json"), { p: {} })).p, gamme = (u) => u?.match(/\/p\/([a-z0-9]+)-/)?.[1], g = new Map();
+  for (const [n, i] of ikea) for (const [l, x] of [["fr", gamme(P.get(i).u)], ["nl", gamme("/" + (nl[i]?.[1] ?? "")) ?? gamme(P.get(i).u)]]) if (x) (g.get(`${l}/p/${x}-`) ?? g.set(`${l}/p/${x}-`, []).get(`${l}/p/${x}-`)).push(n);
+  for (const [pre, ns] of g) for (let k = 0; k < ns.length; k += 30) {
+    if (Date.now() > FIN) return; const re = `original:.*-(${ns.slice(k, k + 30).join("|")})/?$`;
+    const b = await brut(`https://web.archive.org/cdx/search/cdx?url=ikea.com/be/${pre}&matchType=prefix&filter=${encodeURIComponent(re)}&filter=statuscode:200&filter=mimetype:text/html&from=${SINCE}&fl=timestamp,original&limit=25000`, { t: 240000 }); await sleep(3000);
+    if (!b) { console.log(`[ikea ${pre}] liste interrompue`); continue; }
+    const out = []; for (const r of b.toString().split("\n").filter(Boolean)) { const s = r.indexOf(" "), u = r.slice(s + 1), x = id(u); if (x) out.push([x, r.slice(0, s), u]); }
+    console.log(`[ikea ${pre}] ${out.length} captures de nos produits`); await lire(out);
   }
 }
 async function commoncrawl() {
@@ -87,6 +104,6 @@ async function commoncrawl() {
   }
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === new URL(import.meta.url).pathname) {
-  if (ONLY !== "wayback") await commoncrawl(); if (ONLY !== "cc") await wayback(); if (Date.now() < FIN && !ONLY && (!etat.manque || (etat.tours = (etat.tours ?? 0) + 1) >= 8)) etat.fini = new Date().toISOString().slice(0, 10); await garder(true);
+  if (ONLY === "ikea") await ikeaSeul(); else { if (ONLY !== "wayback") await commoncrawl(); if (ONLY !== "cc") { await wayback(); await ikeaSeul(); } } if (Date.now() < FIN && !ONLY && (!etat.manque || (etat.tours = (etat.tours ?? 0) + 1) >= 8)) etat.fini = new Date().toISOString().slice(0, 10); await garder(true);
   const v = Object.values(pts); console.log(`FIN ${lus} pages lues, ${ajout} prix ajoutés ; total ${v.reduce((a, l) => a + l.length, 0)} prix sur ${v.filter((l) => l.length).length} produits`);
 }

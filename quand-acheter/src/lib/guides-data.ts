@@ -1869,5 +1869,165 @@ export const MORE: Guide[] = [
    }
   ],
   "sources": []
+ },
+ {
+  "slug": "iphone-17-ou-attendre-iphone-18",
+  "short": "iPhone 17 ou iPhone 18",
+  "title": "Acheter l’iPhone 17 maintenant ou attendre l’iPhone 18 ?",
+  "topic": "Mobile",
+  "cat": "smartphones",
+  "updated": "2026-12-03",
+  "description": "Si votre téléphone tient jusqu’au printemps, attendez : l’iPhone 18 est attendu vers février ou mars 2027.",
+  "answer": "Si votre téléphone tient jusqu’au printemps, attendez : l’iPhone 18 est attendu vers février ou mars 2027. Si vous devez changer maintenant, suivez le prix de l’iPhone 17, qu’Apple a relevé en septembre 2026.",
+  "sections": [
+   {
+    "h": "Où en est l’iPhone 18 ?",
+    "p": [
+     "Apple a présenté l’iPhone 18 Pro et l’iPhone 18 Pro Max le 9 septembre 2026, mais pas le modèle de base. Selon Bloomberg, l’iPhone 18 et l’iPhone 18e sont prévus pour février ou mars 2027. Apple ne l’a pas confirmé."
+    ]
+   },
+   {
+    "h": "Le prix de l’iPhone 17 a augmenté",
+    "p": [
+     "Lancé à 969 € en Belgique en septembre 2025, l’iPhone 17 coûte 1 119 € chez Apple depuis septembre 2026. Apple a relevé le prix de ses anciens modèles en invoquant le coût de la mémoire. Chez les revendeurs, le prix varie : comparez-le à son historique."
+    ]
+   },
+   {
+    "h": "L’attente fera-t-elle baisser l’iPhone 17 ?",
+    "p": [
+     "Pas forcément. En 2026, les prix de l’électronique ont surtout monté, à cause du coût de la mémoire. Une baisse de l’iPhone 17 à l’arrivée de l’iPhone 18 n’est pas garantie : suivez son prix plutôt qu’une date."
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "name": "Apple Belgique",
+    "url": "https://www.apple.com/be-fr/shop/buy-iphone"
+   },
+   {
+    "name": "Forbes",
+    "url": "https://www.forbes.com/sites/davidphelan/2026/11/30/apple-iphone-18-and-iphone-air-2-release-date-new-report-alters-schedule/"
+   },
+   {
+    "name": "MacRumors",
+    "url": "https://www.macrumors.com/2026/09/09/apple-raises-iphone-17-prices/"
+   }
+  ]
+ },
+ {
+  "slug": "ps5-ou-attendre-ps6",
+  "short": "PS5 ou PS6",
+  "title": "Acheter une PS5 maintenant ou attendre la PS6 ?",
+  "topic": "Jeux",
+  "cat": "consoles",
+  "updated": "2026-12-03",
+  "description": "Achetez une PS5 si vous voulez jouer dans l’année : Sony n’a annoncé ni date ni prix pour la PS6, et plusieurs analystes l’attendent en 2028.",
+  "answer": "Achetez une PS5 si vous voulez jouer dans l’année : Sony n’a annoncé ni date ni prix pour la PS6, et plusieurs analystes l’attendent en 2028. Visez une promotion, car le prix conseillé a encore augmenté en avril 2026.",
+  "sections": [
+   {
+    "h": "Quand sort la PS6 ?",
+    "p": [
+     "Sony n’a fixé ni date ni prix, selon son patron. Les estimations varient : fin 2027 pour certaines fuites, 2028 ou plus tard selon Bloomberg et plusieurs analystes."
+    ]
+   },
+   {
+    "h": "Le prix de la PS5 a augmenté",
+    "p": [
+     "Depuis le 2 avril 2026, les prix conseillés en Europe sont de 649,99 € pour la PS5 avec lecteur, 599,99 € pour l’édition numérique et 899,99 € pour la PS5 Pro. Les promotions se concentrent autour du Black Friday et des fêtes."
+    ]
+   },
+   {
+    "h": "PS5 ou PS5 Pro ?",
+    "p": [
+     "La PS5 Pro coûte 250 € de plus en prix conseillé. Elle se justifie surtout avec un téléviseur 4K récent et des jeux qui en tirent parti."
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "name": "PlayStation Blog",
+    "url": "https://blog.playstation.com/2026/03/27/new-price-changes-for-ps5-ps5-pro-and-playstation-portal-remote-player/"
+   },
+   {
+    "name": "Tbreak",
+    "url": "https://tbreak.com/ps6-release-date/"
+   }
+  ]
+ },
+ {
+  "slug": "galaxy-s26-ou-attendre-s27",
+  "short": "Galaxy S26 ou S27",
+  "title": "Acheter le Galaxy S26 maintenant ou attendre le S27 ?",
+  "topic": "Mobile",
+  "cat": "smartphones",
+  "updated": "2026-12-03",
+  "description": "Le Galaxy S27 est attendu fin janvier ou début février 2027.",
+  "answer": "Le Galaxy S27 est attendu fin janvier ou début février 2027. Si vous pouvez patienter deux mois, attendez : l’arrivée d’un nouveau modèle fait souvent baisser le précédent.",
+  "sections": [
+   {
+    "h": "Quand sort le Galaxy S27 ?",
+    "p": [
+     "Samsung ne l’a pas encore annoncé. Ses Galaxy S sont présentés en début d’année : le S25 le 22 janvier 2025, le S26 le 25 février 2026. La presse spécialisée attend le S27 fin janvier ou début février 2027."
+    ]
+   },
+   {
+    "h": "Le S26 en attendant",
+    "p": [
+     "Comparez son prix du jour à son plus bas connu. Quand l’écart est faible, attendre deux mois rapporte peu."
+    ]
+   },
+   {
+    "h": "Et le S25 ?",
+    "p": [
+     "Le S25 reste vendu tant qu’il y a du stock. Il devient intéressant quand son prix passe nettement sous celui du S26."
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "name": "Samsung Newsroom",
+    "url": "https://news.samsung.com/global/galaxy-unpacked-2026-a-first-look-at-the-galaxy-s26-series-samsungs-most-intuitive-ai-phone-yet"
+   }
+  ]
+ },
+ {
+  "slug": "switch-2-acheter-maintenant-ou-attendre",
+  "short": "Switch 2 : maintenant ou attendre",
+  "title": "Switch 2 : acheter maintenant ou attendre ?",
+  "topic": "Jeux",
+  "cat": "consoles",
+  "updated": "2026-12-03",
+  "description": "Achetez-la quand une promotion ou un pack la ramène vers son ancien prix : Nintendo a relevé le prix conseillé de 469,99 € à 499,99 € en Europe le 1er septembre 2026, et aucune autre version n’est annoncée.",
+  "answer": "Achetez-la quand une promotion ou un pack la ramène vers son ancien prix : Nintendo a relevé le prix conseillé de 469,99 € à 499,99 € en Europe le 1er septembre 2026, et aucune autre version n’est annoncée.",
+  "sections": [
+   {
+    "h": "Un prix en hausse",
+    "p": [
+     "Lancée le 5 juin 2025 à 469,99 €, la Switch 2 coûte 499,99 € en prix conseillé depuis le 1er septembre 2026."
+    ]
+   },
+   {
+    "h": "Faut-il attendre un nouveau modèle ?",
+    "p": [
+     "Nintendo n’a annoncé aucune autre version. La Switch OLED est arrivée plus de quatre ans après la première Switch : attendre une révision n’a pas de sens aujourd’hui."
+    ]
+   },
+   {
+    "h": "Pack ou console seule ?",
+    "p": [
+     "Un pack avec un jeu coûte souvent moins cher que la console et le jeu achetés séparément. Comparez le total."
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "name": "Nintendo",
+    "url": "https://www.nintendo.co.jp/corporate/release/en/2026/260508.html"
+   },
+   {
+    "name": "Nintendo Life",
+    "url": "https://www.nintendolife.com/news/2026/08/nintendo-details-switch-2-price-increase-for-the-uk"
+   }
+  ]
  }
 ];

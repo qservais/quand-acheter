@@ -34,8 +34,9 @@ async function main() {
   }
   const { P, garder, fermer, n } = await ouvrir(["ikea"]), db = await json(NL, { rayons: {}, p: {} }); db.p ??= {};
   let lus = 0, rates = 0, noms = 0;
-  // Fiches jamais lues d'abord, puis les plus anciennes.
-  const L = Object.entries(e.urls).map(([u, c]) => [u, c, `ikea-${numero(u)}`]).sort((a, b) => (P.get(a[2])?.lastSeen ?? "").localeCompare(P.get(b[2])?.lastSeen ?? ""));
+  // Fiches jamais lues d'abord (armoires PAX en tête), puis les plus anciennes.
+  const rang = (x) => (P.get(x[2])?.lastSeen ?? (/\/p\/(skytta-)?pax-/.test(x[0]) ? "0" : "1"));
+  const L = Object.entries(e.urls).map(([u, c]) => [u, c, `ikea-${numero(u)}`]).sort((a, b) => rang(a).localeCompare(rang(b)));
   for (const [u, cat, id] of L) {
     const temps = (Date.now() - started) / 60000; if (temps > MAX || refus >= 3) break;
     if (P.get(id)?.history.at(-1)?.d === today) continue;

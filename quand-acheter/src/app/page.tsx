@@ -7,7 +7,7 @@ import { chefs, uniques } from "@/lib/variantes";
 import Hero from "@/components/Hero";
 import "./hero.css";
 import Search from "@/components/Search";
-import { live, inStock, navCategories, withVerdict, eur, MONTHS, byCategory, groups } from "@/lib/data";
+import { live, inStock, navCategories, withVerdict, eur, MONTHS, byCategory, groups, partenaire, partenairesDabord } from "@/lib/data";
 import { split } from "@/lib/title";
 import Gaps from "@/components/Gaps";
 import { gapList, gaps, kind } from "@/lib/collections";
@@ -26,13 +26,13 @@ export default function Home() {
   const ps = live().map(withVerdict), stock = ps.filter(inStock), m = new Date().getMonth() + 1;
   const rank = { good: 0, ok: 1, none: 2, wait: 3 };
   const drops = stock.filter((p) => quote(p).change < 0).sort((a, b) => quote(a).changePct - quote(b).changePct);
-  const good = uniques(deals.map((x) => x.p)).slice(0, 12);
+  const good = partenairesDabord(uniques(deals.map((x) => x.p))).slice(0, 12);
   const cats = groups[0].list.toSorted((a, b) => Number(b.bestMonths.includes(m)) - Number(a.bestMonths.includes(m)));
-  const of = (slug: string) => byCategory(slug).filter((p) => p.image).map(withVerdict).sort((a, b) => Number(inStock(b)) - Number(inStock(a)) || Number(PACK.test(a.name)) - Number(PACK.test(b.name)) || rank[a.v.tone] - rank[b.v.tone] || b.v.current - a.v.current);
-  // Scènes du hero : une par rayon. D'abord les plus fortes baisses connues, puis les produits les plus recherchés.
+  const of = (slug: string) => byCategory(slug).filter((p) => p.image).map(withVerdict).sort((a, b) => Number(inStock(b)) - Number(inStock(a)) || Number(partenaire(b.merchant)) - Number(partenaire(a.merchant)) || Number(PACK.test(a.name)) - Number(PACK.test(b.name)) || rank[a.v.tone] - rank[b.v.tone] || b.v.current - a.v.current);
+  // Scènes du hero : une par rayon. D'abord les plus fortes baisses connues, puis les produits les plus recherchés ; partenaires en tête de chaque groupe.
   const photo = stock.filter((p) => p.image), drop = (p: (typeof ps)[number]) => p.v.current / p.history.find((h) => Date.now() - Date.parse(h.d) < 548 * 864e5)!.p - 1;
   const WANTED = /oled evo 55|nintendo switch 2 \(|iphone 17 pro max|dyson v15|airpods pro|ipad|fenix 8|macbook|surface laptop|alpha|saros|odyssey|sonos move|airfryer/i;
-  const picks = [...photo.filter((p) => drop(p) < -0.05).sort((x, y) => drop(x) - drop(y)), ...photo.filter((p) => WANTED.test(p.name)).sort((x, y) => y.v.current - x.v.current), ...photo];
+  const picks = [...partenairesDabord(photo.filter((p) => drop(p) < -0.05).sort((x, y) => drop(x) - drop(y))), ...partenairesDabord(photo.filter((p) => WANTED.test(p.name)).sort((x, y) => y.v.current - x.v.current)), ...partenairesDabord(photo)];
   const chosen = navCategories.map((c) => picks.find((p) => p.category === c.slug)).filter((p) => !!p).slice(0, 9).sort((x, y) => drop(x) - drop(y));
   const scenes = chosen.map((p) => ({ slug: p.slug, name: p.name, base: split(p.name).base, specs: split(p.name).specs.join(", "), image: p.image!, tone: p.v.tone, category: navCategories.find((c) => c.slug === p.category)!.name, points: p.history.map(({ d, p: x }) => ({ d, p: x })) }));
   // Le rendez-vous du moment, seulement quand il approche.
@@ -44,7 +44,7 @@ export default function Home() {
   const covers = groups[0].list.map((c) => { const all = byCategory(c.slug), here = photo.filter((p) => p.category === c.slug), plain = here.filter((p) => !PACK.test(p.name));
     return { c, n: all.length, min: Math.min(...(here.length ? here : all.map(withVerdict)).map((p) => p.v.current)), f: plain.find((p) => WANTED.test(p.name)) ?? plain[0] ?? here[0] }; });
   const wide = [0, 9, 4].slice(0, (4 - (covers.length % 4)) % 4);
-  const tabs = [...(drops.length > 3 ? [{ id: "baisses", name: "En baisse", items: uniques(drops).slice(0, 12) }] : []), ...(good.length > 3 ? [{ id: "plus-bas", name: "Au plus bas", items: good }] : []),
+  const tabs = [...(drops.length > 3 ? [{ id: "baisses", name: "En baisse", items: partenairesDabord(uniques(drops)).slice(0, 12) }] : []), ...(good.length > 3 ? [{ id: "plus-bas", name: "Au plus bas", items: good }] : []),
     ...cats.map((c) => ({ id: c.slug, name: c.name, modele: true, items: chefs(of(c.slug)).filter((p, i, all) => all.findIndex((x) => stem(x.name) === stem(p.name)) === i).slice(0, 10) }))].slice(0, 8);
   return (<>
     <Hero scenes={scenes}>

@@ -65,6 +65,11 @@ export const product = (slug: string) => (parSlug ??= new Map(allProducts().toRe
 export const byCategory = (slug: string) => [...rayon(slug)];
 export function merchant(id: string) { return MERCHANTS.find((m) => m.id === id)!; }
 export const buyUrl = (p: Product) => merchant(p.merchant).affiliate(p.url);
+// Partenaire : son lien porte notre identifiant d'affiliation (le lien construit diffère du lien d'origine).
+const TEST = "https://exemple.be/p";
+export const partenaire = (id: string) => { const m = MERCHANTS.find((x) => x.id === id); return !!m && m.affiliate(TEST) !== TEST; };
+// Mêmes produits, ceux des partenaires d'abord (ordre conservé dans chaque groupe).
+export const partenairesDabord = <T extends { merchant: string }>(l: T[]) => [...l.filter((p) => partenaire(p.merchant)), ...l.filter((p) => !partenaire(p.merchant))];
 // Position du prix actuel par rapport aux prix connus, archives comprises : au moins 3 prix antérieurs, sur 2 mois différents.
 export type Deal = { off: number; median: number; low: number; n: number; since: string };
 export function deal(p: Product, min = 3): Deal | null {

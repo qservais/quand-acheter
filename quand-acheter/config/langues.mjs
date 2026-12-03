@@ -13,7 +13,7 @@ const slugify = (t) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().
 export const enNeerlandais = (p, db) => MARCHANDS_NL.has(p.merchant) && (!["maxizoo", "ikea"].includes(p.merchant) || !!db?.p?.[p.id]);
 // db : data/nl.json { p: { id: [nom publié ou null, chemin] } }
 export const nomDe = (p, db) => SEULS_NL.has(p.merchant) ? p.name : db?.p?.[p.id]?.[0] || nomNl(p.name, p.merchant);
-export const slugDe = (p, db) => { const fin = p.slug.match(/-(\d{4,})$/)?.[0] ?? "", n = slugify(nomDe(p, db)); return nomDe(p, db) === p.name ? p.slug : n.endsWith(fin) ? n : n + fin; };
+export const slugDe = (p, db) => { const fin = p.slug.match(/-(s?\d{4,})$/)?.[0] ?? "", n = slugify(nomDe(p, db)); return nomDe(p, db) === p.name ? p.slug : n.endsWith(fin) ? n : n + fin; };
 export function urlDe(p, db) {
   const c = db?.p?.[p.id]?.[1];
   if (p.merchant === "coolblue") return p.url.replace("/fr/produit/", "/nl/product/");

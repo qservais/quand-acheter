@@ -739,7 +739,7 @@
 "Le robot ne fait pas tout": "De robot doet niet alles",
 "Le saut de prix n’est pas régulier d’une taille à l’autre. Comparez toujours deux tailles de la même série : il arrive que la plus grande soit moins chère pendant une promotion.": "De prijssprong is niet gelijk tussen formaten. Vergelijk altijd twee formaten van dezelfde reeks: in promotie is het grootste soms goedkoper.",
 "Le site": "De site",
-"Le site compte ses visites avec Cloudflare Web Analytics, sans cookie et sans rien enregistrer sur votre appareil. Cloudflare reçoit la page vue, la page d’où vous venez, le pays, le type d’appareil et de navigateur et le temps de chargement ; nous ne voyons que des totaux.": "De site telt bezoeken met Cloudflare Web Analytics, zonder cookies en zonder iets op je toestel te bewaren. Cloudflare ontvangt de bekeken pagina, de pagina waar je vandaan komt, het land, het type toestel en browser en de laadtijd; wij zien alleen totalen.",
+"Le site compte ses visites avec Cloudflare Web Analytics, sans cookie et sans rien enregistrer sur votre appareil. Cloudflare reçoit la page vue, la page d’où vous venez, le pays, le type d’appareil et de navigateur et le temps de chargement ; nous ne voyons que des totaux. Quand vous cliquez vers un marchand, nous notons seulement le jour, la page, le marchand et l’endroit du bouton, sans adresse IP ni identifiant, pour savoir quelles pages sont utiles.": "De site telt bezoeken met Cloudflare Web Analytics, zonder cookies en zonder iets op je toestel te bewaren. Cloudflare ontvangt de bekeken pagina, de pagina waar je vandaan komt, het land, het type toestel en browser en de laadtijd; wij zien alleen totalen. Als je naar een winkel klikt, noteren we alleen de dag, de pagina, de winkel en de plaats van de knop, zonder IP-adres of identificatie, om te weten welke pagina’s nuttig zijn.",
 "Le stockage": "De opslag",
 "Le stylet est inclus avec une bonne partie des Tab S. Vérifiez la fiche avant de comparer deux prix.": "Bij veel Tab S-modellen zit de pen inbegrepen. Bekijk de productgegevens voor je twee prijzen vergelijkt.",
 "Le système": "Het systeem",
@@ -2042,5 +2042,6 @@
 "Nourriture": "Voeding",
 "Litière": "Kattenbakvulling",
 "Accessoires": "Accessoires",
-"Autres": "Overige"
+"Autres": "Overige",
+"Dans le même budget, en stock": "In hetzelfde budget, op voorraad"
 }

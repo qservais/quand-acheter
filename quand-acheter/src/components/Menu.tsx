@@ -1,4 +1,4 @@
-import { byCategory, groups, inStock, rond, withVerdict } from "@/lib/data";
+import { byCategory, univers, inStock, rond, withVerdict, navCategories } from "@/lib/data";
 import { best } from "@/lib/offers";
 import { deals } from "@/lib/deals";
 import { gaps, kind } from "@/lib/collections";
@@ -8,12 +8,19 @@ import Logo from "./Logo";
 import Icon from "./Icon";
 import { AUTRE, LANGUE } from "@/lib/langue";
 import { OUVERT } from "../../config/langues.mjs";
-// Calculé une fois pour toutes les pages.
-type R = { slug: string; name: string; n: number; low: number; from: string };
-let memo: { name: string; list: R[] }[] | null = null;
-const rayons = () => memo ??= groups.map((g) => ({ name: g.name, list: g.list.map((c): R => { const ps = byCategory(c.slug).filter(inStock), pr = ps.map((p) => best(p).price); return { slug: c.slug, name: c.name, n: ps.length, low: ps.filter((p) => withVerdict(p).v.tone === "good").length, from: pr.length ? rond(Math.min(...pr)) : "" }; }).filter((x) => x.n > 0) })).filter((g) => g.list.length);
+// Calculé une fois pour toutes les pages, dans l'ordre des sous-catégories.
+type R = { slug: string; name: string; n: number; low: number; from: string; fam: { slug: string; name: string }[] };
+type U = { name: string; subs: { name: string; list: R[] }[] };
+let memo: U[] | null = null;
+const maj = (t: string) => /^\p{Ll}{2}/u.test(t) ? t.charAt(0).toUpperCase() + t.slice(1) : t;
+// Familles d'un rayon, sans les déclinaisons (« iPhone 17 » quand « iPhone » existe).
+const fams = (cat: string) => { const fs = families.filter((f) => f.cat === cat); return fs.filter((f) => !fs.some((o) => o !== f && f.slug.startsWith(`${o.slug}-`))).slice(0, 4).map((f) => ({ slug: f.slug, name: maj(f.name) })); };
+export const rayons = () => memo ??= univers.map((g) => ({ name: g.name, subs: g.subs.map((s) => ({ name: s.name, list: s.list.map((c): R => { const ps = byCategory(c.slug).filter(inStock), pr = ps.map((p) => best(p).price); return { slug: c.slug, name: c.name, n: ps.length, low: ps.filter((p) => withVerdict(p).v.tone === "good").length, from: pr.length ? rond(Math.min(...pr)) : "", fam: fams(c.slug) }; }).filter((x) => x.n > 0) })).filter((s) => s.list.length) })).filter((g) => g.subs.length);
 const POP = ["iphone", "samsung-galaxy", "google-pixel", "ps5", "switch-2", "macbook", "ipad", "airpods", "apple-watch", "dyson"];
 const BR = ["apple", "samsung", "sony", "lg", "garmin", "bose", "jura", "hp"];
+// Rayons du pied de page : les six premiers de chaque grande famille, dans l'ordre du site.
+const ordre = (slug: string) => navCategories.findIndex((c) => c.slug === slug);
+export const PiedRayons = () => <nav className="foot-r" aria-label="Rayons, pied de page">{rayons().map((g) => <div key={g.name}><p>{g.name}</p>{g.subs.flatMap((s) => s.list).toSorted((a, b) => ordre(a.slug) - ordre(b.slug)).slice(0, 6).map((c) => <a key={c.slug} href={`/meilleur-moment-pour-acheter/${c.slug}/`}>{c.name}</a>)}</div>)}<div><p>Tout le site</p><a href="/produits/">Tous les rayons</a><a href="/marque/">Toutes les marques</a><a href="/quand-acheter/">Tous les modèles</a></div></nav>;
 // Menu complet. S'ouvre et se ferme sans JavaScript (popover natif).
 export const Burger = () => <button type="button" className="burger" popoverTarget="menu" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16" /></svg><span>Menu</span></button>;
 export default function Menu() {
@@ -23,7 +30,10 @@ export default function Menu() {
     <div className="menu-top"><a href="/" aria-label="Accueil"><Logo /></a><button type="button" className="menu-x" popoverTarget="menu" popoverTargetAction="hide"><span>Fermer</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button></div>
     <form className="menu-q search" role="search" aria-label="Menu" action="/produits/"><label htmlFor="mq" className="sr">Rechercher un produit</label><input id="mq" name="q" type="search" enterKeyHint="search" autoComplete="off" placeholder="Rechercher un produit" /></form>
     <div className="menu-g">
-      <nav aria-label="Tous les rayons" className="menu-r">{rayons().map((g) => <section key={g.name}><h2>{g.name}</h2><ul role="list">{g.list.map((c) => <li key={c.slug}><a href={`/meilleur-moment-pour-acheter/${c.slug}/`}><Icon id={c.slug} /><b>{c.name}</b><small>{c.n} en stock, dès {c.from}</small>{c.low > 0 && <em>{c.low} prix bas</em>}</a></li>)}</ul></section>)}</nav>
+      <nav aria-label="Tous les rayons" className="uv">
+        <div className="uv-r" role="radiogroup" aria-label="Rayons">{rayons().map((g, i) => <label key={g.name}><input type="radio" name="rayon" defaultChecked={i === 0} />{g.name}</label>)}</div>
+        <div className="uv-p">{rayons().map((g) => <section key={g.name} aria-label={g.name}><h2 className="uv-h">{g.name}</h2>{g.subs.map((s) => <div key={s.name} className="uv-s">{g.subs.length > 1 && <h3>{s.name}</h3>}<ul role="list">{s.list.map((c) => <li key={c.slug}><a href={`/meilleur-moment-pour-acheter/${c.slug}/`}><Icon id={c.slug} /><span><b>{c.name}</b><small>Dès {c.from}{c.low > 0 && <em>, {c.low} prix bas</em>}</small></span></a>{c.fam.length > 0 && <p className="uv-f">{c.fam.map((f) => <a key={f.slug} href={`/quand-acheter/${f.slug}/`}>{f.name}</a>)}</p>}</li>)}</ul></div>)}</section>)}</div>
+      </nav>
       <div className="menu-c">
         <nav aria-label="Payer moins cher"><h2>Payer moins cher</h2><ul role="list">{L.map(([h, l, n, ic]) => <li key={h}><a href={h}><Icon id={ic} /><span>{l}</span>{n > 0 && <small>{n}</small>}</a></li>)}</ul></nav>
         <nav aria-label="Modèles recherchés"><h2>Modèles recherchés</h2><ul role="list">{pop.map((f) => <li key={f.slug}><a href={`/quand-acheter/${f.slug}/`}>{f.name}</a></li>)}<li><a href="/quand-acheter/" className="more-l">Tous les modèles</a></li></ul></nav>

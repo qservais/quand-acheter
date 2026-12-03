@@ -4,7 +4,7 @@
 .ic{flex:none;width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;overflow:visible;--ic2:var(--red)}
 .ic-xl{width:clamp(48px,5vw,72px);height:clamp(48px,5vw,72px);stroke-width:1.5}
 .h-ic{display:flex;align-items:center;gap:clamp(12px,1.6vw,24px)}.h-ic>span{min-width:0}
-.menu-r a{position:relative}.menu-r .ic{margin-bottom:6px}.menu-c .ic{width:26px;height:26px}.menu-c a>span{flex:1}.menu-c a:has(.ic){justify-content:flex-start}
+.menu-c .ic{width:26px;height:26px}.menu-c a>span{flex:1}.menu-c a:has(.ic){justify-content:flex-start}
 .dock nav a .ic{width:28px;height:28px}.dock nav a[aria-current]{--ic2:currentColor}.dock nav a[aria-current] .ic{--ic2:#ff8b82}
 .cat-g .chips a:has(.ic){gap:10px;padding-left:12px}.cat-g .ic{width:26px;height:26px}
 .when .ic{width:36px;height:36px;margin-bottom:6px}.when .now .ic{--ic2:#fff}
@@ -16,8 +16,8 @@
 .when li:nth-child(2) .ic{animation-delay:.4s,.5s}.when li:nth-child(3) .ic{animation-delay:.55s,.65s}.when li:nth-child(n+4) .ic{animation-delay:.7s,.8s}
 :is(.menu,.dock):popover-open .ic{animation:ic-t .9s cubic-bezier(.3,.7,.2,1) calc(.12s + var(--i,0)*35ms) backwards,ic-b .8s ease-in-out calc(.18s + var(--i,0)*35ms)}
 @supports (animation-timeline:view()){.cat-g .ic{animation:ic-t linear both;animation-timeline:view();animation-range:entry 20% entry 120%}}
-a:is(:hover,:focus-visible)>.ic,.menu-r a:active>.ic,.dock a:active>.ic,.h-ic:hover>.ic,.when li:hover>.ic,.pp-call:hover>.ic{animation:ic-t2 .8s cubic-bezier(.3,.7,.2,1),ic-b2 .7s ease-in-out!important;animation-timeline:auto!important}
-.menu-r li:nth-child(2){--i:1}.menu-r li:nth-child(3){--i:2}.menu-r li:nth-child(4){--i:3}.menu-r li:nth-child(5){--i:4}.menu-r li:nth-child(6){--i:5}.menu-r li:nth-child(7){--i:6}.menu-r li:nth-child(8){--i:7}.menu-r li:nth-child(9){--i:8}.menu-r li:nth-child(n+10){--i:9}
+a:is(:hover,:focus-visible)>.ic,.uv-s a:active>.ic,.dock a:active>.ic,.h-ic:hover>.ic,.when li:hover>.ic,.pp-call:hover>.ic{animation:ic-t2 .8s cubic-bezier(.3,.7,.2,1),ic-b2 .7s ease-in-out!important;animation-timeline:auto!important}
+.uv-s li:nth-child(2){--i:1}.uv-s li:nth-child(3){--i:2}.uv-s li:nth-child(4){--i:3}.uv-s li:nth-child(5){--i:4}.uv-s li:nth-child(n+6){--i:5}
 .dock nav a:nth-child(2){--i:1}.dock nav a:nth-child(3){--i:2}.dock nav a:nth-child(4){--i:3}.dock nav a:nth-child(5){--i:4}.dock nav a:nth-child(6){--i:5}
 /* Barre du bas : l'onglet courant se dessine, un appui rebondit. */
 .tabbar svg path{stroke-dasharray:100;stroke-dashoffset:0}.tabbar a[aria-current] svg path{animation:tab-d .8s cubic-bezier(.3,.7,.2,1) backwards}@keyframes tab-d{from{stroke-dashoffset:100}}

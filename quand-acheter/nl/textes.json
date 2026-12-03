@@ -1944,5 +1944,18 @@
 "Combinaison toute faite ou armoire sur mesure ?": "Kant-en-klare combinatie of kast op maat?",
 "Une combinaison toute faite a un prix fixe, suivi ici. Une armoire composée dans l’outil PAX coûte la somme de ses éléments : suivez alors chaque caisson et chaque porte.": "Een kant-en-klare combinatie heeft een vaste prijs, die we hier volgen. Een kast die je in de PAX-planner samenstelt, kost de som van de onderdelen: volg dan elk frame en elke deur.",
 "Les poignées et l’intérieur sont-ils compris ?": "Zijn knoppen en interieur inbegrepen?",
-"Souvent non : poignées, boutons et accessoires d’intérieur sont vendus à part. Vérifiez la fiche IKEA avant de comparer deux prix.": "Vaak niet: knoppen, grepen en interieuraccessoires worden apart verkocht. Kijk op de IKEA-pagina voor je twee prijzen vergelijkt."
+"Souvent non : poignées, boutons et accessoires d’intérieur sont vendus à part. Vérifiez la fiche IKEA avant de comparer deux prix.": "Vaak niet: knoppen, grepen en interieuraccessoires worden apart verkocht. Kijk op de IKEA-pagina voor je twee prijzen vergelijkt.",
+"Quand acheter {0} ? Meilleur moment pour acheter en {1}": "Beste moment om {0} te kopen in {1}: wanneer kopen?",
+"{0} : {1}, historique des prix": "{0}: {1}, prijsgeschiedenis",
+"Acheter maintenant ou attendre ? {0}": "Nu kopen of wachten? {0}",
+"Bon moment pour acheter.": "Goed moment om te kopen.",
+"Mieux vaut attendre une baisse.": "Beter wachten op een daling.",
+"Prix correct pour le moment.": "Correcte prijs op dit moment.",
+"{0} : {1}. {2}Plus bas relevé : {3}. Historique des prix et bons mois pour acheter.": "{0}: {1}. {2}Laagst gemeten: {3}. Prijsgeschiedenis en goede maanden om te kopen.",
+"Faut-il acheter {0} maintenant ou attendre ?": "Moet je {0} nu kopen of wachten?",
+"Historique des prix en Belgique : tous les produits": "Prijsgeschiedenis in België: alle producten",
+"Historique des prix des smartphones, consoles, téléviseurs, ordinateurs, électroménager et meubles, relevés chaque jour en Belgique.": "Prijsgeschiedenis van smartphones, consoles, tv's, computers, huishoudtoestellen en meubels, elke dag gemeten in België.",
+"Quand acheter {0} ? Meilleur moment pour acheter et prix": "Beste moment om {0} te kopen: prijs en wanneer kopen",
+"src/app/meilleur-moment-pour-acheter/[cat]/page.tsx::Quand acheter {0} ?": "Beste moment om {0} te kopen?",
+"src/app/quand-acheter/[slug]/page.tsx::Quand acheter {0} ?": "Beste moment om {0} te kopen?"
 }

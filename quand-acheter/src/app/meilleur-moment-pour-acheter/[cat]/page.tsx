@@ -20,7 +20,7 @@ export const dynamicParams = false;
 export function generateStaticParams() { return categories.map((c) => ({ cat: c.slug })); }
 export async function generateMetadata({ params }: { params: Promise<{ cat: string }> }): Promise<Metadata> {
   const c = category((await params).cat); if (!c) return {};
-  return share({ title: `Quand acheter ${c.one} ? Le meilleur moment en ${new Date().getMonth() === 11 ? new Date().getFullYear() + 1 : new Date().getFullYear()}`,
+  return share({ title: `Quand acheter ${c.one} ? Meilleur moment pour acheter en ${new Date().getMonth() === 11 ? new Date().getFullYear() + 1 : new Date().getFullYear()}`,
     description: `Meilleur moment pour acheter ${c.one} en Belgique : ${c.bestMonths.map((x) => MONTHS[x - 1]).join(", ")}. Prix du jour, baisses déjà vues et prochaines dates.`,
     path: `/meilleur-moment-pour-acheter/${c.slug}/`, img: `rayon-${c.slug}` });
 }

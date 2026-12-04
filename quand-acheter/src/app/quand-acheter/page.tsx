@@ -1,12 +1,23 @@
 import Icon from "@/components/Icon";
+import { rayons } from "@/components/Menu";
 import { page as share } from "@/lib/share";
 import { families, members } from "@/lib/families";
 import { navCategories, inStock } from "@/lib/data";
 import { crumbs, itemList, ldJson, set } from "@/lib/market";
 export const metadata = share({ title: "Quand acheter ? iPhone, PS5, TV, MacBook…", description: "Le meilleur moment pour acheter un iPhone, une PS5, une TV, un MacBook ou un Dyson en Belgique : mois favorables, prix du jour et plus bas connus.", path: "/quand-acheter/", img: "quand-acheter" });
 export default function Page() {
-  return (<><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson([crumbs(["Quand acheter"]), itemList("Quand acheter", families.map((f) => [`Quand acheter ${f.one} ?`, `/quand-acheter/${f.slug}/`]))]) }} /><h1 className="h-ic"><Icon id="quand" className="ic-xl" /><span>Quand acheter quoi ?</span></h1>
-    {navCategories.map((c) => { const fs = families.filter((f) => f.cat === c.slug); return <section key={c.slug} className="topic"><h2>{c.name}</h2><div className="gl">
+  // Chaque rayon dans sa grande famille, comme dans le menu. Les rayons sans famille du menu restent en fin de liste.
+  const vus = new Set(rayons().flatMap((g) => g.subs.flatMap((x) => x.list.map((c) => c.slug)))), reste = navCategories.filter((c) => !vus.has(c.slug) && families.some((f) => f.cat === c.slug));
+  const groupes = [...rayons().map((g) => ({ name: g.name, subs: g.subs.map((x) => ({ name: x.name, list: x.list.map((c) => navCategories.find((n) => n.slug === c.slug)).filter((c) => !!c) })) })), ...(reste.length ? [{ name: "Autres rayons", subs: [{ name: "", list: reste }] }] : [])];
+  const rayon = (c: (typeof navCategories)[number]) => { const fs = families.filter((f) => f.cat === c.slug); return <section key={c.slug} id={c.slug} className="topic"><h3>{c.name}</h3><div className="gl">
       <a href={`/meilleur-moment-pour-acheter/${c.slug}/`}><span><b>Quand acheter {c.one} ?</b><small>{c.why}</small></span></a>
-      {fs.map((f) => { const m = members(f), im = (m.find((p) => p.image && inStock(p)) ?? m.find((p) => p.image))?.image; return <a key={f.slug} href={`/quand-acheter/${f.slug}/`}>{im && <img src={im} srcSet={set(im)} sizes="84px" alt="" width={84} height={84} loading="lazy" />}<span><b>Quand acheter {f.one} ?</b><small>{f.answer}</small></span></a>; })}</div></section>; })}</>);
+      {fs.map((f) => { const m = members(f), im = (m.find((p) => p.image && inStock(p)) ?? m.find((p) => p.image))?.image; return <a key={f.slug} href={`/quand-acheter/${f.slug}/`}>{im && <img src={im} srcSet={set(im)} sizes="84px" alt="" width={84} height={84} loading="lazy" />}<span><b>Quand acheter {f.one} ?</b><small>{f.answer}</small></span></a>; })}</div></section>; };
+
+  return (<><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson([crumbs(["Quand acheter"]), itemList("Quand acheter", families.map((f) => [`Quand acheter ${f.one} ?`, `/quand-acheter/${f.slug}/`]))]) }} /><h1 className="h-ic"><Icon id="quand" className="ic-xl" /><span>Quand acheter quoi ?</span></h1>
+    <p className="lead">Pour chaque rayon et chaque modèle suivi : les mois où les prix baissent, le prix du jour et le plus bas connu. Choisissez un rayon.</p>
+    <nav aria-label="Quand acheter, par rayon" className="uv uv-big">
+      <div className="uv-r" role="radiogroup" aria-label="Rayons">{groupes.map((g, i) => <label key={g.name}><input type="radio" name="rayon-quand" defaultChecked={i === 0} />{g.name}</label>)}</div>
+      <div className="uv-p">{groupes.map((g) => <section key={g.name} aria-label={g.name}><h2 className="uv-h">{g.name}</h2>{g.subs.map((s) => <div key={s.name} className="uv-t">{g.subs.length > 1 && <p className="uv-tn">{s.name}</p>}{s.list.map(rayon)}</div>)}</section>)}</div>
+    </nav>
+  </>);
 }

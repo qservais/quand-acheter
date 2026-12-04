@@ -6,7 +6,7 @@ import { advice, duels, verdict } from "@/lib/versus";
 import type { Model } from "@/lib/models";
 import { date, ldJson, set } from "@/lib/market";
 import DuelCard from "@/components/DuelCard";
-import { kind } from "@/lib/collections";
+import { cle, kind } from "@/lib/collections";
 import { page as share } from "@/lib/share";
 import { SITE_URL } from "../../../../config/site.mjs";
 const get = (s: string) => duels().find((d) => d.slug === s);
@@ -22,7 +22,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const size = (n: string) => Number(n.match(/\d+/)![0]) * (/To/i.test(n) ? 1000 : 1); caps.sort((x, y) => size(x) - size(y));
   const faq = [{ q: `${d.a.full} ou ${d.b.full} : lequel est le moins cher ?`, a: verdict(d) }, { q: "Lequel acheter ?", a: advice(d) }, ...[d.a, d.b].map((m) => ({ q: `Quel est le plus bas prix connu : ${m.full} ?`, a: `${eur(m.low)}, relevé le ${date(m.lowDate)}.${m.on ? ` Aujourd’hui : dès ${eur(m.min)} chez ${best(m.list[0]).name}.` : ""}` }))];
   const ld = [{ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [["Accueil", "/"], ["Comparer", "/comparer/"], [`${d.a.full} ou ${d.b.full}`, ""]].map(([name, p], i) => ({ "@type": "ListItem", position: i + 1, name, ...(p ? { item: SITE_URL + p } : {}) })) }, { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map((x) => ({ "@type": "Question", name: x.q, acceptedAnswer: { "@type": "Answer", text: x.a } })) }];
-  const near = duels().filter((x) => x.slug !== d.slug && x.a.cat === d.a.cat && [x.a, x.b].some((m) => m === d.a || m === d.b || m.brand === d.a.brand)).slice(0, 12), brand = kind("marque").find((x) => x.h1.toLowerCase() === d.a.brand.toLowerCase());
+  const near = duels().filter((x) => x.slug !== d.slug && x.a.cat === d.a.cat && [x.a, x.b].some((m) => m === d.a || m === d.b || m.brand === d.a.brand)).slice(0, 12), brand = kind("marque").find((x) => cle(x.h1) === cle(d.a.brand));
   return (<>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(ld) }} />
     <nav className="pp-crumb" aria-label="Fil d’Ariane"><a href="/">Accueil</a><span aria-hidden="true">/</span><a href="/comparer/">Comparer</a><span aria-hidden="true">/</span><a href={`/meilleur-moment-pour-acheter/${c.slug}/`}>{c.name}</a></nav>

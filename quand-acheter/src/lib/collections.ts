@@ -13,6 +13,10 @@ const order = (a: Item, b: Item) => Number(buyable(b)) - Number(buyable(a)) || o
 // Une seule couleur par modèle et par prix.
 const solo = (l: Item[]) => { l = chefs(l); const seen = new Set<string>(); return l.filter((p) => { const k = `${split(p.name).base}|${(p.name.match(/\d+\s?(?:Go|To|mm)/gi) ?? []).join()}`.toLowerCase(); return !seen.has(k) && !!seen.add(k); }); };
 const all = () => live().map(withVerdict);
+// Une marque, une page : « Asus » et « ASUS », « DeLonghi » et « De’Longhi », les gammes (« Royal Canin Size ») avec leur marque.
+const GAMME: Record<string, string> = { soundcorebyanker: "soundcore", ecovacsrobotics: "ecovacs", royalcaninbreed: "royalcanin", royalcanincarenutrition: "royalcanin", royalcaninsize: "royalcanin", royalcaninveterinarydiet: "royalcanin", almonature70g: "almonature", hillsprescriptiondiet: "hills", hillsscienceplan: "hills", elemgardentechnic: "elem", escalopro: "escalo", stanleyfatmax: "stanley" };
+const NOM: Record<string, string> = { asus: "Asus", blackdecker: "Black+Decker", ecovacs: "Ecovacs", karcher: "Kärcher", delonghi: "De’Longhi", insta360: "Insta360", royalcanin: "Royal Canin", almonature: "Almo Nature", hills: "Hill’s", soundcore: "Soundcore" };
+export const cle = (b: string) => { const k = b.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]/g, ""); return GAMME[k] ?? k; };
 const BUDGETS: Record<string, number[]> = { smartphones: [200, 300, 400, 500, 800], televiseurs: [500, 800, 1000, 1500], "ordinateurs-portables": [500, 800, 1000, 1500], "ecouteurs-casques": [100, 150, 200], tablettes: [300, 500, 800], "montres-connectees": [200, 300, 500], ecrans: [200, 300, 500], "aspirateurs-robots": [300, 500, 800], "aspirateurs-balais": [300, 500], "appareils-photo": [500, 1000], "machines-a-cafe": [150, 300, 500], "friteuses-air": [100, 150], enceintes: [100, 200, 300], consoles: [300, 500] };
 const GIFT = new Set(["ecouteurs-casques", "enceintes", "montres-connectees", "consoles", "tablettes", "friteuses-air", "machines-a-cafe", "appareils-photo", "smartphones"]);
 let cache: Collection[] | null = null;
@@ -23,8 +27,9 @@ export const collections = (): Collection[] => cache ??= (() => {
       const n = c.name.toLowerCase(); out.push({ slug: `${cat}-moins-de-${max}-euros`, kind: "budget", path: `/selection/${cat}-moins-de-${max}-euros/`, title: `${c.name} à moins de ${max} € : prix du jour en Belgique`, h1: `${c.name} à moins de ${max} €`, short: `Moins de ${max} €`, cat, max, items, ok }); if (!n) break; } }
   for (const max of [50, 100, 150, 200, 300, 500]) { const items = solo(ps.filter((p) => GIFT.has(p.category) && buyable(p) && price(p) <= max && price(p) >= max * 0.35).sort(order)).slice(0, 48); if (!items.length) continue;
     out.push({ slug: `idees-cadeaux-moins-de-${max}-euros`, kind: "cadeau", path: `/selection/idees-cadeaux-moins-de-${max}-euros/`, title: `Idées cadeaux high-tech à moins de ${max} € en Belgique`, h1: `Idées cadeaux à moins de ${max} €`, short: `Moins de ${max} €`, max, items, ok: items.length >= 6 }); }
-  const by = new Map<string, Item[]>(); for (const p of ps) { const b = (p.brand ?? "").replace(/^Soundcore by Anker$/i, "Soundcore").trim(); if (b) by.set(b, [...(by.get(b) ?? []), p]); }
-  for (const [b, l] of by) { const items = solo(l.toSorted(order)); if (l.length < 4) continue; out.push({ slug: slugify(b), kind: "marque", path: `/marque/${slugify(b)}/`, title: `${b} : prix, baisses et bons moments en Belgique`, h1: b, short: b, items, ok: l.filter(inStock).length >= 5 && items.length >= 5 }); }
+  const by = new Map<string, Item[]>(), noms = new Map<string, Map<string, number>>();
+  for (const p of ps) { const k = cle(p.brand ?? ""); if (!k) continue; by.set(k, [...(by.get(k) ?? []), p]); const n = noms.get(k) ?? new Map(); n.set(p.brand!.trim(), (n.get(p.brand!.trim()) ?? 0) + 1); noms.set(k, n); }
+  for (const [k, l] of by) { const b = NOM[k] ?? [...noms.get(k)!].toSorted((x, y) => y[1] - x[1])[0][0]; const items = solo(l.toSorted(order)); if (l.length < 4) continue; out.push({ slug: slugify(b), kind: "marque", path: `/marque/${slugify(b)}/`, title: `${b} : prix, baisses et bons moments en Belgique`, h1: b, short: b, items, ok: l.filter(inStock).length >= 5 && items.length >= 5 }); }
   return out;
 })();
 export const kind = (k: Collection["kind"]) => collections().filter((c) => c.kind === k && c.ok);

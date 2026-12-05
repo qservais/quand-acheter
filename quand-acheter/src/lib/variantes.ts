@@ -23,10 +23,10 @@ export const groupe = (p: { id: string }) => tout().get(p.id);
 export const versions = (p: { id: string }) => groupe(p)?.list.length ?? 1;
 // Une carte par modèle : la première rencontrée, dans l'ordre de la liste.
 export function uniques<T extends { id: string }>(l: T[]): T[] { const vu = new Set<Groupe>(); return l.filter((p) => { const g = groupe(p); if (!g) return true; if (vu.has(g)) return false; vu.add(g); return true; }); }
-// Une carte par modèle, représentée par sa version en stock la moins chère.
+// Une carte par modèle, représentée par sa version en stock la moins chère (ou la moins chère au kilo).
 const prix = (p: Product) => { const b = best(p); return (b.stock ? 0 : 1e6) + b.price; };
-export function chefs<T extends Product>(l: T[]): T[] {
-  const tete = new Map<Groupe, T>(); for (const p of l) { const g = groupe(p); if (g && (!tete.has(g) || prix(p) < prix(tete.get(g)!))) tete.set(g, p); }
+export function chefs<T extends Product>(l: T[], cout: (p: Product) => number = prix): T[] {
+  const tete = new Map<Groupe, T>(); for (const p of l) { const g = groupe(p); if (g && (!tete.has(g) || cout(p) < cout(tete.get(g)!))) tete.set(g, p); }
   return uniques(l).map((p) => { const g = groupe(p); return g ? tete.get(g)! : p; });
 }
 // Choix proposés sur une fiche : pour chaque caractéristique, la version la plus proche de celle affichée.

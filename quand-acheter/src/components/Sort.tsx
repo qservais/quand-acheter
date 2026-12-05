@@ -9,27 +9,32 @@ const TRI: Opt[] = [{ v: "", l: "Conseillés" }, { v: "prix", l: "Prix croissant
 function Pick({ name, label, value, options, onChange }: { name: string; label: string; value: string; options: Opt[]; onChange: (v: string) => void }) {
   return <fieldset className="fp-g"><legend>{label}</legend><div>{options.map((o) => <label key={o.v}><input type="radio" name={name} value={o.v} checked={value === o.v} onChange={() => onChange(o.v)} /><span>{o.l}</span></label>)}</div></fieldset>;
 }
+// Repères propres à un rayon (format, âge, besoin…) : chaque fiche porte les siens dans data-f.
+export type Repere = { id: string; nom: string; opts: Opt[] };
 // Tri et filtres d'un rayon. Sans JavaScript, la liste complète reste dans son ordre d'origine.
-export default function Sort({ brands, id }: { brands: string[]; id: string }) {
+export default function Sort({ brands, id, kilo, reperes = [] }: { brands: string[]; id: string; kilo?: boolean; reperes?: Repere[] }) {
+  const [rep, setRep] = useState<Record<string, string>>({}), tri = kilo ? [{ v: "", l: "Prix au kilo" }, ...TRI.slice(1)] : TRI;
   const [ready, setReady] = useState(false), [by, setBy] = useState(""), [brand, setBrand] = useState(""), [stock, setStock] = useState(false), [max, setMax] = useState(0), [n, setN] = useState(0), [top, setTop] = useState(0), [lim, setLim] = useState(PAS), [plus, setPlus] = useState<HTMLElement | null>(null);
   useEffect(() => { setReady(true); setPlus(document.getElementById(`${id}-plus`)); const ps = [...document.querySelectorAll<HTMLElement>(`#${id} .product`)].map((e) => Number(e.dataset.p)); setTop(Math.ceil(Math.max(...ps) / 50) * 50); }, [id]);
-  useEffect(() => { setLim(PAS); }, [by, brand, stock, max]);
+  useEffect(() => { setLim(PAS); }, [by, brand, stock, max, rep]);
   useEffect(() => { if (!ready) return;
     const els = [...document.querySelectorAll<HTMLElement>(`#${id} .product`)], keep: { e: HTMLElement; o: number }[] = [];
-    els.forEach((e, i) => { const p = Number(e.dataset.p), ok = (!brand || e.dataset.b === brand) && (!stock || e.dataset.s === "1") && (!max || p <= max), o = by === "prix" ? p : by === "cher" ? -p : by === "baisse" ? Number(e.dataset.d) : i; e.style.order = by ? String(Math.round(o)) : ""; if (ok) keep.push({ e, o }); else e.hidden = true; });
+    els.forEach((e, i) => { const p = Number(e.dataset.p), f = (e.dataset.f ?? "").split(" "), ok = (!brand || e.dataset.b === brand) && (!stock || e.dataset.s === "1") && (!max || p <= max) && Object.entries(rep).every(([k, v]) => !v || f.includes(`${k}:${v}`)), o = by === "prix" ? p : by === "cher" ? -p : by === "baisse" ? Number(e.dataset.d) : i; e.style.order = by ? String(Math.round(o)) : ""; if (ok) keep.push({ e, o }); else e.hidden = true; });
     keep.sort((a, b) => a.o - b.o).forEach(({ e }, i) => { e.hidden = i >= lim; });
-    setN(keep.length); }, [ready, by, brand, stock, max, id, lim]);
+    setN(keep.length); }, [ready, by, brand, stock, max, id, lim, rep]);
   const pan = useRef<HTMLDivElement>(null);
   // Le panneau lui-même prend le focus à l'ouverture : pas d'anneau sur « Fermer ».
   useEffect(() => { pan.current?.setAttribute("autofocus", ""); }, [ready]);
   if (!ready) return null;
   const steps = top > 0 ? [0.1, 0.2, 0.35, 0.5, 0.75].map((x) => Math.round((top * x) / 50) * 50).filter((x, i, a) => x > 0 && a.indexOf(x) === i) : [];
   const marques: Opt[] = [{ v: "", l: "Toutes" }, ...brands.map((b) => ({ v: b, l: b }))], budgets: Opt[] = [{ v: "0", l: "Tous" }, ...steps.map((x) => ({ v: String(x), l: `Jusqu’à ${x.toLocaleString("fr-BE")} €` }))];
-  const on = Number(!!by) + Number(!!brand) + Number(!!max) + Number(stock), clear = () => { setBy(""); setBrand(""); setMax(0); setStock(false); };
+  const choisis = Object.values(rep).filter(Boolean).length, on = Number(!!by) + Number(!!brand) + Number(!!max) + Number(stock) + choisis, clear = () => { setBy(""); setBrand(""); setMax(0); setStock(false); setRep({}); };
+  const opts = (r: Repere): Opt[] => [{ v: "", l: "Tous" }, ...r.opts], pose = (k: string) => (v: string) => setRep({ ...rep, [k]: v });
   const count = `${n} produit${n > 1 ? "s" : ""}`;
   return (<>
     <div className="sort" role="group" aria-label="Trier et filtrer">
-      <Select label="Trier" value={by} onChange={setBy} options={TRI} />
+      <Select label="Trier" value={by} onChange={setBy} options={tri} />
+      {reperes.map((r) => <Select key={r.id} label={r.nom} value={rep[r.id] ?? ""} onChange={pose(r.id)} options={opts(r)} />)}
       {brands.length > 1 && <Select label="Marque" value={brand} onChange={setBrand} options={marques} />}
       <Select label="Budget" value={String(max)} onChange={(v) => setMax(Number(v))} options={budgets} />
       <label className="chk"><input type="checkbox" checked={stock} onChange={(e) => setStock(e.target.checked)} /><span>En stock</span></label>
@@ -39,7 +44,8 @@ export default function Sort({ brands, id }: { brands: string[]; id: string }) {
       onClick={(e) => { if (e.target === e.currentTarget) e.currentTarget.hidePopover(); }}><div className="fp-p">
       <div className="fp-top"><b>Trier et filtrer</b><button type="button" className="fp-x" popoverTarget="filtres" popoverTargetAction="hide" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button></div>
       <div className="fp-in">
-        <Pick name="f-tri" label="Trier" value={by} onChange={setBy} options={TRI} />
+        <Pick name="f-tri" label="Trier" value={by} onChange={setBy} options={tri} />
+        {reperes.map((r) => <Pick key={r.id} name={`f-${r.id}`} label={r.nom} value={rep[r.id] ?? ""} onChange={pose(r.id)} options={opts(r)} />)}
         <label className="fp-s"><span>En stock seulement</span><input type="checkbox" role="switch" checked={stock} onChange={(e) => setStock(e.target.checked)} /></label>
         <Pick name="f-budget" label="Budget" value={String(max)} onChange={(v) => setMax(Number(v))} options={budgets} />
         {brands.length > 1 && <Pick name="f-marque" label="Marque" value={brand} onChange={setBrand} options={marques} />}

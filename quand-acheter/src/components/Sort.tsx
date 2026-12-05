@@ -12,8 +12,8 @@ function Pick({ name, label, value, options, onChange }: { name: string; label: 
 // Repères propres à un rayon (format, âge, besoin…) : chaque fiche porte les siens dans data-f.
 export type Repere = { id: string; nom: string; opts: Opt[] };
 // Tri et filtres d'un rayon. Sans JavaScript, la liste complète reste dans son ordre d'origine.
-export default function Sort({ brands, id, kilo, reperes = [] }: { brands: string[]; id: string; kilo?: boolean; reperes?: Repere[] }) {
-  const [rep, setRep] = useState<Record<string, string>>({}), tri = kilo ? [{ v: "", l: "Prix au kilo" }, ...TRI.slice(1)] : TRI;
+export default function Sort({ brands, id, tri: premier, reperes = [] }: { brands: string[]; id: string; tri?: string; reperes?: Repere[] }) {
+  const [rep, setRep] = useState<Record<string, string>>({}), tri = premier ? [{ v: "", l: premier }, ...TRI.slice(1)] : TRI;
   const [ready, setReady] = useState(false), [by, setBy] = useState(""), [brand, setBrand] = useState(""), [stock, setStock] = useState(false), [max, setMax] = useState(0), [n, setN] = useState(0), [top, setTop] = useState(0), [lim, setLim] = useState(PAS), [plus, setPlus] = useState<HTMLElement | null>(null);
   useEffect(() => { setReady(true); setPlus(document.getElementById(`${id}-plus`)); const ps = [...document.querySelectorAll<HTMLElement>(`#${id} .product`)].map((e) => Number(e.dataset.p)); setTop(Math.ceil(Math.max(...ps) / 50) * 50); }, [id]);
   useEffect(() => { setLim(PAS); }, [by, brand, stock, max, rep]);

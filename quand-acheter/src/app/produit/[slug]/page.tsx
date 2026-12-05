@@ -22,6 +22,7 @@ import PriceChart from "@/components/PriceChart";
 import Icon from "@/components/Icon";
 import Follow from "@/components/Follow";
 import Offres from "@/components/Offres";
+import LogoMarchand from "@/components/LogoMarchand";
 import { elsewhere, large, ldJson, set } from "@/lib/market";
 import { allProducts, product, category, withVerdict, buyUrl, merchant, eur, rond, byCategory, navCategories, stale, MONTHS, inStock } from "@/lib/data";
 
@@ -105,7 +106,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
           <Offres slug={p.slug} bol={autres.find((o) => o.name === "Bol")?.url} list={list.map((o) => ({ id: o.id, name: o.name, url: o.url, rel: `${o.aff ? "sponsored " : ""}nofollow noopener`, info: `${o.stock ? "En stock" : o.store ? "Stock selon le magasin" : "Indisponible"}, ${dm(o.date)}${heure(o.at)}`, price: o.price, label: stale(p) && o.own ? "n. c." : eur(o.price), stock: o.stock, store: o.store, aff: o.aff }))} />
           <Follow slug={p.slug} price={cheap.stock ? cheap.price : v.current} />
           {v.tone !== "good" && (fam || navCategories.some((x) => x.slug === c.slug)) && <Remind id={fam ? fam.slug : `rayon-${c.slug}`} months={fam ? fam.months : c.bestMonths} />}
-          <ul className="pp-else" aria-label="Comparer aussi">{autres.filter((o) => o.name !== "Bol").map((o) => <li key={o.name}><a href={o.url} rel={`${o.aff ? "sponsored " : ""}nofollow noopener`} target="_blank" data-m={o.name} data-z="autres"><span>Chercher chez <b>{o.name}</b></span><span className="go" aria-hidden="true">↗</span></a></li>)}</ul>
+          <ul className="pp-else" aria-label="Comparer aussi">{autres.filter((o) => o.name !== "Bol").map((o) => <li key={o.name}><a href={o.url} rel={`${o.aff ? "sponsored " : ""}nofollow noopener`} target="_blank" data-m={o.name} data-z="autres"><LogoMarchand nom={o.name} /><span>Chercher chez <b>{o.name}</b></span><span className="go" aria-hidden="true">↗</span></a></li>)}</ul>
           {near.some(inStock) && <nav className="pp-near" aria-label="Dans le même budget, en stock"><p>Dans le même budget</p><div className="chips">{near.filter(inStock).slice(0, 3).map((x) => <a key={x.id} href={`/produit/${x.slug}/`}>{brief(x.name, 34)}<small>{eur(offers(x)[0].price)}</small></a>)}</div></nav>}
         </section>
       </div>

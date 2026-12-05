@@ -39,12 +39,10 @@ const garde = (r: Repere): Repere => ({ ...r, opts: r.opts.map((o) => ({ ...o, t
 const cout = (p: Product) => { if (p.category === MEM) { const x = parGo(p); return x ? (x.b.stock ? 0 : 2e6) + x.k : 4e6; }
   const x = unite(p); return (x.b.stock ? 0 : 2e6) + (x.c.genre === "piece" ? 1e6 : 0) + x.u; };
 const estMem = (c: { slug: string } | string) => (typeof c === "string" ? c : c.slug) === MEM;
-// Le socle n'a qu'un nom de tri par facing : la page appelle h1 juste avant de lire tri, on retient donc le rayon en cours.
-let rayon = "";
 export const encre: Facing = {
   id: "encre",
   cats: ["cartouches-encre", MEM],
-  h1: (c) => { rayon = c.slug; return estMem(c) ? `${c.name} : le prix par Go` : `${c.name} : le prix par cartouche`; },
+  h1: (c) => estMem(c) ? `${c.name} : le prix par Go` : `${c.name} : le prix par cartouche`,
   lead: (c, ps) => { const n = ps.filter(inStock).length;
     if (estMem(c)) { const k = moinsCherGo(c.slug); return <>Le prix par Go de {n} cartes et clés en stock, recalculé chaque jour, pour comparer une petite et une grande capacité.{k && <> Le Go le moins cher aujourd’hui{" "}: <b>{k}</b>.</>}</>; }
     return <>Le prix par cartouche de {n} cartouches, toners et flacons en stock, recalculé chaque jour, pour comparer les packs, les XL et les compatibles. Le filtre «{" "}Référence{" "}» retrouve la vôtre.</>; },
@@ -52,7 +50,7 @@ export const encre: Facing = {
     if (estMem(c)) { const k = moinsCherGo(c.slug); return { title: `${c.name} : prix par Go et meilleur moment pour acheter`, description: `${c.name} : le prix par Go de ${n} produits en stock, relevé chaque jour en Belgique.${k ? ` Le moins cher : ${k}.` : ""} Meilleurs mois : ${mois(c.bestMonths)}.` }; }
     return { title: `${c.name} : prix par cartouche et meilleur moment pour acheter`, description: `${c.name} : le prix par cartouche de ${n} produits en stock, packs, XL et compatibles compris, relevé chaque jour en Belgique. Meilleurs mois : ${mois(c.bestMonths)}.` }; },
   rang: cout,
-  get tri() { return rayon === MEM ? "Prix par Go" : "Prix par cartouche"; },
+  tri: (cat) => (cat === MEM ? "Prix par Go" : "Prix par cartouche"),
   reperes: (cat) => cat === MEM ? [
     { id: "format", nom: "Format", opts: (["microsd", "sd", "usb"] as const).map((f) => ({ v: f, l: FORMATS[f], t: (n: string) => memoire(n)?.format === f })) },
     { id: "go", nom: "Capacité", opts: [

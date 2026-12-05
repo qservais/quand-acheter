@@ -20,8 +20,8 @@ export type Facing = {
   meta?: (c: Category) => { title: string; description: string } | null;
   // Rang de tri par défaut (le plus petit d'abord) ; sert aussi à choisir la version qui représente un modèle.
   rang?: (p: Product) => number;
-  // Nom du tri par défaut dans le menu « Trier » (« Prix au kilo », « Plus grand écran »…).
-  tri?: string;
+  // Nom du tri par défaut dans le menu « Trier » (« Prix au kilo », « Plus grand écran »…), le même pour toute la famille ou propre au rayon.
+  tri?: string | ((cat: string) => string);
   reperes?: (cat: string) => Repere[];
   carte?: (p: P, groupe: boolean) => Carte | null;
   // Bloc visuel propre au rayon, entre l'accroche et la liste (composant serveur).

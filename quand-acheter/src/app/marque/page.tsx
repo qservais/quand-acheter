@@ -2,7 +2,7 @@ import { kind, facts, price, type Collection } from "@/lib/collections";
 import { rond } from "@/lib/data";
 import { rayons } from "@/components/Menu";
 import { page as share } from "@/lib/share";
-import LogoMarque from "@/components/LogoMarque";
+import LogoMarque, { logoMot } from "@/components/LogoMarque";
 export const metadata = share({ title: "Toutes les marques : prix high-tech en Belgique", description: "Apple, Samsung, Sony, LG, Garmin, Bose : prix du jour et baisses, marque par marque, rangées par rayon.", path: "/marque/" });
 type M = { c: Collection; n: number; from: number };
 // Les marques d'un groupe de rayons, les mieux fournies d'abord.
@@ -20,14 +20,14 @@ export default function Page() {
     <h1>Les marques</h1>
     <p className="lead">{l.length} marques suivies chaque jour. Choisissez un rayon pour voir les marques qui y comptent, ou cherchez par lettre.</p>
     <section className="pp-sec" aria-labelledby="suivies"><h2 id="suivies">Marques populaires</h2>
-      <div className="chips">{top.map(({ c, n }) => <a key={c.slug} href={c.path}><LogoMarque slug={c.slug} />{c.h1}<small className="mq-n">{n}</small></a>)}</div></section>
+      <div className="chips">{top.map(({ c, n }) => <a key={c.slug} href={c.path}><LogoMarque slug={c.slug} nom={c.h1} /><small className="mq-n">{n}</small></a>)}</div></section>
     <section className="pp-sec" aria-labelledby="rayon"><h2 id="rayon">Par rayon</h2>
       <nav aria-label="Marques par rayon" className="uv mq">
         <div className="uv-r" role="radiogroup" aria-label="Rayons">{rayons().map((g, i) => <label key={g.name}><input type="radio" name="rayon-marques" defaultChecked={i === 0} />{g.name}</label>)}</div>
-        <div className="uv-p">{rayons().map((g) => <section key={g.name} aria-label={g.name}><h3 className="uv-h">{g.name}</h3>{g.subs.map((s) => { const m = dans(l, new Set(s.list.map((x) => x.slug)), 8); return m.length > 0 && <div key={s.name} className="uv-s"><h4>{s.name}</h4><ul role="list">{m.map(({ c, n, from }) => <li key={c.slug}><a href={c.path}><LogoMarque slug={c.slug} /><span><b>{c.h1}</b><small>{n} en stock, dès {rond(from)}</small></span></a></li>)}</ul></div>; })}</section>)}</div>
+        <div className="uv-p">{rayons().map((g) => <section key={g.name} aria-label={g.name}><h3 className="uv-h">{g.name}</h3>{g.subs.map((s) => { const m = dans(l, new Set(s.list.map((x) => x.slug)), 8); return m.length > 0 && <div key={s.name} className="uv-s"><h4>{s.name}</h4><ul role="list">{m.map(({ c, n, from }) => <li key={c.slug}><a href={c.path}>{!logoMot(c.slug) && <LogoMarque slug={c.slug} />}<span><b>{logoMot(c.slug) ? <LogoMarque slug={c.slug} nom={c.h1} /> : c.h1}</b><small>{n} en stock, dès {rond(from)}</small></span></a></li>)}</ul></div>; })}</section>)}</div>
       </nav></section>
     <section className="pp-sec" aria-labelledby="az"><h2 id="az">De A à Z</h2>
       <nav className="mq-l" aria-label="Lettres">{lettres.map((x) => <a key={x} href={`#lettre-${x === "#" ? "0" : x}`}>{x}</a>)}</nav>
-      <div className="mq-az">{lettres.map((x) => <div key={x} id={`lettre-${x === "#" ? "0" : x}`}><h3>{x}</h3><ul role="list">{az.filter((c) => lettre(c.h1) === x).map((c) => <li key={c.slug}><a href={c.path}><LogoMarque slug={c.slug} />{c.h1}</a></li>)}</ul></div>)}</div></section>
+      <div className="mq-az">{lettres.map((x) => <div key={x} id={`lettre-${x === "#" ? "0" : x}`}><h3>{x}</h3><ul role="list">{az.filter((c) => lettre(c.h1) === x).map((c) => <li key={c.slug}><a href={c.path}><LogoMarque slug={c.slug} nom={c.h1} /></a></li>)}</ul></div>)}</div></section>
   </>);
 }

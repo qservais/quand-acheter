@@ -24,7 +24,7 @@ export function pouces(name: string, cat: string): number | null {
 }
 // Capacité de stockage, en Go. Portables : le second nombre de « 24 Go/1 To » (le premier est la mémoire vive).
 export function go(name: string, cat: string): number | null {
-  const s = lire(name, cat).axes.Stockage ?? name.match(/\b\d+ ?(?:Go|To)\b/i)?.[0]; if (!s) return null;
+  const s = lire(name, cat).axes["Stockage"] ?? name.match(/\b\d+ ?(?:Go|To)\b/i)?.[0]; if (!s) return null;
   const v = s.split("/").at(cat === "ordinateurs-portables" ? -1 : 0)!.trim(), n = parseInt(v);
   return /\b(?:To|TB)$/i.test(v) ? n * 1024 : n;
 }

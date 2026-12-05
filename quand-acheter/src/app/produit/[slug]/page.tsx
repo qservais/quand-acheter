@@ -9,6 +9,8 @@ import { bolPts, illustre, listed, offers, shops } from "@/lib/offers";
 import { vitrine } from "@/lib/vitrine";
 import { all as models } from "@/lib/models";
 import { choix, groupe, uniques } from "@/lib/variantes";
+import { AU_KILO, poids, parKilo, unite } from "@/lib/kilo";
+import { facing } from "@/lib/facings";
 import { duels } from "@/lib/versus";
 import { kind } from "@/lib/collections";
 import { brief, split } from "@/lib/title";
@@ -20,6 +22,7 @@ import PriceChart from "@/components/PriceChart";
 import Icon from "@/components/Icon";
 import Follow from "@/components/Follow";
 import Offres from "@/components/Offres";
+import LogoMarchand from "@/components/LogoMarchand";
 import { elsewhere, large, ldJson, set } from "@/lib/market";
 import { allProducts, product, category, withVerdict, buyUrl, merchant, eur, rond, byCategory, navCategories, stale, MONTHS, inStock } from "@/lib/data";
 
@@ -55,6 +58,8 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const dm = (d: string) => new Date(d).toLocaleDateString("fr-BE", { day: "numeric", month: "short", timeZone: "UTC" });
   const at = (x: number) => p.history.findLast((h) => h.p === x && h.s) ?? p.history.findLast((h) => h.p === x)!, low = at(lo), high = at(hi);
   const list = offers(p), autres = elsewhere(p.name, p.gtin, p.category).filter((o) => !list.some((x) => x.name === o.name)), top = vitrine(list)[0], cheap = list[0], inS = list.filter((o) => o.stock), gapTo = inS.length > 1 ? Math.round((inS.at(-1)!.price - inS[0].price) * 100) / 100 : 0, old = previous(p);
+  const kilo = AU_KILO.has(p.category), fc = facing(p.category);
+  const parKg = (v: string, prix: number) => { const w = poids(v); return w ? `${eur(parKilo(prix, w))}/${unite(w)}` : ""; };
   const model = models().find((m) => m.list.some((x) => x.id === p.id)), gr = groupe(p), opts = choix(p), vers = gr ? [] : (model?.list ?? []).filter((x) => x.id !== p.id).slice(0, 24);
   const vs = model ? duels().filter((d) => d.a === model || d.b === model).slice(0, 6) : [], brand = kind("marque").find((x) => x.items.some((y) => y.id === p.id) || x.h1.toLowerCase() === (p.brand ?? "").toLowerCase()), bud = kind("budget").find((x) => x.cat === p.category && cheap.stock && cheap.price <= x.max!);
   const fam = families.filter((x) => x.cat === p.category && x.match.test(p.name)).at(-1);
@@ -87,11 +92,12 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       <div className="pp-info">
         {p.brand && <p className="pp-brand">{p.brand}</p>}
         <h1 className="pp-name"><Name name={p.name} brand={p.brand} /></h1>
+        {fc?.fiche?.(p)}
         <div className={`pp-call ${v.tone}`}>
           {(v.tone === "good" || v.tone === "wait") && <Icon id={v.tone === "good" ? "acheter" : "attendre"} />}<span>Notre avis</span><strong>{v.label}</strong><p>{sentence}</p>
           {v.fakePromo && <p><b>Promo à relativiser :</b> le prix a été remonté ces 30 derniers jours avant de baisser. Plus bas sur 90 jours : {eur(v.min90)}.</p>}
         </div>
-        {opts.length > 0 && <nav className="pp-opt" aria-label="Versions">{opts.map((o) => <div key={o.axe}><p id={`axe-${o.axe.replace(/ /g, "-")}`}>{o.axe}</p><ul aria-labelledby={`axe-${o.axe.replace(/ /g, "-")}`}>{o.list.map((x) => <li key={x.v}><a href={x.href} aria-current={x.on ? "true" : undefined} className={x.stock ? undefined : "nul"}><span>{x.v}</span>{!x.on && <small>{x.stock ? rond(x.prix) : "Indisponible"}</small>}</a></li>)}</ul></div>)}</nav>}
+        {opts.length > 0 && <nav className="pp-opt" aria-label="Versions">{opts.map((o) => <div key={o.axe}><p id={`axe-${o.axe.replace(/ /g, "-")}`}>{o.axe}</p><ul aria-labelledby={`axe-${o.axe.replace(/ /g, "-")}`}>{o.list.map((x) => <li key={x.v}><a href={x.href} aria-current={x.on ? "true" : undefined} className={x.stock ? undefined : "nul"}><span>{x.v}</span>{kilo && o.axe === "Conditionnement" && x.stock ? <small>{!x.on && <>{rond(x.prix)} · </>}{parKg(x.v, x.prix)}</small> : !x.on && <small>{x.stock ? rond(x.prix) : "Indisponible"}</small>}</a></li>)}</ul></div>)}</nav>}
         {hi > lo && <div className="pp-gauge" role="img" aria-label={`Prix actuel ${eur(v.current)}, entre ${eur(lo)} et ${eur(hi)}`}>
           <div className="bar"><i style={{ left: `clamp(9px, ${Math.min(100, Math.max(0, ((v.current - lo) / (hi - lo)) * 100))}%, calc(100% - 9px))` }} /></div>
           <span>Plus bas <b>{eur(lo)}</b><small>{date(low.d)}</small></span><span>Plus haut <b>{eur(high.p)}</b><small>{date(high.d)}</small></span></div>}
@@ -100,7 +106,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
           <Offres slug={p.slug} bol={autres.find((o) => o.name === "Bol")?.url} list={list.map((o) => ({ id: o.id, name: o.name, url: o.url, rel: `${o.aff ? "sponsored " : ""}nofollow noopener`, info: `${o.stock ? "En stock" : o.store ? "Stock selon le magasin" : "Indisponible"}, ${dm(o.date)}${heure(o.at)}`, price: o.price, label: stale(p) && o.own ? "n. c." : eur(o.price), stock: o.stock, store: o.store, aff: o.aff }))} />
           <Follow slug={p.slug} price={cheap.stock ? cheap.price : v.current} />
           {v.tone !== "good" && (fam || navCategories.some((x) => x.slug === c.slug)) && <Remind id={fam ? fam.slug : `rayon-${c.slug}`} months={fam ? fam.months : c.bestMonths} />}
-          <ul className="pp-else" aria-label="Comparer aussi">{autres.filter((o) => o.name !== "Bol").map((o) => <li key={o.name}><a href={o.url} rel={`${o.aff ? "sponsored " : ""}nofollow noopener`} target="_blank" data-m={o.name} data-z="autres"><span>Chercher chez <b>{o.name}</b></span><span className="go" aria-hidden="true">↗</span></a></li>)}</ul>
+          <ul className="pp-else" aria-label="Comparer aussi">{autres.filter((o) => o.name !== "Bol").map((o) => <li key={o.name}><a href={o.url} rel={`${o.aff ? "sponsored " : ""}nofollow noopener`} target="_blank" data-m={o.name} data-z="autres"><LogoMarchand nom={o.name} /><span>Chercher chez <b>{o.name}</b></span><span className="go" aria-hidden="true">↗</span></a></li>)}</ul>
           {near.some(inStock) && <nav className="pp-near" aria-label="Dans le même budget, en stock"><p>Dans le même budget</p><div className="chips">{near.filter(inStock).slice(0, 3).map((x) => <a key={x.id} href={`/produit/${x.slug}/`}>{brief(x.name, 34)}<small>{eur(offers(x)[0].price)}</small></a>)}</div></nav>}
         </section>
       </div>

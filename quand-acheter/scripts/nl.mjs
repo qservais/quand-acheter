@@ -6,7 +6,8 @@ import ts from "typescript";
 import { SEGMENTS, RAYONS as CATS, GUIDES, FAMILLES, MORCEAUX } from "../config/adresses-nl.mjs";
 const RAYONS = { ...CATS, ...GUIDES, ...FAMILLES };
 const RACINE = path.resolve(path.dirname(new URL(import.meta.url).pathname), ".."), DEST = path.join(RACINE, ".nl");
-const TEXTES = JSON.parse(fs.readFileSync(path.join(RACINE, "nl/textes.json"), "utf8"));
+// nl/textes.json, plus un fichier par facing de rayon (nl/textes-<famille>.json).
+const TEXTES = Object.assign({}, ...["textes.json", ...fs.readdirSync(path.join(RACINE, "nl")).filter((f) => /^textes-[\w-]+\.json$/.test(f)).sort()].map((f) => JSON.parse(fs.readFileSync(path.join(RACINE, "nl", f), "utf8"))));
 const { PATCHS, FICHIERS } = await import("../nl/patchs.mjs");
 const SEG = new RegExp(`(?<=(?:^|[^\\\\a-z@.])\\\\?/)(${Object.keys(SEGMENTS).sort((a, b) => b.length - a.length).join("|")})(?=\\\\?/|\\.xml|[?#"\`]|$)`, "g");
 const adresse = (t) => { if (Object.hasOwn(RAYONS, t)) return RAYONS[t]; if (/\s/.test(t) && !t.includes("/")) return t; let x = t.replace(SEG, (s) => SEGMENTS[s]); if (!/\s/.test(x)) for (const [a, b] of MORCEAUX) x = x.replaceAll(a, b); return x; };

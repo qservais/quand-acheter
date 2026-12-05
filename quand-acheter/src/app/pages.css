@@ -75,3 +75,8 @@ h1.pp-name{font-size:clamp(24px,2vw,31px)!important;line-height:1.18;letter-spac
 @media (min-width:1400px){.uv-big .gl{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:760px){.uv-big .uv-r{top:var(--hh);background:var(--paper)}.uv-big .gl{grid-template-columns:1fr}}
 .mq ul,.mq-az ul,.uv-big ul{list-style:none;margin:0;padding:0}
+/* Rayons au poids : le prix au kilo en tête, le prix du sac dessous. */
+.line1 b.kg small{font-size:13px;font-weight:400;color:var(--muted)}.sac{display:block;margin-top:2px;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.kg-lead{margin:-12px 0 20px}.pp-kg{margin:-12px 0 20px;font-size:17px;color:var(--muted)}.pp-kg b{color:var(--ink,inherit);font-weight:600}
+/* Logo de marque : page marque (titre) et liste des marques. */
+.lq{flex:none;width:18px;height:18px;margin-right:8px}.uv-s .lq{width:22px;height:22px;margin:0}.mq-az .lq{width:16px;height:16px}.qa-h1[data-logo]{display:flex;align-items:center;gap:16px}.qa-h1[data-logo] .lq{width:44px;height:44px;margin:0}@media (max-width:760px){.qa-h1[data-logo] .lq{width:34px;height:34px}}

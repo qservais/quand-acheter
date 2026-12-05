@@ -63,7 +63,7 @@ body:has(.hero) .site-head{margin-bottom:calc(var(--hh)*-1)}
 @media (max-width:1000px){.bento{grid-template-columns:repeat(3,minmax(0,1fr))}.bento .w{grid-column:auto}.bento .w img{position:static;width:100%;height:auto;margin:14px 0 10px}.bento .w b{font-size:clamp(18px,1.5vw,23px)}}
 
 /* Cartes */
-.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 8px}.edge{padding-inline:8px}.edge .line1,.edge .delta{padding-inline:8px}
+.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 8px}.edge{padding-inline:8px}.edge .line1,.edge .delta,.edge .sac{padding-inline:8px}
 .product{position:relative;text-decoration:none;display:flex;flex-direction:column;gap:6px;min-width:0}.shot{position:relative;display:grid;place-items:center;aspect-ratio:1;background:var(--soft);overflow:hidden}.product .shot{aspect-ratio:4/5;margin-bottom:4px}
 .shot img{width:72%;height:72%;object-fit:contain;mix-blend-mode:multiply;transition:transform .7s var(--ease)}.product:hover .shot img,.product:focus-visible .shot img{transform:scale(1.07)}
 .tag{position:absolute;left:12px;top:12px;background:var(--paper);font-size:12px;padding:3px 9px}.tag.good{background:var(--good);color:var(--paper)}.tag.wait{background:var(--red);color:var(--paper)}.tag.ok{color:var(--amber)}
@@ -129,7 +129,7 @@ details{padding:14px 0;border-bottom:1px solid var(--line)}.market details{borde
 .pp-call{border-radius:20px}.tag{border-radius:var(--pill);padding:4px 12px}.btn{border-radius:var(--pill);min-height:52px;padding:0 28px;font-size:16px}.pp-buy{border-radius:var(--pill)}
 .jump a,.qc-ranges,.qc-ranges button{border-radius:var(--pill)}.season thead .now{border-radius:8px}.season i{border-radius:3px}.pp-gauge .bar{border-radius:4px}
 .search input{border-radius:var(--pill);padding-inline:26px;box-shadow:0 0 0 1px var(--line)}.search input:focus{outline:2px solid transparent;box-shadow:0 0 0 2px var(--ink)}.wide-search input{height:60px;background:var(--sand);box-shadow:none}
-.detail{border-radius:0 0 var(--r) var(--r)}.products{gap:44px 14px}.edge{padding-inline:var(--g)}.edge .line1,.edge .delta{padding-inline:4px}.row{gap:14px}
+.detail{border-radius:0 0 var(--r) var(--r)}.products{gap:44px 14px}.edge{padding-inline:var(--g)}.edge .line1,.edge .delta,.edge .sac{padding-inline:4px}.row{gap:14px}
 .tabs h2,main>section>h2,#liste h2{font-size:clamp(28px,3vw,44px);letter-spacing:-.035em;line-height:1.1}
 .tab-head label{padding:0 18px;border-radius:var(--pill);background:none;font-size:15px;transition:background-color .25s,color .25s}.tab-head label:hover{background:var(--sand)}.tab-head>div{gap:4px}
 .tabs>input:nth-of-type(n):checked~.tab-head label{font-weight:400}

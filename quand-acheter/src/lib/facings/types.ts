@@ -1,0 +1,33 @@
+import type { ReactNode } from "react";
+import type { Category, Product } from "@/lib/data";
+import type { Verdict } from "@/lib/score";
+// Un « facing » : la façon propre à une famille de rayons de présenter ses produits (titre, carte, tri, filtres, repère visuel).
+// Tout est facultatif : un champ absent garde la présentation par défaut du site.
+export type P = Product & { v: Verdict };
+export type Opt = { v: string; l: string; t: (name: string, p: Product) => boolean };
+// Un filtre du rayon. Chaque carte porte ses valeurs dans data-f, sous la forme « id:v ».
+export type Repere = { id: string; nom: string; opts: Opt[] };
+// Ce que la carte montre à la place du prix seul : `prix` remplace le <b> de la ligne du nom, `sous` la ligne « chez … »,
+// `puce` s'affiche sur la photo (repère visuel : 55″, 9 kg, A+++…), `note` remplace « versions » quand la carte regroupe plusieurs versions.
+export type Carte = { prix?: ReactNode; sous?: ReactNode; puce?: ReactNode; note?: string };
+export type Facing = {
+  id: string;
+  cats: string[];
+  // Titre h1 et phrase d'accroche du rayon.
+  h1?: (c: Category) => string;
+  lead?: (c: Category, ps: P[]) => ReactNode;
+  // Titre et description pour les moteurs de recherche.
+  meta?: (c: Category) => { title: string; description: string } | null;
+  // Rang de tri par défaut (le plus petit d'abord) ; sert aussi à choisir la version qui représente un modèle.
+  rang?: (p: Product) => number;
+  // Nom du tri par défaut dans le menu « Trier » (« Prix au kilo », « Plus grand écran »…), le même pour toute la famille ou propre au rayon.
+  tri?: string | ((cat: string) => string);
+  reperes?: (cat: string) => Repere[];
+  carte?: (p: P, groupe: boolean) => Carte | null;
+  // Bloc visuel propre au rayon, entre l'accroche et la liste (composant serveur).
+  Haut?: (x: { c: Category; ps: P[]; cartes: P[] }) => ReactNode;
+  // Ligne sous le titre de la fiche produit.
+  fiche?: (p: P) => ReactNode;
+};
+// Les repères d'un produit, sous la forme « format:grand age:adulte ».
+export const etiquettes = (f: Facing, cat: string, p: Product) => (f.reperes?.(cat) ?? []).flatMap((r) => r.opts.filter((o) => o.t(p.name, p)).map((o) => `${r.id}:${o.v}`)).join(" ");

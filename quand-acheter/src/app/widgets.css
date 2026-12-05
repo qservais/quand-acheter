@@ -103,7 +103,7 @@ body:has(.fb) .rail{margin-bottom:0}
 @media (max-width:760px){.h-ic:has(+.cat-s){margin-block:18px 8px;font-size:26px}.h-ic:has(+.cat-s) .ic-xl{width:40px;height:40px}.cat-s{gap:2px 10px;font-size:16px}.cat-s+.sort+.fb,.cat-s~.fb{margin-top:6px}.cat-q{margin-top:52px}
 .facts-w{overflow-x:auto;margin:16px calc(var(--g)*-1) 20px;scrollbar-width:none}.facts-w .facts{display:flex;flex-wrap:nowrap;width:max-content;margin:0;padding-inline:var(--g)}.facts-w .facts dd{white-space:nowrap}.cat-s a{margin-left:auto}}
 /* Filtres de la recherche : colonne collante sur ordinateur, panneau sur téléphone. */
-.fa{display:grid;grid-template-columns:264px minmax(0,1fr);gap:0 40px;align-items:start;margin-top:36px}.fa-r{min-width:0}.fa .products{margin:0;padding:0}.fa .products .line1{padding-inline:4px}
+.fa{display:grid;grid-template-columns:264px minmax(0,1fr);gap:0 40px;align-items:start;margin-top:36px}.fa-r{min-width:0}.fa .products{margin:0;padding:0}.fa .products .line1,.fa .products .sac{padding-inline:4px}
 .fa-a{position:sticky;top:calc(var(--hh) + 8px);max-height:calc(100vh - var(--hh) - 24px);margin-left:-6px;padding:0 10px 24px 6px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
 .fa-t{display:flex;align-items:center;justify-content:space-between;min-height:48px;margin-bottom:12px;font-size:20px}.fa-t b{font-weight:700;letter-spacing:-.02em}
 .fa-m{min-height:44px;padding:0 4px;border:0;background:none;color:var(--ink);font:inherit;font-size:15px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}.fa-m:disabled{visibility:hidden}

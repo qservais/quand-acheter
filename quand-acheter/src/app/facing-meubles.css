@@ -1,0 +1,58 @@
+/* Meubles : gabarit à l'échelle (porte de 80 cm, lit de 140 × 200 cm, places du canapé). */
+.mb-f{fill:currentColor;fill-opacity:.13;stroke:currentColor;stroke-width:1.25;stroke-linejoin:round}
+.mb-ref{fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:2.5 2}
+.mb-sol{stroke:var(--faint);stroke-width:1}
+
+/* Carte : le gabarit sur la photo, la cote en gros sous le nom. */
+.mb-puce{position:absolute;left:10px;bottom:10px;display:block;padding:5px 7px;border-radius:12px;background:var(--paper);color:var(--ink);line-height:0}
+.mb-puce svg{display:block;overflow:visible}
+.mb-puce-c{padding:7px 8px}
+.fc-meubles .mb-dim{color:var(--muted);font-size:13px;line-height:1.35}
+.fc-meubles .mb-dim b{display:block;margin-bottom:1px;color:var(--ink);font-size:17px;font-weight:600;letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fc-meubles .mb-dim small{font-size:inherit}
+.fc-meubles .mb-dim small+small::before{content:" · "}
+
+/* Au-dessus de la liste : les tailles du rayon, à l'échelle. */
+.mb-g{margin:0 0 36px;padding:22px 26px 18px;border-radius:var(--r);background:var(--soft)}
+.mb-g figcaption{margin:0 0 16px;font-size:14px;color:var(--muted)}
+.mb-g ol{display:grid;grid-template-columns:max-content minmax(0,1fr) max-content;align-items:center;gap:8px 18px;margin:0;padding:0;list-style:none}
+.mb-g li{display:contents}
+.mb-g li>b{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mb-g li>small{font-size:13px;line-height:1.3;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mb-bar{position:relative;display:block;height:16px}
+.mb-bar i{display:block;height:100%;border:1.25px solid var(--ink);border-radius:4px;background:color-mix(in srgb,var(--ink) 13%,transparent)}
+.mb-g ol[style] .mb-bar::after{content:"";position:absolute;left:var(--porte);top:-5px;bottom:-5px;border-left:1.25px dashed var(--muted)}
+.mb-tete span{position:relative;display:block;height:12px}
+.mb-tete em{position:absolute;left:var(--porte);bottom:-2px;transform:translateX(-50%);font-size:11px;font-style:normal;color:var(--muted);white-space:nowrap}
+.mb-g-c .mb-bar{height:auto;color:var(--ink);line-height:0}
+.mb-regle span{position:relative;display:block;height:18px;border-top:1px solid var(--faint)}
+.mb-regle em{position:absolute;top:3px;transform:translateX(-50%);font-size:11px;font-style:normal;color:var(--muted);font-variant-numeric:tabular-nums}
+.mb-regle em:first-child{transform:none}
+.mb-regle em::before{content:"";position:absolute;left:50%;top:-7px;height:5px;border-left:1px solid var(--faint)}
+.mb-regle em:first-child::before{left:0}
+.mb-regle small{align-self:start}
+.mb-g>p{margin:14px 0 0;font-size:13px;color:var(--muted)}
+@media (prefers-reduced-motion:no-preference){
+  .mb-bar i{transform-origin:left;animation:mb-in .8s var(--ease) both;animation-delay:calc(var(--i,0) * 70ms)}
+}
+@keyframes mb-in{from{transform:scaleX(0)}}
+
+/* Fiche produit : le gabarit à côté des cotes. */
+.mb-fiche{display:flex;align-items:center;gap:14px;margin:-12px 0 20px}
+.mb-fiche .mb-puce{position:static;flex:none;background:var(--soft)}
+.mb-fiche b{display:block;font-size:16px;font-weight:500;font-variant-numeric:tabular-nums}
+.mb-fiche small{display:block;font-size:14px;color:var(--muted)}
+
+@media (max-width:760px){
+  .mb-puce{left:8px;bottom:8px;padding:4px 5px;border-radius:10px}
+  .mb-puce svg{zoom:.82}
+  .fc-meubles .mb-dim b{font-size:16px}
+  .mb-g{padding:18px 16px 14px;margin-bottom:28px;border-radius:var(--r-s)}
+  .mb-g ol{grid-template-columns:minmax(0,1fr) max-content;grid-auto-flow:row dense;gap:2px 12px}
+  .mb-g li>b{grid-column:1;font-size:14px}
+  .mb-g li>small{grid-column:2;font-size:12px}
+  .mb-bar,.mb-regle span,.mb-tete span{grid-column:1/-1}
+  .mb-bar{height:14px;margin-bottom:7px}
+  .mb-g ol[style] .mb-bar::after{top:-3px;bottom:-3px}
+  .mb-regle small{display:none}
+}

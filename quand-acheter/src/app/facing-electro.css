@@ -1,0 +1,24 @@
+/* Gros électroménager : les gabarits du rayon, à l'échelle (--k = pixels par centimètre). */
+.elg{--k:1.05px;margin:0;padding:24px 28px 22px;background:var(--sand);border-radius:var(--r)}
+.elg figcaption{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;margin-bottom:22px;font-size:14px;color:var(--muted)}.elg figcaption b{font-size:16px;font-weight:600;color:var(--ink)}
+.elg ol{display:flex;gap:12px 36px;margin:0;padding:0 0 4px;list-style:none;overflow-x:auto;scrollbar-width:thin}
+.elg li{display:flex;flex-direction:column;flex:none;min-width:104px;font-size:13px;line-height:1.45;color:var(--muted);font-variant-numeric:tabular-nums}
+.elg li b{color:var(--ink);font-weight:500}.elg .elg-l{margin-bottom:2px;font-size:15px;font-weight:600}
+.elg-d{display:flex;align-items:flex-end;height:calc(var(--hm) * var(--k));margin-bottom:12px}
+.elg-s{display:block;width:calc(var(--w) * var(--k));height:calc(var(--h) * var(--k));overflow:visible}
+.elg-s,.elg-pi{fill:var(--paper);stroke:var(--ink);stroke-width:1.25;stroke-linejoin:round;stroke-linecap:round}
+.elg-s .elg-f,.elg-pi .elg-f{fill:var(--fog)}.elg-s .elg-p{stroke-width:2.4}.elg-s .elg-n{fill:none;stroke:var(--faint);stroke-dasharray:3 3}.elg-s .elg-c line{stroke:var(--muted);stroke-width:1}
+/* Les silhouettes montent du sol l'une après l'autre, comme sur un plan. */
+.elg-s{animation:elg-monte .8s var(--ease) backwards;animation-delay:calc(var(--i, 0) * 90ms)}
+@keyframes elg-monte{from{clip-path:inset(100% -4px -4px -4px)}to{clip-path:inset(-4px)}}
+@media (prefers-reduced-motion:reduce){.elg-s{animation:none}}
+@media (max-width:760px){.elg{--k:.58px;padding:18px 18px 16px;border-radius:var(--r-s)}.elg figcaption{margin-bottom:16px;font-size:13px}.elg figcaption b{font-size:15px}.elg ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px;overflow:visible}.elg li{min-width:0;font-size:12.5px}.elg .elg-l{font-size:14px}.elg-d{margin-bottom:8px}}
+.fc-electro .elg+.sort{margin-top:28px}
+/* Pastille de la carte : petite silhouette et taille. */
+.elg-pu{position:absolute;left:10px;bottom:10px;display:inline-flex;align-items:center;gap:6px;max-width:calc(100% - 20px);padding:4px 11px 4px 8px;border-radius:var(--pill);background:var(--paper);color:var(--muted);font-size:12px;line-height:1.25;transition:opacity .3s var(--ease)}
+.elg-pu b{color:var(--ink);font-weight:600;white-space:nowrap}.elg-pu span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.elg-pi{display:block;flex:none;width:auto;height:16px;stroke-width:1.1}.elg-pi .elg-p{stroke-width:1.6}.elg-pi .elg-n,.elg-pi .elg-c{display:none}
+@media (hover:hover){.product:hover .elg-pu,.product:focus-visible .elg-pu{opacity:0}}
+/* Fiche produit : le gabarit et ce qu'il coûte. */
+.elg-fi{margin:-12px 0 20px;font-size:16px;color:var(--muted)}.elg-fi b{color:var(--ink);font-weight:600}
+.elg-fc{display:flex;align-items:center;gap:10px;margin-bottom:6px;color:var(--ink)}.elg-fc .elg-pi{height:22px}

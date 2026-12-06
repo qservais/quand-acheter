@@ -11,7 +11,7 @@
 :is(.row,.rail,.qa-wrap)::-webkit-scrollbar-track{margin-inline:var(--bar-x);background:linear-gradient(var(--line),var(--line)) center/100% 2px no-repeat}
 :is(.row,.rail,.qa-wrap)::-webkit-scrollbar-thumb{border:solid #0000;border-width:7px 0;border-radius:2px/9px;background:var(--ink) padding-box}
 :is(.row,.rail,.qa-wrap)::-webkit-scrollbar-thumb:hover,:is(.row,.rail,.qa-wrap)::-webkit-scrollbar-thumb:active{border-width:5px 0;border-radius:4px/9px}}
-.qc-table{scrollbar-color:var(--faint) #0000}.ticker.off,.ticker{scrollbar-width:none}
+.qc-table{scrollbar-color:var(--faint) #0000}
 @supports not selector(::-webkit-scrollbar){.row,.rail,.qa-wrap{scrollbar-width:thin;scrollbar-color:var(--ink) var(--line)}}
 /* Flèches : réservées à la souris, le doigt n'en a pas besoin. */
 .arrows.arrows{display:none}

@@ -1,0 +1,31 @@
+name: Rayons bol (passage manuel)
+# Relit tout de suite quelques rayons bol (BOL_RAYONS), sans attendre le relevé quotidien, puis publie le site.
+on:
+  workflow_dispatch:
+    inputs:
+      rayons: { description: "Rayons, séparés par des virgules (ex. dessertes,lego)", default: "dessertes" }
+      pages: { description: "Pages bol au plus (50 produits par page)", default: "20" }
+permissions: { contents: write, actions: write }
+concurrency: { group: collect, cancel-in-progress: false }
+jobs:
+  bol:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults: { run: { working-directory: quand-acheter } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Rayons bol demandés
+        run: node scripts/bol.mjs
+        env: { BOL_RAYONS: "${{ inputs.rayons }}", BOL_PAGES: "${{ inputs.pages }}" }
+      - name: Commit des fiches (la publication suit)
+        run: |
+          git config user.name "quandacheter-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet || (git commit -m "[CF-Pages-Skip] Rayons bol : ${{ inputs.rayons }}")
+          for i in 1 2 3 4; do git pull --rebase --autostash && git push && exit 0; sleep 15; done; exit 1
+      - name: Publier le site
+        run: gh workflow run publier.yml -R "$GITHUB_REPOSITORY" --ref main
+        env: { GH_TOKEN: "${{ github.token }}" }

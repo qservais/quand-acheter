@@ -9,13 +9,15 @@ import { CATEGORIES } from "../config/categories.mjs";
 import { pasNeuf, sameBol } from "./match-bol.mjs";
 import { DATA, json, ouvrir, sleep, today } from "./garder.mjs";
 const BASE = process.env.BOL_URL || "https://quandacheter.com/api/bol", NL = path.join(DATA, "nl.json"), ETAT = path.join(DATA, "bol-rayons.json");
+// BOL_RAYONS=dessertes,lego : seulement ces rayons (passage manuel, workflow bol-rayons.yml), lus même s'ils l'ont déjà été aujourd'hui.
+const SEULS = new Set((process.env.BOL_RAYONS || "").split(",").map((x) => x.trim()).filter(Boolean));
 const BUDGET = Number(process.env.BOL_PAGES || 80), min = Object.fromEntries(CATEGORIES.map((c) => [c.slug, c.minPrice]));
 const chemin = (u) => u?.replace(/^https:\/\/www\.bol\.com\//, "");
 async function main() {
   const { P, garder, fermer, n } = await ouvrir(["bol"]), db = await json(NL, { rayons: {}, p: {} }), etat = await json(ETAT, {}); db.p ??= {};
   // Noms des fiches des autres marchands, par rayon.
   const ailleurs = new Map(); for (const p of P.values()) if (p.merchant !== "bol") (ailleurs.get(p.category) ?? ailleurs.set(p.category, []).get(p.category)).push(p.name);
-  const L = Object.entries(RAYONS_BOL).flatMap(([r, x]) => x.cats.map((c) => [r, c, x])).filter(([r, c]) => etat[`${r}|${c}`] !== today).sort(([a, b], [c, d]) => (etat[`${a}|${b}`] ?? "").localeCompare(etat[`${c}|${d}`] ?? ""));
+  const L = Object.entries(RAYONS_BOL).flatMap(([r, x]) => x.cats.map((c) => [r, c, x])).filter(([r, c]) => SEULS.size ? SEULS.has(r) : etat[`${r}|${c}`] !== today).sort(([a, b], [c, d]) => (etat[`${a}|${b}`] ?? "").localeCompare(etat[`${c}|${d}`] ?? ""));
   let pages = 0, noms = 0, lus = 0, doublons = 0, ecartes = 0, stop = false;
   for (const [cat, bcat, { max, exclut, min: plancher }] of L) {
     if (stop || pages >= BUDGET) break;

@@ -9,11 +9,6 @@ h1,h2{font-weight:700}h1{font-family:var(--body),sans-serif;font-size:clamp(32px
 h2{font-size:20px;margin:88px 0 24px;letter-spacing:-.01em}
 
 /* Bandeau */
-.ticker{position:relative;background:var(--red);color:var(--paper);overflow:hidden;font-size:13px}.ticker-track{display:flex;width:max-content;animation:tape 90s linear infinite}
-.ticker:hover .ticker-track,.ticker:focus-within .ticker-track,.ticker.off .ticker-track{animation-play-state:paused}.ticker.off{overflow-x:auto}.ticker-row{display:flex}
-.ticker a{min-height:44px;display:inline-flex;align-items:center;gap:6px;padding:0 22px;text-decoration:none;white-space:nowrap}.ticker b{font-variant-numeric:tabular-nums}.ticker i{font-style:normal;margin-left:8px}
-.ticker a:focus-visible,.ticker-stop:focus-visible{outline-color:var(--paper);outline-offset:-4px}
-.ticker-stop{position:sticky;float:right;right:0;z-index:1;width:44px;height:44px;margin-left:-44px;border:0;background:var(--red);color:var(--paper);font:inherit;cursor:pointer;display:grid;place-items:center}
 @keyframes tape{to{transform:translateX(-50%)}}
 
 /* En-tête */
@@ -63,6 +58,7 @@ body:has(.hero) .site-head{margin-bottom:calc(var(--hh)*-1)}
 @media (max-width:1000px){.bento{grid-template-columns:repeat(3,minmax(0,1fr))}.bento .w{grid-column:auto}.bento .w img{position:static;width:100%;height:auto;margin:14px 0 10px}.bento .w b{font-size:clamp(18px,1.5vw,23px)}}
 
 /* Cartes */
+.bandeau{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:6px 16px;background:var(--red);color:var(--paper);font-size:15px;font-weight:500;line-height:1.25;text-align:center;text-decoration:none}.bandeau svg{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:translate .25s var(--ease)}.bandeau:focus-visible{outline-color:var(--paper);outline-offset:-4px}@media (hover:hover){.bandeau:hover span{text-decoration:underline;text-underline-offset:3px}.bandeau:hover svg{translate:4px 0}}
 .products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 8px}.edge{padding-inline:8px}.edge .line1,.edge .delta,.edge .sac{padding-inline:8px}
 .product{position:relative;text-decoration:none;display:flex;flex-direction:column;gap:6px;min-width:0}.shot{position:relative;display:grid;place-items:center;aspect-ratio:1;background:var(--soft);overflow:hidden}.product .shot{aspect-ratio:4/5;margin-bottom:4px}
 .shot img{width:72%;height:72%;object-fit:contain;mix-blend-mode:multiply;transition:transform .7s var(--ease)}.product:hover .shot img,.product:focus-visible .shot img{transform:scale(1.07)}
@@ -120,7 +116,7 @@ details{padding:14px 0;border-bottom:1px solid var(--line)}.market details{borde
 .products .product,.guides a,.bento a,.season-wrap{animation:reveal linear both;animation-timeline:view();animation-range:entry 0% entry 45%}@keyframes reveal{from{transform:translateY(48px)}}
 .products .product:nth-child(4n+2),.bento a:nth-child(4n+2){animation-range:entry 5% entry 52%}.products .product:nth-child(4n+3),.bento a:nth-child(4n+3){animation-range:entry 10% entry 59%}.products .product:nth-child(4n){animation-range:entry 15% entry 66%}
 .foot-mark path{animation:up linear both;animation-timeline:view();animation-range:entry 0% entry 80%}@keyframes up{from{transform:translateY(90px)}}.foot-mark g:last-child path{animation-range:entry 10% entry 95%}}}
-@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}html{scroll-behavior:auto}*,::before,::after{transition:none!important;animation:none!important}.ticker{overflow-x:auto}.ticker-stop{display:none}.product:hover img,.star:hover img,.rail a:hover i{transform:none!important}}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}html{scroll-behavior:auto}*,::before,::after{transition:none!important;animation:none!important}.product:hover img,.star:hover img,.rail a:hover i{transform:none!important}}
 
 .hero .big{font-size:.74em;line-height:1.02}
 @media (min-width:901px) and (max-width:1075px){.site-head{gap:0 16px}.site-head nav{gap:0 16px;font-size:13px}.site-head nav:first-of-type a:nth-child(n+4){display:none}}

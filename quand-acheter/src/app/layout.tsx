@@ -3,7 +3,7 @@ import { Hanken_Grotesk } from "next/font/google";
 import Logo, { Wordmark } from "@/components/Logo";
 import { FEATURED } from "@/lib/guides";
 import Motion from "@/components/Motion";
-import Ticker from "@/components/Ticker";
+import Bandeau from "@/components/Bandeau";
 import TabBar from "@/components/TabBar";
 import Dock from "@/components/Dock";
 import Menu, { Burger, PiedRayons } from "@/components/Menu";
@@ -20,8 +20,7 @@ import "./facing-saison.css";
 import "./facing-meubles.css";
 import "./facing-jeux.css";
 import { SITE_NAME, SITE_URL } from "../../config/site.mjs";
-import { inStock, live, navCategories, withVerdict } from "@/lib/data";
-import { quote } from "@/lib/market";
+import { navCategories } from "@/lib/data";
 import { AUTRE, LANGUE } from "@/lib/langue";
 import { OUVERT } from "../../config/langues.mjs";
 
@@ -36,18 +35,10 @@ export const metadata: Metadata = {
 };
 export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#e8190c" };
 // Bandeau : calculé une fois pour toutes les pages. Les produits qui ont bougé, sinon deux par rayon.
-type Q = ReturnType<typeof quote>;
-let cotes: Q[] | null = null;
-function bandeau(): Q[] {
-  if (cotes) return cotes;
-  const vus = new Map<string, number>();
-  return cotes = live().filter(inStock).map(withVerdict).map(quote).sort((a, b) => Math.abs(b.changePct) - Math.abs(a.changePct)).filter((q) => { const n = vus.get(q.category) ?? 0; vus.set(q.category, n + 1); return q.change !== 0 || n < 2; }).slice(0, 16);
-}
 // Navigateur réglé en néerlandais (ou en français, sur l'autre site) : même page dans sa langue, une fois. Un choix fait à la main est retenu sur l'appareil.
 // Les moteurs de recherche et les navigateurs dans une autre langue ne sont jamais redirigés.
 const SUIVRE = `(function(){try{var d=document,s=localStorage,u=new URL(location.href),k="langue";if(u.searchParams.has(k)){s.setItem(k,"1");u.searchParams.delete(k);history.replaceState(null,"",u.pathname+u.search+u.hash)}function go(){var a=d.querySelector('link[rel="alternate"][hreflang="${LANGUE === "fr" ? "nl" : "fr"}-BE"]');return a&&a.href}if(!s.getItem(k)){var l=(navigator.languages||[navigator.language]).map(function(x){return x.slice(0,2).toLowerCase()}).filter(function(x){return x==="fr"||x==="nl"})[0];if(l==="${LANGUE === "fr" ? "nl" : "fr"}"&&!/bot|crawl|spider|lighthouse/i.test(navigator.userAgent)){var h=go();if(h){location.replace(h+location.hash);return}}}addEventListener("DOMContentLoaded",function(){var h=go();d.querySelectorAll("a[data-langue]").forEach(function(a){if(h)a.href=h+"?langue=1"})})}catch(e){}})()`;
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  const quotes = bandeau();
   return (
     <html lang="fr-BE" suppressHydrationWarning className={body.variable}>
       <body>
@@ -58,7 +49,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@graph": [
           { "@type": "Organization", "@id": `${SITE_URL}/#org`, name: SITE_NAME, url: `${SITE_URL}/`, logo: `${SITE_URL}/apple-icon`, description: "Prix high-tech relevés chaque jour en Belgique et historique des prix.", areaServed: "BE" },
           { "@type": "WebSite", "@id": `${SITE_URL}/#site`, name: SITE_NAME, url: `${SITE_URL}/`, inLanguage: "fr-BE", potentialAction: { "@type": "SearchAction", target: `${SITE_URL}/produits/?q={search_term_string}`, "query-input": "required name=search_term_string" }, publisher: { "@id": `${SITE_URL}/#org` } }] }) }} />
-        <Ticker items={quotes} />
+        <Bandeau />
         <header className="site-head">
           <a className="skip" href="#contenu">Aller au contenu</a>
           <nav aria-label="Catégories principales"><Burger />{navCategories.slice(0, 4).map((c) => <a key={c.slug} href={`/meilleur-moment-pour-acheter/${c.slug}/`}>{c.name}</a>)}</nav>

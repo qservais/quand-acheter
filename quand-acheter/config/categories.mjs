@@ -254,6 +254,27 @@ export const CATEGORIES = [
     minPrice: 10, bestMonths: [1], why: "Soldes dès le 3 janvier en Belgique : après les fêtes, les puzzles de Noël et les éditions de l'année baissent." },
   { slug: "coffrets-de-jeu", one: "un coffret de jeu", name: "Coffrets de jeu (Playmobil, Schleich…)", match: /(?!)/, liste: true,
     minPrice: 15, bestMonths: [1, 11], why: "Soldes dès le 3 janvier en Belgique. Avant Noël, les remises jouets se concentrent en novembre, avec le Black Friday et les folders jouets." },
+  // Rayons à forte commission, alimentés par bol seulement (config/bol-rayons/mode, loisirs, bebe-cuisine).
+  { slug: "parfums", one: "un parfum", name: "Parfums", match: /(?!)/, liste: true,
+    minPrice: 20, bestMonths: [1, 7, 11], why: "Les grands parfums sont le plus remisés au Black Friday, fin novembre, et pendant les soldes (dès le 3 janvier et le 1er juillet en Belgique). Avant Noël, la Saint-Valentin et la fête des mères, la demande soutient les prix." },
+  { slug: "montres", one: "une montre", name: "Montres", match: /(?!)/, liste: true,
+    minPrice: 20, bestMonths: [1, 7, 11], why: "Les montres de marque sont surtout remisées au Black Friday, fin novembre, et pendant les soldes (dès le 3 janvier et le 1er juillet en Belgique). En décembre, la demande des cadeaux de fin d'année tire les prix vers le haut." },
+  { slug: "valises", one: "une valise", name: "Valises", match: /(?!)/, liste: true,
+    minPrice: 35, bestMonths: [1, 11], why: "On achète surtout ses valises avant les vacances d'été, quand les prix tiennent. Les meilleures remises tombent hors saison : au Black Friday, fin novembre, et aux soldes d'hiver, dès le 3 janvier en Belgique." },
+  { slug: "jeux-video", one: "un jeu vidéo", name: "Jeux PS5 et Switch", match: /(?!)/, liste: true,
+    minPrice: 15, bestMonths: [1, 7, 11], why: "Un jeu perd souvent une bonne part de son prix dans les mois qui suivent sa sortie. Les plus grosses remises tombent au Black Friday fin novembre et aux soldes (dès le 3 janvier et le 1er juillet en Belgique) ; les jeux édités par Nintendo baissent rarement." },
+  { slug: "pianos-numeriques", one: "un piano numérique", name: "Pianos numériques", match: /(?!)/, liste: true,
+    minPrice: 100, bestMonths: [1, 7, 11], why: "Les marques présentent souvent leurs nouveaux modèles au salon NAMM, fin janvier, et les anciens modèles baissent alors. Les remises tombent aussi au Black Friday et aux soldes de janvier et de juillet ; à la rentrée des académies de musique, la demande remonte." },
+  { slug: "fitness", one: "un appareil de fitness", name: "Appareils de fitness", match: /(?!)/, liste: true,
+    minPrice: 80, bestMonths: [7, 11], why: "La demande culmine en janvier, avec les bonnes résolutions, et les prix baissent peu. L'été est la saison creuse : les soldes de juillet et le Black Friday fin novembre offrent les meilleures remises." },
+  { slug: "poussettes", one: "une poussette", name: "Poussettes", match: /(?!)/, liste: true,
+    minPrice: 90, bestMonths: [1, 7, 11], why: "Les marques renouvellent leurs coloris et modèles chaque année, et les versions sortantes baissent alors de prix. Les plus fortes remises tombent au Black Friday fin novembre et aux soldes (dès le 3 janvier et le 1er juillet en Belgique)." },
+  { slug: "sieges-auto", one: "un siège auto", name: "Sièges auto", match: /(?!)/, liste: true,
+    minPrice: 50, bestMonths: [1, 7, 11], why: "Les sièges auto de marque sont rarement bradés, mais ils baissent surtout au Black Friday fin novembre et pendant les soldes (dès le 3 janvier et le 1er juillet en Belgique). Vérifiez que le modèle est homologué i-Size (R129)." },
+  { slug: "babyphones", one: "un babyphone", name: "Babyphones", match: /(?!)/, liste: true,
+    minPrice: 25, bestMonths: [1, 7, 11], why: "Comme l'électronique, les babyphones connaissent leurs meilleures remises au Black Friday fin novembre, puis aux soldes (dès le 3 janvier et le 1er juillet en Belgique)." },
+  { slug: "poeles-casseroles", one: "des poêles et casseroles", name: "Poêles et casseroles", match: /(?!)/, liste: true,
+    minPrice: 20, bestMonths: [1, 7, 11], why: "Les poêles et sets de casseroles de marque (Tefal, BK, Demeyere…) sont souvent en promotion ; les remises les plus larges tombent au Black Friday fin novembre et aux soldes (dès le 3 janvier et le 1er juillet en Belgique)." },
 ];
 
 const norm = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-");

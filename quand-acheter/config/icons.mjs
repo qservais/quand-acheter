@@ -147,6 +147,17 @@ export const ICONS = {
   "jeux-de-societe": [["M6 6h20v20H6z"], [[dot(11, 11), "blink"], [dot(16, 16), "blink"], [dot(21, 21), "blink"]]],
   puzzles: [["M5 9h7a2.500 2.500 0 1 1 5 0h7v7a2.500 2.500 0 1 1 0 5v6H5v-6a2.500 2.500 0 1 0 0-5z"], [["M11 21h5", "draw"]]],
   "coffrets-de-jeu": [["M5 13h22v14H5zM5 13l3-5h16l3 5"], [["M16 17a2 2 0 1 0 .01 0M13.500 25v-3h5v3", "pop"]]],
+  // Mode, loisirs, bébé
+  parfums: [["M9 13h14v15H9zM13 9h6v4h-6z"], [[dot(24, 6), "blink"], [dot(27, 9), "blink"], [dot(27, 4), "blink"]]],
+  montres: [[drum(7, 16), "M12 4h8l1 6M11 10l1-6M12 28h8l1-6M11 22l1 6"], [["M16 12v4l2.500 2", "spin", "16px 16px"]]],
+  valises: [["M6 10h20v16H6zM12 10V6h8v4M9 26v2M23 26v2"], [["M12 14v8M20 14v8", "draw"]]],
+  "jeux-video": [["M9 11h14a5 5 0 0 1 5 5v3a4 4 0 0 1-7 2.600L19 19h-6l-2 2.600A4 4 0 0 1 4 19v-3a5 5 0 0 1 5-5z"], [["M10 13.500v4M8 15.500h4", "pop"], [dot(21, 14.5), "blink"], [dot(23.5, 17), "blink"]]],
+  "pianos-numeriques": [["M3 10h26v12H3zM8 16v6M13 16v6M18 16v6M23 16v6"], [["M6.500 10v6M11.500 10v6M20 10v6M25 10v6", "pop"]]],
+  fitness: [["M4 13v6M8 10v12M24 10v12M28 13v6M8 16h16"], [["M12 16h8", "draw"]]],
+  poussettes: [["M6 16a10 10 0 0 1 10-10v10zM6 16h20l-3 6H9zM26 16l2-6"], [["M10 25.5a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0M19 25.5a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0", "pop"]]],
+  "sieges-auto": [["M11 4h6l2 13h6v7H11z"], [["M13.500 9l3 8M11 24l-2 3M25 24l2 3", "draw"]]],
+  babyphones: [["M11 8h10v18H11zM16 4v4M14 21h4"], [["M25 12a6 6 0 0 1 0 8M7 12a6 6 0 0 0 0 8", "blink"]]],
+  "poeles-casseroles": [["M4 16h18a9 7 0 0 1-18 0zM22 16h7"], [[steam(10, 12), "up"], [steam(15, 12), "up"]]],
   // Avis
   acheter: [[drum(12.5, 16)], [["M10 16.500l4.200 4.200 8-9", "draw"]]],
   attendre: [[drum(12.5, 16)], [["M16 9v7l4.500 3", "spin", "16px 16px"]]],

@@ -240,6 +240,20 @@ export const CATEGORIES = [
     minPrice: 60, bestMonths: [1, 7], why: "Les soldes de janvier et de juillet sont les meilleurs moments." },
   { slug: "bureaux", one: "un bureau", name: "Bureaux et chaises de bureau", match: /(?!)/, liste: true,
     minPrice: 50, bestMonths: [1, 7], why: "Les soldes de janvier et de juillet sont les meilleurs moments." },
+  // Alimenté par bol seulement (config/bol.mjs).
+  { slug: "dessertes", one: "une desserte", name: "Dessertes", match: /(?!)/, liste: true,
+    minPrice: 20, bestMonths: [1, 7], why: "Les soldes de janvier et de juillet sont les meilleurs moments." },
+  // Jouets : alimentés par bol seulement (config/bol-rayons/tendance.mjs).
+  { slug: "lego", one: "un set LEGO", name: "LEGO", match: /(?!)/, liste: true,
+    minPrice: 10, bestMonths: [1, 7, 11], why: "Deux vagues de nouveautés par an, en janvier et en juin. Les remises arrivent au Black Friday et aux soldes (dès le 3 janvier et le 1er juillet en Belgique) ; un set retiré du catalogue devient souvent plus cher." },
+  { slug: "cartes-pokemon", one: "des cartes Pokémon", name: "Cartes Pokémon", match: /(?!)/, liste: true,
+    minPrice: 10, bestMonths: [1, 2], why: "Environ 4 extensions par an, à prix public fixe. À chaque sortie et avant Noël, les ruptures font monter les prix chez les revendeurs ; après les fêtes, la demande retombe et les réassorts ramènent souvent les prix vers le prix public." },
+  { slug: "jeux-de-societe", one: "un jeu de société", name: "Jeux de société", match: /(?!)/, liste: true,
+    minPrice: 10, bestMonths: [1, 11], why: "Hors promotions, le prix des grands titres bouge peu. Les remises se concentrent au Black Friday et aux soldes de janvier (dès le 3 janvier en Belgique)." },
+  { slug: "puzzles", one: "un puzzle", name: "Puzzles", match: /(?!)/, liste: true,
+    minPrice: 10, bestMonths: [1], why: "Soldes dès le 3 janvier en Belgique : après les fêtes, les puzzles de Noël et les éditions de l'année baissent." },
+  { slug: "coffrets-de-jeu", one: "un coffret de jeu", name: "Coffrets de jeu (Playmobil, Schleich…)", match: /(?!)/, liste: true,
+    minPrice: 15, bestMonths: [1, 11], why: "Soldes dès le 3 janvier en Belgique. Avant Noël, les remises jouets se concentrent en novembre, avec le Black Friday et les folders jouets." },
 ];
 
 const norm = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-");

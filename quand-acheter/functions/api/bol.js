@@ -1,6 +1,8 @@
 // Prix bol en direct pour une fiche : /api/bol?fiche=<slug>. Muet (204) tant que BOL_CLIENT_ID et BOL_CLIENT_SECRET manquent.
+// Produits d'une catégorie bol d'un rayon : /api/bol?rayon=<rayon>&cat=<catégorie bol>&page=<n> (config/bol.mjs), lu par scripts/bol.mjs.
 // bol demande un prix toujours à jour : la réponse vit 5 minutes. Seule la correspondance produit (EAN) est gardée une semaine.
 import { sameBol, recherches } from "../../scripts/match-bol.mjs";
+import { RAYONS_BOL } from "../../config/bol.mjs";
 const API = "https://api.bol.com/marketing/catalog/v1", SITE = "1565503";
 const H = { "Content-Type": "application/json; charset=utf-8", "X-Content-Type-Options": "nosniff", "X-Robots-Tag": "noindex" };
 const rep = (status, body, age = 0) => new Response(body ? JSON.stringify(body) : null, { status, headers: { ...H, "Cache-Control": age ? `public, max-age=${age}` : "no-store" } });
@@ -35,9 +37,32 @@ async function bol(env, path, origin) {
 }
 // Même modèle ou rien, et un prix plausible. Trois références au plus, dans l'ordre de bol.
 export const choisir = (p, results) => (results ?? []).filter((x) => /^\d{13}$/.test(x.ean ?? "") && x.offer?.price >= p.price * 0.55 && x.offer.price <= p.price * 1.8 && sameBol(p.name, x.title ?? "")).slice(0, 3).map((x) => [x.ean, x.title]);
+// Une page de la liste « populaires » d'une catégorie bol, en français et en néerlandais (titre et adresse de chaque langue).
+async function liste(env, path, origin, lang) {
+  await compter(origin);
+  const r = await fetch(API + path, { headers: { Authorization: `Bearer ${await token(env)}`, Accept: "application/json", "Accept-Language": lang } });
+  if (r.status === 404 || r.status === 406) return null; if (!r.ok) throw new Error(`bol ${r.status}`); return r.json();
+}
+const sur = (u, re) => { try { const x = new URL(u); return x.protocol === "https:" && re.test(x.hostname) ? x.href : null; } catch { return null; } };
+async function rayon(env, url, r) {
+  const page = Number(url.searchParams.get("page") ?? "1"), cat = url.searchParams.get("cat") ?? "";
+  if (!Object.hasOwn(RAYONS_BOL, r) || !RAYONS_BOL[r].cats.includes(cat) || !Number.isInteger(page) || page < 1 || page > 10) return rep(400, { erreur: "rayon" });
+  const c = caches.default, k = new Request(`${url.origin}/api/bol?rayon=${r}&cat=${cat}&page=${page}`), hit = await c.match(k); if (hit) return hit;
+  const q = `/products/lists/popular?country-code=BE&category-id=${cat}&page=${page}&page-size=50&include-image=true&include-offer=true&include-rating=true`;
+  const fr = await liste(env, q, url.origin, "fr-BE"); if (!fr) return rep(404, { erreur: "vide" });
+  const nl = new Map(((await liste(env, q, url.origin, "nl-BE"))?.results ?? []).map((x) => [x.ean, x]));
+  const l = (fr.results ?? []).flatMap((x) => {
+    const u = sur(x.url, /(^|\.)bol\.com$/), image = sur(x.image?.url, /(^|\.)s-bol\.com$/), n = nl.get(x.ean);
+    if (!/^\d{13}$/.test(x.ean ?? "") || !(x.offer?.price > 0) || x.offer.price > 1e5 || !u || !image || !x.title) return [];
+    return [{ ean: x.ean, titre: String(x.title).slice(0, 400), prix: x.offer.price, url: u, image, note: x.rating ?? null, titreNl: n?.title ? String(n.title).slice(0, 400) : null, urlNl: sur(n?.url, /(^|\.)bol\.com$/) }];
+  });
+  const b = rep(200, { page, pages: Math.min(fr.totalPages ?? 1, 10), l }, 21600); await c.put(k, b.clone()); return b;
+}
 export async function onRequestGet({ request, env }) {
   if (!env.BOL_CLIENT_ID || !env.BOL_CLIENT_SECRET) return rep(204);
-  const url = new URL(request.url), slug = url.searchParams.get("fiche") ?? "";
+  const url = new URL(request.url), r = url.searchParams.get("rayon");
+  if (r !== null) { try { return await rayon(env, url, r); } catch (e) { console.error("bol rayon", String(e)); return rep(503, { erreur: String(e).includes("limite") ? "limite" : "indisponible" }); } }
+  const slug = url.searchParams.get("fiche") ?? "";
   if (!/^[a-z0-9-]{3,160}$/.test(slug)) return rep(400, { erreur: "fiche" });
   try {
     const c = caches.default, kr = new Request(`${url.origin}/api/bol?fiche=${slug}`), hit = await c.match(kr); if (hit) return hit;

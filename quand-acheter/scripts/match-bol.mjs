@@ -1,6 +1,12 @@
 // Titres de bol ramenés à la forme des nôtres avant la comparaison stricte de match.mjs.
 import { same, toks, codes } from "./match.mjs";
 const NON = /(reconditionn|refurb|occasion|tweedehands|modele etranger|etranger|buitenlands|import|bundle|bundel|pack |kit de|ensemble|adapte|convient|geschikt|compatible|de rechange|housse|hoes|coque|etui|protecteur|protection d|sacs? a|\bsac\b|filtres? |strap-it|bracelet en silicone|bandje|support mural|\bsd\b)/;
+// Rayons du catalogue bol : on n'écarte que ce qui n'est pas neuf ou vient d'un autre marché ; les accessoires du rayon passent par son « exclut ».
+const USAGE = /(reconditionn|refurb|\boccasion\b|tweedehands|modele etranger|\betranger\b|buitenlands|\bimport)/;
+// Titre qui commence par un accessoire (« Housse pour iPad… », « Filtre pour hotte… ») : pas le produit du rayon,
+// sauf quand le rayon vend cet accessoire (« Sacs d'aspirateur » au rayon sacs-aspirateur).
+const ACCESSOIRE = /^\W*(housses?|coques?|etuis?|protections?|protege|films?|verres? trempes?|chargeurs?|cables?|supports?|sacs?|filtres?|pieces? de rechange|tetes? de rechange|brossettes?|bracelets?|sleeves?|classeurs?)\b/;
+export const pasNeuf = (t, rayon = "") => { const f = fold(t), a = f.match(ACCESSOIRE)?.[1]; return USAGE.test(f) || (!!a && !rayon.includes(a.slice(0, 4))); };
 const fold = (t) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 const TR = [[/\b(negro|preto|schwarz)\b/gi, "noir"], [/\b(blanco|blancos|bianco|weiss|wit)\b/gi, "blanc"], [/\b(azul|blu|blauw)\b/gi, "bleu"], [/\b(verde|groen)\b/gi, "vert"], [/\b(plata|argento|zilver)\b/gi, "argent"], [/\b(rojo|rosso|rood)\b/gi, "rouge"], [/\b(rosa|roze)\b/gi, "rose"], [/(p[uú]rpura|\bmorado\b|\blilas\b|\blila\b|\bpaars\b)/gi, "violet"], [/\b(grijs|grigio)\b/gi, "gris"], [/\b(midnight|middernacht)\b/gi, "minuit"], [/\bstarlight\b/gi, "lumière stellaire"], [/\bbruin\b|\bmarron\b|\bbrown\b/gi, "brun"]];
 // Détails techniques sans rapport avec le modèle.

@@ -4,6 +4,7 @@ import { page as share } from "@/lib/share";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Name from "@/components/Name";
+import { finition, split } from "@/lib/title";
 import { best, others } from "@/lib/offers";
 import Remind from "@/components/Remind";
 import ProductCard from "@/components/ProductCard";
@@ -38,6 +39,18 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     ...(cheap ? [{ q: `Quel est le prix le plus bas aujourd’hui ?`, a: `${cheap.p.name} à ${eur(cheap.p.v.current)}, au ${date(cheap.p.lastSeen)}.${floor ? ` Le plus bas prix connu de la famille est ${eur(floor.lo)} (${floor.p.name}, le ${date(floor.low.d)}).` : ""}` }] : []),
     ...f.points.map(([q, a]) => ({ q, a })),
   ];
+  // « CPU 18 Cœurs / GPU 40 Cœurs » et « 18 CPU / 40 GPU » : une seule écriture, et « 48 Go » ne se coupe pas.
+  const cfg = (s: string) => s.replace(/CPU (\d+) C(?:œ|oe)urs\s*\/\s*GPU (\d+) C(?:œ|oe)urs/i, "CPU $1 / GPU $2").replace(/^(\d+) CPU\s*\/\s*(\d+) GPU$/i, "CPU $1 / GPU $2").replace(/(\d) (Go|To)\b/g, "$1\u00a0$2");
+  // Versions d'un même modèle regroupées : le nom une fois, puis une ligne par configuration (puce, mémoire, stockage).
+  // Couleurs et claviers d'une même configuration tiennent sur une ligne : son prix est celui de la moins chère, de préférence en AZERTY.
+  const groups = (() => { const m = new Map<string, typeof all>(); for (const x of all.slice(0, 80)) { const b = split(x.p.name, x.p.brand).base; (m.get(b) ?? m.set(b, []).get(b)!).push(x); }
+    return [...m].map(([base, l]) => { const sp = new Map(l.map((x) => [x, split(x.p.name, x.p.brand).specs.map(cfg)])), common = l.length > 1 ? sp.get(l[0])!.filter((s) => l.every((x) => sp.get(x)!.includes(s))) : [];
+      const lines = new Map<string, typeof all>(); for (const x of l) { const k = sp.get(x)!.filter((s) => !common.includes(s) && !finition(s)).join(" · "); (lines.get(k) ?? lines.set(k, []).get(k)!).push(x); }
+      const ord = (x: (typeof all)[number]) => [Number(!x.stock), best(x.p).price, Number(!/AZERTY/i.test(x.p.name))];
+      return { base, l, common: common.filter((s) => !finition(s)), lines: [...lines].map(([label, r]) => { const fin = [...new Set(r.flatMap((x) => sp.get(x)!.filter((s) => finition(s) && !common.includes(s))))];
+        const x = r.toSorted((a, b) => { const p = ord(a), q = ord(b); return p[0] - q[0] || p[1] - q[1] || p[2] - q[2]; })[0];
+        const coul = fin.filter((s) => !/^(AZERTY|QWERTY)$/i.test(s)), clav = fin.filter((s) => /^(AZERTY|QWERTY)$/i.test(s)).sort();
+        return { label, x, fin: [coul.length > 1 ? `${coul.length} couleurs` : coul[0], clav.join(" ou ")].filter(Boolean).join(" · ") }; }) }; }); })();
   const sib = families.filter((x) => x.cat === f.cat && x.slug !== f.slug), guides = GUIDES.filter((g) => g.cat === f.cat).slice(0, 4);
   const ld = [{ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Accueil", item: `${SITE_URL}/` }, { "@type": "ListItem", position: 2, name: "Quand acheter", item: `${SITE_URL}/quand-acheter/` }, { "@type": "ListItem", position: 3, name: f.name }] },
     { "@context": "https://schema.org", "@type": "FAQPage", dateModified: day, mainEntity: faq.map((x) => ({ "@type": "Question", name: x.q, acceptedAnswer: { "@type": "Answer", text: x.a } })) },
@@ -53,7 +66,11 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     <ol className="year">{MONTHS.map((n, i) => { const on = f.months.includes(i + 1); return <li key={n} className={`${on ? "best" : ""}${m === i + 1 ? " now" : ""}`}><span>{n[0].toUpperCase() + n.slice(1)}</span>{on && <small>favorable</small>}{m === i + 1 && !on && <small>ce mois-ci</small>}</li>; })}</ol>
     <h2>Prix par modèle</h2>
     <div className="qa-wrap" tabIndex={0} role="group" aria-label={`Prix : ${f.name}`}><table className="qa-table"><thead><tr><th scope="col">Modèle</th><th scope="col">Aujourd’hui</th><th scope="col">Plus bas connu</th><th scope="col">Écart</th></tr></thead>
-      <tbody>{all.slice(0, 60).map((x) => <tr key={x.p.id}><th scope="row"><a href={`/produit/${x.p.slug}/`}>{x.p.image ? <img className="qa-img" src={x.p.image} alt="" width={56} height={56} loading="lazy" decoding="async" /> : <span className="qa-img" aria-hidden="true" />}<Name name={x.p.name} /></a></th><td>{(() => { const o = best(x.p); return o.stock ? <><b>{eur(o.price)}</b>{others(x.p) > 0 && <small>{o.name}</small>}</> : <small>Indisponible</small>; })()}</td><td className="qa-low">{x.known ? <><small className="qa-lb">Plus bas connu</small>{eur(x.lo)}<small>{date(x.low.d)}</small></> : <small>Premier relevé</small>}</td><td className={!x.known || !x.stock ? "qa-nil" : undefined}>{!x.known || !x.stock ? "–" : x.gap < 0.005 ? <span className="lowtag">Au plus bas</span> : `+${Math.round(x.gap * 100)} %`}</td></tr>)}</tbody></table></div>
+      {groups.map((g) => { const one = g.l.length === 1, img = g.l.find((x) => x.p.image)?.p.image, px = g.l.filter((x) => x.stock).map((x) => best(x.p).price), neuf = g.l.every((x) => !x.known);
+        return <tbody key={g.base} className={one ? undefined : "qa-g"}>
+          {!one && <tr className="qa-gh"><th colSpan={4} scope="rowgroup"><span className="qa-gt">{img ? <img className="qa-img" src={img} alt="" width={56} height={56} loading="lazy" decoding="async" /> : <span className="qa-img" aria-hidden="true" />}<span><b>{g.base}</b><small>{[...g.common, `${g.l.length} versions`, px.length ? `dès ${eur(Math.min(...px))}` : "indisponibles", ...(neuf ? [`suivies depuis le ${court(g.l.map((x) => x.p.history[0].d).sort()[0])}`] : [])].join(" · ")}</small></span></span></th></tr>}
+          {(one ? [{ label: "", x: g.l[0], fin: "" }] : g.lines).map(({ label, x, fin }) => <tr key={x.p.id} className={one ? undefined : `qa-v${neuf ? " qa-n" : ""}`}><th scope="row"><a href={`/produit/${x.p.slug}/`}>{one ? <>{x.p.image ? <img className="qa-img" src={x.p.image} alt="" width={56} height={56} loading="lazy" decoding="async" /> : <span className="qa-img" aria-hidden="true" />}<Name name={x.p.name} /></> : <span className="nm"><span className="sr">{g.base}, </span><span className="nm-b">{label || fin}</span>{label && fin && <small>{fin}</small>}</span>}</a></th><td>{(() => { const o = best(x.p); return o.stock ? <><b>{eur(o.price)}</b>{others(x.p) > 0 && <small>{o.name}</small>}</> : <small>Indisponible</small>; })()}</td><td className="qa-low">{x.known ? <><small className="qa-lb">{one ? "Plus bas connu" : "Plus\u00a0bas"}</small>{" "}{eur(x.lo)}{" "}<small>{one ? date(x.low.d) : `le\u00a0${court(x.low.d).replace(" ", "\u00a0")}`}</small></> : neuf && !one ? "–" : <small>Suivi depuis le {one ? date(x.p.history[0].d) : court(x.p.history[0].d)}</small>}</td><td className={!x.known || !x.stock ? "qa-nil" : undefined}>{!x.known || !x.stock ? "–" : x.gap < 0.005 ? <span className="lowtag">Au plus bas</span> : `+${Math.round(x.gap * 100)} %`}</td></tr>)}
+        </tbody>; })}</table></div>
     <section className="pp-faq qa-faq"><h2>Questions fréquentes</h2>{faq.map((x, i) => <details key={x.q} className="acc" open={i === 0}><summary>{nb(x.q)}</summary><p>{x.a}</p></details>)}</section>
     {here.length > 1 && <><h2>Modèles en stock</h2><div className="products">{here.filter((x) => x.p.image).slice(0, 8).map((x) => <ProductCard key={x.p.id} p={x.p} />)}</div></>}
     {guides.length > 0 && <><h2>Bien choisir</h2><div className="gl">{guides.map((g) => <a key={g.slug} href={`/guides/${g.slug}/`}><span><b>{g.title}</b><small>{g.description}</small></span></a>)}</div></>}

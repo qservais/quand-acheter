@@ -11,10 +11,13 @@ import gros from "./bol-rayons/gros.mjs";
 import maison from "./bol-rayons/maison.mjs";
 import autres from "./bol-rayons/autres.mjs";
 import tendance from "./bol-rayons/tendance.mjs";
+import mode from "./bol-rayons/mode.mjs";
+import loisirs from "./bol-rayons/loisirs.mjs";
+import bebeCuisine from "./bol-rayons/bebe-cuisine.mjs";
 export const RAYONS_BOL = {
   // Seul rayon venu uniquement de bol : la catégorie « Chariots de cuisine ».
   dessertes: { cats: ["30849"], max: 150 },
-  ...techA, ...techB, ...gros, ...maison, ...autres, ...tendance,
+  ...techA, ...techB, ...gros, ...maison, ...autres, ...tendance, ...mode, ...loisirs, ...bebeCuisine,
 };
 const mots = (t) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().split(/[^a-z0-9]+/).filter((x) => x.length > 2);
 const COTES = /\d+(?:[.,]\d+)? ?x ?\d+(?:[.,]\d+)?(?: ?x ?\d+(?:[.,]\d+)?)? ?cm\b/i;

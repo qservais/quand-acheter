@@ -1,5 +1,7 @@
 // Sépare le modèle (grand) de ses caractéristiques (petit).
 const COLOR = /^(noir|noire|blanc|blanche|gris|argent|argenté|bleu|rouge|vert|rose|or|violet|mauve|orange|beige|crème|jaune|titane|bordeaux|graphite|anthracite|minuit|lumière|bronze|black|white|grey|silver|pearl|menthe|turquoise|brun|cerise|acier|inox|zwart|lavande|squad)$/i;
+// Couleur ou clavier : ce qui ne change ni la machine ni, en général, le prix.
+export const finition = (s: string) => /^(AZERTY|QWERTY)$/i.test(s) || COLOR.test(s.split(/[\s,/]/)[0]);
 export function split(name: string, brand?: string | null): { base: string; specs: string[] } {
   let t = name.replace(/\s+/g, " ").trim(); const specs: string[] = [];
   if (brand && t.toLowerCase().startsWith(brand.toLowerCase() + " ") && t.length > brand.length + 4 && t.slice(brand.length + 1).split(" ")[0].length > 2) t = t.slice(brand.length + 1);

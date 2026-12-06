@@ -1,5 +1,7 @@
 name: Anciens prix (archives publiques)
 on:
+  # Chaque dimanche soir : les fiches arrivées dans la semaine retrouvent leurs anciens prix quand les archives en ont.
+  schedule: [{ cron: "15 22 * * 0" }]
   workflow_dispatch:
     inputs:
       minutes: { description: "Durée en minutes", default: "290" }

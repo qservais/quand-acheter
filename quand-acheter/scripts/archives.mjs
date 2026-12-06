@@ -9,8 +9,10 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms)), json = async (f, d)
 const OUT = path.join(DATA, "anciens.json"), ETAT = path.join(DATA, "archives.json"), pts = await json(OUT, {}), etat = await json(ETAT, { vu: {}, liste: {} });
 // Produits suivis, retrouvés par numéro (Coolblue, IKEA), par adresse Vanden Borre ou par adresse exacte (autres magasins).
 const num = new Map(), adr = new Map(), ikea = new Map(), propres = new Map(), P = new Map();
+// Fiche la plus récente : une archive Common Crawl déjà parcourue l'est de nouveau quand des fiches sont arrivées depuis (passage chaque semaine).
+let RECENT = "";
 const rayonCle = (u) => { try { return new URL(u).pathname.replace(/^\/(fr|nl)\//, "").replace(/\/$/, "").toLowerCase(); } catch { return ""; } };
-for (const f of await fs.readdir(path.join(DATA, "products"))) { const r = await json(path.join(DATA, "products", f)); if (!r?.history?.length) continue; const now = r.history.at(-1).p; P.set(r.id, { now, gtin: r.gtin, u: r.url }); if (r.merchant === "coolblue") num.set(r.id.slice(9), r.id); if (r.merchant === "vandenborre") adr.set(rayonCle(r.url), r.id); if (r.merchant === "ikea") ikea.set(r.id.slice(5), r.id); if (!["coolblue", "vandenborre", "ikea", "steam"].includes(r.merchant)) propres.set(r.url, [...(propres.get(r.url) ?? []), r.id]); }
+for (const f of await fs.readdir(path.join(DATA, "products"))) { const r = await json(path.join(DATA, "products", f)); if (!r?.history?.length) continue; const now = r.history.at(-1).p; P.set(r.id, { now, gtin: r.gtin, u: r.url }); if ((r.firstSeen ?? "") > RECENT) RECENT = r.firstSeen; if (r.merchant === "coolblue") num.set(r.id.slice(9), r.id); if (r.merchant === "vandenborre") adr.set(rayonCle(r.url), r.id); if (r.merchant === "ikea") ikea.set(r.id.slice(5), r.id); if (!["coolblue", "vandenborre", "ikea", "steam"].includes(r.merchant)) propres.set(r.url, [...(propres.get(r.url) ?? []), r.id]); }
 // Offres des autres magasins : même adresse exacte, rangées sous « produit|magasin ».
 const exact = new Map(), cleUrl = (u) => { try { const x = new URL(u); return x.hostname.replace(/^www\./, "") + x.pathname.replace(/\/$/, "").toLowerCase(); } catch { return ""; } };
 // Une page qui porte plusieurs produits (variantes Zooplus) ne dit pas lequel est archivé : écartée.
@@ -91,16 +93,16 @@ async function ikeaSeul() {
 async function commoncrawl() {
   const c = JSON.parse((await brut("https://index.commoncrawl.org/collinfo.json"))?.toString() ?? "[]").filter((x) => x.id.slice(8, 12) >= SINCE);
   for (const k of c) for (const pre of ["www.vandenborre.be/fr/*", "www.coolblue.be/nl/product/*", "www.coolblue.be/fr/produit/*", "www.coolblue.be/en/product/*", "www.gomibo.be/fr/*", "fr.alternate.be/*", "www.electrodepot.be/fr/*", "www.ikea.com/be/fr/p/*", "www.ikea.com/be/nl/p/*", "www.mr-bricolage.be/*", "www.zooplus.be/shop/*", "www.zooplus.nl/shop/*", "www.maxizoo.be/*"]) {
-    const cl = `${k.id}|${pre}`; if (etat.liste[cl] || Date.now() > FIN) continue;
+    const cl = `${k.id}|${pre}`; if ((typeof etat.liste[cl] === "string" ? etat.liste[cl] >= RECENT : false) || Date.now() > FIN) continue;
     const b = await brut(`https://index.commoncrawl.org/${k.id}-index?url=${encodeURIComponent(pre)}&output=json&fl=url,timestamp,filename,offset,length&filter=status:200`, { t: 120000 }); await sleep(2500);
-    if (b === null) { if (Date.now() < FIN) etat.essai = { ...(etat.essai ?? {}), [cl]: (etat.essai?.[cl] ?? 0) + 1 }; if ((etat.essai?.[cl] ?? 0) >= 3) etat.liste[cl] = 1; continue; }
+    if (b === null) { if (Date.now() < FIN) etat.essai = { ...(etat.essai ?? {}), [cl]: (etat.essai?.[cl] ?? 0) + 1 }; if ((etat.essai?.[cl] ?? 0) >= 3) { etat.liste[cl] = new Date().toISOString().slice(0, 10); delete etat.essai[cl]; } continue; }
     const rows = [], brisee = []; for (const x of b.toString().split("\n")) if (x[0] === "{") { try { rows.push(JSON.parse(x)); } catch { brisee.push(1); } }
     // Réponse coupée : on prend ce qui est lisible et on redemandera la liste (trois fois au plus).
     let n = 0, complet = !brisee.length; if (!complet && (etat.essai = { ...(etat.essai ?? {}), [cl]: (etat.essai?.[cl] ?? 0) + 1 })[cl] >= 3) complet = true;
     for (const r of rows) { const i = id(r.url); if (!i || !neuf(i, r.timestamp)) continue; if (Date.now() > FIN) { complet = false; break; }
       const o = Number(r.offset), w = await brut(`https://data.commoncrawl.org/${r.filename}`, { range: `bytes=${o}-${o + Number(r.length) - 1}`, t: 60000 }, 2); await sleep(300); if (!w) continue; lus++; fait(i, r.timestamp);
       let h; try { h = zlib.gunzipSync(w).toString(/vandenborre/.test(r.url) ? "latin1" : "utf8"); } catch { continue; } if (noter(i, r.timestamp, prix(h, seul(i)))) { ajout++; n++; } await garder(); }
-    if (complet) etat.liste[cl] = 1; console.log(`[cc ${k.id}] ${pre} : ${rows.length} pages, ${n} prix`);
+    if (complet) { etat.liste[cl] = new Date().toISOString().slice(0, 10); if (etat.essai) delete etat.essai[cl]; } console.log(`[cc ${k.id}] ${pre} : ${rows.length} pages, ${n} prix`);
   }
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === new URL(import.meta.url).pathname) {

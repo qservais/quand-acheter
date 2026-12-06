@@ -24,7 +24,7 @@ const fixed: Record<string, () => Card> = {
   calendrier: () => ({ over: "Calendrier", title: nb("Quel mois acheter quoi ?") }),
 };
 const extra = (): [string, () => Card][] => [
-  ["idees-cadeaux", () => ({ over: "Par budget", title: "Idées cadeaux high-tech par budget" })],
+  ["idees-cadeaux", () => ({ over: "Par budget", title: "Idées cadeaux par budget" })],
   ["comparer", () => ({ over: "Modèle contre modèle", title: nb("Lequel acheter ?") })],
   ["cyber-monday", () => ({ over: fr(nextCyber()), title: `Cyber Monday ${nextCyber().slice(0, 4)}`, list: deals.slice(0, 3).map((x) => ({ name: split(x.p.name).base, price: eur(x.p.v.current), off: `−${Math.round(x.d.off * 100)} %` })) })],
   ["soldes", () => { const s = nextSales(); return { over: "Belgique", title: `${s.name} ${s.from.slice(0, 4)}`, sub: `Du ${fr(s.from)} au ${fr(s.to)}` }; }],

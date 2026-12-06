@@ -28,6 +28,9 @@ export const MERCHANTS = [
   { id: "mrbricolage", name: "Mr Bricolage", country: "BE", origin: "https://www.mr-bricolage.be", listOnly: true, productUrl: /mr-bricolage\.be\//, affiliate: (u) => u },
   // IKEA : lu par scripts/ikea.mjs (fiches de meubles).
   { id: "ikea", name: "IKEA", country: "BE", origin: "https://www.ikea.com", listOnly: true, productUrl: /ikea\.com\/be\/fr\/p\//, affiliate: (u) => u },
+  // bol : lu par scripts/bol.mjs (rayons alimentés par son catalogue, config/bol.mjs). Lien partenaire bol.
+  { id: "bol", name: "Bol", country: "BE", origin: "https://www.bol.com", listOnly: true, productUrl: /bol\.com\/be\/(fr|nl)\/p\//,
+    affiliate: (u) => `https://partner.bol.com/click/click?p=2&t=url&s=1565503&f=TXL&url=${encodeURIComponent(u)}&name=fiche` },
   { id: "steam", name: "Steam", country: "BE", origin: "https://store.steampowered.com", listOnly: true, productUrl: /store\.steampowered\.com\/app\//, affiliate: (u) => u },
   // MediaMarkt renvoie 403 aux robots : désactivé (à remplacer par son flux Awin une fois inscrit).
   {

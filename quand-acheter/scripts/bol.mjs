@@ -1,0 +1,49 @@
+// bol : rayons alimentés par le catalogue bol (config/bol.mjs). Les catégories bol les moins récemment lues d'abord, dans la limite
+// d'un budget de pages par passage (BOL_PAGES), lues par notre /api/bol?rayon=… (identifiants bol côté Cloudflare, appels comptés).
+// Un produit déjà suivi chez un autre marchand n'est pas recréé : bol s'ajoute à sa fiche (code-barres, sinon historique bol).
+// Le nom néerlandais publié par bol sert à wanneerkopen.com.
+import fs from "node:fs/promises";
+import path from "node:path";
+import { RAYONS_BOL, nomBol } from "../config/bol.mjs";
+import { CATEGORIES } from "../config/categories.mjs";
+import { pasNeuf, sameBol } from "./match-bol.mjs";
+import { DATA, json, ouvrir, sleep, today } from "./garder.mjs";
+const BASE = process.env.BOL_URL || "https://quandacheter.com/api/bol", NL = path.join(DATA, "nl.json"), ETAT = path.join(DATA, "bol-rayons.json");
+const BUDGET = Number(process.env.BOL_PAGES || 80), min = Object.fromEntries(CATEGORIES.map((c) => [c.slug, c.minPrice]));
+const chemin = (u) => u?.replace(/^https:\/\/www\.bol\.com\//, "");
+async function main() {
+  const { P, garder, fermer, n } = await ouvrir(["bol"]), db = await json(NL, { rayons: {}, p: {} }), etat = await json(ETAT, {}); db.p ??= {};
+  // Noms des fiches des autres marchands, par rayon.
+  const ailleurs = new Map(); for (const p of P.values()) if (p.merchant !== "bol") (ailleurs.get(p.category) ?? ailleurs.set(p.category, []).get(p.category)).push(p.name);
+  const L = Object.entries(RAYONS_BOL).flatMap(([r, x]) => x.cats.map((c) => [r, c, x])).filter(([r, c]) => etat[`${r}|${c}`] !== today).sort(([a, b], [c, d]) => (etat[`${a}|${b}`] ?? "").localeCompare(etat[`${c}|${d}`] ?? ""));
+  let pages = 0, noms = 0, lus = 0, doublons = 0, ecartes = 0, stop = false;
+  for (const [cat, bcat, { max, exclut, min: plancher }] of L) {
+    if (stop || pages >= BUDGET) break;
+    let gardes = 0, complet = false;
+    for (let page = 1; page <= 10 && gardes < max && pages < BUDGET; page++) {
+      let b = null; pages++;
+      try { const r = await fetch(`${BASE}?rayon=${cat}&cat=${bcat}&page=${page}`, { signal: AbortSignal.timeout(60000) }); if (r.status === 200) b = await r.json(); else { console.log(`[bol] ${cat} ${bcat} page ${page} : ${r.status}`); if (r.status === 503 || r.status === 204) stop = true; } } catch (e) { console.log(`[bol] ${cat} ${bcat} page ${page} : ${e}`); }
+      if (!b?.l) break;
+      for (const x of b.l) {
+        if (gardes >= max) break;
+        if (x.prix < (plancher ?? min[cat] ?? 0) || pasNeuf(x.titre, cat) || exclut?.test(x.titre)) { ecartes++; continue; }
+        const id = `bol-${x.ean}`, name = nomBol(x.titre); if (!name) continue;
+        // Même modèle déjà suivi ailleurs, sans code-barres commun : pas de seconde fiche.
+        if (!P.has(id) && ailleurs.get(cat)?.some((a) => sameBol(a, x.titre))) { doublons++; continue; }
+        // Produit présent dans deux catégories bol de rayons différents : sa fiche reste dans son premier rayon.
+        if (P.get(id)?.merchant === "bol" && P.get(id).category !== cat) { doublons++; continue; }
+        gardes++; lus++;
+        await garder({ id, name, brand: null, gtin: x.ean, image: x.image, url: x.url, price: x.prix, inStock: true }, "bol", cat);
+        // Nom néerlandais publié par bol, retenu une fois par fiche.
+        const c = chemin(x.urlNl), nn = x.titreNl && nomBol(x.titreNl);
+        if (c && nn && P.get(id)?.merchant === "bol" && !db.p[id]) { db.p[id] = [nn, c]; noms++; }
+      }
+      if (page >= b.pages) { complet = true; break; } await sleep(1500);
+    }
+    if (gardes >= max || complet) etat[`${cat}|${bcat}`] = today;
+  }
+  await fermer(); await fs.writeFile(ETAT, JSON.stringify(Object.fromEntries(Object.entries(etat).sort()), null, 0).replace(/,"/g, ',\n"') + "\n");
+  if (noms) await fs.writeFile(NL, JSON.stringify({ rayons: db.rayons, p: Object.fromEntries(Object.entries(db.p).sort(([a], [b]) => a.localeCompare(b))) }, null, 0).replace(/(\],|\{)"(?=[a-z]+-)/g, '$1\n"') + "\n");
+  console.log(`[bol] ${pages} pages, ${lus} produits gardés, ${n.suivis} relevés dont ${n.neufs} nouveaux, ${n.compares} ajoutés à une fiche existante (code-barres), ${doublons} déjà suivis ailleurs, ${ecartes} écartés, ${noms} noms néerlandais${stop ? ", arrêt (bol indisponible ou limite)" : ""}`);
+}
+if (process.argv[1] && path.resolve(process.argv[1]) === new URL(import.meta.url).pathname) main().catch((x) => { console.error(x); process.exit(1); });

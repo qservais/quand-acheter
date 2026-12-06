@@ -9,8 +9,8 @@ export function quote(p: Product & { v: Verdict }): Quote {
 }
 // Le code-barres, quand il est connu, mène au bon modèle.
 // Marchands où vérifier le prix à la main tant que nous ne le relevons pas.
-// Jeux dématérialisés : seul Steam vend cette version. Animaux et bricolage : pas de magasin d’électronique.
-const ZOO = new Set(["litieres-chat", "bacs-litiere", "fontaines-distributeurs", "arbres-chat", "croquettes-chat", "croquettes-chien", "patees-chat", "couchages-animaux", "transport-animaux", "perceuses-visseuses", "scies-ponceuses", "tondeuses-gazon", "outils-jardin", "compresseurs", "echelles", "poeles", "piscines"]);
+// Jeux dématérialisés : seul Steam vend cette version. Animaux, bricolage, dessertes et jouets : pas de magasin d’électronique.
+const ZOO = new Set(["dessertes", "lego", "cartes-pokemon", "jeux-de-societe", "puzzles", "coffrets-de-jeu", "litieres-chat", "bacs-litiere", "fontaines-distributeurs", "arbres-chat", "croquettes-chat", "croquettes-chien", "patees-chat", "couchages-animaux", "transport-animaux", "perceuses-visseuses", "scies-ponceuses", "tondeuses-gazon", "outils-jardin", "compresseurs", "echelles", "poeles", "piscines"]);
 export const sansBol = (cat: string) => cat === "jeux-pc";
 const IKEA = new Set(["armoires-dressings", "canapes", "matelas", "lits", "bureaux"]);
 export const elsewhere = (name: string, gtin?: string | null, cat = "") => { if (cat === "jeux-pc" || IKEA.has(cat)) return []; const q = encodeURIComponent(gtin && /^\d{13}$/.test(gtin) ? gtin : name); return [

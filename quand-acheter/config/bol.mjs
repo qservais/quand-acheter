@@ -37,7 +37,8 @@ export function nomBol(titre) {
     m.forEach((x) => vus.add(x));
   }
   const cg = garde.find((g) => COTES.test(g)), cotes = cg?.match(COTES)[0].replace(/\s*x\s*/gi, " x ").replace(/(\d)cm\b/i, "$1 cm"); let t = "";
-  for (const s of garde) { if (s === cg) continue; const n = t ? `${t}, ${s}` : s; if (n.length > 75 && t) break; t = n; }
+  // Un morceau trop long est coupé au mot plutôt qu'écarté : « Desserte de cuisine, Chariot de service à 3 niveaux en acier… ».
+  for (const s of garde) { if (s === cg) continue; const n = t ? `${t}, ${s}` : s; if (n.length > 75 && t) { const c = n.slice(0, 75).replace(/[\s,(]+\S*$/, ""); if (c.length - t.length > 12) t = c; break; } t = n; }
   if (t.length > 75) t = t.slice(0, 75).replace(/[\s,]+\S*$/, "");
   return cotes ? (t && !t.includes(cotes) ? `${t}, ${cotes}` : t || cotes) : t;
 }

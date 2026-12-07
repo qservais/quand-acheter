@@ -13,7 +13,8 @@ export default function Page() {
       Cloudflare reçoit la page vue, la page d’où vous venez, le pays, le type d’appareil et de navigateur et le temps de chargement ; nous ne voyons que des totaux.
       Quand vous cliquez vers un marchand, nous notons seulement le jour, la page, le marchand et l’endroit du bouton, sans adresse IP ni identifiant, pour savoir quelles pages sont utiles.</p></section>
     <section><h2>Mes produits</h2>
-    <p>Si vous suivez un prix, la liste est gardée sur votre appareil seulement, dans votre navigateur. Elle ne nous est pas envoyée. Retirez les produits pour l’effacer.</p></section>
+    <p>Si vous suivez un prix, la liste est gardée sur votre appareil seulement, dans votre navigateur. Elle ne nous est pas envoyée. Retirez les produits pour l’effacer.</p>
+    <p>Pour vous proposer vos rayons sur l’accueil (« Pour vous »), le site retient aussi sur votre appareil les 24 dernières fiches produit consultées, avec leur prix du moment. Rien ne nous est envoyé : le navigateur télécharge seulement la liste publique des prix de ces rayons. Le bouton « Ne plus retenir mes visites » efface cette liste et arrête de la tenir.</p></section>
     <section><h2>La lettre du jeudi</h2>
     <p>Si vous vous inscrivez à la lettre, votre adresse e-mail et les rayons choisis sont confiés à Brevo (Sendinblue SAS, France), qui envoie la lettre pour nous. Rien n’est envoyé avant que vous ayez confirmé votre adresse. Chaque lettre contient un lien de désinscription : votre adresse est alors retirée de la liste.</p></section>
     <section><h2>Les demandes de suivi</h2>

@@ -2320,5 +2320,19 @@
 "Chien moyen": "Middelgrote hond",
 "Grand chien": "Grote hond",
 "lead kg-lead fc-lead fc-{0}": "lead kg-lead fc-lead fc-{0}",
-" fc-{0}": " fc-{0}"
+" fc-{0}": " fc-{0}",
+"{0} moins cher : {1} chez {2}": "{0} goedkoopst: {1} bij {2}",
+"{0} moins cher : {1}": "{0} goedkoopst: {1}",
+"Où acheter {0} le moins cher ? {1} chez {2}{3}. {4}Plus bas relevé : {5}. Historique des prix.": "Waar koop je {0} het goedkoopst? {1} bij {2}{3}. {4}Laagst gemeten: {5}. Prijsgeschiedenis.",
+", le moins cher des {0} magasins en stock": ", de goedkoopste van {0} winkels met voorraad",
+"{0} : indisponible. Plus bas relevé : {1}. Historique des prix et bons mois pour acheter.": "{0}: niet beschikbaar. Laagst gemeten: {1}. Prijsgeschiedenis en goede maanden om te kopen.",
+"Où acheter {0} le moins cher ?": "Waar koop je {0} het goedkoopst?",
+"Au {0}, le moins cher en stock est {1}, à {2}{3}.": "Op {0} is {1} het goedkoopst met voorraad, aan {2}{3}.",
+", soit {0} de moins que {1} ({2})": ", {0} minder dan {1} ({2})",
+"Au {0}, {1} le vend {2}, en stock.": "Op {0} verkoopt {1} het voor {2}, op voorraad.",
+"Le plus bas relevé chez {0} est {1}, le {2}.": "De laagst gemeten prijs bij {0} is {1}, op {2}.",
+"C’est le prix le plus bas que nous ayons relevé.": "Dat is de laagste prijs die we ooit gemeten hebben.",
+"Où l’acheter moins cher": "Waar het goedkoopst kopen",
+"Le moins cher en stock aujourd’hui : {0}, à {1}.": "Vandaag het goedkoopst met voorraad: {0}, aan {1}.",
+"Au {0}, le moins cher en stock est {1}, à {2} chez {3}.{4}": "Op {0} is {1} het goedkoopst met voorraad, aan {2} bij {3}.{4}"
 }

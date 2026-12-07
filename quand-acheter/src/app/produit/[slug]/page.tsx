@@ -34,13 +34,16 @@ let tw: Map<string, number> | null = null;
 const twins = () => tw ??= allProducts().reduce((m, p) => m.set(brief(p.name, 44), (m.get(brief(p.name, 44)) ?? 0) + 1), new Map<string, number>());
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const p = product((await params).slug); if (!p) return {};
-  const v = withVerdict(p).v, b = offers(p)[0];
-  const nom = twins().get(brief(p.name, 44))! > 1 ? brief(p.name, 64) : brief(p.name, 44), title = b.stock ? `${nom} : ${rond(b.price)}, historique des prix` : `${nom} : historique des prix`;
+  const v = withVerdict(p).v, b = offers(p)[0], n = offers(p).filter((o) => o.stock).length;
+  // « [produit] moins cher » : la recherche la plus fréquente sur un modèle précis. Le magasin s'il tient dans le titre.
+  const nom = twins().get(brief(p.name, 44))! > 1 ? brief(p.name, 64) : brief(p.name, 44), chez = `${nom} moins cher : ${rond(b.price)} chez ${b.name}`;
+  const title = b.stock ? (chez.length <= 70 ? chez : `${nom} moins cher : ${rond(b.price)}`) : `${nom} : historique des prix`;
   // « Acheter maintenant ou attendre ? » : la question que posent les recherches, et notre verdict.
   const conseil = !b.stock || v.tone === "none" ? "" : `Acheter maintenant ou attendre ? ${v.tone === "good" ? "Bon moment pour acheter." : v.tone === "wait" ? "Mieux vaut attendre une baisse." : "Prix correct pour le moment."}`;
   return { ...share({
     title,
-    description: `${brief(p.name, 44)} : ${b.stock ? `${rond(b.price)} chez ${b.name}` : "indisponible"}. ${conseil ? conseil + " " : ""}Plus bas relevé : ${rond(b.stock ? Math.min(v.minAll, b.price) : v.minAll)}. Historique des prix et bons mois pour acheter.`,
+    description: b.stock ? `Où acheter ${brief(p.name, 44)} le moins cher ? ${rond(b.price)} chez ${b.name}${n > 1 ? `, le moins cher des ${n} magasins en stock` : ""}. ${conseil ? conseil + " " : ""}Plus bas relevé : ${rond(Math.min(v.minAll, b.price))}. Historique des prix.`
+      : `${brief(p.name, 44)} : indisponible. Plus bas relevé : ${rond(v.minAll)}. Historique des prix et bons mois pour acheter.`,
     path: `/produit/${p.slug}/`, img: illustre(p) ? `produit-${p.slug}` : `rayon-${p.category}` }),
     title: { absolute: title },
     robots: { index: listed(p), follow: true }, // au moins 3 dates de prix réelles
@@ -65,8 +68,9 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const fam = families.filter((x) => x.cat === p.category && x.match.test(p.name)).at(-1);
   const faq = [
     { q: `Faut-il acheter ${p.name} maintenant ou attendre ?`, a: `${v.label}. ${v.reason}` },
+    // « Où acheter X le moins cher ? » : réponse datée et citable, magasin par magasin.
+    ...(inS.length ? [{ q: `Où acheter ${p.name} le moins cher ?`, a: `${inS.length > 1 ? `Au ${date(inS[0].date)}, le moins cher en stock est ${inS[0].name}, à ${eur(inS[0].price)}${gapTo > 0 ? `, soit ${eur(gapTo)} de moins que ${inS.at(-1)!.name} (${eur(inS.at(-1)!.price)})` : ""}.` : `Au ${date(inS[0].date)}, ${inS[0].name} le vend ${eur(inS[0].price)}, en stock.`} ${lo < inS[0].price ? `Le plus bas relevé chez ${m.name} est ${eur(lo)}, le ${date(low.d)}.` : "C’est le prix le plus bas que nous ayons relevé."}` }] : []),
     { q: `Quel est le prix le plus bas de ${p.name} ?`, a: `Le plus bas prix connu chez ${m.name} est ${eur(lo)}, le ${date(low.d)}${low.a ? " (ancien prix)" : ""}.` },
-    ...(inS.length > 1 ? [{ q: "Quel magasin en stock est le moins cher ?", a: `${inS[0].name}, à ${eur(inS[0].price)} en stock au ${date(inS[0].date)}${gapTo > 0 ? `, contre ${eur(inS.at(-1)!.price)} chez ${inS.at(-1)!.name}` : ""}.` }] : []),
     { q: `Quand acheter ${fam?.one ?? c.one} ?`, a: `En général : ${c.bestMonths.map((x) => MONTHS[x - 1]).join(", ")}. ${fam?.answer ?? c.why}` },
   ];
   // Même budget : d'abord ce qu'on peut acheter aujourd'hui, au prix le plus proche.
@@ -101,8 +105,9 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         {hi > lo && <div className="pp-gauge" role="img" aria-label={`Prix actuel ${eur(v.current)}, entre ${eur(lo)} et ${eur(hi)}`}>
           <div className="bar"><i style={{ left: `clamp(9px, ${Math.min(100, Math.max(0, ((v.current - lo) / (hi - lo)) * 100))}%, calc(100% - 9px))` }} /></div>
           <span>Plus bas <b>{eur(lo)}</b><small>{date(low.d)}</small></span><span>Plus haut <b>{eur(high.p)}</b><small>{date(high.d)}</small></span></div>}
-        <section aria-labelledby="ou"><h2 id="ou">Où l’acheter</h2>
+        <section aria-labelledby="ou"><h2 id="ou">Où l’acheter moins cher</h2>
           <p className="po-aff">Certains liens nous rapportent une commission.</p>
+          {inS.length > 1 && <p className="po-best">Le moins cher en stock aujourd’hui : <b>{inS[0].name}</b>, à {eur(inS[0].price)}.</p>}
           <Offres slug={p.slug} bol={autres.find((o) => o.name === "Bol")?.url} list={list.map((o) => ({ id: o.id, name: o.name, url: o.url, rel: `${o.aff ? "sponsored " : ""}nofollow noopener`, info: `${o.stock ? "En stock" : o.store ? "Stock selon le magasin" : "Indisponible"}, ${dm(o.date)}${heure(o.at)}`, price: o.price, label: stale(p) && o.own ? "n. c." : eur(o.price), stock: o.stock, store: o.store, aff: o.aff }))} />
           <Follow slug={p.slug} price={cheap.stock ? cheap.price : v.current} />
           {v.tone !== "good" && (fam || navCategories.some((x) => x.slug === c.slug)) && <Remind id={fam ? fam.slug : `rayon-${c.slug}`} months={fam ? fam.months : c.bestMonths} />}

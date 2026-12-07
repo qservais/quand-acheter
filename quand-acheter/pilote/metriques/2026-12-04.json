@@ -1,0 +1,314 @@
+{
+ "jour": "2026-12-04",
+ "genere": "2026-12-07T20:52:23.934Z",
+ "visites": {
+  "total": 50,
+  "belgique": 13,
+  "parSite": {
+   "quandacheter.com": {
+    "total": 22,
+    "belgique": 9
+   },
+   "wanneerkopen.com": {
+    "total": 23,
+    "belgique": 4
+   },
+   "wanneerkopen.pages.dev": {
+    "total": 1,
+    "belgique": 0
+   },
+   "quand-acheter.pages.dev": {
+    "total": 4,
+    "belgique": 0
+   }
+  },
+  "parPays": {
+   "FR": 15,
+   "BE": 13,
+   "US": 9,
+   "NL": 7,
+   "TW": 3,
+   "IN": 2,
+   "DE": 1
+  },
+  "pagesBE": [
+   {
+    "site": "quandacheter.com",
+    "page": "/",
+    "visites": 2
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/marque/",
+    "visites": 1
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/apple-macbook-air-13-pouces-2026-m5-cpu-10-c-urs-gpu-8-c-urs-16-go-512-go-bleu-a-976861/",
+    "visites": 1
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/apple-airpods-pro-3-969421/",
+    "visites": 1
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/apple-ipad-2025-11-pouces-128-go-wifi-argent-960489/",
+    "visites": 1
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/quand-acheter/ps5/",
+    "visites": 1
+   },
+   {
+    "site": "wanneerkopen.com",
+    "page": "/beste-moment-om-te-kopen/wasmachines/",
+    "visites": 1
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/nintendo-switch-2-2026-959850/",
+    "visites": 1
+   },
+   {
+    "site": "wanneerkopen.com",
+    "page": "/beste-moment-om-te-kopen/gaming-headsets/",
+    "visites": 1
+   },
+   {
+    "site": "wanneerkopen.com",
+    "page": "/merk/apple/",
+    "visites": 1
+   },
+   {
+    "site": "wanneerkopen.com",
+    "page": "/wanneer-kopen/airfryer-philips/",
+    "visites": 1
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/marque/jura/",
+    "visites": 1
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produits/",
+    "visites": 0
+   },
+   {
+    "site": "wanneerkopen.com",
+    "page": "/product/philips-airfryer-5000-series-dual-basket-na555-00-959369/",
+    "visites": 0
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/meilleur-moment-pour-acheter/perceuses-visseuses/",
+    "visites": 0
+   }
+  ],
+  "sourcesBE": [
+   {
+    "source": "(direct)",
+    "visites": 9
+   },
+   {
+    "source": "www.google.com",
+    "visites": 4
+   },
+   {
+    "source": "quandacheter.com",
+    "visites": 0
+   },
+   {
+    "source": "wanneerkopen.com",
+    "visites": 0
+   }
+  ],
+  "appareilsBE": {
+   "desktop": 4,
+   "mobile": 9
+  }
+ },
+ "clics": {
+  "total": 13,
+  "payes": 9,
+  "parMarchand": {
+   "Coolblue": 4,
+   "Bol": 3,
+   "Amazon.com.be": 2,
+   "MediaMarkt": 2,
+   "Vanden Borre": 1,
+   "Zooplus": 1
+  },
+  "parZone": {
+   "autres": 4,
+   "liste": 7,
+   "barre": 2
+  },
+  "parSite": {
+   "quandacheter.com": 12,
+   "wanneerkopen.com": 1
+  },
+  "pages": [
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/samsung-galaxy-a56-128-go-noir-5g-960968/",
+    "n": 4
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/nintendo-switch-2-mario-kart-world-code-in-the-box-3-mois-de-nintendo-switch-onl-987164/",
+    "n": 2
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/roborock-saros-20-sonic-complete-black-979682/",
+    "n": 2
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/apple-iphone-17-256-go-blanc-969422/",
+    "n": 1
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/apple-macbook-air-13-pouces-2026-m5-cpu-10-c-urs-gpu-8-c-urs-16-go-512-go-bleu-a-976861/",
+    "n": 1
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/nintendo-switch-2-2026-959850/",
+    "n": 1
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/nintendo-switch-mario-kart-8-deluxe-987165/",
+    "n": 1
+   },
+   {
+    "site": "wanneerkopen.com",
+    "page": "/product/biokat-s-diamond-care-classic-kattenbakvulling-dubbelpak-2-x-10-l-4303797/",
+    "n": 1
+   }
+  ],
+  "partPayee": 69.2,
+  "tauxClicBE": 100
+ },
+ "awin": {
+  "rejoints": [
+   {
+    "id": 85165,
+    "nom": "Coolblue BE"
+   }
+  ],
+  "enAttente": [
+   {
+    "id": 8316,
+    "nom": "LaRedoute_BE_AW"
+   },
+   {
+    "id": 12648,
+    "nom": "FNAC BE"
+   },
+   {
+    "id": 12878,
+    "nom": "Zooplus BE"
+   },
+   {
+    "id": 16159,
+    "nom": "DreamLand BE"
+   },
+   {
+    "id": 21992,
+    "nom": "Startselect BE"
+   },
+   {
+    "id": 22912,
+    "nom": "Kenwood BE"
+   },
+   {
+    "id": 22917,
+    "nom": "Delonghi BE"
+   },
+   {
+    "id": 25207,
+    "nom": "Back Market BE"
+   },
+   {
+    "id": 25798,
+    "nom": "KitchenAid BE"
+   },
+   {
+    "id": 26721,
+    "nom": "AEG BE"
+   },
+   {
+    "id": 26722,
+    "nom": "AEG Shop BE"
+   },
+   {
+    "id": 31173,
+    "nom": "Electro Depot BE"
+   },
+   {
+    "id": 67540,
+    "nom": "Sony BE"
+   },
+   {
+    "id": 68696,
+    "nom": "Maxi Zoo BE"
+   },
+   {
+    "id": 86417,
+    "nom": "tink BE"
+   },
+   {
+    "id": 125388,
+    "nom": "Pro Breeze (BE)"
+   }
+  ],
+  "ventes7j": {
+   "total": 0,
+   "parStatut": {},
+   "parProgramme": {}
+  }
+ },
+ "couverture": {
+  "bol": {
+   "fiches": 2484,
+   "avecOffrePayante": 0
+  },
+  "coolblue": {
+   "fiches": 1659,
+   "avecOffrePayante": 0
+  },
+  "ikea": {
+   "fiches": 1630,
+   "avecOffrePayante": 0
+  },
+  "maxizoo": {
+   "fiches": 167,
+   "avecOffrePayante": 0
+  },
+  "steam": {
+   "fiches": 320,
+   "avecOffrePayante": 0
+  },
+  "vandenborre": {
+   "fiches": 5831,
+   "avecOffrePayante": 202
+  },
+  "zooplus": {
+   "fiches": 1271,
+   "avecOffrePayante": 0
+  },
+  "zooplusnl": {
+   "fiches": 1089,
+   "avecOffrePayante": 0
+  }
+ },
+ "manque": [],
+ "erreurs": []
+}

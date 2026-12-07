@@ -2378,5 +2378,14 @@
 "Code QR reçu tout de suite, zéro frais d’itinérance": "QR-code meteen ontvangen, geen roamingkosten",
 "config/bannieres.mjs::Simbye": "Simbye",
 "Voir les forfaits": "Bekijk de bundels",
-"config/bannieres.mjs::https://www.awin1.com/cread.php?awinmid=107814&awinaffid=3171293&ued=https%3A%2F%2Fsimbye.com%2Ffr": "https://www.awin1.com/cread.php?awinmid=107814&awinaffid=3171293&ued=https%3A%2F%2Fsimbye.com%2Fnl"
+"config/bannieres.mjs::https://www.awin1.com/cread.php?awinmid=107814&awinaffid=3171293&ued=https%3A%2F%2Fsimbye.com%2Ffr": "https://www.awin1.com/cread.php?awinmid=107814&awinaffid=3171293&ued=https%3A%2F%2Fsimbye.com%2Fnl",
+"Pour vous proposer vos rayons sur l’accueil (« Pour vous »), le site retient aussi sur votre appareil les 24 dernières fiches produit consultées, avec leur prix du moment. Rien ne nous est envoyé : le navigateur télécharge seulement la liste publique des prix de ces rayons. Le bouton « Ne plus retenir mes visites » efface cette liste et arrête de la tenir.": "Om op de homepage je eigen categorieën voor te stellen („Voor jou”), onthoudt de site op je toestel ook de laatste 24 productpagina’s die je bekeek, met hun prijs op dat moment. Er wordt niets naar ons verstuurd: je browser downloadt alleen de openbare prijslijst van die categorieën. De knop „Mijn bezoeken niet meer onthouden” wist die lijst en houdt ze niet langer bij.",
+"Moins cher qu’à votre visite": "Goedkoper dan bij je bezoek",
+"▼ {0} depuis votre visite": "▼ {0} sinds je bezoek",
+"au lieu de {0} d’habitude": "in plaats van gewoonlijk {0}",
+"Pour vous": "Voor jou",
+"D’après les fiches consultées sur cet appareil. Rien ne nous est envoyé.": "Op basis van de productpagina’s die je op dit toestel bekeek. Er wordt niets naar ons verstuurd.",
+"Ne plus retenir mes visites": "Mijn bezoeken niet meer onthouden",
+"Vus récemment": "Onlangs bekeken",
+"Baisses dans vos rayons": "Prijsdalingen in jouw categorieën"
 }

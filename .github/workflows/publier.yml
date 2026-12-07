@@ -1,23 +1,40 @@
 name: Publier le site
 # Construit les pages ici (6 heures possibles, contre 20 minutes chez Cloudflare), les dépose dans la version « site » du dépôt,
 # puis un commit de publication prévient Cloudflare, qui télécharge et vérifie le dépôt (scripts/publier.mjs). Aucune clé.
+# Quand : à chaque fusion de code (les données seules ne comptent pas) et toutes les 3 heures, de 7 h 15 à 22 h 15 (heure belge), s'il y a du neuf.
+# Les collectes (prix, flux, bol, archives) ne lancent plus de publication elles-mêmes : six par jour au plus au lieu de dizaines.
 on:
   push:
     branches: [main]
-    paths: ["quand-acheter/**", "!quand-acheter/publication.json", "!quand-acheter/pilote/**"]
+    paths: ["quand-acheter/**", "!quand-acheter/publication.json", "!quand-acheter/pilote/**", "!quand-acheter/data/**"]
+  schedule: [{ cron: "15 6,9,12,15,18,21 * * *" }]
   workflow_dispatch:
 permissions: { contents: write }
 # Une publication à la fois ; la dernière demandée attend son tour.
 concurrency: { group: publier, cancel-in-progress: false }
 jobs:
+  # Rien de changé depuis la dernière publication (hors page pilote) : la publication programmée est sautée.
+  neuf:
+    runs-on: ubuntu-latest
+    outputs: { non: "${{ steps.v.outputs.non }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, fetch-depth: 300 }
+      - id: v
+        run: |
+          SRC=$(git log -1 --format=%H -- quand-acheter ':!quand-acheter/publication.json' ':!quand-acheter/pilote')
+          DERNIERE=$(node -p 'JSON.parse(require("fs").readFileSync("quand-acheter/publication.json","utf8")).source ?? ""')
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$DERNIERE" = "$SRC" ]; then echo "Rien de neuf depuis la dernière publication."; echo "non=1" >> "$GITHUB_OUTPUT"; fi
   publier:
+    needs: neuf
+    if: needs.neuf.outputs.non != '1'
     runs-on: ubuntu-latest
     timeout-minutes: 90
     defaults: { run: { working-directory: quand-acheter } }
     env: { GH_TOKEN: "${{ github.token }}", R: "${{ github.repository }}", WORKERS: "${{ secrets.CLOUDFLARE_DEPLOY_TOKEN != '' }}" }
     steps:
       - uses: actions/checkout@v4
-        with: { ref: main }
+        with: { ref: main, fetch-depth: 300 }
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm, cache-dependency-path: quand-acheter/package-lock.json }
       - run: npm ci
@@ -54,7 +71,8 @@ jobs:
             tar --sort=name --mtime=@0 --owner=0 --group=0 -czf "/tmp/$G" -C .nl/out .
             for i in 1 2 3; do gh release upload site "/tmp/$G" -R "$R" --clobber && NL="{\"fichier\":\"$G\",\"sha256\":\"$(sha256sum "/tmp/$G" | cut -d' ' -f1)\"}" && break; sleep 15; done
           fi
-          echo "{\"fichier\":\"$F\",\"sha256\":\"$S\",\"nl\":$NL}" > publication.json
+          SRC=$(git log -1 --format=%H -- . ':!publication.json' ':!pilote')
+          echo "{\"fichier\":\"$F\",\"sha256\":\"$S\",\"nl\":$NL,\"source\":\"$SRC\"}" > publication.json
       - name: Prévenir Cloudflare
         run: |
           git config user.name "quandacheter-bot"

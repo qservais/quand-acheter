@@ -39,4 +39,3 @@ jobs:
           if git diff --cached --quiet; then echo "Aucun prix changé."; exit 0; fi
           git commit -qm "[CF-Pages-Skip] Prix des flux bol et Awin $(date -u +%FT%H:%MZ)"
           for i in 1 2 3 4; do git pull -q --rebase --autostash && git push -q && break; sleep 15; done
-          gh workflow run publier.yml -R "$GITHUB_REPOSITORY" --ref main

@@ -1,11 +1,245 @@
 {
  "jour": "2026-12-06",
- "genere": "2026-12-07T18:12:52.555Z",
- "visites": null,
- "clics": null,
+ "genere": "2026-12-07T18:24:32.172Z",
+ "visites": {
+  "total": 155,
+  "belgique": 47,
+  "parSite": {
+   "quandacheter.com": {
+    "total": 100,
+    "belgique": 26
+   },
+   "wanneerkopen.com": {
+    "total": 53,
+    "belgique": 21
+   },
+   "quand-acheter.pages.dev": {
+    "total": 2,
+    "belgique": 0
+   }
+  },
+  "parPays": {
+   "FR": 64,
+   "BE": 47,
+   "NL": 29,
+   "US": 5,
+   "DE": 3,
+   "LU": 2,
+   "IE": 1,
+   "CH": 1,
+   "GR": 1,
+   "BR": 1
+  },
+  "pagesBE": [
+   {
+    "site": "quandacheter.com",
+    "page": "/",
+    "visites": 6
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/desserte-de-cuisine-chariot-de-service-a-3-niveaux-en-acier-inoxydable-60-x-35-x-5901765246625/",
+    "visites": 6
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/nintendo-switch-lite-bleu-edition-speciale-animal-crossing-new-horizons-970206/",
+    "visites": 4
+   },
+   {
+    "site": "wanneerkopen.com",
+    "page": "/product/redmi-note-15-pro-256gb-zwart-5g-974460/",
+    "visites": 2
+   },
+   {
+    "site": "wanneerkopen.com",
+    "page": "/product/acer-chromebook-plus-514-cb514-6ht-39rp-azerty-966788/",
+    "visites": 2
+   },
+   {
+    "site": "wanneerkopen.com",
+    "page": "/product/garmin-venu-3s-zwart-grijs-934789/",
+    "visites": 2
+   },
+   {
+    "site": "wanneerkopen.com",
+    "page": "/product/apple-iphone-18-pro-256gb-zwart-986122/",
+    "visites": 2
+   },
+   {
+    "site": "wanneerkopen.com",
+    "page": "/product/apple-airpods-5-986177/",
+    "visites": 2
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/apple-iphone-18-pro-256-go-noir-986122/",
+    "visites": 2
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/apple-airpods-pro-3-969421/",
+    "visites": 2
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/marque/eukanuba/",
+    "visites": 1
+   },
+   {
+    "site": "wanneerkopen.com",
+    "page": "/beste-moment-om-te-kopen/vaatwassers/",
+    "visites": 1
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/meilleur-moment-pour-acheter/refrigerateurs/",
+    "visites": 1
+   },
+   {
+    "site": "wanneerkopen.com",
+    "page": "/product/apple-iphone-17-pro-256gb-oranje-968965/",
+    "visites": 1
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produits/",
+    "visites": 1
+   }
+  ],
+  "sourcesBE": [
+   {
+    "source": "(direct)",
+    "visites": 34
+   },
+   {
+    "source": "quandacheter.com",
+    "visites": 4
+   },
+   {
+    "source": "www.google.com",
+    "visites": 4
+   },
+   {
+    "source": "chatgpt.com",
+    "visites": 3
+   },
+   {
+    "source": "wanneerkopen.com",
+    "visites": 2
+   }
+  ],
+  "appareilsBE": {
+   "desktop": 11,
+   "mobile": 36
+  }
+ },
+ "clics": {
+  "total": 52,
+  "payes": 34,
+  "parMarchand": {
+   "Coolblue": 15,
+   "Bol": 11,
+   "Amazon.com.be": 8,
+   "Electro Dépôt": 5,
+   "Gomibo": 5,
+   "Vanden Borre": 3,
+   "MediaMarkt": 2,
+   "Alternate": 1,
+   "Steam": 1,
+   "Electro Depot": 1
+  },
+  "parZone": {
+   "autres": 11,
+   "barre": 10,
+   "liste": 31
+  },
+  "parSite": {
+   "quandacheter.com": 36,
+   "wanneerkopen.com": 16
+  },
+  "pages": [
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/apple-airpods-5-986177/",
+    "n": 5
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/desserte-de-cuisine-chariot-de-service-a-3-niveaux-en-acier-inoxydable-60-x-35-x-5901765246625/",
+    "n": 4
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/playstation-5-slim-digital-edition-941836/",
+    "n": 3
+   },
+   {
+    "site": "wanneerkopen.com",
+    "page": "/product/apple-watch-series-12-42-mm-donkerbrons-sportband-s-m-986185/",
+    "n": 3
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/aoc-agon-g4-q27g4zd-qd-oled-976595/",
+    "n": 2
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/sony-wf-1000xm5-noir-930335/",
+    "n": 2
+   },
+   {
+    "site": "wanneerkopen.com",
+    "page": "/product/apple-airpods-5-986177/",
+    "n": 2
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/apple-iphone-18-pro-256-go-noir-986122/",
+    "n": 1
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/apple-tv-4k-128go-wifi-ethernet-2022-3097532/",
+    "n": 1
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/barbecue-au-gaz-fidgi-3-avec-desserte-cook-in-garden-3326880016397/",
+    "n": 1
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/battlefield-v-pc-1238810/",
+    "n": 1
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/canape-wellness-divan-antique-env-l-110-x-l-70-x-h-32-cm-3644333/",
+    "n": 1
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/garmin-forerunner-165-music-gris-blanc-959727/",
+    "n": 1
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/garmin-venu-3s-noir-gris-934789/",
+    "n": 1
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/google-pixel-10-256-go-noir-5g-969260/",
+    "n": 1
+   }
+  ],
+  "partPayee": 65.4,
+  "tauxClicBE": 110.6
+ },
  "awin": null,
  "manque": [
-  "CLOUDFLARE_API_TOKEN et CLOUDFLARE_ACCOUNT_ID (visites et clics)",
   "AWIN_API_TOKEN (programmes acceptés et commissions Awin)"
  ],
  "erreurs": []

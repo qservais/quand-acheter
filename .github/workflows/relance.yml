@@ -19,6 +19,10 @@ jobs:
       - name: Préparer la prochaine relance
         run: |
           for i in 1 2 3 4 5; do gh workflow run relance.yml -R "$R" --ref main && exit 0; sleep 20; done; exit 1
+      - name: Transmettre les décisions de la page pilote
+        if: always()
+        continue-on-error: true
+        run: gh workflow run pilote-decisions.yml -R "$R" --ref main
       - name: Lancer le relevé s'il manque
         if: always()
         run: |

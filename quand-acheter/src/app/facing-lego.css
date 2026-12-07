@@ -1,0 +1,22 @@
+/* Facing LEGO : le rayon en briques. Plaque jaune à tenons en tête, rangée de briques en bordure, repères en briques empilables,
+   cartes produit en briques de couleur avec leurs tenons, numéro du set en petite brique blanche. */
+.fc-lego-tete{--tn:32px;position:relative;isolation:isolate;margin-bottom:56px;padding:8px var(--g) 40px;color:#1b1b1b;background-color:#f6c400;background-image:radial-gradient(circle at 50% 50%,#ffd52e 0 9px,#0000 9.5px),radial-gradient(circle at calc(50% + 1.5px) calc(50% + 2.5px),#d9a900 0 9.5px,#0000 10px);background-size:var(--tn) var(--tn)}
+.fc-lego-tete::after{content:"";position:absolute;inset:auto 0 -18px;height:18px;background:linear-gradient(90deg,#0000 calc(100% - 2px),#0003 0) 0 0/96px 100%,linear-gradient(90deg,#d6232a 0 25%,#0a5fb4 0 50%,#1f8a3c 0 75%,#f2f2f2 0) 0 0/384px 100%;box-shadow:inset 0 -4px 0 #0002}
+.fc-lego-tete h1{font-weight:800;letter-spacing:-.035em}.fc-lego-tete .h-ic .ic{--ic2:#d6232a}
+.fc-lego-tete .lead{max-width:60ch;font-weight:500}.fc-lego-tete .cat-s small{color:#1b1b1bb3}.fc-lego-tete .cat-s a{color:#1b1b1b}.fc-lego-tete .cat-s em{background:#d6232a;color:#fff}
+.lg-haut{margin-top:34px}
+.lg-k{display:flex;flex-wrap:wrap;gap:22px 14px;margin:0}
+.lg-k div{--c:#d6232a;position:relative;display:flex;flex-direction:column-reverse;gap:2px;min-width:132px;padding:14px 18px 16px;border-radius:6px;background:var(--c);color:#fff;box-shadow:inset 0 -5px 0 #0003,0 6px 14px -8px #0006}
+.lg-k div::before{content:"";position:absolute;left:12px;right:12px;top:-8px;height:8px;background:radial-gradient(ellipse 10px 9px at 50% 100%,var(--c) 96%,#0000) 0 0/28px 8px repeat-x;filter:brightness(1.08)}
+.lg-k .lg-b{--c:#0a5fb4}.lg-k .lg-v{--c:#1f8a3c}.lg-k .lg-w{--c:#fff;color:#1b1b1b}
+.lg-k dt{font-size:14px;opacity:.85}.lg-k dd{margin:0;font-size:30px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.fc-lego .product{--c:#d6232a;transition:transform .25s cubic-bezier(.3,1.5,.5,1)}
+.fc-lego .product:nth-child(4n+2){--c:#0a5fb4}.fc-lego .product:nth-child(4n+3){--c:#f6c400}.fc-lego .product:nth-child(4n){--c:#1f8a3c}
+.fc-lego .product::before{content:"";position:absolute;z-index:1;left:10%;right:10%;top:-7px;height:7px;background:radial-gradient(ellipse 11px 8px at 50% 100%,color-mix(in srgb,var(--c) 42%,#fff) 96%,#0000) 0 0/25% 7px repeat-x}
+.fc-lego .product .shot{border-radius:6px;background:color-mix(in srgb,var(--c) 16%,#fff);box-shadow:inset 0 -6px 0 color-mix(in srgb,var(--c) 30%,#fff)}
+@media (hover:hover){.fc-lego .product:hover{transform:translateY(-5px)}}
+.fc-lego .product:active{transform:translateY(2px)}
+.lg-n{position:absolute;right:10px;top:10px;z-index:2;padding:3px 9px 5px;border-radius:4px;background:#fff;color:#1b1b1b;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.02em;box-shadow:inset 0 -3px 0 #0000001f,0 1px 2px #0002;pointer-events:none}
+.fc-lego .sort :is(button,select){border-radius:8px}
+@media (max-width:760px){.fc-lego-tete{--tn:24px;margin-bottom:44px;padding-bottom:30px;background-image:radial-gradient(circle at 50% 50%,#ffd52e 0 6.5px,#0000 7px),radial-gradient(circle at calc(50% + 1px) calc(50% + 2px),#d9a900 0 7px,#0000 7.5px)}
+  .lg-haut{margin-top:26px}.lg-k{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 8px}.lg-k div{min-width:0;padding:10px 12px 12px}.lg-k div::before{left:8px;right:8px;background-size:22px 8px}.lg-k .lg-w{grid-column:1/-1}.lg-k dd{font-size:23px}.lg-k dt{font-size:13px}.lg-n{right:6px;top:6px;font-size:11px}}

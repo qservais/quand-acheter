@@ -2,7 +2,7 @@
 // programmes Awin. Écrit pilote/metriques/<jour>.json (public, chiffres agrégés seulement) et, si Awin répond,
 // pilote/metriques/<jour>.revenus.json (montants : le workflow le chiffre puis efface la version en clair).
 // Sans clé, écrit quand même le fichier, avec la liste de ce qui manque. Ne plante jamais.
-import { writeFileSync, mkdirSync } from "node:fs";
+import { writeFileSync, mkdirSync, readdirSync, readFileSync } from "node:fs";
 
 const jour = process.argv[2] || new Date(Date.now() - 864e5).toISOString().slice(0, 10);
 const { CLOUDFLARE_API_TOKEN: CF, CLOUDFLARE_ACCOUNT_ID: ACC, AWIN_API_TOKEN: AWIN } = process.env;
@@ -10,7 +10,7 @@ const D1 = "0370363f-79f1-4157-b4c7-3db010b64a5c", AWIN_ID = "3171293";
 // Marchands dont le lien rapporte une commission. À compléter quand un programme Awin est accepté.
 const PAYANTS = [/coolblue/i, /\bbol\b/i, /amazon/i];
 
-const sortie = { jour, genere: new Date().toISOString(), visites: null, clics: null, awin: null, manque: [], erreurs: [] };
+const sortie = { jour, genere: new Date().toISOString(), visites: null, clics: null, awin: null, couverture: null, manque: [], erreurs: [] };
 const dir = new URL("./metriques/", import.meta.url);
 mkdirSync(dir, { recursive: true });
 
@@ -88,6 +88,20 @@ async function awin() {
   return { publics: { ...publics, ventes7j: ventes }, revenus };
 }
 
+// Couverture : fiches à jour par marchand, et combien ont aussi un prix récent chez un marchand qui paie (bol…).
+function couverture() {
+  const racine = new URL("../data/", import.meta.url), off = JSON.parse(readFileSync(new URL("offers.json", racine), "utf8")).offers ?? {};
+  const paye = (id) => ["coolblue", "bol", "amazon"].includes(id), recent = (d) => Date.now() - Date.parse(d) < 8 * 864e5;
+  const c = {};
+  for (const f of readdirSync(new URL("products/", racine))) {
+    const p = JSON.parse(readFileSync(new URL(`products/${f}`, racine), "utf8"));
+    if (Date.now() - Date.parse(p.lastSeen) > 3 * 864e5) continue;
+    const m = (c[p.merchant] ??= { fiches: 0, avecOffrePayante: 0 }); m.fiches++;
+    if (!paye(p.merchant) && Object.entries(off[p.id] ?? {}).some(([id, o]) => paye(id) && recent(o.d))) m.avecOffrePayante++;
+  }
+  return c;
+}
+
 const essai = async (nom, f) => { try { return await f(); } catch (e) { sortie.erreurs.push(`${nom} : ${e.message}`); return null; } };
 
 if (!CF || !ACC) sortie.manque.push("CLOUDFLARE_API_TOKEN et CLOUDFLARE_ACCOUNT_ID (visites et clics)");
@@ -103,6 +117,7 @@ else {
   if (a) { sortie.awin = a.publics; revenus = a.revenus; }
 }
 
+sortie.couverture = await essai("couverture", async () => couverture());
 writeFileSync(new URL(`${jour}.json`, dir), JSON.stringify(sortie, null, 1) + "\n");
 if (revenus) writeFileSync(new URL(`${jour}.revenus.json`, dir), JSON.stringify(revenus) + "\n");
 console.log(`Métriques du ${jour} : visites BE ${sortie.visites?.belgique ?? "?"}, clics ${sortie.clics?.total ?? "?"}, payés ${sortie.clics?.partPayee ?? "?"} %.`);

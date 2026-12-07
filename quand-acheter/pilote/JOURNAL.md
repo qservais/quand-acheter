@@ -24,6 +24,15 @@ Le bilan du lundi ajoute : les 5 chiffres sur 7 jours comparés à la semaine d'
 
 ---
 
+## 2026-12-07 — rodage (chantier Vanden Borre, demandé par le propriétaire)
+
+**État** : ✅ clés Cloudflare et Awin en place, métriques du 06/12 remplies (47 visites BE, 52 clics, 65 % payés).
+**Constat** : Vanden Borre a refusé (pour l'instant). 5 831 fiches Vanden Borre à jour, seulement **202** avec un prix bol (3 %). Aucune fiche Coolblue n'est le même produit qu'une fiche Vanden Borre (les deux catalogues ne se recoupent presque pas) : pas de levier de ce côté. Les fiches Vanden Borre montrent déjà des liens de recherche bol et Amazon (affiliés). Hier, Vanden Borre n'a reçu que 3 clics sur 52 : les clics se font surtout sur Coolblue, bol et Amazon.
+**Fait** : la couverture (fiches par marchand, et combien ont un prix chez un marchand qui paie) entre dans les métriques du matin, champ `couverture`.
+**Effet attendu** : dès que le serveur OVH livre `bol-flux.json` dans `donnees-bol` (les 11 012 codes-barres, Vanden Borre compris, sont déjà dans `eans.txt`), `couverture.vandenborre.avecOffrePayante` doit passer de 202 à plusieurs milliers. Contrôle : 3 jours après le premier `bol-flux.json`.
+**Si ça ne monte pas** : vérifier que `bol-flux-appliquer.mjs` rattache bien les prix (journal du relevé, ligne « [flux bol] »). Ne pas toucher au serveur.
+**Prochaine idée** : quand Electro Dépôt BE est accepté chez Awin (en attente), brancher son lien : il a déjà des prix sur 34 fiches Vanden Borre.
+
 ## 2026-12-07 — rodage (passage à blanc)
 
 **État** : ✅ tout tourne. Relevé réussi aujourd'hui (06:39, 12:40, 16:06 UTC), publication réussie après (17:30 UTC), `meta.json` du jour, flux bol du jour (14:48), les deux sites répondent 200.

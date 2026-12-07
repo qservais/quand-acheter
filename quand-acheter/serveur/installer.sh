@@ -10,7 +10,7 @@ H=/home/bolflux
 sudo -u bolflux mkdir -p $H/.ssh && chmod 700 $H/.ssh
 [ -f $H/.ssh/id_ed25519 ] || sudo -u bolflux ssh-keygen -q -t ed25519 -N "" -C "serveur-bol" -f $H/.ssh/id_ed25519
 ssh-keyscan -t ed25519 github.com 2>/dev/null > $H/.ssh/known_hosts && chown bolflux: $H/.ssh/known_hosts
-if [ ! -f $H/.env ]; then printf "BOL_FEED_USER=''\nBOL_FEED_PASS=''\n" > $H/.env; fi
+if [ ! -f $H/.env ]; then printf "BOL_FEED_USER=''\nBOL_FEED_PASS=''\nAWIN_FEED_KEY=''\n" > $H/.env; fi
 chown bolflux: $H/.env && chmod 600 $H/.env
 curl -fsSL https://raw.githubusercontent.com/qservais/quand-acheter/main/quand-acheter/serveur/bol-flux.sh -o $H/bol-flux.sh
 chown bolflux: $H/bol-flux.sh && chmod 700 $H/bol-flux.sh
@@ -21,5 +21,5 @@ echo "Adresse IPv4 du serveur (à enregistrer chez bol) : $(curl -4 -fsS https:/
 echo "Clé de déploiement (à ajouter au dépôt GitHub, avec écriture) :"
 cat $H/.ssh/id_ed25519.pub
 echo
-echo "Reste : sudo nano /home/bolflux/.env (identifiant et mot de passe du flux bol), puis un essai :"
+echo "Reste : sudo nano /home/bolflux/.env (identifiant et mot de passe du flux bol, clé des flux Awin), puis un essai :"
 echo "  sudo -u bolflux -i ./bol-flux.sh"

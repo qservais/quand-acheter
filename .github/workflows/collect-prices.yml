@@ -29,7 +29,7 @@ jobs:
         continue-on-error: true
         timeout-minutes: 8
         run: node scripts/demandes.mjs
-      - name: Prix bol (flux lu chaque nuit par le serveur OVH, branche donnees-bol)
+      - name: Prix des flux marchands bol et Awin (lus chaque nuit par le serveur OVH, branche donnees-bol)
         if: ${{ !inputs.offres_seules && !inputs.repasse && steps.fait.outputs.oui != '1' }}
         continue-on-error: true
         timeout-minutes: 10
@@ -39,7 +39,7 @@ jobs:
           git worktree add -q --detach "$D" FETCH_HEAD
           node scripts/bol-flux-appliquer.mjs "$D"
           # Codes-barres suivis et lecteur à jour pour la nuit suivante.
-          cd "$D" && git add eans.txt bol-flux.mjs
+          cd "$D" && git add eans.txt bol-flux.mjs awin-flux.mjs
           git diff --cached --quiet && exit 0
           git -c user.name=quandacheter-bot -c user.email=actions@users.noreply.github.com commit -qm "[CF-Pages-Skip] Codes-barres suivis $(date -u +%F)"
           git push -q origin HEAD:donnees-bol || echo "Branche modifiée par le serveur entre-temps : liste envoyée au prochain relevé."

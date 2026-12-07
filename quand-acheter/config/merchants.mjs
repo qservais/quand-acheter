@@ -8,6 +8,8 @@ export const MERCHANTS = [
     origin: "https://www.coolblue.be",
     sitemapIndex: "https://sitemaps.coolblue.be/www.coolblue.be/fr/products_1.xml",
     productUrl: /coolblue\.be\/fr\/produit\//,
+    // Annonceur Awin : son flux produits est lu par le serveur OVH (scripts/awin-flux.mjs).
+    awin: "85165",
     // Coolblue passe par Awin : https://www.awin1.com/cread.php?awinmid=<MID>&awinaffid=<AFFID>&ued=<url>
     affiliate: (url) => {
       const mid = process.env.AWIN_COOLBLUE_MID || "85165", aff = process.env.AWIN_AFFID || "3171293";

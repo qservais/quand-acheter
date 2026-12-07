@@ -1,0 +1,40 @@
+/* Bannière animée : quatre baisses qui se succèdent (5 s chacune), en CSS seul. Ordinateur seulement. */
+.bn{position:relative;height:200px;margin:56px 0;border-radius:var(--r);overflow:hidden;background:#0d0d0d;color:#fff;isolation:isolate}
+.bn-promo{background:var(--soft)}.bn-promo a,.bn-promo img{display:block;width:100%;height:100%;object-fit:cover}
+.bn-fond{position:absolute;inset:0;z-index:-1}
+.bn-fond i{position:absolute;border-radius:50%;filter:blur(40px);opacity:.55;animation:bn-flotte 14s ease-in-out infinite alternate}
+.bn-fond i:nth-child(1){width:340px;height:340px;left:-80px;top:-120px;background:#e8190c}
+.bn-fond i:nth-child(2){width:280px;height:280px;right:18%;bottom:-170px;background:#b3140a;animation-duration:18s}
+.bn-fond i:nth-child(3){width:220px;height:220px;right:-60px;top:-90px;background:#3a3a40;animation-duration:11s}
+@keyframes bn-flotte{to{transform:translate(60px,30px) scale(1.15)}}
+.bn-s{position:absolute;inset:0;display:grid;grid-template-columns:200px minmax(0,1fr) 220px auto;align-items:center;gap:32px;padding:0 40px;color:inherit;text-decoration:none;opacity:0;visibility:hidden;animation:bn-vue 20s linear infinite both;animation-delay:var(--d)}
+@keyframes bn-vue{0%{opacity:0;visibility:visible;transform:translateX(30px)}3%,22%{opacity:1;visibility:visible;transform:none}25%{opacity:0;visibility:visible;transform:translateX(-30px)}25.1%,100%{opacity:0;visibility:hidden}}
+.bn-pct b{display:block;font-size:64px;font-weight:700;letter-spacing:-.04em;line-height:1;color:#fff;animation:bn-pop 20s cubic-bezier(.2,1.6,.4,1) infinite both;animation-delay:var(--d)}
+@keyframes bn-pop{0%,6%{transform:scale(.4);opacity:0}10%,100%{transform:none;opacity:1}}
+.bn-pct small{display:block;margin-top:6px;font-size:13px;color:#c9c9ce}
+.bn-t small{display:inline-block;padding:4px 12px;border-radius:var(--pill);background:#0b7048;font-size:13px;font-weight:500}
+.bn-t strong{display:block;margin:10px 0 8px;font-size:22px;font-weight:600;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bn-p{display:flex;align-items:baseline;gap:14px}
+.bn-p s{position:relative;font-size:17px;color:#c9c9ce;text-decoration:none}
+.bn-p s::after{content:"";position:absolute;left:-2px;right:-2px;top:52%;height:2px;background:#e8190c;transform-origin:left;animation:bn-barre 20s ease-out infinite both;animation-delay:var(--d)}
+@keyframes bn-barre{0%,5%{transform:scaleX(0)}9%,100%{transform:scaleX(1)}}
+.bn-p b{font-size:30px;font-weight:700;letter-spacing:-.02em;animation:bn-prix 20s ease-out infinite both;animation-delay:var(--d)}
+@keyframes bn-prix{0%,8%{opacity:0;transform:translateY(10px)}12%,100%{opacity:1;transform:none}}
+.bn-img{display:grid;place-items:center;width:220px;height:170px;border-radius:20px;background:#fff;animation:bn-glisse 20s cubic-bezier(.2,.8,.2,1) infinite both;animation-delay:var(--d)}
+.bn-img img{max-width:84%;max-height:84%;object-fit:contain}
+@keyframes bn-glisse{0%,2%{transform:translateX(60px) rotate(4deg);opacity:0}8%,22%{transform:none;opacity:1}25%,100%{transform:translateX(-20px);opacity:0}}
+.bn-go{padding:14px 22px;border-radius:var(--pill);background:#fff;color:#0d0d0d;font-weight:600;font-size:15px;white-space:nowrap;transition:background-color .2s,color .2s}
+.bn-s:hover .bn-go,.bn-s:focus-visible .bn-go{background:#e8190c;color:#fff}
+.bn-s:focus-visible{outline:2px solid #fff;outline-offset:-6px;border-radius:var(--r)}
+.bn-dots{position:absolute;left:40px;bottom:16px;display:flex;gap:6px}
+.bn-dots i{width:22px;height:3px;border-radius:2px;background:#ffffff40;overflow:hidden;position:relative}
+.bn-dots i::after{content:"";position:absolute;inset:0;background:#fff;transform-origin:left;animation:bn-fil 20s linear infinite both;animation-delay:var(--d)}
+@keyframes bn-fil{0%{transform:scaleX(0)}25%{transform:scaleX(1)}25.1%,100%{transform:scaleX(0)}}
+/* Survol : tout s'arrête, le temps de lire. */
+.bn:hover .bn-s,.bn:hover .bn-s *,.bn:hover .bn-s *::after,.bn:hover .bn-dots i::after,.bn:focus-within .bn-s,.bn:focus-within .bn-s *,.bn:focus-within .bn-s *::after,.bn:focus-within .bn-dots i::after{animation-play-state:paused}
+@media (max-width:1100px){.bn-s{grid-template-columns:150px minmax(0,1fr) 180px;gap:24px}.bn-go{display:none}.bn-pct b{font-size:48px}.bn-img{width:180px}}
+@media (max-width:900px){.bn{display:none}}
+/* Sans animation : la première baisse reste affichée, fixe. */
+@media (prefers-reduced-motion:reduce){.bn-s,.bn-fond i,.bn-pct b,.bn-p s::after,.bn-p b,.bn-img,.bn-dots i::after{animation:none!important}.bn-s{opacity:0;visibility:hidden}.bn-s:first-of-type{opacity:1;visibility:visible}.bn-dots{display:none}}
+/* Case d'offre (carte SIM, abonnement…) : même dessin, étiquette rouge, accroche plus petite. */
+.bn-o .bn-t small{background:#e8190c}.bn-o .bn-pct b{font-size:36px;white-space:nowrap}.bn-d{display:block;font-size:16px;color:#c9c9ce}

@@ -1,0 +1,12 @@
+{
+ "jour": "2026-12-06",
+ "genere": "2026-12-07T18:12:52.555Z",
+ "visites": null,
+ "clics": null,
+ "awin": null,
+ "manque": [
+  "CLOUDFLARE_API_TOKEN et CLOUDFLARE_ACCOUNT_ID (visites et clics)",
+  "AWIN_API_TOKEN (programmes acceptés et commissions Awin)"
+ ],
+ "erreurs": []
+}

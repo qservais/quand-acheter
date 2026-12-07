@@ -1,10 +1,11 @@
 name: Anciens prix (archives publiques)
 on:
-  # Chaque dimanche soir : les fiches arrivées dans la semaine retrouvent leurs anciens prix quand les archives en ont.
-  schedule: [{ cron: "15 22 * * 0" }]
+  # Chaque matin : anciens prix trouvés par le serveur OVH, qui lit les archives sans arrêt (serveur/archives.sh, branche donnees-archives).
+  # Le dimanche soir, si le serveur se tait depuis trois jours : l'ancienne lecture, ici même, 290 minutes.
+  schedule: [{ cron: "40 5 * * *" }, { cron: "15 22 * * 0" }]
   workflow_dispatch:
     inputs:
-      minutes: { description: "Durée en minutes", default: "290" }
+      minutes: { description: "Durée en minutes (lecture ici, serveur muet ou source choisie)", default: "290" }
       source: { description: "cc, wayback, ikea (fiches IKEA une à une) ou vide", default: "" }
 permissions: { contents: write, actions: write }
 concurrency: { group: archives, cancel-in-progress: false }
@@ -17,16 +18,31 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - continue-on-error: true
+      - name: Anciens prix du serveur OVH
+        id: serveur
+        run: |
+          git fetch -q --depth 1 origin donnees-archives 2>/dev/null || { echo "[archives] pas de branche donnees-archives"; exit 0; }
+          AGE=$(( $(date +%s) - $(git log -1 --format=%ct FETCH_HEAD) ))
+          if [ "$AGE" -gt 259200 ]; then echo "[archives] serveur muet depuis $((AGE / 3600)) h"; exit 0; fi
+          git show FETCH_HEAD:anciens.json > /tmp/anciens.json && git show FETCH_HEAD:archives.json > /tmp/archives.json
+          # Jamais de copie moins fournie que celle du site (relevé de secours plus récent).
+          node -e 'const f=(p)=>Object.values(JSON.parse(require("fs").readFileSync(p,"utf8"))).reduce((a,l)=>a+l.length,0);const a=f("/tmp/anciens.json"),b=f("data/anciens.json");console.log(`[archives] serveur ${a} prix, site ${b}`);process.exit(a>=b?0:1)' \
+            && cp /tmp/anciens.json /tmp/archives.json data/ && echo "frais=1" >> "$GITHUB_OUTPUT" || echo "[archives] copie du serveur écartée"
+      - name: Lecture ici (serveur muet le dimanche, ou lancement à la main avec une source)
+        if: steps.serveur.outputs.frais != '1' && (github.event.schedule == '15 22 * * 0' || github.event_name == 'workflow_dispatch') || inputs.source != ''
+        continue-on-error: true
         run: node scripts/archives.mjs
         env: { ARCHIVE_MINUTES: "${{ inputs.minutes || '290' }}", ARCHIVE_ONLY: "${{ inputs.source }}" }
-      - run: |
+      - id: commit
+        run: |
           git config user.name "quandacheter-bot"
           git config user.email "actions@users.noreply.github.com"
           git add data/anciens.json data/archives.json
-          git diff --cached --quiet || (git commit -m "[CF-Pages-Skip] Anciens prix retrouvés dans les archives")
-          for i in 1 2 3 4; do git pull --rebase --autostash && git push && exit 0; sleep 15; done; exit 1
+          git diff --cached --quiet && exit 0
+          git commit -m "[CF-Pages-Skip] Anciens prix retrouvés dans les archives"
+          for i in 1 2 3 4; do git pull --rebase --autostash && git push && echo "change=1" >> "$GITHUB_OUTPUT" && exit 0; sleep 15; done; exit 1
       - name: Publier le site
+        if: steps.commit.outputs.change == '1'
         continue-on-error: true
         run: gh workflow run publier.yml -R "$GITHUB_REPOSITORY" --ref main
         env: { GH_TOKEN: "${{ github.token }}" }

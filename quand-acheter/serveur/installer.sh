@@ -1,6 +1,6 @@
 #!/bin/bash
 # Installation du lecteur de flux bol sur un serveur Debian ou Ubuntu neuf (VPS OVH). À lancer une fois, en root (sudo).
-# Crée l'utilisateur « bolflux », sa clé de déploiement GitHub, le fichier d'identifiants (.env) et la tâche de nuit.
+# Crée l'utilisateur « bolflux », sa clé de déploiement GitHub, le fichier d'identifiants (.env), la tâche de nuit (flux) et celle des anciens prix.
 set -euo pipefail
 DEPOT=git@github.com:qservais/quand-acheter.git
 apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq git curl nodejs ca-certificates >/dev/null
@@ -12,10 +12,14 @@ sudo -u bolflux mkdir -p $H/.ssh && chmod 700 $H/.ssh
 ssh-keyscan -t ed25519 github.com 2>/dev/null > $H/.ssh/known_hosts && chown bolflux: $H/.ssh/known_hosts
 if [ ! -f $H/.env ]; then printf "BOL_FEED_USER=''\nBOL_FEED_PASS=''\nAWIN_FEED_KEY=''\n" > $H/.env; fi
 chown bolflux: $H/.env && chmod 600 $H/.env
-curl -fsSL https://raw.githubusercontent.com/qservais/quand-acheter/main/quand-acheter/serveur/bol-flux.sh -o $H/bol-flux.sh
-chown bolflux: $H/bol-flux.sh && chmod 700 $H/bol-flux.sh
+for f in bol-flux.sh archives.sh; do
+  curl -fsSL https://raw.githubusercontent.com/qservais/quand-acheter/main/quand-acheter/serveur/$f -o $H/$f
+  chown bolflux: $H/$f && chmod 700 $H/$f
+done
 if [ ! -d $H/donnees/.git ]; then sudo -u bolflux git init -q -b donnees-bol $H/donnees && sudo -u bolflux git -C $H/donnees remote add origin $DEPOT; fi
 echo '45 1 * * * bolflux /home/bolflux/bol-flux.sh >> /home/bolflux/bol-flux.log 2>&1' > /etc/cron.d/bol-flux
+# Anciens prix : toutes les 6 heures, 5 heures de lecture au plus (archives.sh).
+echo '20 */6 * * * bolflux /home/bolflux/archives.sh >> /home/bolflux/archives.log 2>&1' > /etc/cron.d/archives
 echo
 echo "Adresse IPv4 du serveur (à enregistrer chez bol) : $(curl -4 -fsS https://api.ipify.org || hostname -I)"
 echo "Clé de déploiement (à ajouter au dépôt GitHub, avec écriture) :"

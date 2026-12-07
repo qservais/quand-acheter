@@ -1,0 +1,338 @@
+{
+ "jour": "2026-12-05",
+ "genere": "2026-12-07T20:52:51.708Z",
+ "visites": {
+  "total": 73,
+  "belgique": 30,
+  "parSite": {
+   "quandacheter.com": {
+    "total": 50,
+    "belgique": 21
+   },
+   "wanneerkopen.pages.dev": {
+    "total": 4,
+    "belgique": 0
+   },
+   "wanneerkopen.com": {
+    "total": 19,
+    "belgique": 9
+   }
+  },
+  "parPays": {
+   "BE": 30,
+   "FR": 28,
+   "NL": 7,
+   "US": 5,
+   "GB": 2,
+   "PT": 1
+  },
+  "pagesBE": [
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/nintendo-switch-2-mario-kart-world-code-in-the-box-3-mois-de-nintendo-switch-onl-987164/",
+    "visites": 10
+   },
+   {
+    "site": "wanneerkopen.com",
+    "page": "/product/jura-e8-piano-black-ed-979188/",
+    "visites": 5
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/",
+    "visites": 4
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/samsung-galaxy-a17-128-go-bleu-5g-967619/",
+    "visites": 1
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/apple-iphone-16-128-go-noir-952114/",
+    "visites": 1
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/dreame-l50-ultra-ae-pearl-985289/",
+    "visites": 1
+   },
+   {
+    "site": "wanneerkopen.com",
+    "page": "/product/nintendo-switch-mario-kart-8-deluxe-987165/",
+    "visites": 1
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/meilleur-moment-pour-acheter/televiseurs/",
+    "visites": 1
+   },
+   {
+    "site": "wanneerkopen.com",
+    "page": "/beste-moment-om-te-kopen/koelkasten/",
+    "visites": 1
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/marque/xgimi/",
+    "visites": 1
+   },
+   {
+    "site": "wanneerkopen.com",
+    "page": "/selectie/cadeau-ideeen-minder-dan-500-euro/",
+    "visites": 1
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/marque/dyson/",
+    "visites": 1
+   },
+   {
+    "site": "wanneerkopen.com",
+    "page": "/product/google-pixel-10-256gb-zwart-5g-969260/",
+    "visites": 1
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/segway-ninebot-kickscooter-e2-plus-e-ii-8535340/",
+    "visites": 1
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/asus-rog-xbox-ally-512-go-969257/",
+    "visites": 0
+   }
+  ],
+  "sourcesBE": [
+   {
+    "source": "(direct)",
+    "visites": 20
+   },
+   {
+    "source": "quandacheter.com",
+    "visites": 6
+   },
+   {
+    "source": "www.google.com",
+    "visites": 2
+   },
+   {
+    "source": "chatgpt.com",
+    "visites": 1
+   },
+   {
+    "source": "duck.ai",
+    "visites": 1
+   }
+  ],
+  "appareilsBE": {
+   "desktop": 8,
+   "mobile": 22
+  }
+ },
+ "clics": {
+  "total": 24,
+  "payes": 20,
+  "parMarchand": {
+   "Coolblue": 16,
+   "Bol": 3,
+   "Gomibo": 2,
+   "Amazon.com.be": 1,
+   "Electro Dépôt": 1,
+   "MediaMarkt": 1
+  },
+  "parZone": {
+   "autres": 2,
+   "liste": 14,
+   "barre": 8
+  },
+  "parSite": {
+   "quandacheter.com": 19,
+   "wanneerkopen.com": 5
+  },
+  "pages": [
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/garmin-forerunner-165-noir-gris-944160/",
+    "n": 4
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/nintendo-switch-2-mario-kart-world-code-in-the-box-3-mois-de-nintendo-switch-onl-987164/",
+    "n": 4
+   },
+   {
+    "site": "wanneerkopen.com",
+    "page": "/product/google-pixel-10-256gb-zwart-5g-969260/",
+    "n": 3
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/dyson-v15-detect-submarine-981259/",
+    "n": 2
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/redmi-note-15-pro-256-go-noir-5g-974460/",
+    "n": 2
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/samsung-galaxy-a57-128gb-gris-5g-enterprise-edition-976542/",
+    "n": 2
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/apple-airpods-5-986177/",
+    "n": 1
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/garmin-fenix-9-pro-noir-lte-47-mm-984986/",
+    "n": 1
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/lg-oled-83-b6-2026-977600/",
+    "n": 1
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/lg-oled-evo-65-g6-2026-977591/",
+    "n": 1
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/sony-wf-1000xm5-noir-930335/",
+    "n": 1
+   },
+   {
+    "site": "wanneerkopen.com",
+    "page": "/product/garmin-fenix-9-grijs-47-mm-984984/",
+    "n": 1
+   },
+   {
+    "site": "wanneerkopen.com",
+    "page": "/product/jura-e8-piano-black-ed-979188/",
+    "n": 1
+   }
+  ],
+  "partPayee": 83.3,
+  "tauxClicBE": 80
+ },
+ "awin": {
+  "rejoints": [
+   {
+    "id": 85165,
+    "nom": "Coolblue BE"
+   }
+  ],
+  "enAttente": [
+   {
+    "id": 8316,
+    "nom": "LaRedoute_BE_AW"
+   },
+   {
+    "id": 12648,
+    "nom": "FNAC BE"
+   },
+   {
+    "id": 12878,
+    "nom": "Zooplus BE"
+   },
+   {
+    "id": 16159,
+    "nom": "DreamLand BE"
+   },
+   {
+    "id": 21992,
+    "nom": "Startselect BE"
+   },
+   {
+    "id": 22912,
+    "nom": "Kenwood BE"
+   },
+   {
+    "id": 22917,
+    "nom": "Delonghi BE"
+   },
+   {
+    "id": 25207,
+    "nom": "Back Market BE"
+   },
+   {
+    "id": 25798,
+    "nom": "KitchenAid BE"
+   },
+   {
+    "id": 26721,
+    "nom": "AEG BE"
+   },
+   {
+    "id": 26722,
+    "nom": "AEG Shop BE"
+   },
+   {
+    "id": 31173,
+    "nom": "Electro Depot BE"
+   },
+   {
+    "id": 67540,
+    "nom": "Sony BE"
+   },
+   {
+    "id": 68696,
+    "nom": "Maxi Zoo BE"
+   },
+   {
+    "id": 86417,
+    "nom": "tink BE"
+   },
+   {
+    "id": 125388,
+    "nom": "Pro Breeze (BE)"
+   }
+  ],
+  "ventes7j": {
+   "total": 0,
+   "parStatut": {},
+   "parProgramme": {}
+  }
+ },
+ "couverture": {
+  "bol": {
+   "fiches": 2484,
+   "avecOffrePayante": 0
+  },
+  "coolblue": {
+   "fiches": 1659,
+   "avecOffrePayante": 0
+  },
+  "ikea": {
+   "fiches": 1630,
+   "avecOffrePayante": 0
+  },
+  "maxizoo": {
+   "fiches": 167,
+   "avecOffrePayante": 0
+  },
+  "steam": {
+   "fiches": 320,
+   "avecOffrePayante": 0
+  },
+  "vandenborre": {
+   "fiches": 5831,
+   "avecOffrePayante": 202
+  },
+  "zooplus": {
+   "fiches": 1271,
+   "avecOffrePayante": 0
+  },
+  "zooplusnl": {
+   "fiches": 1089,
+   "avecOffrePayante": 0
+  }
+ },
+ "manque": [],
+ "erreurs": []
+}

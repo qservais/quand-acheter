@@ -3,7 +3,7 @@ import { best, offers } from "./offers";
 import { split } from "./title";
 import { chefs } from "./variantes";
 export type Item = ReturnType<typeof withVerdict>;
-export type Collection = { slug: string; kind: "budget" | "cadeau" | "marque"; path: string; title: string; h1: string; short: string; cat?: string; max?: number; items: Item[]; ok: boolean };
+export type Collection = { slug: string; kind: "budget" | "cadeau" | "envie" | "marque"; path: string; title: string; h1: string; short: string; cat?: string; cats?: string[]; ton?: number; max?: number; items: Item[]; ok: boolean };
 export const slugify = (t: string) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[’']/g, "-").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const price = (p: Item) => best(p).price;
 const buyable = (p: Item) => best(p).stock;
@@ -23,7 +23,20 @@ const GIFT = new Set(["ecouteurs-casques", "enceintes", "montres-connectees", "c
 // En novembre et décembre, les pages cadeaux parlent de Noël (le site est reconstruit chaque jour).
 export const noel = new Date().getUTCMonth() >= 10;
 // Idées cadeaux variées : au plus 6 produits par rayon, dans l'ordre de la liste.
-const mele = (l: Item[]) => { const n = new Map<string, number>(); return l.filter((p) => { const k = (n.get(p.category) ?? 0) + 1; n.set(p.category, k); return k <= 6; }); };
+const mele = (l: Item[], max = 6) => { const n = new Map<string, number>(); return l.filter((p) => { const k = (n.get(p.category) ?? 0) + 1; n.set(p.category, k); return k <= max; }); };
+// Idées cadeaux par envie : quelques rayons regroupés, une page chacune (/selection/idees-cadeaux-…/) et une tuile sur /idees-cadeaux/ (teinte t0…t7).
+export const ENVIES = [
+  { slug: "idees-cadeaux-gamers", short: "Pour les gamers", h1: "Idées cadeaux pour les gamers", cats: ["consoles", "jeux-video", "casques-gaming"], ton: 5 },
+  { slug: "idees-cadeaux-fans-de-lego", short: "Pour les fans de LEGO", h1: "Idées cadeaux pour les fans de LEGO", cats: ["lego", "coffrets-de-jeu"], ton: 1 },
+  { slug: "idees-cadeaux-collectionneurs", short: "Pour les collectionneurs", h1: "Idées cadeaux pour les collectionneurs de cartes", cats: ["cartes-pokemon", "cartes-lorcana", "cartes-magic", "cartes-yu-gi-oh", "cartes-dragon-ball"], ton: 4 },
+  { slug: "idees-cadeaux-famille", short: "Pour jouer en famille", h1: "Idées cadeaux pour jouer en famille", cats: ["jeux-de-societe", "puzzles"], ton: 2 },
+  { slug: "idees-cadeaux-melomanes", short: "Pour les mélomanes", h1: "Idées cadeaux pour les mélomanes", cats: ["ecouteurs-casques", "enceintes"], ton: 7 },
+  { slug: "idees-cadeaux-maison", short: "Pour la maison", h1: "Idées cadeaux pour la maison et la cuisine", cats: ["machines-a-cafe", "friteuses-air", "robots-cuisine"], ton: 6 },
+  { slug: "idees-cadeaux-montres", short: "Au poignet", h1: "Idées cadeaux : montres et montres connectées", cats: ["montres-connectees", "montres"], ton: 3 },
+  { slug: "idees-cadeaux-photographes", short: "Pour les photographes", h1: "Idées cadeaux pour les photographes", cats: ["appareils-photo", "appareils-instantanes", "drones"], ton: 0 },
+  { slug: "idees-cadeaux-lecteurs", short: "Pour les lecteurs", h1: "Idées cadeaux pour les lecteurs", cats: ["liseuses", "tablettes"], ton: 2 },
+  { slug: "idees-cadeaux-soin-de-soi", short: "Pour prendre soin de soi", h1: "Idées cadeaux pour prendre soin de soi", cats: ["parfums", "soin-visage"], ton: 4 },
+];
 let cache: Collection[] | null = null;
 export const collections = (): Collection[] => cache ??= (() => {
   const ps = all(), out: Collection[] = [];
@@ -32,6 +45,8 @@ export const collections = (): Collection[] => cache ??= (() => {
       const n = c.name.toLowerCase(); out.push({ slug: `${cat}-moins-de-${max}-euros`, kind: "budget", path: `/selection/${cat}-moins-de-${max}-euros/`, title: `${c.name} à moins de ${max} € : prix du jour en Belgique`, h1: `${c.name} à moins de ${max} €`, short: `Moins de ${max} €`, cat, max, items, ok }); if (!n) break; } }
   for (const max of [20, 30, 50, 100, 150, 200, 300, 500]) { const items = mele(solo(ps.filter((p) => GIFT.has(p.category) && buyable(p) && price(p) <= max && price(p) >= max * 0.35).sort(order))).slice(0, 48); if (!items.length) continue;
     out.push({ slug: `idees-cadeaux-moins-de-${max}-euros`, kind: "cadeau", path: `/selection/idees-cadeaux-moins-de-${max}-euros/`, title: noel ? `Idées cadeaux de Noël à moins de ${max} € en Belgique` : `Idées cadeaux à moins de ${max} € en Belgique`, h1: `Idées cadeaux à moins de ${max} €`, short: `Moins de ${max} €`, max, items, ok: items.length >= 6 }); }
+  for (const e of ENVIES) { const cats = e.cats.filter((c) => category(c) && ps.some((p) => p.category === c)), items = mele(solo(ps.filter((p) => cats.includes(p.category) && buyable(p) && price(p) >= 8 && price(p) <= 600).sort(order)), 24).slice(0, 72);
+    out.push({ slug: e.slug, kind: "envie", path: `/selection/${e.slug}/`, title: noel ? `${e.h1} : cadeaux de Noël au bon prix en Belgique` : `${e.h1} : au bon prix en Belgique`, h1: e.h1, short: e.short, cats, ton: e.ton, items, ok: items.length >= 6 }); }
   const by = new Map<string, Item[]>(), noms = new Map<string, Map<string, number>>();
   for (const p of ps) { const k = cle(p.brand ?? ""); if (!k) continue; by.set(k, [...(by.get(k) ?? []), p]); const n = noms.get(k) ?? new Map(); n.set(p.brand!.trim(), (n.get(p.brand!.trim()) ?? 0) + 1); noms.set(k, n); }
   for (const [k, l] of by) { const b = NOM[k] ?? [...noms.get(k)!].toSorted((x, y) => y[1] - x[1])[0][0]; const items = solo(l.toSorted(order)); if (l.length < 4) continue; out.push({ slug: slugify(b), kind: "marque", path: `/marque/${slugify(b)}/`, title: `${b} : prix, baisses et bons moments en Belgique`, h1: b, short: b, items, ok: l.filter(inStock).length >= 5 && items.length >= 5 }); }

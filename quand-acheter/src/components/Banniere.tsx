@@ -11,7 +11,7 @@ const N = 4;
 // Emplacement de bannière, ordinateur seulement : quatre cases qui défilent (5 s chacune).
 // Les offres actives (config/bannieres.mjs) passent d'abord ; le reste, ce sont les baisses du moment,
 // de préférence dans le rayon (ou l'univers) de la page.
-export default function Banniere({ emplacement, cat }: { emplacement: string; cat?: string }) {
+export default function Banniere({ emplacement, cat, produit }: { emplacement: string; cat?: string; produit?: string }) {
   const jour = new Date().toISOString().slice(0, 10), actives = (PROMOS as Promo[]).filter((x) => x.emplacements.includes(emplacement) && x.du <= jour && jour <= x.au);
   const pleine = actives.find((x) => x.pleine);
   if (pleine) return <aside className="bn bn-promo" aria-label="Offre"><a href={pleine.lien} rel="sponsored nofollow noopener" target="_blank" data-m={pleine.marchand} data-z={`banniere-${emplacement}`}><img src={pleine.image} alt={pleine.texte ?? ""} width={1200} height={200} loading="lazy" /></a></aside>;
@@ -23,6 +23,6 @@ export default function Banniere({ emplacement, cat }: { emplacement: string; ca
   // Une offre en deuxième position, l'autre en quatrième : les baisses ouvrent le défilement.
   const l = [...baisses]; offres.forEach((o, i) => l.splice(Math.min(1 + 2 * i, l.length), 0, o));
   if (l.length < N) return null;
-  // Sur l'accueil, le défilement s'adapte à l'historique du visiteur (Defil, perso).
-  return <Defil l={l} emplacement={emplacement} perso={emplacement === "accueil"} />;
+  // Accueil et fiches : le défilement s'adapte à l'historique du visiteur (Defil, perso).
+  return <Defil l={l} emplacement={emplacement} perso={emplacement === "accueil" || emplacement === "fiche" ? emplacement : undefined} cat={cat} ici={produit} />;
 }

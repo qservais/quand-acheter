@@ -29,8 +29,9 @@ Relevés chaque jour dans `pilote/metriques/AAAA-MM-JJ.json`. Le bilan de la sem
 | 5 | Santé : relevé du jour fait, publication réussie, fiches à jour | GitHub Actions, `data/meta.json` | — | 7 jours sur 7 | 7 jours sur 7 |
 
 Marchands qui paient aujourd'hui : **Coolblue** (Awin 85165), **bol** (partenaire 1565503), **Amazon.com.be** (tag `quandacheter-21`, lien de recherche dans `src/lib/market.ts`).
-En attente chez Awin : Vanden Borre, Zooplus NL, AEG, KitchenAid, De'Longhi, Kenwood, Sony, Xiaomi, Samsung, tink, Pro Breeze, Joybuy, Campusshop, La Redoute, Startselect.
-Sans commission : IKEA, Steam, Mr Bricolage, Maxi Zoo, Zooplus FR, Gomibo, Alternate.
+En attente chez Awin (liste à jour chaque matin dans `metriques/<jour>.json`, champ `awin`) : La Redoute, Fnac, Zooplus BE, DreamLand, Startselect, Kenwood, De'Longhi, Back Market, KitchenAid, AEG, AEG Shop, Electro Depot, Sony, Maxi Zoo, tink, Pro Breeze.
+**Refusé** : Vanden Borre (refus constaté le 7 décembre 2026, « pour l'instant »). C'est près de la moitié des fiches : ses clics ne rapportent rien.
+Sans commission : Vanden Borre, IKEA, Steam, Mr Bricolage, Maxi Zoo, Zooplus FR, Gomibo, Alternate.
 
 Commissions Amazon BE : 14 % mode, montres, bagagerie ; 10 % maison, jouets, animaux, bricolage, beauté, sport, bébé ; 6 % électronique et le reste.
 
@@ -38,6 +39,7 @@ Commissions Amazon BE : 14 % mode, montres, bagagerie ; 10 % maison, jouets, ani
 
 1. **Que rien ne casse.** Relevé quotidien, publication, flux bol (branche `donnees-bol`), compteur de clics. Une panne passe avant tout le reste.
 2. **Faire payer les clics.** Dès qu'un programme Awin est accepté (visible dans les métriques), brancher son lien. Montrer bol ou Amazon en repli quand le marchand principal ne paie pas, toujours trié par prix. Préférer les rayons à 10–14 %.
+   Premier chantier : les fiches Vanden Borre. Quand le même produit (même code-barres) existe chez Coolblue, bol ou un autre marchand qui paie, l'afficher à côté, toujours trié par prix. Une nouvelle candidature Vanden Borre revient au propriétaire : le pilote peut la proposer (ticket `à décider`) quand le trafic et les clics auront monté, avec les chiffres à l'appui.
 3. **Soldes d'hiver (2–31 janvier 2027).** Pages « vraies remises » par grand rayon, en français et en néerlandais, en ligne **avant le 20 décembre**, avec la règle des 30 jours.
 4. **Fiche produit qui donne envie de cliquer, sans tricher.** Verdict, prix du jour et bouton marchand visibles sans défiler sur téléphone ; autres marchands du même code-barres triés par prix.
 5. **Faire revenir le visiteur.** Alerte de prix par e-mail (double confirmation, désinscription en un clic, données dans l'UE). Le choix et l'ouverture d'un service d'envoi reviennent au propriétaire.

@@ -120,11 +120,6 @@ jobs:
           git add data
           git diff --cached --quiet || (git commit -m "[CF-Pages-Skip] Relevé des prix $(date -u +%F)")
           for i in 1 2 3 4; do git pull --rebase --autostash && git push && exit 0; sleep 15; done; exit 1
-      - name: Publier le site
-        if: ${{ steps.fait.outputs.oui != '1' }}
-        continue-on-error: true
-        run: gh workflow run publier.yml -R "$GITHUB_REPOSITORY" --ref main
-        env: { GH_TOKEN: "${{ github.token }}" }
       - name: Signaler les pages mises à jour (IndexNow)
         if: ${{ steps.fait.outputs.oui != '1' }}
         continue-on-error: true

@@ -41,8 +41,3 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -m "[CF-Pages-Skip] Anciens prix retrouvés dans les archives"
           for i in 1 2 3 4; do git pull --rebase --autostash && git push && echo "change=1" >> "$GITHUB_OUTPUT" && exit 0; sleep 15; done; exit 1
-      - name: Publier le site
-        if: steps.commit.outputs.change == '1'
-        continue-on-error: true
-        run: gh workflow run publier.yml -R "$GITHUB_REPOSITORY" --ref main
-        env: { GH_TOKEN: "${{ github.token }}" }

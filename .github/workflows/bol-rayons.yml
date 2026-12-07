@@ -26,6 +26,3 @@ jobs:
           git add data
           git diff --cached --quiet || (git commit -m "[CF-Pages-Skip] Rayons bol : ${{ inputs.rayons }}")
           for i in 1 2 3 4; do git pull --rebase --autostash && git push && exit 0; sleep 15; done; exit 1
-      - name: Publier le site
-        run: gh workflow run publier.yml -R "$GITHUB_REPOSITORY" --ref main
-        env: { GH_TOKEN: "${{ github.token }}" }

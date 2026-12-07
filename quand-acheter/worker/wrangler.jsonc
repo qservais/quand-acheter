@@ -1,0 +1,24 @@
+// Cloudflare Workers : quandacheter.com (par défaut) et wanneerkopen.com (--env nl, depuis .nl/worker/).
+// Déployé par .github/workflows/publier.yml (secret CLOUDFLARE_DEPLOY_TOKEN). Les secrets (BOL_CLIENT_ID, BOL_CLIENT_SECRET,
+// PILOTE_MOT_DE_PASSE) se règlent dans le tableau de bord du Worker et ne sont jamais écrits ici.
+{
+  "$schema": "https://unpkg.com/wrangler@4/config-schema.json",
+  "name": "quand-acheter",
+  "main": "index.js",
+  "compatibility_date": "2026-11-29",
+  "workers_dev": true,
+  "preview_urls": false,
+  "keep_vars": true,
+  "observability": { "enabled": true },
+  "assets": { "directory": "../out", "binding": "ASSETS", "html_handling": "auto-trailing-slash", "not_found_handling": "404-page" },
+  "kv_namespaces": [{ "binding": "DEMANDES", "id": "4cfe2622418c41d0913dacfff2df1411" }],
+  "d1_databases": [{ "binding": "CLICS", "database_name": "clics", "database_id": "0370363f-79f1-4157-b4c7-3db010b64a5c" }],
+  "env": {
+    "nl": {
+      "name": "wanneerkopen",
+      "vars": { "LANGUE": "nl" },
+      "kv_namespaces": [{ "binding": "DEMANDES", "id": "4cfe2622418c41d0913dacfff2df1411" }],
+      "d1_databases": [{ "binding": "CLICS", "database_name": "clics", "database_id": "0370363f-79f1-4157-b4c7-3db010b64a5c" }]
+    }
+  }
+}

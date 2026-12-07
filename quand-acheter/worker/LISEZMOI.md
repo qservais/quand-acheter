@@ -1,0 +1,14 @@
+# Cloudflare Workers
+
+Pages plafonne un site à 20 000 fichiers ; le site en compte près de 20 000. Workers (forfait Workers Paid) en accepte 100 000.
+
+- `index.js` : routeur. Les fichiers de `out/` sont servis directement ; les adresses sans fichier passent par les mêmes fonctions que sous Pages (`functions/`), sinon la page 404.
+- `wrangler.jsonc` : quandacheter.com (`quand-acheter`) et, avec `--env nl` depuis `.nl/worker/`, wanneerkopen.com (`wanneerkopen`).
+- Déploiement : `publier.yml`, étape « Déposer sur Cloudflare Workers », active dès que le secret GitHub `CLOUDFLARE_DEPLOY_TOKEN` existe.
+
+## Bascule
+
+1. Jeton Cloudflare (modèle « Edit Cloudflare Workers » + D1 lecture) rangé dans le secret GitHub `CLOUDFLARE_DEPLOY_TOKEN`.
+2. Une publication dépose les deux Workers sur `*.workers.dev` ; on vérifie qu'ils répondent comme Pages.
+3. Secrets du Worker `quand-acheter` (tableau de bord → Worker → Settings → Variables and secrets) : `BOL_CLIENT_ID`, `BOL_CLIENT_SECRET`, `PILOTE_MOT_DE_PASSE`.
+4. Domaines : quandacheter.com et wanneerkopen.com passent des projets Pages aux Workers ; puis les projets Pages sont supprimés.

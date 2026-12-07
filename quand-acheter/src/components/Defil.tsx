@@ -7,24 +7,24 @@ const eur = (n: number) => n.toLocaleString("fr-BE", { style: "currency", curren
 const prix = (avant: number, maintenant: number) => <span className="bn-p"><s>{eur(avant)}</s><b>{eur(maintenant)}</b></span>;
 // Défilement de la bannière (Banniere fournit les cases). Avec un historique (lib/vus), les offres partenaires gardent leur place et :
 // - accueil : les baisses génériques cèdent la place aux fiches moins chères qu'à la visite, puis aux baisses des rayons consultés ;
-// - fiche : la première baisse du rayon reste (elle va avec le produit affiché) ; les suivantes deviennent les fiches vues moins chères
-//   qu'à la visite, puis une baisse d'un autre rayon consulté.
+// - fiche et rayon : la première baisse du rayon reste (elle va avec la page) ; les suivantes deviennent les fiches vues moins chères
+//   qu'à la visite (celles du rayon de la page d'abord), puis une baisse d'un autre rayon consulté.
 // Les éléments gardent leur position (clé = rang) : l'animation continue sans à-coup quand le contenu change.
-export default function Defil({ l, emplacement, perso, cat, ici }: { l: Case[]; emplacement: string; perso?: "accueil" | "fiche"; cat?: string; ici?: string }) {
+export default function Defil({ l, emplacement, perso, cat, ici }: { l: Case[]; emplacement: string; perso?: "accueil" | "fiche" | "rayon"; cat?: string; ici?: string }) {
   const [cases, setCases] = useState(l);
   useEffect(() => {
     if (!perso) return;
     let fini = false;
     suggestions().then((sg) => {
       if (fini || !sg) return;
-      const deja = new Set(l.map((x) => x.href)), fiche = perso === "fiche";
-      const vus = sg.vus.filter((v) => v.s !== ici && v.stock && v.baisse && v.baisse >= 1 && v.avant), baisses = fiche ? sg.baisses.filter((b) => b.c !== cat).slice(0, 1) : sg.baisses;
+      const deja = new Set(l.map((x) => x.href)), fiche = perso !== "accueil";
+      const vus = sg.vus.filter((v) => v.s !== ici && v.stock && v.baisse && v.baisse >= 1 && v.avant).sort((a, b) => Number(b.c === cat) - Number(a.c === cat)), baisses = fiche ? sg.baisses.filter((b) => b.c !== cat).slice(0, 1) : sg.baisses;
       const mes: Case[] = [
         ...vus.map((v) => ({ cle: `v-${v.s}`, href: `/produit/${v.s}/`, gauche: `−${Math.round(v.baisse!)} €`, sous: "depuis votre visite", etiquette: `Vu récemment · ${v.rayon}`, titre: brief(v.nom, 54), bas: prix(v.avant!, v.prix), image: v.img, bouton: "Voir le prix" })),
         ...baisses.filter((b) => b.avant && b.pct).map((b) => ({ cle: `b-${b.s}`, href: `/produit/${b.s}/`, gauche: `−${b.pct} %`, sous: "sous le prix habituel", etiquette: `Pour vous · ${b.rayon}`, titre: brief(b.nom, 54), bas: prix(b.avant!, b.prix), image: b.img, bouton: "Voir le prix" })),
       ];
       const neufs = mes.filter((x) => !deja.has(x.href)); if (!neufs.length) return;
-      // Sur une fiche, la première case de baisse reste celle du rayon.
+      // Sur une fiche ou une page rayon, la première case de baisse reste celle du rayon.
       let k = 0, garde = fiche ? 1 : 0; setCases(l.map((x) => { if (x.ext) return x; if (garde > 0) { garde--; return x; } return k < neufs.length ? neufs[k++] : x; }));
     });
     return () => { fini = true; };

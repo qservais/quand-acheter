@@ -14,7 +14,7 @@ Un agent Claude tourne chaque jour vers 9 h 30 (heure belge) dans le cloud. Il l
 Pour l'arrêter : désactiver la tâche sur https://claude.ai/code/routines.
 Pour lui parler : commenter le ticket « Journal du pilote », ou répondre dans un ticket `à décider`.
 
-## Les clés à créer (par vous)
+## Les clés (créées par le propriétaire le 7 décembre 2026)
 
 Le pilote ne crée et ne touche aucune clé. Rangez-les vous-même dans GitHub : dépôt → *Settings* → *Secrets and variables* → *Actions* → *New repository secret*.
 
@@ -23,11 +23,8 @@ Le pilote ne crée et ne touche aucune clé. Rangez-les vous-même dans GitHub :
 | `CLOUDFLARE_API_TOKEN` | dash.cloudflare.com → *Mon profil* → *Jetons d'API* → *Créer un jeton* → *Jeton personnalisé* | Compte → **D1 → Lecture** ; Compte → **Account Analytics → Lecture**. Ressource : votre compte seulement | Clics (base `clics`) et visites (Web Analytics) |
 | `CLOUDFLARE_ACCOUNT_ID` | dash.cloudflare.com → *Workers & Pages* → colonne de droite, « ID de compte » | — | Dire à l'API quel compte lire |
 | `AWIN_API_TOKEN` | ui.awin.com → menu de votre profil (en haut à droite) → *API Credentials* → afficher le jeton | Lecture seule (c'est le seul type) | Programmes acceptés ou en attente, ventes et commissions |
-| `PILOTE_CLE` | Une phrase longue et au hasard que vous inventez (par exemple 6 mots sans lien) | — | Chiffrer les montants avant de les mettre dans le dépôt public |
 
-`PILOTE_CLE` se met aussi, à l'identique, dans les variables d'environnement du pilote : claude.ai/code → *Environnements* → « Default » → *Variables d'environnement* → `PILOTE_CLE=<la même phrase>`. Sans elle, le pilote voit les visites et les clics mais pas les montants.
-
-Si la lecture des clics renvoie une erreur 403 dans le workflow, le jeton Cloudflare a besoin de **D1 → Modification** au lieu de Lecture (certaines requêtes D1 l'exigent). Le script ne fait que des `SELECT`.
+`PILOTE_CLE` (facultative, pas mise en place) : une phrase au hasard, à mettre à l'identique dans les secrets GitHub et dans les variables de l'environnement cloud du pilote. Avec elle, le pilote lirait aussi les montants des commissions, chiffrés. Sans elle, il voit le nombre de ventes par marchand, ce qui suffit pour décider ; les montants restent dans Awin.
 
 ### Pas de clé possible (pour l'instant)
 

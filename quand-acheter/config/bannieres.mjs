@@ -4,6 +4,7 @@
 //   { emplacements: ["accueil", "rayon", "fiche"], du: "2026-12-10", au: "2026-12-31",
 //     accroche: "5 €/mois", sous: "sans engagement", etiquette: "Carte SIM", titre: "20 Go en 4G/5G, appels illimités",
 //     detail: "Activation en ligne, garder son numéro", image: "https://…/logo.png", lien: "https://…", marchand: "Simbye", bouton: "Voir l’offre" }
+// Images : toujours hébergées ici (public/bannieres/), la politique de sécurité du site bloque les images d’autres domaines.
 // Offre « pleine » (image: une bannière 1200 × 200 prête à l'emploi) : avec pleine: true, elle remplace tout le défilement.
 // marchand renseigné = lien affilié : rel « sponsored », clics comptés dans le pilote.
 // Plus tard, un emplacement publicitaire (AdSense…) demandera aussi le bandeau de consentement et la politique de confidentialité.
@@ -11,6 +12,6 @@
 export const PROMOS = [
   { emplacements: ["accueil", "rayon", "fiche"], du: "2026-12-07", au: "2027-12-31",
     accroche: "dès 1,95 €", sous: "sans contrat, prépayé", etiquette: "Partenaire · eSIM voyage", titre: "Internet à l’étranger, dans plus de 190 pays",
-    detail: "Code QR reçu tout de suite, zéro frais d’itinérance", image: "https://simbye.com/cdn/shop/files/europe-data_r.webp",
+    detail: "Code QR reçu tout de suite, zéro frais d’itinérance", image: "/bannieres/esim.svg",
     lien: "https://www.awin1.com/cread.php?awinmid=107814&awinaffid=3171293&ued=https%3A%2F%2Fsimbye.com%2Ffr", marchand: "Simbye", bouton: "Voir les forfaits" },
 ];

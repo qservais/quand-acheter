@@ -8,7 +8,8 @@ import { meubles } from "./meubles";
 import { jeux } from "./jeux";
 import { tcg } from "./tcg";
 import { lego } from "./lego";
+import { societe, puzzles, coffrets } from "./jouets";
 // Chaque famille de rayons a son facing ; un rayon absent garde la présentation par défaut.
-export const FACINGS: Facing[] = [kilo, encre, electro, tech, saison, meubles, jeux, tcg, lego];
+export const FACINGS: Facing[] = [kilo, encre, electro, tech, saison, meubles, jeux, tcg, lego, societe, puzzles, coffrets];
 export const facing = (cat: string) => FACINGS.find((f) => f.cats.includes(cat));
 export { etiquettes, type Facing, type Repere, type Carte } from "./types";

@@ -21,6 +21,7 @@ import "./facing-meubles.css";
 import "./facing-jeux.css";
 import "./facing-tcg.css";
 import "./facing-lego.css";
+import "./facing-jouets.css";
 import { SITE_NAME, SITE_URL } from "../../config/site.mjs";
 import { navCategories } from "@/lib/data";
 import { AUTRE, LANGUE } from "@/lib/langue";

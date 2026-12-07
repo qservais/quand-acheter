@@ -1,0 +1,60 @@
+/* Facings jouets : jeux de société en plateau de jeu, puzzles en pièces, coffrets de jeu en salle de jeux.
+   Le décor du bandeau est sur la droite (en bas sur téléphone), derrière un fond uni : le texte reste lisible. */
+:is(.fc-societe-tete,.fc-puzzles-tete,.fc-coffrets-tete){position:relative;isolation:isolate;margin-bottom:48px;padding:8px var(--g) 40px;overflow:hidden}
+:is(.fc-societe-tete,.fc-puzzles-tete,.fc-coffrets-tete)::before{content:"";position:absolute;inset:0;z-index:-1;-webkit-mask-image:linear-gradient(90deg,#0000 52%,#000 76%);mask-image:linear-gradient(90deg,#0000 52%,#000 76%)}
+:is(.fc-societe-tete,.fc-puzzles-tete,.fc-coffrets-tete) h1{font-weight:800}
+:is(.fc-societe-tete,.fc-puzzles-tete,.fc-coffrets-tete) .lead{max-width:60ch;font-weight:500}
+.jt-haut{margin-top:30px}
+.jt-k{display:flex;flex-wrap:wrap;gap:14px;margin:0}
+.jt-k div{position:relative;display:flex;flex-direction:column-reverse;gap:2px;min-width:132px;padding:14px 18px 16px;background:#fff}
+.jt-k dt{font-size:14px;opacity:.8}.jt-k dd{margin:0;font-size:30px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.jt-p{position:absolute;right:10px;top:10px;z-index:2;padding:3px 10px 4px;font-size:12px;font-weight:700;line-height:1.4;pointer-events:none}
+
+/* Jeux de société : carton de plateau, damier sur la droite, chemin de cases en bas ; repères en cartes à jouer, boîtes de jeu. */
+.fc-societe-tete{color:#2a2117;background:#f3ead7}
+.fc-societe-tete::before{background:repeating-conic-gradient(#e2533c26 0 25%,#0000 0 50%) 0 0/44px 44px}
+.fc-societe-tete::after{content:"";position:absolute;left:0;right:0;bottom:12px;height:14px;background:linear-gradient(90deg,#e2533c 0 40px,#0000 0 48px,#2f7ab8 0 88px,#0000 0 96px,#f2b631 0 136px,#0000 0 144px,#3c9a5f 0 184px,#0000 0 192px) 0 0/192px 100%}
+.fc-societe-tete .h-ic .ic{--ic2:#e2533c}.fc-societe-tete .cat-s em{background:#e2533c;color:#fff}
+.fc-societe-tete .jt-k div{border-radius:12px;box-shadow:0 0 0 1px #2a211714,0 6px 0 #2a21171a}
+.fc-societe-tete .jt-k div:nth-child(odd){rotate:-1.5deg}.fc-societe-tete .jt-k div:nth-child(even){rotate:1.5deg}
+.fc-societe-tete .jt-k div::before{content:"";position:absolute;right:12px;top:12px;width:12px;height:12px;border-radius:50%;background:#e2533c}
+.fc-societe-tete .jt-k div:nth-child(2)::before{background:#2f7ab8}.fc-societe-tete .jt-k div:nth-child(3)::before{background:#f2b631}.fc-societe-tete .jt-k div:nth-child(4)::before{background:#3c9a5f}
+.fc-societe .product{--c:#e2533c;transition:transform .25s cubic-bezier(.3,1.5,.5,1)}
+.fc-societe .product:nth-child(4n+2){--c:#2f7ab8}.fc-societe .product:nth-child(4n+3){--c:#f2b631}.fc-societe .product:nth-child(4n){--c:#3c9a5f}
+.fc-societe .product .shot{margin-right:6px;border-radius:10px;background:#faf6ec;box-shadow:0 0 0 2px #2a21171f,6px 6px 0 var(--c);transition:box-shadow .25s}
+@media (hover:hover){.fc-societe .product:hover{transform:translate(-2px,-3px) rotate(-1deg)}.fc-societe .product:hover .shot{box-shadow:0 0 0 2px #2a21171f,9px 9px 0 var(--c)}}
+.jt-p.jt-ambiance{background:#e2533c;color:#fff}.jt-p.jt-enfants{background:#f2b631;color:#2a2117}.jt-p.jt-strategie{background:#2a2117;color:#fff}.jt-p.jt-cartes{background:#2f7ab8;color:#fff}.jt-p.jt-famille{background:#3c9a5f;color:#fff}
+.jt-p:is(.jt-ambiance,.jt-enfants,.jt-strategie,.jt-cartes,.jt-famille){border-radius:6px}
+
+/* Puzzles : pièces emboîtées sur la droite ; repères en pièces (tenon à droite, encoche à gauche), cartes avec un tenon en haut. */
+.fc-puzzles-tete{color:#14343c;background:#e4f1f4}
+.fc-puzzles-tete::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cpath d='M0 0h21a7 7 0 0 0 14 0h21v21a7 7 0 0 1 0 14v21H35a7 7 0 0 1-14 0H0V35a7 7 0 0 0 0-14z' fill='none' stroke='%2378b6c4' stroke-width='2'/%3E%3C/svg%3E") 0 0/56px 56px}
+.fc-puzzles-tete .h-ic .ic{--ic2:#e2533c}.fc-puzzles-tete .cat-s em{background:#14343c;color:#fff}
+.fc-puzzles-tete .jt-k{gap:14px 24px}
+.fc-puzzles-tete .jt-k div{border-radius:10px}
+.fc-puzzles-tete .jt-k div::after{content:"";position:absolute;right:-11px;top:calc(50% - 11px);width:22px;height:22px;border-radius:50%;background:#fff}
+.fc-puzzles-tete .jt-k div::before{content:"";position:absolute;left:-11px;top:calc(50% - 11px);width:22px;height:22px;border-radius:50%;background:#e4f1f4}
+.fc-puzzles .product{transition:transform .25s cubic-bezier(.3,1.5,.5,1)}
+.fc-puzzles .product::before{content:"";position:absolute;z-index:1;left:calc(50% - 13px);top:-11px;width:26px;height:26px;border-radius:50%;background:#eaf4f6}
+.fc-puzzles .product .shot{border-radius:10px;background:#eaf4f6}
+@media (hover:hover){.fc-puzzles .product:hover{transform:rotate(1.2deg) translateY(-3px)}}
+.jt-p.jt-pz{border-radius:var(--pill);background:#14343c;color:#fff}
+
+/* Coffrets de jeu : salle de jeux, confettis sur la droite ; repères en bulles pastel, cartes arrondies qui rebondissent. */
+.fc-coffrets-tete{color:#2b2233;background:#fdf1e6}
+.fc-coffrets-tete::before{background:radial-gradient(circle,#ff8fab 0 5px,#0000 5.5px) 0 0/70px 70px,radial-gradient(circle,#6fc3ff 0 4px,#0000 4.5px) 35px 20px/70px 70px,radial-gradient(circle,#7fdca4 0 6px,#0000 6.5px) 18px 46px/70px 70px,radial-gradient(circle,#ffd35c 0 4px,#0000 4.5px) 52px 52px/70px 70px}
+.fc-coffrets-tete .h-ic .ic{--ic2:#ff5c8a}.fc-coffrets-tete .cat-s em{background:#ff5c8a;color:#fff}
+.fc-coffrets-tete .jt-k div{border-radius:22px;background:#ffd6e0}
+.fc-coffrets-tete .jt-k div:nth-child(2){background:#cfe6ff}.fc-coffrets-tete .jt-k div:nth-child(3){background:#c9f0dc}.fc-coffrets-tete .jt-k div:nth-child(4){background:#fff1b3}
+.fc-coffrets .product{--c:#ffe3ea;transition:transform .35s cubic-bezier(.3,1.8,.5,1)}
+.fc-coffrets .product:nth-child(4n+2){--c:#e2efff}.fc-coffrets .product:nth-child(4n+3){--c:#dcf5e7}.fc-coffrets .product:nth-child(4n){--c:#fff5cc}
+.fc-coffrets .product .shot{border-radius:26px;background:var(--c)}
+@media (hover:hover){.fc-coffrets .product:hover{transform:scale(1.03) translateY(-2px)}}
+.jt-p.jt-u{border-radius:var(--pill);background:#fff;color:#2b2233;box-shadow:0 2px 6px #0000001f}
+
+@media (max-width:760px){
+  :is(.fc-societe-tete,.fc-puzzles-tete,.fc-coffrets-tete){margin-bottom:40px;padding-bottom:34px}
+  :is(.fc-societe-tete,.fc-puzzles-tete,.fc-coffrets-tete)::before{-webkit-mask-image:linear-gradient(to top,#000 0 150px,#0000 190px);mask-image:linear-gradient(to top,#000 0 150px,#0000 190px)}
+  .jt-haut{margin-top:24px}.jt-k{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.jt-k div{min-width:0;padding:12px 14px 14px}.jt-k dd{font-size:23px}.jt-k dt{font-size:13px}
+  .jt-k .jt-l{grid-column:1/-1}.fc-puzzles-tete .jt-k{gap:12px 22px}.jt-p{right:6px;top:6px;font-size:11px}
+}

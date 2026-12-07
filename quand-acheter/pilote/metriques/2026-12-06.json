@@ -1,8 +1,8 @@
 {
  "jour": "2026-12-06",
- "genere": "2026-12-07T18:24:32.172Z",
+ "genere": "2026-12-07T18:25:32.144Z",
  "visites": {
-  "total": 155,
+  "total": 154,
   "belgique": 47,
   "parSite": {
    "quandacheter.com": {
@@ -10,7 +10,7 @@
     "belgique": 26
    },
    "wanneerkopen.com": {
-    "total": 53,
+    "total": 52,
     "belgique": 21
    },
    "quand-acheter.pages.dev": {
@@ -21,7 +21,7 @@
   "parPays": {
    "FR": 64,
    "BE": 47,
-   "NL": 29,
+   "NL": 28,
    "US": 5,
    "DE": 3,
    "LU": 2,
@@ -238,9 +238,81 @@
   "partPayee": 65.4,
   "tauxClicBE": 110.6
  },
- "awin": null,
- "manque": [
-  "AWIN_API_TOKEN (programmes acceptés et commissions Awin)"
- ],
+ "awin": {
+  "rejoints": [
+   {
+    "id": 85165,
+    "nom": "Coolblue BE"
+   }
+  ],
+  "enAttente": [
+   {
+    "id": 8316,
+    "nom": "LaRedoute_BE_AW"
+   },
+   {
+    "id": 12648,
+    "nom": "FNAC BE"
+   },
+   {
+    "id": 12878,
+    "nom": "Zooplus BE"
+   },
+   {
+    "id": 16159,
+    "nom": "DreamLand BE"
+   },
+   {
+    "id": 21992,
+    "nom": "Startselect BE"
+   },
+   {
+    "id": 22912,
+    "nom": "Kenwood BE"
+   },
+   {
+    "id": 22917,
+    "nom": "Delonghi BE"
+   },
+   {
+    "id": 25207,
+    "nom": "Back Market BE"
+   },
+   {
+    "id": 25798,
+    "nom": "KitchenAid BE"
+   },
+   {
+    "id": 26721,
+    "nom": "AEG BE"
+   },
+   {
+    "id": 26722,
+    "nom": "AEG Shop BE"
+   },
+   {
+    "id": 31173,
+    "nom": "Electro Depot BE"
+   },
+   {
+    "id": 67540,
+    "nom": "Sony BE"
+   },
+   {
+    "id": 68696,
+    "nom": "Maxi Zoo BE"
+   },
+   {
+    "id": 86417,
+    "nom": "tink BE"
+   },
+   {
+    "id": 125388,
+    "nom": "Pro Breeze (BE)"
+   }
+  ],
+  "ventes7j": 1
+ },
+ "manque": [],
  "erreurs": []
 }

@@ -6,3 +6,7 @@
     try { navigator.sendBeacon("/api/clic", JSON.stringify({ m: a.dataset.m, z: a.dataset.z || "", p: location.pathname })); } catch (_) {}
   }, true);
 });
+// Mesure d'usage anonyme (public/usage.js), chargée une fois la page prête pour ne rien ralentir.
+addEventListener("load", function () {
+  (window.requestIdleCallback || setTimeout)(function () { var s = document.createElement("script"); s.src = "/usage.js"; s.async = true; document.head.appendChild(s); }, { timeout: 4000 });
+});

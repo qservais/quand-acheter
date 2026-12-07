@@ -47,10 +47,9 @@ jobs:
         run: npm run construire:nl
         env: { NODE_OPTIONS: "--max-old-space-size=6144" }
       # Cloudflare Workers (100 000 fichiers au lieu de 20 000 sous Pages) : seulement les fichiers changés sont envoyés.
-      # Tant que la bascule n'est pas faite, un échec ici n'empêche pas la publication par Pages.
+      # Depuis le 8 décembre 2026, ce sont les Workers qui servent quandacheter.com et wanneerkopen.com (routes de zone).
+      # Pages reçoit encore le dépôt une semaine, en secours ; on y revient en supprimant les deux routes.
       - name: Déposer sur Cloudflare Workers
-        if: env.WORKERS == 'true'
-        continue-on-error: true
         env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_DEPLOY_TOKEN }}", CLOUDFLARE_ACCOUNT_ID: "${{ secrets.CLOUDFLARE_ACCOUNT_ID }}", WRANGLER_SEND_METRICS: "false" }
         run: |
           (cd worker && npx -y wrangler@4 deploy --env="")

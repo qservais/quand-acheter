@@ -1,7 +1,8 @@
 // Plan du site lisible par les assistants, régénéré à chaque relevé.
 import { navCategories, byCategory, live, meta } from "@/lib/data";
 import { families } from "@/lib/families";
-import { kind } from "@/lib/collections";
+import { kind, price } from "@/lib/collections";
+import { choix, tranches } from "@/lib/tranches";
 import { duels, ready, verdict } from "@/lib/versus";
 import { GUIDES } from "@/lib/guides";
 import { deals } from "@/lib/deals";
@@ -32,7 +33,11 @@ ${families.map((x) => `- [Quand acheter ${x.one} ?](${SITE_URL}/quand-acheter/${
 
 ${duels().filter(ready).map((d) => `- [${d.a.full} ou ${d.b.full}](${SITE_URL}/comparer/${d.slug}/): ${verdict(d)}`).join("\n")}
 
-## Par budget
+## Quel modèle pour quel budget
+
+${tranches().filter((t) => t.ok).map((t) => { const k = choix(t); return `- [${t.h1}](${SITE_URL}${t.path}): ${k.n} en stock${k.affaire ? `, choix du jour ${k.affaire.name} à ${rond(price(k.affaire))}` : ""}${k.bas ? `, le moins cher ${rond(price(k.bas))}` : ""}`; }).join("\n")}
+
+## Moins de X euros
 
 ${kind("budget").map((c) => `- [${c.h1}](${SITE_URL}${c.path}): ${c.items.length} produits en stock`).join("\n")}
 

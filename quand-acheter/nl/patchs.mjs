@@ -21,7 +21,7 @@ export const PATCHS = [
   ["src/lib/market.ts", "https://www.bol.com/be/fr/s/", "https://www.bol.com/be/nl/s/"],
   ["src/lib/market.ts", "https://www.amazon.com.be/s?k=${q}&tag=quandacheter-21", "https://www.amazon.com.be/s?k=${q}&language=nl_BE&tag=quandacheter-21"],
   ["src/lib/market.ts", "https://www.mediamarkt.be/fr/search", "https://www.mediamarkt.be/nl/search"],
-  ["src/lib/offers.ts", "url: o.u, price", "url: offreNl(o.u), price"],
+  ["src/lib/offers.ts", "url: lien(id, o.u), price", "url: lien(id, offreNl(o.u)), price"],
   ["src/lib/offers.ts", "import { SELLERS } from", "import { offreNl } from \"../../config/langues.mjs\";\nimport { SELLERS } from"],
   ["src/app/api/fiches/[k]/route.ts", "[p.slug, p.gtin ? [p.name, p.history.at(-1)!.p, p.gtin] : [p.name, p.history.at(-1)!.p]]", "[p.slug, p.fr]"],
   ["src/app/layout.tsx", "preferences/source?q=quandacheter.com", "preferences/source?q=wanneerkopen.com"],

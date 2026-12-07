@@ -1,0 +1,91 @@
+// Veille (workflow veille.yml, trois fois par jour) : vérifie que le serveur OVH, le relevé, la publication et les deux sites tournent.
+// Un problème : un ticket « Veille : quelque chose ne tourne plus » (étiquette alerte) qui mentionne le propriétaire, mis à jour s'il change.
+// Plus de problème : le ticket est fermé. Un changement fusionné resté sans publication : la publication est relancée.
+// node scripts/veille.mjs <copie de donnees-bol> <date du dernier dépôt de donnees-archives>   (GH_TOKEN, GITHUB_REPOSITORY)
+import fs from "node:fs/promises";
+import path from "node:path";
+const [BOL, ARCH] = process.argv.slice(2);
+const REPO = process.env.GITHUB_REPOSITORY || "qservais/quand-acheter", TOKEN = process.env.GH_TOKEN, ESSAI = process.env.VEILLE_ESSAI === "1";
+const TITRE = "Veille : quelque chose ne tourne plus", MOI = "@qservais";
+const heures = (d) => (Date.now() - Date.parse(d)) / 36e5;
+const lire = async (f) => { try { return JSON.parse(await fs.readFile(path.join(BOL, f), "utf8")); } catch { return null; } };
+async function gh(methode, chemin, corps) {
+  const r = await fetch(`https://api.github.com/repos/${REPO}/${chemin}`, { method: methode, body: corps ? JSON.stringify(corps) : undefined,
+    headers: { Authorization: `Bearer ${TOKEN}`, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "veille" } });
+  const t = await r.text(); let j = null; try { j = t ? JSON.parse(t) : null; } catch { /* texte */ }
+  if (!r.ok) throw new Error(`GitHub ${methode} ${chemin} : ${r.status} ${j?.message ?? t.slice(0, 120)}`);
+  return j;
+}
+const pb = [], notes = [];
+
+// 1. Serveur OVH : flux bol et Awin (toutes les 6 heures), état de la machine, anciens prix.
+const bol = await lire("bol-flux.json"), awin = await lire("awin-flux.json"), etat = await lire("etat.json");
+const n = (x) => Object.keys(x?.p ?? {}).length;
+if (!bol) pb.push("Serveur : pas de relevé du flux bol dans la branche donnees-bol.");
+else if (heures(bol.genere) > 14) pb.push(`Serveur : le flux bol n'a pas été relu depuis ${Math.round(heures(bol.genere))} h (relevé du ${bol.genere}).`);
+else if (n(bol) < 2500) pb.push(`Serveur : le flux bol n'a trouvé que ${n(bol)} produits suivis (environ 5 900 d'habitude).`);
+else notes.push(`flux bol : ${n(bol)} produits, il y a ${Math.round(heures(bol.genere))} h`);
+if (!awin) pb.push("Serveur : pas de relevé des flux Awin dans la branche donnees-bol.");
+else if (heures(awin.genere) > 14) pb.push(`Serveur : les flux Awin n'ont pas été relus depuis ${Math.round(heures(awin.genere))} h.`);
+else if (!(awin.v >= 2)) pb.push("Serveur : le lecteur Awin est une ancienne version (flux d'occasion non écartés) : ses prix sont ignorés.");
+else if (n(awin) < 500) pb.push(`Serveur : les flux Awin n'ont trouvé que ${n(awin)} produits suivis (environ 1 600 chez Coolblue d'habitude).`);
+else notes.push(`flux Awin : ${n(awin)} produits`);
+if (etat) {
+  if (etat.disque >= 85) pb.push(`Serveur : disque plein à ${etat.disque} %.`);
+  if (etat.bol === false) pb.push("Serveur : le dernier passage du flux bol a échoué (journal : /home/bolflux/bol-flux.log).");
+  if (etat.awin === false) pb.push("Serveur : le dernier passage des flux Awin a échoué (journal : /home/bolflux/bol-flux.log).");
+  notes.push(`disque ${etat.disque} %${etat.redemarrage ? ", redémarrage prévu à 23:30" : ""}`);
+}
+if (!ARCH) pb.push("Serveur : pas de branche donnees-archives (anciens prix).");
+else if (heures(ARCH) > 14) pb.push(`Serveur : pas d'anciens prix déposés depuis ${Math.round(heures(ARCH))} h (passage toutes les 6 heures).`);
+
+// 2. Workflows : dernier relevé et dernière publication terminés en échec.
+const dernier = async (w) => (await gh("GET", `actions/workflows/${w}/runs?per_page=5`)).workflow_runs ?? [];
+const releves = await dernier("collect-prices.yml"), pubs = await dernier("publier.yml");
+const fini = (l) => l.find((r) => r.status === "completed" && r.conclusion !== "cancelled");
+if (fini(releves)?.conclusion === "failure") pb.push(`Relevé : le dernier passage a échoué (${fini(releves).html_url}).`);
+if (fini(pubs)?.conclusion === "failure") pb.push(`Publication : la dernière a échoué (${fini(pubs).html_url}).`);
+
+// 3. Relevé quotidien : fait avant 10 h UTC (sauf s'il tourne encore).
+if (!releves.some((r) => r.status !== "completed")) try {
+  const meta = JSON.parse(await fs.readFile(new URL("../data/meta.json", import.meta.url), "utf8"));
+  const auj = new Date().toISOString().slice(0, 10);
+  if (new Date().getUTCHours() >= 10 && meta.lastRun?.slice(0, 10) !== auj) pb.push(`Relevé : pas de relevé des prix aujourd'hui (dernier : ${meta.lastRun}).`);
+} catch { pb.push("Relevé : data/meta.json illisible."); }
+
+
+// 4. Un changement du site fusionné depuis la dernière publication, sans publication en cours : on la relance.
+const commits = await gh("GET", "commits?sha=main&per_page=40");
+const i = commits.findIndex((c) => /^Publication du /.test(c.commit.message));
+if (i > 0 && !pubs.some((r) => r.status !== "completed")) {
+  const cmp = await gh("GET", `compare/${commits[i].sha}...main`);
+  const site = (cmp.files ?? []).some((f) => f.filename.startsWith("quand-acheter/") && !f.filename.startsWith("quand-acheter/pilote/") && f.filename !== "quand-acheter/publication.json");
+  const plusVieux = commits[i - 1].commit.committer.date;
+  if (site && heures(plusVieux) > 1.5) {
+    if (ESSAI) notes.push("publication en retard (essai : pas relancée)");
+    else { await gh("POST", "actions/workflows/publier.yml/dispatches", { ref: "main" }); notes.push(`publication relancée (changements du ${plusVieux} pas encore en ligne)`); }
+  }
+}
+
+// 5. Les deux sites répondent.
+for (const u of ["https://quandacheter.com/", "https://wanneerkopen.com/", "https://quandacheter.com/meilleur-moment-pour-acheter/smartphones/"]) {
+  try { const r = await fetch(u, { redirect: "follow", signal: AbortSignal.timeout(20000) }); if (r.status !== 200) pb.push(`Site : ${u} répond ${r.status}.`); }
+  catch (e) { pb.push(`Site : ${u} ne répond pas (${e.message}).`); }
+}
+
+console.log(pb.length ? `Problèmes :\n- ${pb.join("\n- ")}` : "Tout tourne.");
+console.log(`Notes : ${notes.join(" · ") || "—"}`);
+if (ESSAI) process.exit(0);
+
+// Ticket d'alerte : un seul, ouvert tant qu'un problème dure.
+const ouverts = await gh("GET", "issues?state=open&labels=alerte&per_page=50");
+const ticket = ouverts.find((t) => t.title === TITRE);
+const corps = `${MOI} la veille a trouvé ${pb.length > 1 ? "ces problèmes" : "ce problème"} :\n\n- ${pb.join("\n- ")}\n\nVérifié le ${new Date().toISOString().slice(0, 16).replace("T", " à ")} UTC. Ce ticket se ferme tout seul quand tout tourne à nouveau.`;
+if (pb.length && !ticket) await gh("POST", "issues", { title: TITRE, body: corps, labels: ["alerte"] });
+else if (pb.length && ticket && ticket.body.split("\n\nVérifié")[0] !== corps.split("\n\nVérifié")[0]) {
+  await gh("PATCH", `issues/${ticket.number}`, { body: corps });
+  await gh("POST", `issues/${ticket.number}/comments`, { body: `${MOI} la liste des problèmes a changé :\n\n- ${pb.join("\n- ")}` });
+} else if (!pb.length && ticket) {
+  await gh("POST", `issues/${ticket.number}/comments`, { body: "Tout tourne à nouveau. Ticket fermé par la veille." });
+  await gh("PATCH", `issues/${ticket.number}`, { state: "closed" });
+}

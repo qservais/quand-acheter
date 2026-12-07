@@ -1,0 +1,26 @@
+name: Veille (serveur, relevé, publication, sites)
+# Trois fois par jour, scripts/veille.mjs vérifie le serveur OVH (flux bol et Awin, anciens prix, disque), le relevé, la publication et les deux sites.
+# Un problème ouvre ou met à jour le ticket « Veille : quelque chose ne tourne plus » (étiquette alerte), qui mentionne le propriétaire.
+on:
+  schedule: [{ cron: "20 8,14,20 * * *" }]
+  workflow_dispatch:
+    inputs:
+      essai: { description: "Essai : afficher sans ouvrir de ticket ni relancer la publication", type: boolean, default: false }
+permissions: { contents: read, issues: write, actions: write }
+concurrency: { group: veille, cancel-in-progress: false }
+jobs:
+  veiller:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults: { run: { working-directory: quand-acheter } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Vérifier
+        env: { GH_TOKEN: "${{ github.token }}", VEILLE_ESSAI: "${{ inputs.essai && '1' || '' }}" }
+        run: |
+          D=$RUNNER_TEMP/donnees-bol; mkdir -p "$D"
+          if git fetch -q --depth 1 origin donnees-bol; then git worktree add -q --detach "$D" FETCH_HEAD; fi
+          A=$(git fetch -q --depth 1 origin donnees-archives && git log -1 --format=%cI FETCH_HEAD || true)
+          node scripts/veille.mjs "$D" "$A"

@@ -1,0 +1,42 @@
+name: Prix des flux bol et Awin en journée
+# Le serveur OVH relit les flux bol et Awin toutes les 6 heures (01:45, 07:45, 13:45, 19:45 à Bruxelles) : leurs prix sont appliqués
+# au site en journée aussi, sans attendre le relevé du lendemain. Le relevé du matin (collect-prices.yml) reste le seul à lire les pages des boutiques.
+on:
+  schedule: [{ cron: "55 7,13,19 * * *" }]
+  workflow_dispatch:
+permissions: { contents: write, actions: write }
+# Même file que le relevé : jamais deux écritures des prix en même temps.
+concurrency: { group: collect, cancel-in-progress: false }
+jobs:
+  appliquer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults: { run: { working-directory: quand-acheter } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - id: pret
+        name: Relevé du jour déjà fait ?
+        run: |
+          J=$(node -p "try{JSON.parse(require('fs').readFileSync('data/meta.json')).lastRun.slice(0,10)}catch{''}")
+          # Avant le relevé du matin, c'est lui qui appliquera les flux.
+          if [ "$J" = "$(date -u +%F)" ]; then echo "oui=1" >> $GITHUB_OUTPUT; else echo "Relevé du jour pas encore fait : il appliquera les flux lui-même."; fi
+      - name: Appliquer les flux
+        if: steps.pret.outputs.oui == '1'
+        run: |
+          D=$RUNNER_TEMP/donnees-bol
+          git fetch -q --depth 1 origin donnees-bol || { echo "Pas de branche donnees-bol."; exit 0; }
+          git worktree add -q --detach "$D" FETCH_HEAD
+          node scripts/bol-flux-appliquer.mjs "$D"
+      - name: Enregistrer et publier
+        if: steps.pret.outputs.oui == '1'
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          git config user.name "quandacheter-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then echo "Aucun prix changé."; exit 0; fi
+          git commit -qm "[CF-Pages-Skip] Prix des flux bol et Awin $(date -u +%FT%H:%MZ)"
+          for i in 1 2 3 4; do git pull -q --rebase --autostash && git push -q && break; sleep 15; done
+          gh workflow run publier.yml -R "$GITHUB_REPOSITORY" --ref main

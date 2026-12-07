@@ -1,10 +1,13 @@
 #!/bin/bash
 # Installation du lecteur de flux bol sur un serveur Debian ou Ubuntu neuf (VPS OVH). À lancer une fois, en root (sudo).
-# Crée l'utilisateur « bolflux », sa clé de déploiement GitHub, le fichier d'identifiants (.env), la tâche de nuit (flux) et celle des anciens prix.
+# Protège le serveur (durcir.sh), puis crée l'utilisateur « bolflux », sa clé de déploiement GitHub, le fichier d'identifiants (.env),
+# la tâche des flux (toutes les 6 heures) et celle des anciens prix.
 set -euo pipefail
 DEPOT=git@github.com:qservais/quand-acheter.git
 apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq git curl nodejs ca-certificates >/dev/null
 timedatectl set-timezone Europe/Brussels || true
+# Pare-feu, SSH par clé seulement, fail2ban, mises à jour de sécurité automatiques.
+curl -fsSL https://raw.githubusercontent.com/qservais/quand-acheter/main/quand-acheter/serveur/durcir.sh | bash
 id bolflux >/dev/null 2>&1 || useradd -m -s /bin/bash bolflux
 H=/home/bolflux
 sudo -u bolflux mkdir -p $H/.ssh && chmod 700 $H/.ssh
@@ -17,7 +20,8 @@ for f in bol-flux.sh archives.sh; do
   chown bolflux: $H/$f && chmod 700 $H/$f
 done
 if [ ! -d $H/donnees/.git ]; then sudo -u bolflux git init -q -b donnees-bol $H/donnees && sudo -u bolflux git -C $H/donnees remote add origin $DEPOT; fi
-echo '45 1 * * * bolflux /home/bolflux/bol-flux.sh >> /home/bolflux/bol-flux.log 2>&1' > /etc/cron.d/bol-flux
+# Flux bol et Awin : toutes les 6 heures (le flux bol change toutes les deux heures) ; flux-journee.yml applique leurs prix en journée.
+echo '45 1,7,13,19 * * * bolflux /home/bolflux/bol-flux.sh >> /home/bolflux/bol-flux.log 2>&1' > /etc/cron.d/bol-flux
 # Anciens prix : toutes les 6 heures, 5 heures de lecture au plus (archives.sh).
 echo '20 */6 * * * bolflux /home/bolflux/archives.sh >> /home/bolflux/archives.log 2>&1' > /etc/cron.d/archives
 echo

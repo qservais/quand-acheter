@@ -1,0 +1,25 @@
+// Point d'entrée Cloudflare Workers (remplace Cloudflare Pages, limité à 20 000 fichiers).
+// Les pages statiques (out/) sont servies directement par Cloudflare ; ce script ne reçoit que les adresses
+// sans fichier : les fonctions de functions/ (mêmes fichiers que sous Pages) et, sinon, la page 404.
+import * as clic from "../functions/api/clic.js";
+import * as bol from "../functions/api/bol.js";
+import * as demande from "../functions/api/demande.js";
+import * as garde from "../functions/pilote/_middleware.js";
+import * as pilote from "../functions/pilote/index.js";
+import * as stats from "../functions/pilote/stats.js";
+import * as decision from "../functions/pilote/decision.js";
+
+const ROUTES = { "/api/clic": clic, "/api/bol": bol, "/api/demande": demande, "/pilote": pilote, "/pilote/stats": stats, "/pilote/decision": decision };
+// Comme Pages Functions : onRequestGet, onRequestPost… sinon onRequest ; HEAD se sert du GET.
+const gestion = (m, mod) => mod[`onRequest${m[0]}${m.slice(1).toLowerCase()}`] ?? (m === "HEAD" ? mod.onRequestGet : undefined) ?? mod.onRequest;
+
+export default {
+  async fetch(request, env, ctx) {
+    const u = new URL(request.url), chemin = u.pathname.replace(/\/+$/, "") || "/", mod = ROUTES[chemin];
+    if (!mod) return env.ASSETS.fetch(request);
+    const h = gestion(request.method, mod);
+    const contexte = { request, env, params: {}, data: {}, waitUntil: (p) => ctx.waitUntil(p), passThroughOnException: () => {},
+      next: async () => (h ? h(contexte) : new Response("Méthode non permise.", { status: 405, headers: { Allow: "GET, POST" } })) };
+    return chemin.startsWith("/pilote") ? garde.onRequest(contexte) : contexte.next();
+  },
+};

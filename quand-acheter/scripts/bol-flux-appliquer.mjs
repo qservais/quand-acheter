@@ -41,7 +41,8 @@ if (age < 26) {
 // Flux Awin : un annonceur par marchand du site (champ awin de config/merchants.mjs).
 const awin = await json(path.join(DOSSIER, "awin-flux.json"), null), ageA = awin ? (Date.now() - Date.parse(awin.genere)) / 36e5 : Infinity;
 const PAR_MID = Object.fromEntries(MERCHANTS.filter((m) => m.awin && !m.disabled).map((m) => [m.awin, m.id]));
-if (ageA < 26) {
+// Un relevé sans v ≥ 2 a été lu avant que les flux d'occasion soient écartés : il peut mêler prix reconditionnés et neufs.
+if (ageA < 26 && awin.v >= 2) {
   const OF = path.join(DATA, "offers.json"), db = await json(OF, { seen: {}, map: {}, offers: {} });
   let fiches = 0, offres = 0;
   for (const r of P) {
@@ -58,6 +59,6 @@ if (ageA < 26) {
   }
   await fs.writeFile(OF, JSON.stringify(db));
   console.log(`[flux awin] relevé de ${awin.genere} : ${fiches} fiches, ${offres} prix sur d'autres fiches`);
-} else console.log(awin ? `[flux awin] relevé trop ancien (${awin.genere}), ignoré` : "[flux awin] pas encore de relevé du serveur");
+} else console.log(awin ? `[flux awin] relevé ${ageA < 26 ? "lu avant le tri des flux d'occasion" : "trop ancien"} (${awin.genere}), ignoré` : "[flux awin] pas encore de relevé du serveur");
 await fs.writeFile(path.join(DOSSIER, "eans.txt"), [...new Set(P.map((r) => r.gtin))].sort().join("\n") + "\n");
 for (const f of ["bol-flux.mjs", "awin-flux.mjs"]) await fs.copyFile(path.join(path.dirname(new URL(import.meta.url).pathname), f), path.join(DOSSIER, f));

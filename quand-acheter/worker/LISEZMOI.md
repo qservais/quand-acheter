@@ -10,5 +10,5 @@ Pages plafonne un site à 20 000 fichiers ; le site en compte près de 20 000. W
 
 1. Jeton Cloudflare (modèle « Edit Cloudflare Workers » + D1 lecture) rangé dans le secret GitHub `CLOUDFLARE_DEPLOY_TOKEN`.
 2. Une publication dépose les deux Workers sur `*.workers.dev` ; on vérifie qu'ils répondent comme Pages.
-3. Secrets du Worker `quand-acheter` (tableau de bord → Worker → Settings → Variables and secrets) : `BOL_CLIENT_ID`, `BOL_CLIENT_SECRET`, `PILOTE_MOT_DE_PASSE`.
+3. Secrets : on les range dans GitHub (`BOL_CLIENT_ID`, `BOL_CLIENT_SECRET`, `BREVO_API_KEY`, `PILOTE_MOT_DE_PASSE`), puis le workflow « Secrets des Workers » les recopie dans les deux Workers.
 4. Domaines : quandacheter.com et wanneerkopen.com passent des projets Pages aux Workers ; puis les projets Pages sont supprimés.

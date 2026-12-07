@@ -1,4 +1,4 @@
-# Serveur des flux marchands (bol, Awin)
+# Serveur des flux marchands (bol, Awin) et des anciens prix
 
 bol n'ouvre son flux produits (tout le catalogue, prix belges, mis à jour toutes les deux heures) qu'à une seule adresse IPv4 fixe.
 Les relevés GitHub changent d'adresse à chaque passage : un petit VPS OVH télécharge donc le flux chaque nuit.
@@ -36,3 +36,14 @@ Un annonceur Awin n'est utilisé que s'il a son numéro dans `config/merchants.m
 Le lecteur prend le lien de chaque flux dans la liste d'Awin : format Awin classique et nouveau format Google (« Enhanced ») sont lus tous les deux.
 Flux disponibles : `sudo -u bolflux -i bash -c 'cd donnees && set -a && . ~/.env && node awin-flux.mjs --liste'`.
 En-têtes du premier flux : même commande avec `--colonnes`.
+
+## Anciens prix (Wayback Machine, Common Crawl)
+
+Toutes les 6 heures, `archives.sh` (cron, 5 heures de lecture au plus) :
+1. met à jour sa copie du site (`~/site`, branche `main`, lecture seule) ;
+2. reprend les anciens prix déjà trouvés (branche `donnees-archives`), sauf si le site en a davantage ;
+3. lance `scripts/archives.mjs`, qui lit les pages produits archivées et garde un prix par produit et par mois ;
+4. dépose `anciens.json` et `archives.json` dans la branche `donnees-archives`.
+
+Chaque matin, le workflow `archives.yml` recopie ces deux fichiers dans le site. Si le serveur se tait depuis trois jours, le workflow reprend le dimanche soir l'ancienne lecture sur GitHub.
+Suivi : `/home/bolflux/archives.log`. Essai à la main : `sudo -u bolflux -i env ARCHIVE_MINUTES=10 ./archives.sh`.

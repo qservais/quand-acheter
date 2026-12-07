@@ -1,6 +1,6 @@
 {
  "jour": "2026-12-06",
- "genere": "2026-12-07T18:25:32.144Z",
+ "genere": "2026-12-07T18:26:56.973Z",
  "visites": {
   "total": 154,
   "belgique": 47,
@@ -311,7 +311,15 @@
     "nom": "Pro Breeze (BE)"
    }
   ],
-  "ventes7j": 1
+  "ventes7j": {
+   "total": 1,
+   "parStatut": {
+    "pending": 1
+   },
+   "parProgramme": {
+    "Coolblue BE": 1
+   }
+  }
  },
  "manque": [],
  "erreurs": []

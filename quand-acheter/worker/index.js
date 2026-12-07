@@ -9,8 +9,9 @@ import * as garde from "../functions/pilote/_middleware.js";
 import * as pilote from "../functions/pilote/index.js";
 import * as stats from "../functions/pilote/stats.js";
 import * as decision from "../functions/pilote/decision.js";
+import * as ventesBol from "../functions/pilote/bol.js";
 
-const ROUTES = { "/api/clic": clic, "/api/bol": bol, "/api/demande": demande, "/api/newsletter": newsletter, "/pilote": pilote, "/pilote/stats": stats, "/pilote/decision": decision };
+const ROUTES = { "/api/clic": clic, "/api/bol": bol, "/api/demande": demande, "/api/newsletter": newsletter, "/pilote": pilote, "/pilote/stats": stats, "/pilote/decision": decision, "/pilote/bol": ventesBol };
 // Comme Pages Functions : onRequestGet, onRequestPost… sinon onRequest ; HEAD se sert du GET.
 const gestion = (m, mod) => mod[`onRequest${m[0]}${m.slice(1).toLowerCase()}`] ?? (m === "HEAD" ? mod.onRequestGet : undefined) ?? mod.onRequest;
 

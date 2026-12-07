@@ -1,5 +1,6 @@
 // Page pilote : tableau de bord privé du propriétaire. Ce que le pilote propose (PR « proposition »), ce qu'il demande
-// (tickets « à décider »), les alertes, ses journaux, les chiffres (/pilote/stats) et les ventes bol (/pilote/bol).
+// (tickets « à décider »), les alertes, ses journaux, les chiffres (/pilote/stats), les ventes bol (/pilote/bol)
+// et l'usage du site (/pilote/usage : rebond, défilement, carte de chaleur des clics).
 // Protégée par _middleware.js. Les données GitHub sont lues par le navigateur (API publique), les décisions partent
 // vers /pilote/decision. Tout le texte venu de GitHub est inséré avec textContent, jamais comme HTML.
 const REPO = "qservais/quand-acheter";
@@ -181,6 +182,20 @@ dialog .d-pied{display:flex;justify-content:flex-end;gap:8px;padding:16px 22px 2
   .tab th,.tab td{padding-left:12px;padding-right:12px}
   .item{padding:14px}
 }
+/* Usage : carte de chaleur posée sur la vraie page */
+.reglages{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:14px}.reglages .filtres{margin:0}
+.champ{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);font-weight:520;min-width:0;flex:0 1 460px}
+.champ select{flex:1;min-width:0;font:inherit;font-size:14px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-sm);min-height:36px;padding:4px 10px}
+.chaleur{position:relative;min-height:240px;max-height:min(760px,75vh);overflow:auto;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--surface-2)}
+.chaleur .boite{position:relative;margin:0 auto;overflow:hidden}
+.chaleur .cadre{position:absolute;top:0;left:0;transform-origin:0 0}
+.chaleur iframe{display:block;border:0;background:#fff;pointer-events:none}
+.chaleur canvas{position:absolute;top:0;left:0;pointer-events:none}
+.chaleur .attente{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:14px;background:color-mix(in srgb,var(--surface) 75%,transparent)}
+.degrade{display:inline-block;width:110px;height:10px;border-radius:5px;background:linear-gradient(90deg,#2563eb,#22c55e,#facc15,#ef4444);vertical-align:-1px;margin:0 6px}
+.cible{font-family:var(--mono);font-size:12.5px;background:var(--line-2);padding:1px 6px;border-radius:4px;overflow-wrap:anywhere}
+.tab .btn.petit{min-height:30px;padding:3px 9px}
+@media (max-width:820px){.nav a{min-width:54px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 `;
 
@@ -194,6 +209,7 @@ const page = (nonce) => `<!doctype html>
     <a href="#apercu" data-vue="apercu"><span data-i="accueil"></span>Aperçu</a>
     <a href="#decider" data-vue="decider"><span data-i="boite"></span>À décider<span class="badge" id="nb-nav" hidden></span></a>
     <a href="#chiffres" data-vue="chiffres"><span data-i="graph"></span>Chiffres</a>
+    <a href="#usage" data-vue="usage"><span data-i="cible"></span>Usage</a>
     <a href="#ventes" data-vue="ventes"><span data-i="panier"></span>Ventes</a>
     <a href="#journal" data-vue="journal"><span data-i="livre"></span>Journal</a>
     <div class="pied">Dépôt public : vos réponses écrites sont visibles sur GitHub. Les montants restent ici.</div>
@@ -235,6 +251,30 @@ const page = (nonce) => `<!doctype html>
           <div class="carte"><div class="tete"><h2 id="ch-sources-t">Sources des visiteurs belges</h2></div><div class="defile" id="ch-sources"></div></div>
         </div>
         <div class="carte"><div class="tete"><h2>Jour par jour</h2></div><div class="defile" id="ch-jours"></div></div>
+      </section>
+
+      <section class="vue grille" data-vue="usage" hidden>
+        <div class="filtres" id="us-periode" role="group" aria-label="Période"></div>
+        <div class="kpis" id="us-kpis"></div>
+        <div class="carte"><div class="tete"><h2>Carte de chaleur des clics</h2><span class="plus faible" id="us-info"></span></div><div class="corps">
+          <div class="reglages">
+            <label class="champ"><span>Page</span><select id="us-choix"></select></label>
+            <div class="filtres" id="us-app" role="group" aria-label="Appareil"></div>
+            <div class="filtres" id="us-type" role="group" aria-label="Clics montrés"></div>
+          </div>
+          <div class="chaleur" id="us-chaleur"></div>
+          <p class="aide">Peu de clics<span class="degrade" aria-hidden="true"></span>beaucoup. Les lignes pointillées disent quelle part des visites a défilé jusque-là. La page est la vraie page du site, affichée à la largeur de l'appareil choisi ; pour un modèle, c'est sa page la plus vue, avec les clics de toutes les pages du modèle.</p>
+        </div></div>
+        <div class="deux">
+          <div class="carte"><div class="tete"><h2>Pages au plus fort rebond</h2></div><div class="defile" id="us-pages"></div></div>
+          <div class="carte"><div class="tete"><h2>Par modèle de page</h2></div><div class="defile" id="us-modeles"></div></div>
+        </div>
+        <div class="deux">
+          <div class="carte"><div class="tete"><h2>Zones les plus cliquées</h2></div><div class="defile" id="us-zones"></div></div>
+          <div class="carte"><div class="tete"><h2>Jamais cliqués</h2></div><div class="defile" id="us-jamais"></div></div>
+        </div>
+        <div class="carte"><div class="tete"><h2>Clics morts et rageurs</h2></div><div class="defile" id="us-frustrations"></div></div>
+        <p class="aide">Mesure anonyme, sans cookie ni stockage sur l'appareil, sur les deux sites ; « Ne pas pister » et GPC sont respectés. <b>Rebond</b> : une visite arrivée d'ailleurs qui repart sans cliquer et avec moins de 10 secondes d'activité. <b>Clic mort</b> : sur un élément qui ne réagit pas. <b>Clic rageur</b> : trois clics en une seconde au même endroit. <b>Jamais cliqués</b> : éléments cliquables affichés (relevés sur une visite sur cinq) sans aucun clic sur la période. Les éléments s'appellent par leur repère dans le code (z:liste, #id, balise.classe). Données gardées 90 jours.</p>
       </section>
 
       <section class="vue grille" data-vue="ventes" hidden>
@@ -279,6 +319,7 @@ const ICONES = {
   televerser: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/>',
   clic: '<path d="m9 9 5 12 1.8-5.2L21 14z"/><path d="M7.2 2.2 8 5.1M5.1 8l-2.9-.8M14 4.1 12 6M6 12l-1.9 2"/>',
   oeil: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  cible: '<circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="1.5"/>',
   euro: '<path d="M4 10h12M4 14h9"/><path d="M19 6a7.7 7.7 0 0 0-5.2-2A7.9 7.9 0 0 0 6 12c0 4.4 3.5 8 7.8 8 2 0 3.8-.8 5.2-2"/>',
 };
 const ico = (n) => { const s = document.createElement("span"); s.innerHTML = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">' + (ICONES[n] ?? "") + "</svg>"; return s.firstChild; };
@@ -378,12 +419,13 @@ const dessiner = (sel) => { const c = $(sel), f = graphes.get(sel); if (c && f &
 let attenteTaille; addEventListener("resize", () => { clearTimeout(attenteTaille); attenteTaille = setTimeout(() => graphes.forEach((_, k) => dessiner(k)), 150); });
 
 /* ---------- Navigation ---------- */
-const VUES = { apercu: ["Aperçu", "Ce que fait le pilote et ce qu'il attend de vous"], decider: ["À décider", "Propositions, questions et alertes du pilote"], chiffres: ["Chiffres", "Clics en direct ; visites relevées chaque matin pour la veille"], ventes: ["Ventes", "Commandes bol importées et ventes Awin"], journal: ["Journal", "Les comptes rendus du pilote, du plus récent au plus ancien"] };
+const VUES = { apercu: ["Aperçu", "Ce que fait le pilote et ce qu'il attend de vous"], decider: ["À décider", "Propositions, questions et alertes du pilote"], chiffres: ["Chiffres", "Clics en direct ; visites relevées chaque matin pour la veille"], usage: ["Usage", "Où l'on clique, jusqu'où l'on lit, où l'on repart : mesure anonyme, en direct"], ventes: ["Ventes", "Commandes bol importées et ventes Awin"], journal: ["Journal", "Les comptes rendus du pilote, du plus récent au plus ancien"] };
 function montrer() {
   const v = VUES[location.hash.slice(1)] ? location.hash.slice(1) : "apercu";
   document.querySelectorAll(".vue").forEach((s) => (s.hidden = s.dataset.vue !== v));
   document.querySelectorAll(".nav a").forEach((a) => a.dataset.vue === v ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
   graphes.forEach((_, k) => dessiner(k));
+  if (v === "usage" && !us.charge) usage();
   $("#titre").textContent = VUES[v][0]; $("#sous").textContent = VUES[v][1]; document.title = VUES[v][0] + " · Pilote";
 }
 addEventListener("hashchange", () => { montrer(); scrollTo(0, 0); $("#titre").focus({ preventScroll: true }); });
@@ -527,6 +569,101 @@ async function chiffres() {
   } catch (e) { for (const id of ["#ap-kpis", "#ch-kpis", "#ap-graph", "#ch-marchands"]) erreur($(id), e); }
 }
 
+/* ---------- Usage ---------- */
+const MODELES = { "/": "Accueil", "/produit/*": "Fiche produit", "/meilleur-moment-pour-acheter/*": "Rayon", "/meilleur-moment-pour-acheter/": "Liste des rayons",
+  "/guides/*": "Guide", "/guides/": "Liste des guides", "/quand-acheter/*": "Quand acheter : produit", "/quand-acheter/": "Quand acheter", "/comparer/*": "Comparatif",
+  "/comparer/": "Comparer", "/marque/*": "Marque", "/selection/*": "Sélection", "/meilleur/*": "Par budget", "/meilleur/": "Par budget : liste", "/produits/": "Catalogue et recherche",
+  "/baisses/": "Baisses du jour", "/moins-cher/": "Moins cher ailleurs", "/idees-cadeaux/": "Idées cadeaux", "/idees-cadeaux/*": "Idées cadeaux : thème", "/newsletter/": "Lettre du jeudi",
+  "/mes-produits/": "Mes produits", "/ajouter/": "Faire suivre un produit", "/calendrier/": "Calendrier", "/soldes/": "Soldes", "/barometre/": "Baromètre", autre: "Autres pages" };
+const REPERES = { "z:liste": "liste des offres", "z:barre": "barre d'achat", "z:autres": "« Comparer aussi »" };
+const APPAREILS = { o: ["Ordinateur", 1280, 900], a: ["Tablette", 820, 1100], t: ["Téléphone", 390, 800] };
+const nomModele = (m) => MODELES[m] ?? m;
+const pc = (a, b) => (b ? Math.round(a / b * 100) + " %" : "–");
+const duree = (x) => (x == null || !isFinite(x) ? "–" : x < 60 ? Math.round(x) + " s" : Math.floor(x / 60) + " min " + String(Math.round(x % 60)).padStart(2, "0"));
+const cible = (c) => el("span", {}, el("span", { classe: "cible", texte: c }), REPERES[c] || /^z:banniere/.test(c) ? el("span", { classe: "faible", texte: " " + (REPERES[c] ?? "bannière") }) : null);
+const rebond = (x) => { if (!x.entrees) return el("span", { classe: "faible", texte: "–" }); const r = (x.entrees - x.engagees) / x.entrees;
+  return el("span", { classe: "pastille " + (r > .7 ? "bad" : r > .45 ? "warn" : "ok"), title: nb(x.entrees - x.engagees) + " rebonds sur " + nb(x.entrees) + " entrées" }, Math.round(r * 100) + " %"); };
+const adresse = (site, page) => (site.startsWith("wanneer") ? "NL · " : "") + decodeURIComponent(page);
+const puces = (cible_, options, actuel, choisir) => $(cible_).replaceChildren(...options.map(([k, l]) => el("button", { classe: "puce", type: "button", "aria-pressed": String(actuel === k), onclick: () => choisir(k) }, l)));
+const us = { j: 7, d: null, charge: false, choix: "", app: "o", type: "c", n: 0 };
+
+async function usage() {
+  us.charge = true;
+  puces("#us-periode", [[7, "7 jours"], [30, "30 jours"]], us.j, (k) => { us.j = k; usage(); });
+  if (!us.d) { $("#us-kpis").replaceChildren(...squelette(118, 4)); $("#us-chaleur").replaceChildren(...squelette(320)); }
+  try {
+    const d = us.d = await local("/pilote/usage?j=" + us.j), t = d.total ?? {}, ap = d.appareils ?? {};
+    $("#us-kpis").replaceChildren(
+      kpi("oeil", "Pages vues · " + us.j + " jours", nb(t.vues ?? 0), "Ordinateur " + nb(ap.o ?? 0) + " · tablette " + nb(ap.a ?? 0) + " · téléphone " + nb(ap.t ?? 0)),
+      kpi("x", "Taux de rebond", pc((t.entrees ?? 0) - (t.engagees ?? 0), t.entrees), nb(t.entrees ?? 0) + " arrivées sur le site"),
+      kpi("horloge", "Temps actif par page", duree(t.vues ? t.secondes / t.vues : null), "moyenne, onglet visible et en activité"),
+      kpi("livre", "Lu jusqu'en bas", pc(t.d100 ?? 0, t.vues), "75 % de la page : " + pc(t.d75 ?? 0, t.vues) + " · moitié : " + pc(t.d50 ?? 0, t.vues)));
+    const sel = $("#us-choix"), mods = d.modeles.filter((m) => m.vues), pages = d.choix ?? [];
+    const valeurs = [...mods.map((m) => "m:" + m.modele), ...pages.map((p) => "p:" + p.site + "|" + p.page)];
+    if (!valeurs.includes(us.choix)) us.choix = valeurs.includes("m:/produit/*") ? "m:/produit/*" : valeurs[0] ?? "";
+    sel.replaceChildren(
+      el("optgroup", { label: "Modèles de page (toutes leurs pages)" }, mods.map((m) => el("option", { value: "m:" + m.modele, texte: nomModele(m.modele) + " · " + nb(m.vues) + " vues" }))),
+      el("optgroup", { label: "Pages les plus vues" }, pages.map((p) => el("option", { value: "p:" + p.site + "|" + p.page, texte: adresse(p.site, p.page) + " · " + nb(p.vues) + " vues" }))));
+    sel.value = us.choix;
+    const voir = (site, page) => el("button", { classe: "btn petit fantome", type: "button", title: "Voir sur la carte de chaleur", onclick: () => { us.choix = "p:" + site + "|" + page; sel.value = us.choix; carte(); $("#us-chaleur").scrollIntoView({ behavior: "smooth", block: "center" }); } }, ico("cible"), el("span", { classe: "sr", texte: "Carte" }));
+    $("#us-pages").replaceChildren(tableau([["Page"], ["Modèle"], ["Arrivées", "n"], ["Rebond", "n"], ["Temps", "n"], ["Lu à 75 %", "n"], [""]], d.pages.map((x) => [
+      lien("https://" + x.site + x.page, el("span", { classe: "coupe", texte: adresse(x.site, x.page) })), nomModele(x.modele), nb(x.entrees), rebond(x), duree(x.secondes / x.vues), pc(x.d75, x.vues), voir(x.site, x.page)]),
+      "Pas encore assez d'arrivées : une page apparaît dès 3 arrivées sur la période."));
+    $("#us-modeles").replaceChildren(tableau([["Modèle"], ["Pages", "n"], ["Vues", "n"], ["Rebond", "n"], ["Temps", "n"], ["Lu à 75 %", "n"], ["Clics / vue", "n"]], d.modeles.map((x) => [
+      el("b", { texte: nomModele(x.modele) }), nb(x.pages), nb(x.vues), rebond(x), duree(x.vues ? x.secondes / x.vues : null), pc(x.d75, x.vues), x.vues ? (x.clics / x.vues).toLocaleString("fr-BE", { maximumFractionDigits: 1 }) : "–"])));
+    const maxZ = Math.max(1, ...d.zones.map((z) => z.n));
+    $("#us-zones").replaceChildren(tableau([["Élément"], ["Modèle"], ["Clics"], ["Morts", "n"]], d.zones.map((z) => [cible(z.cible), nomModele(z.modele), jauge(z.n, maxZ), z.morts ? nb(z.morts) : el("span", { classe: "faible", texte: "–" })])));
+    $("#us-jamais").replaceChildren(tableau([["Élément"], ["Modèle"], ["Affiché", "n"]], d.jamais.map((z) => [cible(z.cible), nomModele(z.modele), nb(z.vues)]), "Rien à signaler : tout ce qui a été affiché a reçu au moins un clic."));
+    $("#us-frustrations").replaceChildren(tableau([["Élément"], ["Modèle"], ["Clics morts", "n"], ["Clics rageurs", "n"]], d.frustrations.map((z) => [cible(z.cible), nomModele(z.modele), nb(z.morts), nb(z.rageurs)]), "Aucun clic mort ni rageur sur la période."));
+    carte();
+  } catch (e) { for (const id of ["#us-kpis", "#us-chaleur", "#us-pages"]) erreur($(id), e); }
+}
+$("#us-choix").addEventListener("change", (e) => { us.choix = e.target.value; carte(); });
+
+let PAL;
+const palette = () => (PAL ??= (() => { const c = document.createElement("canvas"); c.width = 256; c.height = 1; const g = c.getContext("2d"), d = g.createLinearGradient(0, 0, 256, 0);
+  [[0, "#2563eb"], [.35, "#22c55e"], [.68, "#facc15"], [1, "#ef4444"]].forEach(([o, x]) => d.addColorStop(o, x)); g.fillStyle = d; g.fillRect(0, 0, 256, 1); return g.getImageData(0, 0, 256, 1).data; })());
+function peindre(toile, W, H, c, s) {
+  toile.width = W; toile.height = H;
+  const g = toile.getContext("2d", { willReadFrequently: true }), max = Math.max(1, ...c.cases.map((x) => x[2])), R = Math.max(26, W / 50 * 1.6);
+  for (const [gx, gy, n] of c.cases) { const x = (gx + .5) * W / 50, y = gy * 50 + 25; if (y > H + R) continue;
+    const d = g.createRadialGradient(x, y, 0, x, y, R); d.addColorStop(0, "rgba(0,0,0," + (.3 + .7 * n / max) + ")"); d.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = d; g.fillRect(x - R, y - R, 2 * R, 2 * R); }
+  if (c.cases.length) { const pal = palette(), img = g.getImageData(0, 0, W, H), p = img.data;
+    for (let i = 3; i < p.length; i += 4) { const a = p[i]; if (!a) continue; p[i - 3] = pal[a * 4]; p[i - 2] = pal[a * 4 + 1]; p[i - 1] = pal[a * 4 + 2]; p[i] = Math.min(215, 50 + a); }
+    g.putImageData(img, 0, 0); }
+  if (!c.vues) return;
+  g.font = "600 " + Math.round(13 / s) + "px system-ui, sans-serif"; g.lineWidth = 2 / s;
+  [["d25", .25], ["d50", .5], ["d75", .75], ["d100", 1]].forEach(([k, f]) => {
+    const y = Math.max(30 / s, Math.min(H - 2, H * f)), t = pc(c.defilement[k], c.vues) + " des vues arrivent ici" + (f === 1 ? " (bas de page)" : "");
+    g.setLineDash([8 / s, 6 / s]); g.strokeStyle = "rgba(15,23,42,.8)"; g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); g.setLineDash([]);
+    const m = g.measureText(t).width; g.fillStyle = "rgba(15,23,42,.88)"; g.fillRect(8 / s, y - 26 / s, m + 16 / s, 22 / s); g.fillStyle = "#fff"; g.fillText(t, 16 / s, y - 10 / s); });
+}
+async function carte() {
+  const n = ++us.n, box = $("#us-chaleur");
+  puces("#us-app", Object.entries(APPAREILS).map(([k, [l]]) => [k, l]), us.app, (k) => { us.app = k; carte(); });
+  puces("#us-type", [["c", "Tous les clics"], ["m", "Clics morts"], ["r", "Clics rageurs"]], us.type, (k) => { us.type = k; carte(); });
+  if (!us.choix) { box.replaceChildren(vide("Pas encore de mesure", "Les premières visites apparaîtront ici quelques minutes après la publication du site.")); $("#us-info").textContent = ""; return; }
+  const q = new URLSearchParams({ j: us.j, carte: 1, appareil: us.app, type: us.type }), v = us.choix.slice(2);
+  if (us.choix[0] === "m") q.set("modele", v); else { const [site, page] = v.split("|"); q.set("site", site); q.set("page", page); }
+  box.replaceChildren(...squelette(320));
+  try {
+    const c = await local("/pilote/usage?" + q); if (n !== us.n) return;
+    const [nomA, W, haut] = APPAREILS[us.app], s = Math.min(1, (box.clientWidth - 2) / W), clics = c.cases.reduce((t, x) => t + x[2], 0);
+    $("#us-info").textContent = nb(clics) + " clic" + (clics > 1 ? "s" : "") + " · " + nb(c.vues) + " vue" + (c.vues > 1 ? "s" : "") + " · " + nomA.toLowerCase();
+    const fr = el("iframe", { src: c.fond, title: "Aperçu de " + c.fond, sandbox: "allow-same-origin allow-scripts", tabindex: "-1", "aria-hidden": "true", width: String(W), height: String(haut) });
+    const toile = el("canvas", { role: "img", "aria-label": "Carte de chaleur : " + nb(clics) + " clics sur " + c.fond }), cadre = el("div", { classe: "cadre" }, fr, toile), boite = el("div", { classe: "boite" }, cadre);
+    const attente = el("div", { classe: "attente", texte: "Chargement de " + c.fond + "…" }), taille = (H) => { cadre.style.width = W + "px"; cadre.style.height = H + "px"; cadre.style.transform = "scale(" + s + ")"; boite.style.width = W * s + "px"; boite.style.height = H * s + "px"; };
+    taille(haut); box.replaceChildren(boite, attente);
+    fr.addEventListener("load", () => setTimeout(() => {
+      if (n !== us.n) return;
+      let H = haut; try { H = fr.contentDocument.documentElement.scrollHeight || haut; } catch { /* page d'une autre origine */ }
+      H = Math.max(haut, Math.min(H, 20000, Math.floor(14e6 / W)));
+      fr.height = String(H); taille(H); peindre(toile, W, H, c, s); attente.remove();
+    }, 700), { once: true });
+  } catch (e) { erreur(box, e); }
+}
+let attenteCarte; addEventListener("resize", () => { clearTimeout(attenteCarte); attenteCarte = setTimeout(() => { if (us.d && !$("[data-vue=usage]").hidden) carte(); }, 300); });
+
 /* ---------- Ventes bol ---------- */
 const STATUT = (s) => { const t = String(s ?? "").toLowerCase();
   if (/reject|cancel|afgekeurd|geannuleerd|refus|annul/.test(t)) return ["bad", "Annulée"];
@@ -620,7 +757,7 @@ depot.addEventListener("drop", (e) => e.dataTransfer.files[0] && importer(e.data
 let charge = 0;
 async function tout() {
   const b = $("#actualiser"), i = b.querySelector("svg"); b.disabled = true; i.classList.add("tourne");
-  await Promise.allSettled([decisions(), journal(), chiffres(), ventes()]);
+  await Promise.allSettled([decisions(), journal(), chiffres(), ventes(), us.charge ? usage() : null]);
   charge = Date.now(); b.disabled = false; i.classList.remove("tourne");
 }
 $("#actualiser").addEventListener("click", tout);
@@ -632,7 +769,7 @@ export function onRequestGet() {
   const nonce = btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(16))));
   return new Response(page(nonce), { headers: {
     "Content-Type": "text/html; charset=utf-8",
-    "Content-Security-Policy": `default-src 'none'; script-src 'nonce-${nonce}'; style-src 'nonce-${nonce}'; connect-src 'self' https://api.github.com; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`,
+    "Content-Security-Policy": `default-src 'none'; script-src 'nonce-${nonce}'; style-src 'nonce-${nonce}'; connect-src 'self' https://api.github.com; img-src 'self' data:; frame-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`,
     "X-Frame-Options": "DENY",
   } });
 }

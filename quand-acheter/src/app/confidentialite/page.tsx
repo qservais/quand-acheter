@@ -3,7 +3,7 @@ import { CONTACT_EMAIL, SITE_NAME } from "../../../config/site.mjs";
 import Doc from "@/components/Doc";
 export const metadata = share({ title: "Politique de confidentialité", path: "/confidentialite/", img: "accueil" });
 export default function Page() {
-  return (<Doc title="Politique de confidentialité" note={<>Mise à jour le <time dateTime="2026-12-07">7 décembre 2026</time></>}>
+  return (<Doc title="Politique de confidentialité" note={<>Mise à jour le <time dateTime="2026-12-08">8 décembre 2026</time></>}>
     <section><h2>Le site</h2>
     <p>{SITE_NAME} ne demande aucun compte, ne dépose pas de cookie et n’affiche pas de publicité.
       Le site est hébergé par Cloudflare, qui traite des données techniques (dont l’adresse IP) pour livrer les pages et les protéger.
@@ -11,7 +11,8 @@ export default function Page() {
     <section><h2>La mesure d’audience</h2>
     <p>Le site compte ses visites avec Cloudflare Web Analytics, sans cookie et sans rien enregistrer sur votre appareil.
       Cloudflare reçoit la page vue, la page d’où vous venez, le pays, le type d’appareil et de navigateur et le temps de chargement ; nous ne voyons que des totaux.
-      Quand vous cliquez vers un marchand, nous notons seulement le jour, la page, le marchand et l’endroit du bouton, sans adresse IP ni identifiant, pour savoir quelles pages sont utiles.</p></section>
+      Quand vous cliquez vers un marchand, nous notons seulement le jour, la page, le marchand et l’endroit du bouton, sans adresse IP ni identifiant, pour savoir quelles pages sont utiles.</p>
+    <p>Pour améliorer le site, nous comptons aussi, sans cookie, sans identifiant et sans rien enregistrer sur votre appareil, les zones de la page où l’on clique, jusqu’où l’on fait défiler, le temps passé et le type d’écran : seulement des totaux par jour, gardés 90 jours, et rien du tout si votre navigateur demande à ne pas être suivi (« Do Not Track » ou « Global Privacy Control »).</p></section>
     <section><h2>Mes produits</h2>
     <p>Si vous suivez un prix, la liste est gardée sur votre appareil seulement, dans votre navigateur. Elle ne nous est pas envoyée. Retirez les produits pour l’effacer.</p>
     <p>Pour vous proposer vos rayons sur l’accueil (section « Pour vous » et bannière), le site retient aussi sur votre appareil les 24 dernières fiches produit consultées, avec leur prix du moment. Rien ne nous est envoyé : le navigateur télécharge seulement la liste publique des prix de ces rayons. Le bouton « Ne plus retenir mes visites » efface cette liste et arrête de la tenir.</p></section>

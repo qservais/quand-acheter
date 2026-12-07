@@ -19,7 +19,9 @@ async function main() {
   const ailleurs = new Map(); for (const p of P.values()) if (p.merchant !== "bol") (ailleurs.get(p.category) ?? ailleurs.set(p.category, []).get(p.category)).push(p.name);
   const L = Object.entries(RAYONS_BOL).flatMap(([r, x]) => x.cats.map((c) => [r, c, x])).filter(([r, c]) => SEULS.size ? SEULS.has(r) : etat[`${r}|${c}`] !== today).sort(([a, b], [c, d]) => (etat[`${a}|${b}`] ?? "").localeCompare(etat[`${c}|${d}`] ?? ""));
   let pages = 0, noms = 0, lus = 0, doublons = 0, ecartes = 0, stop = false;
-  for (const [cat, bcat, { max, exclut, min: plancher }] of L) {
+  // Console du jeu d'après la catégorie bol, quand le titre ne la donne pas (config plateformes).
+  const avecPlateforme = (n, pl) => (n && pl && !/\b(ps5|playstation ?5|switch)\b/i.test(n) ? `${n}, ${pl}` : n);
+  for (const [cat, bcat, { max, exclut, min: plancher, plateformes }] of L) {
     if (stop || pages >= BUDGET) break;
     let gardes = 0, complet = false;
     for (let page = 1; page <= 10 && gardes < max && pages < BUDGET; page++) {
@@ -29,7 +31,7 @@ async function main() {
       for (const x of b.l) {
         if (gardes >= max) break;
         if (x.prix < (plancher ?? min[cat] ?? 0) || pasNeuf(x.titre, cat) || exclut?.test(x.titre)) { ecartes++; continue; }
-        const id = `bol-${x.ean}`, name = nomBol(x.titre); if (!name) continue;
+        const id = `bol-${x.ean}`, name = avecPlateforme(nomBol(x.titre), plateformes?.[bcat]); if (!name) continue;
         // Même modèle déjà suivi ailleurs, sans code-barres commun : pas de seconde fiche.
         if (!P.has(id) && ailleurs.get(cat)?.some((a) => sameBol(a, x.titre))) { doublons++; continue; }
         // Produit présent dans deux catégories bol de rayons différents : sa fiche reste dans son premier rayon.
@@ -37,7 +39,7 @@ async function main() {
         gardes++; lus++;
         await garder({ id, name, brand: null, gtin: x.ean, image: x.image, url: x.url, price: x.prix, inStock: true }, "bol", cat);
         // Nom néerlandais publié par bol, retenu une fois par fiche.
-        const c = chemin(x.urlNl), nn = x.titreNl && nomBol(x.titreNl);
+        const c = chemin(x.urlNl), nn = x.titreNl && avecPlateforme(nomBol(x.titreNl), plateformes?.[bcat]);
         if (c && nn && P.get(id)?.merchant === "bol" && !db.p[id]) { db.p[id] = [nn, c]; noms++; }
       }
       if (page >= b.pages) { complet = true; break; } await sleep(1500);

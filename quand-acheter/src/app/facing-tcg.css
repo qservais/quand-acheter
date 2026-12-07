@@ -1,0 +1,31 @@
+/* Facing cartes à collectionner (TCG) : bandeau holographique en tête de rayon, onglets par jeu, format sur la carte, reflet foil au survol. */
+.tcg-haut{position:relative;isolation:isolate;display:flex;flex-direction:column;gap:22px;margin-bottom:36px;padding:26px var(--g) 30px;background:#0e0b1a;color:#fff;overflow:hidden}
+.tcg-haut::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(55% 130% at 8% 0%,#7b5cff59,#0000 60%),radial-gradient(45% 120% at 92% 100%,#00d4ff40,#0000 60%),radial-gradient(35% 90% at 58% 0%,#ff5fa238,#0000 60%)}
+.tcg-haut::after{content:"";position:absolute;inset:auto 0 0;height:3px;background:linear-gradient(90deg,#ff5fa2,#ffd75e,#5effa1,#5ec8ff,#b06bff,#ff5fa2);background-size:200% 100%;animation:tcg-holo 6s linear infinite}
+@keyframes tcg-holo{to{background-position:200% 0}}
+.tcg-jeux{display:flex;gap:8px;margin-inline:calc(var(--g)*-1);padding-inline:var(--g);overflow-x:auto;scrollbar-width:none}
+.tcg-jeux a{flex:none;display:flex;align-items:center;gap:10px;min-height:48px;padding:0 16px 0 12px;border-radius:var(--pill);background:#ffffff14;color:#fff;font-size:15px;font-weight:500;text-decoration:none;box-shadow:inset 0 0 0 1px #ffffff1f;transition:background-color .2s}
+.tcg-jeux a .ic{width:26px;height:26px;--ic2:#ffd75e}
+.tcg-jeux a small{color:#ffffff8c;font-size:13px;font-variant-numeric:tabular-nums}
+.tcg-jeux a[aria-current]{background:linear-gradient(110deg,#ff8fc0,#ffe08a 30%,#8cffc0 55%,#8cd8ff 78%,#c79bff);color:#0e0b1a;box-shadow:none}
+.tcg-jeux a[aria-current] small{color:#0e0b1ab3}.tcg-jeux a[aria-current] .ic{--ic2:#0e0b1a}
+@media (hover:hover){.tcg-jeux a:not([aria-current]):hover{background:#ffffff29}}
+.tcg-k{display:flex;flex-wrap:wrap;gap:14px 44px;margin:0}
+.tcg-k div{display:flex;flex-direction:column-reverse;gap:2px}
+.tcg-k dt{color:#ffffffa6;font-size:14px}
+.tcg-k dd{margin:0;font-size:30px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.fc-tcg .product .shot{border-radius:16px;transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
+.fc-tcg .product .shot::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(115deg,#0000 30%,#ffffff8c 42%,#8cd8ff4d 48%,#c79bff4d 53%,#ff8fc04d 58%,#0000 70%);background-size:300% 100%;background-position:100% 0;opacity:0;transition:opacity .3s}
+@media (hover:hover){.fc-tcg .product:hover .shot{transform:perspective(900px) rotateX(3deg) rotateY(-4deg) translateY(-4px);box-shadow:0 22px 44px -22px #3b1d8aa6}.fc-tcg .product:hover .shot::after{opacity:1;animation:tcg-foil 1.2s cubic-bezier(.3,.7,.2,1) forwards}}
+@keyframes tcg-foil{from{background-position:100% 0}to{background-position:0 0}}
+.tcg-fmt{position:absolute;right:10px;top:10px;z-index:2;padding:3px 10px 4px;border-radius:var(--pill);background:#0e0b1a;color:#fff;font-size:12px;font-weight:600;line-height:1.4;pointer-events:none}
+.tcg-display{background:linear-gradient(110deg,#ff5fa2,#8b5cff)}.tcg-coffret{background:linear-gradient(110deg,#00a3d9,#5a4dff)}.tcg-deck{background:#3a3550}
+@media (max-width:760px){.tcg-haut{gap:18px;margin-bottom:24px;padding-block:20px 24px}.tcg-k{gap:10px 26px}.tcg-k dd{font-size:23px}.tcg-k dt{font-size:13px}.tcg-fmt{right:6px;top:6px;font-size:11px}}
+/* Habillage : le titre, l'accroche et les jeux dans un même bandeau sombre. */
+.fc-tcg-tete{position:relative;isolation:isolate;margin-bottom:36px;padding:8px var(--g) 0;background:#0e0b1a;color:#fff;overflow:hidden}
+.fc-tcg-tete::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(50% 90% at 6% 0%,#7b5cff66,#0000 62%),radial-gradient(40% 80% at 96% 100%,#00d4ff40,#0000 60%),radial-gradient(30% 70% at 62% 8%,#ff5fa238,#0000 60%)}
+.fc-tcg-tete::after{content:"";position:absolute;inset:auto 0 0;height:3px;background:linear-gradient(90deg,#ff5fa2,#ffd75e,#5effa1,#5ec8ff,#b06bff,#ff5fa2);background-size:200% 100%;animation:tcg-holo 6s linear infinite}
+.fc-tcg-tete .h-ic .ic{--ic2:#ffd75e}.fc-tcg-tete .lead{max-width:62ch;color:#ffffffc7}.fc-tcg-tete .cat-s small{color:#ffffff99}.fc-tcg-tete .cat-s a{color:#fff}.fc-tcg-tete .cat-s em{background:#ffd75e;color:#0e0b1a}
+.fc-tcg-tete .tcg-haut{margin:26px 0 0;padding:0 0 30px;background:none;overflow:visible}.fc-tcg-tete .tcg-haut::before,.fc-tcg-tete .tcg-haut::after{content:none}
+body:has(.fc-tcg-tete) .site-head::before{background:#0e0b1a;box-shadow:none}body:has(.fc-tcg-tete) .site-head{color:#fff}
+body:has(.fc-tcg-tete) .site-head .wm-1{stroke:#fff}body:has(.fc-tcg-tete) .burger{background:#ffffff1f;color:#fff}

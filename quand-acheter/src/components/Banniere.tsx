@@ -23,6 +23,6 @@ export default function Banniere({ emplacement, cat, produit }: { emplacement: s
   // Une offre en deuxième position, l'autre en quatrième : les baisses ouvrent le défilement.
   const l = [...baisses]; offres.forEach((o, i) => l.splice(Math.min(1 + 2 * i, l.length), 0, o));
   if (l.length < N) return null;
-  // Accueil et fiches : le défilement s'adapte à l'historique du visiteur (Defil, perso).
-  return <Defil l={l} emplacement={emplacement} perso={emplacement === "accueil" || emplacement === "fiche" ? emplacement : undefined} cat={cat} ici={produit} />;
+  // Accueil, fiches et rayons : le défilement s'adapte à l'historique du visiteur (Defil, perso).
+  return <Defil l={l} emplacement={emplacement} perso={emplacement === "accueil" || emplacement === "fiche" || emplacement === "rayon" ? emplacement : undefined} cat={cat} ici={produit} />;
 }

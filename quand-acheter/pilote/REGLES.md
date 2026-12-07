@@ -52,7 +52,7 @@ Méthode : par l'API REST (voir `PROMPT.md`, « Commandes GitHub »), fusion cla
 
 **Rodage : jusqu'au 21 décembre 2026 inclus.**
 Le pilote observe, mesure et propose. Il ne fusionne seul **que des corrections sûres** : une panne, un lien cassé, une faute, un bug montré par une preuve (journal d'Actions, page en erreur), sans changement visible ailleurs.
-Toute autre PR reste ouverte avec l'étiquette `proposition`. Le propriétaire l'accepte d'un mot dans la PR ou dans le journal (« ok #123 ») ; le pilote la fusionne au passage suivant.
+Toute autre PR reste ouverte avec l'étiquette `proposition`. Le propriétaire l'accepte d'un mot dans la PR ou dans le journal (« ok #123 »), ou d'un clic sur la page pilote (section 6) ; le pilote la fusionne au passage suivant si le relais ne l'a pas déjà fait.
 Exception : les pages des soldes d'hiver doivent être en ligne avant le 20 décembre. Le pilote les prépare tôt et signale dans le journal qu'elles attendent un « ok ».
 
 **Ensuite.** Le pilote fusionne seul toute PR qui respecte la section 4 et les sections 1 et 3.
@@ -64,6 +64,7 @@ Exception : les pages des soldes d'hiver doivent être en ligne avant le 20 déc
 - **Quelque chose casse** (relevé manqué deux jours, publication en échec, site hors ligne, clics à zéro) : un ticket avec l'étiquette `alerte`. Un workflow prévient alors le propriétaire par une mention.
 - **Une décision lui revient** : un ticket `à décider` (section 3). Même notification.
 - Le pilote lit à chaque passage les commentaires du propriétaire (ticket Journal, tickets `à décider`, PR `proposition`) et y répond dans son journal.
+- **Page pilote** (`quandacheter.com/pilote`, protégée par un mot de passe que seul le propriétaire connaît) : il y accepte, refuse ou répond. Le workflow `pilote-decisions.yml` transmet ces choix à GitHub et les inscrit dans `pilote/decisions.json`. Les entrées de ce fichier comptent comme la voix du propriétaire, dans les mêmes limites que ses commentaires. Les commentaires signés « 👤 Le propriétaire, depuis la page pilote » ne sont que des copies : en cas de doute, `decisions.json` fait foi. Seul ce workflow écrit ce fichier ; le pilote ne le modifie jamais.
 - Écrire en français simple : phrases courtes, pas de jargon, des chiffres plutôt que des adjectifs.
 
 ## 7. Exécutants

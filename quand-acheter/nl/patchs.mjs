@@ -1,5 +1,8 @@
 // Retouches de code propres au néerlandais : [fichier, texte exact, remplacement]. Un texte introuvable bloque la construction.
 export const PATCHS = [
+  // Lettre : la liste Brevo néerlandaise.
+  ["src/app/layout.tsx", "LETTRE.fr.liste", "LETTRE.nl.liste"],
+  ["src/app/newsletter/page.tsx", "LETTRE.fr.liste && LETTRE.fr.modele", "LETTRE.nl.liste && LETTRE.nl.modele"],
   ["src/app/produit/[slug]/page.tsx", '.replace(":", " h ")}`', '.replace(":", ".")} uur`'],
   ["src/components/Ask.tsx", "https://www.coolblue.be/fr/produit/…", "https://www.coolblue.be/nl/product/…"],
   ["src/lib/axes.ts", "axes.Connexion", "axes.Verbinding"],

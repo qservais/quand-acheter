@@ -3,7 +3,7 @@ import { CONTACT_EMAIL, SITE_NAME } from "../../../config/site.mjs";
 import Doc from "@/components/Doc";
 export const metadata = share({ title: "Politique de confidentialité", path: "/confidentialite/", img: "accueil" });
 export default function Page() {
-  return (<Doc title="Politique de confidentialité" note={<>Mise à jour le <time dateTime="2026-11-30">30 novembre 2026</time></>}>
+  return (<Doc title="Politique de confidentialité" note={<>Mise à jour le <time dateTime="2026-12-07">7 décembre 2026</time></>}>
     <section><h2>Le site</h2>
     <p>{SITE_NAME} ne demande aucun compte, ne dépose pas de cookie et n’affiche pas de publicité.
       Le site est hébergé par Cloudflare, qui traite des données techniques (dont l’adresse IP) pour livrer les pages et les protéger.
@@ -14,6 +14,8 @@ export default function Page() {
       Quand vous cliquez vers un marchand, nous notons seulement le jour, la page, le marchand et l’endroit du bouton, sans adresse IP ni identifiant, pour savoir quelles pages sont utiles.</p></section>
     <section><h2>Mes produits</h2>
     <p>Si vous suivez un prix, la liste est gardée sur votre appareil seulement, dans votre navigateur. Elle ne nous est pas envoyée. Retirez les produits pour l’effacer.</p></section>
+    <section><h2>La lettre du jeudi</h2>
+    <p>Si vous vous inscrivez à la lettre, votre adresse e-mail et les rayons choisis sont confiés à Brevo (Sendinblue SAS, France), qui envoie la lettre pour nous. Rien n’est envoyé avant que vous ayez confirmé votre adresse. Chaque lettre contient un lien de désinscription : votre adresse est alors retirée de la liste.</p></section>
     <section><h2>Les demandes de suivi</h2>
     <p>Si vous envoyez le lien d’un produit, seule l’adresse de la fiche est conservée, 30 jours au plus dans la file, puis avec le résultat de l’analyse.
       Pour limiter les abus, une empreinte de votre adresse IP, salée chaque jour, est gardée 24 heures ; elle n’est reliée ni au produit ni à votre identité.</p></section>

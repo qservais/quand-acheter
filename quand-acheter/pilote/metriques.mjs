@@ -81,7 +81,11 @@ async function awin() {
     revenus.parStatut[s] = Math.round(((revenus.parStatut[s] ?? 0) + m) * 100) / 100;
     revenus.parProgramme[p] = Math.round(((revenus.parProgramme[p] ?? 0) + m) * 100) / 100;
   }
-  return { publics: { ...publics, ventes7j: tx.length }, revenus };
+  // Public : nombre de ventes seulement (par statut et par programme), jamais les montants.
+  const noms = Object.fromEntries([...publics.rejoints, ...publics.enAttente].map((p) => [String(p.id), p.nom]));
+  const compte = (cle) => tx.reduce((o, t) => { const k = cle(t); o[k] = (o[k] ?? 0) + 1; return o; }, {});
+  const ventes = { total: tx.length, parStatut: compte((t) => t.commissionStatus ?? "?"), parProgramme: compte((t) => noms[String(t.advertiserId)] ?? String(t.advertiserId)) };
+  return { publics: { ...publics, ventes7j: ventes }, revenus };
 }
 
 const essai = async (nom, f) => { try { return await f(); } catch (e) { sortie.erreurs.push(`${nom} : ${e.message}`); return null; } };

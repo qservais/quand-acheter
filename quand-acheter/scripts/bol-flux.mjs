@@ -51,7 +51,7 @@ async function groupe(g, eans, p, colonnes) {
     if (!col) {
       const h = l.map((x) => x.trim()), trouve = (...re) => { for (const r of re) { const i = h.findIndex((x) => r.test(x)); if (i >= 0) return i; } return -1; };
       if (colonnes) { console.log(h.join("\n")); process.exit(0); }
-      col = { ean: trouve(/^ean$/i, /(^|\.)ean$/i, /ean/i), prix: trouve(/^offerbe\.sellingprice$/i, /^offerbe\..*sellingprice/i, /^offerbe\.(?!.*(list|strike|old|from|shipping|delivery)).*price/i), vendeur: trouve(/^offerbe\.sellertype$/i, /^offerbe\..*seller/i), url: trouve(/^url$/i, /productpage/i, /url/i) };
+      col = { ean: trouve(/^ean$/i, /(^|\.)ean$/i, /ean/i), prix: trouve(/^offerbe\.sellingprice$/i, /^offerbe\..*sellingprice/i, /^offerbe\.(?!.*(list|strike|old|from|shipping|delivery)).*price/i), vendeur: trouve(/^offerbe\.sellertype$/i, /^offerbe\..*seller/i), url: trouve(/^productpageurlbe$/i, /^url$/i, /productpage/i, /url/i), livrable: trouve(/^offerbe\.isdeliverable$/i), etat: trouve(/^offerbe\.condition$/i) };
       if ([col.ean, col.prix, col.vendeur].some((i) => i < 0)) throw new Error(`${g} : colonnes introuvables ${JSON.stringify(col)} parmi ${h.join(", ")}`);
       return;
     }
@@ -59,6 +59,8 @@ async function groupe(g, eans, p, colonnes) {
     const e = cle(l[col.ean] ?? ""); if (!eans.has(e)) return;
     const prix = Number(String(l[col.prix] ?? "").replace(/[^\d.,]/g, "").replace(/\.(?=\d{3}(\D|$))/g, "").replace(",", "."));
     if (!(prix > 0)) return; // pas vendu en Belgique
+    if (col.livrable >= 0 && /^(false|0|no?|nee)$/i.test((l[col.livrable] ?? "").trim())) return; // pas livrable en Belgique
+    if (col.etat >= 0 && /second|used|occasion|tweedehands|refurb/i.test(l[col.etat] ?? "")) return; // occasion : pas comparable
     const v = /^b/i.test(l[col.vendeur] ?? "") ? "B" : "P", ancien = p[eans.get(e)];
     // Le même code-barres dans deux groupes : l'offre de bol d'abord, sinon la moins chère.
     if (!ancien || (v === "B" && ancien[1] !== "B") || (v === ancien[1] && prix < ancien[0])) { p[eans.get(e)] = [prix, v, ...(l[col.url] ? [l[col.url]] : [])]; gardees++; }

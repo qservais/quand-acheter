@@ -25,6 +25,13 @@ async function recuperer() {
   }
   return false;
 }
+// Aperçus de branche (une par PR) : Cloudflare ne fait qu'une construction à la fois, et chaque aperçu complet (16 000 pages
+// à télécharger puis déposer) retardait d'autant la vraie publication. Les aperçus ne contiennent donc plus qu'une page.
+if (process.env.CF_PAGES && process.env.CF_PAGES_BRANCH && process.env.CF_PAGES_BRANCH !== "main") {
+  fs.rmSync("out", { recursive: true, force: true }); fs.mkdirSync("out");
+  fs.writeFileSync("out/index.html", "<!doctype html><meta charset=utf-8><title>Aperçu</title><p>Aperçu de branche désactivé : le site est publié depuis main.");
+  console.log(`Aperçu ${process.env.CF_PAGES_BRANCH} : page unique.`); process.exit(0);
+}
 // Les fonctions propres au site néerlandais remplacent celles du site français avant leur mise en ligne.
 if (NL) for (const [f, c] of (await import("../nl/patchs.mjs")).FICHIERS) if (f.startsWith("functions/")) fs.writeFileSync(f, c);
 if (!(await recuperer())) { run(NL ? "npm run construire:nl" : "npm run construire"); if (NL) { fs.rmSync("out", { recursive: true, force: true }); fs.cpSync(".nl/out", "out", { recursive: true }); } }

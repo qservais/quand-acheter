@@ -3,6 +3,7 @@ import { page as share } from "@/lib/share";
 import type { Metadata } from "next";
 import { SITE_URL } from "../../../../config/site.mjs";
 import { kind } from "@/lib/collections";
+import { duRayon } from "@/lib/tranches";
 import { duels } from "@/lib/versus";
 import Icon from "@/components/Icon";
 import Sort from "@/components/Sort";
@@ -60,7 +61,7 @@ export default async function Page({ params }: { params: Promise<{ cat: string }
       {navCategories.some((x) => x.slug === c.slug) && <Remind id={`rayon-${c.slug}`} months={c.bestMonths} />}
     </section>
     {families.some((x) => x.cat === c.slug) && <><h2>Par modèle</h2><div className="chips">{families.filter((x) => x.cat === c.slug).map((x) => <a key={x.slug} href={`/quand-acheter/${x.slug}/`}>Quand acheter {x.one}</a>)}</div></>}
-    {kind("budget").some((x) => x.cat === c.slug) && <><h2>Par budget</h2><div className="chips">{kind("budget").filter((x) => x.cat === c.slug).map((x) => <a key={x.slug} href={x.path}>{x.short}</a>)}</div></>}
+    {(kind("budget").some((x) => x.cat === c.slug) || duRayon(c.slug).length > 0) && <><h2>Par budget</h2><div className="chips">{duRayon(c.slug).map((x) => <a key={x.slug} href={x.path}>{x.short}</a>)}{kind("budget").filter((x) => x.cat === c.slug).map((x) => <a key={x.slug} href={x.path}>{x.short}</a>)}</div></>}
     {duels().some((d) => d.a.cat === c.slug) && <><h2>Comparer</h2><div className="chips">{duels().filter((d) => d.a.cat === c.slug).slice(0, 14).map((d) => <a key={d.slug} href={`/comparer/${d.slug}/`}>{d.a.full} ou {d.b.full}</a>)}</div></>}
     {GUIDES.some((g) => g.cat === c.slug) && <><h2>Bien choisir</h2><div className="gl">{GUIDES.filter((g) => g.cat === c.slug).map((g) => <a key={g.slug} href={`/guides/${g.slug}/`}><span><b>{g.title}</b><small>{g.description}</small></span></a>)}</div></>}
     {drops.length >= 3 && <section><h2>Les baisses déjà vues</h2><div className="dv-wrap" tabIndex={0} role="group" aria-label="Baisses déjà vues"><table className="dv"><thead><tr><th scope="col">Modèle</th><th scope="col">Plus haut connu</th><th scope="col">Aujourd’hui</th><th scope="col">Écart</th></tr></thead><tbody>{drops.map((x) => <tr key={x.p.id}><th scope="row"><a href={`/produit/${x.p.slug}/`}>{x.p.name}</a></th><td>{rond(x.hi)} <small>{x.hd}</small></td><td>{rond(x.now)}</td><td><b>−{Math.round(x.off * 100)} %</b></td></tr>)}</tbody></table></div></section>}

@@ -7,16 +7,17 @@ export type Collection = { slug: string; kind: "budget" | "cadeau" | "marque"; p
 export const slugify = (t: string) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[’']/g, "-").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const price = (p: Item) => best(p).price;
 const buyable = (p: Item) => best(p).stock;
-const off = (p: Item) => { const d = deal(p, 2); return d && price(p) <= d.low * 1.005 ? d.off : 0; };
+export const off = (p: Item) => { const d = deal(p, 2); return d && price(p) <= d.low * 1.005 ? d.off : 0; };
 // D'abord les vraies baisses, puis du moins cher au plus cher.
-const order = (a: Item, b: Item) => Number(buyable(b)) - Number(buyable(a)) || off(b) - off(a) || price(a) - price(b);
+export const order = (a: Item, b: Item) => Number(buyable(b)) - Number(buyable(a)) || off(b) - off(a) || price(a) - price(b);
 // Une seule couleur par modèle et par prix.
-const solo = (l: Item[]) => { l = chefs(l); const seen = new Set<string>(); return l.filter((p) => { const k = `${split(p.name).base}|${(p.name.match(/\d+\s?(?:Go|To|mm)/gi) ?? []).join()}`.toLowerCase(); return !seen.has(k) && !!seen.add(k); }); };
+export const solo = (l: Item[]) => { l = chefs(l); const seen = new Set<string>(); return l.filter((p) => { const k = `${split(p.name).base}|${(p.name.match(/\d+\s?(?:Go|To|mm)/gi) ?? []).join()}`.toLowerCase(); return !seen.has(k) && !!seen.add(k); }); };
 const all = () => live().map(withVerdict);
 // Une marque, une page : « Asus » et « ASUS », « DeLonghi » et « De’Longhi », les gammes (« Royal Canin Size ») avec leur marque.
 const GAMME: Record<string, string> = { soundcorebyanker: "soundcore", ecovacsrobotics: "ecovacs", royalcaninbreed: "royalcanin", royalcanincarenutrition: "royalcanin", royalcaninsize: "royalcanin", royalcaninveterinarydiet: "royalcanin", almonature70g: "almonature", hillsprescriptiondiet: "hills", hillsscienceplan: "hills", elemgardentechnic: "elem", escalopro: "escalo", stanleyfatmax: "stanley" };
 const NOM: Record<string, string> = { asus: "Asus", blackdecker: "Black+Decker", ecovacs: "Ecovacs", karcher: "Kärcher", delonghi: "De’Longhi", insta360: "Insta360", royalcanin: "Royal Canin", almonature: "Almo Nature", hills: "Hill’s", soundcore: "Soundcore" };
 export const cle = (b: string) => { const k = b.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]/g, ""); return GAMME[k] ?? k; };
+export const nomMarque = (b: string) => NOM[cle(b)] ?? b.trim();
 const BUDGETS: Record<string, number[]> = { smartphones: [200, 300, 400, 500, 800], televiseurs: [500, 800, 1000, 1500], "ordinateurs-portables": [500, 800, 1000, 1500], "ecouteurs-casques": [100, 150, 200], tablettes: [300, 500, 800], "montres-connectees": [200, 300, 500], ecrans: [200, 300, 500], "aspirateurs-robots": [300, 500, 800], "aspirateurs-balais": [300, 500], "appareils-photo": [500, 1000], "machines-a-cafe": [150, 300, 500], "friteuses-air": [100, 150], enceintes: [100, 200, 300], consoles: [300, 500], lego: [20, 50, 100], "cartes-pokemon": [20, 50], "jeux-de-societe": [20, 30, 50], puzzles: [15, 20], "coffrets-de-jeu": [20, 50], parfums: [30, 50, 100], montres: [50, 100, 200], "jeux-video": [30, 50], valises: [100, 200], poussettes: [300, 500], "sieges-auto": [200, 300], fitness: [300, 500] };
 const GIFT = new Set(["ecouteurs-casques", "enceintes", "montres-connectees", "consoles", "tablettes", "friteuses-air", "machines-a-cafe", "appareils-photo", "smartphones", "liseuses", "appareils-instantanes", "lego", "cartes-pokemon", "cartes-magic", "cartes-lorcana", "cartes-yu-gi-oh", "cartes-dragon-ball", "jeux-de-societe", "puzzles", "coffrets-de-jeu", "parfums", "montres", "jeux-video", "babyphones"]);
 // En novembre et décembre, les pages cadeaux parlent de Noël (le site est reconstruit chaque jour).

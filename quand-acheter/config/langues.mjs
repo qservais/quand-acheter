@@ -26,11 +26,13 @@ export function urlDe(p, db) {
 }
 export const offreNl = (u) => u.replace(/^https:\/\/fr\.alternate\.be\//, "https://www.alternate.be/");
 const inv = (o) => Object.fromEntries(Object.entries(o).map(([a, b]) => [b, a])), F = { vers: SEGMENTS, r: RAYONS, g: GUIDES, f: FAMILLES }, N = { vers: inv(SEGMENTS), r: inv(RAYONS), g: inv(GUIDES), f: inv(FAMILLES) };
-const SEULES = new Set(["produits", "baisses", "barometre", "quand-acheter", "moins-cher", "soldes", "idees-cadeaux", "comparer", "marque", "guides", "calendrier", "ajouter", "confidentialite", "mentions-legales", "cyber-monday", "contact", "robot"]);
+const SEULES = new Set(["produits", "baisses", "barometre", "quand-acheter", "moins-cher", "soldes", "idees-cadeaux", "comparer", "marque", "guides", "calendrier", "ajouter", "confidentialite", "mentions-legales", "cyber-monday", "contact", "robot", "meilleur"]);
+// « machines-a-cafe-entre-100-et-300-euros » <-> « koffiemachines-tussen-100-en-300-euro ».
+const tranche = (b, versNl, T) => { const m = b.match(versNl ? /^(.+)-entre-(\d+)-et-(\d+)-euros$/ : /^(.+)-tussen-(\d+)-en-(\d+)-euro$/), r = m && T.r[m[1]]; return r ? (versNl ? `${r}-tussen-${m[2]}-en-${m[3]}-euro` : `${r}-entre-${m[2]}-et-${m[3]}-euros`) : null; };
 // Même page dans l'autre langue, ou null si elle n'existe pas. rayonOk(slug français), fiche(slug) -> slug de l'autre langue ou null.
 export function autrePage(chemin, versNl, { rayonOk, fiche }) {
   if (chemin === "/") return "/"; const [a, b, c] = chemin.split("/").filter(Boolean), T = versNl ? F : N, fr = versNl ? a : (N.vers[a] ?? a), x = versNl ? (SEGMENTS[a] ?? a) : fr; if (c) return null;
   if (!b) return SEULES.has(fr) ? `/${x}/` : null;
-  const s = fr === "meilleur-moment-pour-acheter" ? (rayonOk(versNl ? b : N.r[b] ?? b) ? T.r[b] ?? b : null) : fr === "quand-acheter" ? T.f[b] ?? b : fr === "guides" ? T.g[b] ?? b : fr === "produit" ? fiche(b) : null;
+  const s = fr === "meilleur-moment-pour-acheter" ? (rayonOk(versNl ? b : N.r[b] ?? b) ? T.r[b] ?? b : null) : fr === "quand-acheter" ? T.f[b] ?? b : fr === "guides" ? T.g[b] ?? b : fr === "produit" ? fiche(b) : fr === "meilleur" ? tranche(b, versNl, T) : null;
   return s ? `/${x}/${s}/` : null;
 }

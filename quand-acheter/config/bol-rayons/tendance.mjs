@@ -1,10 +1,21 @@
 // Nouveaux rayons « tendance » alimentés par bol seulement (format : voir config/bol.mjs).
+// Accessoires et lots qui ne sont pas des produits scellés : classeurs, protège-cartes, cartes à l'unité, lots au hasard.
+const CARTES = /acryl|vitrine|display ?case|protège|protege|sleeves?|hoesjes|toploader|classeur|portfolio|verzamelmap|\bmap\b|binder|album|dossier|deck ?box|tapis|playmat|speelmat|aléatoire|aleatoire|willekeurig|random|mystery|surprise|grab ?bag|à l'unité|losse kaart|\bsingle\b|graded|\bpsa\b|\bcgc\b|\bbgs\b|proxy|custom|\bfake\b|gold(en)? (card|kaart)|metal(en)? (card|kaart)|carte métal|\d+ ?stuks|\blot de\b|occasion|tweedehands|seconde main/i;
 export default {
   // bol : « Jeux de construction » (bol.com/be/fr/l/jeux-de-construction/20001/), 8 895 articles, surtout des sets LEGO, aussi Meccano et tuiles magnétiques.
   // On ne garde que les titres qui contiennent « LEGO » ; on écarte briques et éclairages « pour LEGO », vitrines, occasion.
   lego: { cats: ["20001"], max: 100, exclut: /^(?!.*\blego\b)|compatib|geschikt|pour (les )?(sets? )?lego|voor lego|verlichting|éclairage|eclairage|\bled\b|vitrine|acryl|présentoir|display ?case|occasion|tweedehands|seconde main|incomplet|zonder doos|\bmoc\b|en vrac|losse|porte-clés|sleutelhanger|opberg|boîte de rangement/i },
   // bol : « Cartes Pokémon » (bol.com/be/fr/l/cartes-pokemon/55042/), 534 articles : boosters, coffrets, ETB, displays, mais aussi classeurs, vitrines, lots au hasard.
-  "cartes-pokemon": { cats: ["55042"], max: 100, exclut: /acryl|vitrine|display ?case|protège|protege|sleeves?|hoesjes|toploader|classeur|portfolio|verzamelmap|\bmap\b|binder|album|dossier|deck ?box|tapis|playmat|speelmat|aléatoire|aleatoire|willekeurig|random|mystery|surprise|grab ?bag|à l'unité|losse kaart|\bsingle\b|graded|\bpsa\b|\bcgc\b|\bbgs\b|proxy|custom|\bfake\b|gold(en)? (card|kaart)|metal(en)? (card|kaart)|carte métal|\d+ ?stuks|\blot de\b|occasion|tweedehands|seconde main/i },
+  "cartes-pokemon": { cats: ["55042"], max: 100, exclut: CARTES },
+  // Autres jeux de cartes à collectionner (TCG), sous-catégories de « Cartes à échanger » (20303), même filtre d'accessoires.
+  // bol : bol.com/be/fr/l/magic-the-gathering/55045/
+  "cartes-magic": { cats: ["55045"], max: 60, exclut: CARTES },
+  // bol : bol.com/be/fr/l/disney-lorcana/72793/
+  "cartes-lorcana": { cats: ["72793"], max: 60, exclut: CARTES },
+  // bol : bol.com/be/fr/l/yu-gi-oh/55043/
+  "cartes-yu-gi-oh": { cats: ["55043"], max: 60, exclut: CARTES },
+  // bol : bol.com/be/fr/l/dragon-ball/55044/
+  "cartes-dragon-ball": { cats: ["55044"], max: 60, exclut: CARTES },
   // bol : « Jeux de société » (bol.com/be/fr/l/jeux-de-societe/20300/), 4 359 articles, et « Jeux de fête » (bol.com/be/fr/l/jeux-de-fete/48372/), 947 articles (Hitster, 30 Seconds…).
   "jeux-de-societe": { cats: ["20300", "48372"], max: 50, exclut: /roue de la fortune|rad van fortuin|sleeves?|protège-cartes|hoesjes|insert|organi[sz]er|opberg|table de jeu|speeltafel|speelmat|pièces? de rechange|occasion|tweedehands|seconde main/i },
   // bol : « Puzzles 2D » (bol.com/be/fr/l/puzzles-2d/10564/), 46 711 articles : Jan van Haasteren, Ravensburger, Wasgij, Clementoni, mais aussi puzzles en bois sans marque et accessoires.

@@ -33,11 +33,15 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const c = category(f.cat)!, all = rows(f), here = all.filter((x) => x.stock), prices = here.map((x) => x.p.v.current).sort((a, b) => a - b), m = new Date().getMonth() + 1;
   const day = all.map((x) => x.p.lastSeen).sort().at(-1)!, date = (d: string) => new Date(d).toLocaleDateString("fr-BE", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
   const cheap = [...here].sort((a, b) => a.p.v.current - b.p.v.current)[0], floor = all.filter((x) => x.known).sort((a, b) => a.lo - b.lo)[0];
+  // Le moins cher en neuf : un article d'occasion ou de seconde chance ne répond pas à la question.
+  const moins = here.filter((x) => !/traces d.utilisation|refurb|reconditionn|occasion|seconde? ?(main|chance)/i.test(x.p.name)).map((x) => ({ p: x.p, o: best(x.p) })).filter((y) => y.o.stock).sort((a, b) => a.o.price - b.o.price)[0];
   const atLow = here.filter((x) => x.known && x.gap < 0.01), next = f.months.toSorted((a, b) => a - b).find((x) => x >= m) ?? Math.min(...f.months);
   const faq = [
     { q: `Quel est le meilleur moment pour acheter ${f.one} ?`, a: f.answer },
     { q: `Faut-il acheter ${f.one} en ${MONTHS[m - 1]} ?`, a: f.months.includes(m) ? `${MONTHS[m - 1][0].toUpperCase() + MONTHS[m - 1].slice(1)} fait partie des mois favorables. Vérifiez la courbe du modèle avant d’acheter.` : `Ce n’est pas une période particulièrement favorable. La prochaine est en général ${MONTHS[next - 1]}.` },
-    ...(cheap ? [{ q: `Quel est le prix le plus bas aujourd’hui ?`, a: `${cheap.p.name} à ${eur(cheap.p.v.current)}, au ${date(cheap.p.lastSeen)}.${floor ? ` Le plus bas prix connu de la famille est ${eur(floor.lo)} (${floor.p.name}, le ${date(floor.low.d)}).` : ""}` }] : []),
+    // « Où acheter X le moins cher ? » : le modèle et le magasin les moins chers du jour, tous marchands confondus.
+    ...(moins ? [{ q: `Où acheter ${f.one} le moins cher ?`, a: `Au ${date(moins.o.date)}, le moins cher en stock est ${moins.p.name}, à ${eur(moins.o.price)} chez ${moins.o.name}.${floor ? ` Le plus bas prix connu de la famille est ${eur(floor.lo)} (${floor.p.name}, le ${date(floor.low.d)}).` : ""}` }]
+      : cheap ? [{ q: `Quel est le prix le plus bas aujourd’hui ?`, a: `${cheap.p.name} à ${eur(cheap.p.v.current)}, au ${date(cheap.p.lastSeen)}.${floor ? ` Le plus bas prix connu de la famille est ${eur(floor.lo)} (${floor.p.name}, le ${date(floor.low.d)}).` : ""}` }] : []),
     ...f.points.map(([q, a]) => ({ q, a })),
   ];
   // « CPU 18 Cœurs / GPU 40 Cœurs » et « 18 CPU / 40 GPU » : une seule écriture, et « 48 Go » ne se coupe pas.

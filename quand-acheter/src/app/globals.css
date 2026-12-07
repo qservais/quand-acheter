@@ -96,7 +96,7 @@ details{padding:14px 0;border-bottom:1px solid var(--line)}.market details{borde
 .foot-mark{display:block;width:100%;height:auto}.foot-mark g{stroke:var(--red)}
 
 @media (max-width:1000px){.products{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:900px){:root{--g:24px;--hh:100px}.site-head{grid-template-columns:1fr auto;grid-template-rows:52px 44px;gap:0 16px}.brand{grid-row:1}.site-head .tools{grid-row:1;grid-column:2}.tools a:not(:last-child){display:none}.site-head nav:first-of-type{grid-column:1/-1;grid-row:2;overflow-x:auto;margin-inline:calc(var(--g)*-1);padding-inline:var(--g);scrollbar-width:none}.foot{grid-template-columns:1fr 1fr}.foot>div{grid-column:1/-1}}
+@media (max-width:900px){:root{--g:24px;--hh:100px}.site-head{grid-template-columns:1fr auto;grid-template-rows:52px 44px;gap:0 16px}.brand{grid-row:1}.site-head .tools{grid-row:1;grid-column:2}.tools a:not(:last-child,.sv){display:none}.site-head nav:first-of-type{grid-column:1/-1;grid-row:2;overflow-x:auto;margin-inline:calc(var(--g)*-1);padding-inline:var(--g);scrollbar-width:none}.foot{grid-template-columns:1fr 1fr}.foot>div{grid-column:1/-1}}
 @media (max-width:760px){:root{--g:16px}.season .say{display:none}.season thead th:first-child{width:44%}.season td{padding:0 1px}.season thead th{font-size:12px}
 .offers .btn{width:100%}
 .hero{min-height:0}.hero h1{font-size:15.6vw}.star{position:relative;right:auto;top:auto;width:100%;margin-bottom:-24px}.star img{width:82%;max-height:340px;margin:auto}.star>span{position:static;align-items:flex-start;text-align:left;margin-bottom:4px;flex-direction:row;justify-content:space-between;align-items:baseline;gap:16px}.star{display:flex;flex-direction:column-reverse}

@@ -88,6 +88,15 @@ async function awin() {
   return { publics: { ...publics, ventes7j: ventes }, revenus };
 }
 
+// Ventes bol des 7 derniers jours, importées par le propriétaire sur la page pilote (rapport de l'espace partenaire).
+// Public : le nombre de ventes par statut seulement ; les montants restent dans la base privée.
+async function ventesBol() {
+  const debut = new Date(Date.parse(jour) - 6 * 864e5).toISOString().slice(0, 10);
+  const l = await sql("SELECT statut, SUM(quantite) AS n FROM ventes_bol WHERE jour BETWEEN ? AND ? GROUP BY 1", [debut, jour]);
+  const dernier = (await sql("SELECT MAX(importe) AS d FROM ventes_bol"))[0]?.d ?? null;
+  return { periode: [debut, jour], total: l.reduce((t, x) => t + x.n, 0), parStatut: Object.fromEntries(l.map((x) => [x.statut || "?", x.n])), dernierImport: dernier };
+}
+
 // Couverture : fiches à jour par marchand, et combien ont aussi un prix récent chez un marchand qui paie (bol…).
 function couverture() {
   const racine = new URL("../data/", import.meta.url), off = JSON.parse(readFileSync(new URL("offers.json", racine), "utf8")).offers ?? {};
@@ -108,6 +117,7 @@ if (!CF || !ACC) sortie.manque.push("CLOUDFLARE_API_TOKEN et CLOUDFLARE_ACCOUNT_
 else {
   sortie.visites = await essai("visites", visites);
   sortie.clics = await essai("clics", clics);
+  sortie.bol = await essai("bol", async () => { try { return await ventesBol(); } catch (e) { if (/no such table/i.test(e.message)) return null; throw e; } });
   if (sortie.visites?.belgique && sortie.clics) sortie.clics.tauxClicBE = Math.round((sortie.clics.total / sortie.visites.belgique) * 1000) / 10;
 }
 let revenus = null;

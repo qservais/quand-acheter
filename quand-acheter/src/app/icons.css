@@ -22,7 +22,7 @@ a:is(:hover,:focus-visible)>.ic,.uv-s a:active>.ic,.dock a:active>.ic,.h-ic:hove
 /* Barre du bas : l'onglet courant se dessine, un appui rebondit. */
 .tabbar svg path{stroke-dasharray:100;stroke-dashoffset:0}.tabbar a[aria-current] svg path{animation:tab-d .8s cubic-bezier(.3,.7,.2,1) backwards}@keyframes tab-d{from{stroke-dashoffset:100}}
 .tabbar :is(a,button) svg,.dock-b svg,.remind svg,.burger svg{transition:scale .25s cubic-bezier(.3,1.6,.5,1),rotate .3s cubic-bezier(.3,1.6,.5,1)}.tabbar :is(a,button):active svg{scale:.82}
-@media (hover:hover){.dock-b:hover svg{rotate:-12deg;scale:1.12}.remind:hover svg{rotate:-8deg;scale:1.1}.burger:hover svg{scale:1.15 .8}}
+@media (hover:hover){.dock-b:hover svg{rotate:-12deg}.remind:hover svg{rotate:-8deg;scale:1.1}.burger:hover svg{scale:1.15 .8}}
 .fol .remind[aria-pressed=true] svg{animation:fol .5s cubic-bezier(.3,1.6,.5,1)}@keyframes fol{0%{scale:.7}60%{scale:1.25}}
 }
 .menu:focus{outline:0}

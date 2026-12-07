@@ -1,0 +1,258 @@
+{
+ "jour": "2026-12-03",
+ "genere": "2026-12-07T20:51:50.757Z",
+ "visites": {
+  "total": 74,
+  "belgique": 34,
+  "parSite": {
+   "quand-acheter.pages.dev": {
+    "total": 2,
+    "belgique": 0
+   },
+   "quandacheter.com": {
+    "total": 47,
+    "belgique": 28
+   },
+   "wanneerkopen.com": {
+    "total": 25,
+    "belgique": 6
+   }
+  },
+  "parPays": {
+   "BE": 34,
+   "US": 13,
+   "FR": 11,
+   "NL": 8,
+   "DE": 2,
+   "CN": 1,
+   "PT": 1,
+   "CA": 1,
+   "IN": 1,
+   "ES": 1
+  },
+  "pagesBE": [
+   {
+    "site": "quandacheter.com",
+    "page": "/",
+    "visites": 18
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/quand-acheter/pax/",
+    "visites": 5
+   },
+   {
+    "site": "wanneerkopen.com",
+    "page": "/",
+    "visites": 2
+   },
+   {
+    "site": "wanneerkopen.com",
+    "page": "/merk/garmin/",
+    "visites": 2
+   },
+   {
+    "site": "wanneerkopen.com",
+    "page": "/beste-moment-om-te-kopen/airfryers/",
+    "visites": 1
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/apple-airpods-pro-3-969421/",
+    "visites": 1
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/nintendo-switch-oled-blanc-886497/",
+    "visites": 1
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/meilleur-moment-pour-acheter/televiseurs/",
+    "visites": 1
+   },
+   {
+    "site": "wanneerkopen.com",
+    "page": "/beste-moment-om-te-kopen/laptops/",
+    "visites": 1
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/meilleur-moment-pour-acheter/lave-linge/",
+    "visites": 1
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/quand-acheter/iphone-16/",
+    "visites": 1
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/aeg-6000-prosense-lf62r862-3983469/",
+    "visites": 0
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/marque/",
+    "visites": 0
+   },
+   {
+    "site": "wanneerkopen.com",
+    "page": "/juridische-info/",
+    "visites": 0
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/iphone-16-128-go-rose-legeres-traces-d-utilisation-954794/",
+    "visites": 0
+   }
+  ],
+  "sourcesBE": [
+   {
+    "source": "(direct)",
+    "visites": 28
+   },
+   {
+    "source": "www.google.com",
+    "visites": 5
+   },
+   {
+    "source": "wanneerkopen.com",
+    "visites": 1
+   },
+   {
+    "source": "quandacheter.com",
+    "visites": 0
+   }
+  ],
+  "appareilsBE": {
+   "desktop": 13,
+   "mobile": 21
+  }
+ },
+ "clics": {
+  "total": 0,
+  "payes": 0,
+  "parMarchand": {},
+  "parZone": {},
+  "parSite": {},
+  "pages": [],
+  "partPayee": null,
+  "tauxClicBE": 0
+ },
+ "awin": {
+  "rejoints": [
+   {
+    "id": 85165,
+    "nom": "Coolblue BE"
+   }
+  ],
+  "enAttente": [
+   {
+    "id": 8316,
+    "nom": "LaRedoute_BE_AW"
+   },
+   {
+    "id": 12648,
+    "nom": "FNAC BE"
+   },
+   {
+    "id": 12878,
+    "nom": "Zooplus BE"
+   },
+   {
+    "id": 16159,
+    "nom": "DreamLand BE"
+   },
+   {
+    "id": 21992,
+    "nom": "Startselect BE"
+   },
+   {
+    "id": 22912,
+    "nom": "Kenwood BE"
+   },
+   {
+    "id": 22917,
+    "nom": "Delonghi BE"
+   },
+   {
+    "id": 25207,
+    "nom": "Back Market BE"
+   },
+   {
+    "id": 25798,
+    "nom": "KitchenAid BE"
+   },
+   {
+    "id": 26721,
+    "nom": "AEG BE"
+   },
+   {
+    "id": 26722,
+    "nom": "AEG Shop BE"
+   },
+   {
+    "id": 31173,
+    "nom": "Electro Depot BE"
+   },
+   {
+    "id": 67540,
+    "nom": "Sony BE"
+   },
+   {
+    "id": 68696,
+    "nom": "Maxi Zoo BE"
+   },
+   {
+    "id": 86417,
+    "nom": "tink BE"
+   },
+   {
+    "id": 125388,
+    "nom": "Pro Breeze (BE)"
+   }
+  ],
+  "ventes7j": {
+   "total": 0,
+   "parStatut": {},
+   "parProgramme": {}
+  }
+ },
+ "couverture": {
+  "bol": {
+   "fiches": 2484,
+   "avecOffrePayante": 0
+  },
+  "coolblue": {
+   "fiches": 1659,
+   "avecOffrePayante": 0
+  },
+  "ikea": {
+   "fiches": 1630,
+   "avecOffrePayante": 0
+  },
+  "maxizoo": {
+   "fiches": 167,
+   "avecOffrePayante": 0
+  },
+  "steam": {
+   "fiches": 320,
+   "avecOffrePayante": 0
+  },
+  "vandenborre": {
+   "fiches": 5831,
+   "avecOffrePayante": 202
+  },
+  "zooplus": {
+   "fiches": 1271,
+   "avecOffrePayante": 0
+  },
+  "zooplusnl": {
+   "fiches": 1089,
+   "avecOffrePayante": 0
+  }
+ },
+ "manque": [],
+ "erreurs": []
+}

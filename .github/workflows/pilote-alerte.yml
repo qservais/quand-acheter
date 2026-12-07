@@ -1,0 +1,20 @@
+name: Pilote — prévenir le propriétaire
+# Un ticket reçoit l'étiquette « alerte » ou « à décider » : une mention, écrite par le robot de GitHub,
+# envoie une notification au propriétaire (le pilote écrit sous son nom et ne peut pas se notifier lui-même).
+on:
+  issues: { types: [labeled] }
+permissions: { issues: write }
+jobs:
+  prevenir:
+    if: github.event.label.name == 'alerte' || github.event.label.name == 'à décider'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          N: ${{ github.event.issue.number }}
+          E: ${{ github.event.label.name }}
+        run: |
+          if [ "$E" = "alerte" ]; then M="@qservais quelque chose ne tourne plus : le pilote a ouvert ce ticket."
+          else M="@qservais le pilote attend ta réponse ici avant d'agir sur ce sujet."; fi
+          gh issue comment "$N" -R "$GITHUB_REPOSITORY" --body "$M"

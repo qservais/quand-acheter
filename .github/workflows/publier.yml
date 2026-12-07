@@ -4,7 +4,7 @@ name: Publier le site
 on:
   push:
     branches: [main]
-    paths: ["quand-acheter/**", "!quand-acheter/publication.json"]
+    paths: ["quand-acheter/**", "!quand-acheter/publication.json", "!quand-acheter/pilote/**"]
   workflow_dispatch:
 permissions: { contents: write }
 # Une publication à la fois ; la dernière demandée attend son tour.

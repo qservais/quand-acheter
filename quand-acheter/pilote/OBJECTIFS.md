@@ -1,0 +1,56 @@
+# Objectifs du pilote
+
+Rédigé le 7 décembre 2026 par Claude, à la demande du propriétaire du site : « tu dois devenir ma direction ».
+Sources : le plan de croissance du 5 décembre, le code, les workflows, les données et les décisions passées.
+Le pilote peut ajuster les priorités ci-dessous (section 3) en le notant dans le journal. Le cap (section 1) et les règles (`REGLES.md`) ne changent qu'avec l'accord du propriétaire.
+
+## 1. Le cap
+
+**Que chaque visiteur belge sache s'il doit acheter maintenant ou attendre, et que chaque clic vers un marchand soit payé.**
+
+Revenu = visites × taux de clic × part des clics payés × revenu par clic.
+On travaille d'abord le terme le plus faible.
+
+Le site gagne s'il est **utile et honnête** :
+- les offres sont triées **par prix**, jamais par commission ;
+- on n'affirme rien que les relevés ne montrent pas (« plus bas relevé depuis le … », pas « plus bas de l'année ») ;
+- une promo se juge sur la règle belge : le plus bas prix des 30 jours précédents.
+
+## 2. Les chiffres suivis
+
+Relevés chaque jour dans `pilote/metriques/AAAA-MM-JJ.json`. Le bilan de la semaine les compare à la semaine d'avant.
+
+| # | Chiffre | Source | Début déc. (estimé) | Cible 4 janv. | Cible 5 mars |
+|---|---|---|---|---|---|
+| 1 | Visites belges par jour (moyenne 7 j) | Cloudflare Web Analytics, pays = Belgique | ~250 | 450 | 1 200 |
+| 2 | Taux de clic marchand = clics ÷ visites belges | D1 `clics` + Web Analytics | ~5 % | 7 % | 9–10 % |
+| 3 | Part des clics vers un marchand qui paie | D1 `clics` par marchand, comparé à la liste ci-dessous | ~15 % | 60 % | 80 % |
+| 4 | Commissions de la semaine (en attente + validées) | Awin, bol (rapports chiffrés, jamais en clair dans le dépôt) | ~0 € | 20 €/sem. | 150 €/sem. |
+| 5 | Santé : relevé du jour fait, publication réussie, fiches à jour | GitHub Actions, `data/meta.json` | — | 7 jours sur 7 | 7 jours sur 7 |
+
+Marchands qui paient aujourd'hui : **Coolblue** (Awin 85165), **bol** (partenaire 1565503), **Amazon.com.be** (tag `quandacheter-21`, lien de recherche dans `src/lib/market.ts`).
+En attente chez Awin : Vanden Borre, Zooplus NL, AEG, KitchenAid, De'Longhi, Kenwood, Sony, Xiaomi, Samsung, tink, Pro Breeze, Joybuy, Campusshop, La Redoute, Startselect.
+Sans commission : IKEA, Steam, Mr Bricolage, Maxi Zoo, Zooplus FR, Gomibo, Alternate.
+
+Commissions Amazon BE : 14 % mode, montres, bagagerie ; 10 % maison, jouets, animaux, bricolage, beauté, sport, bébé ; 6 % électronique et le reste.
+
+## 3. Priorités (dans l'ordre)
+
+1. **Que rien ne casse.** Relevé quotidien, publication, flux bol (branche `donnees-bol`), compteur de clics. Une panne passe avant tout le reste.
+2. **Faire payer les clics.** Dès qu'un programme Awin est accepté (visible dans les métriques), brancher son lien. Montrer bol ou Amazon en repli quand le marchand principal ne paie pas, toujours trié par prix. Préférer les rayons à 10–14 %.
+3. **Soldes d'hiver (2–31 janvier 2027).** Pages « vraies remises » par grand rayon, en français et en néerlandais, en ligne **avant le 20 décembre**, avec la règle des 30 jours.
+4. **Fiche produit qui donne envie de cliquer, sans tricher.** Verdict, prix du jour et bouton marchand visibles sans défiler sur téléphone ; autres marchands du même code-barres triés par prix.
+5. **Faire revenir le visiteur.** Alerte de prix par e-mail (double confirmation, désinscription en un clic, données dans l'UE). Le choix et l'ouverture d'un service d'envoi reviennent au propriétaire.
+6. **Trafic durable.** Pages utiles par rayon et par moment (fête des mères, des pères…), wanneerkopen.com pensé pour la Flandre. Jamais de pages en masse : une page n'est indexée que si elle a assez de produits en stock et au moins 14 jours d'historique.
+
+## 4. Ce qu'on ne fait pas
+
+- Pas de génération de pages en masse ni de texte creux (risque de pénalité Google).
+- Pas de relevé sur Amazon : ses prix viennent de son programme, jamais du site.
+- Pas de relevé sur De'Longhi, Kenwood et tink : leurs prix viendront de leur flux Awin.
+- Pas de faux compte à rebours, de fausse rareté ni de prix barré inventé.
+- Pas de changement sur le serveur OVH : il est géré ailleurs. Le pilote lit seulement ce qu'il dépose dans `donnees-bol`.
+
+## 5. Ce qui arrive bientôt
+
+Le serveur OVH (VPS à Singapour, depuis le 7 décembre 2026) lit chaque nuit le flux bol. Il lira ensuite les flux de tous les marchands affiliés (Awin, Amazon, bol…). Quand un nouveau flux arrive dans le dépôt, le pilote branche son contenu sur le site ; il ne touche pas au serveur lui-même.

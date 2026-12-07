@@ -1,0 +1,242 @@
+{
+ "jour": "2026-11-30",
+ "genere": "2026-12-07T20:50:23.643Z",
+ "visites": {
+  "total": 65,
+  "belgique": 35,
+  "parSite": {
+   "quandacheter.com": {
+    "total": 65,
+    "belgique": 35
+   }
+  },
+  "parPays": {
+   "BE": 35,
+   "US": 24,
+   "KR": 2,
+   "CA": 2,
+   "HK": 1,
+   "SG": 1
+  },
+  "pagesBE": [
+   {
+    "site": "quandacheter.com",
+    "page": "/",
+    "visites": 18
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/sony-wf-1000xm5-noir-930335/",
+    "visites": 7
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/meilleur-moment-pour-acheter/smartphones/",
+    "visites": 5
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produits/",
+    "visites": 4
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/quand-acheter/tv-samsung/",
+    "visites": 1
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/guides/pack-console-ou-seule/",
+    "visites": 0
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/comparer/iphone-16-pro-ou-iphone-16/",
+    "visites": 0
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/barometre/",
+    "visites": 0
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/soundcore-liberty-buds-blanc-972853/",
+    "visites": 0
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/lg-50-qned82-4k-2025-963270/",
+    "visites": 0
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/asus-rog-xbox-ally-512-go-969257/",
+    "visites": 0
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/meilleur-moment-pour-acheter/consoles/",
+    "visites": 0
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/quand-acheter/ps5/",
+    "visites": 0
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/playstation-5-pro-digital-edition-954519/",
+    "visites": 0
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/baisses/",
+    "visites": 0
+   }
+  ],
+  "sourcesBE": [
+   {
+    "source": "(direct)",
+    "visites": 34
+   },
+   {
+    "source": "www.google.com",
+    "visites": 1
+   },
+   {
+    "source": "quandacheter.com",
+    "visites": 0
+   }
+  ],
+  "appareilsBE": {
+   "desktop": 17,
+   "mobile": 18
+  }
+ },
+ "clics": {
+  "total": 0,
+  "payes": 0,
+  "parMarchand": {},
+  "parZone": {},
+  "parSite": {},
+  "pages": [],
+  "partPayee": null,
+  "tauxClicBE": 0
+ },
+ "awin": {
+  "rejoints": [
+   {
+    "id": 85165,
+    "nom": "Coolblue BE"
+   }
+  ],
+  "enAttente": [
+   {
+    "id": 8316,
+    "nom": "LaRedoute_BE_AW"
+   },
+   {
+    "id": 12648,
+    "nom": "FNAC BE"
+   },
+   {
+    "id": 12878,
+    "nom": "Zooplus BE"
+   },
+   {
+    "id": 16159,
+    "nom": "DreamLand BE"
+   },
+   {
+    "id": 21992,
+    "nom": "Startselect BE"
+   },
+   {
+    "id": 22912,
+    "nom": "Kenwood BE"
+   },
+   {
+    "id": 22917,
+    "nom": "Delonghi BE"
+   },
+   {
+    "id": 25207,
+    "nom": "Back Market BE"
+   },
+   {
+    "id": 25798,
+    "nom": "KitchenAid BE"
+   },
+   {
+    "id": 26721,
+    "nom": "AEG BE"
+   },
+   {
+    "id": 26722,
+    "nom": "AEG Shop BE"
+   },
+   {
+    "id": 31173,
+    "nom": "Electro Depot BE"
+   },
+   {
+    "id": 67540,
+    "nom": "Sony BE"
+   },
+   {
+    "id": 68696,
+    "nom": "Maxi Zoo BE"
+   },
+   {
+    "id": 86417,
+    "nom": "tink BE"
+   },
+   {
+    "id": 125388,
+    "nom": "Pro Breeze (BE)"
+   }
+  ],
+  "ventes7j": {
+   "total": 0,
+   "parStatut": {},
+   "parProgramme": {}
+  }
+ },
+ "couverture": {
+  "bol": {
+   "fiches": 2484,
+   "avecOffrePayante": 0
+  },
+  "coolblue": {
+   "fiches": 1659,
+   "avecOffrePayante": 0
+  },
+  "ikea": {
+   "fiches": 1630,
+   "avecOffrePayante": 0
+  },
+  "maxizoo": {
+   "fiches": 167,
+   "avecOffrePayante": 0
+  },
+  "steam": {
+   "fiches": 320,
+   "avecOffrePayante": 0
+  },
+  "vandenborre": {
+   "fiches": 5831,
+   "avecOffrePayante": 202
+  },
+  "zooplus": {
+   "fiches": 1271,
+   "avecOffrePayante": 0
+  },
+  "zooplusnl": {
+   "fiches": 1089,
+   "avecOffrePayante": 0
+  }
+ },
+ "manque": [],
+ "erreurs": []
+}

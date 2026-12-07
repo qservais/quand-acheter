@@ -26,6 +26,8 @@ export type Facing = {
   carte?: (p: P, groupe: boolean) => Carte | null;
   // Bloc visuel propre au rayon, entre l'accroche et la liste (composant serveur).
   Haut?: (x: { c: Category; ps: P[]; cartes: P[] }) => ReactNode;
+  // Habillage : le titre et l'accroche du rayon passent dans le même bandeau que le bloc Haut (cartes à collectionner).
+  habille?: boolean;
   // Ligne sous le titre de la fiche produit.
   fiche?: (p: P) => ReactNode;
 };

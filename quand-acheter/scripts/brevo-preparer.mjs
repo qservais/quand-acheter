@@ -1,7 +1,9 @@
 // Prépare Brevo pour la lettre (à lancer une fois, workflow « Lettre du jeudi » avec preparer=1) :
 // attributs RAYONS et LANGUE, dossier et listes FR/NL, e-mails de confirmation (double opt-in) FR/NL.
 // N'efface rien ; ce qui existe déjà sous le même nom est réutilisé. Affiche les identifiants à reporter dans config/lettre.mjs.
-const KEY = process.env.BREVO_API_KEY, EXP = process.env.EXPEDITEUR;
+import { LETTRE } from "../config/lettre.mjs";
+const KEY = process.env.BREVO_API_KEY;
+const EXP = (lg) => process.env.EXPEDITEUR || LETTRE[lg].expediteur;
 if (!KEY) { console.log("BREVO_API_KEY manquante"); process.exit(1); }
 async function brevo(method, path, body) {
   const r = await fetch(`https://api.brevo.com/v3${path}`, { method, headers: { "api-key": KEY, "Content-Type": "application/json", Accept: "application/json" }, body: body ? JSON.stringify(body) : undefined });
@@ -23,12 +25,12 @@ const modeles = (await brevo("GET", "/smtp/templates?limit=100")).templates ?? [
 for (const [lg, m] of Object.entries(MODELES)) {
   const nom = `Lettre ${lg.toUpperCase()} — confirmation`, deja = modeles.find((t) => t.name === nom);
   if (deja) { ids[lg].modele = deja.id; continue; }
-  if (!EXP) { console.log(`Modèle ${lg} non créé : EXPEDITEUR manquant`); continue; }
+  if (!EXP(lg)) { console.log(`Modèle ${lg} non créé : expéditeur manquant`); continue; }
   const html = `<!DOCTYPE html><html><body style="margin:0;padding:32px 16px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;color:#0d0d0d"><div style="max-width:520px;margin:0 auto">
 <p style="font-size:26px;font-weight:700;letter-spacing:-.02em;margin:0 0 28px"><span>${m.logo[0]}</span><span style="color:#e8190c">${m.logo[1]}</span></p>
 <h1 style="font-size:24px;margin:0 0 12px">${m.titre}</h1><p style="font-size:16px;line-height:1.5;color:#5c5c63;margin:0 0 28px">${m.texte}</p>
 <a href="{{ doubleoptin }}" style="display:inline-block;padding:16px 28px;border-radius:99px;background:#0d0d0d;color:#fff;text-decoration:none;font-weight:600">${m.bouton}</a>
 <p style="font-size:13px;color:#5c5c63;margin:32px 0 0">${m.pied}</p></div></body></html>`;
-  ids[lg].modele = (await brevo("POST", "/smtp/templates", { templateName: nom, subject: m.sujet, sender: { name: m.nom, email: EXP }, htmlContent: html, isActive: true, tag: "optin" })).id;
+  ids[lg].modele = (await brevo("POST", "/smtp/templates", { templateName: nom, subject: m.sujet, sender: { name: m.nom, email: EXP(lg) }, htmlContent: html, isActive: true, tag: "optin" })).id;
 }
-console.log(`\nÀ reporter dans config/lettre.mjs :\n${JSON.stringify({ ...ids, expediteur: EXP ?? "" }, null, 2)}`);
+console.log(`\nÀ reporter dans config/lettre.mjs :\n${JSON.stringify(ids, null, 2)}`);

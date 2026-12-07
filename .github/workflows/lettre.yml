@@ -7,7 +7,7 @@ on:
     inputs:
       essai: { description: "Adresse de test (vide = envoi à tous les inscrits)", required: false, default: "" }
       preparer: { description: "Préparer Brevo (listes, e-mails de confirmation) au lieu d'envoyer", type: boolean, default: false }
-      expediteur: { description: "Adresse d'expédition vérifiée dans Brevo (pour preparer)", required: false, default: "" }
+      expediteur: { description: "Remplace l'expéditeur de config/lettre.mjs (facultatif, pour preparer)", required: false, default: "" }
 permissions: { contents: read }
 concurrency: { group: lettre, cancel-in-progress: false }
 jobs:

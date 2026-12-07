@@ -58,10 +58,10 @@ for (const langue of ["fr", "nl"]) {
   if (!n) { console.log(`[lettre] ${langue} : aucune baisse cette semaine, pas d'envoi`); continue; }
   if (ESSAI === "apercu") { await fs.writeFile(`lettre-${langue}.html`, html); console.log(`[lettre] ${langue} : aperçu écrit (${n} baisses) — « ${sujet} »`); continue; }
   if (!KEY) { console.log("[lettre] BREVO_API_KEY manquante : rien n'est envoyé"); break; }
-  if (!LETTRE.expediteur) { console.log("[lettre] expéditeur manquant (config/lettre.mjs)"); break; }
+  if (!cfg.expediteur) { console.log(`[lettre] ${langue} : expéditeur manquant (config/lettre.mjs)`); continue; }
   // Attributs de contact de la lettre : créés au premier passage, ignorés ensuite.
   for (const a of ["RAYONS", "LANGUE"]) await brevo("POST", `/contacts/attributes/normal/${a}`, { type: "text" }).catch(() => {});
-  const c = await brevo("POST", "/emailCampaigns", { name: `Lettre ${langue} ${semaine()}`, subject: sujet, previewText: T[langue].apercu, sender: { name: T[langue].nom, email: LETTRE.expediteur }, htmlContent: html, recipients: { listIds: [cfg.liste] } });
+  const c = await brevo("POST", "/emailCampaigns", { name: `Lettre ${langue} ${semaine()}`, subject: sujet, previewText: T[langue].apercu, sender: { name: T[langue].nom, email: cfg.expediteur }, htmlContent: html, recipients: { listIds: [cfg.liste] } });
   if (ESSAI) { await brevo("POST", `/emailCampaigns/${c.id}/sendTest`, { emailTo: [ESSAI] }); console.log(`[lettre] ${langue} : test envoyé (campagne ${c.id})`); continue; }
   await brevo("POST", `/emailCampaigns/${c.id}/sendNow`); console.log(`[lettre] ${langue} : campagne ${c.id} envoyée — « ${sujet} »`);
 }

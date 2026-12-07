@@ -24,6 +24,21 @@ Le bilan du lundi ajoute : les 5 chiffres sur 7 jours comparés à la semaine d'
 
 ---
 
+## 2026-12-07 — rodage (passage à blanc)
+
+**État** : ✅ tout tourne. Relevé réussi aujourd'hui (06:39, 12:40, 16:06 UTC), publication réussie après (17:30 UTC), `meta.json` du jour, flux bol du jour (14:48), les deux sites répondent 200.
+**Chiffres d'hier** : métriques du 06/12 présentes mais vides : il manque `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` et `AWIN_API_TOKEN`. `PILOTE_CLE` absente (revenus non lus).
+**Accès testés** :
+- `gh auth status` : ❌ « The token in GH_TOKEN is invalid. » (faux négatif connu : l'API REST marche avec ce jeton).
+- `gh pr list -L 1` et `gh issue view 116` : ❌ « HTTP 403: GitHub GraphQL is not available from Claude Code sessions; use the REST API ». ✅ Les mêmes lectures par `gh api repos/qservais/quand-acheter/...` (PR, tickets, commentaires, Actions) marchent.
+- `git push --dry-run origin HEAD:main` : ✅ « Everything up-to-date » (un premier essai a été refusé car `main` avait bougé pendant le passage ; après `git pull`, c'est bon).
+- Conséquence : le pilote doit utiliser `gh api` (REST) au lieu de `gh pr …` / `gh issue …`. Fusion d'une PR : `gh api -X PUT repos/…/pulls/<n>/merge`, à vérifier au premier vrai passage.
+**Contrôle des actions passées** : rien à contrôler.
+**Fait aujourd'hui** : rien (passage à blanc). Tâches retenues pour demain : 1) préparer les pages « vraies remises » des soldes d'hiver (FR + NL, en ligne avant le 20/12, attendront un « ok ») ; 2) rien d'autre tant que les métriques sont vides.
+**En attente du propriétaire** : créer les clés Cloudflare et Awin (voir `LISEZMOI.md`) ; mettre à jour `PROMPT.md` pour remplacer `gh pr` / `gh issue` / `gh run` par `gh api`.
+**Réponses au propriétaire** : rien (aucun commentaire dans le ticket 116).
+**Prochaine idée** : lancer l'exécutant des pages soldes d'hiver.
+
 ## 2026-12-07 — mise en place
 
 **État** : pilote installé, premier passage à blanc.

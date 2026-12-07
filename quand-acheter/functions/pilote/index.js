@@ -19,11 +19,14 @@ button.ok{background:var(--vert);border-color:var(--vert);color:#fff}button.non{
 textarea{width:100%;font:inherit;font-size:.95rem;border:1px solid var(--ligne);border-radius:8px;padding:8px;min-height:80px;margin-top:8px}
 .etat{font-size:.9rem;margin-top:8px}.etat.bon{color:var(--vert)}.etat.mauvais{color:var(--rouge)}.vide{color:var(--doux);font-style:italic}
 .avert{background:#fff8e6;border:1px solid #f0dfae;border-radius:8px;padding:10px 12px;font-size:.88rem;margin:12px 0}
-table{width:100%;border-collapse:collapse;font-size:.88rem}td{padding:6px 4px;border-top:1px solid var(--ligne);vertical-align:top}
+table{width:100%;border-collapse:collapse;font-size:.88rem}td,th{padding:6px 4px;border-top:1px solid var(--ligne);vertical-align:top;text-align:left}th{font-weight:600;color:var(--doux);border-top:0}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.kpi{background:var(--carte);border:1px solid var(--ligne);border-radius:10px;padding:12px 14px}.kpi b{display:block;font-size:1.6rem;line-height:1.2}.kpi span{color:var(--doux);font-size:.85rem}
+.barre{display:inline-block;height:8px;border-radius:4px;background:var(--vert);vertical-align:middle;margin-right:6px}.gris{color:var(--doux)}
 </style></head><body><main>
 <h1>Pilote — vos décisions</h1>
 <p class="intro">Ce que le pilote attend de vous. Chaque choix est transmis à GitHub en 3 heures au plus, puis le pilote en tient compte à son passage suivant.</p>
 <div class="avert">Le dépôt est public : ce que vous écrivez ici sera visible sur GitHub. N'y mettez ni montant, ni mot de passe, ni donnée personnelle.</div>
+<section id="chiffres"><h2>Chiffres</h2><p class="intro">Clics vers les marchands en direct ; visites et ventes relevées chaque matin pour la veille (Cloudflare Web Analytics, Awin).</p><div class="liste"><p class="vide">Chargement…</p></div></section>
 <section id="propositions"><h2>Propositions à accepter <span class="n"></span></h2><p class="intro">« Accepter » fusionne la PR et met le site à jour. « Refuser » la ferme.</p><div class="liste"><p class="vide">Chargement…</p></div></section>
 <section id="questions"><h2>Questions du pilote <span class="n"></span></h2><div class="liste"><p class="vide">Chargement…</p></div></section>
 <section id="alertes"><h2>Alertes <span class="n"></span></h2><div class="liste"><p class="vide">Chargement…</p></div></section>
@@ -107,6 +110,36 @@ async function charger() {
     })(),
   ]);
 }
+const nb = (n) => n == null ? "–" : Number(n).toLocaleString("fr-BE");
+const kpi = (v, l) => el("div", { class: "kpi" }, el("b", { texte: v }), el("span", { texte: l }));
+const tableau = (tetes, lignes) => el("table", {}, el("tr", {}, ...tetes.map(([t, c]) => el("th", { class: c ?? "", texte: t }))), ...lignes.map((l) => el("tr", {}, ...l.map((x, i) => x instanceof Node ? el("td", { class: tetes[i][1] ?? "" }, x) : el("td", { class: tetes[i][1] ?? "", texte: x })))));
+const bloc = (titre, ...enfants) => el("div", { class: "carte" }, el("p", { class: "titre", texte: titre }), ...enfants);
+async function chiffres() {
+  try {
+    const r = await fetch(location.origin + "/pilote/stats"); if (!r.ok) throw new Error("erreur " + r.status); const s = await r.json(), c = s.clics, h = s.hier;
+    const v1 = s.jours.find((j) => j.visites != null);
+    const max = Math.max(1, ...c.marchands.map((m) => m.j30));
+    const noeuds = [el("div", { class: "kpis" },
+      kpi(nb(c.auj.total), "clics aujourd'hui, dont " + nb(c.auj.payes) + " rémunérés"),
+      kpi(nb(c.j7.total), "clics sur 7 jours, dont " + nb(c.j7.payes) + " rémunérés"),
+      kpi(v1 ? nb(v1.visites) : "–", v1 ? "visites le " + v1.jour.slice(8) + "/" + v1.jour.slice(5, 7) + ", dont " + nb(v1.belgique) + " de Belgique" : "visites : pas encore relevées"),
+      kpi(s.awin?.ventes7j ? nb(s.awin.ventes7j.total) : "–", "ventes Awin sur 7 jours"))];
+    noeuds.push(bloc("Clics par marchand", tableau([["Marchand"], ["Auj.", "n"], ["7 j", "n"], ["30 j", "n"]], c.marchands.map((m) => [
+      el("span", {}, (() => { const b = el("span", { class: "barre" }); b.style.width = Math.max(4, Math.round(m.j30 / max * 80)) + "px"; return b; })(), m.marchand + (m.paye ? "" : " "), m.paye ? null : el("span", { class: "gris", texte: "(non rémunéré)" })),
+      nb(m.auj), nb(m.j7), nb(m.j30)]))));
+    noeuds.push(bloc("Jour par jour", tableau([["Jour"], ["Visites", "n"], ["Belgique", "n"], ["Clics", "n"], ["Rémunérés", "n"]], s.jours.map((j) => [j.jour.slice(8) + "/" + j.jour.slice(5, 7), nb(j.visites), nb(j.belgique), nb(j.clics), nb(j.payes)])),
+      el("p", { class: "meta", texte: "Visites : relevées chaque matin vers 6 h pour la veille. Hors de Belgique, une bonne part des visites d'une seule page sont des robots." })));
+    if (c.sites.length) noeuds.push(bloc("Clics par site", tableau([["Site"], ["7 j", "n"], ["30 j", "n"]], c.sites.map((x) => [x.site, nb(x.j7), nb(x.j30)]))));
+    if (c.pages.length) noeuds.push(bloc("Pages qui font cliquer (7 jours)", tableau([["Page"], ["Clics", "n"]], c.pages.map((x) => [el("a", { href: "https://" + x.site + x.page, target: "_blank", rel: "noopener noreferrer", texte: (x.site.startsWith("wanneer") ? "NL " : "") + decodeURIComponent(x.page).slice(0, 70) }), nb(x.n)]))));
+    if (h) {
+      if (h.sources.length) noeuds.push(bloc("D'où viennent les visiteurs belges (" + h.jour.slice(8) + "/" + h.jour.slice(5, 7) + ")", tableau([["Source"], ["Visites", "n"]], h.sources.map((x) => [x.source, nb(x.visites)]))));
+      if (h.pages.length) noeuds.push(bloc("Pages les plus vues en Belgique (" + h.jour.slice(8) + "/" + h.jour.slice(5, 7) + ")", tableau([["Page"], ["Visites", "n"]], h.pages.slice(0, 10).map((x) => [el("a", { href: "https://" + x.site + x.page, target: "_blank", rel: "noopener noreferrer", texte: (x.site.startsWith("wanneer") ? "NL " : "") + decodeURIComponent(x.page).slice(0, 70) }), nb(x.visites)]))));
+    }
+    if (s.awin) noeuds.push(bloc("Awin", el("p", { class: "meta", texte: "Programmes acceptés : " + (s.awin.rejoints.map((x) => x.nom).join(", ") || "aucun") + ". En attente de réponse : " + s.awin.enAttente + ". Les montants ne sont pas affichés ici." })));
+    document.getElementById("chiffres").querySelector(".liste").replaceChildren(...noeuds);
+  } catch (e) { erreur("chiffres", e); }
+}
+chiffres();
 charger();
 </script></body></html>`;
 

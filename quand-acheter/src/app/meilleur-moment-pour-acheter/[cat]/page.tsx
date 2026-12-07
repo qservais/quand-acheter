@@ -11,6 +11,7 @@ import Remind from "@/components/Remind";
 import ProductCard from "@/components/ProductCard";
 import { chefs } from "@/lib/variantes";
 import { facing } from "@/lib/facings";
+import { univers, UniversHaut } from "@/lib/facings/univers";
 import { families } from "@/lib/families";
 import { GUIDES } from "@/lib/guides";
 import { periods, questions, seen } from "@/lib/when";
@@ -36,20 +37,22 @@ export default async function Page({ params }: { params: Promise<{ cat: string }
   const cartes = rang ? chefs(ps, rang) : chefs(ps), here = ps.filter(inStock), prices = here.map((p) => p.v.current).sort((a, b) => a - b), day = ps.map((p) => p.lastSeen).sort().at(-1)!;
   // Filtres du rayon : seulement ceux qui trient vraiment (au moins trois modèles).
   const faces = (f?.reperes?.(c.slug) ?? []).map((r) => ({ id: r.id, nom: r.nom, opts: r.opts.filter((o) => cartes.filter((p) => o.t(p.name, p)).length >= 3).map(({ v, l }) => ({ v, l })) })).filter((r) => r.opts.length > 1);
+  // Habillage : celui du rayon s'il en a un (TCG, LEGO, jouets), sinon celui de son univers.
+  const hab = f?.habille && f.Haut ? null : univers(c.slug);
   const when = periods(c), drops = seen(ps), faq = day ? questions(c, ps, day) : [];
   return (<>
-    {f?.habille && f.Haut && ps.length ? <div className={`fc-tete fc-${f.id}-tete full`}>
+    {(f?.habille && f.Haut || hab) && ps.length ? <div className={hab ? `fc-tete u-tete u-${hab}-tete full` : `fc-tete fc-${f!.id}-tete full`}>
       <h1 className="h-ic"><Icon id={c.slug} className="ic-xl" /><span>{f?.h1 ? f.h1(c) : <>Quand acheter {c.one} ?</>}</span></h1>
       {f?.lead && <p className={`lead kg-lead fc-lead fc-${f.id}`}>{f.lead(c, ps)}</p>}
       <p className="cat-s"><span><small>Meilleurs mois</small> {c.bestMonths.map((x) => MONTHS[x - 1]).join(", ").replace(/, ([^,]+)$/, " et $1")}</span>{c.bestMonths.includes(new Date().getMonth() + 1) && <em>Ce mois-ci</em>}<a href="#quand">Pourquoi{"\u00a0"}?</a></p>
-      <f.Haut c={c} ps={ps} cartes={cartes} />
+      {hab ? <UniversHaut ps={ps} /> : f?.Haut && <f.Haut c={c} ps={ps} cartes={cartes} />}
     </div> : <>
     <h1 className="h-ic"><Icon id={c.slug} className="ic-xl" /><span>{f?.h1 ? f.h1(c) : <>Quand acheter {c.one} ?</>}</span></h1>
     {f?.lead && <p className={`lead kg-lead fc-lead fc-${f.id}`}>{f.lead(c, ps)}</p>}
     <p className="cat-s"><span><small>Meilleurs mois</small> {c.bestMonths.map((x) => MONTHS[x - 1]).join(", ").replace(/, ([^,]+)$/, " et $1")}</span>{c.bestMonths.includes(new Date().getMonth() + 1) && <em>Ce mois-ci</em>}<a href="#quand">Pourquoi{"\u00a0"}?</a></p>
     </>}
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson([crumbs(["Produits", "/produits/"], [c.name]), { "@context": "https://schema.org", "@type": "FAQPage", dateModified: day, mainEntity: faq.map((x) => ({ "@type": "Question", name: x.q, acceptedAnswer: { "@type": "Answer", text: x.a } })) }, { "@context": "https://schema.org", "@type": "ItemList", name: c.name, numberOfItems: Math.min(240, cartes.length), itemListElement: cartes.slice(0, 240).map((p, i) => ({ "@type": "ListItem", position: i + 1, name: p.name, url: `${SITE_URL}/produit/${p.slug}/` })) }]) }} />
-    {ps.length ? <div className={`rayon-w${f ? ` fc-${f.id}` : ""}`}>{f?.Haut && !f.habille && <f.Haut c={c} ps={ps} cartes={cartes} />}<Sort id="rayon" tri={typeof f?.tri === "function" ? f.tri(c.slug) : f?.tri} reperes={faces} brands={[...new Set(ps.map((p) => p.brand ?? "").filter(Boolean))].sort((a, b) => a.localeCompare(b, "fr"))} /><div id="rayon" className="products edge full">{cartes.slice(0, 240).map((p, i) => <ProductCard key={p.id} p={p} lead={i < 2} data modele facing={f?.id} />)}</div><div id="rayon-plus" />{cartes.length > 240 && <p className="all"><a className="btn" href={`/produits/?q=${encodeURIComponent(c.one.replace(/^une? /, ""))}`}>Chercher parmi les {ps.length} produits</a></p>}</div> : <p className="muted">Les premiers produits arrivent avec le prochain relevé.</p>}
+    {ps.length ? <div className={`rayon-w${f ? ` fc-${f.id}` : ""}${hab ? ` u-${hab}` : ""}`}>{f?.Haut && !f.habille && <f.Haut c={c} ps={ps} cartes={cartes} />}<Sort id="rayon" tri={typeof f?.tri === "function" ? f.tri(c.slug) : f?.tri} reperes={faces} brands={[...new Set(ps.map((p) => p.brand ?? "").filter(Boolean))].sort((a, b) => a.localeCompare(b, "fr"))} /><div id="rayon" className="products edge full">{cartes.slice(0, 240).map((p, i) => <ProductCard key={p.id} p={p} lead={i < 2} data modele facing={f?.id} />)}</div><div id="rayon-plus" />{cartes.length > 240 && <p className="all"><a className="btn" href={`/produits/?q=${encodeURIComponent(c.one.replace(/^une? /, ""))}`}>Chercher parmi les {ps.length} produits</a></p>}</div> : <p className="muted">Les premiers produits arrivent avec le prochain relevé.</p>}
     <section id="quand" className="cat-q"><h2>Quel est le meilleur moment pour acheter {c.one}{"\u00a0"}?</h2>
       <p className="lead">Les meilleurs mois pour acheter des {c.name.toLowerCase()} sont en général {c.bestMonths.map((x) => MONTHS[x - 1]).join(", ").replace(/, ([^,]+)$/, " et $1")}. {c.why.replace(/ ([:;?!])/g, "\u00a0$1")}</p>
       <ol className="when" aria-label="Les bons moments">{when.map((w) => <li key={w.month} className={w.on ? "now" : undefined}><Icon id={w.icon} /><small>{w.month}{w.on && ", ce mois-ci"}</small><b>{w.title}</b><span>{w.text}</span></li>)}</ol>

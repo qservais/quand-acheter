@@ -2421,5 +2421,22 @@
 "{0} : au bon prix en Belgique": "{0}: aan de juiste prijs in België",
 "depuis votre visite": "sinds je bezoek",
 "Vu récemment · {0}": "Onlangs bekeken · {0}",
-"Pour vous · {0}": "Voor jou · {0}"
+"Pour vous · {0}": "Voor jou · {0}",
+"translateY(0) scale(1) rotate(0)": "translateY(0) scale(1) rotate(0)",
+"translateY({0}px) scale(.55) rotate(-14deg)": "translateY({0}px) scale(.55) rotate(-14deg)",
+"Voir mes produits suivis": "Bekijk mijn gevolgde producten",
+"Rappel confirmé.": "Herinnering bevestigd.",
+"Vous recevrez un e-mail début {0}.": "Je krijgt begin {0} een e-mail.",
+"{0}Me le rappeler en {1}": "{0}Herinner me eraan in {1}",
+"C’est noté pour {0}.": "Genoteerd voor {0}.",
+"Si c’est votre premier rappel, confirmez votre adresse avec le lien reçu par e-mail. Pensez à regarder dans les indésirables.": "Is dit je eerste herinnering? Bevestig dan je adres via de link in de e-mail. Kijk ook even in je spam.",
+"Les rappels par e-mail ouvrent très bientôt.": "Herinneringen per e-mail komen er heel binnenkort aan.",
+"En attendant, ajoutez-le à votre agenda.": "Zet het intussen in je agenda.",
+"Le rappel n’a pas pu être enregistré.": "De herinnering kon niet worden opgeslagen.",
+"{0}Recevoir un e-mail début {1}": "{0}Ontvang begin {1} een e-mail",
+"Me prévenir": "Verwittig me",
+"Un seul e-mail, au bon mois, rien d’autre. {0}": "Eén e-mail, in de juiste maand, niets anders. {0}",
+"Ou l’ajouter à mon agenda": "Of zet het in mijn agenda",
+"Mes produits suivis : {0}": "Mijn gevolgde producten: {0}",
+"Mes produits suivis": "Mijn gevolgde producten"
 }

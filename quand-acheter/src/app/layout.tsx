@@ -63,6 +63,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <a href="/" aria-label={`${SITE_NAME}, accueil`} className="brand"><Logo /></a>
           <nav aria-label="Outils" className="tools"><Suivis /><a href="/baisses/">Baisses</a><a href="/moins-cher/">Moins cher</a><a href="/comparer/" className="t-x">Comparer</a><a href="/quand-acheter/">Quand acheter</a><a href="/guides/">Guides</a>{OUVERT && <a className="lg" data-langue="" href={`${AUTRE}/?langue=1`} hrefLang={LANGUE === "fr" ? "nl" : "fr"} aria-label="Lire ce site en néerlandais">NL</a>}</nav>
           <button type="button" className="hd-b hd-s" popoverTarget="raccourcis" aria-haspopup="dialog" aria-label="Rechercher"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.5 15.5 21 21" /></svg></button>
+          <Suivis className="sv sv-m" />
         </header>
         <main id="contenu" tabIndex={-1}>{children}</main>
         <footer className="site-foot">

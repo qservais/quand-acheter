@@ -1,0 +1,23 @@
+name: Rappels du mois
+# Le 1er de chaque mois à 8 h (heure belge d'hiver) : les rappels « Me le rappeler en … » échus partent par Brevo, puis sont effacés.
+# Lancement manuel : « apercu » coché = liste ce qui partirait, sans rien envoyer.
+on:
+  schedule: [{ cron: "0 7 1 * *" }]
+  workflow_dispatch:
+    inputs:
+      apercu: { description: "Aperçu seulement (rien n'est envoyé)", type: boolean, default: true }
+permissions: { contents: read }
+concurrency: { group: rappels, cancel-in-progress: false }
+jobs:
+  envoyer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults: { run: { working-directory: quand-acheter } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node scripts/rappels.mjs
+        env:
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          APERCU: ${{ inputs.apercu }}

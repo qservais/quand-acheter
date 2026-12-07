@@ -131,3 +131,14 @@ body:has(.fb) .rail{margin-bottom:0}
 .pv-h button{background:none;border:0;padding:0;font:inherit;font-size:13px;color:var(--muted);text-decoration:underline;text-underline-offset:3px;cursor:pointer}.pv-h button:hover{color:var(--ink)}
 .pv h3{padding:0 var(--g);margin:28px 0 12px;font-size:17px;font-weight:500}.pv-row{display:flex}.pv-row .product{flex:0 0 clamp(170px,18vw,250px)}.row.pv-row .product .shot{aspect-ratio:1}
 .pv-row .shot img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+/* Produits suivis : lien de l'en-tête avec compteur, et marque-page qui s'y envole depuis « Suivre ce prix ». */
+.site-head .sv{position:relative;justify-content:center;min-width:44px;background:none}.sv svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.sv b{position:absolute;top:3px;right:-4px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--red);color:#fff;font-size:11px;font-weight:600;line-height:18px;text-align:center;font-variant-numeric:tabular-nums}
+.vol{position:fixed;z-index:100;pointer-events:none}.vol svg{display:block;width:100%;height:100%;fill:var(--ink);stroke:var(--ink);stroke-width:1.8;stroke-linejoin:round;transform-origin:50% 50%}
+/* Rappel par e-mail, ouvert depuis « Me le rappeler en … ». */
+.rap{max-width:none;margin-top:12px;padding:22px 24px;border-radius:var(--r);background:var(--sand)}.rap .ask-f label{display:flex;align-items:center;gap:10px;margin-bottom:14px;font-size:16px;font-weight:500}
+.rap label svg{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}.rap .ask-f input{height:54px;background:var(--paper)}.rap .muted{margin:12px 0 0;font-size:14px}.rap .muted a{text-underline-offset:3px}.rap .ask-m{margin-top:0}.rap form+div .ask-m{margin-top:14px}
+.rap .ask-f .btn{min-height:54px}.rap .ask-m{padding:18px 22px;background:var(--paper)}.rap .ask-m b{font-size:17px}
+/* Téléphone : l'en-tête n'a plus de menus ; « Mes produits » devient une icône à droite (à gauche de la loupe sur une fiche). */
+.site-head .sv-m{display:none}
+@media (max-width:760px){.site-head .sv.sv-m{display:grid;position:absolute;top:4px;right:8px;place-items:center;width:48px;height:48px;min-width:0;border-radius:50%}body:has(.buybar) .site-head .sv.sv-m{right:56px}.sv-m svg{width:24px;height:24px}.sv-m b{top:5px;right:3px}}

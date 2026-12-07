@@ -1,0 +1,134 @@
+/* Habillage par univers : un décor de bandeau et des cartes propres à chaque famille de rayons.
+   Comme pour les jouets, le décor reste sur la droite (en bas sur téléphone) : le texte est toujours posé sur un fond uni. */
+.u-tete{position:relative;isolation:isolate;margin-bottom:48px;padding:8px var(--g) 40px;overflow:hidden}
+.u-tete::before{content:"";position:absolute;inset:0;z-index:-1;-webkit-mask-image:linear-gradient(90deg,#0000 52%,#000 76%);mask-image:linear-gradient(90deg,#0000 52%,#000 76%)}
+.u-tete h1{font-weight:800}
+.u-tete .lead{max-width:60ch;font-weight:500}
+.u-haut{margin-top:30px}
+.u-k{display:flex;flex-wrap:wrap;gap:14px;margin:0}
+.u-k div{position:relative;display:flex;flex-direction:column-reverse;gap:2px;min-width:132px;padding:14px 18px 16px;background:#fff}
+.u-k dt{font-size:14px;opacity:.8}.u-k dd{margin:0;font-size:30px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.rayon-w:is(.u-tech,.u-jv,.u-gros,.u-cuisine,.u-meubles,.u-soin,.u-brico,.u-animaux,.u-bebe,.u-mode,.u-sport) .product .shot{transition:transform .3s cubic-bezier(.3,1.4,.5,1),box-shadow .3s,border-radius .3s}
+/* Bandeaux sombres : l'en-tête du site passe en sombre lui aussi. */
+body:has(:is(.u-tech-tete,.u-jv-tete)) .site-head{color:#fff}body:has(:is(.u-tech-tete,.u-jv-tete)) .site-head .wm-1{stroke:#fff}
+body:has(:is(.u-tech-tete,.u-jv-tete)) .burger{background:#ffffff1f;color:#fff}
+body:has(.u-tech-tete) .site-head::before{background:#0b1324;box-shadow:none}body:has(.u-jv-tete) .site-head::before{background:#170a2b;box-shadow:none}
+:is(.u-tech-tete,.u-jv-tete) .lead{color:#ffffffc7}:is(.u-tech-tete,.u-jv-tete) .cat-s small{color:#ffffff99}:is(.u-tech-tete,.u-jv-tete) .cat-s a{color:#fff}
+
+/* High-tech : carte électronique. Pistes et pastilles sur la droite, repères en écrans, cartes qui s'allument au survol. */
+.u-tech-tete{color:#fff;background:#0b1324}
+.u-tech-tete::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' fill='none' stroke='%232dd4bf' stroke-opacity='.45' stroke-width='2'%3E%3Cpath d='M0 30h40l15 15h65M30 120V80l20-20h30M90 0v25l15 15M0 95h20l10-10'/%3E%3Ccircle cx='55' cy='45' r='4' fill='%230b1324'/%3E%3Ccircle cx='80' cy='60' r='4' fill='%230b1324'/%3E%3Ccircle cx='105' cy='40' r='4' fill='%230b1324'/%3E%3Ccircle cx='30' cy='85' r='4' fill='%230b1324'/%3E%3C/svg%3E") 0 0/120px 120px}
+.u-tech-tete::after{content:"";position:absolute;inset:auto 0 0;height:2px;background:linear-gradient(90deg,#0000,#2dd4bf 30%,#60a5fa 70%,#0000);box-shadow:0 0 18px 2px #2dd4bf80}
+.u-tech-tete .h-ic .ic{--ic2:#2dd4bf}.u-tech-tete .cat-s em{background:#2dd4bf;color:#0b1324}
+.u-tech-tete .u-k div{background:#111c33;border-radius:10px;box-shadow:inset 0 0 0 1px #2dd4bf4d}
+.u-tech-tete .u-k dd{color:#5eead4;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700}
+.u-tech .product .shot{border-radius:14px}
+@media (hover:hover){.u-tech .product:hover .shot{box-shadow:0 0 0 1.5px #2dd4bf,0 14px 34px -12px #2dd4bf99}}
+
+/* Jeux vidéo : salle d'arcade. Pixels de couleur sur la droite, repères en cadres pixelisés, cartes à bord net. */
+.u-jv-tete{color:#fff;background:#170a2b}
+.u-jv-tete::before{background:conic-gradient(from 90deg at 8px 8px,#0000 75%,#ff3ea566 0) 0 0/48px 48px,conic-gradient(from 90deg at 8px 8px,#0000 75%,#38e1ff59 0) 24px 24px/48px 48px,conic-gradient(from 90deg at 8px 8px,#0000 75%,#ffe14d4d 0) 24px 0/96px 96px}
+.u-jv-tete::after{content:"";position:absolute;inset:auto 0 0;height:8px;background:linear-gradient(90deg,#ff3ea5 0 25%,#ffe14d 0 50%,#38e1ff 0 75%,#7cff6b 0) 0 0/64px 100%}
+.u-jv-tete .h-ic .ic{--ic2:#ffe14d}.u-jv-tete .cat-s em{background:#ff3ea5;color:#fff}
+.u-jv-tete .u-k div{background:#2a1647;box-shadow:0 -4px 0 #ffffff26,0 4px 0 #00000059,-4px 0 0 #ffffff1a,4px 0 0 #00000040}
+.u-jv-tete .u-k dt{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.u-jv-tete .u-k dd{color:#ffe14d}.u-jv-tete .u-k div:nth-child(2) dd{color:#38e1ff}.u-jv-tete .u-k div:nth-child(3) dd{color:#ff3ea5}.u-jv-tete .u-k div:nth-child(4) dd{color:#7cff6b}
+.u-jv .product .shot{border-radius:0;box-shadow:0 0 0 3px #170a2b14}
+@media (hover:hover){.u-jv .product:hover .shot{transform:translate(-4px,-4px);box-shadow:0 0 0 3px #170a2b,4px 4px 0 3px #ff3ea5}}
+
+/* Gros électroménager : inox brossé, étiquette énergie sur la droite, repères en afficheurs colorés comme les classes énergie. */
+.u-gros-tete{color:#1d2529;background:linear-gradient(#f5f7f8,#e4e8eb)}
+.u-gros-tete::before{background:linear-gradient(90deg,#00a650 calc(100% - 10px),#0000 0) left 72% top 16%/8.0% 7% no-repeat,linear-gradient(90deg,#52b848 calc(100% - 10px),#0000 0) left 72% top 26%/10.2% 7% no-repeat,linear-gradient(90deg,#bfd730 calc(100% - 10px),#0000 0) left 72% top 36%/12.4% 7% no-repeat,linear-gradient(90deg,#fff200 calc(100% - 10px),#0000 0) left 72% top 46%/14.6% 7% no-repeat,linear-gradient(90deg,#fdb913 calc(100% - 10px),#0000 0) left 72% top 56%/16.8% 7% no-repeat,linear-gradient(90deg,#f37021 calc(100% - 10px),#0000 0) left 72% top 66%/19.0% 7% no-repeat,linear-gradient(90deg,#ed1c24 calc(100% - 10px),#0000 0) left 72% top 76%/21.2% 7% no-repeat,repeating-linear-gradient(0deg,#ffffff8c 0 1px,#0000 1px 3px),#cfd6db}
+.u-gros-tete .h-ic .ic{--ic2:#00a650}.u-gros-tete .cat-s em{background:#00a650;color:#fff}
+.u-gros-tete .u-k div{border-radius:6px;box-shadow:inset 0 0 0 1px #1d25291a,inset 6px 0 0 #00a650}
+.u-gros-tete .u-k div:nth-child(2){box-shadow:inset 0 0 0 1px #1d25291a,inset 6px 0 0 #52b848}.u-gros-tete .u-k div:nth-child(3){box-shadow:inset 0 0 0 1px #1d25291a,inset 6px 0 0 #bfd730}.u-gros-tete .u-k div:nth-child(4){box-shadow:inset 0 0 0 1px #1d25291a,inset 6px 0 0 #fdb913}
+.u-gros .product .shot{border-radius:8px;background:linear-gradient(160deg,#f7f9fa,#e6eaed);box-shadow:inset 0 0 0 1px #1d252914}
+@media (hover:hover){.u-gros .product:hover .shot{transform:translateY(-3px);box-shadow:inset 0 0 0 1px #1d252924,0 14px 24px -14px #1d252980}}
+
+/* Maison et cuisine : nappe vichy sur la droite, bord festonné ; repères en fiches recettes, cartes en assiettes. */
+.u-cuisine-tete{color:#33201a;background:#fffaf3}
+.u-cuisine-tete::before{background:repeating-linear-gradient(90deg,#d9443a40 0 18px,#0000 0 36px),repeating-linear-gradient(0deg,#d9443a40 0 18px,#0000 0 36px)}
+.u-cuisine-tete::after{content:"";position:absolute;inset:auto 0 0;height:12px;background:radial-gradient(circle at 12px 12px,#d9443a 0 7px,#0000 7.5px) 0 0/24px 12px}
+.u-cuisine-tete .h-ic .ic{--ic2:#d9443a}.u-cuisine-tete .cat-s em{background:#d9443a;color:#fff}
+.u-cuisine-tete .u-k div{padding-top:18px;border-radius:4px;background:repeating-linear-gradient(#fff 0 23px,#9cc3e633 23px 24px);box-shadow:0 1px 3px #33201a24,inset 0 4px 0 #d9443a}
+.u-cuisine .product .shot{border-radius:18px;background:#fff6ee}
+@media (hover:hover){.u-cuisine .product:hover .shot{transform:rotate(-1.2deg) translateY(-3px);box-shadow:0 0 0 2px #d9443a33}}
+
+/* Meubles : bois clair sur la droite, mètre ruban en bas ; repères en cotes, cartes posées au sol. */
+.u-meubles-tete{color:#2e2116;background:#f6eee3}
+.u-meubles-tete::before{background:repeating-linear-gradient(98deg,#a8703d29 0 2px,#0000 2px 11px),repeating-linear-gradient(94deg,#7d4f2526 0 1px,#0000 1px 29px),#e7d3b8}
+.u-meubles-tete::after{content:"";position:absolute;inset:auto 0 10px;height:18px;background:repeating-linear-gradient(90deg,#2e2116 0 1px,#0000 1px 10px) 0 0/100% 6px no-repeat,repeating-linear-gradient(90deg,#2e2116 0 2px,#0000 2px 50px) 0 0/100% 11px no-repeat,#f2c230}
+.u-meubles-tete .h-ic .ic{--ic2:#b36b2c}.u-meubles-tete .cat-s em{background:#2e2116;color:#fff}
+.u-meubles-tete .u-k div{padding-bottom:22px;border-radius:2px;background:#fffdf9}
+.u-meubles-tete .u-k div::after{content:"";position:absolute;left:18px;right:18px;bottom:10px;height:7px;border-inline:1.5px solid #b36b2c;background:linear-gradient(#b36b2c,#b36b2c) center/100% 1.5px no-repeat}
+.u-meubles .product .shot{border-radius:4px;background:#f6efe6}
+@media (hover:hover){.u-meubles .product:hover .shot{transform:translateY(-4px);box-shadow:0 18px 16px -16px #2e211680}}
+
+/* Soin et beauté : institut. Ondes douces sur la droite, titre en italique ; repères en galets, cartes en arche. */
+.u-soin-tete{color:#3d2430;background:#fbf0ef}
+.u-soin-tete::before{background:repeating-radial-gradient(circle at 88% 42%,#d98a9a3d 0 2px,#0000 2px 26px),#f6dcdc}
+.u-soin-tete h1{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:400}
+.u-soin-tete .h-ic .ic{--ic2:#c9657d}.u-soin-tete .cat-s em{background:#c9657d;color:#fff}
+.u-soin-tete .u-k div{border-radius:999px;padding-inline:26px;background:#fffc;box-shadow:0 8px 24px -12px #c9657d66}
+.u-soin-tete .u-k dd{font-weight:600}
+.u-soin .product .shot{border-radius:160px 160px 18px 18px;background:#fbefee}
+@media (hover:hover){.u-soin .product:hover .shot{transform:translateY(-3px);box-shadow:0 16px 30px -18px #c9657d99}}
+
+/* Bricolage et jardin : panneau perforé sur la droite, ruban de chantier en bas ; repères en plaques vissées. */
+.u-brico-tete{color:#24221c;background:#f7f1e4}
+.u-brico-tete::before{background:radial-gradient(circle,#5c3d1f80 0 3px,#0000 3.5px) 0 0/26px 26px,#d8b47f}
+.u-brico-tete::after{content:"";position:absolute;inset:auto 0 0;height:14px;background:repeating-linear-gradient(-45deg,#ffc400 0 14px,#24221c 0 28px)}
+.u-brico-tete .h-ic .ic{--ic2:#e8a400}.u-brico-tete .cat-s em{background:#ffc400;color:#24221c}
+.u-brico-tete .u-k div{border-radius:4px;background:linear-gradient(#fff,#f1f1ef);box-shadow:inset 0 0 0 1px #24221c26}
+.u-brico-tete .u-k div::before,.u-brico-tete .u-k div::after{content:"";position:absolute;top:8px;width:7px;height:7px;border-radius:50%;background:radial-gradient(circle,#24221c 0 1px,#0000 1.5px),#c9c9c4}
+.u-brico-tete .u-k div::before{left:8px}.u-brico-tete .u-k div::after{right:8px}
+.u-brico .product .shot{border-radius:6px;box-shadow:inset 0 0 0 2px #24221c14}
+@media (hover:hover){.u-brico .product:hover .shot{transform:translateY(-3px);box-shadow:inset 0 0 0 2px #ffc400}}
+
+/* Animaux : traces de pattes sur la droite ; repères en médailles de collier, cartes arrondies. */
+.u-animaux-tete{color:#173b34;background:#eaf6f2}
+.u-animaux-tete::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' fill='%232f8f7a' fill-opacity='.3'%3E%3Cg transform='rotate(-18 30 30)'%3E%3Cellipse cx='30' cy='36' rx='10' ry='8'/%3E%3Ccircle cx='19' cy='24' r='4'/%3E%3Ccircle cx='26' cy='18' r='4'/%3E%3Ccircle cx='35' cy='18' r='4'/%3E%3Ccircle cx='42' cy='24' r='4'/%3E%3C/g%3E%3Cg transform='rotate(14 66 70)'%3E%3Cellipse cx='66' cy='76' rx='8' ry='6.5'/%3E%3Ccircle cx='57' cy='66' r='3.2'/%3E%3Ccircle cx='63' cy='61' r='3.2'/%3E%3Ccircle cx='70' cy='61' r='3.2'/%3E%3Ccircle cx='76' cy='66' r='3.2'/%3E%3C/g%3E%3C/svg%3E") 0 0/90px 90px,#cdeae1}
+.u-animaux-tete .h-ic .ic{--ic2:#2f8f7a}.u-animaux-tete .cat-s em{background:#2f8f7a;color:#fff}
+.u-animaux-tete .u-k div{padding-top:24px;border-radius:22px;box-shadow:0 0 0 3px #2f8f7a33}
+.u-animaux-tete .u-k div::before{content:"";position:absolute;left:calc(50% - 6px);top:7px;width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 3px #2f8f7a59}
+.u-animaux-tete .u-k div:nth-child(2){background:#fff4d6}.u-animaux-tete .u-k div:nth-child(3){background:#ffe3dc}
+.u-animaux .product .shot{border-radius:26px;background:#eef7f4}
+@media (hover:hover){.u-animaux .product:hover .shot{transform:rotate(1.5deg) scale(1.02)}}
+
+/* Bébé : ciel pastel et nuages sur la droite ; repères en cubes cousus, cartes douces. */
+.u-bebe-tete{color:#233247;background:#f0f6fc}
+.u-bebe-tete::before{background:radial-gradient(18px 12px at 30px 34px,#fff 98%,#0000),radial-gradient(14px 10px at 50px 30px,#fff 98%,#0000),radial-gradient(16px 11px at 66px 36px,#fff 98%,#0000),radial-gradient(circle at 96px 80px,#ffd66b 0 3px,#0000 3.5px),radial-gradient(circle at 14px 96px,#ffb3c7 0 3px,#0000 3.5px),#d3e6f8;background-size:120px 120px}
+.u-bebe-tete .h-ic .ic{--ic2:#ff8fab}.u-bebe-tete .cat-s em{background:#ff8fab;color:#fff}
+.u-bebe-tete .u-k div{border-radius:14px;background:#ffe3ea;outline:2px dashed #fffc;outline-offset:-7px}
+.u-bebe-tete .u-k div:nth-child(2){background:#d9ecff}.u-bebe-tete .u-k div:nth-child(3){background:#dcf5e7}.u-bebe-tete .u-k div:nth-child(4){background:#fff1c2}
+.u-bebe .product .shot{border-radius:28px;background:#f3f7fc;outline:2px dashed #23324714;outline-offset:-8px}
+@media (hover:hover){.u-bebe .product:hover .shot{transform:translateY(-3px) scale(1.02)}}
+
+/* Mode et accessoires : boutique. Rayures d'auvent sur la droite, titre en capitales fines ; repères en étiquettes suspendues. */
+.u-mode-tete{color:#161412;background:#f7f2ea}
+.u-mode-tete::before{background:repeating-linear-gradient(90deg,#161412 0 26px,#f7f2ea 0 52px);opacity:.16}
+.u-mode-tete h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:.01em}
+.u-mode-tete .h-ic .ic{--ic2:#b08d57}.u-mode-tete .cat-s em{background:#161412;color:#fff}
+.u-mode-tete .u-k div{padding-left:34px;border-radius:4px 14px 14px 4px;box-shadow:0 0 0 1px #16141226}
+.u-mode-tete .u-k div::before{content:"";position:absolute;left:12px;top:calc(50% - 5px);width:10px;height:10px;border-radius:50%;box-shadow:inset 0 0 0 2px #b08d57}
+.u-mode-tete .u-k dd{font-family:Georgia,"Times New Roman",serif;font-weight:400}
+.u-mode .product .shot{border-radius:2px;background:#f5f1eb}
+@media (hover:hover){.u-mode .product:hover .shot{box-shadow:0 0 0 1px #161412,0 18px 30px -18px #16141299}}
+
+/* Sport et loisirs : piste d'athlétisme sur la droite ; repères en dossards épinglés. */
+.u-sport-tete{color:#2a1610;background:#fff5f0}
+.u-sport-tete::before{background:repeating-linear-gradient(0deg,#d9573b 0 40px,#fff 0 43px)}
+.u-sport-tete .h-ic .ic{--ic2:#d9573b}.u-sport-tete .cat-s em{background:#d9573b;color:#fff}
+.u-sport-tete .u-k div{border-radius:6px;box-shadow:0 1px 0 #2a161026,0 0 0 1px #2a16101a}
+.u-sport-tete .u-k div::before,.u-sport-tete .u-k div::after{content:"";position:absolute;top:7px;width:6px;height:6px;border-radius:50%;background:#c9c9c4;box-shadow:0 0 0 1px #2a161033}
+.u-sport-tete .u-k div::before{left:8px}.u-sport-tete .u-k div::after{right:8px}
+.u-sport-tete .u-k dd{color:#d9573b}
+.u-sport .product .shot{border-radius:12px;background:#fbf3ef}
+@media (hover:hover){.u-sport .product:hover .shot{transform:translateX(4px);box-shadow:-6px 0 0 #d9573b}}
+
+@media (max-width:760px){
+  .u-tete{margin-bottom:40px;padding-bottom:34px}
+  .u-tete::before{-webkit-mask-image:linear-gradient(to top,#000 0 150px,#0000 190px);mask-image:linear-gradient(to top,#000 0 150px,#0000 190px)}
+  .u-haut{margin-top:24px}.u-k{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.u-k div{min-width:0;padding:12px 14px 14px}.u-k dd{font-size:23px}.u-k dt{font-size:13px}
+  .u-k .u-l{grid-column:1/-1}.u-mode-tete .u-k div{padding-left:30px}
+}

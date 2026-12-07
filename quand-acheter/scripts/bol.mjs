@@ -38,9 +38,9 @@ async function main() {
         if (P.get(id)?.merchant === "bol" && P.get(id).category !== cat) { doublons++; continue; }
         gardes++; lus++;
         await garder({ id, name, brand: null, gtin: x.ean, image: x.image, url: x.url, price: x.prix, inStock: true }, "bol", cat);
-        // Nom néerlandais publié par bol, retenu une fois par fiche.
+        // Nom néerlandais publié par bol, retenu une fois par fiche (repris s'il se réduisait aux cotes).
         const c = chemin(x.urlNl), nn = x.titreNl && avecPlateforme(nomBol(x.titreNl), plateformes?.[bcat]);
-        if (c && nn && P.get(id)?.merchant === "bol" && !db.p[id]) { db.p[id] = [nn, c]; noms++; }
+        if (c && nn && P.get(id)?.merchant === "bol" && (!db.p[id] || (/^([^,]{0,14}, )?\d+(?:[.,]\d+)? x \d+/.test(db.p[id][0]) && db.p[id][0] !== nn))) { db.p[id] = [nn, c]; noms++; }
       }
       if (page >= b.pages) { complet = true; break; } await sleep(1500);
     }

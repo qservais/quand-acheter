@@ -1,3 +1,4 @@
+import Banniere from "@/components/Banniere";
 import { page as share } from "@/lib/share";
 import type { Metadata } from "next";
 import "../../chart.css";
@@ -126,6 +127,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     {old && <section className="pp-sec old" aria-labelledby="ancien"><h2 id="ancien">Et la génération précédente ?</h2>
       <div className="old-g">{[{ x: p, l: "Ce modèle" }, { x: old.p, l: "Modèle précédent" }].map(({ x, l }, i) => { const s0 = split(x.name, x.brand), bo = offers(x)[0]; return <a key={x.id} href={i ? `/produit/${x.slug}/` : undefined} className={i ? "" : "me"}><small>{l}</small>{x.image && <img src={x.image} srcSet={set(x.image)} sizes="160px" alt="" width={160} height={160} loading="lazy" />}<b>{s0.base}</b><span>{s0.specs.join(", ")}</span><strong>{bo.stock ? eur(bo.price) : "Indisponible"}</strong><dl><div><dt>Plus bas connu</dt><dd>{eur(Math.min(...x.history.map((h) => h.p)))}</dd></div><div><dt>Suivi depuis</dt><dd>{date(x.history[0].d)}</dd></div></dl></a>; })}</div>
       {(() => { const a = offers(p)[0], z = offers(old.p)[0]; if (!a.stock || !z.stock || !old.same) return null; const g = Math.round((a.price - z.price) * 100) / 100; return <p className="old-say">{g > 0 ? <>Le modèle précédent coûte <b>{eur(g)} de moins</b> ({Math.round((g / a.price) * 100)} %).</> : g < 0 ? <>Le modèle précédent coûte aujourd’hui <b>{eur(-g)} de plus</b> : le plus récent est le meilleur choix.</> : <>Les deux modèles sont au même prix : prenez le plus récent.</>}</p>; })()}</section>}
+    <Banniere emplacement="fiche" cat={p.category} />
     <div className="pp-two">
       <section aria-labelledby="fiche"><h2 id="fiche">Fiche produit</h2><table className="pp-facts"><tbody>{facts.map(([k, x]) => <tr key={k}><th scope="row">{k}</th><td>{k === "Catégorie" ? <a href={`/meilleur-moment-pour-acheter/${c.slug}/`}>{x}</a> : x}</td></tr>)}</tbody></table></section>
       <section className="pp-faq" aria-labelledby="faq"><h2 id="faq">Questions fréquentes</h2>{faq.map((f, i) => <details key={f.q} className="acc" open={i === 0}><summary>{f.q}</summary><p>{f.a}</p></details>)}</section>

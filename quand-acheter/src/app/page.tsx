@@ -5,6 +5,7 @@ import { Fragment } from "react";
 import ProductCard from "@/components/ProductCard";
 import { chefs, uniques } from "@/lib/variantes";
 import Hero from "@/components/Hero";
+import Banniere from "@/components/Banniere";
 import "./hero.css";
 import Search from "@/components/Search";
 import { live, inStock, navCategories, withVerdict, eur, MONTHS, byCategory, groups, partenaire, partenairesDabord } from "@/lib/data";
@@ -59,6 +60,7 @@ export default function Home() {
       <div className="panels">{tabs.map((t) => <div key={t.id} className="row" tabIndex={0} role="group" aria-label={t.name}>{t.items.map((p) => <ProductCard key={p.id} p={p} modele={"modele" in t} />)}</div>)}</div>
       <p className="all pad"><a className="btn" href="/baisses/">Les {deals.length} vraies baisses</a>{soon && <a className="btn ghost" href={soon.href}>{soon.name}</a>}</p>
     </section>
+    <Banniere emplacement="accueil" />
     {gapTop.length > 3 && <section><h2>Même produit, moins cher ailleurs</h2><Gaps list={gapTop} /><p className="all"><a className="btn" href="/moins-cher/">Les {gaps().length} écarts du jour</a></p></section>}
     <section className="cats" aria-labelledby="rayons"><h2 id="rayons">Toutes les catégories</h2>
       <nav className="bento" aria-label="Toutes les catégories">{covers.map(({ c, f, n, min }, i) => <a key={c.slug} className={wide.includes(i) ? "w" : undefined} href={`/meilleur-moment-pour-acheter/${c.slug}/`}>

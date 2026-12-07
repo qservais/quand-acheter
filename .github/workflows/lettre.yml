@@ -1,0 +1,24 @@
+name: Lettre du jeudi
+# Chaque jeudi à 6 h 30 (heure belge d'hiver) : les plus fortes baisses de la semaine, envoyées par Brevo
+# aux inscrits de chaque langue (config/lettre.mjs). Lancement manuel : « essai » = une adresse qui reçoit seule un test.
+on:
+  schedule: [{ cron: "30 5 * * 4" }]
+  workflow_dispatch:
+    inputs:
+      essai: { description: "Adresse de test (vide = envoi à tous les inscrits)", required: false, default: "" }
+permissions: { contents: read }
+concurrency: { group: lettre, cancel-in-progress: false }
+jobs:
+  envoyer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults: { run: { working-directory: quand-acheter } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Composer et envoyer
+        run: node scripts/lettre.mjs
+        env:
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          ESSAI: ${{ inputs.essai }}

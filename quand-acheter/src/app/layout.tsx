@@ -1,3 +1,4 @@
+import { LETTRE } from "../../config/lettre.mjs";
 import type { Metadata, Viewport } from "next";
 import { Hanken_Grotesk } from "next/font/google";
 import Logo, { Wordmark } from "@/components/Logo";
@@ -66,7 +67,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <footer className="site-foot">
           <div className="foot">
             <div><p className="foot-title">Acheter au bon moment</p><a className="btn" href="/produits/">Tous les produits</a></div>
-            <nav aria-label="Payer moins cher, pied de page"><p>Payer moins cher</p><a href="/baisses/">Baisses du jour</a><a href="/moins-cher/">Moins cher ailleurs</a><a href="/comparer/">Comparer deux modèles</a><a href="/meilleur/">Par budget</a><a href="/barometre/">Baromètre des prix</a><a href="/soldes/">Soldes</a><a href="/cyber-monday/">Cyber Monday</a><a href="/idees-cadeaux/">Idées cadeaux</a></nav>
+            <nav aria-label="Payer moins cher, pied de page"><p>Payer moins cher</p><a href="/baisses/">Baisses du jour</a><a href="/moins-cher/">Moins cher ailleurs</a><a href="/comparer/">Comparer deux modèles</a><a href="/meilleur/">Par budget</a>{LETTRE.fr.liste > 0 && <a href="/newsletter/">La lettre du jeudi</a>}<a href="/barometre/">Baromètre des prix</a><a href="/soldes/">Soldes</a><a href="/cyber-monday/">Cyber Monday</a><a href="/idees-cadeaux/">Idées cadeaux</a></nav>
             <nav aria-label="Guides, pied de page"><p>Acheter au bon moment</p><a href="/quand-acheter/">Quand acheter</a><a href="/calendrier/">Calendrier des achats</a>{FEATURED.slice(0, 4).map((g) => <a key={g.slug} href={`/guides/${g.slug}/`}>{g.short}</a>)}<a href="/guides/">Tous les guides</a></nav>
             <nav aria-label="Informations"><p>Le site</p><a href="/ajouter/">Faire suivre un produit</a><a href="/mes-produits/">Mes produits</a><a href="/contact/">Contact</a><a href="/robot/">Robot</a><a href="https://www.google.com/preferences/source?q=quandacheter.com" target="_blank" rel="noopener">Nous ajouter à vos sources Google</a>{OUVERT && <a data-langue="" href={`${AUTRE}/?langue=1`} hrefLang={LANGUE === "fr" ? "nl" : "fr"} lang={LANGUE === "fr" ? "nl" : "fr"}>Nederlands</a>}<a href="/confidentialite/">Confidentialité</a><a href="/mentions-legales/">Mentions légales</a></nav>
             <PiedRayons />

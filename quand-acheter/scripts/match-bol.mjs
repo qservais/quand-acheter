@@ -2,7 +2,7 @@
 import { same, toks, codes } from "./match.mjs";
 const NON = /(reconditionn|refurb|occasion|tweedehands|modele etranger|etranger|buitenlands|import|bundle|bundel|pack |kit de|ensemble|adapte|convient|geschikt|compatible|de rechange|housse|hoes|coque|etui|protecteur|protection d|sacs? a|\bsac\b|filtres? |strap-it|bracelet en silicone|bandje|support mural|\bsd\b)/;
 // Rayons du catalogue bol : on n'écarte que ce qui n'est pas neuf ou vient d'un autre marché ; les accessoires du rayon passent par son « exclut ».
-const USAGE = /(reconditionn|refurb|\boccasion\b|tweedehands|modele etranger|\betranger\b|buitenlands|\bimport)/;
+const USAGE = /(reconditionn|refurb|\boccasion\b|tweedehands|\bgebruikt\b|modele etranger|\betranger\b|buitenlands|amerikaans|\bimport)/;
 // Titre qui commence par un accessoire (« Housse pour iPad… », « Filtre pour hotte… ») : pas le produit du rayon,
 // sauf quand le rayon vend cet accessoire (« Sacs d'aspirateur » au rayon sacs-aspirateur).
 const ACCESSOIRE = /^\W*(housses?|coques?|etuis?|protections?|protege|films?|verres? trempes?|chargeurs?|cables?|supports?|sacs?|filtres?|pieces? de rechange|tetes? de rechange|brossettes?|bracelets?|sleeves?|classeurs?)\b/;

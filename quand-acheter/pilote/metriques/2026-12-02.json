@@ -1,0 +1,262 @@
+{
+ "jour": "2026-12-02",
+ "genere": "2026-12-07T20:51:23.943Z",
+ "visites": {
+  "total": 82,
+  "belgique": 19,
+  "parSite": {
+   "wanneerkopen.com": {
+    "total": 31,
+    "belgique": 4
+   },
+   "quandacheter.com": {
+    "total": 48,
+    "belgique": 15
+   },
+   "wanneerkopen.pages.dev": {
+    "total": 2,
+    "belgique": 0
+   },
+   "quand-acheter.pages.dev": {
+    "total": 1,
+    "belgique": 0
+   }
+  },
+  "parPays": {
+   "US": 19,
+   "BE": 19,
+   "IE": 17,
+   "FR": 10,
+   "DE": 6,
+   "NL": 2,
+   "KR": 2,
+   "GB": 2,
+   "HK": 1,
+   "CA": 1
+  },
+  "pagesBE": [
+   {
+    "site": "quandacheter.com",
+    "page": "/",
+    "visites": 6
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/apple-airpods-pro-3-969421/",
+    "visites": 5
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/dreame-x50-ultra-complete-white-959386/",
+    "visites": 2
+   },
+   {
+    "site": "wanneerkopen.com",
+    "page": "/beste-moment-om-te-kopen/wasmachines/",
+    "visites": 2
+   },
+   {
+    "site": "wanneerkopen.com",
+    "page": "/product/apple-iphone-17-256gb-zwart-968961/",
+    "visites": 1
+   },
+   {
+    "site": "wanneerkopen.com",
+    "page": "/gidsen/",
+    "visites": 1
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/meilleur-moment-pour-acheter/consoles/",
+    "visites": 1
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/lg-48-oled-evo-c54-4k-2025-963248/",
+    "visites": 1
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/lenovo-chromebook-plus-14m9610-azerty-970986/",
+    "visites": 0
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/apple-ipad-2025-11-pouces-128-go-wifi-argent-960489/",
+    "visites": 0
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/bissell-crosswave-reach-plus-pro-0288254/",
+    "visites": 0
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/quand-acheter/iphone/",
+    "visites": 0
+   },
+   {
+    "site": "wanneerkopen.com",
+    "page": "/product/lg-42-oled-evo-c54-4k-2025-963249/",
+    "visites": 0
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/meilleur-moment-pour-acheter/smartphones/",
+    "visites": 0
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/nintendo-switch-mario-kart-8-deluxe-987165/",
+    "visites": 0
+   }
+  ],
+  "sourcesBE": [
+   {
+    "source": "(direct)",
+    "visites": 12
+   },
+   {
+    "source": "www.google.com",
+    "visites": 3
+   },
+   {
+    "source": "quandacheter.com",
+    "visites": 2
+   },
+   {
+    "source": "wanneerkopen.com",
+    "visites": 2
+   }
+  ],
+  "appareilsBE": {
+   "desktop": 5,
+   "mobile": 14
+  }
+ },
+ "clics": {
+  "total": 0,
+  "payes": 0,
+  "parMarchand": {},
+  "parZone": {},
+  "parSite": {},
+  "pages": [],
+  "partPayee": null,
+  "tauxClicBE": 0
+ },
+ "awin": {
+  "rejoints": [
+   {
+    "id": 85165,
+    "nom": "Coolblue BE"
+   }
+  ],
+  "enAttente": [
+   {
+    "id": 8316,
+    "nom": "LaRedoute_BE_AW"
+   },
+   {
+    "id": 12648,
+    "nom": "FNAC BE"
+   },
+   {
+    "id": 12878,
+    "nom": "Zooplus BE"
+   },
+   {
+    "id": 16159,
+    "nom": "DreamLand BE"
+   },
+   {
+    "id": 21992,
+    "nom": "Startselect BE"
+   },
+   {
+    "id": 22912,
+    "nom": "Kenwood BE"
+   },
+   {
+    "id": 22917,
+    "nom": "Delonghi BE"
+   },
+   {
+    "id": 25207,
+    "nom": "Back Market BE"
+   },
+   {
+    "id": 25798,
+    "nom": "KitchenAid BE"
+   },
+   {
+    "id": 26721,
+    "nom": "AEG BE"
+   },
+   {
+    "id": 26722,
+    "nom": "AEG Shop BE"
+   },
+   {
+    "id": 31173,
+    "nom": "Electro Depot BE"
+   },
+   {
+    "id": 67540,
+    "nom": "Sony BE"
+   },
+   {
+    "id": 68696,
+    "nom": "Maxi Zoo BE"
+   },
+   {
+    "id": 86417,
+    "nom": "tink BE"
+   },
+   {
+    "id": 125388,
+    "nom": "Pro Breeze (BE)"
+   }
+  ],
+  "ventes7j": {
+   "total": 0,
+   "parStatut": {},
+   "parProgramme": {}
+  }
+ },
+ "couverture": {
+  "bol": {
+   "fiches": 2484,
+   "avecOffrePayante": 0
+  },
+  "coolblue": {
+   "fiches": 1659,
+   "avecOffrePayante": 0
+  },
+  "ikea": {
+   "fiches": 1630,
+   "avecOffrePayante": 0
+  },
+  "maxizoo": {
+   "fiches": 167,
+   "avecOffrePayante": 0
+  },
+  "steam": {
+   "fiches": 320,
+   "avecOffrePayante": 0
+  },
+  "vandenborre": {
+   "fiches": 5831,
+   "avecOffrePayante": 202
+  },
+  "zooplus": {
+   "fiches": 1271,
+   "avecOffrePayante": 0
+  },
+  "zooplusnl": {
+   "fiches": 1089,
+   "avecOffrePayante": 0
+  }
+ },
+ "manque": [],
+ "erreurs": []
+}

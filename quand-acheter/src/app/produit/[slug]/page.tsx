@@ -14,6 +14,8 @@ import { facing } from "@/lib/facings";
 import { duels } from "@/lib/versus";
 import { kind } from "@/lib/collections";
 import { brief, split } from "@/lib/title";
+import Galerie from "@/components/Galerie";
+import { photos } from "@/lib/photos";
 import { previous } from "@/lib/previous";
 import Share from "@/components/Share";
 import ProductCard from "@/components/ProductCard";
@@ -23,7 +25,7 @@ import Icon from "@/components/Icon";
 import Follow from "@/components/Follow";
 import Offres from "@/components/Offres";
 import LogoMarchand from "@/components/LogoMarchand";
-import { elsewhere, large, ldJson, set } from "@/lib/market";
+import { elsewhere, ldJson, set } from "@/lib/market";
 import { allProducts, product, category, withVerdict, buyUrl, merchant, eur, rond, byCategory, navCategories, stale, MONTHS, inStock } from "@/lib/data";
 
 export const dynamicParams = false;
@@ -61,6 +63,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const dm = (d: string) => new Date(d).toLocaleDateString("fr-BE", { day: "numeric", month: "short", timeZone: "UTC" });
   const at = (x: number) => p.history.findLast((h) => h.p === x && h.s) ?? p.history.findLast((h) => h.p === x)!, low = at(lo), high = at(hi);
   const list = offers(p), autres = elsewhere(p.name, p.gtin, p.category).filter((o) => !list.some((x) => x.name === o.name)), top = vitrine(list)[0], cheap = list[0], inS = list.filter((o) => o.stock), gapTo = inS.length > 1 ? Math.round((inS.at(-1)!.price - inS[0].price) * 100) / 100 : 0, old = previous(p);
+  const vues = photos(p);
   const kilo = AU_KILO.has(p.category), fc = facing(p.category);
   const parKg = (v: string, prix: number) => { const w = poids(v); return w ? `${eur(parKilo(prix, w))}/${unite(w)}` : ""; };
   const model = models().find((m) => m.list.some((x) => x.id === p.id)), gr = groupe(p), opts = choix(p), vers = gr ? [] : (model?.list ?? []).filter((x) => x.id !== p.id).slice(0, 24);
@@ -82,7 +85,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const facts = [["Marque", p.brand], ["Référence", ref], ["Catégorie", c.name], ["Disponibilité", latest.s && !stale(p) ? "En stock" : "Indisponible"], ["Dernier relevé", `${date(p.lastSeen)}${heure(p.seenAt)}`]].filter((f) => f[1]);
   const ld = [
     { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Accueil", item: `${SITE_URL}/` }, { "@type": "ListItem", position: 2, name: c.name, item: `${SITE_URL}/meilleur-moment-pour-acheter/${c.slug}/` }, { "@type": "ListItem", position: 3, name: p.name }] },
-    ...(stale(p) ? [] : [{ "@context": "https://schema.org", "@type": "Product", name: p.name, image: p.image ? large(p.image) : undefined, gtin13: p.gtin || undefined, mpn: mpn || undefined, category: c.name, url: `${SITE_URL}/produit/${p.slug}/`, description: `${p.name} : ${inS.length ? `${eur(inS[0].price)} chez ${inS[0].name}.` : "indisponible."}${inS[0]?.own ? ` ${sentence}` : ""} Plus bas prix connu : ${eur(lo)}.`,
+    ...(stale(p) ? [] : [{ "@context": "https://schema.org", "@type": "Product", name: p.name, image: vues.length ? vues : undefined, gtin13: p.gtin || undefined, mpn: mpn || undefined, category: c.name, url: `${SITE_URL}/produit/${p.slug}/`, description: `${p.name} : ${inS.length ? `${eur(inS[0].price)} chez ${inS[0].name}.` : "indisponible."}${inS[0]?.own ? ` ${sentence}` : ""} Plus bas prix connu : ${eur(lo)}.`,
       brand: p.brand ? { "@type": "Brand", name: p.brand } : undefined,
       // Les magasins qui l'ont en stock ; à défaut, le nôtre, indisponible.
       offers: ((l) => l.length > 1 ? { "@type": "AggregateOffer", lowPrice: inS[0].price, highPrice: inS.at(-1)!.price, offerCount: l.length, priceCurrency: "EUR", offers: l } : l[0])((inS.length ? inS : [top]).map((o) => ({ "@type": "Offer", price: o.price, priceCurrency: "EUR", itemCondition: "https://schema.org/NewCondition", url: o.own ? p.url : o.url, seller: { "@type": "Organization", name: o.name }, availability: `https://schema.org/${o.stock ? "InStock" : "OutOfStock"}` }))) }]),
@@ -92,7 +95,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(ld) }} />
     <nav className="pp-crumb" aria-label="Fil d’Ariane"><a href="/">Accueil</a><span aria-hidden="true">/</span><a href={`/meilleur-moment-pour-acheter/${c.slug}/`}>{c.name}</a></nav>
     <div className="pp">
-      <div className="pp-shot">{p.image ? <img src={large(p.image)} alt={p.name} width={560} height={560} fetchPriority="high" /> : <b className="noimg" aria-hidden="true">{p.brand ?? m.name}</b>}</div>
+      <div className="pp-shot">{p.image ? <Galerie list={vues} alt={p.name} /> : <b className="noimg" aria-hidden="true">{p.brand ?? m.name}</b>}</div>
       <div className="pp-info">
         {p.brand && <p className="pp-brand">{p.brand}</p>}
         <h1 className="pp-name"><Name name={p.name} brand={p.brand} /></h1>

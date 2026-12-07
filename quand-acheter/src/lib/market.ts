@@ -21,7 +21,6 @@ export const elsewhere = (name: string, gtin?: string | null, cat = "") => { if 
 ].filter((x) => !ZOO.has(cat) || x.aff); };
 // JSON-LD : « < » échappé, un nom de produit ne peut pas fermer la balise script.
 // Vanden Borre : vignette de 300 px dans les listes, grande image sur la fiche.
-export const large = (u: string) => u.replace("/WEB/images/products/300/", "/WEB/images/products/superzoom/");
 export const set = (u: string) => u.includes("/500x500/") ? `${u.replace("/500x500/", "/300x300/")} 300w, ${u} 500w` : undefined;
 export const crumbs = (...l: [string, string?][]) => ({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: ([["Accueil", "/"], ...l] as [string, string?][]).map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, ...(path ? { item: SITE_URL + path } : {}) })) });
 export const itemList = (name: string, l: [string, string][]) => ({ "@context": "https://schema.org", "@type": "ItemList", name, numberOfItems: l.length, itemListElement: l.map(([n, path], i) => ({ "@type": "ListItem", position: i + 1, name: n, url: SITE_URL + path })) });

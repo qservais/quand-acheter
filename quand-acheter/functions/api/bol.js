@@ -1,4 +1,5 @@
 // Prix bol en direct pour une fiche : /api/bol?fiche=<slug>. Muet (204) tant que BOL_CLIENT_ID et BOL_CLIENT_SECRET manquent.
+// Photos en grand : /api/bol?media=<ean>,… (voir medias).
 // Produits d'une catégorie bol d'un rayon : /api/bol?rayon=<rayon>&cat=<catégorie bol>&page=<n> (config/bol.mjs), lu par scripts/bol.mjs.
 // bol demande un prix toujours à jour : la réponse vit 5 minutes. Seule la correspondance produit (EAN) est gardée une semaine.
 import { sameBol, recherches } from "../../scripts/match-bol.mjs";
@@ -58,9 +59,25 @@ async function rayon(env, url, r) {
   });
   const b = rep(200, { page, pages: Math.min(fr.totalPages ?? 1, 10), l }, 21600); await c.put(k, b.clone()); return b;
 }
+// Photos en grand d'un produit : /api/bol?media=<ean>,<ean>… (10 au plus), lu par scripts/photos.mjs.
+// Pour chaque photo, dans l'ordre de bol, la plus grande taille jusqu'à 1 200 px ; 6 photos au plus. Gardé une semaine.
+async function medias(env, url, s) {
+  const l = [...new Set(s.split(","))].filter((e) => /^\d{13}$/.test(e)).slice(0, 10); if (!l.length) return rep(400, { erreur: "media" });
+  const c = caches.default, out = {};
+  for (const ean of l) {
+    const k = new Request(`${url.origin}/api/bol-media/${ean}`), hit = await c.match(k);
+    if (hit) { out[ean] = await hit.json(); continue; }
+    const m = await bol(env, `/products/${ean}/media`, url.origin);
+    const v = (m?.images ?? []).toSorted((a, b) => (a.order ?? 0) - (b.order ?? 0)).map((i) => (i.renditions ?? []).filter((r) => r.width <= 1200 && sur(r.url, /(^|\.)s-bol\.com$/)).sort((a, b) => b.width - a.width)[0]?.url).filter(Boolean).slice(0, 6);
+    out[ean] = v; await c.put(k, rep(200, v, 604800));
+  }
+  return rep(200, out, 86400);
+}
 export async function onRequestGet({ request, env }) {
   if (!env.BOL_CLIENT_ID || !env.BOL_CLIENT_SECRET) return rep(204);
   const url = new URL(request.url), r = url.searchParams.get("rayon");
+  const md = url.searchParams.get("media");
+  if (md !== null) { try { return await medias(env, url, md); } catch (e) { console.error("bol media", String(e)); return rep(503, { erreur: String(e).includes("limite") ? "limite" : "indisponible" }); } }
   if (r !== null) { try { return await rayon(env, url, r); } catch (e) { console.error("bol rayon", String(e)); return rep(503, { erreur: String(e).includes("limite") ? "limite" : "indisponible" }); } }
   const slug = url.searchParams.get("fiche") ?? "";
   if (!/^[a-z0-9-]{3,160}$/.test(slug)) return rep(400, { erreur: "fiche" });

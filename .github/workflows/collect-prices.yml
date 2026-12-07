@@ -79,6 +79,11 @@ jobs:
         continue-on-error: true
         timeout-minutes: 40
         run: node scripts/bolhist.mjs
+      - name: Photos en grand (bol, Vanden Borre)
+        if: ${{ !inputs.offres_seules && !inputs.repasse && steps.fait.outputs.oui != '1' }}
+        continue-on-error: true
+        timeout-minutes: 15
+        run: node scripts/photos.mjs
       - name: Second passage Coolblue
         if: ${{ inputs.repasse }}
         continue-on-error: true

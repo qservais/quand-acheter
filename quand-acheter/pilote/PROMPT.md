@@ -87,6 +87,7 @@ Pour chaque PR reçue (et chaque PR `proposition` que le propriétaire a accept�
 2. Commit sur `main` : `[CF-Pages-Skip] Journal du pilote <date>`, puis pousse (`git pull --rebase` avant si besoin).
 3. Poste dans le ticket « Journal du pilote » (étiquette `journal`) un commentaire de 10 lignes au plus, qui commence par `🤖 Pilote — <date>`. Le lundi, ajoute le bilan de la semaine.
 4. Si quelque chose casse ou attend le propriétaire : ticket `alerte` ou `à décider` (le workflow `pilote-alerte.yml` le prévient). Sinon, aucune mention.
+5. Notification sur téléphone (outil `PushNotification`) : **seulement** si tu as ouvert un ticket `alerte` ou `à décider` pendant ce passage, ou si un ticket `à décider` attend depuis plus de 3 jours. Un passage sans souci ne notifie personne.
 
 ## Si un outil manque
 

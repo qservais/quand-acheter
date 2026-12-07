@@ -9,10 +9,12 @@ Un agent Claude tourne chaque jour vers 9 h 30 (heure belge) dans le cloud. Il l
 | `PROMPT.md` | Ses consignes, étape par étape |
 | `JOURNAL.md` | Ce qu'il a fait, pourquoi, et l'effet attendu |
 | `metriques.mjs` | Relève visites, clics et programmes Awin (workflow `pilote-metriques.yml`, 6 h 20) |
+| `decisions.mjs`, `decisions.json` | Relais des choix faits sur la page pilote, et leur trace |
 | `metriques/` | Un fichier par jour. Les montants sont chiffrés (`.enc`) car le dépôt est public |
 
 Pour l'arrêter : désactiver la tâche sur https://claude.ai/code/routines.
 Pour lui parler : commenter le ticket « Journal du pilote », ou répondre dans un ticket `à décider`.
+Pour valider d'un clic : **https://quandacheter.com/pilote** (mot de passe : secret Cloudflare Pages `PILOTE_MOT_DE_PASSE`, choisi par le propriétaire). Les propositions, questions et alertes y sont listées ; les choix sont transmis à GitHub dans l'heure par `pilote-decisions.yml` et gardés dans `decisions.json`. Le dépôt est public : ce que vous écrivez là devient public aussi. Après 30 mots de passe faux dans la journée, la page se ferme jusqu'au lendemain.
 
 ## Les clés (créées par le propriétaire le 7 décembre 2026)
 

@@ -61,7 +61,7 @@ const decode = (t) => t.replace(/&nbsp;/g, " ").replace(/&amp;/g, "&");
 const estAxe = (n) => ts.isStringLiteral(n.literal) && (Object.hasOwn(TEXTES, n.literal.text));
 const IGNORES = new Set(["node_modules", ".next", "out", ".nl", "data", "nl", "extension"]);
 fs.rmSync(path.join(DEST, "src"), { recursive: true, force: true }); fs.rmSync(path.join(DEST, "config"), { recursive: true, force: true }); fs.rmSync(path.join(DEST, "functions"), { recursive: true, force: true }); fs.mkdirSync(DEST, { recursive: true });
-const LANGUE = /^(src\/|config\/(categories|families|icons|site|merchants|sellers)\.mjs$)/;
+const LANGUE = /^(src\/|config\/(categories|families|icons|site|merchants|sellers|bannieres)\.mjs$)/;
 const copier = (d) => { for (const e of fs.readdirSync(path.join(RACINE, d), { withFileTypes: true })) {
   const r = path.posix.join(d, e.name); if (!d && (IGNORES.has(e.name) || /\.(png|tsbuildinfo)$/.test(e.name) || !/^(src|config|public|functions|worker|scripts|package\.json|tsconfig\.json|next\.config\.ts|next-env\.d\.ts)$/.test(e.name))) continue;
   if (e.isDirectory()) { copier(r); continue; }

@@ -3,6 +3,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { noter, slugify } from "./collect.mjs";
 import { SEULS_NL } from "../config/langues.mjs";
+const COTES_SEULES = /^([^,]{0,14}, )?\d+(?:[.,]\d+)? x \d+/;
 export const DATA = path.join(path.resolve(path.dirname(new URL(import.meta.url).pathname), ".."), "data"), DIR = path.join(DATA, "products");
 export const UA = "QuandAcheterBot/1.0 (+https://quandacheter.com/robot; suivi d'historique de prix)", today = new Date().toISOString().slice(0, 10);
 export const sleep = (ms) => new Promise((r) => setTimeout(r, ms)), json = async (f, d) => { try { return JSON.parse(await fs.readFile(f, "utf8")); } catch { return d; } };
@@ -18,6 +19,8 @@ export async function ouvrir(marchands) {
     if (autre && autre !== x.id) return; // doublon chez le même marchand
     const rec = P.get(x.id); if (rec?.history.at(-1)?.d === today || (!rec && !neuve)) return;
     const out = rec ?? { id: x.id, slug: `${slugify(x.name)}-${x.id.split("-").slice(1).join("")}`, merchant, url: x.url, category, firstSeen: today, history: [] };
+    // Une fiche nommée d'après ses seules cotes (« 177 x 221 x 137 cm », ancien défaut de nomBol) reprend une adresse lisible dès qu'elle a un vrai nom.
+    if (rec && COTES_SEULES.test(rec.name) && !COTES_SEULES.test(x.name)) out.slug = `${slugify(x.name)}-${x.id.split("-").slice(1).join("")}`;
     Object.assign(out, { name: x.name, brand: x.brand, image: x.image, gtin: x.gtin, url: x.url, category });
     noter(out, x); await fs.writeFile(path.join(DIR, `${x.id}.json`), JSON.stringify(out)); P.set(x.id, out); if (x.gtin) table(merchant).set(x.gtin, x.id); n.suivis++; if (!rec) n.neufs++;
   }

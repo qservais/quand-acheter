@@ -24,7 +24,9 @@ const COTES = /\d+(?:[.,]\d+)? ?x ?\d+(?:[.,]\d+)?(?: ?x ?\d+(?:[.,]\d+)?)? ?cm\
 // Les vendeurs de bol empilent les mots-clés : « Desserte – Desserte de cuisine – Desserte de rangement – … – 134 x 46 x 92 cm – Zwart ».
 // On garde chaque morceau qui apporte surtout des mots nouveaux : le texte jusqu'à 75 caractères, puis les cotes.
 export function nomBol(titre) {
-  const l = String(titre ?? "").replace(/\s+/g, " ").trim().split(/\s+[–—|-]\s+|\s*,\s+/).map((x) => x.trim()).filter(Boolean), garde = [], vus = new Set();
+  const l = String(titre ?? "").replace(/\s+/g, " ").trim().split(/\s+[–—|-]\s+|\s*,\s+/).map((x) => x.trim()).filter(Boolean)
+    // « Piscine Intex Swim Center 177 x 221 x 137 cm » : le nom et les cotes forment deux morceaux, sinon seul « 177 x 221 x 137 cm » resterait.
+    .flatMap((s) => { const c = s.match(COTES)?.[0], r = c && s.replace(c, " ").replace(/\s+/g, " ").replace(/^[\s,:(-]+|[\s,:(-]+$/g, ""); return r && mots(r).length ? [r, c] : [s]; }), garde = [], vus = new Set();
   for (const s of l) {
     const m = mots(s), neufs = m.filter((x) => !vus.has(x)).length;
     // « Desserte » puis « Desserte de cuisine » : le second remplace le premier.

@@ -70,14 +70,21 @@ for (const liste of LISTES) {
     await lireCsv(liste, (l) => {
       if (!tete) { tete = l.map((x) => x.trim().toLowerCase()); return; }
       const v = (n) => (l[tete.indexOf(n)] ?? "").trim();
-      flux.push({ mid: v("advertiser id"), nom: v("advertiser name"), statut: v("membership status"), format: v("datafeed format"), fid: v("feed id"), region: v("primary region"), produits: Number(v("no of products")) || 0, url: v("url") });
+      flux.push({ mid: v("advertiser id"), nom: v("advertiser name"), titre: v("feed name"), langue: v("language").toLowerCase(), statut: v("membership status"), format: v("datafeed format"), fid: v("feed id"), region: v("primary region"), produits: Number(v("no of products")) || 0, url: v("url") });
     });
     if (tete?.includes("feed id")) break;
     console.log(`[flux awin] liste illisible (${(tete ?? []).slice(0, 4).join(", ")}…), essai suivant`);
   } catch (e) { console.log(`[flux awin] liste : ${e.message}, essai suivant`); }
 }
-if (process.argv.includes("--liste")) { for (const f of flux) console.log([f.mid, f.nom, f.region, f.format, f.statut, f.fid, f.produits].join(" | ")); process.exit(0); }
-const actifs = flux.filter((f) => /^(active|joined)$/i.test(f.statut) && f.fid && f.produits > 0);
+if (process.argv.includes("--liste")) { for (const f of flux) console.log([f.mid, f.nom, f.titre, f.langue, f.region, f.format, f.statut, f.fid, f.produits].join(" | ")); process.exit(0); }
+// Flux d'occasion écartés (Coolblue publie aussi « Refurbished » et « Deuxième chance ») : leur prix passerait pour le prix neuf.
+const OCCASION = /refurb|reconditionn|occasion|seconde? ?(main|chance)|deuxi[eè]me ?chance|tweede ?(kans|hands)|second ?(hand|chance)|outlet|used|gebruikt/i;
+// Sans le nom des flux, impossible de les trier : rien n'est écrit plutôt qu'un relevé qui mêlerait occasion et neuf.
+if (!process.argv.includes("--liste") && flux.length && flux.every((f) => !f.titre)) { console.log("[flux awin] colonne « Feed Name » absente de la liste : flux d'occasion impossibles à écarter, rien n'est écrit"); process.exit(1); }
+const ecartes = flux.filter((f) => OCCASION.test(f.titre));
+// Les flux en français d'abord : à prix égal, le lien gardé pour un produit est celui de la page en français.
+const actifs = flux.filter((f) => /^(active|joined)$/i.test(f.statut) && f.fid && f.produits > 0 && !OCCASION.test(f.titre)).sort((a, b) => Number(b.langue.startsWith("fr")) - Number(a.langue.startsWith("fr")));
+for (const f of ecartes) console.log(`[flux awin] écarté (occasion) : ${f.nom}, ${f.titre} (${f.fid})`);
 console.log(`[flux awin] ${flux.length} flux listés, ${actifs.length} chez des annonceurs qui nous ont acceptés`);
 
 // Lien de téléchargement d'un flux : celui de la liste ; sinon l'ancien modèle, avec nos colonnes.
@@ -127,5 +134,6 @@ for (const f of actifs) {
     console.log(`[flux awin] ${f.nom} (${f.fid}, ${f.format || "?"}) : ${lignes} produits, ${gardees} suivis`);
   } catch (e) { lus[f.fid] = null; console.log(`[flux awin] ${f.nom} (${f.fid}) : ${e.message}`); }
 }
-await fs.writeFile("awin-flux.json", JSON.stringify({ genere: new Date().toISOString(), flux: lus, p }));
+// v : 2 = flux d'occasion écartés ; le site ignore les relevés plus anciens (scripts/bol-flux-appliquer.mjs).
+await fs.writeFile("awin-flux.json", JSON.stringify({ v: 2, genere: new Date().toISOString(), flux: lus, p }));
 console.log(`[flux awin] ${Object.keys(p).length}/${eans.size} codes-barres suivis trouvés, ${Math.round((Date.now() - debut) / 1000)} s`);

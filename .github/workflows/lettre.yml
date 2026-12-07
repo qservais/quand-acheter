@@ -6,6 +6,8 @@ on:
   workflow_dispatch:
     inputs:
       essai: { description: "Adresse de test (vide = envoi à tous les inscrits)", required: false, default: "" }
+      preparer: { description: "Préparer Brevo (listes, e-mails de confirmation) au lieu d'envoyer", type: boolean, default: false }
+      expediteur: { description: "Adresse d'expédition vérifiée dans Brevo (pour preparer)", required: false, default: "" }
 permissions: { contents: read }
 concurrency: { group: lettre, cancel-in-progress: false }
 jobs:
@@ -17,7 +19,14 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
+      - name: Préparer Brevo
+        if: ${{ inputs.preparer }}
+        run: node scripts/brevo-preparer.mjs
+        env:
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          EXPEDITEUR: ${{ inputs.expediteur }}
       - name: Composer et envoyer
+        if: ${{ !inputs.preparer }}
         run: node scripts/lettre.mjs
         env:
           BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}

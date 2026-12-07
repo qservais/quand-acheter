@@ -20,6 +20,8 @@ fi
 (cd "$S/quand-acheter" && ARCHIVE_MINUTES="${ARCHIVE_MINUTES:-300}" node scripts/archives.mjs) || echo "[archives] arrêt anormal, prix trouvés conservés"
 rm -rf "$B" && mkdir -p "$B" && cp "$D/anciens.json" "$D/archives.json" "$B/"
 cd "$B" && git init -q -b donnees-archives
+# Branche sans le vercel.json de main : sans ce fichier, l'ancien projet Vercel relié au dépôt tenterait de la construire (et échouerait).
+echo '{ "git": { "deploymentEnabled": false } }' > vercel.json
 git add -A && git -c user.name="serveur-bol" -c user.email="serveur-bol@users.noreply.github.com" commit -qm "[CF-Pages-Skip] Anciens prix $(date -u +%FT%H:%MZ)"
 git push -q -f "$DEPOT" donnees-archives:donnees-archives
 echo "[archives] déposé $(date -u +%FT%H:%MZ)"

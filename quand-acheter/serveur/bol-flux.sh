@@ -15,6 +15,8 @@ if [ -f awin-flux.mjs ]; then node awin-flux.mjs || { AWIN=false; echo "[flux aw
 DISQUE=$(df --output=pcent / | tail -1 | tr -dc 0-9)
 REDEM=$([ -f /var/run/reboot-required ] && echo true || echo false)
 printf '{"genere":"%s","bol":%s,"awin":%s,"disque":%s,"redemarrage":%s}\n' "$(date -u +%FT%TZ)" "$BOL" "$AWIN" "$DISQUE" "$REDEM" > etat.json
+# Branche sans le vercel.json de main : sans ce fichier, l'ancien projet Vercel relié au dépôt tenterait de la construire (et échouerait).
+echo '{ "git": { "deploymentEnabled": false } }' > vercel.json
 git checkout -q --orphan neuf
 git add -A
 git -c user.name="serveur-bol" -c user.email="serveur-bol@users.noreply.github.com" commit -qm "[CF-Pages-Skip] Flux bol et Awin $(date -u +%FT%H:%MZ)"

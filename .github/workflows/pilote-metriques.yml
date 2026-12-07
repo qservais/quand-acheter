@@ -1,0 +1,51 @@
+name: Pilote — métriques du matin
+# Chaque matin, avant le passage du pilote : visites et clics de la veille dans quand-acheter/pilote/metriques/.
+# Les montants des commissions sont chiffrés (PILOTE_CLE) : le dépôt est public.
+# Vérifie aussi que le pilote a écrit dans son journal ces deux derniers jours.
+on:
+  schedule: [{ cron: "20 5 * * *" }]
+  workflow_dispatch:
+    inputs:
+      jour: { description: "Jour à relever (AAAA-MM-JJ), vide = hier", default: "" }
+permissions: { contents: write, issues: write }
+concurrency: { group: pilote-metriques, cancel-in-progress: false }
+jobs:
+  metriques:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults: { run: { working-directory: quand-acheter } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Relever
+        run: node pilote/metriques.mjs ${{ inputs.jour }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          AWIN_API_TOKEN: ${{ secrets.AWIN_API_TOKEN }}
+      - name: Chiffrer les montants
+        env: { PILOTE_CLE: "${{ secrets.PILOTE_CLE }}" }
+        run: |
+          for f in pilote/metriques/*.revenus.json; do
+            [ -f "$f" ] || continue
+            if [ -n "$PILOTE_CLE" ]; then openssl enc -aes-256-cbc -pbkdf2 -salt -pass env:PILOTE_CLE -in "$f" -out "${f%.json}.enc"; fi
+            rm -f "$f"
+          done
+      - name: Enregistrer
+        run: |
+          git config user.name "quandacheter-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add pilote/metriques
+          git diff --cached --quiet || git commit -m "[CF-Pages-Skip] Métriques du pilote"
+          for i in 1 2 3 4; do git pull --rebase --autostash && git push && exit 0; sleep 15; done; exit 1
+      - name: Le pilote est-il passé ?
+        env: { GH_TOKEN: "${{ github.token }}", R: "${{ github.repository }}" }
+        run: |
+          D=$(grep -m1 -oE '^## 20[0-9]{2}-[0-9]{2}-[0-9]{2}' pilote/JOURNAL.md | cut -c4-)
+          echo "Dernière entrée du journal : ${D:-aucune}"
+          if [ -n "$D" ] && [ "$D" \< "$(date -u -d '2 days ago' +%F)" ]; then
+            T="Le pilote ne passe plus (dernier journal : $D)"
+            gh issue list -R "$R" --label alerte --state open --search "in:title \"Le pilote ne passe plus\"" --json number --jq 'length' | grep -qv '^0$' && exit 0
+            gh issue create -R "$R" --label alerte --title "$T" --body "@qservais le journal du pilote n'a pas bougé depuis $D. Vérifier la tâche planifiée sur https://claude.ai/code/routines."
+          fi

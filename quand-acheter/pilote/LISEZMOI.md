@@ -14,7 +14,7 @@ Un agent Claude tourne chaque jour vers 9 h 30 (heure belge) dans le cloud. Il l
 
 Pour l'arrêter : désactiver la tâche sur https://claude.ai/code/routines.
 Pour lui parler : commenter le ticket « Journal du pilote », ou répondre dans un ticket `à décider`.
-Pour valider d'un clic : **https://quandacheter.com/pilote** (mot de passe : secret Cloudflare Pages `PILOTE_MOT_DE_PASSE`, choisi par le propriétaire). Les propositions, questions et alertes y sont listées ; les choix sont transmis à GitHub dans l'heure par `pilote-decisions.yml` et gardés dans `decisions.json`. Le dépôt est public : ce que vous écrivez là devient public aussi. Après 30 mots de passe faux dans la journée, la page se ferme jusqu'au lendemain.
+Pour valider d'un clic : **https://quandacheter.com/pilote** (mot de passe : secret Cloudflare Pages `PILOTE_MOT_DE_PASSE`, choisi par le propriétaire). Tableau de bord : aperçu, propositions, questions et alertes à valider, chiffres (clics en direct, visites), ventes (rapport bol à déposer, Awin) et journal ; les choix sont transmis à GitHub dans l'heure par `pilote-decisions.yml` et gardés dans `decisions.json`. Le dépôt est public : ce que vous écrivez là devient public aussi. Après 30 mots de passe faux dans la journée, la page se ferme jusqu'au lendemain.
 
 ## Les clés (créées par le propriétaire le 7 décembre 2026)
 

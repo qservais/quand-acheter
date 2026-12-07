@@ -31,6 +31,8 @@ Vérifier les noms de colonnes du flux : `sudo -u bolflux -i bash -c 'cd donnees
 
 ## Flux Awin
 
-La clé se trouve dans Awin, menu Outils > Create-a-Feed (« API key » en haut de la page). Elle se met dans `/home/bolflux/.env` sur la ligne `AWIN_FEED_KEY=''`, entre apostrophes.
+La clé des flux se trouve dans Awin, menu Outils > Create-a-Feed : c'est le texte après `apikey/` dans un lien de téléchargement, ou le long code dans l'adresse « Détails du téléchargement de flux » (`…/publisher/3171293/<clé>/1/feedList`). Ce n'est pas la clé de l'API éditeur. Elle se met dans `/home/bolflux/.env` sur la ligne `AWIN_FEED_KEY=''`, entre apostrophes.
 Un annonceur Awin n'est utilisé que s'il a son numéro dans `config/merchants.mjs` (champ `awin`, par exemple Coolblue `85165`).
+Le lecteur prend le lien de chaque flux dans la liste d'Awin : format Awin classique et nouveau format Google (« Enhanced ») sont lus tous les deux.
 Flux disponibles : `sudo -u bolflux -i bash -c 'cd donnees && set -a && . ~/.env && node awin-flux.mjs --liste'`.
+En-têtes du premier flux : même commande avec `--colonnes`.

@@ -1,83 +1,130 @@
 // Flux produits Awin : lu chaque nuit sur notre serveur OVH, juste après le flux bol (serveur/LISEZMOI.md).
 // Télécharge le flux de chaque annonceur Awin qui nous a acceptés, garde les codes-barres suivis par le site (eans.txt)
 // et écrit awin-flux.json : { genere, flux: {fid: {mid, nom, lignes, gardees} | null}, p: { ean: { mid: [prix, en stock 1|0, url du marchand] } } }.
-// Clé : AWIN_FEED_KEY (fichier .env du serveur ; Awin > Outils > Create-a-Feed), passée à curl par son entrée, jamais en argument.
+// Clé : AWIN_FEED_KEY (fichier .env du serveur ; Awin > Outils > Create-a-Feed, texte après apikey/ dans un lien de téléchargement),
+// passée à curl par son entrée, jamais en argument. Ce n'est pas la clé de l'API éditeur.
 // node awin-flux.mjs          → eans.txt → awin-flux.json (dossier courant)
-// node awin-flux.mjs --liste  → flux disponibles (annonceur, statut, nombre de produits)
+// node awin-flux.mjs --liste  → flux disponibles (annonceur, format, statut, nombre de produits)
+// node awin-flux.mjs --colonnes → en-têtes du premier flux actif
 import { spawn } from "node:child_process";
 import fs from "node:fs/promises";
 import zlib from "node:zlib";
-const CLE = process.env.AWIN_FEED_KEY;
+import { PassThrough } from "node:stream";
+const CLE = process.env.AWIN_FEED_KEY, EDITEUR = process.env.AWIN_PUBLISHER || "3171293";
 if (!CLE) { console.log("[flux awin] AWIN_FEED_KEY absente (fichier .env) : rien à lire."); process.exit(0); }
-const BASE = `https://productdata.awin.com/datafeed`;
-const COLONNES = "aw_product_id,merchant_id,merchant_name,product_name,merchant_deep_link,search_price,currency,in_stock,stock_status,ean,product_GTIN,upc,condition";
+// Liste des flux (help.awin.com, « Product Feed List Download ») ; l'ancienne adresse sert de secours.
+const LISTES = [`https://ui.awin.com/productdata-darwin-download/publisher/${EDITEUR}/${CLE}/1/feedList`, `https://productdata.awin.com/datafeed/list/apikey/${CLE}`];
+const COLONNES = "aw_product_id,merchant_id,merchant_name,product_name,merchant_deep_link,aw_deep_link,search_price,currency,in_stock,stock_status,ean,product_GTIN,upc,condition";
 const cle = (e) => String(e).replace(/\D/g, "").replace(/^0+/, "");
 
 // L'adresse contient la clé : curl la lit dans sa configuration, sur l'entrée standard.
 function curl(url) {
-  const c = spawn("curl", ["-sS", "--fail", "-L", "--retry", "3", "--connect-timeout", "30", "--max-time", "1800", "-K", "-"], { stdio: ["pipe", "pipe", "inherit"] });
+  const c = spawn("curl", ["-sS", "--fail", "-L", "--compressed", "--retry", "3", "--connect-timeout", "30", "--max-time", "1800", "-K", "-"], { stdio: ["pipe", "pipe", "inherit"] });
   c.stdin.end(`url = "${url.replace(/"/g, '\\"')}"\n`);
   return c;
 }
 const fin = (c) => new Promise((ok, ko) => c.on("close", (code) => code ? ko(new Error(`curl : code ${code}`)) : ok()));
 
-// Lecteur CSV en flux (séparateur virgule, champs entre guillemets, guillemets doublés).
+// Fichier compressé ou non : on regarde les deux premiers octets (1f 8b = gzip).
+function decompresser(entree) {
+  const sortie = new PassThrough(); let vu = false;
+  entree.once("data", (b) => {
+    vu = true; entree.pause();
+    const z = b[0] === 0x1f && b[1] === 0x8b ? zlib.createGunzip() : new PassThrough();
+    z.on("error", (e) => sortie.destroy(e)); z.pipe(sortie); z.write(b); entree.pipe(z); entree.resume();
+  });
+  entree.on("end", () => { if (!vu) sortie.end(); });
+  return sortie;
+}
+
+// Lecteur CSV en flux (séparateur deviné sur la première ligne, champs entre guillemets, guillemets doublés, BOM ignoré).
 function lecteur(surLigne) {
-  let champ = "", ligne = [], guil = false;
+  let sep = null, champ = "", ligne = [], guil = false, tete = "";
   const pousser = () => { ligne.push(champ); champ = ""; }, finir = () => { pousser(); surLigne(ligne); ligne = []; };
   const lire = (t) => {
+    if (sep === null) { tete += t; const n = tete.indexOf("\n"); if (n < 0) return; tete = tete.replace(/^\uFEFF/, ""); const l = tete.slice(0, tete.indexOf("\n")); sep = [",", "|", "\t", ";"].map((s) => [s, l.split(s).length]).sort((a, b) => b[1] - a[1])[0][0]; t = tete; tete = ""; }
     for (let i = 0; i < t.length; i++) {
       const ch = t[i];
       if (guil) { if (ch === '"') { if (t[i + 1] === '"') { champ += '"'; i++; } else guil = false; } else champ += ch; continue; }
       if (ch === '"' && champ === "") guil = true;
-      else if (ch === ",") pousser();
+      else if (ch === sep) pousser();
       else if (ch === "\n") finir();
       else if (ch !== "\r") champ += ch;
     }
   };
-  lire.fin = () => { if (champ || ligne.length) finir(); };
+  lire.fin = () => { if (tete) { const t = tete; tete = ""; sep ??= ","; lire(t); } if (champ || ligne.length) finir(); };
   return lire;
 }
-async function lireCsv(url, gz, surLigne) {
-  const c = curl(url), lire = lecteur(surLigne); let source = c.stdout;
-  if (gz) { const z = zlib.createGunzip(); c.stdout.pipe(z); source = z; }
+async function lireCsv(url, surLigne) {
+  const c = curl(url), lire = lecteur(surLigne), source = decompresser(c.stdout);
   source.setEncoding("utf8");
   source.on("data", (t) => { try { lire(t); } catch (e) { c.kill(); source.destroy(e); } });
   await Promise.all([fin(c), new Promise((ok, ko) => { source.on("end", () => { try { lire.fin(); ok(); } catch (e) { ko(e); } }); source.on("error", ko); })]);
 }
 
-// Liste des flux : une ligne par flux, avec l'annonceur et notre statut chez lui.
-const flux = []; let tete = null;
-await lireCsv(`${BASE}/list/apikey/${CLE}`, false, (l) => {
-  if (!tete) { tete = l.map((x) => x.trim().toLowerCase()); return; }
-  const v = (n) => l[tete.indexOf(n)] ?? "";
-  flux.push({ mid: v("advertiser id"), nom: v("advertiser name"), statut: v("membership status"), fid: v("feed id"), region: v("primary region"), produits: Number(v("no of products")) || 0 });
-});
-if (process.argv.includes("--liste")) { for (const f of flux) console.log([f.mid, f.nom, f.region, f.statut, f.fid, f.produits].join(" | ")); process.exit(0); }
-const actifs = flux.filter((f) => /^active$/i.test(f.statut) && f.fid && f.produits > 0);
+// Liste des flux : une ligne par flux, avec l'annonceur, son format (Awin « Legacy » ou Google « Enhanced ») et notre statut chez lui.
+let flux = [];
+for (const liste of LISTES) {
+  let tete = null; flux = [];
+  try {
+    await lireCsv(liste, (l) => {
+      if (!tete) { tete = l.map((x) => x.trim().toLowerCase()); return; }
+      const v = (n) => (l[tete.indexOf(n)] ?? "").trim();
+      flux.push({ mid: v("advertiser id"), nom: v("advertiser name"), statut: v("membership status"), format: v("datafeed format"), fid: v("feed id"), region: v("primary region"), produits: Number(v("no of products")) || 0, url: v("url") });
+    });
+    if (tete?.includes("feed id")) break;
+    console.log(`[flux awin] liste illisible (${(tete ?? []).slice(0, 4).join(", ")}…), essai suivant`);
+  } catch (e) { console.log(`[flux awin] liste : ${e.message}, essai suivant`); }
+}
+if (process.argv.includes("--liste")) { for (const f of flux) console.log([f.mid, f.nom, f.region, f.format, f.statut, f.fid, f.produits].join(" | ")); process.exit(0); }
+const actifs = flux.filter((f) => /^(active|joined)$/i.test(f.statut) && f.fid && f.produits > 0);
 console.log(`[flux awin] ${flux.length} flux listés, ${actifs.length} chez des annonceurs qui nous ont acceptés`);
+
+// Lien de téléchargement d'un flux : celui de la liste ; sinon l'ancien modèle, avec nos colonnes.
+const lien = (f) => f.url || `https://productdata.awin.com/datafeed/download/apikey/${CLE}/language/any/fid/${f.fid}/columns/${COLONNES}/format/csv/delimiter/%2C/compression/gzip/adultcontent/1/`;
+// Noms de colonnes des deux formats : Awin (ean, search_price, merchant_deep_link…) et Google (gtin, price « 12.95 EUR », link, availability).
+const NOMS = {
+  codes: ["ean", "product_gtin", "gtin", "upc", "isbn", "mpn_ean", "g:gtin"],
+  prix: ["search_price", "sale_price", "price", "g:sale_price", "g:price"],
+  devise: ["currency"], stock: ["in_stock", "stock_status", "availability", "g:availability"], etat: ["condition", "g:condition"],
+  lien: ["merchant_deep_link", "link", "g:link", "aw_deep_link"], mid: ["merchant_id", "advertiser_id"],
+};
+const montant = (t) => { const m = String(t).replace(/\s/g, "").match(/(\d+(?:[.,]\d{3})*(?:[.,]\d{1,2})?)/); return m ? Number(m[1].replace(/[.,](?=\d{3}(\D|$))/g, "").replace(",", ".")) : NaN; };
+
+if (process.argv.includes("--colonnes")) {
+  const f = actifs[0]; if (!f) { console.log("[flux awin] aucun flux actif"); process.exit(0); }
+  let fait = false;
+  await lireCsv(lien(f), (l) => { if (fait) return; fait = true; console.log(`${f.nom} (${f.fid}, ${f.format || "?"}) :\n${l.join("\n")}`); }).catch(() => {});
+  process.exit(0);
+}
 
 const eans = new Map((await fs.readFile("eans.txt", "utf8")).split("\n").map((x) => x.trim()).filter(Boolean).map((x) => [cle(x), x]));
 const p = {}, lus = {}, debut = Date.now();
 for (const f of actifs) {
   let col = null, lignes = 0, gardees = 0;
-  const url = `${BASE}/download/apikey/${CLE}/language/any/fid/${f.fid}/columns/${COLONNES}/format/csv/delimiter/%2C/compression/gzip/adultcontent/1/`;
   try {
-    await lireCsv(url, true, (l) => {
-      if (!col) { const h = l.map((x) => x.trim().toLowerCase()); col = Object.fromEntries(COLONNES.split(",").map((n) => [n, h.indexOf(n.toLowerCase())])); return; }
+    await lireCsv(lien(f), (l) => {
+      if (!col) {
+        const h = l.map((x) => x.trim().toLowerCase()), un = (n) => n.map((x) => h.indexOf(x)).filter((i) => i >= 0);
+        col = Object.fromEntries(Object.entries(NOMS).map(([k, n]) => [k, un(n)]));
+        if (!col.codes.length || !col.prix.length) throw new Error(`colonnes code-barres ou prix introuvables parmi ${h.join(", ")}`);
+        return;
+      }
       lignes++;
-      const v = (n) => (col[n] >= 0 ? l[col[n]] ?? "" : "").trim();
-      if (v("currency") && v("currency") !== "EUR") return;
-      if (/used|second|refurb|occasion|reconditionn/i.test(v("condition"))) return;
-      const code = [v("ean"), v("product_GTIN"), v("upc")].map(cle).find((e) => eans.has(e)); if (!code) return;
-      const prix = Number(v("search_price").replace(",", ".")); if (!(prix > 0)) return;
-      const stock = /^(1|yes|true|y|in ?stock)$/i.test(v("in_stock")) || /in ?stock|available|disponible|leverbaar/i.test(v("stock_status")) ? 1 : 0;
-      const g = eans.get(code), mid = v("merchant_id") || f.mid, ancien = p[g]?.[mid];
+      const v = (k) => col[k].map((i) => (l[i] ?? "").trim()).filter(Boolean);
+      const code = v("codes").map(cle).find((e) => eans.has(e)); if (!code) return;
+      const devise = v("devise")[0] || (v("prix").join(" ").match(/\b[A-Z]{3}\b/) ?? [])[0];
+      if (devise && devise !== "EUR") return;
+      if (/used|second|refurb|occasion|reconditionn/i.test(v("etat")[0] ?? "")) return;
+      const prix = Math.min(...v("prix").map(montant).filter((x) => x > 0)); if (!(prix > 0 && prix < Infinity)) return;
+      const st = v("stock").join(" ");
+      const stock = /^(1|yes|true|y)$|in ?stock|available|disponible|leverbaar|op voorraad/i.test(st) && !/out ?of ?stock|unavailable|niet/i.test(st) ? 1 : 0;
+      const g = eans.get(code), mid = v("mid")[0] || f.mid, ancien = p[g]?.[mid];
       // Plusieurs lignes pour le même code-barres : en stock d'abord, puis la moins chère.
-      if (!ancien || (stock > ancien[1]) || (stock === ancien[1] && prix < ancien[0])) { (p[g] ||= {})[mid] = [prix, stock, v("merchant_deep_link")]; if (!ancien) gardees++; }
+      if (!ancien || (stock > ancien[1]) || (stock === ancien[1] && prix < ancien[0])) { (p[g] ||= {})[mid] = [prix, stock, v("lien")[0] ?? ""]; if (!ancien) gardees++; }
     });
     lus[f.fid] = { mid: f.mid, nom: f.nom, lignes, gardees };
-    console.log(`[flux awin] ${f.nom} (${f.fid}) : ${lignes} produits, ${gardees} suivis`);
+    console.log(`[flux awin] ${f.nom} (${f.fid}, ${f.format || "?"}) : ${lignes} produits, ${gardees} suivis`);
   } catch (e) { lus[f.fid] = null; console.log(`[flux awin] ${f.nom} (${f.fid}) : ${e.message}`); }
 }
 await fs.writeFile("awin-flux.json", JSON.stringify({ genere: new Date().toISOString(), flux: lus, p }));

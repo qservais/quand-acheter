@@ -29,6 +29,7 @@ import Follow from "@/components/Follow";
 import Offres from "@/components/Offres";
 import LogoMarchand from "@/components/LogoMarchand";
 import { elsewhere, ldJson, set } from "@/lib/market";
+import { promo } from "@/lib/soldes";
 import { allProducts, product, category, withVerdict, buyUrl, merchant, eur, rond, byCategory, navCategories, stale, MONTHS, inStock } from "@/lib/data";
 
 export const dynamicParams = false;
@@ -42,12 +43,17 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const v = withVerdict(p).v, b = offers(p)[0], n = offers(p).filter((o) => o.stock).length;
   // « [produit] moins cher » : la recherche la plus fréquente sur un modèle précis. Le magasin s'il tient dans le titre.
   const nom = twins().get(brief(p.name, 44))! > 1 ? brief(p.name, 64) : brief(p.name, 44), chez = `${nom} moins cher : ${rond(b.price)} chez ${b.name}`;
-  const title = b.stock ? (chez.length <= 70 ? chez : `${nom} moins cher : ${rond(b.price)}`) : `${nom} : historique des prix`;
+  // Vraie promo (plus bas des 30 jours précédents battu d'au moins 5 %) : « en promo », ou « en soldes » pendant les soldes légales.
+  const pr = promo(p), x = pr ? Math.round(pr.off * 100) : 0, mag = merchant(p.merchant).name;
+  const enPromo = !pr ? null : pr.mot === "soldes" ? [`${nom} en soldes : −${x} %, ${rond(pr.prix)} chez ${mag}`, `${nom} en soldes : −${x} %, ${rond(pr.prix)}`] : [`${nom} en promo : −${x} %, ${rond(pr.prix)} chez ${mag}`, `${nom} en promo : −${x} %, ${rond(pr.prix)}`];
+  const title = enPromo ? (enPromo[0].length <= 70 ? enPromo[0] : enPromo[1]) : b.stock ? (chez.length <= 70 ? chez : `${nom} moins cher : ${rond(b.price)}`) : `${nom} : historique des prix`;
+  // La référence de la remise, en tête de la description.
+  const ref = !pr ? "" : pr.mot === "soldes" ? `En soldes chez ${mag} : ${rond(pr.prix)}, soit −${x} % par rapport au plus bas des 30 jours précédents (${rond(pr.bas)}). ` : `En promo chez ${mag} : ${rond(pr.prix)}, soit −${x} % par rapport au plus bas des 30 jours précédents (${rond(pr.bas)}). `;
   // « Acheter maintenant ou attendre ? » : la question que posent les recherches, et notre verdict.
   const conseil = !b.stock || v.tone === "none" ? "" : `Acheter maintenant ou attendre ? ${v.tone === "good" ? "Bon moment pour acheter." : v.tone === "wait" ? "Mieux vaut attendre une baisse." : "Prix correct pour le moment."}`;
   return { ...share({
     title,
-    description: b.stock ? `Où acheter ${brief(p.name, 44)} le moins cher ? ${rond(b.price)} chez ${b.name}${n > 1 ? `, le moins cher des ${n} magasins en stock` : ""}. ${conseil ? conseil + " " : ""}Plus bas relevé : ${rond(Math.min(v.minAll, b.price))}. Historique des prix.`
+    description: b.stock ? ref + `Où acheter ${brief(p.name, 44)} le moins cher ? ${rond(b.price)} chez ${b.name}${n > 1 ? `, le moins cher des ${n} magasins en stock` : ""}. ${conseil ? conseil + " " : ""}Plus bas relevé : ${rond(Math.min(v.minAll, b.price))}. Historique des prix.`
       : `${brief(p.name, 44)} : indisponible. Plus bas relevé : ${rond(v.minAll)}. Historique des prix et bons mois pour acheter.`,
     path: `/produit/${p.slug}/`, img: illustre(p) ? `produit-${p.slug}` : `rayon-${p.category}` }),
     title: { absolute: title },
@@ -57,7 +63,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const p0 = product((await params).slug); if (!p0) notFound();
-  const p = withVerdict(p0), v = p.v, c = category(p.category)!, m = merchant(p.merchant);
+  const p = withVerdict(p0), v = p.v, c = category(p.category)!, m = merchant(p.merchant), pr = promo(p0);
   const own = p.history.filter((h) => !h.a), month = new Date().getMonth() + 1, latest = own.at(-1) ?? p.history.at(-1)!;
   const all = p.history.map((h) => h.p), lo = Math.min(...all), hi = Math.max(...all), first = p.history[0];
   const date = (d: string) => new Date(d).toLocaleDateString("fr-BE", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
@@ -115,6 +121,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         <section aria-labelledby="ou"><h2 id="ou">Où l’acheter moins cher</h2>
           <p className="po-aff">Certains liens nous rapportent une commission.</p>
           {inS.length > 1 && <p className="po-best">Le moins cher en stock aujourd’hui : <b>{inS[0].name}</b>, à {eur(inS[0].price)}.</p>}
+          {pr && (pr.mot === "soldes" ? <p className="po-best">Soldes vérifiés chez <b>{m.name}</b> : −{Math.round(pr.off * 100)} % par rapport au plus bas des 30 jours précédents ({eur(pr.bas)}).</p> : <p className="po-best">Promo vérifiée chez <b>{m.name}</b> : −{Math.round(pr.off * 100)} % par rapport au plus bas des 30 jours précédents ({eur(pr.bas)}).</p>)}
           <Offres slug={p.slug} bol={autres.find((o) => o.name === "Bol")?.url} list={list.map((o) => ({ id: o.id, name: o.name, url: o.url, rel: `${o.aff ? "sponsored " : ""}nofollow noopener`, info: `${o.stock ? "En stock" : o.store ? "Stock selon le magasin" : "Indisponible"}, ${dm(o.date)}${heure(o.at)}`, price: o.price, label: stale(p) && o.own ? "n. c." : eur(o.price), stock: o.stock, store: o.store, aff: o.aff }))} />
           <Follow slug={p.slug} price={cheap.stock ? cheap.price : v.current} />
           {v.tone !== "good" && (fam || navCategories.some((x) => x.slug === c.slug)) && <Remind id={fam ? fam.slug : `rayon-${c.slug}`} months={fam ? fam.months : c.bestMonths} />}

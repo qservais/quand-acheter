@@ -1,4 +1,5 @@
-import { inStock, live, navCategories, withVerdict, type Category, type Product } from "./data";
+import { inStock, live, navCategories, stale, withVerdict, type Category, type Product } from "./data";
+import { attente, sales } from "./events";
 import { uniques } from "./variantes";
 // Soldes par rayon : la règle belge des annonces de réduction compare le prix du jour au plus bas prix des 30 jours précédents.
 const jours = (p: Product) => new Set(p.history.map((h) => h.d)).size;
@@ -20,3 +21,23 @@ export function soldesRayon(slug: string) {
   const l = uniques(suivis(slug).map(remise).filter((x): x is Remise => !!x).sort((a, b) => b.off - a.off || a.prix - b.prix).map((x) => ({ ...x, id: x.p.id })));
   return { baisses: l.filter((x) => x.off >= 0.01), reperes: [...l].sort((a, b) => b.p.history.length - a.p.history.length || a.prix - b.prix).slice(0, 8) };
 }
+// Vraie promo : en stock, suivi chaque jour sur tout le mois écoulé, au moins 5 % sous le plus bas des 30 jours précédents.
+// Plus strict que suivis() : sans 30 jours de nos propres relevés, on ne connaît pas ce plus bas et on ne dit rien.
+// Une hausse puis une baisse (fakePromo, sur 90 jours) n'est pas annoncée comme promo, même sous le plus bas des 30 jours.
+const iso = (d: Date) => d.toISOString().slice(0, 10), autour = (now: Date) => [...sales(now.getUTCFullYear() - 1), ...sales(now.getUTCFullYear()), ...sales(now.getUTCFullYear() + 1)];
+// Période légale des soldes en cours : le mot « soldes » ; sinon « promo ».
+export const enSoldes = (now = new Date()) => autour(now).some((s) => iso(now) >= s.from && iso(now) <= s.to);
+// Période d'attente (art. VI.29 CDE) : elle vise vêtements, chaussures et maroquinerie. Par prudence, aucun de ces mots sur les valises pendant ce mois-là.
+const ATTENTE = new Set(["valises"]);
+export const enAttente = (now = new Date()) => autour(now).some((s) => { const a = attente(s); return iso(now) >= a.from && iso(now) <= a.to; });
+export type Promo = Remise & { mot: "soldes" | "promo" };
+export function promo(p: Product, now = new Date()): Promo | null {
+  if (stale(p) || !inStock(p) || withVerdict(p).v.fakePromo) return null;
+  const cur = p.history.at(-1)!, lim = new Date(Date.parse(cur.d) - 30 * 864e5).toISOString().slice(0, 10), own = p.history.filter((h) => !h.a);
+  if (!own.length || own[0].d > lim || new Set(own.filter((h) => h.d >= lim && h.d < cur.d).map((h) => h.d)).size < 14) return null;
+  const r = remise(p); if (!r || r.off < 0.05) return null;
+  if (enSoldes(now)) return { ...r, mot: "soldes" };
+  return enAttente(now) && ATTENTE.has(p.category) ? null : { ...r, mot: "promo" };
+}
+// Toutes les vraies promos d'une liste, la plus forte d'abord.
+export const promos = (l: Product[], now = new Date()) => l.map((p) => promo(p, now)).filter((x): x is Promo => !!x).sort((a, b) => b.off - a.off || a.prix - b.prix);

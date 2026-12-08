@@ -4,18 +4,23 @@ import Name from "@/components/Name";
 import ProductCard from "@/components/ProductCard";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { category, eur, meta } from "@/lib/data";
+import { category, eur, meta, rond } from "@/lib/data";
 import { nextSales } from "@/lib/events";
 import { crumbs, date, ldJson } from "@/lib/market";
 import { page as share } from "@/lib/share";
-import { rayonsSoldes, soldesRayon } from "@/lib/soldes";
+import { enSoldes, promos, rayonsSoldes, soldesRayon, suivis } from "@/lib/soldes";
+import { brief } from "@/lib/title";
 // Vraies remises des soldes, rayon par rayon : prix du jour contre plus bas relevé des 30 jours précédents.
 const s = nextSales(), year = s.from.slice(0, 4);
 export const dynamicParams = false;
 export function generateStaticParams() { return rayonsSoldes().map((c) => ({ rayon: c.slug })); }
 export async function generateMetadata({ params }: { params: Promise<{ rayon: string }> }): Promise<Metadata> {
   const c = category((await params).rayon); if (!c) return {};
-  return share({ title: `${c.name} : vraies remises des ${s.name.toLowerCase()} ${year}`, description: `${c.name} en Belgique : le prix du jour comparé au plus bas relevé des 30 jours précédents, comme le veut la règle belge des réductions. Soldes du ${date(s.from)} au ${date(s.to)}.`, path: `/soldes/${c.slug}/`, img: "soldes" });
+  // Pendant les soldes, le titre des soldes. Hors soldes, « Promo <rayon> » seulement si un produit est en vraie promo (au moins 5 % sous son plus bas des 30 jours précédents).
+  const pr = promos(suivis(c.slug))[0], bas = c.name[0].toLowerCase() + c.name.slice(1);
+  const title = enSoldes() ? `${c.name} : vraies remises des ${s.name.toLowerCase()} ${year}` : pr ? [`Promo ${bas} : vraies remises du jour en Belgique`, `Promo ${bas} : vraies remises du jour`].find((t) => t.length <= 70) ?? `Promo ${bas}` : `${c.name} : prix à viser avant les ${s.name.toLowerCase()} ${year}`;
+  const ref = enSoldes() || !pr ? "" : `En promo aujourd’hui : ${brief(pr.p.name, 44)}, −${Math.round(pr.off * 100)} % par rapport au plus bas des 30 jours précédents (${rond(pr.bas)}). `;
+  return share({ title, description: ref + `${c.name} en Belgique : le prix du jour comparé au plus bas relevé des 30 jours précédents, comme le veut la règle belge des réductions. Soldes du ${date(s.from)} au ${date(s.to)}.`, path: `/soldes/${c.slug}/`, img: "soldes" });
 }
 export default async function Page({ params }: { params: Promise<{ rayon: string }> }) {
   const c = category((await params).rayon); if (!c || !rayonsSoldes().some((x) => x.slug === c.slug)) notFound();

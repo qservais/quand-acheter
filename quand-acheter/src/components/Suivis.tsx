@@ -1,10 +1,34 @@
 "use client";
 import { useEffect, useState } from "react";
 import { ecouter, lire } from "@/lib/suivi";
+import { nouvelles, prix } from "@/lib/prix";
+import { noterVisite } from "@/lib/vus";
+import { ecouterInstallation } from "@/lib/installer";
+// « (2) » devant le titre de l'onglet et pastille sur l'icône de l'application installée, comme une messagerie.
+// Les deux pastilles de l'en-tête (ordinateur, téléphone) appellent ceci : le résultat est le même.
+let badge = false;
+function signaler(n: number) {
+  const t = document.title.replace(/^\(\d+\+?\) /, ""), x = n > 0 ? `(${n > 99 ? "99+" : n}) ${t}` : t;
+  if (document.title !== x) document.title = x;
+  const nav = navigator as Navigator & { setAppBadge?: (n: number) => Promise<void>; clearAppBadge?: () => Promise<void> };
+  if (n > 0 && nav.setAppBadge) { badge = true; nav.setAppBadge(n).catch(() => {}); }
+  else if (nav.clearAppBadge) { badge = false; nav.clearAppBadge().catch(() => {}); }
+}
 // Les produits suivis, dans l'en-tête : « Suivre ce prix » y envoie le produit (animation de Follow) et le compteur s'y met à jour.
+// S'il y a de vraies baisses pas encore vues (lib/prix), la pastille montre leur nombre, en rouge. Sinon, le nombre de produits suivis.
 export default function Suivis({ className = "sv" }: { className?: string }) {
-  const [n, set] = useState(0);
-  useEffect(() => { const f = () => set(lire().length); f(); return ecouter(f); }, []);
-  return (<a href="/mes-produits/" className={className} data-suivis="" aria-label={n ? `Mes produits suivis : ${n}` : "Mes produits suivis"}>
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v17l-6-5-6 5z" /></svg>{n > 0 && <b aria-hidden="true">{n > 99 ? "99+" : n}</b>}</a>);
+  const [n, set] = useState(0), [b, setB] = useState(0);
+  useEffect(() => {
+    noterVisite(); ecouterInstallation();
+    let tour = 0;
+    const f = () => {
+      const l = lire(), moi = ++tour; set(l.length);
+      if (!l.length) { setB(0); if (badge || /^\(\d/.test(document.title)) signaler(0); return; }
+      prix(l.map((x) => x.s)).then((m) => { if (moi !== tour) return; const k = nouvelles(l, m).length; setB(k); signaler(k); }, () => {});
+    };
+    f(); return ecouter(f);
+  }, []);
+  const label = b > 1 ? `Mes produits suivis : ${b} baisses de prix` : b ? "Mes produits suivis : 1 baisse de prix" : n ? `Mes produits suivis : ${n}` : "Mes produits suivis";
+  return (<a href="/mes-produits/" className={className} data-suivis="" aria-label={label}>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v17l-6-5-6 5z" /></svg>{(b || n) > 0 && <b aria-hidden="true" className={b ? "nv" : undefined}>{(b || n) > 99 ? "99+" : b || n}</b>}</a>);
 }

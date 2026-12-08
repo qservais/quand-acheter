@@ -89,3 +89,6 @@ h1.pp-name{font-size:clamp(24px,2vw,31px)!important;line-height:1.18;letter-spac
 /* Pages « meilleur X entre A et B € » : les trois choix. */
 .choix em{display:block;margin-bottom:6px;font-style:normal;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--red)}.choix small{-webkit-line-clamp:3}
 .mz-lien{margin:28px 0 8px}
+/* Guides : « L’essentiel » en tête d’article, puis le sommaire. */
+.g-sum{margin:32px 0 0;padding:26px 32px 24px;border-radius:var(--r);border:2px solid var(--ink)}.g-sum h2{margin:0 0 12px;font-size:15px;letter-spacing:.08em;text-transform:uppercase}.g-sum ul{margin:0;padding:0 0 0 1.1em;display:grid;gap:8px}.g-sum li{font-size:17px;line-height:1.5}.g-sum li::marker{color:var(--red)}.g-sum nav{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-size:15px}.g-sum nav span{color:var(--muted)}.g-sum nav a{padding:6px 0}.guide .g-sum+section{margin-top:28px}.guide>section{scroll-margin-top:calc(var(--hh) + 16px)}
+@media (max-width:760px){.g-sum{padding:20px 20px 18px}.g-sum li{font-size:16px}}

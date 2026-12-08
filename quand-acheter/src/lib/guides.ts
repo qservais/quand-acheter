@@ -1,5 +1,5 @@
 import { MORE } from "./guides-data";
-export type Guide = { slug: string; topic: string; cat?: string | null; short: string; title: string; description: string; updated: string; answer: string; sections: { h: string; p: string[] }[]; sources: { name: string; url: string }[] };
+export type Guide = { slug: string; topic: string; cat?: string | null; short: string; title: string; description: string; updated: string; answer: string; resume?: string[]; sections: { h: string; p: string[] }[]; sources: { name: string; url: string }[] };
 // « soldes-belgique » est fusionné dans /soldes/ (redirection 301) : une seule page sur les soldes.
 const FIRST: Guide[] = [
   { slug: "vraie-promo", topic: "Prix et promos", short: "Reconnaître une vraie promo", title: "Comment reconnaître une vraie promotion ?", updated: "2026-11-29",

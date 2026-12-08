@@ -1,9 +1,17 @@
-// Ventes bol, lues par l'API de rapports du programme partenaire (affiliate reports v2, mêmes clés BOL_CLIENT_ID et
-// BOL_CLIENT_SECRET que l'API catalogue) : deux fois par jour par le déclencheur du Worker (worker/index.js), et à l'ouverture
+// Ventes bol, lues par l'API de rapports du programme partenaire (affiliate reports v2). bol donne une clé par API : celle-ci
+// (BOL_RAPPORT_ID / BOL_RAPPORT_SECRET, portée « affiliate-reports-api ») n'ouvre pas le catalogue, et inversement. Deux fois par jour par le déclencheur du Worker (worker/index.js), et à l'ouverture
 // de la vue Ventes si la dernière lecture date de plus d'une heure. Le dépôt du rapport .xlsx sur la page pilote reste un secours.
 // Les montants restent dans la base D1 « clics » (privée) ; le relevé du matin n'en publie que le nombre de ventes.
 // POST : ajoute ou met à jour des lignes (par OrderItemId). GET : les 90 derniers jours.
-import { token } from "../api/bol.js";
+// Jeton de l'API de rapports, gardé tant qu'il est valable (bol bannit les demandes de jeton répétées).
+let jeton = null;
+async function token(env) {
+  if (jeton && jeton.fin > Date.now()) return jeton.t;
+  const r = await fetch("https://login.bol.com/token?grant_type=client_credentials", { method: "POST",
+    headers: { Authorization: `Basic ${btoa(`${env.BOL_RAPPORT_ID}:${env.BOL_RAPPORT_SECRET}`)}`, Accept: "application/json", "Content-Length": "0" } });
+  if (!r.ok) throw new Error(`jeton bol ${r.status}`);
+  const b = await r.json(); jeton = { t: b.access_token, fin: Date.now() + (b.expires_in - 30) * 1000 }; return jeton.t;
+}
 const H = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" };
 const json = (status, o) => new Response(JSON.stringify(o), { status, headers: H });
 export const TABLE_BOL = `CREATE TABLE IF NOT EXISTS ventes_bol (item TEXT PRIMARY KEY, commande TEXT NOT NULL, jour TEXT NOT NULL, heure TEXT NOT NULL DEFAULT '',
@@ -32,7 +40,7 @@ const INSERER = `INSERT INTO ventes_bol (item, commande, jour, heure, produit, p
 
 // Lit les commandes des 90 derniers jours chez bol et les range dans ventes_bol. Note l'état dans bol_synchro.
 export async function synchroBol(env) {
-  const db = env.CLICS; if (!db || !env.BOL_CLIENT_ID || !env.BOL_CLIENT_SECRET) return null;
+  const db = env.CLICS; if (!db || !env.BOL_RAPPORT_ID || !env.BOL_RAPPORT_SECRET) return null;
   await db.prepare(TABLE_BOL).run(); await db.prepare(TABLE_SYNCHRO).run();
   const maintenant = new Date().toISOString(), j = (n) => new Date(Date.now() - n * 864e5).toISOString().slice(0, 10);
   let etat = "ok", n = 0;

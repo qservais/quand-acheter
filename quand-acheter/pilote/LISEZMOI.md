@@ -33,5 +33,5 @@ Le pilote ne crée et ne touche aucune clé. Rangez-les vous-même dans GitHub :
 ### Pas de clé possible (pour l'instant)
 
 - **Amazon Partenaires** : Amazon n'offre pas d'API pour les gains. Si vous voulez que le pilote les suive, collez une capture de *Rapports* dans le ticket Journal le lundi.
-- **bol** : commandes et commissions lues par l'API de rapports du programme partenaire (`affiliate/reports/v2/order-report`), avec les clés `BOL_CLIENT_ID` et `BOL_CLIENT_SECRET` déjà utilisées pour le catalogue. Le Worker les lit à 6 h 10 et 14 h 10 UTC (`functions/pilote/bol.js`) ; l'état de la dernière lecture est dans les métriques (`bol.synchro`). Le dépôt du rapport .xlsx reste un secours.
+- **bol** : commandes et commissions lues par l'API de rapports du programme partenaire (`affiliate/reports/v2/order-report`), avec sa propre clé `BOL_RAPPORT_ID` / `BOL_RAPPORT_SECRET` (créée dans partner.bol.com > Account > Open API ; la clé du catalogue n'y a pas accès, et inversement). Le Worker les lit à 6 h 10 et 14 h 10 UTC (`functions/pilote/bol.js`) ; l'état de la dernière lecture est dans les métriques (`bol.synchro`). Le dépôt du rapport .xlsx reste un secours.
 - **Google Search Console** (plus tard, utile pour le référencement) : demande un compte de service Google. Le pilote ouvrira un ticket `à décider` le moment venu.

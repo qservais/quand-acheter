@@ -14,6 +14,7 @@
 //     TAEG, montant total dû) repris tel quel du matériel officiel du partenaire. Placement : l'avertissement de risque de perte en capital.
 // Campagnes Daisycon demandées le 8 décembre 2026 (en attente) : Mega, Frank Energie, Octa+ (13035), Mozzeno.
 const ELECTROMENAGER = ["lave-linge", "seche-linge", "lave-vaisselle", "refrigerateurs", "congelateurs"];
+/** @type {import("../src/lib/partenaires.mjs").Offre[]} */
 export const OFFRES = [
   { id: "mega", marchand: "Mega", type: "energie", lien: "", du: "2026-12-08", au: "2027-12-31", priorite: 1,
     contextes: { rayons: ELECTROMENAGER, guides: ["consommation-electromenager"] },

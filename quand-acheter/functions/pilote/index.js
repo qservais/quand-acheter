@@ -279,10 +279,12 @@ const page = (nonce) => `<!doctype html>
 
       <section class="vue grille" data-vue="ventes" hidden>
         <div class="kpis" id="ve-kpis"></div>
-        <div class="carte"><div class="tete"><h2>Importer le rapport bol</h2><span class="plus faible" id="ve-import"></span></div><div class="corps">
+        <div class="carte"><div class="tete"><h2>Ventes bol</h2><span class="plus faible" id="ve-import"></span></div><div class="corps">
+          <p class="aide" id="ve-synchro">Les commandes bol sont lues automatiquement deux fois par jour par l'API de rapports de bol.</p>
+          <details><summary>Secours : déposer le rapport à la main</summary>
           <label class="depot" id="depot"><input type="file" id="fichier" accept=".xlsx,.csv"><span class="rond" data-i="televerser"></span>
             <b>Déposez le rapport de commandes bol</b><span>Fichier .xlsx exporté depuis l'espace partenaire bol (rapportage des commandes). Glissez-le ici ou cliquez.</span></label>
-          <p class="aide">bol n'a pas d'API pour ces chiffres. Importez le rapport quand vous voulez : les commandes déjà connues sont mises à jour (statut, validation), rien n'est compté deux fois. Les montants restent dans la base privée du site, jamais sur GitHub.</p>
+          <p class="aide">Seulement si la lecture automatique échoue. Les commandes déjà connues sont mises à jour (statut, validation), rien n'est compté deux fois. Les montants restent dans la base privée du site, jamais sur GitHub.</p></details>
         </div></div>
         <div class="carte"><div class="tete"><h2>Commandes bol · 90 jours</h2></div><div class="defile" id="ve-liste"></div></div>
         <div class="carte"><div class="tete"><h2>Awin</h2></div><div class="corps" id="ve-awin"></div></div>
@@ -674,8 +676,11 @@ const STATUT = (s) => { const t = String(s ?? "").toLowerCase();
 async function ventes() {
   $("#ve-liste").replaceChildren(...squelette(46, 3));
   try {
-    const { ventes: v, dernierImport } = await local("/pilote/bol");
-    $("#ve-import").textContent = dernierImport ? "dernier import " + ilya(dernierImport) : "jamais importé";
+    const { ventes: v, dernierImport, synchro } = await local("/pilote/bol");
+    $("#ve-import").textContent = synchro ? "lu " + ilya(synchro.quand) : dernierImport ? "dernier import " + ilya(dernierImport) : "jamais lu";
+    $("#ve-synchro").textContent = !synchro ? "Lecture automatique : clés bol absentes du site." : synchro.etat === "ok"
+      ? "Lu automatiquement chez bol (API de rapports) " + ilya(synchro.quand) + " : " + synchro.lignes + " ligne" + (synchro.lignes > 1 ? "s" : "") + " sur 90 jours. Rien à faire."
+      : "La lecture automatique a échoué (" + synchro.etat + "). Le dépôt du rapport ci-dessous reste possible.";
     const d30 = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10);
     const ok = v.filter((x) => STATUT(x.statut)[0] !== "bad"), r30 = ok.filter((x) => x.jour >= d30);
     const somme = (l, f) => Math.round(l.reduce((t, x) => t + (f(x) ?? 0), 0) * 100) / 100;
@@ -687,7 +692,7 @@ async function ventes() {
     $("#ve-liste").replaceChildren(tableau([["Date"], ["Produit"], ["Rayon"], ["Prix TTC", "n"], ["Taux", "n"], ["Commission", "n"], ["Statut"]], v.map((x) => { const [c, l] = STATUT(x.statut); return [
       jj(x.jour), el("span", { classe: "coupe", title: x.produit, texte: (x.quantite > 1 ? x.quantite + " × " : "") + x.produit }), el("span", { classe: "faible", texte: x.categorie }),
       eur(x.prix_ttc), x.taux != null ? x.taux + " %" : "–", el("b", { texte: eur(x.commission) }), el("span", { classe: "pastille " + c, title: x.statut }, l)]; }),
-      "Aucune commande importée. Déposez le rapport bol ci-dessus."));
+      "Aucune commande bol sur 90 jours."));
   } catch (e) { erreur($("#ve-liste"), e); }
 }
 

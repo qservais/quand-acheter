@@ -4,7 +4,7 @@
 // Candidatures et état : voir la note « Version France » dans le dépôt (quand-acheter/france/LISEZMOI.md).
 export const AWIN_EDITEUR = 3171293;
 export const MARCHANDS_FR = [
-  { id: "amazonfr", site: "https://www.amazon.fr/", nom: "Amazon.fr", recherche: (q) => `https://www.amazon.fr/s?k=${q}`, tag: "", actif: false },
+  { id: "amazonfr", site: "https://www.amazon.fr/", nom: "Amazon.fr", recherche: (q) => `https://www.amazon.fr/s?k=${q}`, tag: "quandachete0c-21", actif: true },
   { id: "cdiscount", site: "https://www.cdiscount.com/", nom: "Cdiscount", recherche: (q) => `https://www.cdiscount.com/search/10/${q}.html`, awin: 6948, actif: false },
   { id: "fnac", site: "https://www.fnac.com/", nom: "Fnac", recherche: (q) => `https://www.fnac.com/SearchResult/ResultList.aspx?Search=${q}`, awin: 12665, actif: false },
   { id: "darty", site: "https://www.darty.com/", nom: "Darty", recherche: (q) => `https://www.darty.com/nav/recherche?text=${q}`, awin: 7735, actif: false },

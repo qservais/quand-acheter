@@ -1,0 +1,27 @@
+{
+ "dernier": 2,
+ "liste": [
+  {
+   "id": 2,
+   "cree": "2026-12-08T13:23:32.807Z",
+   "numero": 182,
+   "type": "ticket",
+   "choix": "reponse",
+   "texte": "corriger ce qui ne tourne pas",
+   "resultat": "commentaire posté",
+   "transmis": "2026-12-08T15:42:19.345Z"
+  },
+  {
+   "id": 1,
+   "cree": "2026-12-08T13:23:19.436Z",
+   "numero": 185,
+   "type": "pr",
+   "choix": "ok",
+   "texte": "",
+   "resultat": "acceptée et fusionnée, publication lancée",
+   "transmis": "2026-12-08T15:42:18.420Z"
+  }
+ ],
+ "demandes": [],
+ "derniereDemande": 0
+}

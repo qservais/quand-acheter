@@ -155,3 +155,5 @@ body:has(.fb) .rail{margin-bottom:0}
 .inst>div:not(.inst-b){flex:1 1 280px}.inst b{font-weight:600}.inst p{margin:2px 0 0;color:var(--muted);font-size:14px}.inst p b{font-weight:500;color:var(--ink)}
 .inst-b{display:flex;align-items:center;gap:6px 16px}.inst .btn{min-height:44px;border:0;font:inherit;font-weight:500;cursor:pointer}.inst-x{min-height:44px;padding:0 4px;border:0;background:none;font:inherit;font-size:14px;color:var(--muted);text-decoration:underline;text-underline-offset:3px;cursor:pointer}.inst-x:hover{color:var(--ink)}
 .pv-d+.pv{padding-top:48px}
+.app-n{display:flex;flex-wrap:wrap;align-items:center;gap:0 12px}.app-n small{flex-basis:100%;color:var(--muted);font-size:13px}.app-n p{margin:0;color:var(--muted);font-size:14px}.app-n .fol-l:disabled{opacity:.5;cursor:default}
+.fol .app-n{flex-basis:100%}.mi-al .app-n{margin-top:16px}

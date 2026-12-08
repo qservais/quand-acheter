@@ -6,6 +6,7 @@ import { index, type Item } from "./Search";
 import { split } from "@/lib/title";
 import Alerte, { ALERTES, confirmee, MSG_CONFIRME } from "./Alerte";
 import Installer from "./Installer";
+import Appareil from "./Appareil";
 const eur = (n: number) => n.toLocaleString("fr-BE", { style: "currency", currency: "EUR" });
 const vraie = (e: Entree | undefined): e is Entree => !!e && e[1] === 1 && e[2] >= 5;
 // « Mes produits » : les vraies baisses d'abord (celles pas encore vues en tête, marquées « Nouveau »), puis le reste.
@@ -34,8 +35,8 @@ export default function Mine() {
         <button type="button" className="mi-x" onClick={() => basculer(x.s, x.p)} aria-label={`Ne plus suivre ${i.name}`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button></li>; })}</ul>
     {ALERTES && <section className="mi-al" aria-labelledby="mi-al-t"><h2 id="mi-al-t">Être prévenu des vraies baisses</h2>
       <p className="muted">{l.length > 20 ? "Une seule inscription pour vos 20 derniers produits suivis." : l.length > 1 ? `Une seule inscription pour vos ${l.length} produits suivis.` : "Une inscription pour le produit que vous suivez."} Si vous suivez d’autres produits plus tard, revenez ici pour les ajouter.</p>
-      {/* Notifications du navigateur : bouton « Me prévenir sur cet appareil » à placer ici quand src/lib/push.ts (branche fidelite-push) sera sur main. */}
-      <Alerte id="alerte-tous" produits={alerte} titre="Recevoir un e-mail quand un de mes produits baisse vraiment" depart={ok ? MSG_CONFIRME : null} /></section>}
+      <Alerte id="alerte-tous" produits={alerte} titre="Recevoir un e-mail quand un de mes produits baisse vraiment" depart={ok ? MSG_CONFIRME : null} />
+      <Appareil /></section>}
     <Installer />
   </>;
 }

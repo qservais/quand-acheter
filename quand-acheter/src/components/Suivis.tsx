@@ -4,6 +4,7 @@ import { ecouter, lire } from "@/lib/suivi";
 import { nouvelles, prix } from "@/lib/prix";
 import { noterVisite } from "@/lib/vus";
 import { ecouterInstallation } from "@/lib/installer";
+import { synchroniserSiActif } from "@/lib/notifications";
 // « (2) » devant le titre de l'onglet et pastille sur l'icône de l'application installée, comme une messagerie.
 // Les deux pastilles de l'en-tête (ordinateur, téléphone) appellent ceci : le résultat est le même.
 let badge = false;
@@ -22,7 +23,7 @@ export default function Suivis({ className = "sv" }: { className?: string }) {
     noterVisite(); ecouterInstallation();
     let tour = 0;
     const f = () => {
-      const l = lire(), moi = ++tour; set(l.length);
+      const l = lire(), moi = ++tour; set(l.length); synchroniserSiActif();
       if (!l.length) { setB(0); if (badge || /^\(\d/.test(document.title)) signaler(0); return; }
       prix(l.map((x) => x.s)).then((m) => { if (moi !== tour) return; const k = nouvelles(l, m).length; setB(k); signaler(k); }, () => {});
     };

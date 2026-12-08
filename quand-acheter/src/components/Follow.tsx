@@ -5,6 +5,7 @@ import { prix } from "@/lib/prix";
 import { jours } from "@/lib/vus";
 import Alerte, { ALERTES, confirmee, MSG_CONFIRME } from "./Alerte";
 import Installer from "./Installer";
+import Appareil from "./Appareil";
 // Le marque-page part du bouton et rejoint « Mes produits » dans l'en-tête, en arc ; le compteur rebondit à l'arrivée.
 function envoler(de: SVGSVGElement) {
   if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
@@ -35,7 +36,7 @@ export default function Follow({ slug, price }: { slug: string; price: number })
   return <div className="fol"><button type="button" className="remind" aria-pressed={on} onClick={clic}><svg ref={ic} viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v17l-6-5-6 5z" /></svg>{on ? "Suivi" : "Suivre ce prix"}</button>{on && <a href="/mes-produits/">Voir mes produits suivis</a>}
     {!on && fois >= 2 && <p className="fol-2">{fois === 2 ? "Vous regardez ce produit pour la deuxième fois." : `Vous regardez ce produit pour la ${fois}e fois.`} Suivez son prix : vous verrez ici quand il baisse vraiment.</p>}
     {ALERTES && (on || retour) && !mail && <button type="button" className="fol-l" onClick={() => setMail(true)}>Me prévenir par e-mail s’il baisse vraiment</button>}
-    {/* Notifications du navigateur : bouton « Me prévenir sur cet appareil » à placer ici quand src/lib/push.ts (branche fidelite-push) sera sur main. */}
+    {on && <Appareil />}
     {ALERTES && mail && (on || retour) && <Alerte id={`alerte-${slug}`} produits={[{ s: slug, p: ref() }]} titre="Recevoir un e-mail s’il baisse vraiment" depart={retour ? MSG_CONFIRME : null} auto />}
     {on && deux && <Installer />}</div>;
 }

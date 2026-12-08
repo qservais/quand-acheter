@@ -2987,5 +2987,17 @@
 "Vos produits suivis en baisse": "Je gevolgde producten in prijs gedaald",
 "Mes produits suivis : {0} baisses de prix": "Mijn gevolgde producten: {0} prijsdalingen",
 "Mes produits suivis : 1 baisse de prix": "Mijn gevolgde producten: 1 prijsdaling",
-"src/lib/installer.ts::(display-mode: standalone)": "(display-mode: standalone)"
+"src/lib/installer.ts::(display-mode: standalone)": "(display-mode: standalone)",
+"Les notifications sur cet appareil": "Meldingen op dit toestel",
+"Si vous activez « Me prévenir sur cet appareil », votre navigateur nous donne une adresse technique d’abonnement, fournie par Google, Mozilla, Apple ou Microsoft selon le navigateur, et des clés de chiffrement. Nous les gardons chez Cloudflare (base D1, Union européenne) avec la liste de vos produits suivis et leurs prix de référence, sans nom, sans adresse e-mail et sans adresse IP.": "Zet je „Verwittig me op dit toestel” aan, dan geeft je browser ons een technisch abonnementsadres, geleverd door Google, Mozilla, Apple of Microsoft naargelang de browser, en versleutelingssleutels. We bewaren die bij Cloudflare (D1-database, Europese Unie) samen met de lijst van je gevolgde producten en hun referentieprijzen, zonder naam, zonder e-mailadres en zonder IP-adres.",
+"Les notifications partent de notre serveur (OVH, France), seulement quand un produit atteint le prix le plus bas que nous ayons relevé. « Arrêter », ou le retrait de l’autorisation dans les réglages du navigateur, supprime l’abonnement. Sans mise à jour pendant 400 jours, il est effacé automatiquement. Sur votre appareil, le site retient seulement que les notifications sont activées.": "De meldingen vertrekken vanaf onze server (OVH, Frankrijk), alleen als een product de laagste prijs bereikt die we ooit gemeten hebben. „Stoppen”, of de toestemming intrekken in de instellingen van je browser, verwijdert het abonnement. Zonder update gedurende 400 dagen wordt het automatisch gewist. Op je toestel onthoudt de site alleen dat de meldingen aanstaan.",
+"Me prévenir sur cet appareil": "Verwittig me op dit toestel",
+"Une notification seulement quand le prix atteint le plus bas que nous ayons relevé.": "Alleen een melding als de prijs de laagste prijs bereikt die we ooit gemeten hebben.",
+"Notifications activées sur cet appareil · {0}": "Meldingen staan aan op dit toestel · {0}",
+"Arrêter": "Stoppen",
+"Sur iPhone, ajoutez d’abord le site à l’écran d’accueil (Partager → Sur l’écran d’accueil).": "Op een iPhone zet je de site eerst op je beginscherm (Deel → Zet op beginscherm).",
+"Les notifications sont bloquées dans les réglages du navigateur.": "Meldingen zijn geblokkeerd in de instellingen van je browser.",
+"src/lib/push.ts::PushManager": "PushManager",
+"src/lib/push.ts::Notification": "Notification",
+"src/lib/push.ts::(display-mode: standalone)": "(display-mode: standalone)"
 }

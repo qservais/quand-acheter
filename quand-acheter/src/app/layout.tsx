@@ -81,6 +81,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Menu />
         <Motion />
         <script src="/clics.js" defer />
+        {LANGUE === "fr" && <script src="/france.js" defer />}
         <script type="speculationrules" dangerouslySetInnerHTML={{ __html: JSON.stringify({ prefetch: [{ where: { href_matches: "/*" }, eagerness: "moderate" }] }) }} />
       </body>
     </html>

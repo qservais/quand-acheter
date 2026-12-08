@@ -49,6 +49,6 @@ Awin, espace publicitaire « https://quandacheter.com/fr/ » (promo 3658973), é
 
 Une fois accepté : `actif: true` sur la ligne du marchand.
 
-Partenaires Amazon.fr : inscription commencée avec le compte Amazon du site, arrêtée sur un CAPTCHA que seul le propriétaire peut résoudre. Une fois l'identifiant de suivi connu (du type `quandacheter-21`), le mettre dans `tag` et passer `actif: true`.
+Partenaires Amazon.fr : inscrit le 8 décembre 2026, identifiant de suivi `quandachete0c-21`, liens actifs. Compte provisoire : Amazon vérifie le site après trois ventes (dans les 180 jours). Informations fiscales et de paiement à remplir par le propriétaire du compte.
 
 Boulanger et LDLC ne sont pas sur Awin. Effiliation, Kwanko, Rakuten Advertising, CJ et TradeDoubler : pas de compte ouvert pour l'instant.

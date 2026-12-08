@@ -64,4 +64,4 @@ export function Marchands({ requete, univers, zone }: { requete?: string; univer
   return (<ul className="po fr-po" aria-label={requete ? `Chercher ${requete} chez un marchand français` : "Marchands français"}>{l.map((m) => { const x = lienFr(m, requete); return (
     <li key={m.id}><a href={x.url} rel={x.rel} target="_blank" data-m={m.nom} data-z={zone}><LogoMarchand nom={m.nom.replace(/\.fr$/, "")} /><span><b>{m.nom}</b><small>{requete ? `Voir les prix chez ${m.nom}` : "Voir les offres du moment"}</small></span><i aria-hidden="true">↗</i></a></li>); })}</ul>);
 }
-export const NOTE_LIENS = "Liens vers des marchands français. Quand un lien est affilié, le marchand nous verse une petite commission, sans rien changer à votre prix.";
+export const NOTE_LIENS = "Liens vers des marchands français. Quand un lien est affilié, le marchand nous verse une petite commission, sans rien changer à votre prix. En tant que Partenaire Amazon, nous réalisons un bénéfice sur les achats remplissant les conditions requises.";

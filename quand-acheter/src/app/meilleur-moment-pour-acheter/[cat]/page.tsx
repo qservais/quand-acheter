@@ -21,6 +21,9 @@ import { periods, questions, seen } from "@/lib/when";
 import { crumbs, date, ldJson, set } from "@/lib/market";
 import { inStock, categories, navCategories, category, byCategory, withVerdict, MONTHS, rond, groups, meta } from "@/lib/data";
 import Ariane from "@/components/Ariane";
+import Besoin from "@/components/Besoin";
+import { BESOINS, lireBatterie, type Item } from "@/lib/besoin";
+import { best } from "@/lib/offers";
 
 export const dynamicParams = false;
 export function generateStaticParams() { return categories.map((c) => ({ cat: c.slug })); }
@@ -44,6 +47,8 @@ export default async function Page({ params }: { params: Promise<{ cat: string }
   // Habillage : celui du rayon s'il en a un (TCG, LEGO, jouets), sinon celui de son univers.
   const hab = f?.habille && f.Haut ? null : univers(c.slug);
   const when = periods(c), drops = seen(ps), faq = day ? questions(c, ps, day) : [];
+  // « Décrivez votre besoin » : un modèle par carte, en stock seulement.
+  const besoin: Item[] = BESOINS[c.slug] ? cartes.filter(inStock).map((p) => { const o = best(p); return { s: p.slug, n: p.name, i: (p.image ?? "").replace("/500x500/", "/300x300/"), p: o.stock ? o.price : p.v.current, m: o.stock ? o.name : "", bas: p.v.tone === "good", ...lireBatterie(p.name) }; }) : [];
   return (<>
     {(f?.habille && f.Haut || hab) && ps.length ? <div className={hab ? `fc-tete u-tete u-${hab}-tete full` : `fc-tete fc-${f!.id}-tete full`}>
       <Ariane l={[["Produits", "/produits/"]]} /><h1 className="h-ic"><Icon id={c.slug} className="ic-xl" /><span>{f?.h1 ? f.h1(c) : <>Quand acheter {c.one} ?</>}</span></h1>
@@ -55,6 +60,7 @@ export default async function Page({ params }: { params: Promise<{ cat: string }
     {f?.lead && <p className={`lead kg-lead fc-lead fc-${f.id}`}>{f.lead(c, ps)}</p>}
     <p className="cat-s"><span><small>Meilleurs mois</small> {c.bestMonths.map((x) => MONTHS[x - 1]).join(", ").replace(/, ([^,]+)$/, " et $1")}</span>{c.bestMonths.includes(new Date().getMonth() + 1) && <em>Ce mois-ci</em>}<a href="#quand">Pourquoi{"\u00a0"}?</a></p>
     </>}
+    {besoin.length > 2 && <Besoin cat={c.slug} items={besoin} />}
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson([crumbs(["Produits", "/produits/"], [c.name]), { "@context": "https://schema.org", "@type": "FAQPage", dateModified: day, mainEntity: faq.map((x) => ({ "@type": "Question", name: x.q, acceptedAnswer: { "@type": "Answer", text: x.a } })) }, { "@context": "https://schema.org", "@type": "ItemList", name: c.name, numberOfItems: Math.min(240, cartes.length), itemListElement: cartes.slice(0, 240).map((p, i) => ({ "@type": "ListItem", position: i + 1, name: p.name, url: `${SITE_URL}/produit/${p.slug}/` })) }]) }} />
     {ps.length ? <div className={`rayon-w${f ? ` fc-${f.id}` : ""}${hab ? ` u-${hab}` : ""}`}>{f?.Haut && !f.habille && <f.Haut c={c} ps={ps} cartes={cartes} />}<Sort id="rayon" tri={typeof f?.tri === "function" ? f.tri(c.slug) : f?.tri} reperes={faces} brands={[...new Set(ps.map((p) => p.brand ?? "").filter(Boolean))].sort((a, b) => a.localeCompare(b, "fr"))} /><div id="rayon" className="products edge full">{cartes.slice(0, 240).map((p, i) => <ProductCard key={p.id} p={p} lead={i < 2} data modele facing={f?.id} />)}</div><div id="rayon-plus" />{cartes.length > 240 && <p className="all"><a className="btn" href={`/produits/?q=${encodeURIComponent(c.one.replace(/^une? /, ""))}`}>Chercher parmi les {ps.length} produits</a></p>}</div> : <p className="muted">Les premiers produits arrivent avec le prochain relevé.</p>}
     <Banniere emplacement="rayon" cat={c.slug} />

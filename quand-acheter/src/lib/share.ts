@@ -8,6 +8,7 @@ import { collections, facts, gaps, gapList, kind } from "./collections";
 import { duels } from "./versus";
 import { nextCyber, nextSales } from "./events";
 import { langues } from "./langue";
+import { litre, mazout } from "./mazout";
 import { SITE_NAME } from "../../config/site.mjs";
 // Aperçus affichés quand un lien est partagé (Messenger, WhatsApp, iMessage, LinkedIn, Discord…).
 export type Card = { over: string; title: string; sub?: string; price?: string; tag?: string; good?: boolean; months?: number[]; points?: number[]; list?: { name: string; price: string; off: string }[] };
@@ -22,6 +23,8 @@ const fixed: Record<string, () => Card> = {
   "quand-acheter": () => ({ over: "iPhone, PS5, TV, MacBook, Dyson", title: nb("Quand acheter ?") }),
   produits: () => ({ over: `Relevé du ${fr(day())}`, title: "Tous les produits et leurs prix" }),
   calendrier: () => ({ over: "Calendrier", title: nb("Quel mois acheter quoi ?") }),
+  // Le prix du jour et la courbe de l'année, une valeur par semaine.
+  mazout: () => { const m = mazout(); return { over: m ? `Prix maximum du ${fr(m.jour)}` : "Prix maximum officiel", title: nb("Quand acheter du mazout ?"), price: m ? litre(m.prix) : undefined, good: m?.ton === "good", points: m?.serie.filter((_, i, l) => (l.length - 1 - i) % 7 === 0).map((x) => x[1]) }; },
 };
 const extra = (): [string, () => Card][] => [
   ["idees-cadeaux", () => ({ over: "Par budget", title: "Idées cadeaux par budget" })],

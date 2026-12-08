@@ -29,6 +29,12 @@ jobs:
           git fetch -q --depth 1 origin donnees-bol || { echo "Pas de branche donnees-bol."; exit 0; }
           git worktree add -q --detach "$D" FETCH_HEAD
           node scripts/bol-flux-appliquer.mjs "$D"
+      # Filet de sécurité : si le relevé du matin n'a pas pu lire le prix du mazout, il est repris ici.
+      - name: Prix maximum officiel du mazout (SPF Économie, Statbel)
+        if: steps.pret.outputs.oui == '1'
+        continue-on-error: true
+        timeout-minutes: 5
+        run: node scripts/mazout.mjs
       - name: Enregistrer et publier
         if: steps.pret.outputs.oui == '1'
         env: { GH_TOKEN: "${{ github.token }}" }

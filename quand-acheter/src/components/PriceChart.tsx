@@ -41,7 +41,8 @@ function First({ h, merchant }: { h: Point; merchant: string }) {
     </div></figure>);
 }
 
-type Props = { history: Point[]; merchant: string; id: string; shops: Shop[]; bol?: [string, number][] };
+// sans : une série qui n'est pas un magasin (prix officiel…) : « le plus bas » au lieu de « le moins cher chez ».
+type Props = { history: Point[]; merchant: string; id: string; shops: Shop[]; bol?: [string, number][]; sans?: boolean };
 // Prix bol reçu en direct (Offres) : la série n'apparaît qu'avec un prix à jour.
 export default function PriceChart({ bol, ...p }: Props) {
   const [live, setLive] = useState<{ prix: number; nom: string } | null>(null);
@@ -51,7 +52,7 @@ export default function PriceChart({ bol, ...p }: Props) {
   return props.history.length < 2 && !props.shops.length ? <First h={props.history[0]} merchant={props.merchant} /> : <Chart {...props} />;
 }
 
-function Chart({ history, merchant, id, shops }: Props) {
+function Chart({ history, merchant, id, shops, sans }: Props) {
   const box = useRef<HTMLDivElement>(null), [w, setW] = useState(720);
   const [range, setRange] = useState<number>(ALL), [at, setAt] = useState<number | null>(null);
   const ts = useMemo(() => history.map((h) => Date.parse(h.d)), [history]);
@@ -153,7 +154,7 @@ function Chart({ history, merchant, id, shops }: Props) {
       <div><span className="qc-sub">{merchant} · {day(now.d)}</span><strong className="qc-price">{eur(now.p)}</strong>
         <div className="qc-changes">{prev ? <Change from={prev.p} to={now.p} label={`depuis le ${day(prev.d)}${prev.a ? " (ancien prix)" : ""}`} /> : <span>Premier relevé</span>}
           {view.length > 2 && <Change from={view[0].p} to={now.p} label={`sur la période, depuis le ${day(view[0].d)}`} />}</div>
-        {best && <p className="qc-best">{best.name === merchant && now.p === low ? <><b>Prix le plus bas</b> de la période, chez {merchant}</> : <>Le moins cher : <b>{eur(low)}</b> chez {best.name}, le {day(best.t)}</>}</p>}</div>
+        {best && <p className="qc-best">{sans ? (now.p === low ? <><b>Prix le plus bas</b> de la période</> : <>Le plus bas de la période : <b>{eur(low)}</b>, le {day(best.t)}</>) : best.name === merchant && now.p === low ? <><b>Prix le plus bas</b> de la période, chez {merchant}</> : <>Le moins cher : <b>{eur(low)}</b> chez {best.name}, le {day(best.t)}</>}</p>}</div>
       {usable.length > 1 && <div className="qc-ranges" role="group" aria-label="Période">{usable.map(([l, d]) =>
         <button key={l} type="button" aria-pressed={range === d} onClick={() => { setRange(d); setAt(null); }}>{l}</button>)}</div>}
     </div>
@@ -186,7 +187,7 @@ function Chart({ history, merchant, id, shops }: Props) {
     </div>
     <ul className="qc-legend">
       {multi ? [{ name: merchant, c: hue(id), v: now.p, n: now.s ? "" : "indisponible" }, ...lines.map((x) => ({ name: x.name, c: x.c, v: x.now, n: x.stock ? "" : x.store ? "selon le magasin" : "indisponible" }))].sort((a, b) => a.v - b.v).map((x) => <li key={x.name}><i style={{ background: x.c }} />{x.name} <b>{eur(x.v)}</b>{x.n && ` (${x.n})`}</li>) : history.some((h) => !h.a) && <li><i className="own" />Prix relevé</li>}{history.some((h) => h.a) && <li><i className="arch" />Ancien prix</li>}
-      {best && <li><i className="low" />Le moins cher</li>}
+      {best && <li><i className="low" />{sans ? "Le plus bas" : "Le moins cher"}</li>}
       {band && <li><i className="band" />Zone bon prix : jusqu’à {short(third)}</li>}
     </ul>
     <figcaption className="sr">{merchant}, du {day(view[0].d)} au {day(now.d)} : {view.length} prix, entre {eur(lo)} et {eur(hi)}, moyenne {eur(avg)}. Prix actuel {eur(now.p)}.{lines.map((x) => ` ${x.name} : ${eur(x.now)} le ${day(x.d)}.`).join("")}</figcaption>

@@ -1,0 +1,10 @@
+/* Page « Quand acheter du mazout ? » */
+.mz-top{display:grid;gap:0;margin-top:28px;max-width:760px}.mz-change{margin:18px 0 0}
+.mz-part{margin-top:28px;max-width:760px}.mz-part a{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 24px;border-radius:var(--r);background:var(--sand);text-decoration:none}.mz-part span{display:grid;gap:2px}.mz-part small{font-size:14px;color:var(--muted)}.mz-part b{font-size:18px;font-weight:600}
+@media (hover:hover){.mz-part a:hover{background:var(--fog)}}
+.mz-wrap{overflow-x:auto;max-width:760px;border-radius:var(--r);background:var(--sand);padding:8px 28px}.mz-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.mz-table th,.mz-table td{padding:14px 16px 14px 0;text-align:left;border-bottom:1px solid var(--line)}.mz-table tr:last-child>*{border-bottom:0}.mz-table thead th{font-size:14px;font-weight:500;color:var(--muted)}.mz-table td:last-child,.mz-table thead th:last-child{text-align:right;padding-right:0}.mz-table tbody th{font-weight:500;white-space:nowrap}
+.mz-years{display:grid;gap:8px;max-width:760px;margin:20px 0 0;padding:0;list-style:none;font-variant-numeric:tabular-nums}.mz-years li{display:grid;grid-template-columns:minmax(120px,170px) minmax(0,1fr) auto;gap:16px;align-items:center}
+.mz-years i{height:12px;border-radius:6px;background:var(--fog);overflow:hidden}.mz-years i b{display:block;height:100%;border-radius:6px;background:var(--ink)}.mz-years strong{font-weight:600}
+.mz-src{margin-top:40px}
+@media (max-width:520px){.mz-wrap{padding:4px 16px}.mz-table th,.mz-table td{padding:12px 10px 12px 0;font-size:15px}.mz-years li{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}.mz-years i{grid-column:1/-1;grid-row:2}}

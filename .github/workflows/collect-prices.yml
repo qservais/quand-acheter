@@ -108,6 +108,11 @@ jobs:
         timeout-minutes: 25
         run: node scripts/noms-nl.mjs
         env: { NL_MINUTES: "18" }
+      - name: Prix maximum officiel du mazout (SPF Économie, Statbel)
+        if: ${{ steps.fait.outputs.oui != '1' }}
+        continue-on-error: true
+        timeout-minutes: 5
+        run: node scripts/mazout.mjs
       - name: Photographie du baromètre
         if: ${{ steps.fait.outputs.oui != '1' }}
         continue-on-error: true

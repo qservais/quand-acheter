@@ -15,7 +15,7 @@ sudo -u bolflux mkdir -p $H/.ssh && chmod 700 $H/.ssh
 ssh-keyscan -t ed25519 github.com 2>/dev/null > $H/.ssh/known_hosts && chown bolflux: $H/.ssh/known_hosts
 if [ ! -f $H/.env ]; then printf "BOL_FEED_USER=''\nBOL_FEED_PASS=''\nAWIN_FEED_KEY=''\n" > $H/.env; fi
 chown bolflux: $H/.env && chmod 600 $H/.env
-for f in bol-flux.sh archives.sh releve.sh; do
+for f in bol-flux.sh archives.sh releve.sh alertes.sh; do
   curl -fsSL https://raw.githubusercontent.com/qservais/quand-acheter/main/quand-acheter/serveur/$f -o $H/$f
   chown bolflux: $H/$f && chmod 700 $H/$f
 done
@@ -27,6 +27,8 @@ echo '20 */6 * * * bolflux /home/bolflux/archives.sh >> /home/bolflux/archives.l
 # Relevés de nuit qui fonctionnent depuis ce serveur (releve.sh), puis IndexNow une fois la publication de la matinée en ligne.
 echo '30 4 * * * bolflux /home/bolflux/releve.sh >> /home/bolflux/releve.log 2>&1' > /etc/cron.d/releve
 echo '40 14 * * * bolflux /home/bolflux/releve.sh indexnow >> /home/bolflux/releve.log 2>&1' >> /etc/cron.d/releve
+# Alertes de baisse (e-mails puis notifications du navigateur), chaque matin après la publication du relevé : alertes.sh.
+echo '15 8 * * * bolflux /home/bolflux/alertes.sh >> /home/bolflux/alertes.log 2>&1' > /etc/cron.d/alertes
 # Journaux : une rotation par semaine, huit semaines gardées (compressées).
 printf '/home/bolflux/*.log {\n  weekly\n  rotate 8\n  compress\n  delaycompress\n  missingok\n  notifempty\n  copytruncate\n  su bolflux bolflux\n}\n' > /etc/logrotate.d/bolflux
 echo

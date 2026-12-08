@@ -1,6 +1,7 @@
 // Web Push sans dépendance, en WebCrypto (Worker et Node 22) : jeton VAPID ES256 (RFC 8292) et chiffrement aes128gcm
-// (RFC 8291 et RFC 8188, un seul enregistrement). Clés dans env, en base64url : VAPID_PUBLIC (point P-256 non compressé, 65 octets)
-// et VAPID_PRIVATE (scalaire d, 32 octets). Elles se créent avec scripts/vapid.mjs, jamais ailleurs.
+// (RFC 8291 et RFC 8188, un seul enregistrement). Clés en base64url : VAPID_PUBLIC (point P-256 non compressé, 65 octets)
+// et VAPID_PRIVATE (scalaire d, 32 octets), créées par scripts/cles-alertes.mjs. La privée ne vit que sur le serveur OVH
+// (scripts/push-envoi.mjs) ; le Worker n'a que la publique (functions/api/push.js).
 const te = new TextEncoder();
 
 export const b64u = (o) => btoa(String.fromCharCode(...o)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
@@ -25,7 +26,8 @@ export function endpointValide(e) {
 }
 // Clés de l'abonnement du navigateur : p256dh = point P-256 non compressé (65 octets), auth = 16 octets.
 export const clesValides = (k) => { const p = deB64u(k?.p256dh), a = deB64u(k?.auth); return !!p && p.length === 65 && p[0] === 4 && !!a && a.length === 16; };
-export function vapidPresent(env) { const p = deB64u(env?.VAPID_PUBLIC), d = deB64u(env?.VAPID_PRIVATE); return !!p && p.length === 65 && p[0] === 4 && !!d && d.length === 32; }
+export function clePublique(env) { const p = deB64u(env?.VAPID_PUBLIC); return !!p && p.length === 65 && p[0] === 4; }
+export function vapidPresent(env) { const d = deB64u(env?.VAPID_PRIVATE); return clePublique(env) && !!d && d.length === 32; }
 
 // sub du jeton : « mailto: » + CONTACT_EMAIL de config/site.mjs. Import différé : ce fichier lit process.env, qui peut manquer
 // dans le Worker ; dans ce cas, la page de contact du site (une adresse https est aussi admise par RFC 8292).

@@ -1,12 +1,12 @@
-// Notifications de baisse de prix (Web Push). Inactif (503) tant que les clés VAPID ne sont pas rangées (scripts/vapid.mjs).
+// Notifications de baisse de prix (Web Push). Inactif (503) tant que la clé publique VAPID n'est pas rangée (scripts/cles-alertes.mjs).
 // GET → { cle } : clé publique pour PushManager.subscribe.
 // POST (JSON, même origine) :
 //   { abonnement: { endpoint, keys: { p256dh, auth } }, produits: [{ s, p }] } → enregistre ou remplace (0 à 60 produits) ;
 //   { stop: true, endpoint } → supprime ;
 //   { ancien, abonnement } → nouvel abonnement du navigateur (pushsubscriptionchange) : les produits de l'ancien passent au nouveau.
 // Gardé : l'adresse du service push et ses clés, les produits et leur prix de référence. Ni adresse IP, ni navigateur, ni identité.
-// Envoi : functions/push/envoi.js, une fois par jour depuis le Worker.
-import { endpointValide, clesValides, vapidPresent } from "../push/webpush.js";
+// Envoi : chaque matin depuis le serveur OVH (scripts/push-envoi.mjs), qui lit et met à jour les abonnements par /api/push/lot.
+import { endpointValide, clesValides, clePublique } from "../push/webpush.js";
 const MAX_OCTETS = 12000, MAX_IP = 30, MAX_PRODUITS = 60;
 const H = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff", "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'", "Referrer-Policy": "no-referrer" };
 const rep = (status, body) => new Response(JSON.stringify(body), { status, headers: H });
@@ -47,7 +47,7 @@ function produitsValides(l) {
   }
   return [...m];
 }
-const lireProduits = (t) => { try { const l = JSON.parse(t); return Array.isArray(l) ? l : []; } catch { return []; } };
+export const lireProduits = (t) => { try { const l = JSON.parse(t); return Array.isArray(l) ? l : []; } catch { return []; } };
 // Fusion : pour un produit déjà connu, on garde la plus basse des deux références (celle d'une notification déjà envoyée
 // est plus basse que le prix noté par le navigateur au moment du suivi : la même baisse n'est pas annoncée deux fois).
 function fusionner(nouveaux, anciens) {
@@ -56,13 +56,13 @@ function fusionner(nouveaux, anciens) {
 }
 
 export async function onRequestGet({ env }) {
-  if (!vapidPresent(env)) return rep(503, { etat: "ferme" });
+  if (!clePublique(env)) return rep(503, { etat: "ferme" });
   return new Response(JSON.stringify({ cle: env.VAPID_PUBLIC }), { status: 200, headers: { ...H, "Cache-Control": "public, max-age=3600" } });
 }
 
 export async function onRequestPost({ request, env }) {
   try {
-    const db = env.CLICS; if (!db || !vapidPresent(env)) return rep(503, { etat: "ferme" });
+    const db = env.CLICS; if (!db || !clePublique(env)) return rep(503, { etat: "ferme" });
     const u = new URL(request.url);
     if (request.headers.get("Origin") !== u.origin) return rep(403, { etat: "origine" });
     const fs = request.headers.get("Sec-Fetch-Site"); if (fs && fs !== "same-origin") return rep(403, { etat: "origine" });

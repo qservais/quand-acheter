@@ -132,7 +132,7 @@ body:has(.fb) .rail{margin-bottom:0}
 .pv h3{padding:0 var(--g);margin:28px 0 12px;font-size:17px;font-weight:500}.pv-row{display:flex}.pv-row .product{flex:0 0 clamp(170px,18vw,250px)}.row.pv-row .product .shot{aspect-ratio:1}.pv-row .line1>:first-child{min-width:0;overflow-wrap:anywhere}
 /* Produits suivis : lien de l'en-tête avec compteur, et marque-page qui s'y envole depuis « Suivre ce prix ». */
 .site-head .sv{position:relative;justify-content:center;min-width:44px;background:none}.sv svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
-.sv b{position:absolute;top:3px;right:-4px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--red);color:#fff;font-size:11px;font-weight:600;line-height:18px;text-align:center;font-variant-numeric:tabular-nums}
+.sv b{position:absolute;top:3px;right:-4px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--ink);color:#fff;font-size:11px;font-weight:600;line-height:18px;text-align:center;font-variant-numeric:tabular-nums}
 .vol{position:fixed;z-index:100;pointer-events:none}.vol svg{display:block;width:100%;height:100%;fill:var(--ink);stroke:var(--ink);stroke-width:1.8;stroke-linejoin:round;transform-origin:50% 50%}
 /* Rappel par e-mail, ouvert depuis « Me le rappeler en … ». */
 .rap{max-width:none;margin-top:12px;padding:22px 24px;border-radius:var(--r);background:var(--sand)}.rap .ask-f label{display:flex;align-items:center;gap:10px;margin-bottom:14px;font-size:16px;font-weight:500}
@@ -143,3 +143,17 @@ body:has(.fb) .rail{margin-bottom:0}
 @media (max-width:760px){.site-head .sv.sv-m{display:grid;position:absolute;top:4px;right:8px;place-items:center;width:48px;height:48px;min-width:0;border-radius:50%}body:has(.buybar) .site-head .sv.sv-m{right:56px}.sv-m svg{width:24px;height:24px}.sv-m b{top:5px;right:3px}}
 /* Longues listes : chaque bloc n’est dessiné qu’à l’approche de l’écran. Le contenu reste dans le HTML (référencement inchangé). */
 .lot{content-visibility:auto;contain-intrinsic-size:auto 900px;overflow-clip-margin:16px}.lot-full{margin-inline:calc(var(--g)*-1);padding-inline:var(--g)}
+/* Fidélité : baisses pas encore vues (pastille rouge comme une messagerie), suivi au 2e passage, alerte e-mail, installation. */
+.sv b.nv{background:var(--red)}
+.fol-2{flex-basis:100%;max-width:56ch;margin:0;color:var(--muted);font-size:14px}
+.fol-l{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.fol-l:hover{color:var(--red)}
+.fol .alr,.fol .inst{flex-basis:100%;margin-top:0}
+.mi-vb{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;margin-top:8px;font-size:13px;color:var(--muted)}.mi-vb b{display:inline-block;padding:2px 10px;border-radius:var(--pill);background:var(--good);color:var(--paper);font-size:12px;font-weight:500}
+.mi-vb i{font-style:normal;font-weight:600;color:var(--red)}.mi-vb i::before{content:"";display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;background:currentColor;vertical-align:1px}
+.mi-al{margin-top:56px}.mi-al h2{margin:0 0 8px}.mi-al>.muted{margin:0 0 4px;max-width:64ch}
+.inst{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:24px;padding:18px 22px;border-radius:var(--r);background:var(--sand)}.inst>svg{flex:none;width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.inst>div:not(.inst-b){flex:1 1 280px}.inst b{font-weight:600}.inst p{margin:2px 0 0;color:var(--muted);font-size:14px}.inst p b{font-weight:500;color:var(--ink)}
+.inst-b{display:flex;align-items:center;gap:6px 16px}.inst .btn{min-height:44px;border:0;font:inherit;font-weight:500;cursor:pointer}.inst-x{min-height:44px;padding:0 4px;border:0;background:none;font:inherit;font-size:14px;color:var(--muted);text-decoration:underline;text-underline-offset:3px;cursor:pointer}.inst-x:hover{color:var(--ink)}
+.pv-d+.pv{padding-top:48px}
+.app-n{display:flex;flex-wrap:wrap;align-items:center;gap:0 12px}.app-n small{flex-basis:100%;color:var(--muted);font-size:13px}.app-n p{margin:0;color:var(--muted);font-size:14px}.app-n .fol-l:disabled{opacity:.5;cursor:default}
+.fol .app-n{flex-basis:100%}.mi-al .app-n{margin-top:16px}

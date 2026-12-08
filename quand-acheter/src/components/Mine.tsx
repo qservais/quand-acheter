@@ -1,17 +1,42 @@
 "use client";
 import { useEffect, useState } from "react";
-import { basculer, ecouter, lire, type Suivi } from "@/lib/suivi";
+import { basculer, ecouter, lire, marquerVus, reference, type Suivi } from "@/lib/suivi";
+import { nouvelles, prix, prixDuJour, type Entree } from "@/lib/prix";
 import { index, type Item } from "./Search";
 import { split } from "@/lib/title";
+import Alerte, { ALERTES, confirmee, MSG_CONFIRME } from "./Alerte";
+import Installer from "./Installer";
+import Appareil from "./Appareil";
 const eur = (n: number) => n.toLocaleString("fr-BE", { style: "currency", currency: "EUR" });
+const vraie = (e: Entree | undefined): e is Entree => !!e && e[1] === 1 && e[2] >= 5;
+// « Mes produits » : les vraies baisses d'abord (celles pas encore vues en tête, marquées « Nouveau »), puis le reste.
+// Ouvrir la page compte comme « vu » pour tous les produits (lib/suivi, marquerVus) : la pastille de l'en-tête repasse à zéro.
 export default function Mine() {
-  const [l, setL] = useState<Suivi[] | null>(null), [db, setDb] = useState<Map<string, Item> | null>(null);
-  useEffect(() => { const f = () => setL(lire()); f(); index().then((d) => setDb(new Map(d.items.map((i) => [i.slug, i]))), () => setDb(new Map())); return ecouter(f); }, []);
+  const [l, setL] = useState<Suivi[] | null>(null), [db, setDb] = useState<Map<string, Item> | null>(null), [px, setPx] = useState<Map<string, Entree>>(new Map()), [nv, setNv] = useState<Set<string>>(new Set()), [ok, setOk] = useState(false);
+  useEffect(() => {
+    const f = () => setL(lire()); f(); setOk(confirmee());
+    index().then((d) => setDb(new Map(d.items.map((i) => [i.slug, i]))), () => setDb(new Map()));
+    // Les baisses « nouvelles » sont relevées une fois, à l'ouverture, avant d'être marquées comme vues.
+    const l0 = lire(); if (l0.length) prix(l0.map((x) => x.s)).then((m) => { setPx(m); setNv(new Set(nouvelles(l0, m).map((x) => x.s))); marquerVus(prixDuJour(m)); }, () => {});
+    return ecouter(f);
+  }, []);
   if (!l) return <p className="lead">La liste a besoin de JavaScript.</p>;
-  if (!l.length) return <><p className="lead">Aucun produit suivi.</p><p className="all"><a className="btn" href="/produits/">Choisir un produit</a></p></>;
+  if (!l.length) return <><p className="lead">Aucun produit suivi.</p><p className="all"><a className="btn" href="/produits/">Choisir un produit</a></p>{ok && <div className="ask-m good"><b>{MSG_CONFIRME.t}</b><p>{MSG_CONFIRME.p}</p></div>}</>;
   if (!db) return <p className="lead" role="status">Lecture des prix</p>;
-  return <ul className="mine" role="list">{l.map((x) => { const i = db.get(x.s); if (!i) return <li key={x.s}><span className="mi-n"><b>Ce produit n’est plus suivi</b></span><button type="button" className="mi-x" onClick={() => basculer(x.s, x.p)} aria-label="Retirer ce produit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button></li>;
-    const s = split(i.name), g = Math.round((i.p - x.p) * 100) / 100, d = new Date(x.d).toLocaleDateString("fr-BE", { day: "numeric", month: "long", timeZone: "UTC" });
-    return <li key={x.s}><a href={`/produit/${x.s}/`}><span className="mi-i">{i.img && <img src={i.img} alt="" width={96} height={96} loading="lazy" />}</span><span className="mi-n"><b>{s.base}</b>{s.specs.length > 0 && <small>{s.specs.join(", ")}</small>}</span><span className="mi-p"><strong>{i.stock ? i.price : "Indisponible"}</strong>{i.stock && <em className={g < 0 ? "down" : g > 0 ? "up" : ""}>{g < 0 ? `▼ ${eur(-g)}` : g > 0 ? `▲ ${eur(g)}` : "Même prix"} depuis le {d}</em>}</span></a>
-      <button type="button" className="mi-x" onClick={() => basculer(x.s, x.p)} aria-label={`Ne plus suivre ${i.name}`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button></li>; })}</ul>;
+  const rang = (x: Suivi) => nv.has(x.s) ? 0 : vraie(px.get(x.s)) ? 1 : 2, liste = l.map((x, i) => ({ x, i })).sort((a, b) => rang(a.x) - rang(b.x) || a.i - b.i).map(({ x }) => x);
+  // Alerte e-mail : les 20 derniers produits suivis, chacun avec son prix de référence (le plus bas entre suivi, dernier vu et prix du jour).
+  const alerte = l.slice(0, 20).map((x) => { const e = px.get(x.s); return { s: x.s, p: e && e[1] === 1 ? Math.min(reference(x), e[0]) : reference(x) }; });
+  return <>
+    <ul className="mine" role="list">{liste.map((x) => { const i = db.get(x.s); if (!i) return <li key={x.s}><span className="mi-n"><b>Ce produit n’est plus suivi</b></span><button type="button" className="mi-x" onClick={() => basculer(x.s, x.p)} aria-label="Retirer ce produit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button></li>;
+      const s = split(i.name), g = Math.round((i.p - x.p) * 100) / 100, d = new Date(x.d).toLocaleDateString("fr-BE", { day: "numeric", month: "long", timeZone: "UTC" }), e = px.get(x.s), n = nv.has(x.s);
+      return <li key={x.s} className={n ? "nv" : undefined}><a href={`/produit/${x.s}/`}><span className="mi-i">{i.img && <img src={i.img} alt="" width={96} height={96} loading="lazy" />}</span><span className="mi-n"><b>{s.base}</b>{s.specs.length > 0 && <small>{s.specs.join(", ")}</small>}
+        {vraie(e) && <span className="mi-vb">{n && <i>Nouveau</i>}<b>Vraie baisse</b><span>Prix le plus bas relevé, −{e[2]} % sous son prix habituel</span></span>}</span>
+        <span className="mi-p"><strong>{i.stock ? i.price : "Indisponible"}</strong>{i.stock && <em className={g < 0 ? "down" : g > 0 ? "up" : ""}>{g < 0 ? `▼ ${eur(-g)}` : g > 0 ? `▲ ${eur(g)}` : "Même prix"} depuis le {d}</em>}</span></a>
+        <button type="button" className="mi-x" onClick={() => basculer(x.s, x.p)} aria-label={`Ne plus suivre ${i.name}`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button></li>; })}</ul>
+    {ALERTES && <section className="mi-al" aria-labelledby="mi-al-t"><h2 id="mi-al-t">Être prévenu des vraies baisses</h2>
+      <p className="muted">{l.length > 20 ? "Une seule inscription pour vos 20 derniers produits suivis." : l.length > 1 ? `Une seule inscription pour vos ${l.length} produits suivis.` : "Une inscription pour le produit que vous suivez."} Si vous suivez d’autres produits plus tard, revenez ici pour les ajouter.</p>
+      <Alerte id="alerte-tous" produits={alerte} titre="Recevoir un e-mail quand un de mes produits baisse vraiment" depart={ok ? MSG_CONFIRME : null} />
+      <Appareil /></section>}
+    <Installer />
+  </>;
 }

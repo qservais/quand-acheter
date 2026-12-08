@@ -2,6 +2,8 @@
 export const PATCHS = [
   // Lettre : la liste Brevo néerlandaise.
   ["src/app/layout.tsx", "LETTRE.fr.liste", "LETTRE.nl.liste"],
+  // Alertes de baisse : la liste Brevo néerlandaise.
+  ["src/components/Alerte.tsx", "LETTRE.fr.alerte.liste > 0 && LETTRE.fr.alerte.modele > 0", "LETTRE.nl.alerte.liste > 0 && LETTRE.nl.alerte.modele > 0"],
   ["src/app/newsletter/page.tsx", "LETTRE.fr.liste && LETTRE.fr.modele", "LETTRE.nl.liste && LETTRE.nl.modele"],
   ["src/app/produit/[slug]/page.tsx", '.replace(":", " h ")}`', '.replace(":", ".")} uur`'],
   ["src/components/Ask.tsx", "https://www.coolblue.be/fr/produit/…", "https://www.coolblue.be/nl/product/…"],

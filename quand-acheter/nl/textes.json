@@ -2444,5 +2444,18 @@
 " out": " out",
 "400px 0px": "400px 0px",
 "Pour améliorer le site, nous comptons aussi, sans cookie, sans identifiant et sans rien enregistrer sur votre appareil, les zones de la page où l’on clique, jusqu’où l’on fait défiler, le temps passé et le type d’écran : seulement des totaux par jour, gardés 90 jours, et rien du tout si votre navigateur demande à ne pas être suivi (« Do Not Track » ou « Global Privacy Control »).": "Om de site te verbeteren, tellen we ook, zonder cookies, zonder identificatie en zonder iets op je toestel te bewaren, waar op de pagina geklikt wordt, hoe ver er gescrold wordt, de bestede tijd en het type scherm: alleen totalen per dag, 90 dagen bewaard, en helemaal niets als je browser vraagt om niet gevolgd te worden („Do Not Track” of „Global Privacy Control”).",
-"8 décembre 2026": "8 december 2026"
+"8 décembre 2026": "8 december 2026",
+"{0} vraies baisses": "{0} echte prijsdalingen",
+"{0} écarts entre magasins": "{0} prijsverschillen tussen winkels",
+"{0} prix relevés{1}": "{0} prijzen gemeten{1}",
+" le {0}": " op {0}",
+"Rayons les plus suivis": "Meest gevolgde categorieën",
+"{0} rayons au bon moment": "{0} categorieën op het goede moment",
+"Les prix y sont habituellement au plus bas ce mois-ci.": "De prijzen zijn er deze maand doorgaans het laagst.",
+"{0} rayons où patienter": "{0} categorieën om af te wachten",
+"Un meilleur mois arrive : nous indiquons lequel.": "Er komt een betere maand: wij zeggen welke.",
+"Le calendrier mois par mois": "De kalender maand per maand",
+"Le bon mois pour chaque modèle suivi.": "De juiste maand voor elk gevolgd model.",
+"Prix du jour et différences, côte à côte.": "Prijs van vandaag en verschillen, naast elkaar.",
+"Par budget, au vrai prix du jour.": "Per budget, aan de echte prijs van vandaag."
 }

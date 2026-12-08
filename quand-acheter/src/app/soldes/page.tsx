@@ -5,10 +5,11 @@ import { eur, inStock, live, meta, navCategories, withVerdict } from "@/lib/data
 import { nextSales, sales } from "@/lib/events";
 import { date, ldJson } from "@/lib/market";
 import { page as share } from "@/lib/share";
-// « 2-31 janvier » : la date dans le titre, comme dans les recherches.
-const court = (a: string, b: string) => { const m = (d: string) => new Date(d).toLocaleDateString("fr-BE", { month: "long", timeZone: "UTC" }), j = (d: string) => Number(d.slice(8, 10)); return m(a) === m(b) ? `${j(a)}-${j(b)} ${m(b)}` : `${j(a)} ${m(a)}-${j(b)} ${m(b)}`; };
+// « du 2 au 31 janvier » : la période dans le titre, comme dans les recherches (« soldes hiver 2027 belgique »).
+const court = (a: string, b: string) => { const m = (d: string) => new Date(d).toLocaleDateString("fr-BE", { month: "long", timeZone: "UTC" }), j = (d: string) => Number(d.slice(8, 10)) === 1 ? "1er" : String(Number(d.slice(8, 10))); return m(a) === m(b) ? `du ${j(a)} au ${j(b)} ${m(b)}` : `du ${j(a)} ${m(a)} au ${j(b)} ${m(b)}`; };
+const jour = (d: string) => new Date(d).toLocaleDateString("fr-BE", { weekday: "long", timeZone: "UTC" });
 const s = nextSales(), open = new Date().toISOString().slice(0, 10) >= s.from, year = s.from.slice(0, 4);
-export const metadata = share({ title: `${s.name} ${year} en Belgique : dates (${court(s.from, s.to)}) et vrais prix`, description: `${s.name} ${year} en Belgique : du ${date(s.from)} au ${date(s.to)}. Dates légales, règles et prix du jour comparés au plus bas connu, pour repérer les vraies remises.`, path: "/soldes/", img: "soldes" });
+export const metadata = share({ title: `${s.name} ${year} en Belgique : ${court(s.from, s.to)}`, description: `Les ${s.name.toLowerCase()} ${year} en Belgique commencent le ${jour(s.from)} ${date(s.from)} et se terminent le ${date(s.to)}. Dates légales, règles et vrais prix du jour, comparés au plus bas connu.`, path: "/soldes/", img: "soldes" });
 export default function Page() { const run = meta().lastRun?.slice(0, 10) ?? "";
   const faq = [{ q: `Quand commencent les ${s.name.toLowerCase()} ${year} ?`, a: `Le ${date(s.from)}, jusqu’au ${date(s.to)}.` }, { q: "Quelles sont les dates légales ?", a: "En Belgique, du 3 au 31 janvier et du 1er au 31 juillet. Si le premier jour tombe un dimanche, les soldes commencent la veille." }, { q: "Le high-tech est-il soldé ?", a: "Les soldes concernent surtout la mode. En high-tech, les baisses visent plutôt les fins de série : comparez avec le plus bas prix connu." }];
   const rows = navCategories.map((c) => ({ c, l: live().map(withVerdict).filter((p) => p.category === c.slug && inStock(p) && new Set(p.history.map((h) => h.d)).size >= 3).sort((a, b) => b.history.length - a.history.length).slice(0, 5) })).filter((x) => x.l.length >= 2);

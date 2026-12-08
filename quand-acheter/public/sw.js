@@ -16,7 +16,7 @@ self.addEventListener("push", (e) => {
   e.waitUntil(self.registration.showNotification(titre, options));
 });
 
-// Clic : l'onglet déjà ouvert sur cette adresse, sinon un onglet du site qu'on y amène, sinon une nouvelle fenêtre. Jamais hors du site.
+// Clic : l'onglet déjà ouvert sur cette adresse, sinon une nouvelle fenêtre (on ne détourne pas un autre onglet du visiteur). Jamais hors du site.
 self.addEventListener("notificationclick", (e) => {
   e.notification.close();
   const url = sur(e.notification.data?.url);
@@ -24,7 +24,6 @@ self.addEventListener("notificationclick", (e) => {
     const onglets = (await self.clients.matchAll({ type: "window", includeUncontrolled: true })).filter((c) => c.url.startsWith(`${ORIGINE}/`));
     const meme = onglets.find((c) => c.url.split("?")[0] === url.split("?")[0]);
     if (meme) return meme.focus();
-    for (const c of onglets) { try { const n = await c.navigate(url); if (n) return n.focus(); } catch {} }
     return self.clients.openWindow(url);
   })());
 });

@@ -1,8 +1,10 @@
 // Chiffres de la page pilote (protégée par _middleware.js), en un seul endroit :
 // - clics vers les marchands, en direct, lus dans la base D1 « clics » (jours en UTC) ;
 // - ventes bol importées depuis le rapport de l'espace partenaire (table D1 « ventes_bol », montants privés) ;
-// - visites, sources et ventes Awin jour par jour, lues dans les métriques du matin (quand-acheter/pilote/metriques/<jour>.json).
+// - visites, sources et ventes Awin jour par jour, lues dans les métriques du matin (quand-acheter/pilote/metriques/<jour>.json) ;
+// - retour des visiteurs : alertes et notifications (table « fidelite »), abonnements actifs (« push_abonnes »), entrées par provenance (« usage_entrees »).
 import { TABLE_BOL } from "./bol.js";
+import { PROVENANCES } from "../api/usage.js";
 const H = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" };
 // Annonceurs : réseau d'affiliation et statut. Pour Awin, le statut vient du relevé du matin (rejoints / en attente) ;
 // les autres sont tenus ici à la main. « accepte » = le lien rapporte une commission.
@@ -60,6 +62,24 @@ async function ventesBol(db, d7, d30) {
   } catch { return { j7: null, j30: null, parJour: {}, dernierImport: null }; }
 }
 
+// Retour des visiteurs sur 7 jours, 30 jours et depuis le début (fidelite est gardée sans limite, usage_entrees 90 jours).
+// Une table absente (rien encore inscrit) donne des zéros, jamais une erreur.
+const EVENEMENTS = ["alerte-demande", "alerte-arret", "push-abonnement", "push-arret", "push-envoi", "push-mort"];
+export async function retour(db, d7, d30) {
+  const lire = async (sql, ...a) => { try { return (await db.prepare(sql).bind(...a).all()).results ?? []; } catch { return []; } };
+  const per = (x, k) => ({ j7: x?.[k + "7"] ?? 0, j30: x?.[k + "30"] ?? 0, tout: x?.[k] ?? 0 }), premier = (l) => l.reduce((d, x) => (!d || x.debut < d ? x.debut : d), null);
+  const [ev, actifs, en] = await Promise.all([
+    lire("SELECT evenement, SUM(CASE WHEN jour >= ? THEN n ELSE 0 END) AS n7, SUM(CASE WHEN jour >= ? THEN n ELSE 0 END) AS n30, SUM(n) AS n, MIN(jour) AS debut FROM fidelite GROUP BY 1", d7, d30),
+    lire("SELECT COUNT(*) AS n FROM push_abonnes"),
+    lire(`SELECT source, SUM(CASE WHEN jour >= ? THEN entrees ELSE 0 END) AS e7, SUM(CASE WHEN jour >= ? THEN engagees ELSE 0 END) AS g7,
+      SUM(CASE WHEN jour >= ? THEN entrees ELSE 0 END) AS e30, SUM(CASE WHEN jour >= ? THEN engagees ELSE 0 END) AS g30,
+      SUM(entrees) AS e, SUM(engagees) AS g, MIN(jour) AS debut FROM usage_entrees GROUP BY 1`, d7, d7, d30, d30),
+  ]);
+  return { actifs: actifs[0]?.n ?? 0, debut: { fidelite: premier(ev), entrees: premier(en) },
+    evenements: Object.fromEntries(EVENEMENTS.map((k) => [k, per(ev.find((x) => x.evenement === k), "n")])),
+    entrees: Object.fromEntries(PROVENANCES.map((k) => { const x = en.find((y) => y.source === k); return [k, { entrees: per(x, "e"), engagees: per(x, "g") }]; })) };
+}
+
 export async function onRequestGet({ env }) {
   const db = env.CLICS, auj = jourMoins(0), d7 = jourMoins(6), d30 = jourMoins(29);
   const [m0, cumul] = await Promise.all([metriques([jourMoins(1)]), lireCumul()]);
@@ -72,7 +92,7 @@ export async function onRequestGet({ env }) {
     db.prepare("SELECT marchand, COUNT(*) AS n, MIN(jour) AS premier, SUM(site LIKE 'wanneer%') AS nl FROM clics GROUP BY 1 ORDER BY n DESC").all(),
     db.prepare("SELECT substr(jour, 1, 7) AS mois, marchand, COUNT(*) AS n FROM clics GROUP BY 1, 2").all(),
   ]);
-  const bol = await ventesBol(db, d7, d30);
+  const [bol, fidelite] = await Promise.all([ventesBol(db, d7, d30), retour(db, d7, d30)]);
   const jours = {};
   for (const { jour, marchand, n } of parJour.results) { const j = (jours[jour] ??= { clics: 0, payes: 0 }); j.clics += n; if (paye(marchand)) j.payes += n; }
   const m = await metriques(Array.from({ length: 14 }, (_, i) => jourMoins(i + 1)));
@@ -85,6 +105,7 @@ export async function onRequestGet({ env }) {
       return { jour: j, clics: jours[j]?.clics ?? 0, payes: jours[j]?.payes ?? 0, ventesBol: bol.parJour[j] ?? 0, visites: x?.visites?.total ?? null, belgique: x?.visites?.belgique ?? null }; }),
     hier: m[0] ? { jour: m[0].jour, sources: m[0].visites?.sourcesBE ?? [], pages: m[0].visites?.pagesBE ?? [], appareils: m[0].visites?.appareilsBE ?? {}, parSite: m[0].visites?.parSite ?? {} } : null,
     bol: { j7: bol.j7, j30: bol.j30, dernierImport: bol.dernierImport },
+    retour: fidelite,
     // Depuis le début : clics par annonceur (statut, réseau), mois par mois, et visites cumulées (pilote/metriques/cumul.json).
     macro: {
       debut: tout.results.reduce((d, x) => !d || x.premier < d ? x.premier : d, null),

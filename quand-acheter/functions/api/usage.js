@@ -1,8 +1,13 @@
 // Mesure d'usage anonyme, « à la Hotjar » sans cookie : public/usage.js envoie à la sortie de chaque page vue
-// { p: page, a: appareil, v: vue, e: entrée sur le site, g: visite engagée, s: paliers de défilement, t: secondes actives, c: clics, i: éléments cliquables }.
+// { p: page, a: appareil, v: vue, e: entrée sur le site, g: visite engagée, s: paliers de défilement, t: secondes actives, c: clics, i: éléments cliquables,
+//   u: utm_source d'un de nos messages, m: mode application, x: entrée sans site d'origine } (u, m, x seulement avec e ou g).
 // Rien qui identifie la personne : ni cookie, ni stockage sur l'appareil, ni identifiant, ni adresse IP (seule une empreinte horaire limite les abus).
 // Tout est agrégé dès l'écriture (compteurs par jour, page et case de grille de 2 % × 50 px) dans la base D1 « CLICS », et effacé après 90 jours.
 // Rebond : une entrée sur le site (venue d'ailleurs) sans clic et avec moins de 10 secondes d'activité.
+// Provenance des entrées (usage_entrees), pour mesurer le retour des visiteurs : chaque entrée compte pour UNE seule source, par priorité :
+// lien d'un de nos messages (utm_source alerte, push, lettre ou brevo), sinon mode application, sinon « directe » (sans site d'origine :
+// favori, adresse tapée, lien ouvert depuis une application). Les sources s'additionnent donc sans double compte. Les entrées venues
+// d'un autre site (moteur de recherche, lien) n'y sont pas. « engagees » : paquet g reçu avec la même source.
 import { SEGMENTS } from "../../config/adresses-nl.mjs";
 const MAX_OCTETS = 8000, MAX_IP = 240, MAX_JOUR = 80000, GARDE = 90;
 const fini = () => new Response(null, { status: 204, headers: { "Cache-Control": "no-store" } });
@@ -17,7 +22,11 @@ export const TABLES = [
   `CREATE TABLE IF NOT EXISTS usage_elements (jour TEXT NOT NULL, site TEXT NOT NULL, modele TEXT NOT NULL, cible TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0,
     PRIMARY KEY (jour, site, modele, cible))`,
   "CREATE TABLE IF NOT EXISTS usage_jour (jour TEXT PRIMARY KEY, n INTEGER NOT NULL)",
+  `CREATE TABLE IF NOT EXISTS usage_entrees (jour TEXT NOT NULL, site TEXT NOT NULL, source TEXT NOT NULL, entrees INTEGER NOT NULL DEFAULT 0,
+    engagees INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (jour, site, source))`,
 ];
+export const UTM = ["alerte", "push", "lettre", "brevo"], PROVENANCES = [...UTM, "application", "directe"];
+export const provenance = (b) => (UTM.includes(b.u) ? b.u : b.m === 1 ? "application" : b.x === 1 ? "directe" : null);
 let pret = false;
 export async function preparer(db) { if (!pret) { await db.batch(TABLES.map((t) => db.prepare(t))); pret = true; } }
 
@@ -58,6 +67,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
     const clics = (Array.isArray(b.c) ? b.c : []).slice(0, 60).filter((c) => Array.isArray(c) && ent(c[0], 49) !== null && ent(c[1], 399) !== null
       && typeof c[2] === "string" && CIBLE.test(c[2]) && ["c", "m", "r"].includes(c[3]) && ent(c[4], 50));
     const elements = [...new Set((Array.isArray(b.i) ? b.i : []).filter((c) => typeof c === "string" && CIBLE.test(c)))].slice(0, 50);
+    const src = entree || engagee ? provenance(b) : null;
     if (!vue && !engagee && !paliers && !sec && !clics.length && !elements.length) return fini();
     if (await tropDeDemandes(request)) return fini();
     await preparer(db);
@@ -75,12 +85,14 @@ export async function onRequestPost({ request, env, waitUntil }) {
         ON CONFLICT(jour, site, page, appareil, gx, gy, cible, type) DO UPDATE SET n = n + excluded.n`).bind(jour, site, page, mod, app, c[0], c[1], c[2], c[3], c[4])),
       ...elements.map((c) => db.prepare(`INSERT INTO usage_elements (jour, site, modele, cible, n) VALUES (?, ?, ?, ?, 1)
         ON CONFLICT(jour, site, modele, cible) DO UPDATE SET n = n + 1`).bind(jour, site, mod, c)),
+      ...(src ? [db.prepare(`INSERT INTO usage_entrees (jour, site, source, entrees, engagees) VALUES (?, ?, ?, ?, ?)
+        ON CONFLICT(jour, site, source) DO UPDATE SET entrees = entrees + excluded.entrees, engagees = engagees + excluded.engagees`).bind(jour, site, src, entree, engagee)] : []),
     ];
     await db.batch(q);
     // De temps en temps, on efface ce qui a plus de 90 jours.
     if (Math.random() < 0.01) {
       const limite = new Date(Date.now() - GARDE * 864e5).toISOString().slice(0, 10);
-      const purge = db.batch(["usage_pages", "usage_clics", "usage_elements", "usage_jour"].map((x) => db.prepare(`DELETE FROM ${x} WHERE jour < ?`).bind(limite)));
+      const purge = db.batch(["usage_pages", "usage_clics", "usage_elements", "usage_jour", "usage_entrees"].map((x) => db.prepare(`DELETE FROM ${x} WHERE jour < ?`).bind(limite)));
       if (waitUntil) waitUntil(purge.catch(() => {})); else await purge;
     }
   } catch { /* une mesure perdue ne doit jamais gêner la visite */ }

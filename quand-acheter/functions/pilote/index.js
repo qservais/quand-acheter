@@ -268,6 +268,11 @@ const page = (nonce) => `<!doctype html>
           <div class="carte"><div class="tete"><h2 id="ch-sources-t">Sources des visiteurs belges</h2></div><div class="defile" id="ch-sources"></div></div>
         </div>
         <div class="carte"><div class="tete"><h2>Jour par jour</h2></div><div class="defile" id="ch-jours"></div></div>
+        <h2 class="sous-titre">Retour des visiteurs</h2>
+        <div class="kpis" id="ch-retour-kpis"></div>
+        <div class="carte"><div class="tete"><h2>Alertes et notifications</h2><span class="plus faible" id="ch-fidelite-t"></span></div><div class="defile" id="ch-fidelite"></div></div>
+        <div class="carte"><div class="tete"><h2>Entrées sur le site par provenance</h2><span class="plus faible">entrées · part engagée</span></div><div class="defile" id="ch-entrees"></div></div>
+        <p class="aide"><b>Demande d'alerte</b> : adresse envoyée depuis le site ; l'inscription n'est faite qu'après confirmation par e-mail, chez Brevo. <b>Abonnement mort</b> : refusé par le service de notifications du navigateur, donc supprimé. <b>Provenance</b> : chaque entrée sur le site compte une seule fois, dans cet ordre : lien d'un e-mail ou d'une notification, sinon mode application (site installé), sinon directe (sans site d'origine : favori, adresse tapée, lien ouvert depuis une application). Les entrées venues d'un moteur de recherche ou d'un autre site n'y sont pas. <b>Engagée</b> : au moins un clic ou 10 secondes d'activité. Entrées gardées 90 jours : « depuis le début » s'arrête là.</p>
         <h2 class="sous-titre" id="ch-macro-t">Depuis le début</h2>
         <div class="kpis" id="ch-macro-kpis"></div>
         <div class="carte"><div class="tete"><h2>Clics par annonceur</h2><span class="plus faible">réseau et statut de partenariat</span></div><div class="defile" id="ch-annonceurs"></div></div>
@@ -622,6 +627,7 @@ async function chiffres() {
     $("#ch-sources").replaceChildren(tableau([["Source"], ["Visites", "n"]], (h?.sources ?? []).map((x) => [x.source || "Direct", nb(x.visites)]), "Pas encore relevé."));
     $("#ch-jours").replaceChildren(tableau([["Jour"], ["Visites", "n"], ["Belgique", "n"], ["Clics", "n"], ["Rémunérés", "n"], ["Ventes bol", "n"]], s.jours.map((j) => [jj(j.jour), nb(j.visites), nb(j.belgique), nb(j.clics), nb(j.payes), j.ventesBol ? nb(j.ventesBol) : el("span", { classe: "faible", texte: "–" })])));
     macro(s.macro);
+    retour(s.retour);
     $("#ve-awin").replaceChildren(s.awin ? el("div", {},
       el("p", {}, el("b", { texte: aw ? nb(aw.total) + " vente" + (aw.total > 1 ? "s" : "") + " sur 7 jours" : "Pas de vente relevée" }), aw?.parProgramme ? " · " + Object.entries(aw.parProgramme).map(([k, v]) => k + " : " + v).join(", ") : ""),
       el("p", { classe: "aide", texte: "Programmes acceptés : " + (s.awin.rejoints.map((x) => x.nom).join(", ") || "aucun") + ". En attente de réponse : " + s.awin.enAttente + ". Les montants Awin sont dans votre espace Awin." })) : el("p", { classe: "aide", texte: "Relevé Awin pas encore disponible." }));
@@ -648,6 +654,27 @@ function macro(x) {
   })));
   $("#ch-mois").replaceChildren(tableau([["Mois"], ["Visites", "n"], ["Belgique", "n"], ["Clics", "n"], ["Rémunérés", "n"], ["Part rémunérée", "n"]], x.mois.toReversed().map((m) => [
     new Date(m.mois + "-01T12:00:00Z").toLocaleDateString("fr-BE", { month: "long", year: "numeric" }), nb(m.visites), nb(m.belgique), nb(m.clics), nb(m.payes), m.clics ? Math.round(m.payes / m.clics * 100) + " %" : "–"])));
+}
+
+// Retour des visiteurs : alertes e-mail, notifications, et entrées sur le site par provenance (7 jours, 30 jours, depuis le début).
+const PROV = { alerte: "Alerte e-mail", push: "Notification", lettre: "Lettre du jeudi", brevo: "Rappel par e-mail", application: "Mode application", directe: "Directe" };
+const EVTS = [["alerte-demande", "Demandes d'alerte e-mail", "confirmées chez Brevo"], ["alerte-arret", "Désinscriptions des alertes"], ["push-abonnement", "Abonnements aux notifications"],
+  ["push-arret", "Arrêts des notifications"], ["push-envoi", "Notifications envoyées"], ["push-mort", "Abonnements morts", "supprimés"]];
+function retour(r) {
+  if (!r) return;
+  const e = r.evenements, s = r.entrees, P = ["j7", "j30", "tout"], ajoute = (l, k) => Object.fromEntries(P.map((p) => [p, l.reduce((t, x) => t + s[x][k][p], 0)]));
+  const msg = ["alerte", "push", "lettre", "brevo"], mE = ajoute(msg, "entrees"), mG = ajoute(msg, "engagees"), dE = ajoute(["application", "directe"], "entrees"), dG = ajoute(["application", "directe"], "engagees");
+  $("#ch-retour-kpis").replaceChildren(
+    kpi("message", "Demandes d'alerte · 30 jours", nb(e["alerte-demande"].j30), nb(e["alerte-demande"].j7) + " sur 7 jours · " + nb(e["alerte-arret"].j30) + " désinscription" + (e["alerte-arret"].j30 > 1 ? "s" : "")),
+    kpi("alerte", "Notifications actives", nb(r.actifs), nb(e["push-abonnement"].j30) + " abonnement" + (e["push-abonnement"].j30 > 1 ? "s" : "") + " et " + nb(e["push-arret"].j30) + " arrêt" + (e["push-arret"].j30 > 1 ? "s" : "") + " sur 30 jours"),
+    kpi("boite", "Retours par nos messages · 30 jours", nb(mE.j30), mE.j30 ? pc(mG.j30, mE.j30) + " engagées · e-mails, notifications, lettre" : "e-mails, notifications, lettre"),
+    kpi("accueil", "Directes ou en application · 30 jours", nb(dE.j30), dE.j30 ? pc(dG.j30, dE.j30) + " engagées · " + nb(s.application.entrees.j30) + " en application" : "favori, adresse tapée, site installé"));
+  $("#ch-fidelite-t").textContent = r.debut.fidelite ? "depuis le " + jj(r.debut.fidelite) : "";
+  $("#ch-fidelite").replaceChildren(tableau([["Événement"], ["7 jours", "n"], ["30 jours", "n"], ["Depuis le début", "n"]], EVTS.map(([k, l, d]) => [el("span", {}, el("b", { texte: l }), d ? el("span", { classe: "faible", texte: " · " + d }) : null), nb(e[k].j7), nb(e[k].j30), nb(e[k].tout)])));
+  const ligne = (l, E, G) => [l, ...P.map((p) => el("span", { title: E[p] ? nb(G[p]) + " engagées sur " + nb(E[p]) : null }, nb(E[p]), E[p] ? el("span", { classe: "faible", texte: " · " + pc(G[p], E[p]) }) : null))];
+  const tE = ajoute(Object.keys(PROV), "entrees"), tG = ajoute(Object.keys(PROV), "engagees");
+  $("#ch-entrees").replaceChildren(tableau([["Provenance"], ["7 jours", "n"], ["30 jours", "n"], ["Depuis le début", "n"]], [
+    ...Object.entries(PROV).map(([k, l]) => ligne(el("b", { texte: l }), s[k].entrees, s[k].engagees)), ligne(el("b", { texte: "Total" }), tE, tG)]));
 }
 
 /* ---------- Usage ---------- */

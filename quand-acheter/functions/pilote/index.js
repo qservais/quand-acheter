@@ -63,6 +63,7 @@ main{padding:24px 28px 80px;max-width:1240px}
 .deux{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px}
 .badge{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 7px;border-radius:999px;font-size:12px;font-weight:650;background:var(--primary);color:var(--primary-ink)}
 .badge.discret{background:var(--surface-2);color:var(--muted);border:1px solid var(--line)}
+.sous-titre{margin:18px 0 0;font-size:17px;font-weight:650;letter-spacing:-.01em}
 .pastille{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;padding:3px 9px;border-radius:999px;border:1px solid;white-space:nowrap}
 .pastille.ok{color:var(--ok);background:var(--ok-soft);border-color:var(--ok-line)}
 .pastille.warn{color:var(--warn);background:var(--warn-soft);border-color:var(--warn-line)}
@@ -267,6 +268,10 @@ const page = (nonce) => `<!doctype html>
           <div class="carte"><div class="tete"><h2 id="ch-sources-t">Sources des visiteurs belges</h2></div><div class="defile" id="ch-sources"></div></div>
         </div>
         <div class="carte"><div class="tete"><h2>Jour par jour</h2></div><div class="defile" id="ch-jours"></div></div>
+        <h2 class="sous-titre" id="ch-macro-t">Depuis le début</h2>
+        <div class="kpis" id="ch-macro-kpis"></div>
+        <div class="carte"><div class="tete"><h2>Clics par annonceur</h2><span class="plus faible">réseau et statut de partenariat</span></div><div class="defile" id="ch-annonceurs"></div></div>
+        <div class="carte"><div class="tete"><h2>Mois par mois</h2></div><div class="defile" id="ch-mois"></div></div>
       </section>
 
       <section class="vue grille" data-vue="usage" hidden>
@@ -616,10 +621,33 @@ async function chiffres() {
     if (h) $("#ch-sources-t").textContent = "Sources des visiteurs belges · " + jj(h.jour);
     $("#ch-sources").replaceChildren(tableau([["Source"], ["Visites", "n"]], (h?.sources ?? []).map((x) => [x.source || "Direct", nb(x.visites)]), "Pas encore relevé."));
     $("#ch-jours").replaceChildren(tableau([["Jour"], ["Visites", "n"], ["Belgique", "n"], ["Clics", "n"], ["Rémunérés", "n"], ["Ventes bol", "n"]], s.jours.map((j) => [jj(j.jour), nb(j.visites), nb(j.belgique), nb(j.clics), nb(j.payes), j.ventesBol ? nb(j.ventesBol) : el("span", { classe: "faible", texte: "–" })])));
+    macro(s.macro);
     $("#ve-awin").replaceChildren(s.awin ? el("div", {},
       el("p", {}, el("b", { texte: aw ? nb(aw.total) + " vente" + (aw.total > 1 ? "s" : "") + " sur 7 jours" : "Pas de vente relevée" }), aw?.parProgramme ? " · " + Object.entries(aw.parProgramme).map(([k, v]) => k + " : " + v).join(", ") : ""),
       el("p", { classe: "aide", texte: "Programmes acceptés : " + (s.awin.rejoints.map((x) => x.nom).join(", ") || "aucun") + ". En attente de réponse : " + s.awin.enAttente + ". Les montants Awin sont dans votre espace Awin." })) : el("p", { classe: "aide", texte: "Relevé Awin pas encore disponible." }));
   } catch (e) { for (const id of ["#ap-kpis", "#ch-kpis", "#ap-graph", "#ch-marchands"]) erreur($(id), e); }
+}
+
+// Depuis le début : totaux, annonceurs (réseau, statut) et mois par mois. Les clics vers un marchand non partenaire
+// sont des commissions perdues : ils disent où postuler en priorité.
+const STATUTS = { accepte: ["ok", "Accepté"], attente: ["warn", "En attente"], refuse: ["bad", "Refusé"], "a-faire": ["info", "À demander"], aucun: ["neutre", "Pas de programme"], inconnu: ["neutre", "Inconnu"] };
+function macro(x) {
+  if (!x) return;
+  const tot = x.annonceurs.reduce((t, a) => t + a.n, 0), payes = x.annonceurs.filter((a) => a.statut === "accepte").reduce((t, a) => t + a.n, 0);
+  const perdus = x.annonceurs.filter((a) => a.statut !== "accepte").reduce((t, a) => t + a.n, 0), acceptes = new Set(x.annonceurs.filter((a) => a.statut === "accepte").map((a) => a.nom));
+  if (x.debut) $("#ch-macro-t").textContent = "Depuis le début · clics depuis le " + jj(x.debut) + (x.visites ? ", visites depuis le " + jj(x.visites.debut) : "");
+  $("#ch-macro-kpis").replaceChildren(
+    kpi("clic", "Clics vers les marchands", nb(tot), nb(payes) + " rémunérés (" + (tot ? Math.round(payes / tot * 100) : 0) + " %)"),
+    kpi("oeil", "Visites", x.visites ? nb(x.visites.total) : "–", x.visites ? nb(x.visites.belgique) + " de Belgique, jusqu'au " + jj(x.visites.fin) : "cumul pas encore calculé"),
+    kpi("clic", "Clics sans commission", nb(perdus), "vers des marchands non partenaires"),
+    kpi("euro", "Annonceurs acceptés", nb(acceptes.size), x.enAttente.length + " programme" + (x.enAttente.length > 1 ? "s" : "") + " Awin en attente"));
+  const max = Math.max(1, ...x.annonceurs.map((a) => a.n));
+  $("#ch-annonceurs").replaceChildren(tableau([["Annonceur"], ["Réseau"], ["Statut"], ["Clics"], ["dont NL", "n"], ["Depuis"]], x.annonceurs.map((a) => {
+    const [c, t] = STATUTS[a.statut] ?? STATUTS.inconnu;
+    return [el("b", { texte: a.nom }), el("span", { classe: "faible", texte: a.reseau }), el("span", { classe: "pastille " + c }, t), jauge(a.n, max, a.statut !== "accepte"), nb(a.nl), jj(a.premier)];
+  })));
+  $("#ch-mois").replaceChildren(tableau([["Mois"], ["Visites", "n"], ["Belgique", "n"], ["Clics", "n"], ["Rémunérés", "n"], ["Part rémunérée", "n"]], x.mois.toReversed().map((m) => [
+    new Date(m.mois + "-01T12:00:00Z").toLocaleDateString("fr-BE", { month: "long", year: "numeric" }), nb(m.visites), nb(m.belgique), nb(m.clics), nb(m.payes), m.clics ? Math.round(m.payes / m.clics * 100) + " %" : "–"])));
 }
 
 /* ---------- Usage ---------- */

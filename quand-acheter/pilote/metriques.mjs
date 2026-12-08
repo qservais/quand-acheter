@@ -10,7 +10,7 @@ const jour = process.argv[2] || new Date(Date.now() - 864e5).toISOString().slice
 const { CLOUDFLARE_API_TOKEN: CF, CLOUDFLARE_ACCOUNT_ID: ACC, AWIN_API_TOKEN: AWIN, PILOTE_MOT_DE_PASSE: PILOTE } = process.env;
 const D1 = "0370363f-79f1-4157-b4c7-3db010b64a5c", AWIN_ID = "3171293";
 // Marchands dont le lien rapporte une commission. À compléter quand un programme Awin est accepté.
-const PAYANTS = [/coolblue/i, /\bbol\b/i, /amazon/i];
+const PAYANTS = [/coolblue/i, /\bbol\b/i, /amazon/i, /dreamland/i];
 
 const sortie = { jour, genere: new Date().toISOString(), visites: null, clics: null, awin: null, daisycon: null, couverture: null, manque: [], erreurs: [] };
 const dir = new URL("./metriques/", import.meta.url);
@@ -158,6 +158,18 @@ else {
 sortie.couverture = await essai("couverture", async () => couverture());
 writeFileSync(new URL(`${jour}.json`, dir), JSON.stringify(sortie, null, 1) + "\n");
 if (revenus) writeFileSync(new URL(`${jour}.revenus.json`, dir), JSON.stringify(revenus) + "\n");
+// Cumuls depuis le premier relevé, mois par mois (vue Chiffres de la page pilote) : un seul fichier à lire pour elle.
+try {
+  const mois = {}, total = { jours: 0, visites: 0, belgique: 0, clics: 0, payes: 0 }, sources = {};
+  const fichiers = readdirSync(dir).filter((f) => /^\d{4}-\d\d-\d\d\.json$/.test(f)).sort();
+  for (const f of fichiers) {
+    const j = JSON.parse(readFileSync(new URL(f, dir), "utf8")), m = (mois[f.slice(0, 7)] ??= { jours: 0, visites: 0, belgique: 0, clics: 0, payes: 0 });
+    for (const x of [m, total]) { x.jours++; x.visites += j.visites?.total ?? 0; x.belgique += j.visites?.belgique ?? 0; x.clics += j.clics?.total ?? 0; x.payes += j.clics?.payes ?? 0; }
+    for (const { source, visites } of j.visites?.sourcesBE ?? []) if (!/^(localhost|127\.)/.test(source ?? "")) sources[source || "(direct)"] = (sources[source || "(direct)"] ?? 0) + visites;
+  }
+  writeFileSync(new URL("cumul.json", dir), JSON.stringify({ genere: sortie.genere, debut: fichiers[0]?.slice(0, 10) ?? null, fin: fichiers.at(-1)?.slice(0, 10) ?? null, total, mois,
+    sourcesBE: Object.entries(sources).sort((a, b) => b[1] - a[1]).slice(0, 12).map(([source, visites]) => ({ source, visites })) }, null, 1) + "\n");
+} catch (e) { sortie.erreurs.push("cumul : " + e.message); }
 console.log(`Métriques du ${jour} : visites BE ${sortie.visites?.belgique ?? "?"}, clics ${sortie.clics?.total ?? "?"}, payés ${sortie.clics?.partPayee ?? "?"} %.`);
 if (sortie.manque.length) console.log("Manque :", sortie.manque.join(" ; "));
 if (sortie.erreurs.length) console.log("Erreurs :", sortie.erreurs.join(" ; "));

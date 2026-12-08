@@ -1,0 +1,62 @@
+{
+ "genere": "2026-12-08T19:57:14.351Z",
+ "debut": "2026-11-29",
+ "fin": "2026-12-07",
+ "total": {
+  "jours": 9,
+  "visites": 856,
+  "belgique": 347,
+  "clics": 144,
+  "payes": 98
+ },
+ "mois": {
+  "2026-11": {
+   "jours": 2,
+   "visites": 80,
+   "belgique": 35,
+   "clics": 0,
+   "payes": 0
+  },
+  "2026-12": {
+   "jours": 7,
+   "visites": 776,
+   "belgique": 312,
+   "clics": 144,
+   "payes": 98
+  }
+ },
+ "sourcesBE": [
+  {
+   "source": "(direct)",
+   "visites": 195
+  },
+  {
+   "source": "www.google.com",
+   "visites": 26
+  },
+  {
+   "source": "quandacheter.com",
+   "visites": 15
+  },
+  {
+   "source": "wanneerkopen.com",
+   "visites": 7
+  },
+  {
+   "source": "chatgpt.com",
+   "visites": 7
+  },
+  {
+   "source": "search.google.com",
+   "visites": 1
+  },
+  {
+   "source": "ui.awin.com",
+   "visites": 1
+  },
+  {
+   "source": "duck.ai",
+   "visites": 1
+  }
+ ]
+}

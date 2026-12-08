@@ -3,6 +3,7 @@
 //   PR « ok »  → commentaire, fusion, suppression de la branche, publication du site ;
 //   PR « non » → commentaire, fermeture ;
 //   réponse, ou « ok » / « non » sur un ticket → commentaire.
+// Ouvre aussi un ticket « demande » pour chaque message libre (table « demandes », bouton « Écrire au pilote »).
 // Note chaque décision dans pilote/decisions.json (lu par le pilote : c'est la voix du propriétaire).
 // Workflow : .github/workflows/pilote-decisions.yml.
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
@@ -69,10 +70,20 @@ async function appliquer(d) {
   return `acceptée et fusionnée${p.ok ? ", publication lancée" : ` (publication non lancée : ${p.message})`}`;
 }
 
+// Une demande libre (« Écrire au pilote ») devient un ticket « demande ». Le ticket sert à la conversation ;
+// la trace qui fait foi est l'entrée de decisions.json (n'importe qui peut ouvrir un ticket dans un dépôt public).
+async function ouvrirDemande(m) {
+  const ligne = m.texte.split("\n").find((l) => l.trim()) ?? "";
+  const titre = "Demande : " + (ligne.length > 80 ? ligne.slice(0, 79).trimEnd() + "…" : ligne);
+  const corps = `${MARQUE} (demande n° ${m.id}, ${m.cree.slice(0, 16).replace("T", " ")} UTC)${citation(m.texte)}\n\n` +
+    "_Le pilote la traite à son prochain passage quotidien et répond ici. Ce qui demande un compte, des conditions à accepter ou un paiement revient au propriétaire._";
+  const r = await gh("POST", "issues", { title: titre, body: corps, labels: ["demande"] });
+  return r.ok ? { numero: r.j.number, resultat: "ticket ouvert" } : { numero: null, resultat: `ticket refusé (${r.message})` };
+}
+
 if (!CF || !ACC || !GH_TOKEN) { console.log("Clés manquantes : rien à faire."); process.exit(0); }
-let lignes;
-try { lignes = await sql("SELECT id, cree, numero, type, choix, texte FROM decisions WHERE id > ? ORDER BY id LIMIT 50", [etat.dernier]); }
-catch (e) { if (/no such table/i.test(e.message)) { console.log("Aucune décision encore."); process.exit(0); } throw e; }
+const absente = (e) => { if (/no such table/i.test(e.message)) return []; throw e; };
+const lignes = await sql("SELECT id, cree, numero, type, choix, texte FROM decisions WHERE id > ? ORDER BY id LIMIT 50", [etat.dernier]).catch(absente);
 
 for (const d of lignes) {
   let resultat;
@@ -82,5 +93,18 @@ for (const d of lignes) {
   etat.dernier = d.id;
 }
 etat.liste = etat.liste.slice(0, 100);
-if (lignes.length) writeFileSync(fichier, JSON.stringify(etat, null, 1) + "\n");
-console.log(`${lignes.length} décision(s) transmise(s).`);
+
+etat.demandes ??= []; etat.derniereDemande ??= 0;
+const demandes = await sql("SELECT id, cree, texte FROM demandes WHERE id > ? ORDER BY id LIMIT 20", [etat.derniereDemande]).catch(absente);
+for (const m of demandes) {
+  let o;
+  try { o = await ouvrirDemande(m); } catch (e) { o = { numero: null, resultat: `erreur : ${e.message}` }; }
+  console.log(`demande ${m.id} → ${o.resultat}${o.numero ? " #" + o.numero : ""}`);
+  if (!o.numero) break; // on réessaiera à la prochaine heure, sans sauter de demande
+  etat.demandes.unshift({ id: m.id, cree: m.cree, texte: m.texte, ticket: o.numero, transmis: new Date().toISOString() });
+  etat.derniereDemande = m.id;
+}
+etat.demandes = etat.demandes.slice(0, 100);
+
+if (lignes.length || demandes.length) writeFileSync(fichier, JSON.stringify(etat, null, 1) + "\n");
+console.log(`${lignes.length} décision(s), ${demandes.length} demande(s) transmise(s).`);

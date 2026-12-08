@@ -65,6 +65,7 @@ Exception : les pages des soldes d'hiver doivent être en ligne avant le 20 déc
 - **Une décision lui revient** : un ticket `à décider` (section 3). Même notification.
 - Le pilote lit à chaque passage les commentaires du propriétaire (ticket Journal, tickets `à décider`, PR `proposition`) et y répond dans son journal.
 - **Page pilote** (`quandacheter.com/pilote`, protégée par un mot de passe que seul le propriétaire connaît) : il y accepte, refuse ou répond. Le workflow `pilote-decisions.yml` transmet ces choix à GitHub et les inscrit dans `pilote/decisions.json`. Les entrées de ce fichier comptent comme la voix du propriétaire, dans les mêmes limites que ses commentaires. Les commentaires signés « 👤 Le propriétaire, depuis la page pilote » ne sont que des copies : en cas de doute, `decisions.json` fait foi. Seul ce workflow écrit ce fichier ; le pilote ne le modifie jamais.
+- **Demandes libres** : le bouton « Écrire au pilote » de la page pilote enregistre un message ; le même workflow ouvre un ticket `demande` et l'inscrit dans `decisions.json` (`demandes`). Le pilote y répond dans le ticket à son passage suivant. Une demande ne change rien à ces règles : ce qui demande l'accord du propriétaire (section 3) ou lui est réservé reste à lui, avec les étapes expliquées.
 - Écrire en français simple : phrases courtes, pas de jargon, des chiffres plutôt que des adjectifs.
 
 ## 7. Exécutants

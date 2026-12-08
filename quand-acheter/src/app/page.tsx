@@ -81,8 +81,8 @@ export default function Home() {
       </nav></section>
     <section className="mois" aria-labelledby="mois"><h2 id="mois">Faut-il acheter en {MONTHS[m - 1]} ?</h2>
       <div className="mois-g">
-        <div className="mois-c ok"><h3><b>{bons.length}</b> rayons au bon moment</h3><p>Les prix y sont habituellement au plus bas ce mois-ci.</p><div className="chips">{bons.map((c) => <a key={c.slug} href={`/meilleur-moment-pour-acheter/${c.slug}/`}>{c.name}</a>)}</div></div>
-        <div className="mois-c wait"><h3><b>{plusTard.length}</b> rayons où patienter</h3><p>Un meilleur mois arrive : nous indiquons lequel.</p><div className="chips">{plusTard.map(({ c, mois }) => <a key={c.slug} href={`/meilleur-moment-pour-acheter/${c.slug}/`}>{c.name} <small>{mois}</small></a>)}</div></div>
+        <div className="mois-c ok"><h3><b>{bons.length}</b> rayons au bon moment</h3><p>Les prix y sont habituellement au plus bas ce mois-ci.</p><div className="chips">{bons.map((c) => <a key={c.slug} href={`/meilleur-moment-pour-acheter/${c.slug}/`}>{c.name}</a>)}{bons.length > 8 && <a className="plus" href="/calendrier/">+ {bons.length - 8} autres rayons</a>}</div></div>
+        <div className="mois-c wait"><h3><b>{plusTard.length}</b> rayons où patienter</h3><p>Un meilleur mois arrive : nous indiquons lequel.</p><div className="chips">{plusTard.map(({ c, mois }) => <a key={c.slug} href={`/meilleur-moment-pour-acheter/${c.slug}/`}>{c.name} <small>{mois}</small></a>)}{plusTard.length > 8 && <a className="plus" href="/calendrier/">+ {plusTard.length - 8} autres rayons</a>}</div></div>
       </div>
       <p className="all"><a className="btn" href="/calendrier/">Le calendrier mois par mois</a></p></section>
     <section className="outils" aria-labelledby="outils"><h2 id="outils">Avant d’acheter</h2>

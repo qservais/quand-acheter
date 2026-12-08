@@ -108,6 +108,10 @@ main{padding:24px 28px 80px;max-width:1240px}
 .item summary svg.i{width:15px;height:15px;transition:transform .15s}.item details[open] summary svg.i{transform:rotate(90deg)}
 .item .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .item textarea{width:100%;font:inherit;font-size:14px;color:var(--ink);background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-sm);padding:10px 12px;min-height:92px;margin-top:10px;resize:vertical}
+.ecrire textarea{width:100%;font:inherit;font-size:15px;line-height:1.5;color:var(--ink);background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-sm);padding:12px 14px;min-height:150px;resize:vertical}
+.ecrire textarea:focus{outline:2px solid var(--primary);outline-offset:0;border-color:transparent}
+.ecrire .bas{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:12px}.ecrire .bas .aide{margin:0;flex:1 1 260px}
+.ecrire .exemples{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.ecrire .exemples button{font:inherit;font-size:13px;padding:5px 11px;border-radius:999px;border:1px dashed var(--line);background:transparent;color:var(--muted);cursor:pointer}.ecrire .exemples button:hover{color:var(--ink);border-color:var(--muted)}
 .item textarea:focus{outline:2px solid var(--primary);outline-offset:0;border-color:transparent}
 .aide{font-size:12.5px;color:var(--muted);margin-top:4px}
 .md{font-size:14px;line-height:1.6;color:var(--ink-2);margin-top:8px;padding:14px 16px;background:var(--surface-2);border:1px solid var(--line-2);border-radius:var(--r-sm);max-height:440px;overflow:auto;overflow-wrap:anywhere}
@@ -208,6 +212,7 @@ const page = (nonce) => `<!doctype html>
     <div class="marque"><span class="logo" data-i="pilote"></span><span>Pilote<small>QuandAcheter</small></span></div>
     <a href="#apercu" data-vue="apercu"><span data-i="accueil"></span>Aperçu</a>
     <a href="#decider" data-vue="decider"><span data-i="boite"></span>À décider<span class="badge" id="nb-nav" hidden></span></a>
+    <a href="#ecrire" data-vue="ecrire"><span data-i="message"></span>Écrire au pilote</a>
     <a href="#chiffres" data-vue="chiffres"><span data-i="graph"></span>Chiffres</a>
     <a href="#usage" data-vue="usage"><span data-i="cible"></span>Usage</a>
     <a href="#ventes" data-vue="ventes"><span data-i="panier"></span>Ventes</a>
@@ -219,6 +224,7 @@ const page = (nonce) => `<!doctype html>
       <div><h1 id="titre" tabindex="-1">Aperçu</h1><div class="sous" id="sous"></div></div>
       <div class="droite">
         <span class="etat-pilote" id="etat-pilote"><span class="point"></span><span>Pilote…</span></span>
+        <a class="btn petit" id="vers-ecrire" href="#ecrire"><span data-i="message"></span>Écrire</a>
         <button class="btn petit fantome" id="actualiser" type="button" aria-label="Actualiser"><span data-i="actualiser"></span><span class="sr">Actualiser</span></button>
       </div>
     </header>
@@ -237,6 +243,16 @@ const page = (nonce) => `<!doctype html>
         <div class="filtres" id="filtres" role="group" aria-label="Filtrer"></div>
         <div class="carte" id="file"></div>
         <div class="carte espace"><div class="tete"><h2>Vos décisions récentes</h2></div><div id="historique"></div></div>
+      </section>
+
+      <section class="vue grille" data-vue="ecrire" hidden>
+        <div class="carte ecrire"><div class="tete"><h2>Nouveau message</h2></div><div class="corps">
+          <p class="aide">Vous avez vu quelque chose (un marchand, un bug, une idée) ? Écrivez-le comme à quelqu'un. Le message devient un ticket « demande » dans l'heure ; le pilote le traite à son prochain passage (vers 9 h 30) et répond dans le ticket. S'il faut créer un compte, accepter des conditions ou payer, il vous dira exactement quoi faire.</p>
+          <div class="exemples" id="ec-exemples" role="group" aria-label="Exemples"></div>
+          <textarea id="ec-texte" maxlength="3000" aria-label="Votre message au pilote" placeholder="Par exemple : ajouter krefel.be via Sovrn, c'est possible ?"></textarea>
+          <div class="bas"><p class="aide">Dépôt public : le message sera visible sur GitHub. Ni mot de passe, ni montant, ni donnée personnelle.</p><span class="faible" id="ec-compte">0 / 3000</span><button class="btn primaire" id="ec-envoyer" type="button"><span data-i="message"></span>Envoyer au pilote</button></div>
+        </div></div>
+        <div class="carte"><div class="tete"><h2>Vos messages</h2></div><div id="ec-liste"></div></div>
       </section>
 
       <section class="vue grille" data-vue="chiffres" hidden>
@@ -422,13 +438,14 @@ const dessiner = (sel) => { const c = $(sel), f = graphes.get(sel); if (c && f &
 let attenteTaille; addEventListener("resize", () => { clearTimeout(attenteTaille); attenteTaille = setTimeout(() => graphes.forEach((_, k) => dessiner(k)), 150); });
 
 /* ---------- Navigation ---------- */
-const VUES = { apercu: ["Aperçu", "Ce que fait le pilote et ce qu'il attend de vous"], decider: ["À décider", "Propositions, questions et alertes du pilote"], chiffres: ["Chiffres", "Clics en direct ; visites relevées chaque matin pour la veille"], usage: ["Usage", "Où l'on clique, jusqu'où l'on lit, où l'on repart : mesure anonyme, en direct"], ventes: ["Ventes", "Commandes bol importées, ventes Awin et Daisycon"], journal: ["Journal", "Les comptes rendus du pilote, du plus récent au plus ancien"] };
+const VUES = { apercu: ["Aperçu", "Ce que fait le pilote et ce qu'il attend de vous"], decider: ["À décider", "Propositions, questions et alertes du pilote"], ecrire: ["Écrire au pilote", "Une demande, une idée, un souci vu sur le site : le pilote la prend en charge"], chiffres: ["Chiffres", "Clics en direct ; visites relevées chaque matin pour la veille"], usage: ["Usage", "Où l'on clique, jusqu'où l'on lit, où l'on repart : mesure anonyme, en direct"], ventes: ["Ventes", "Commandes bol importées, ventes Awin et Daisycon"], journal: ["Journal", "Les comptes rendus du pilote, du plus récent au plus ancien"] };
 function montrer() {
   const v = VUES[location.hash.slice(1)] ? location.hash.slice(1) : "apercu";
   document.querySelectorAll(".vue").forEach((s) => (s.hidden = s.dataset.vue !== v));
   document.querySelectorAll(".nav a").forEach((a) => a.dataset.vue === v ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
   graphes.forEach((_, k) => dessiner(k));
   if (v === "usage" && !us.charge) usage();
+  $("#vers-ecrire").style.display = v === "ecrire" ? "none" : "";
   $("#titre").textContent = VUES[v][0]; $("#sous").textContent = VUES[v][1]; document.title = VUES[v][0] + " · Pilote";
 }
 addEventListener("hashchange", () => { montrer(); scrollTo(0, 0); $("#titre").focus({ preventScroll: true }); });
@@ -511,6 +528,39 @@ async function decisions() {
     file.sort((x, y) => ({ al: 0, q: 1, pr: 2 }[x.genre] - { al: 0, q: 1, pr: 2 }[y.genre]) || new Date(y.created_at) - new Date(x.created_at));
     dessinerFile(); apercuFile();
   } catch (e) { erreur($("#file"), e); erreur($("#ap-file"), e); }
+}
+
+/* ---------- Écrire au pilote ---------- */
+const EXEMPLES = ["Ajouter un marchand : ", "Ce prix me semble faux : ", "Idée de page : ", "Bug vu sur le site : "];
+$("#ec-exemples").replaceChildren(...EXEMPLES.map((x) => el("button", { type: "button", texte: x.replace(/ : $/, ""), onclick: () => { const z = $("#ec-texte"); if (!z.value.trim()) z.value = x; z.focus(); z.setSelectionRange(z.value.length, z.value.length); compter(); } })));
+const compter = () => { $("#ec-compte").textContent = $("#ec-texte").value.length + " / 3000"; };
+$("#ec-texte").addEventListener("input", compter);
+$("#ec-texte").addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) $("#ec-envoyer").click(); });
+$("#ec-envoyer").addEventListener("click", async () => {
+  const z = $("#ec-texte"), b = $("#ec-envoyer"), t = z.value.trim();
+  if (t.length < 3) { z.focus(); return; }
+  b.disabled = z.disabled = true;
+  try {
+    await local("/pilote/message", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ texte: t }) });
+    z.value = ""; compter(); toast("Message envoyé. Il devient un ticket dans l'heure ; le pilote le traite à son prochain passage.");
+    await messages();
+  } catch (e) { toast("Pas envoyé : " + e.message, true); }
+  b.disabled = z.disabled = false;
+});
+async function messages() {
+  const cible = $("#ec-liste");
+  try {
+    const [liste, tickets] = await Promise.all([local("/pilote/message"), gh("/issues?state=all&labels=demande&per_page=50").catch(() => [])]);
+    const parId = Object.fromEntries((transmis.demandes ?? []).map((d) => [d.id, d.ticket]));
+    const tk = Object.fromEntries(tickets.map((i) => [i.number, i]));
+    cible.replaceChildren(tableau([["Quand"], ["Message"], ["État"]], liste.map((m) => {
+      const n = parId[m.id], i = n ? tk[n] : null;
+      const etat = !n ? el("span", { classe: "pastille warn" }, ico("horloge"), "en route vers GitHub")
+        : i?.state === "closed" ? el("span", { classe: "pastille ok" }, ico("ok"), lien(i.html_url, "traité · #" + n))
+        : el("span", { classe: "pastille info" }, ico("message"), lien("https://github.com/" + REPO + "/issues/" + n, "#" + n + (i?.comments ? " · " + i.comments + " réponse" + (i.comments > 1 ? "s" : "") : " · à traiter")));
+      return [date(m.cree), el("span", { texte: m.texte.length > 160 ? m.texte.slice(0, 159) + "…" : m.texte }), etat];
+    }), "Aucun message pour l'instant."));
+  } catch (e) { erreur(cible, e); }
 }
 
 /* ---------- Journal ---------- */
@@ -785,7 +835,7 @@ depot.addEventListener("drop", (e) => e.dataTransfer.files[0] && importer(e.data
 let charge = 0;
 async function tout() {
   const b = $("#actualiser"), i = b.querySelector("svg"); b.disabled = true; i.classList.add("tourne");
-  await Promise.allSettled([decisions(), journal(), chiffres(), ventes(), daisycon(), us.charge ? usage() : null]);
+  await Promise.allSettled([decisions().then(messages), journal(), chiffres(), ventes(), daisycon(), us.charge ? usage() : null]);
   charge = Date.now(); b.disabled = false; i.classList.remove("tourne");
 }
 $("#actualiser").addEventListener("click", tout);

@@ -7,6 +7,7 @@ import { allProducts, byCategory, categories } from "@/lib/data";
 import { families, members } from "@/lib/families";
 import { collections } from "@/lib/collections";
 import { tranches } from "@/lib/tranches";
+import { pasChers } from "@/lib/pas-cher";
 import { duels } from "@/lib/versus";
 import { magasins } from "@/lib/magasins";
 import { GUIDES } from "@/lib/guides";
@@ -24,6 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...collections().filter((c) => c.ok).map((c) => ({ url: SITE_URL + c.path, lastModified: latest(c.items) })),
     ...magasins().filter((m) => m.ok).map((m) => ({ url: SITE_URL + m.path, lastModified: latest(m.items) })),
     ...tranches().filter((t) => t.ok).map((t) => ({ url: SITE_URL + t.path, lastModified: latest(t.items) })),
+    ...pasChers().filter((x) => x.ok).map((x) => ({ url: SITE_URL + x.path, lastModified: latest(x.items) })),
     ...duels().map((d) => ({ url: u(`/comparer/${d.slug}`), lastModified: latest([...d.a.list, ...d.b.list]) })),
     ...GUIDES.map((g) => ({ url: u(`/guides/${g.slug}`), lastModified: g.updated })),
     ...allProducts().filter(listed).map((p) => ({ url: u(`/produit/${p.slug}`), lastModified: changed(p) }))];

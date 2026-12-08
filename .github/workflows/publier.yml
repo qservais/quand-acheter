@@ -1,8 +1,9 @@
 name: Publier le site
-# Construit les pages ici (6 heures possibles, contre 20 minutes chez Cloudflare), les dépose dans la version « site » du dépôt,
-# puis un commit de publication prévient Cloudflare, qui télécharge et vérifie le dépôt (scripts/publier.mjs). Aucune clé.
-# Quand : à chaque fusion de code (les données seules ne comptent pas) et toutes les 3 heures, de 7 h 15 à 22 h 15 (heure belge), s'il y a du neuf.
-# Les collectes (prix, flux, bol, archives) ne lancent plus de publication elles-mêmes : six par jour au plus au lieu de dizaines.
+# Construit les pages ici (6 heures possibles, contre 20 minutes chez Cloudflare), les dépose sur Cloudflare Workers et dans la version « site » du dépôt,
+# puis un commit de publication prévient Cloudflare Pages (secours), qui télécharge et vérifie le dépôt (scripts/publier.mjs).
+# Quand : à chaque fusion de code (les données seules ne comptent pas), après chaque flux appliqué (flux-journee.yml) et toutes les 3 heures,
+# de 7 h 15 à 22 h 15 (heure belge), s'il y a du neuf.
+# quandacheter.com et wanneerkopen.com se construisent en même temps, sur deux machines (environ 25 minutes au lieu de 40 l'une après l'autre).
 on:
   push:
     branches: [main]
@@ -12,11 +13,12 @@ on:
 permissions: { contents: write }
 # Une publication à la fois ; la dernière demandée attend son tour.
 concurrency: { group: publier, cancel-in-progress: false }
+env: { GH_TOKEN: "${{ github.token }}", R: "${{ github.repository }}" }
 jobs:
   # Rien de changé depuis la dernière publication (hors page pilote) : la publication programmée est sautée.
   neuf:
     runs-on: ubuntu-latest
-    outputs: { non: "${{ steps.v.outputs.non }}" }
+    outputs: { non: "${{ steps.v.outputs.non }}", src: "${{ steps.v.outputs.src }}", sha: "${{ steps.v.outputs.sha }}" }
     steps:
       - uses: actions/checkout@v4
         with: { ref: main, fetch-depth: 300 }
@@ -24,69 +26,108 @@ jobs:
         run: |
           SRC=$(git log -1 --format=%H -- quand-acheter ':!quand-acheter/publication.json' ':!quand-acheter/pilote')
           DERNIERE=$(node -p 'JSON.parse(require("fs").readFileSync("quand-acheter/publication.json","utf8")).source ?? ""')
+          # Les deux sites sont construits à partir de ce même commit (SHA), même si main avance entre-temps.
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"; echo "src=$SRC" >> "$GITHUB_OUTPUT"
           if [ "${{ github.event_name }}" = "schedule" ] && [ "$DERNIERE" = "$SRC" ]; then echo "Rien de neuf depuis la dernière publication."; echo "non=1" >> "$GITHUB_OUTPUT"; fi
-  publier:
+  fr:
     needs: neuf
     if: needs.neuf.outputs.non != '1'
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 75
+    outputs: { fichier: "${{ steps.archive.outputs.fichier }}", sha256: "${{ steps.archive.outputs.sha256 }}" }
     defaults: { run: { working-directory: quand-acheter } }
-    env: { GH_TOKEN: "${{ github.token }}", R: "${{ github.repository }}", WORKERS: "${{ secrets.CLOUDFLARE_DEPLOY_TOKEN != '' }}" }
     steps:
       - uses: actions/checkout@v4
-        with: { ref: main, fetch-depth: 300 }
+        with: { ref: "${{ needs.neuf.outputs.sha }}" }
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm, cache-dependency-path: quand-acheter/package-lock.json }
       - run: npm ci
-      - name: Construire
-        run: npm run construire
-        env: { SITE_URL: "https://quandacheter.com", NODE_OPTIONS: "--max-old-space-size=6144" }
-      # quandacheter.com part sur Cloudflare Workers pendant la construction néerlandaise (envoi réseau contre calcul) : une dizaine de minutes gagnées.
-      # Le processus survit à cette étape ; « Déposer sur Cloudflare Workers » attend son code de sortie.
-      - name: Déposer quandacheter.com sur Cloudflare Workers (en arrière-plan)
-        env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_DEPLOY_TOKEN }}", CLOUDFLARE_ACCOUNT_ID: "${{ secrets.CLOUDFLARE_ACCOUNT_ID }}", WRANGLER_SEND_METRICS: "false" }
+      - name: Construire quandacheter.com
         run: |
-          rm -f /tmp/workers-fr.code
-          ( cd worker && npx -y wrangler@4 deploy --env="" > /tmp/workers-fr.log 2>&1; echo $? > /tmp/workers-fr.code ) &
-      - name: Construire wanneerkopen.com
-        id: nl
-        continue-on-error: true
-        run: npm run construire:nl
-        env: { NODE_OPTIONS: "--max-old-space-size=6144" }
-      # Cloudflare Workers (100 000 fichiers au lieu de 20 000 sous Pages) : seulement les fichiers changés sont envoyés.
-      # Depuis le 8 décembre 2026, ce sont les Workers qui servent quandacheter.com et wanneerkopen.com (routes de zone).
-      # Pages reçoit encore le dépôt une semaine, en secours ; on y revient en supprimant les deux routes.
-      - name: Déposer sur Cloudflare Workers
-        env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_DEPLOY_TOKEN }}", CLOUDFLARE_ACCOUNT_ID: "${{ secrets.CLOUDFLARE_ACCOUNT_ID }}", WRANGLER_SEND_METRICS: "false" }
-        run: |
-          for i in $(seq 1 360); do [ -f /tmp/workers-fr.code ] && break; sleep 5; done
-          cat /tmp/workers-fr.log 2>/dev/null | grep -v "^Uploaded [0-9]* of" || true
-          [ "$(cat /tmp/workers-fr.code 2>/dev/null)" = 0 ] || { echo "Dépôt de quandacheter.com sur Workers raté ou trop long."; exit 1; }
-          if [ "${{ steps.nl.outcome }}" = "success" ] && [ -f .nl/out/index.html ] && [ -d .nl/worker ]; then (cd .nl/worker && npx -y wrangler@4 deploy --env nl); fi
-      - name: Déposer les pages
-        run: |
+          npm run construire
           N=$(find out -type f | wc -l); echo "$N fichiers, $(du -sh out | cut -f1)"
           if [ "$N" -lt 3000 ] || [ ! -f out/index.html ]; then echo "Construction incomplète."; exit 1; fi
-          F="site-${{ github.run_id }}.tar.gz"
-          tar --sort=name --mtime=@0 --owner=0 --group=0 -czf "/tmp/$F" -C out .
-          S=$(sha256sum "/tmp/$F" | cut -d' ' -f1)
+        env: { SITE_URL: "https://quandacheter.com", NODE_OPTIONS: "--max-old-space-size=6144" }
+      # L'envoi à Cloudflare Workers (réseau) et l'archive de secours (calcul) se font en même temps.
+      - name: Déposer sur Cloudflare Workers (en arrière-plan)
+        env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_DEPLOY_TOKEN }}", CLOUDFLARE_ACCOUNT_ID: "${{ secrets.CLOUDFLARE_ACCOUNT_ID }}", WRANGLER_SEND_METRICS: "false" }
+        run: |
+          rm -f /tmp/workers.code
+          ( cd worker && npx -y wrangler@4 deploy --env="" > /tmp/workers.log 2>&1; echo $? > /tmp/workers.code ) &
+      - name: Archive de secours (Cloudflare Pages)
+        id: archive
+        run: |
+          F="site-${{ github.run_id }}.tar.gz"; Z=$(command -v pigz || echo gzip)
+          tar --sort=name --mtime=@0 --owner=0 --group=0 -cf - -C out . | $Z -n > "/tmp/$F"
           gh release view site -R "$R" >/dev/null 2>&1 || gh release create site -R "$R" --prerelease --title "Pages du site" --notes "Pages construites automatiquement, reprises par Cloudflare Pages."
           for i in 1 2 3; do gh release upload site "/tmp/$F" -R "$R" --clobber && break; [ $i = 3 ] && exit 1; sleep 15; done
-          # Site néerlandais : s'il n'a pas pu être construit, l'ancien reste en ligne.
-          NL=$(node -p 'JSON.stringify(JSON.parse(require("fs").readFileSync("publication.json","utf8")).nl ?? null)')
-          if [ "${{ steps.nl.outcome }}" = "success" ] && [ -f .nl/out/index.html ] && [ "$(find .nl/out -type f | wc -l)" -gt 3000 ]; then
-            G="site-nl-${{ github.run_id }}.tar.gz"; echo "nl : $(find .nl/out -type f | wc -l) fichiers"
-            tar --sort=name --mtime=@0 --owner=0 --group=0 -czf "/tmp/$G" -C .nl/out .
-            for i in 1 2 3; do gh release upload site "/tmp/$G" -R "$R" --clobber && NL="{\"fichier\":\"$G\",\"sha256\":\"$(sha256sum "/tmp/$G" | cut -d' ' -f1)\"}" && break; sleep 15; done
-          fi
-          SRC=$(git log -1 --format=%H -- . ':!publication.json' ':!pilote')
-          echo "{\"fichier\":\"$F\",\"sha256\":\"$S\",\"nl\":$NL,\"source\":\"$SRC\"}" > publication.json
+          echo "fichier=$F" >> "$GITHUB_OUTPUT"; echo "sha256=$(sha256sum "/tmp/$F" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - name: Fin du dépôt sur Cloudflare Workers
+        run: |
+          for i in $(seq 1 360); do [ -f /tmp/workers.code ] && break; sleep 5; done
+          grep -v "^Uploaded [0-9]* of" /tmp/workers.log || true
+          [ "$(cat /tmp/workers.code 2>/dev/null)" = 0 ] || { echo "Dépôt de quandacheter.com sur Workers raté ou trop long."; exit 1; }
+  # Site néerlandais : s'il n'a pas pu être construit ou déposé, l'ancien reste en ligne et quandacheter.com est publié quand même.
+  nl:
+    needs: neuf
+    if: needs.neuf.outputs.non != '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    outputs: { nl: "${{ steps.archive.outputs.nl }}" }
+    defaults: { run: { working-directory: quand-acheter } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "${{ needs.neuf.outputs.sha }}" }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: quand-acheter/package-lock.json }
+      - run: npm ci
+      - name: Construire wanneerkopen.com
+        run: |
+          npm run construire:nl
+          N=$(find .nl/out -type f | wc -l); echo "$N fichiers, $(du -sh .nl/out | cut -f1)"
+          if [ "$N" -le 3000 ] || [ ! -f .nl/out/index.html ] || [ ! -d .nl/worker ]; then echo "Construction incomplète."; exit 1; fi
+        env: { NODE_OPTIONS: "--max-old-space-size=6144" }
+      - name: Déposer sur Cloudflare Workers (en arrière-plan)
+        env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_DEPLOY_TOKEN }}", CLOUDFLARE_ACCOUNT_ID: "${{ secrets.CLOUDFLARE_ACCOUNT_ID }}", WRANGLER_SEND_METRICS: "false" }
+        run: |
+          rm -f /tmp/workers.code
+          ( cd .nl/worker && npx -y wrangler@4 deploy --env nl > /tmp/workers.log 2>&1; echo $? > /tmp/workers.code ) &
+      - name: Archive de secours (Cloudflare Pages)
+        id: archive
+        run: |
+          G="site-nl-${{ github.run_id }}.tar.gz"; Z=$(command -v pigz || echo gzip)
+          tar --sort=name --mtime=@0 --owner=0 --group=0 -cf - -C .nl/out . | $Z -n > "/tmp/$G"
+          for i in 1 2 3; do gh release upload site "/tmp/$G" -R "$R" --clobber && echo "nl={\"fichier\":\"$G\",\"sha256\":\"$(sha256sum "/tmp/$G" | cut -d' ' -f1)\"}" >> "$GITHUB_OUTPUT" && break; sleep 15; done
+      - name: Fin du dépôt sur Cloudflare Workers
+        run: |
+          for i in $(seq 1 360); do [ -f /tmp/workers.code ] && break; sleep 5; done
+          grep -v "^Uploaded [0-9]* of" /tmp/workers.log || true
+          [ "$(cat /tmp/workers.code 2>/dev/null)" = 0 ] || { echo "Dépôt de wanneerkopen.com sur Workers raté ou trop long."; exit 1; }
+  # publication.json : les archives de secours et le commit construit ; ce commit prévient Cloudflare Pages.
+  publier:
+    needs: [neuf, fr, nl]
+    if: always() && needs.fr.result == 'success'
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: quand-acheter } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
       - name: Prévenir Cloudflare
+        env: { NLNEUF: "${{ needs.nl.result == 'success' && needs.nl.outputs.nl || '' }}" }
         run: |
           git config user.name "quandacheter-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add publication.json && git commit -m "Publication du $(date -u '+%F %H:%M')"
-          for i in 1 2 3 4; do git pull --rebase --autostash && git push && exit 0; sleep 10; done; exit 1
+          for i in 1 2 3 4; do
+            git pull -q --rebase --autostash
+            # Site néerlandais pas reconstruit : l'ancienne archive reste.
+            NL=${NLNEUF:-$(node -p 'JSON.stringify(JSON.parse(require("fs").readFileSync("publication.json","utf8")).nl ?? null)')}
+            echo "{\"fichier\":\"${{ needs.fr.outputs.fichier }}\",\"sha256\":\"${{ needs.fr.outputs.sha256 }}\",\"nl\":$NL,\"source\":\"${{ needs.neuf.outputs.src }}\"}" > publication.json
+            git add publication.json && git commit -qm "Publication du $(date -u '+%F %H:%M')" && git push -q && exit 0
+            git reset -q --hard origin/main; sleep 10
+          done; exit 1
       - name: Garder les trois derniers dépôts
         continue-on-error: true
         run: gh release view site -R "$R" --json assets --jq '(.assets|map(select(.name|startswith("site-nl-")))|sort_by(.createdAt)|reverse|.[3:][].name),(.assets|map(select(.name|startswith("site-nl-")|not))|sort_by(.createdAt)|reverse|.[3:][].name)' | while read -r n; do gh release delete-asset site "$n" -R "$R" -y; done
+      - name: Échec du site néerlandais
+        if: needs.nl.result != 'success'
+        run: echo "::warning::wanneerkopen.com n'a pas été republié ; l'ancienne version reste en ligne."

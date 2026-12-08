@@ -1,0 +1,17 @@
+/* Carte « Bon à savoir » (BonASavoir.tsx) : une offre partenaire discrète, dans le vocabulaire des sections du site. */
+.bas{margin-top:32px;padding:24px 26px 22px;border-radius:var(--r);background:var(--sand);display:flex;flex-direction:column;gap:8px;max-width:520px}
+.bas p{margin:0}
+.bas-e{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:13px;color:var(--muted)}.bas-e span{color:var(--ink);font-weight:600}
+.bas-t{font-size:19px;font-weight:600;letter-spacing:-.015em;line-height:1.25;text-wrap:balance}
+.bas-p{font-size:15px;line-height:1.5;color:var(--ink)}
+.bas-b{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:6px;padding:0 20px;border-radius:var(--pill);background:var(--ink);color:var(--paper);font-weight:600;font-size:15px;text-decoration:none;transition:opacity .2s var(--ease)}
+@media (hover:hover){.bas-b:hover{opacity:.85}}
+.bas-b:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.bas-m{font-size:12.5px;line-height:1.45;color:var(--muted)}.bas-a{color:var(--red)}
+/* Guides : dans la marge de droite quand elle est assez large, collée en haut de l'écran pendant la lecture ; sinon à la fin des sections. */
+@media (min-width:1400px){
+  .guide{position:relative}
+  .bas-g{position:absolute;top:0;bottom:0;left:calc(100% + 32px);width:240px}
+  .bas-g .bas{position:sticky;top:calc(var(--hh) + 24px);margin-top:180px;padding:20px 20px 18px}
+  .bas-g .bas-t{font-size:17px}.bas-g .bas-p{font-size:14px}
+}

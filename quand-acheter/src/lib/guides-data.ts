@@ -1159,6 +1159,58 @@ export const MORE: Guide[] = [
   "sources": []
  },
  {
+  "slug": "consommation-electromenager",
+  "short": "Consommation de l’électroménager",
+  "title": "Combien consomme votre électroménager ?",
+  "topic": "Maison",
+  "cat": "lave-linge",
+  "updated": "2026-12-08",
+  "description": "En moyenne, un lave-linge récent consomme 180 kWh par an et un lave-vaisselle 220 kWh : environ 64 € et 79 € au prix moyen du kWh en Belgique.",
+  "answer": "En moyenne, un lave-linge récent consomme environ 180 kWh par an, un sèche-linge 200 kWh, un lave-vaisselle 220 kWh, un réfrigérateur combiné 190 kWh et un congélateur 215 kWh. Au prix moyen de l’électricité en Belgique (35,8 centimes le kWh), cela représente de 64 à 79 € par an et par appareil.",
+  "sections": [
+   {
+    "h": "Les moyennes par appareil",
+    "p": [
+     "Lave-linge : environ 180 kWh par an (classe A+++, 200 lavages). Sèche-linge à pompe à chaleur : environ 200 kWh (100 cycles). Lave-vaisselle : environ 220 kWh (5 cycles par semaine). Réfrigérateur combiné : 150 à 190 kWh. Congélateur : 180 à 250 kWh.",
+     "Un appareil ancien consomme nettement plus : un lave-vaisselle de classe C tourne autour de 380 kWh par an, un réfrigérateur combiné de classe C autour de 500 kWh."
+    ]
+   },
+   {
+    "h": "Lire l’étiquette énergie",
+    "p": [
+     "Depuis 2021, l’étiquette européenne va de A à G et donne la consommation en kWh : pour 100 cycles sur un lave-linge ou un lave-vaisselle, par an sur un réfrigérateur ou un congélateur. Comparez ce chiffre plutôt que la lettre seule."
+    ]
+   },
+   {
+    "h": "Ce que cela coûte chaque année",
+    "p": [
+     "Multipliez les kWh par le prix de votre kWh, indiqué sur votre facture. Au prix moyen belge de 35,8 centimes (Eurostat, premier semestre 2026, taxes comprises), 180 kWh coûtent environ 64 €.",
+     "Entre deux modèles, 50 kWh d’écart par an représentent environ 18 € : sur dix ans, 180 €. Mettez ce chiffre en face de la différence de prix à l’achat."
+    ]
+   },
+   {
+    "h": "Réduire la facture sans changer d’appareil",
+    "p": [
+     "Lavez à 30 ou 40 °C et remplissez la machine. Avec un tarif bihoraire ou dynamique, lancez les appareils aux heures où le kWh coûte le moins. Le prix de votre contrat d’électricité compte autant que la classe de l’appareil : comparez-le de temps en temps."
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "name": "CallMePower, consommation des électroménagers",
+    "url": "https://callmepower.be/fr/energie/guides/consommation/electromenagers"
+   },
+   {
+    "name": "Selectra, prix de l’électricité (Eurostat, 1er semestre 2026)",
+    "url": "https://selectra.be/fr/energie/actualites/electricite-prix-belgique-europe-eurostat"
+   },
+   {
+    "name": "Commission européenne, comprendre l’étiquette énergie",
+    "url": "https://energy-efficient-products.ec.europa.eu/ecodesign-and-energy-label/understanding-energy-label_fr"
+   }
+  ]
+ },
+ {
   "slug": "lire-graphique-prix",
   "short": "Lire un graphique de prix",
   "title": "Comment lire un graphique de prix ?",
@@ -1386,7 +1438,7 @@ export const MORE: Guide[] = [
   "title": "Payer en plusieurs fois : est-ce gratuit ?",
   "topic": "Prix et promos",
   "cat": null,
-  "updated": "2026-11-29",
+  "updated": "2026-12-08",
   "description": "Pas toujours. Vérifiez le taux annuel (TAEG), les frais de dossier et les pénalités de retard. Additionnez toutes les mensualités : c’est le vrai prix.",
   "answer": "Pas toujours. Vérifiez le taux annuel (TAEG), les frais de dossier et les pénalités de retard. Additionnez toutes les mensualités : c’est le vrai prix.",
   "sections": [
@@ -1407,9 +1459,20 @@ export const MORE: Guide[] = [
     "p": [
      "Une offre de crédit est un engagement. Comparez-la à une épargne de quelques mois et à une promotion à venir."
     ]
+   },
+   {
+    "h": "Ou attendre le bon mois",
+    "p": [
+     "Pour beaucoup de produits, le prix suit les saisons. Si l’achat peut attendre quelques semaines, regardez le meilleur mois du rayon : la baisse attendue dépasse parfois le coût d’un crédit, sans engagement."
+    ]
    }
   ],
-  "sources": []
+  "sources": [
+   {
+    "name": "Wikifin (FSMA), combien coûte un prêt ?",
+    "url": "https://www.wikifin.be/fr/thematiques/emprunter/credits-la-consommation/taeg"
+   }
+  ]
  },
  {
   "slug": "frais-livraison-retour",

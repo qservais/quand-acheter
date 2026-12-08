@@ -6,8 +6,9 @@
 //   lien : lien affilié. VIDE = en attente d'acceptation : rien n'est affiché sur le site (aperçu seulement avec next dev).
 //   du / au : dates incluses. priorite : la plus haute gagne ; à égalité, une offre par jour à tour de rôle.
 //   contextes : { pages: ["combustible"], rayons: ["lave-linge"], guides: ["consommation-electromenager"] }
-//   etiquette (commence par « Partenaire »), titre, texte, bouton.
-//   Dans titre et texte : {kwh} et {euros} (config/consommations.mjs, rayon de la page), {appareil} / {Appareil}, {prix} (mazout du jour).
+//   Bannière animée (même dessin que les bannières du site) : accroche (le gros chiffre) et sous (sa légende), etiquette (commence
+//   par « Partenaire »), titre, texte (une ligne), image (illustration 220 × 170 dans public/bannieres/), bouton.
+//   Dans accroche, sous, titre et texte : {kwh} et {euros} (config/consommations.mjs, rayon de la page), {appareil} / {Appareil}, {prix} (mazout du jour).
 //   Une valeur absente sur la page = pas de carte.
 //   mentions : OBLIGATOIRES pour "credit" et "placement" (sinon la carte n'est jamais montrée).
 //     Crédit : « Attention, emprunter de l'argent coûte aussi de l'argent. » + l'exemple représentatif (montant, durée, taux débiteur fixe,
@@ -18,23 +19,27 @@ const ELECTROMENAGER = ["lave-linge", "seche-linge", "lave-vaisselle", "refriger
 export const OFFRES = [
   { id: "mega", marchand: "Mega", type: "energie", lien: "", du: "2026-12-08", au: "2027-12-31", priorite: 1,
     contextes: { rayons: ELECTROMENAGER, guides: ["consommation-electromenager"] },
-    etiquette: "Partenaire · Électricité", titre: "{Appareil} consomme environ {kwh} kWh par an",
-    texte: "En moyenne, soit près de {euros} par an au prix moyen de l’électricité en Belgique. Le prix de votre kWh pèse autant que la classe énergétique.",
+    accroche: "{kwh} kWh", sous: "par an, en moyenne", etiquette: "Partenaire · Électricité", image: "/bannieres/electricite.svg",
+    titre: "{Appareil} coûte près de {euros} d’électricité par an",
+    texte: "Le prix de votre kWh compte autant que l’étiquette énergie.",
     bouton: "Voir les tarifs Mega" },
   { id: "frank", marchand: "Frank Energie", type: "energie", lien: "", du: "2026-12-08", au: "2027-12-31", priorite: 1,
     contextes: { rayons: ELECTROMENAGER, guides: ["consommation-electromenager"] },
-    etiquette: "Partenaire · Électricité", titre: "{Appareil} : environ {kwh} kWh par an",
-    texte: "En moyenne, près de {euros} par an. Avec un tarif dynamique, le prix du kWh change d’heure en heure : lancer l’appareil aux heures creuses fait baisser la note.",
+    accroche: "{kwh} kWh", sous: "par an, en moyenne", etiquette: "Partenaire · Électricité", image: "/bannieres/electricite.svg",
+    titre: "Lancez {appareil} quand le kWh est le moins cher",
+    texte: "Avec un tarif dynamique, le prix change d’heure en heure.",
     bouton: "Découvrir Frank Energie" },
   { id: "octa", marchand: "Octa+", type: "combustible", lien: "", du: "2026-12-08", au: "2027-12-31", priorite: 1,
     contextes: { pages: ["combustible"], rayons: ["chauffages", "poeles"] },
-    etiquette: "Partenaire · Mazout", titre: "Mazout : {prix} aujourd’hui",
-    texte: "Prix maximum officiel du jour. Octa+ affiche son prix en ligne et livre partout en Belgique : comparez-le avant de commander.",
+    accroche: "{prix}", sous: "prix maximum du jour", etiquette: "Partenaire · Mazout", image: "/bannieres/mazout.svg",
+    titre: "Votre mazout livré partout en Belgique, prix du jour en ligne",
+    texte: "Comparez-le au prix maximum officiel avant de commander.",
     bouton: "Voir le prix Octa+" },
   // Mozzeno : jamais sur une fiche produit. Mentions à reprendre du matériel officiel avant d'activer (lien + mentions).
   { id: "mozzeno", marchand: "Mozzeno", type: "credit", lien: "", du: "2026-12-08", au: "2027-12-31", priorite: 1,
     contextes: { guides: ["paiement-en-plusieurs-fois"] },
-    etiquette: "Partenaire · Prêt personnel", titre: "Un achat qui ne peut pas attendre ?",
-    texte: "Comparez le coût total d’un prêt avec l’économie d’un achat au bon mois.",
+    accroche: "TAEG", sous: "à comparer avant de signer", etiquette: "Partenaire · Prêt personnel", image: "/bannieres/credit.svg",
+    titre: "Un achat qui ne peut pas attendre ?",
+    texte: "Comparez le coût total d’un prêt avec l’économie du bon mois.",
     bouton: "Voir Mozzeno", mentions: [] },
 ];

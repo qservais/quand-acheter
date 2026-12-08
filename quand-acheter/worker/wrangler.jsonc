@@ -1,6 +1,6 @@
 // Cloudflare Workers : quandacheter.com (par défaut) et wanneerkopen.com (--env nl, depuis .nl/worker/).
 // Déployé par .github/workflows/publier.yml (secret CLOUDFLARE_DEPLOY_TOKEN). Les secrets (BOL_CLIENT_ID, BOL_CLIENT_SECRET,
-// BREVO_API_KEY, PILOTE_MOT_DE_PASSE) viennent de GitHub par le workflow « Secrets des Workers » et ne sont jamais écrits ici.
+// BREVO_API_KEY, PILOTE_MOT_DE_PASSE, DAISYCON_CLIENT_ID, DAISYCON_CLIENT_SECRET) viennent de GitHub par le workflow « Secrets des Workers » et ne sont jamais écrits ici.
 // Les domaines passent par des routes (les DNS restent tels quels) ; www → domaine nu est une règle de redirection de la zone.
 {
   "$schema": "https://unpkg.com/wrangler@4/config-schema.json",

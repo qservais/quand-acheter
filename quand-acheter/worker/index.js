@@ -13,8 +13,9 @@ import * as stats from "../functions/pilote/stats.js";
 import * as decision from "../functions/pilote/decision.js";
 import * as ventesBol from "../functions/pilote/bol.js";
 import * as usagePilote from "../functions/pilote/usage.js";
+import * as daisycon from "../functions/pilote/daisycon.js";
 
-const ROUTES = { "/api/clic": clic, "/api/bol": bol, "/api/demande": demande, "/api/newsletter": newsletter, "/api/rappel": rappel, "/api/usage": usage, "/pilote": pilote, "/pilote/stats": stats, "/pilote/decision": decision, "/pilote/bol": ventesBol, "/pilote/usage": usagePilote };
+const ROUTES = { "/api/clic": clic, "/api/bol": bol, "/api/demande": demande, "/api/newsletter": newsletter, "/api/rappel": rappel, "/api/usage": usage, "/pilote": pilote, "/pilote/stats": stats, "/pilote/decision": decision, "/pilote/bol": ventesBol, "/pilote/usage": usagePilote, "/pilote/daisycon": daisycon };
 // Comme Pages Functions : onRequestGet, onRequestPost… sinon onRequest ; HEAD se sert du GET.
 const gestion = (m, mod) => mod[`onRequest${m[0]}${m.slice(1).toLowerCase()}`] ?? (m === "HEAD" ? mod.onRequestGet : undefined) ?? mod.onRequest;
 

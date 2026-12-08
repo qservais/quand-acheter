@@ -1,16 +1,18 @@
 // Métriques de la veille pour le pilote : visites (Cloudflare Web Analytics), clics marchands (D1 « clics »),
-// programmes Awin. Écrit pilote/metriques/<jour>.json (public, chiffres agrégés seulement) et, si Awin répond,
+// programmes Awin et Daisycon. Écrit pilote/metriques/<jour>.json (public, chiffres agrégés seulement) et, si Awin répond,
 // pilote/metriques/<jour>.revenus.json (montants : le workflow le chiffre puis efface la version en clair).
+// Daisycon : lu par la page pilote du site (/pilote/daisycon, qui garde les jetons) ; écrit aussi data/daisycon.json,
+// la liste des programmes acceptés et de leur lien de suivi, pour brancher les liens marchands au prochain build.
 // Sans clé, écrit quand même le fichier, avec la liste de ce qui manque. Ne plante jamais.
 import { writeFileSync, mkdirSync, readdirSync, readFileSync } from "node:fs";
 
 const jour = process.argv[2] || new Date(Date.now() - 864e5).toISOString().slice(0, 10);
-const { CLOUDFLARE_API_TOKEN: CF, CLOUDFLARE_ACCOUNT_ID: ACC, AWIN_API_TOKEN: AWIN } = process.env;
+const { CLOUDFLARE_API_TOKEN: CF, CLOUDFLARE_ACCOUNT_ID: ACC, AWIN_API_TOKEN: AWIN, PILOTE_MOT_DE_PASSE: PILOTE } = process.env;
 const D1 = "0370363f-79f1-4157-b4c7-3db010b64a5c", AWIN_ID = "3171293";
 // Marchands dont le lien rapporte une commission. À compléter quand un programme Awin est accepté.
 const PAYANTS = [/coolblue/i, /\bbol\b/i, /amazon/i];
 
-const sortie = { jour, genere: new Date().toISOString(), visites: null, clics: null, awin: null, couverture: null, manque: [], erreurs: [] };
+const sortie = { jour, genere: new Date().toISOString(), visites: null, clics: null, awin: null, daisycon: null, couverture: null, manque: [], erreurs: [] };
 const dir = new URL("./metriques/", import.meta.url);
 mkdirSync(dir, { recursive: true });
 
@@ -111,6 +113,26 @@ function couverture() {
   return c;
 }
 
+// Daisycon, par la page pilote du site (mot de passe du pilote). Public : des nombres et des noms de programmes ; montants à part.
+// Cet appel renouvelle aussi le jeton Daisycon, qui expire après 30 jours sans usage.
+async function daisycon() {
+  const r = await fetch("https://quandacheter.com/pilote/daisycon?frais=1", { headers: { Authorization: `Basic ${Buffer.from(`pilote:${PILOTE}`).toString("base64")}`, Accept: "application/json" } });
+  if (!r.ok) throw new Error(`page pilote ${r.status}`);
+  const d = await r.json();
+  if (d.configure === false) { sortie.manque.push("DAISYCON_CLIENT_ID et DAISYCON_CLIENT_SECRET (secrets des Workers)"); return null; }
+  if (!d.connecte) { sortie.manque.push("connexion Daisycon (bouton « Connecter Daisycon » sur la page pilote)"); return null; }
+  if (d.erreur) throw new Error(d.erreur);
+  const v = d.ventes, par = (statut) => d.programmes.filter((p) => p.statut === statut).map((p) => p.nom);
+  const acceptes = d.programmes.filter((p) => p.statut === "approved" && p.lien).map(({ id, nom, lien, liensProfonds }) => ({ id, nom, lien, liensProfonds }));
+  writeFileSync(new URL("../data/daisycon.json", import.meta.url), JSON.stringify({ maj: d.maj.slice(0, 10), media: d.media, acceptes }, null, 1) + "\n");
+  return {
+    publics: { acceptes: par("approved"), enAttente: par("open").length, refuses: par("disapproved").length,
+      ventes30j: { total: v.n, enAttente: v.enAttente.n, acceptees: v.acceptees.n, refusees: v.refusees.n, parProgramme: Object.fromEntries(v.parProgramme.map((x) => [x.nom, x.n])) } },
+    revenus: { periode: [v.debut, v.fin], commission: v.commission, enAttente: v.enAttente.commission, acceptees: v.acceptees.commission, refusees: v.refusees.commission,
+      parProgramme: Object.fromEntries(v.parProgramme.map((x) => [x.nom, x.commission])) },
+  };
+}
+
 const essai = async (nom, f) => { try { return await f(); } catch (e) { sortie.erreurs.push(`${nom} : ${e.message}`); return null; } };
 
 if (!CF || !ACC) sortie.manque.push("CLOUDFLARE_API_TOKEN et CLOUDFLARE_ACCOUNT_ID (visites et clics)");
@@ -125,6 +147,11 @@ if (!AWIN) sortie.manque.push("AWIN_API_TOKEN (programmes acceptés et commissio
 else {
   const a = await essai("awin", awin);
   if (a) { sortie.awin = a.publics; revenus = a.revenus; }
+}
+if (!PILOTE) sortie.manque.push("PILOTE_MOT_DE_PASSE (lecture Daisycon par la page pilote)");
+else {
+  const d = await essai("daisycon", daisycon);
+  if (d) { sortie.daisycon = d.publics; revenus = { ...(revenus ?? {}), daisycon: d.revenus }; }
 }
 
 sortie.couverture = await essai("couverture", async () => couverture());

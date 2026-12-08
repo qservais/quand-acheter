@@ -1,6 +1,6 @@
 {
  "jour": "2026-12-07",
- "genere": "2026-12-08T06:43:13.200Z",
+ "genere": "2026-12-08T10:07:38.138Z",
  "visites": {
   "total": 171,
   "belgique": 42,
@@ -326,8 +326,8 @@
  },
  "daisycon": {
   "acceptes": [],
-  "enAttente": 6,
-  "refuses": 0,
+  "enAttente": 5,
+  "refuses": 1,
   "ventes30j": {
    "total": 0,
    "enAttente": 0,
@@ -380,6 +380,10 @@
   "total": 0,
   "parStatut": {},
   "dernierImport": null,
-  "synchro": null
+  "synchro": {
+   "quand": "2026-12-08T09:08:47.532Z",
+   "etat": "HTTP 403",
+   "lignes": 0
+  }
  }
 }

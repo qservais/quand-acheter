@@ -32,3 +32,23 @@ Décidée le 8 décembre 2026 : d'après la Search Console, 48 % des clics vienn
 ## Affiliation
 
 Un marchand devient affilié en remplissant `awin` (identifiant du programme) ou `tag` (Partenaires Amazon.fr) et `actif: true` dans `config/marchands-fr.mjs`. Avant cela, les liens sont de simples liens `nofollow`, comptés dans D1 « clics » (zones `fr-rayon`, `fr-black-friday`, `fr-french-days`).
+
+## Candidatures (8 décembre 2026)
+
+Awin, espace publicitaire « https://quandacheter.com/fr/ » (promo 3658973), éditeur 3171293. Envoyées, en attente :
+
+| Programme | Identifiant Awin | Dans `marchands-fr.mjs` |
+|---|---|---|
+| Cdiscount FR | 6948 | `cdiscount` |
+| Fnac FR | 12665 | `fnac` |
+| Darty FR | 7735 | `darty` |
+| ManoMano FR | 17547 | `manomano` |
+| Back Market FR | 25197 | `backmarket` |
+| alternate FR | 11424 | pas encore de marchand |
+| Sony FR | 55801 | pas encore de marchand |
+
+Une fois accepté : `actif: true` sur la ligne du marchand.
+
+Partenaires Amazon.fr : inscription commencée avec le compte Amazon du site, arrêtée sur un CAPTCHA que seul le propriétaire peut résoudre. Une fois l'identifiant de suivi connu (du type `quandacheter-21`), le mettre dans `tag` et passer `actif: true`.
+
+Boulanger et LDLC ne sont pas sur Awin. Effiliation, Kwanko, Rakuten Advertising, CJ et TradeDoubler : pas de compte ouvert pour l'instant.

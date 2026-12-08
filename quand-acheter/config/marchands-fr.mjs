@@ -6,12 +6,12 @@ export const AWIN_EDITEUR = 3171293;
 export const MARCHANDS_FR = [
   { id: "amazonfr", site: "https://www.amazon.fr/", nom: "Amazon.fr", recherche: (q) => `https://www.amazon.fr/s?k=${q}`, tag: "", actif: false },
   { id: "cdiscount", site: "https://www.cdiscount.com/", nom: "Cdiscount", recherche: (q) => `https://www.cdiscount.com/search/10/${q}.html`, awin: 6948, actif: false },
-  { id: "fnac", site: "https://www.fnac.com/", nom: "Fnac", recherche: (q) => `https://www.fnac.com/SearchResult/ResultList.aspx?Search=${q}`, awin: 0, actif: false },
+  { id: "fnac", site: "https://www.fnac.com/", nom: "Fnac", recherche: (q) => `https://www.fnac.com/SearchResult/ResultList.aspx?Search=${q}`, awin: 12665, actif: false },
   { id: "darty", site: "https://www.darty.com/", nom: "Darty", recherche: (q) => `https://www.darty.com/nav/recherche?text=${q}`, awin: 7735, actif: false },
   { id: "boulanger", site: "https://www.boulanger.com/", nom: "Boulanger", recherche: (q) => `https://www.boulanger.com/resultats?tr=${q}`, actif: false },
   { id: "ldlc", site: "https://www.ldlc.com/", nom: "LDLC", recherche: (q) => `https://www.ldlc.com/recherche/${q}/`, actif: false },
-  { id: "manomano", site: "https://www.manomano.fr/", nom: "ManoMano", recherche: (q) => `https://www.manomano.fr/recherche/${q}`, awin: 0, actif: false },
-  { id: "backmarket", site: "https://www.backmarket.fr/fr-fr", nom: "Back Market", recherche: (q) => `https://www.backmarket.fr/fr-fr/search?q=${q}`, awin: 0, actif: false },
+  { id: "manomano", site: "https://www.manomano.fr/", nom: "ManoMano", recherche: (q) => `https://www.manomano.fr/recherche/${q}`, awin: 17547, actif: false },
+  { id: "backmarket", site: "https://www.backmarket.fr/fr-fr", nom: "Back Market", recherche: (q) => `https://www.backmarket.fr/fr-fr/search?q=${q}`, awin: 25197, actif: false },
 ];
 // Quels marchands pour quel univers de rayon (voir src/app/fr/commun.tsx).
 const TECH = ["amazonfr", "fnac", "darty", "boulanger", "cdiscount"];

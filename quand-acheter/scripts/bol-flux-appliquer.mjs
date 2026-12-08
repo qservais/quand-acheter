@@ -63,7 +63,7 @@ if (ageA < 26 && awin.v >= 2) {
   await fs.writeFile(OF, JSON.stringify(db));
   console.log(`[flux awin] relevé de ${awin.genere} : ${fiches} fiches, ${offres} prix sur d'autres fiches`);
 } else console.log(awin ? `[flux awin] relevé ${ageA < 26 ? "lu avant le tri des flux d'occasion" : "trop ancien"} (${awin.genere}), ignoré` : "[flux awin] pas encore de relevé du serveur");
-// Catalogue des flux belges. Une fiche créée ici n'entre pas dans tracked.json : seul le flux la relève (quatre fois par jour).
+// Catalogue des flux belges. Une fiche créée ici n'entre pas dans tracked.json : seul le flux la relève (toutes les deux heures).
 // Elle reçoit tout de suite son nom néerlandais (flux en néerlandais) : son adresse sur wanneerkopen.com ne changera plus.
 // Les fiches existantes gardent le leur, pour ne pas déplacer des pages déjà publiées.
 const cat = await json(path.join(DOSSIER, "catalogue.json"), null), ageC = cat ? (Date.now() - Date.parse(cat.genere)) / 36e5 : Infinity;

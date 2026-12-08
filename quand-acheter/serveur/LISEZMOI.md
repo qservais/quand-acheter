@@ -1,16 +1,21 @@
 # Serveur des flux marchands (bol, Awin) et des anciens prix
 
 bol n'ouvre son flux produits (tout le catalogue, prix belges, mis à jour toutes les deux heures) qu'à une seule adresse IPv4 fixe.
-Les relevés GitHub changent d'adresse à chaque passage : un petit VPS OVH télécharge donc le flux chaque nuit.
+Les relevés GitHub changent d'adresse à chaque passage : un petit VPS OVH télécharge donc le flux.
 
-## Toutes les 6 heures
+## Toutes les deux heures
 
-1. 01:45, 07:45, 13:45 et 19:45, heure belge : `bol-flux.sh` (cron) récupère la branche `donnees-bol` du dépôt.
+bol refait son flux toutes les deux heures (prêt vers 01:10, 05:10, 07:10… 23:10 ; pas de 03:10) et conseille de le lire une demi-heure après.
+Awin limite ses flux à 5 téléchargements simultanés et 5 fois le même flux par heure, et demande de ne retélécharger un flux que s'il a changé.
+
+1. 01:30, 05:30, 07:30… 21:30 et 23:40, heure belge (11 passages par jour ; 23:40 plutôt que 23:30, heure d'un éventuel redémarrage de sécurité) : `bol-flux.sh` (cron) récupère la branche `donnees-bol` du dépôt.
 2. `bol-flux.mjs` télécharge les groupes de produits bol et garde les codes-barres de `eans.txt` (prix belge, vendeur bol ou partenaire).
+   Le décodage occupe un cœur : trois groupes sont lus à la fois (`BOL_PARALLELE`), 13 à 15 minutes au lieu de 37.
    `awin-flux.mjs` fait de même avec le flux de chaque annonceur Awin qui nous a acceptés (Coolblue…), si la clé `AWIN_FEED_KEY` est remplie.
+   Un flux Awin n'est retéléchargé que si sa date « Last Imported » a changé ; sinon la copie de `~/cache-awin` est relue.
 3. Le résultat, `bol-flux.json` et `awin-flux.json`, est renvoyé dans la branche `donnees-bol`, qui garde un seul commit, avec `etat.json` (réussite de chaque flux, disque, redémarrage en attente).
 4. Le relevé du matin (collect-prices.yml) applique ces prix s'ils ont moins de 26 heures. Il remet ensuite dans la branche la liste des codes-barres et la dernière version du lecteur.
-5. En journée, `flux-journee.yml` (08:55, 14:55 et 20:55 à Bruxelles) applique les prix des passages suivants et republie le site.
+5. En journée, `flux-journee.yml` (chaque heure à :05 UTC, de 5 h à 22 h) applique les prix des passages suivants s'ils ont changé et lance aussitôt la publication.
 
 Le relevé des pages de ces boutiques reste sur GitHub : depuis le serveur, bol, Fnac et IKEA répondent 403, Coolblue une page anti-robot et Vanden Borre ne répond pas (essais des 7 et 8 décembre 2026). Les autres relevés passent la nuit par le serveur (« Relevés de nuit » plus bas).
 
@@ -44,6 +49,13 @@ Le lecteur écrit aussi `catalogue.json` : tous les produits neufs des flux belg
 Le relevé du site y relie les fiches Coolblue par leur numéro (prix du jour, code-barres manquant) et crée chaque jour au plus 150 nouvelles fiches (`scripts/bol-flux-appliquer.mjs`).
 Le flux Coolblue n'a pas de colonne de stock : le délai de livraison en tient lieu (« livré demain » en stock, « Pre-order » non).
 
+## Photos bol en grand (`photos.sh`)
+
+Le catalogue bol ne donne qu'une vignette de 250 × 200. Chaque heure (:10), `photos.sh` demande les photos en grand de 150 fiches bol qui n'en ont pas encore
+à notre `/api/bol?media=` (public, aucun secret ici) : au plus 300 appels sur les 1 200 par heure que bol autorise, le reste pour les prix en direct des visiteurs.
+Il lit une copie de `main` (`~/photos`) et dépose `photos.json` complété dans la branche `donnees-photos` ; `flux-journee.yml` et le relevé du matin
+le réunissent à `data/photos.json` (`scripts/photos-fusion.mjs`). Les nouvelles fiches bol sont prises au fil des passages. Suivi : `/home/bolflux/photos.log`.
+
 ## Relevés de nuit (`releve.sh`)
 
 Chaque nuit à 04:30, `releve.sh` lance sur une copie de `main` (`~/releve`) les relevés qui fonctionnent depuis ce serveur : Steam, rayons animaux (Zooplus, Maxi Zoo), prix des autres marchands (Alternate, Gomibo, Electro Depot) et historique bol. Il dépose les fichiers de `data/` qu'ils ont changés dans la branche `donnees-releve`, avec `etat.json` (relevés réussis ou ratés).
@@ -51,7 +63,7 @@ Le relevé du matin sur GitHub les réunit aux données du site (`scripts/releve
 IKEA, Coolblue (pages), Vanden Borre et Mr Bricolage refusent l'adresse de ce serveur : ils restent sur GitHub (Mr Bricolage refuse aussi GitHub depuis le 4 décembre 2026).
 À 14:40, `releve.sh indexnow` prévient les moteurs IndexNow (Bing…) des pages dont le prix a bougé, une fois la publication de la matinée en ligne.
 Suivi : `/home/bolflux/releve.log`. Essai à la main : `sudo -u bolflux -i env FORCER=1 ./releve.sh` (sinon, un seul passage par 12 heures).
-Les scripts `bol-flux.sh`, `archives.sh` et `releve.sh` sont des copies : après les avoir changés dans le dépôt, les réinstaller (copie dans un nouveau fichier puis `mv`, un passage peut être en cours).
+Les scripts `bol-flux.sh`, `archives.sh`, `releve.sh` et `photos.sh` sont des copies : après les avoir changés dans le dépôt, les réinstaller (copie dans un nouveau fichier puis `mv`, un passage peut être en cours).
 
 ## Anciens prix (Wayback Machine, Common Crawl)
 

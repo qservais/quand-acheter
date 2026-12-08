@@ -1,7 +1,7 @@
 import { Fragment } from "react";
 import BonASavoir from "@/components/BonASavoir";
 import Facts from "@/components/Facts";
-import { kind } from "@/lib/collections";
+import { kind, slugify } from "@/lib/collections";
 import { duels } from "@/lib/versus";
 import { page as share } from "@/lib/share";
 import { notFound } from "next/navigation";
@@ -9,17 +9,25 @@ import { GUIDES } from "@/lib/guides";
 import ProductCard from "@/components/ProductCard";
 import { navCategories, byCategory, category, inStock, withVerdict, rond } from "@/lib/data";
 import { crumbs, ldJson } from "@/lib/market";
+import { LANGUE } from "@/lib/langue";
 import { SITE_NAME, SITE_URL } from "../../../../config/site.mjs";
 export const dynamicParams = false;
 export const generateStaticParams = () => GUIDES.map((g) => ({ slug: g.slug }));
 const get = (s: string) => GUIDES.find((g) => g.slug === s);
+// « L’essentiel » : les points écrits pour le guide, sinon chaque partie résumée par sa première phrase.
+// Un point « Titre : texte » met le titre en gras, quand il est court.
+const DP = (LANGUE as string) === "nl" ? ": " : "\u00a0: ";
+const phrase = (t: string) => { const f = t.match(/^.+?[.!?](?=\s|$)/)?.[0] ?? t; return /^\p{Lu}[\p{Ll}’]/u.test(f) ? f[0].toLowerCase() + f.slice(1) : f; };
+const coupe = (t: string): [string, string] => { const m = t.match(/^(.{2,48}?)\s?:\s(.+)$/); return m ? [m[1], m[2]] : ["", t]; };
+const points = (g: NonNullable<ReturnType<typeof get>>): [string, string][] => g.resume?.map(coupe) ?? g.sections.map((s) => [s.h, phrase(s.p[0])]);
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const g = get((await params).slug); if (!g) return {};
   return share({ title: g.title, description: g.description, path: `/guides/${g.slug}/`, img: `guide-${g.slug}` });
 }
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const g = get((await params).slug); if (!g) notFound();
-  const ld = { "@context": "https://schema.org", "@type": "Article", headline: g.title, description: g.description, dateModified: g.updated, datePublished: g.updated, inLanguage: "fr-BE", mainEntityOfPage: `${SITE_URL}/guides/${g.slug}/`, articleSection: g.topic, author: { "@type": "Organization", name: SITE_NAME, url: `${SITE_URL}/` }, publisher: { "@id": `${SITE_URL}/#org` } };
+  const sum = points(g);
+  const ld = { "@context": "https://schema.org", "@type": "Article", headline: g.title, description: g.description, abstract: sum.map(([b, t]) => b ? b + DP + t : t).join(" "), dateModified: g.updated, datePublished: g.updated, inLanguage: "fr-BE", mainEntityOfPage: `${SITE_URL}/guides/${g.slug}/`, articleSection: g.topic, author: { "@type": "Organization", name: SITE_NAME, url: `${SITE_URL}/` }, publisher: { "@id": `${SITE_URL}/#org` } };
   const c = g.cat ? category(g.cat) : undefined, here = c ? byCategory(c.slug).filter((p) => inStock(p) && p.image).map(withVerdict) : [], prices = here.map((p) => p.v.current).sort((a, b) => a - b);
   const seen = new Set<string>(), picks = here.filter((p) => { const k = p.name.split(" ").slice(0, 3).join(" "); return !seen.has(k) && !!seen.add(k); }).slice(0, 4);
   // Les suivants du même thème d'abord : chaque guide reçoit ainsi des liens.
@@ -27,7 +35,8 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const near = [...new Set([...kin.slice(0, 2), ...peer, ...kin, ...turn])].slice(0, 4);
   return (<article className="guide"><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson([crumbs(["Guides", "/guides/"], [g.title]), ld]) }} />
     <nav className="pp-crumb" aria-label="Fil d’Ariane"><a href="/">Accueil</a><span aria-hidden="true">/</span><a href="/guides/">Guides</a></nav><h1>{g.title}</h1><p className="muted">Mis à jour le <time dateTime={g.updated}>{new Date(g.updated).toLocaleDateString("fr-BE", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}</time></p><p className="lead">{g.answer}</p>
-    {g.sections.map((s, i) => <Fragment key={s.h}><section><h2>{s.h}</h2>{s.p.map((t) => <p key={t}>{t}</p>)}</section>
+    <div className="g-sum"><h2>L’essentiel</h2><ul>{sum.map(([b, t]) => <li key={t}>{b && <><b>{b}</b>{DP}</>}{t}</li>)}</ul>{g.sections.length > 1 && <nav aria-label="Sommaire"><span>Dans ce guide</span>{g.sections.map((s) => <a key={s.h} href={`#${slugify(s.h)}`}>{s.h}</a>)}</nav>}</div>
+    {g.sections.map((s, i) => <Fragment key={s.h}><section id={slugify(s.h)}><h2>{s.h}</h2>{s.p.map((t) => <p key={t}>{t}</p>)}</section>
       {i === Math.min(1, g.sections.length - 1) && <div className="bas-g"><BonASavoir page="guide" guide={g.slug} rayon={g.cat ?? undefined} /></div>}</Fragment>)}
     {g.sources.length > 0 && <section className="sources"><h2>Sources</h2><ul role="list">{g.sources.map((s) => <li key={s.url}><a href={s.url} rel="noopener">{s.name}</a></li>)}</ul></section>}
         {c && picks.length > 1 && <div className="g-buy"><h2>{c.name} : les prix du moment</h2><Facts items={[{ l: "En stock", v: here.length }, { l: "Prix", v: <>{rond(prices[0])} à {rond(prices.at(-1)!)}</> }, { l: "La moitié à moins de", v: rond(prices[Math.floor(prices.length / 2)]) }]} /><div className="products">{picks.map((p) => <ProductCard key={p.id} p={p} />)}</div><p className="all"><a className="btn" href={`/meilleur-moment-pour-acheter/${c.slug}/`}>Tous les produits : {c.name.toLowerCase()}</a></p></div>}

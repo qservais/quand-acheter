@@ -35,29 +35,53 @@ export const MORE: Guide[] = [
  {
   "slug": "oled-qled-mini-led",
   "short": "OLED, QLED ou Mini-LED",
-  "title": "OLED, QLED ou Mini-LED : que choisir ?",
+  "title": "OLED, QLED ou Mini-LED : quelle différence, lequel choisir ?",
   "topic": "Image",
   "cat": "televiseurs",
-  "updated": "2026-11-29",
-  "description": "L’OLED donne les meilleurs noirs et convient à une pièce sombre. Le Mini-LED brille davantage et convient à une pièce claire.",
-  "answer": "L’OLED donne les meilleurs noirs et convient à une pièce sombre. Le Mini-LED brille davantage et convient à une pièce claire. « QLED » désigne un filtre de couleurs, pas un type d’éclairage.",
+  "updated": "2026-12-08",
+  "description": "OLED pour une pièce sombre, Mini-LED pour un salon lumineux, QLED pour un petit budget : les différences expliquées simplement.",
+  "answer": "Choisissez un OLED pour une pièce sombre et les films : noirs parfaits, image belle même de côté. Choisissez un Mini-LED pour un salon lumineux : il brille bien plus fort. Un QLED simple suffit pour regarder la télévision en journée et coûte nettement moins cher.",
+  "resume": [
+   "OLED : chaque pixel s’éteint seul, d’où des noirs parfaits. Le meilleur choix dans une pièce sombre.",
+   "Mini-LED : un rétroéclairage découpé en centaines ou milliers de zones. Le plus lumineux, idéal face à une fenêtre.",
+   "QLED : un écran LED classique avec un filtre qui améliore les couleurs. Le moins cher des trois.",
+   "Jeux vidéo : les OLED et Mini-LED récents gèrent le 120 Hz ; l’OLED réagit le plus vite.",
+   "Noms de marque : « Neo QLED » désigne du Mini-LED chez Samsung, « QD-OLED » est une variante de l’OLED."
+  ],
   "sections": [
    {
-    "h": "OLED",
+    "h": "OLED : les meilleurs noirs",
     "p": [
-     "Chaque pixel s’éteint seul : les noirs sont profonds et l’image reste belle de côté. En contrepartie, la luminosité sur une grande surface blanche est plus limitée, et un logo fixe affiché des heures chaque jour peut finir par marquer la dalle."
+     "Chaque pixel s’éteint seul : les noirs sont profonds et l’image reste belle de côté. En contrepartie, la luminosité sur une grande surface blanche est plus limitée, et un logo fixe affiché des heures chaque jour peut finir par marquer la dalle.",
+     "Les modèles récents limitent ce risque : ils décalent légèrement l’image et rafraîchissent les pixels pendant la veille."
     ]
    },
    {
-    "h": "Mini-LED",
+    "h": "Mini-LED : le plus lumineux",
     "p": [
-     "Des milliers de petites diodes éclairent l’écran par zones. Plus il y a de zones, moins on voit de halos autour des objets clairs. C’est le choix logique face à une grande fenêtre."
+     "Des milliers de petites diodes éclairent l’écran par zones. Plus il y a de zones, moins on voit de halos autour des objets clairs. C’est le choix logique face à une grande fenêtre.",
+     "Le nombre de zones compte plus que le nom commercial : cherchez-le dans la fiche technique quand le fabricant l’indique."
     ]
    },
    {
-    "h": "QLED et Crystal UHD",
+    "h": "QLED et Crystal UHD : l’entrée de gamme",
     "p": [
      "Un écran QLED classique améliore les couleurs, mais garde un rétroéclairage simple. C’est souvent suffisant pour regarder la télévision en journée, à un prix bien plus bas."
+    ]
+   },
+   {
+    "h": "Lequel choisir selon votre pièce",
+    "p": [
+     "Pièce sombre, films et séries le soir : OLED.",
+     "Salon très lumineux, sport en journée : Mini-LED.",
+     "Petit budget, chambre ou cuisine : QLED ou LED classique.",
+     "Console de jeux : OLED ou Mini-LED avec des prises HDMI 2.1 et un écran 120 Hz."
+    ]
+   },
+   {
+    "h": "Les noms de marque",
+    "p": [
+     "Samsung appelle ses téléviseurs Mini-LED « Neo QLED ». Chez LG, « QNED » regroupe des modèles LED classiques et des Mini-LED : la fiche technique tranche. « QD-OLED », chez Samsung et Sony, est un OLED dont les couleurs passent par des boîtes quantiques."
     ]
    }
   ],
@@ -789,29 +813,50 @@ export const MORE: Guide[] = [
  {
   "slug": "switch-oled-ou-switch-2",
   "short": "Switch OLED ou Switch 2",
-  "title": "Switch OLED ou Switch 2 : laquelle choisir ?",
+  "title": "Switch OLED ou Switch 2 : laquelle acheter ?",
   "topic": "Jeux",
   "cat": "consoles",
-  "updated": "2026-11-29",
-  "description": "La Switch 2 lit la plupart des jeux Switch et recevra les nouveautés. La Switch OLED n’a d’intérêt que nettement moins chère, pour profiter du catalogue…",
-  "answer": "La Switch 2 lit la plupart des jeux Switch et recevra les nouveautés. La Switch OLED n’a d’intérêt que nettement moins chère, pour profiter du catalogue existant.",
+  "updated": "2026-12-08",
+  "description": "La Switch 2 pour les nouveaux jeux et une image plus fine, la Switch OLED seulement si elle est nettement moins chère. Écran, jeux, manettes, prix.",
+  "answer": "Prenez la Switch 2 : elle lit la plupart des jeux Switch, reçoit toutes les nouveautés et affiche une image plus fine et plus fluide. La Switch OLED ne vaut la peine que nettement moins chère, par exemple pour un enfant qui jouera surtout aux jeux déjà sortis.",
+  "resume": [
+   "Jeux : la Switch 2 lit la plupart des jeux Switch ; les jeux Switch 2 ne tournent pas sur la Switch OLED.",
+   "Écran : 7,9 pouces en 1080p et jusqu’à 120 Hz sur la Switch 2, contre 7 pouces OLED en 720p, aux noirs plus profonds.",
+   "Sur le téléviseur : jusqu’à la 4K avec la Switch 2, 1080p avec la Switch OLED.",
+   "Stockage : 256 Go dans la Switch 2, 64 Go dans la Switch OLED.",
+   "Prix : 469,99 € conseillés pour la Switch 2 à sa sortie ; la Switch OLED doit coûter nettement moins pour valoir le coup."
+  ],
   "sections": [
    {
     "h": "Les jeux",
     "p": [
-     "Les titres Switch 2 ne fonctionnent pas sur l’ancienne console. Dans l’autre sens, la compatibilité est large, mais pas totale : vérifiez vos jeux favoris."
-    ]
-   },
-   {
-    "h": "Les accessoires",
-    "p": [
-     "Les manettes et les supports ne sont pas tous interchangeables. Comptez-les dans le budget."
+     "Les titres Switch 2 ne fonctionnent pas sur l’ancienne console. Dans l’autre sens, la compatibilité est large mais pas totale : Nintendo publie la liste des jeux qui posent problème.",
+     "Certains jeux Switch reçoivent une édition Switch 2 améliorée, parfois payante."
     ]
    },
    {
     "h": "L’écran",
     "p": [
-     "La première Switch OLED garde de très beaux noirs. La Switch 2 affiche une image plus grande, plus fine et plus fluide."
+     "La Switch 2 a un grand écran LCD de 7,9 pouces en 1080p, compatible HDR et jusqu’à 120 Hz. La Switch OLED garde un écran plus petit, en 720p, mais aux noirs plus profonds."
+    ]
+   },
+   {
+    "h": "Manettes et cartes mémoire",
+    "p": [
+     "Les Joy-Con de la Switch 2 s’attachent par aimants et ne se fixent pas sur l’ancienne console. Les anciens Joy-Con et la manette Pro fonctionnent sans fil sur la Switch 2.",
+     "Pour ajouter du stockage à la Switch 2, il faut une carte microSD Express ; une carte microSD classique ne sert qu’aux captures d’écran."
+    ]
+   },
+   {
+    "h": "L’autonomie",
+    "p": [
+     "Nintendo annonce environ 2 à 6,5 heures de jeu pour la Switch 2, contre 4,5 à 9 heures pour la Switch OLED."
+    ]
+   },
+   {
+    "h": "Quel prix viser",
+    "p": [
+     "À sa sortie en juin 2025, la Switch 2 était annoncée à 469,99 € en Europe, ou 509,99 € avec Mario Kart World. Une Switch OLED n’a d’intérêt que si l’écart reste important, par exemple en seconde main ou en promotion."
     ]
    }
   ],
@@ -1244,23 +1289,31 @@ export const MORE: Guide[] = [
  {
   "slug": "prix-conseille-barre",
   "short": "Prix conseillé barré",
-  "title": "Le prix conseillé barré veut-il dire quelque chose ?",
+  "title": "Prix conseillé barré : que vaut vraiment la réduction ?",
   "topic": "Prix et promos",
   "cat": null,
-  "updated": "2026-11-29",
-  "description": "Peu. C’est un prix suggéré par le fabricant, souvent jamais pratiqué. Seul le prix le plus bas des 30 jours précédents permet de mesurer une réduction.",
-  "answer": "Peu. C’est un prix suggéré par le fabricant, souvent jamais pratiqué. Seul le prix le plus bas des 30 jours précédents permet de mesurer une réduction.",
+  "updated": "2026-12-08",
+  "description": "Le prix conseillé est suggéré par le fabricant et rarement pratiqué. En Belgique, une réduction se mesure au prix le plus bas des 30 jours précédents.",
+  "answer": "Peu de chose. Le prix conseillé, ou prix de vente conseillé, est suggéré par le fabricant et rarement pratiqué. Une réduction se mesure au prix le plus bas que le vendeur a appliqué pendant les 30 jours précédents : c’est la règle en Belgique et dans toute l’Union européenne.",
+  "resume": [
+   "Prix conseillé : un prix suggéré par le fabricant, pas un prix que le vendeur a réellement pratiqué.",
+   "Réduction : elle doit se calculer sur le prix le plus bas des 30 jours précédents.",
+   "Un prix conseillé barré peut gonfler le pourcentage affiché sans que le prix ait baissé.",
+   "Le bon réflexe : comparez le prix final à son historique et aux autres marchands."
+  ],
   "sections": [
    {
     "h": "Deux prix différents",
     "p": [
-     "Le prix conseillé vient du fabricant. Le prix de référence est celui que le vendeur a réellement pratiqué."
+     "Le prix conseillé vient du fabricant. Le prix de référence est celui que le vendeur a réellement pratiqué.",
+     "Le fabricant fixe souvent le prix conseillé au lancement ; quelques mois plus tard, la plupart des marchands vendent en dessous."
     ]
    },
    {
     "h": "La règle européenne",
     "p": [
-     "Un vendeur qui annonce une réduction doit indiquer le prix antérieur le plus bas appliqué pendant au moins 30 jours. Des exceptions existent, par exemple pour les produits périssables."
+     "Un vendeur qui annonce une réduction doit indiquer le prix antérieur le plus bas appliqué pendant au moins 30 jours. Des exceptions existent, par exemple pour les produits périssables.",
+     "En Belgique, cette règle figure dans le Code de droit économique."
     ]
    },
    {
@@ -1342,23 +1395,37 @@ export const MORE: Guide[] = [
  {
   "slug": "singles-day-cyber-monday",
   "short": "Singles Day et Cyber Monday",
-  "title": "Singles Day, Cyber Monday : des dates utiles ?",
+  "title": "Cyber Monday et Singles Day : dates et vraies bonnes affaires",
   "topic": "Prix et promos",
   "cat": null,
-  "updated": "2026-11-29",
-  "description": "Elles prolongent la période de novembre. Le Cyber Monday reprend souvent les offres du Black Friday, avec moins de stock ; le Singles Day touche surtout…",
-  "answer": "Elles prolongent la période de novembre. Le Cyber Monday reprend souvent les offres du Black Friday, avec moins de stock ; le Singles Day touche surtout les marques asiatiques.",
+  "updated": "2026-12-08",
+  "description": "Le Cyber Monday tombe le lundi après le Black Friday (29 novembre en 2027), le Singles Day le 11 novembre. Ce qu’on y trouve vraiment.",
+  "answer": "Le Cyber Monday a lieu le lundi qui suit le Black Friday ; en 2027, ce sera le 29 novembre. Il reprend surtout les offres du Black Friday, avec moins de stock. Le Singles Day, le 11 novembre, concerne surtout les marques et vendeurs asiatiques. Comparez toujours au prix des 30 derniers jours.",
+  "resume": [
+   "Cyber Monday : le lundi après le Black Friday, soit le 30 novembre en 2026 et le 29 novembre en 2027.",
+   "Singles Day : chaque année le 11 novembre, surtout chez les marques et plateformes asiatiques.",
+   "Les offres du Cyber Monday reprennent souvent celles du Black Friday ; les modèles les plus demandés peuvent manquer.",
+   "Une réduction se mesure au prix le plus bas des 30 jours précédents, pas au prix barré.",
+   "Après novembre, les prix remontent souvent avant Noël ; certains redescendent aux soldes de janvier."
+  ],
   "sections": [
+   {
+    "h": "Quand a lieu le Cyber Monday ?",
+    "p": [
+     "Le Cyber Monday suit le Black Friday, qui tombe le lendemain de Thanksgiving aux États-Unis. En 2026, il a eu lieu le 30 novembre ; en 2027, ce sera le 29 novembre.",
+     "Beaucoup de marchands belges prolongent leurs offres tout le week-end, parfois toute la semaine."
+    ]
+   },
+   {
+    "h": "Ce qu’on y trouve",
+    "p": [
+     "Utile pour ce que vous avez manqué le vendredi : l’électronique, les jeux vidéo et les abonnements y sont fréquents. Les couleurs et capacités les plus demandées sont parfois épuisées."
+    ]
+   },
    {
     "h": "Singles Day, le 11 novembre",
     "p": [
      "Les robots aspirateurs et les smartphones de marques chinoises y sont fréquents. Vérifiez l’origine du vendeur et la garantie en Belgique."
-    ]
-   },
-   {
-    "h": "Cyber Monday",
-    "p": [
-     "Utile pour ce que vous avez manqué le vendredi. Les couleurs et capacités les plus demandées sont parfois épuisées."
     ]
    },
    {
@@ -1584,23 +1651,38 @@ export const MORE: Guide[] = [
  {
   "slug": "droit-de-retractation",
   "short": "Droit de rétractation",
-  "title": "Rétractation : comment rendre un achat en ligne ?",
+  "title": "Droit de rétractation : 14 jours pour renvoyer un achat en ligne",
   "topic": "Vos droits",
   "cat": null,
-  "updated": "2026-11-29",
-  "description": "Vous avez en principe 14 jours après la réception pour changer d’avis, sans donner de raison. Prévenez le vendeur par écrit, puis renvoyez le produit.",
-  "answer": "Vous avez en principe 14 jours après la réception pour changer d’avis, sans donner de raison. Prévenez le vendeur par écrit, puis renvoyez le produit.",
+  "updated": "2026-12-08",
+  "description": "Vous avez 14 jours après la réception pour renvoyer un achat en ligne sans motif. Délai, frais de retour, remboursement et exceptions en Belgique.",
+  "answer": "Pour un achat en ligne auprès d’un professionnel, vous avez 14 jours à partir de la réception pour changer d’avis, sans donner de raison. Prévenez le vendeur par écrit, puis renvoyez le produit dans les 14 jours suivants. Le vendeur doit vous rembourser dans les 14 jours.",
+  "resume": [
+   "Délai : 14 jours à partir du lendemain de la réception du produit.",
+   "Démarche : prévenez le vendeur par écrit, puis renvoyez le produit dans les 14 jours.",
+   "Remboursement : le prix et la livraison standard, au plus tard 14 jours après votre décision.",
+   "Frais de retour : à votre charge, sauf si le vendeur les offre ou ne vous en a pas informé.",
+   "Exceptions : produits sur mesure, logiciels ou jeux descellés, achats en magasin et entre particuliers."
+  ],
   "sections": [
    {
     "h": "Le délai",
     "p": [
-     "Il commence le lendemain de la réception. Vous avez ensuite 14 jours pour renvoyer le produit après avoir annoncé votre décision."
+     "Il commence le lendemain de la réception. Vous avez ensuite 14 jours pour renvoyer le produit après avoir annoncé votre décision.",
+     "Si le vendeur ne vous a pas informé de ce droit, le délai est prolongé de douze mois."
+    ]
+   },
+   {
+    "h": "Comment se rétracter",
+    "p": [
+     "Envoyez un message clair au vendeur, par courriel ou avec le formulaire de rétractation qu’il doit vous fournir. Gardez une trace de l’envoi : renvoyer le colis sans prévenir ne suffit pas toujours."
     ]
    },
    {
     "h": "Le remboursement",
     "p": [
-     "Le vendeur rembourse le prix et la livraison standard. Il peut attendre d’avoir reçu le produit ou la preuve d’envoi."
+     "Le vendeur rembourse le prix et la livraison standard. Il peut attendre d’avoir reçu le produit ou la preuve d’envoi.",
+     "Les frais de retour sont à votre charge, sauf si le vendeur les offre ou ne vous a pas prévenu qu’ils le seraient."
     ]
    },
    {
@@ -1980,12 +2062,18 @@ export const MORE: Guide[] = [
  {
   "slug": "ps5-ou-attendre-ps6",
   "short": "PS5 ou PS6",
-  "title": "Acheter une PS5 maintenant ou attendre la PS6 ?",
+  "title": "PS5 en 2026 : acheter maintenant ou attendre la PS6 ?",
   "topic": "Jeux",
   "cat": "consoles",
   "updated": "2026-12-03",
   "description": "Achetez une PS5 si vous voulez jouer dans l’année : Sony n’a annoncé ni date ni prix pour la PS6, et plusieurs analystes l’attendent en 2028.",
   "answer": "Achetez une PS5 si vous voulez jouer dans l’année : Sony n’a annoncé ni date ni prix pour la PS6, et plusieurs analystes l’attendent en 2028. Visez une promotion, car le prix conseillé a encore augmenté en avril 2026.",
+  "resume": [
+   "PS6 : ni date ni prix annoncés par Sony ; plusieurs analystes l’attendent en 2028.",
+   "Prix conseillés de la PS5 depuis le 2 avril 2026 : 649,99 € avec lecteur, 599,99 € en numérique, 899,99 € pour la Pro.",
+   "Les meilleures promotions arrivent autour du Black Friday et des fêtes.",
+   "La PS5 Pro se justifie surtout avec un téléviseur 4K récent."
+  ],
   "sections": [
    {
     "h": "Quand sort la PS6 ?",

@@ -2,6 +2,7 @@
 // - bol : toutes les vues du produit, en grand, par notre /api/bol?media=… (le catalogue ne donne qu'une vignette 250 × 200) ;
 // - Vanden Borre : la très grande taille (« superzoom ») manque pour certains produits ; on note celles qui existent.
 // Chaque produit n'est vérifié qu'une fois. bol est limité par passage (BOL_PHOTOS, 300 par défaut) : son API compte les appels.
+// Le serveur OVH en lit aussi 150 par heure (serveur/photos.sh, PHOTOS_VDB=0 : Vanden Borre refuse ce serveur).
 import fs from "node:fs/promises";
 import path from "node:path";
 import { DATA, json } from "./garder.mjs";
@@ -12,7 +13,7 @@ for (const f of await fs.readdir(path.join(DATA, "products"))) if (f.endsWith(".
 const ecrire = () => fs.writeFile(FICHIER, JSON.stringify(Object.fromEntries(Object.entries(db).sort(([a], [b]) => a.localeCompare(b)))) + "\n");
 
 // Vanden Borre : 1 si la grande image existe, 0 sinon (la page prend alors la taille « zoom », toujours présente).
-const vdb = produits.filter((p) => p.merchant === "vandenborre" && !(p.id in db) && p.image?.includes("/WEB/images/products/300/"));
+const vdb = process.env.PHOTOS_VDB === "0" ? [] : produits.filter((p) => p.merchant === "vandenborre" && !(p.id in db) && p.image?.includes("/WEB/images/products/300/"));
 let vus = 0;
 for (let i = 0; i < vdb.length && Date.now() < FIN; i += 12) {
   await Promise.all(vdb.slice(i, i + 12).map(async (p) => {

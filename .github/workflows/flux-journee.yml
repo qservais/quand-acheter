@@ -1,8 +1,9 @@
 name: Prix des flux bol et Awin en journée
-# Le serveur OVH relit les flux bol et Awin toutes les 6 heures (01:45, 07:45, 13:45, 19:45 à Bruxelles) : leurs prix sont appliqués
-# au site en journée aussi, sans attendre le relevé du lendemain. Le relevé du matin (collect-prices.yml) reste le seul à lire les pages des boutiques.
+# Le serveur OVH relit les flux bol et Awin toutes les deux heures, une demi-heure après chaque nouveau flux bol (05:30 à 23:40 à Bruxelles,
+# serveur/LISEZMOI.md). Chaque heure, ce workflow applique leurs prix au site s'ils ont changé, reprend les photos bol trouvées par le serveur,
+# puis lance la publication. Une heure sur deux, rien n'a changé : il s'arrête en une minute. Le relevé du matin (collect-prices.yml) reste le seul à lire les pages des boutiques.
 on:
-  schedule: [{ cron: "55 7,13,19 * * *" }]
+  schedule: [{ cron: "5 5-22 * * *" }]
   workflow_dispatch:
 permissions: { contents: write, actions: write }
 # Même file que le relevé : jamais deux écritures des prix en même temps.
@@ -29,6 +30,14 @@ jobs:
           git fetch -q --depth 1 origin donnees-bol || { echo "Pas de branche donnees-bol."; exit 0; }
           git worktree add -q --detach "$D" FETCH_HEAD
           node scripts/bol-flux-appliquer.mjs "$D"
+      - name: Photos bol du serveur (branche donnees-photos)
+        if: steps.pret.outputs.oui == '1'
+        continue-on-error: true
+        run: |
+          D=$RUNNER_TEMP/donnees-photos
+          git fetch -q --depth 1 origin donnees-photos || { echo "Pas de branche donnees-photos."; exit 0; }
+          git worktree add -q --detach "$D" FETCH_HEAD
+          node scripts/photos-fusion.mjs "$D"
       # Filet de sécurité : si le relevé du matin n'a pas pu lire le prix du mazout, il est repris ici.
       - name: Prix maximum officiel du mazout (SPF Économie, Statbel)
         if: steps.pret.outputs.oui == '1'
@@ -37,11 +46,14 @@ jobs:
         run: node scripts/mazout.mjs
       - name: Enregistrer et publier
         if: steps.pret.outputs.oui == '1'
-        env: { GH_TOKEN: "${{ github.token }}" }
+        env: { GH_TOKEN: "${{ github.token }}", R: "${{ github.repository }}" }
         run: |
           git config user.name "quandacheter-bot"
           git config user.email "actions@users.noreply.github.com"
           git add data
-          if git diff --cached --quiet; then echo "Aucun prix changé."; exit 0; fi
+          # meta.json seul (heure du flux lu) : rien de neuf à publier.
+          if git diff --cached --quiet -- . ':!data/meta.json'; then echo "Aucun prix changé."; exit 0; fi
           git commit -qm "[CF-Pages-Skip] Prix des flux bol et Awin $(date -u +%FT%H:%MZ)"
           for i in 1 2 3 4; do git pull -q --rebase --autostash && git push -q && break; sleep 15; done
+          # Publication tout de suite, sauf si une autre attend déjà son tour (elle prendra ces prix) ; publier.yml n'en fait qu'une à la fois.
+          if [ -n "$(gh run list -R "$R" -w publier.yml -L 10 --json status --jq '.[] | select(.status == "queued" or .status == "pending" or .status == "waiting" or .status == "requested") | .status')" ]; then echo "Publication déjà en attente."; else gh workflow run publier.yml -R "$R" --ref main; fi

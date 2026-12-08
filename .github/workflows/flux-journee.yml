@@ -53,7 +53,10 @@ jobs:
           git add data
           # meta.json seul (heure du flux lu) : rien de neuf à publier.
           if git diff --cached --quiet -- . ':!data/meta.json'; then echo "Aucun prix changé."; exit 0; fi
-          git commit -qm "[CF-Pages-Skip] Prix des flux bol et Awin $(date -u +%FT%H:%MZ)"
+          # Photos seules (150 de plus chaque heure) : enregistrées, publiées avec la prochaine publication, sans en lancer une.
+          PRIX=1; git diff --cached --quiet -- . ':!data/meta.json' ':!data/photos.json' && PRIX=""
+          git commit -qm "[CF-Pages-Skip] $([ -n "$PRIX" ] && echo "Prix des flux bol et Awin" || echo "Photos bol du serveur") $(date -u +%FT%H:%MZ)"
           for i in 1 2 3 4; do git pull -q --rebase --autostash && git push -q && break; sleep 15; done
+          [ -n "$PRIX" ] || exit 0
           # Publication tout de suite, sauf si une autre attend déjà son tour (elle prendra ces prix) ; publier.yml n'en fait qu'une à la fois.
           if [ -n "$(gh run list -R "$R" -w publier.yml -L 10 --json status --jq '.[] | select(.status == "queued" or .status == "pending" or .status == "waiting" or .status == "requested") | .status')" ]; then echo "Publication déjà en attente."; else gh workflow run publier.yml -R "$R" --ref main; fi

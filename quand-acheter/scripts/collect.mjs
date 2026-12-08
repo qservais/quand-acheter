@@ -147,6 +147,8 @@ async function repasser() {
   for (const f of await fs.readdir(path.join(DATA, "products"))) {
     const r = f.startsWith("coolblue-") && await readJson(path.join(DATA, "products", f), null); if (!r?.history?.length || r.miss) continue;
     const h = r.history.filter((x) => !x.a).slice(-5), l = h.at(-1); if (!l || (Date.now() - Date.parse(r.lastSeen)) / 864e5 > 3) continue;
+    // Prix lu il y a moins de 5 heures (flux Coolblue, appliqué quatre fois par jour) : rien à relire, sauf un prix en doute.
+    if (!r.doubt && Date.now() - Date.parse(r.seenAt ?? 0) < 5 * 36e5) continue;
     const bouge = new Set(h.map((x) => x.p)).size > 1, sous = l.p < Math.max(...r.history.map((x) => x.p)) * 0.97;
     L.push([(r.doubt ? 4 : 0) + (sous ? 2 : 0) + (bouge ? 1 : 0), r, f]);
   }

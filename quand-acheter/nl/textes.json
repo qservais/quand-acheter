@@ -2570,5 +2570,6 @@
 "du {0} {1} au {2} {3}": "van {0} {1} tot {2} {3}",
 "{0} {1} en Belgique : {2}": "{0} {1} in België: {2}",
 "Les {0} {1} en Belgique commencent le {2} {3} et se terminent le {4}. Dates légales, règles et vrais prix du jour, comparés au plus bas connu.": "De {0} {1} in België beginnen op {2} {3} en eindigen op {4}. Wettelijke data, regels en echte prijzen van vandaag, naast de laagste bekende prijs.",
-"src/app/soldes/page.tsx::1er": "1"
+"src/app/soldes/page.tsx::1er": "1",
+"Acheter en France": "Kopen in Frankrijk"
 }

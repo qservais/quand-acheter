@@ -77,7 +77,7 @@ if (ageC < 26) {
   const marchands = new Set(Object.values(PAR_MID)), deja = [...TOUT.values()].filter((r) => r.firstSeen === today && marchands.has(r.merchant)).length;
   let relies = 0, codes = 0, prix = 0, total = 0;
   for (const [mid, lignes] of Object.entries(cat.c)) {
-    const m = MERCHANTS.find((x) => x.id === PAR_MID[mid]); if (!m || m.requestOnly || !m.productUrl) continue;
+    const m = MERCHANTS.find((x) => x.id === PAR_MID[mid]); if (!m || m.requestOnly || m.sansCreation || !m.productUrl) continue;
     const attente = {};
     for (const [ean, nom, marque, p, url, image, , stock] of lignes) {
       if (!m.productUrl.test(url) || !(p > 0)) continue;

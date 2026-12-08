@@ -91,6 +91,15 @@ jobs:
         continue-on-error: true
         timeout-minutes: 40
         run: node scripts/bolhist.mjs
+      # Photos bol trouvées chaque heure par le serveur OVH (serveur/photos.sh) : reprises d'abord, pour ne pas les redemander.
+      - name: Photos bol du serveur (branche donnees-photos)
+        if: ${{ !inputs.offres_seules && !inputs.repasse && steps.fait.outputs.oui != '1' }}
+        continue-on-error: true
+        run: |
+          D=$RUNNER_TEMP/donnees-photos
+          git fetch -q --depth 1 origin donnees-photos || { echo "Pas de branche donnees-photos."; exit 0; }
+          git worktree add -q --detach "$D" FETCH_HEAD
+          node scripts/photos-fusion.mjs "$D"
       - name: Photos en grand (bol, Vanden Borre)
         if: ${{ !inputs.offres_seules && !inputs.repasse && steps.fait.outputs.oui != '1' }}
         continue-on-error: true

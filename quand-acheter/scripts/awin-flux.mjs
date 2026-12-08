@@ -9,8 +9,12 @@
 // node awin-flux.mjs          → eans.txt → awin-flux.json (dossier courant)
 // node awin-flux.mjs --liste  → flux disponibles (annonceur, format, statut, nombre de produits)
 // node awin-flux.mjs --colonnes → en-têtes du premier flux actif
+// Awin limite les téléchargements (5 à la fois, 5 fois le même flux par heure) et demande de ne retélécharger un flux que s'il a changé
+// (colonne « Last Imported » de la liste) : avec AWIN_CACHE (dossier), le dernier fichier de chaque flux est gardé et relu tant qu'Awin ne l'a pas renouvelé.
 import { spawn } from "node:child_process";
 import fs from "node:fs/promises";
+import { createReadStream } from "node:fs";
+import path from "node:path";
 import zlib from "node:zlib";
 import { PassThrough } from "node:stream";
 const CLE = process.env.AWIN_FEED_KEY, EDITEUR = process.env.AWIN_PUBLISHER || "3171293";
@@ -21,8 +25,8 @@ const COLONNES = "aw_product_id,merchant_id,merchant_name,product_name,merchant_
 const cle = (e) => String(e).replace(/\D/g, "").replace(/^0+/, "");
 
 // L'adresse contient la clé : curl la lit dans sa configuration, sur l'entrée standard.
-function curl(url) {
-  const c = spawn("curl", ["-sS", "--fail", "-L", "--compressed", "--retry", "3", "--connect-timeout", "30", "--max-time", "1800", "-K", "-"], { stdio: ["pipe", "pipe", "inherit"] });
+function curl(url, extra = []) {
+  const c = spawn("curl", ["-sS", "--fail", "-L", "--compressed", "--retry", "3", "--connect-timeout", "30", "--max-time", "1800", ...extra, "-K", "-"], { stdio: ["pipe", "pipe", "inherit"] });
   c.stdin.end(`url = "${url.replace(/"/g, '\\"')}"\n`);
   return c;
 }
@@ -58,11 +62,12 @@ function lecteur(surLigne) {
   lire.fin = () => { if (tete) { const t = tete; tete = ""; sep ??= ","; lire(t); } if (champ || ligne.length) finir(); };
   return lire;
 }
+// url : lu en direct ; { fichier } : copie gardée (AWIN_CACHE).
 async function lireCsv(url, surLigne) {
-  const c = curl(url), lire = lecteur(surLigne), source = decompresser(c.stdout);
+  const c = typeof url === "string" ? curl(url) : null, lire = lecteur(surLigne), source = decompresser(c ? c.stdout : createReadStream(url.fichier));
   source.setEncoding("utf8");
-  source.on("data", (t) => { try { lire(t); } catch (e) { c.kill(); source.destroy(e); } });
-  await Promise.all([fin(c), new Promise((ok, ko) => { source.on("end", () => { try { lire.fin(); ok(); } catch (e) { ko(e); } }); source.on("error", ko); })]);
+  source.on("data", (t) => { try { lire(t); } catch (e) { c?.kill(); source.destroy(e); } });
+  await Promise.all([c ? fin(c) : null, new Promise((ok, ko) => { source.on("end", () => { try { lire.fin(); ok(); } catch (e) { ko(e); } }); source.on("error", ko); })]);
 }
 
 // Liste des flux : une ligne par flux, avec l'annonceur, son format (Awin « Legacy » ou Google « Enhanced ») et notre statut chez lui.
@@ -73,7 +78,7 @@ for (const liste of LISTES) {
     await lireCsv(liste, (l) => {
       if (!tete) { tete = l.map((x) => x.trim().toLowerCase()); return; }
       const v = (n) => (l[tete.indexOf(n)] ?? "").trim();
-      flux.push({ mid: v("advertiser id"), nom: v("advertiser name"), titre: v("feed name"), langue: v("language").toLowerCase(), statut: v("membership status"), format: v("datafeed format"), fid: v("feed id"), region: v("primary region"), produits: Number(v("no of products")) || 0, url: v("url") });
+      flux.push({ mid: v("advertiser id"), nom: v("advertiser name"), titre: v("feed name"), langue: v("language").toLowerCase(), statut: v("membership status"), format: v("datafeed format"), fid: v("feed id"), maj: v("last imported"), region: v("primary region"), produits: Number(v("no of products")) || 0, url: v("url") });
     });
     if (tete?.includes("feed id")) break;
     console.log(`[flux awin] liste illisible (${(tete ?? []).slice(0, 4).join(", ")}…), essai suivant`);
@@ -102,6 +107,15 @@ const NOMS = {
   image: ["merchant_image_url", "image_link", "g:image_link", "aw_image_url"], rayon: ["merchant_category", "category_name", "product_type", "g:product_type"],
   livraison: ["delivery_time"],
 };
+const CACHE = process.env.AWIN_CACHE; let repris = 0;
+async function source(f) {
+  if (!CACHE || !f.maj || !/^[\w-]+$/.test(f.fid)) return lien(f);
+  const fichier = path.join(CACHE, `${f.fid}.flux`), marque = path.join(CACHE, `${f.fid}.maj`);
+  if (await fs.readFile(marque, "utf8").catch(() => null) === f.maj && await fs.stat(fichier).then(() => true, () => false)) { repris++; return { fichier }; }
+  await fs.mkdir(CACHE, { recursive: true }); await fs.rm(marque, { force: true });
+  await fin(curl(lien(f), ["-o", `${fichier}.part`])); await fs.rename(`${fichier}.part`, fichier); await fs.writeFile(marque, f.maj);
+  return { fichier };
+}
 const montant = (t) => { const m = String(t).replace(/\s/g, "").match(/(\d+(?:[.,]\d{3})*(?:[.,]\d{1,2})?)/); return m ? Number(m[1].replace(/[.,](?=\d{3}(\D|$))/g, "").replace(",", ".")) : NaN; };
 
 if (process.argv.includes("--colonnes")) {
@@ -118,7 +132,7 @@ const belge = (f) => /^be$/i.test(f.region), fr = (f) => f.langue.startsWith("fr
 for (const f of actifs) {
   let col = null, lignes = 0, gardees = 0;
   try {
-    await lireCsv(lien(f), (l) => {
+    await lireCsv(await source(f), (l) => {
       if (!col) {
         const h = l.map((x) => x.trim().toLowerCase()), un = (n) => n.map((x) => h.indexOf(x)).filter((i) => i >= 0);
         col = Object.fromEntries(Object.entries(NOMS).map(([k, n]) => [k, un(n)]));
@@ -149,10 +163,10 @@ for (const f of actifs) {
     });
     lus[f.fid] = { mid: f.mid, nom: f.nom, lignes, gardees };
     console.log(`[flux awin] ${f.nom} (${f.fid}, ${f.format || "?"}) : ${lignes} produits, ${gardees} suivis`);
-  } catch (e) { lus[f.fid] = null; console.log(`[flux awin] ${f.nom} (${f.fid}) : ${e.message}`); }
+  } catch (e) { lus[f.fid] = null; console.log(`[flux awin] ${f.nom} (${f.fid}) : ${e.message}`); if (CACHE && !/colonnes/.test(e.message)) await fs.rm(path.join(CACHE, `${f.fid}.maj`), { force: true }); }
 }
 // v : 2 = flux d'occasion écartés ; le site ignore les relevés plus anciens (scripts/bol-flux-appliquer.mjs).
 await fs.writeFile("awin-flux.json", JSON.stringify({ v: 2, genere: new Date().toISOString(), flux: lus, p }));
 await fs.writeFile("catalogue.json", JSON.stringify({ genere: new Date().toISOString(), c: Object.fromEntries(Object.entries(cat).filter(([, l]) => l.size).map(([m, l]) => [m, [...l.values()]])), nl }));
 console.log(`[flux awin] catalogue belge : ${Object.entries(cat).filter(([, l]) => l.size).map(([m, l]) => `annonceur ${m} ${l.size} produits`).join(", ") || "vide"}, ${Object.keys(nl).length} noms néerlandais`);
-console.log(`[flux awin] ${Object.keys(p).length}/${eans.size} codes-barres suivis trouvés, ${Math.round((Date.now() - debut) / 1000)} s`);
+console.log(`[flux awin] ${Object.keys(p).length}/${eans.size} codes-barres suivis trouvés, ${Math.round((Date.now() - debut) / 1000)} s${CACHE ? `, ${repris} flux inchangés relus sans téléchargement` : ""}`);

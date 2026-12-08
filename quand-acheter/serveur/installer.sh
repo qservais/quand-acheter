@@ -1,7 +1,7 @@
 #!/bin/bash
 # Installation du lecteur de flux bol sur un serveur Debian ou Ubuntu neuf (VPS OVH). À lancer une fois, en root (sudo).
 # Protège le serveur (durcir.sh), puis crée l'utilisateur « bolflux », sa clé de déploiement GitHub, le fichier d'identifiants (.env),
-# la tâche des flux (toutes les 6 heures) et celle des anciens prix.
+# la tâche des flux (toutes les deux heures), celle des photos bol (chaque heure) et celle des anciens prix.
 set -euo pipefail
 DEPOT=git@github.com:qservais/quand-acheter.git
 apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq git curl nodejs ca-certificates >/dev/null
@@ -15,13 +15,16 @@ sudo -u bolflux mkdir -p $H/.ssh && chmod 700 $H/.ssh
 ssh-keyscan -t ed25519 github.com 2>/dev/null > $H/.ssh/known_hosts && chown bolflux: $H/.ssh/known_hosts
 if [ ! -f $H/.env ]; then printf "BOL_FEED_USER=''\nBOL_FEED_PASS=''\nAWIN_FEED_KEY=''\n" > $H/.env; fi
 chown bolflux: $H/.env && chmod 600 $H/.env
-for f in bol-flux.sh archives.sh releve.sh alertes.sh; do
+for f in bol-flux.sh archives.sh releve.sh photos.sh alertes.sh; do
   curl -fsSL https://raw.githubusercontent.com/qservais/quand-acheter/main/quand-acheter/serveur/$f -o $H/$f
   chown bolflux: $H/$f && chmod 700 $H/$f
 done
 if [ ! -d $H/donnees/.git ]; then sudo -u bolflux git init -q -b donnees-bol $H/donnees && sudo -u bolflux git -C $H/donnees remote add origin $DEPOT; fi
-# Flux bol et Awin : toutes les 6 heures (le flux bol change toutes les deux heures) ; flux-journee.yml applique leurs prix en journée.
-echo '45 1,7,13,19 * * * bolflux /home/bolflux/bol-flux.sh >> /home/bolflux/bol-flux.log 2>&1' > /etc/cron.d/bol-flux
+# Flux bol et Awin : toutes les deux heures, une demi-heure après chaque nouveau flux bol (prêt vers 01:10, 05:10, 07:10… 23:10 ; pas de 03:10),
+# comme bol le conseille ; 23:40 plutôt que 23:30, heure d'un éventuel redémarrage de sécurité. flux-journee.yml applique leurs prix en journée.
+printf '30 1,5,7,9,11,13,15,17,19,21 * * * bolflux /home/bolflux/bol-flux.sh >> /home/bolflux/bol-flux.log 2>&1\n40 23 * * * bolflux /home/bolflux/bol-flux.sh >> /home/bolflux/bol-flux.log 2>&1\n' > /etc/cron.d/bol-flux
+# Photos en grand des fiches bol : 150 fiches par heure (photos.sh).
+echo '10 * * * * bolflux /home/bolflux/photos.sh >> /home/bolflux/photos.log 2>&1' > /etc/cron.d/photos
 # Anciens prix : toutes les 6 heures, 5 heures de lecture au plus (archives.sh).
 echo '20 */6 * * * bolflux /home/bolflux/archives.sh >> /home/bolflux/archives.log 2>&1' > /etc/cron.d/archives
 # Relevés de nuit qui fonctionnent depuis ce serveur (releve.sh), puis IndexNow une fois la publication de la matinée en ligne.

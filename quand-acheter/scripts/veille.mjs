@@ -18,7 +18,7 @@ async function gh(methode, chemin, corps) {
 }
 const pb = [], notes = [];
 
-// 1. Serveur OVH : flux bol et Awin (toutes les 6 heures), état de la machine, anciens prix.
+// 1. Serveur OVH : flux bol et Awin (toutes les deux heures), état de la machine, anciens prix.
 const bol = await lire("bol-flux.json"), awin = await lire("awin-flux.json"), etat = await lire("etat.json");
 const n = (x) => Object.keys(x?.p ?? {}).length;
 if (!bol) pb.push("Serveur : pas de relevé du flux bol dans la branche donnees-bol.");

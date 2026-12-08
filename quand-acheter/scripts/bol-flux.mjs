@@ -6,6 +6,7 @@
 // node bol-flux.mjs              → eans.txt → bol-flux.json (dossier courant)
 // node bol-flux.mjs --colonnes   → en-têtes du premier groupe (vérifier les noms de colonnes)
 // node bol-flux.mjs --liste      → fichiers présents sur le serveur FTP de bol
+// Le décodage du CSV occupe un cœur entier : plusieurs groupes sont lus à la fois, chacun dans son processus (BOL_PARALLELE, 3 par défaut ; 37 min → une quinzaine).
 import { spawn } from "node:child_process";
 import fs from "node:fs/promises";
 import zlib from "node:zlib";
@@ -44,6 +45,9 @@ function lecteur(surLigne) {
   return lire;
 }
 
+// Le même code-barres dans deux groupes : l'offre de bol d'abord, sinon la moins chère.
+const garder = (p, k, o) => { const a = p[k]; if (a && !((o[1] === "B" && a[1] !== "B") || (o[1] === a[1] && o[0] < a[0]))) return false; p[k] = o; return true; };
+
 async function groupe(g, eans, p, colonnes) {
   const c = curl(`product-feed_${g}-v2.csv.gz`), z = zlib.createGunzip(); c.stdout.pipe(z); z.setEncoding("utf8");
   let col = null, lignes = 0, gardees = 0;
@@ -61,9 +65,8 @@ async function groupe(g, eans, p, colonnes) {
     if (!(prix > 0)) return; // pas vendu en Belgique
     if (col.livrable >= 0 && /^(false|0|no?|nee)$/i.test((l[col.livrable] ?? "").trim())) return; // pas livrable en Belgique
     if (col.etat >= 0 && /second|used|occasion|tweedehands|refurb/i.test(l[col.etat] ?? "")) return; // occasion : pas comparable
-    const v = /^b/i.test(l[col.vendeur] ?? "") ? "B" : "P", ancien = p[eans.get(e)];
-    // Le même code-barres dans deux groupes : l'offre de bol d'abord, sinon la moins chère.
-    if (!ancien || (v === "B" && ancien[1] !== "B") || (v === ancien[1] && prix < ancien[0])) { p[eans.get(e)] = [prix, v, ...(l[col.url] ? [l[col.url]] : [])]; gardees++; }
+    const v = /^b/i.test(l[col.vendeur] ?? "") ? "B" : "P";
+    if (garder(p, eans.get(e), [prix, v, ...(l[col.url] ? [l[col.url]] : [])])) gardees++;
   });
   z.on("data", (t) => { try { lire(t); } catch (e) { c.kill(); z.destroy(e); } });
   await Promise.all([fin(c), new Promise((ok, ko) => { z.on("end", () => { try { lire.fin(); ok(); } catch (e) { ko(e); } }); z.on("error", ko); })]);
@@ -74,11 +77,28 @@ if (process.argv.includes("--liste")) { const c = curl("", ["-l"]); c.stdout.pip
 const colonnes = process.argv.includes("--colonnes");
 // Codes-barres suivis, tels qu'écrits par le site (le flux peut les écrire avec ou sans zéros en tête).
 const eans = new Map((colonnes ? [] : (await fs.readFile("eans.txt", "utf8")).split("\n")).map((x) => x.trim()).filter(Boolean).map((x) => [cle(x), x]));
-const p = {}, groupes = {}, debut = Date.now();
-for (const g of colonnes ? GROUPES.slice(0, 1) : GROUPES) {
-  try { groupes[g] = await groupe(g, eans, p, colonnes); console.log(`[flux bol] ${g} : ${groupes[g][0]} produits, ${groupes[g][1]} suivis`); }
-  catch (e) { console.log(`[flux bol] ${g} : ${e.message}`); groupes[g] = null; }
+// Processus enfant : un seul groupe, résultat sur la sortie standard.
+const un = process.argv.indexOf("--un");
+if (un > 0) {
+  const q = {}; try { const r = await groupe(process.argv[un + 1], eans, q, false); await new Promise((ok) => process.stdout.write(JSON.stringify({ r, p: q }), ok)); process.exit(0); } // sortie vers un tube : attendre la fin de l'écriture
+  catch (e) { console.error(e.message); process.exit(1); }
 }
+const p = {}, groupes = {}, debut = Date.now(), N = colonnes ? 1 : Math.max(1, Number(process.env.BOL_PARALLELE ?? 3) || 1);
+const enfant = (g) => new Promise((ok, ko) => {
+  const c = spawn(process.execPath, [process.argv[1], "--un", g], { stdio: ["ignore", "pipe", "pipe"] }); let s = "", err = "";
+  c.stdout.setEncoding("utf8").on("data", (t) => { s += t; }); c.stderr.setEncoding("utf8").on("data", (t) => { err += t; });
+  c.on("close", (code) => { if (code) return ko(new Error(err.trim().split("\n").at(-1) || `code ${code}`)); try { ok(JSON.parse(s)); } catch (e) { ko(e); } });
+});
+const file = colonnes ? GROUPES.slice(0, 1) : [...GROUPES];
+await Promise.all(Array.from({ length: Math.min(N, file.length) }, async () => {
+  for (let g; (g = file.shift());) {
+    try {
+      if (N === 1) groupes[g] = await groupe(g, eans, p, colonnes);
+      else { const x = await enfant(g); for (const [k, o] of Object.entries(x.p)) garder(p, k, o); groupes[g] = x.r; }
+      console.log(`[flux bol] ${g} : ${groupes[g][0]} produits, ${groupes[g][1]} suivis`);
+    } catch (e) { console.log(`[flux bol] ${g} : ${e.message}`); groupes[g] = null; }
+  }
+}));
 const lus = Object.values(groupes).filter(Boolean).length;
 if (!lus) { console.error("[flux bol] aucun groupe lu, bol-flux.json inchangé."); process.exit(1); }
 await fs.writeFile("bol-flux.json", JSON.stringify({ genere: new Date().toISOString(), groupes, p }));

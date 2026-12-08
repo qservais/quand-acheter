@@ -1,11 +1,14 @@
 #!/bin/bash
-# Lancé toutes les 6 heures par cron (01:45, 07:45, 13:45, 19:45, heure belge) : lit les flux bol et Awin et les dépose dans la branche donnees-bol du dépôt.
+# Lancé toutes les deux heures par cron (01:30, 05:30, 07:30… 21:30 et 23:40, heure belge : une demi-heure après chaque nouveau flux bol)
+# : lit les flux bol et Awin et les dépose dans la branche donnees-bol du dépôt.
 # La branche garde un seul commit : eans.txt et les lecteurs (écrits par le relevé quotidien sur GitHub), bol-flux.json, awin-flux.json et catalogue.json (écrits ici),
 # et etat.json (état du serveur, lu par la veille : scripts/veille.mjs).
 set -euo pipefail
 exec 7>"$HOME/bol-flux.verrou"; flock -n 7 || { echo "[flux bol] passage précédent encore en cours"; exit 0; }
 cd "$HOME/donnees"
 set -a; . "$HOME/.env"; set +a
+# Awin : un flux n'est retéléchargé que si Awin l'a renouvelé (sinon, copie gardée ici).
+export AWIN_CACHE="$HOME/cache-awin"
 git fetch -q --depth 1 origin donnees-bol
 git reset -q --hard origin/donnees-bol
 # Un flux en panne n'empêche pas l'autre d'être déposé.

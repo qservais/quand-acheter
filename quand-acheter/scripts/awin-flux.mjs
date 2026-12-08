@@ -1,6 +1,9 @@
 // Flux produits Awin : lu chaque nuit sur notre serveur OVH, juste après le flux bol (serveur/LISEZMOI.md).
 // Télécharge le flux de chaque annonceur Awin qui nous a acceptés, garde les codes-barres suivis par le site (eans.txt)
 // et écrit awin-flux.json : { genere, flux: {fid: {mid, nom, lignes, gardees} | null}, p: { ean: { mid: [prix, en stock 1|0, url du marchand] } } }.
+// Écrit aussi catalogue.json : tous les produits neufs des flux belges en français, suivis ou non (scripts/bol-flux-appliquer.mjs y relie les fiches
+// par leur lien, leur ajoute le code-barres et en crée de nouvelles), { genere, c: { mid: [[ean, nom, marque, prix, url, image, rayon, stock 1|0]] },
+// nl: { ean: nom du même produit dans le flux belge en néerlandais } }.
 // Clé : AWIN_FEED_KEY (fichier .env du serveur ; Awin > Outils > Create-a-Feed, texte après apikey/ dans un lien de téléchargement),
 // passée à curl par son entrée, jamais en argument. Ce n'est pas la clé de l'API éditeur.
 // node awin-flux.mjs          → eans.txt → awin-flux.json (dossier courant)
@@ -95,6 +98,9 @@ const NOMS = {
   prix: ["search_price", "sale_price", "price", "g:sale_price", "g:price"],
   devise: ["currency"], stock: ["in_stock", "stock_status", "availability", "g:availability"], etat: ["condition", "g:condition"],
   lien: ["merchant_deep_link", "link", "g:link", "aw_deep_link"], mid: ["merchant_id", "advertiser_id"],
+  nom: ["product_name", "title", "g:title"], marque: ["brand_name", "brand", "g:brand"],
+  image: ["merchant_image_url", "image_link", "g:image_link", "aw_image_url"], rayon: ["merchant_category", "category_name", "product_type", "g:product_type"],
+  livraison: ["delivery_time"],
 };
 const montant = (t) => { const m = String(t).replace(/\s/g, "").match(/(\d+(?:[.,]\d{3})*(?:[.,]\d{1,2})?)/); return m ? Number(m[1].replace(/[.,](?=\d{3}(\D|$))/g, "").replace(",", ".")) : NaN; };
 
@@ -106,7 +112,9 @@ if (process.argv.includes("--colonnes")) {
 }
 
 const eans = new Map((await fs.readFile("eans.txt", "utf8")).split("\n").map((x) => x.trim()).filter(Boolean).map((x) => [cle(x), x]));
-const p = {}, lus = {}, debut = Date.now();
+const p = {}, lus = {}, debut = Date.now(), cat = {}, eansCat = new Set(), nl = {};
+// Catalogue : flux belges en français (noms français) ; noms néerlandais : flux belges en néerlandais, lus après.
+const belge = (f) => /^be$/i.test(f.region), fr = (f) => f.langue.startsWith("fr"), neer = (f) => /^(dutch|nl)/.test(f.langue);
 for (const f of actifs) {
   let col = null, lignes = 0, gardees = 0;
   try {
@@ -119,13 +127,22 @@ for (const f of actifs) {
       }
       lignes++;
       const v = (k) => col[k].map((i) => (l[i] ?? "").trim()).filter(Boolean);
-      const code = v("codes").map(cle).find((e) => eans.has(e)); if (!code) return;
+      const codes = [...new Set(v("codes").flatMap((x) => x.split(/[,;|\s]+/)).map(cle).filter((e) => e.length >= 8))], code = codes.find((e) => eans.has(e));
+      if (!code && !belge(f)) return;
       const devise = v("devise")[0] || (v("prix").join(" ").match(/\b[A-Z]{3}\b/) ?? [])[0];
       if (devise && devise !== "EUR") return;
       if (/used|second|refurb|occasion|reconditionn/i.test(v("etat")[0] ?? "")) return;
       const prix = Math.min(...v("prix").map(montant).filter((x) => x > 0)); if (!(prix > 0 && prix < Infinity)) return;
-      const st = v("stock").join(" ");
-      const stock = /^(1|yes|true|y)$|in ?stock|available|disponible|leverbaar|op voorraad/i.test(st) && !/out ?of ?stock|unavailable|niet/i.test(st) ? 1 : 0;
+      // Sans colonne de stock (flux Coolblue), le délai de livraison en tient lieu : « livré demain » oui, « Pre-order » non.
+      const st = v("stock").join(" "), liv = v("livraison").join(" ");
+      const stock = col.stock.length ? (/^(1|yes|true|y)$|in ?stock|available|disponible|leverbaar|op voorraad/i.test(st) && !/out ?of ?stock|unavailable|niet/i.test(st) ? 1 : 0)
+        : liv && !/pre-?order|pr[ée]commande|rupture|indisponible|niet (meer )?leverbaar|uitverkocht|binnenkort/i.test(liv) ? 1 : 0;
+      if (belge(f)) {
+        const mid = v("mid")[0] || f.mid, nom = v("nom")[0], u = v("lien")[0];
+        if (fr(f) && nom && u && !(cat[mid] ||= new Map()).has(u)) { cat[mid].set(u, [codes[0] ?? "", nom, v("marque")[0] ?? "", prix, u, v("image")[0] ?? "", v("rayon")[0] ?? "", stock]); if (codes[0]) eansCat.add(codes[0]); }
+        if (neer(f) && nom) for (const e of codes) if (!nl[e] && eansCat.has(e)) nl[e] = nom;
+      }
+      if (!code) return;
       const g = eans.get(code), mid = v("mid")[0] || f.mid, ancien = p[g]?.[mid];
       // Plusieurs lignes pour le même code-barres : en stock d'abord, puis la moins chère.
       if (!ancien || (stock > ancien[1]) || (stock === ancien[1] && prix < ancien[0])) { (p[g] ||= {})[mid] = [prix, stock, v("lien")[0] ?? ""]; if (!ancien) gardees++; }
@@ -136,4 +153,6 @@ for (const f of actifs) {
 }
 // v : 2 = flux d'occasion écartés ; le site ignore les relevés plus anciens (scripts/bol-flux-appliquer.mjs).
 await fs.writeFile("awin-flux.json", JSON.stringify({ v: 2, genere: new Date().toISOString(), flux: lus, p }));
+await fs.writeFile("catalogue.json", JSON.stringify({ genere: new Date().toISOString(), c: Object.fromEntries(Object.entries(cat).filter(([, l]) => l.size).map(([m, l]) => [m, [...l.values()]])), nl }));
+console.log(`[flux awin] catalogue belge : ${Object.entries(cat).filter(([, l]) => l.size).map(([m, l]) => `annonceur ${m} ${l.size} produits`).join(", ") || "vide"}, ${Object.keys(nl).length} noms néerlandais`);
 console.log(`[flux awin] ${Object.keys(p).length}/${eans.size} codes-barres suivis trouvés, ${Math.round((Date.now() - debut) / 1000)} s`);

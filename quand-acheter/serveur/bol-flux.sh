@@ -1,6 +1,6 @@
 #!/bin/bash
 # Lancé toutes les 6 heures par cron (01:45, 07:45, 13:45, 19:45, heure belge) : lit les flux bol et Awin et les dépose dans la branche donnees-bol du dépôt.
-# La branche garde un seul commit : eans.txt et les lecteurs (écrits par le relevé quotidien sur GitHub), bol-flux.json et awin-flux.json (écrits ici),
+# La branche garde un seul commit : eans.txt et les lecteurs (écrits par le relevé quotidien sur GitHub), bol-flux.json, awin-flux.json et catalogue.json (écrits ici),
 # et etat.json (état du serveur, lu par la veille : scripts/veille.mjs).
 set -euo pipefail
 exec 7>"$HOME/bol-flux.verrou"; flock -n 7 || { echo "[flux bol] passage précédent encore en cours"; exit 0; }

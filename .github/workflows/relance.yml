@@ -29,10 +29,14 @@ jobs:
           JOUR=$(gh api "repos/$R/contents/quand-acheter/data/meta.json" -H 'Accept: application/vnd.github.raw' | jq -r '.lastRun[:10]' || true)
           H=$((10#$(date -u +%H)))
           echo "Dernier relevé : ${JOUR:-inconnu} ; il est $H h UTC."
-          # Anciens prix : tant que l'import n'est pas fini (puis chaque semaine, pour les nouveaux produits), un passage à la fois.
-          FINI=$(gh api "repos/$R/contents/quand-acheter/data/archives.json" -H 'Accept: application/vnd.github.raw' 2>/dev/null | jq -r '.fini // ""' || true)
-          AR=$(gh run list -R "$R" -w archives.yml -L 5 --json status --jq '[.[]|select(.status!="completed")]|length' 2>/dev/null || echo 1)
-          if [ "$AR" = "0" ] && { [ -z "$FINI" ] || [ "$FINI" \< "$(date -u -d '7 days ago' +%F)" ]; }; then gh workflow run archives.yml -R "$R" --ref main || true; fi
+          # Anciens prix : lus par le serveur OVH (branche donnees-archives). Lecture sur GitHub seulement s'il se tait depuis trois jours
+          # et que l'import n'est pas fini (puis chaque semaine, pour les nouveaux produits), un passage à la fois.
+          SRV=$(gh api "repos/$R/branches/donnees-archives" --jq '.commit.commit.committer.date' 2>/dev/null || echo "")
+          if [ -z "$SRV" ] || [ "$SRV" \< "$(date -u -d '3 days ago' +%FT%TZ)" ]; then
+            FINI=$(gh api "repos/$R/contents/quand-acheter/data/archives.json" -H 'Accept: application/vnd.github.raw' 2>/dev/null | jq -r '.fini // ""' || true)
+            AR=$(gh run list -R "$R" -w archives.yml -L 5 --json status --jq '[.[]|select(.status!="completed")]|length' 2>/dev/null || echo 1)
+            if [ "$AR" = "0" ] && { [ -z "$FINI" ] || [ "$FINI" \< "$(date -u -d '7 days ago' +%F)" ]; }; then gh workflow run archives.yml -R "$R" --ref main -f minutes=290 || true; fi
+          fi
           if [ "$JOUR" = "$(date -u +%F)" ]; then
             # Les prix bougent dans la journée : nouveau passage si le dernier date de plus de 3 h 30.
             DER=$(gh api "repos/$R/contents/quand-acheter/data/meta.json" -H 'Accept: application/vnd.github.raw' | jq -r '[.lastRun, .repasse // ""] | max' || true)

@@ -41,6 +41,13 @@ if (etat) {
   if (etat.awin === false) pb.push("Serveur : le dernier passage des flux Awin a échoué (journal : /home/bolflux/bol-flux.log).");
   notes.push(`disque ${etat.disque} %${etat.redemarrage ? ", redémarrage prévu à 23:30" : ""}`);
 }
+// Relevé de nuit du serveur (serveur/releve.sh) : un dépôt par jour ; un relevé raté là-bas est refait par GitHub, mais doit se voir.
+let rel = null; try { rel = JSON.parse(process.env.RELEVE_ETAT || "null"); } catch { /* illisible */ }
+if (!rel) notes.push("relevé du serveur : pas encore de dépôt");
+else if (heures(rel.genere) > 30) pb.push(`Serveur : pas de relevé de nuit déposé depuis ${Math.round(heures(rel.genere))} h (branche donnees-releve, journal /home/bolflux/releve.log) ; GitHub le fait à sa place.`);
+else { const rates = Object.entries(rel.scripts ?? {}).filter(([, v]) => v !== "ok").map(([k]) => k);
+  if (rates.length) pb.push(`Serveur : relevé de nuit raté pour ${rates.join(", ")} (journal /home/bolflux/releve.log) ; GitHub l'a refait.`);
+  else notes.push(`relevé du serveur : ${Object.keys(rel.scripts ?? {}).join(", ")}`); }
 if (!ARCH) pb.push("Serveur : pas de branche donnees-archives (anciens prix).");
 else if (heures(ARCH) > 14) pb.push(`Serveur : pas d'anciens prix déposés depuis ${Math.round(heures(ARCH))} h (passage toutes les 6 heures).`);
 

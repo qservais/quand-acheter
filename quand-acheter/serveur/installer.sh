@@ -15,7 +15,7 @@ sudo -u bolflux mkdir -p $H/.ssh && chmod 700 $H/.ssh
 ssh-keyscan -t ed25519 github.com 2>/dev/null > $H/.ssh/known_hosts && chown bolflux: $H/.ssh/known_hosts
 if [ ! -f $H/.env ]; then printf "BOL_FEED_USER=''\nBOL_FEED_PASS=''\nAWIN_FEED_KEY=''\n" > $H/.env; fi
 chown bolflux: $H/.env && chmod 600 $H/.env
-for f in bol-flux.sh archives.sh; do
+for f in bol-flux.sh archives.sh releve.sh; do
   curl -fsSL https://raw.githubusercontent.com/qservais/quand-acheter/main/quand-acheter/serveur/$f -o $H/$f
   chown bolflux: $H/$f && chmod 700 $H/$f
 done
@@ -24,6 +24,9 @@ if [ ! -d $H/donnees/.git ]; then sudo -u bolflux git init -q -b donnees-bol $H/
 echo '45 1,7,13,19 * * * bolflux /home/bolflux/bol-flux.sh >> /home/bolflux/bol-flux.log 2>&1' > /etc/cron.d/bol-flux
 # Anciens prix : toutes les 6 heures, 5 heures de lecture au plus (archives.sh).
 echo '20 */6 * * * bolflux /home/bolflux/archives.sh >> /home/bolflux/archives.log 2>&1' > /etc/cron.d/archives
+# Relevés de nuit qui fonctionnent depuis ce serveur (releve.sh), puis IndexNow une fois la publication de la matinée en ligne.
+echo '30 4 * * * bolflux /home/bolflux/releve.sh >> /home/bolflux/releve.log 2>&1' > /etc/cron.d/releve
+echo '40 14 * * * bolflux /home/bolflux/releve.sh indexnow >> /home/bolflux/releve.log 2>&1' >> /etc/cron.d/releve
 # Journaux : une rotation par semaine, huit semaines gardées (compressées).
 printf '/home/bolflux/*.log {\n  weekly\n  rotate 8\n  compress\n  delaycompress\n  missingok\n  notifempty\n  copytruncate\n  su bolflux bolflux\n}\n' > /etc/logrotate.d/bolflux
 echo

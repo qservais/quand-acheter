@@ -23,4 +23,5 @@ jobs:
           D=$RUNNER_TEMP/donnees-bol; mkdir -p "$D"
           if git fetch -q --depth 1 origin donnees-bol; then git worktree add -q --detach "$D" FETCH_HEAD; fi
           A=$(git fetch -q --depth 1 origin donnees-archives && git log -1 --format=%cI FETCH_HEAD || true)
+          export RELEVE_ETAT=$(git fetch -q --depth 1 origin donnees-releve && git show FETCH_HEAD:etat.json || true)
           node scripts/veille.mjs "$D" "$A"

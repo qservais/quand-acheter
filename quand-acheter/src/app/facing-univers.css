@@ -29,7 +29,7 @@ body:has(.u-tech-tete) .site-head::before{background:#0b1324;box-shadow:none}bod
 .u-jv-tete{color:#fff;background:#170a2b}
 .u-jv-tete::before{background:conic-gradient(from 90deg at 8px 8px,#0000 75%,#ff3ea566 0) 0 0/48px 48px,conic-gradient(from 90deg at 8px 8px,#0000 75%,#38e1ff59 0) 24px 24px/48px 48px,conic-gradient(from 90deg at 8px 8px,#0000 75%,#ffe14d4d 0) 24px 0/96px 96px}
 .u-jv-tete::after{content:"";position:absolute;inset:auto 0 0;height:8px;background:linear-gradient(90deg,#ff3ea5 0 25%,#ffe14d 0 50%,#38e1ff 0 75%,#7cff6b 0) 0 0/64px 100%}
-.u-jv-tete .h-ic .ic{--ic2:#ffe14d}.u-jv-tete .cat-s em{background:#ff3ea5;color:#fff}
+.u-jv-tete .h-ic .ic{--ic2:#ffe14d}.u-jv-tete .cat-s em{background:#ff3ea5;color:#170a2b}
 .u-jv-tete .u-k div{background:#2a1647;box-shadow:0 -4px 0 #ffffff26,0 4px 0 #00000059,-4px 0 0 #ffffff1a,4px 0 0 #00000040}
 .u-jv-tete .u-k dt{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
 .u-jv-tete .u-k dd{color:#ffe14d}.u-jv-tete .u-k div:nth-child(2) dd{color:#38e1ff}.u-jv-tete .u-k div:nth-child(3) dd{color:#ff3ea5}.u-jv-tete .u-k div:nth-child(4) dd{color:#7cff6b}

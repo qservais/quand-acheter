@@ -39,7 +39,7 @@ export default function Menu() {
         <nav aria-label="Modèles recherchés"><h2>Modèles recherchés</h2><ul role="list">{pop.map((f) => <li key={f.slug}><a href={`/quand-acheter/${f.slug}/`}>{f.name}</a></li>)}<li><a href="/quand-acheter/" className="more-l">Tous les modèles</a></li></ul></nav>
         <nav aria-label="Marques"><h2>Marques</h2><ul role="list">{br.map((x) => <li key={x.slug}><a href={x.path}>{x.h1}</a></li>)}<li><a href="/marque/" className="more-l">Toutes les marques</a></li></ul></nav>
         <nav aria-label="Guides du menu"><h2>Guides</h2><ul role="list">{FEATURED.slice(0, 6).map((g) => <li key={g.slug}><a href={`/guides/${g.slug}/`}>{g.short}</a></li>)}<li><a href="/guides/" className="more-l">Tous les guides</a></li></ul></nav>
-        {OUVERT && <p className="menu-l"><a data-langue="" href={`${AUTRE}/?langue=1`} hrefLang={LANGUE === "fr" ? "nl" : "fr"} lang={LANGUE === "fr" ? "nl" : "fr"}>Nederlands</a></p>}
+        {OUVERT && <p className="menu-l"><a data-langue="" suppressHydrationWarning href={`${AUTRE}/?langue=1`} hrefLang={LANGUE === "fr" ? "nl" : "fr"} lang={LANGUE === "fr" ? "nl" : "fr"}>Nederlands</a></p>}
       </div>
     </div></div>);
 }

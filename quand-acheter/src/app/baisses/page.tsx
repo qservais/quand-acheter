@@ -15,5 +15,5 @@ export default function Page() {
     <p className="stat">Relevé du <time dateTime={day}>{new Date(day).toLocaleDateString("fr-BE", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}</time>.</p>
     {moves.length > 0 && <section><h2>En baisse depuis le dernier relevé</h2><div className="products">{moves.slice(0, 12).map((x) => <ProductCard key={x.p.id} p={x.p} />)}</div></section>}
     <section><h2>Les plus fortes</h2><div className="products">{deals.slice(0, 12).map(card)}</div></section>
-    {navCategories.map((c) => { const l = deals.slice(12).filter((x) => x.p.category === c.slug); return l.length > 0 && <section key={c.slug}><h2>{c.name}</h2><div className="products">{l.map(card)}</div></section>; })}</>);
+    {navCategories.map((c) => { const l = deals.slice(12).filter((x) => x.p.category === c.slug); return l.length > 0 && <section key={c.slug} className="lot"><h2>{c.name}</h2><div className="products">{l.map(card)}</div></section>; })}</>);
 }

@@ -25,9 +25,9 @@ jobs:
           AGE=$(( $(date +%s) - $(git log -1 --format=%ct FETCH_HEAD) ))
           if [ "$AGE" -gt 259200 ]; then echo "[archives] serveur muet depuis $((AGE / 3600)) h"; exit 0; fi
           git show FETCH_HEAD:anciens.json > /tmp/anciens.json && git show FETCH_HEAD:archives.json > /tmp/archives.json
-          # Jamais de copie moins fournie que celle du site (relevé de secours plus récent).
-          node -e 'const f=(p)=>Object.values(JSON.parse(require("fs").readFileSync(p,"utf8"))).reduce((a,l)=>a+l.length,0);const a=f("/tmp/anciens.json"),b=f("data/anciens.json");console.log(`[archives] serveur ${a} prix, site ${b}`);process.exit(a>=b?0:1)' \
-            && cp /tmp/anciens.json /tmp/archives.json data/ && echo "frais=1" >> "$GITHUB_OUTPUT" || echo "[archives] copie du serveur écartée"
+          # Les deux copies sont réunies : un prix trouvé d'un côté ou de l'autre n'est jamais perdu.
+          mkdir -p /tmp/serveur && mv /tmp/anciens.json /tmp/archives.json /tmp/serveur/
+          node scripts/archives-fusion.mjs /tmp/serveur data data && echo "frais=1" >> "$GITHUB_OUTPUT"
       - name: Lecture ici (serveur muet le dimanche, ou lancement à la main avec une source)
         if: steps.serveur.outputs.frais != '1' && (github.event.schedule == '15 22 * * 0' || github.event_name == 'workflow_dispatch') || inputs.source != ''
         continue-on-error: true

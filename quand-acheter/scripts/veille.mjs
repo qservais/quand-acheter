@@ -30,6 +30,11 @@ else if (heures(awin.genere) > 14) pb.push(`Serveur : les flux Awin n'ont pas é
 else if (!(awin.v >= 2)) pb.push("Serveur : le lecteur Awin est une ancienne version (flux d'occasion non écartés) : ses prix sont ignorés.");
 else if (n(awin) < 500) pb.push(`Serveur : les flux Awin n'ont trouvé que ${n(awin)} produits suivis (environ 1 600 chez Coolblue d'habitude).`);
 else notes.push(`flux Awin : ${n(awin)} produits`);
+// Catalogue belge (création de fiches, prix des fiches sans code-barres) : écrit au même passage que awin-flux.json.
+const catalogue = await lire("catalogue.json"), nc = Object.values(catalogue?.c ?? {}).reduce((a, l) => a + l.length, 0);
+if (awin && heures(awin.genere) <= 14 && (!catalogue || heures(catalogue.genere) > 14)) pb.push("Serveur : le catalogue des flux belges (catalogue.json) n'a pas été écrit au dernier passage.");
+else if (catalogue && nc < 8000) pb.push(`Serveur : le catalogue des flux belges ne compte que ${nc} produits (environ 16 600 chez Coolblue d'habitude).`);
+else if (catalogue) notes.push(`catalogue belge : ${nc} produits`);
 if (etat) {
   if (etat.disque >= 85) pb.push(`Serveur : disque plein à ${etat.disque} %.`);
   if (etat.bol === false) pb.push("Serveur : le dernier passage du flux bol a échoué (journal : /home/bolflux/bol-flux.log).");
@@ -53,6 +58,20 @@ if (!releves.some((r) => r.status !== "completed")) try {
   if (new Date().getUTCHours() >= 10 && meta.lastRun?.slice(0, 10) !== auj) pb.push(`Relevé : pas de relevé des prix aujourd'hui (dernier : ${meta.lastRun}).`);
 } catch { pb.push("Relevé : data/meta.json illisible."); }
 
+// 3 bis. Chaque marchand : la moitié de ses fiches au moins relevées ces 5 derniers jours (une fiche sans prix depuis 10 jours quitte le site).
+// Un marchand dont plus aucune fiche n'est à jour (refus du site, programme arrêté) n'est plus qu'une note : il n'y a rien à relancer.
+try {
+  const D = new URL("../data/products/", import.meta.url), t = {};
+  for (const f of await fs.readdir(D)) {
+    const r = JSON.parse(await fs.readFile(new URL(f, D), "utf8")), x = (t[r.merchant] ||= { n: 0, j5: 0, j10: 0, dernier: "" }), j = heures(r.lastSeen ?? 0) / 24;
+    x.n++; if (j < 5) x.j5++; if (j < 10) x.j10++; if ((r.lastSeen ?? "") > x.dernier) x.dernier = r.lastSeen;
+  }
+  for (const [m, x] of Object.entries(t)) {
+    if (x.n < 100 || x.j5 >= x.n / 2) continue;
+    if (!x.j10) notes.push(`${m} : plus relevé depuis le ${x.dernier} (${x.n} fiches hors ligne)`);
+    else pb.push(`Relevé : ${m} n'a que ${x.j5} fiches sur ${x.n} relevées ces 5 derniers jours (dernier relevé le ${x.dernier}) ; ses fiches quittent le site après 10 jours sans prix.`);
+  }
+} catch (e) { pb.push(`Relevé : fiches illisibles (${e.message}).`); }
 
 // 4. Un changement du site fusionné depuis la dernière publication, sans publication en cours : on la relance.
 const commits = await gh("GET", "commits?sha=main&per_page=40");

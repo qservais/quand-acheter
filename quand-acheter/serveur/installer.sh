@@ -24,6 +24,8 @@ if [ ! -d $H/donnees/.git ]; then sudo -u bolflux git init -q -b donnees-bol $H/
 echo '45 1,7,13,19 * * * bolflux /home/bolflux/bol-flux.sh >> /home/bolflux/bol-flux.log 2>&1' > /etc/cron.d/bol-flux
 # Anciens prix : toutes les 6 heures, 5 heures de lecture au plus (archives.sh).
 echo '20 */6 * * * bolflux /home/bolflux/archives.sh >> /home/bolflux/archives.log 2>&1' > /etc/cron.d/archives
+# Journaux : une rotation par semaine, huit semaines gardées (compressées).
+printf '/home/bolflux/*.log {\n  weekly\n  rotate 8\n  compress\n  delaycompress\n  missingok\n  notifempty\n  copytruncate\n  su bolflux bolflux\n}\n' > /etc/logrotate.d/bolflux
 echo
 echo "Adresse IPv4 du serveur (à enregistrer chez bol) : $(curl -4 -fsS https://api.ipify.org || hostname -I)"
 echo "Clé de déploiement (à ajouter au dépôt GitHub, avec écriture) :"

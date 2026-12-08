@@ -64,8 +64,10 @@ async function liste(prefixe) {
 }
 async function wayback() {
   for (const [nom, pre] of [["nl", "coolblue.be/nl/product/"], ["fr", "coolblue.be/fr/produit/"], ["en", "coolblue.be/en/product/"], ["vdb", "vandenborre.be/fr/"], ["gomibo", "gomibo.be/fr/"], ["alternate", "fr.alternate.be/"], ["electrodepot", "electrodepot.be/fr/"], ["bricolage", "mr-bricolage.be/"], ["zooplus", "zooplus.be/shop/"], ["zooplus-nl", "zooplus.nl/shop/"], ["maxizoo", "maxizoo.be/"]]) {
-    if (Date.now() > FIN) return; const { out, fini } = await liste(pre); console.log(`[wayback ${nom}] ${out.length} captures de nos produits`);
-    if (!fini) etat.manque = true; await lire(out);
+    if (Date.now() > FIN) return;
+    const rd = ((etat.rend ||= {})[`wb:${nom}`] ||= [0, 0]); if (rd[0] >= 150 && !rd[1] && new Date().getUTCDate() !== 1) { console.log(`[wayback ${nom}] source stérile (${rd[0]} pages, 0 prix), réessai le 1er du mois`); continue; }
+    const { out, fini } = await liste(pre); console.log(`[wayback ${nom}] ${out.length} captures de nos produits`);
+    if (!fini) etat.manque = true; const l0 = lus, a0 = ajout; await lire(out); rd[0] += lus - l0; rd[1] += ajout - a0;
   }
 }
 // Captures lues des plus récentes aux plus anciennes : une par produit et par mois.
@@ -94,14 +96,16 @@ async function commoncrawl() {
   const c = JSON.parse((await brut("https://index.commoncrawl.org/collinfo.json"))?.toString() ?? "[]").filter((x) => x.id.slice(8, 12) >= SINCE);
   for (const k of c) for (const pre of ["www.vandenborre.be/fr/*", "www.coolblue.be/nl/product/*", "www.coolblue.be/fr/produit/*", "www.coolblue.be/en/product/*", "www.gomibo.be/fr/*", "fr.alternate.be/*", "www.electrodepot.be/fr/*", "www.ikea.com/be/fr/p/*", "www.ikea.com/be/nl/p/*", "www.mr-bricolage.be/*", "www.zooplus.be/shop/*", "www.zooplus.nl/shop/*", "www.maxizoo.be/*"]) {
     const cl = `${k.id}|${pre}`; if ((typeof etat.liste[cl] === "string" ? etat.liste[cl] >= RECENT : false) || Date.now() > FIN) continue;
+    // Source stérile (150 pages lues sans un seul prix : pages archivées sans prix lisible) : réessayée seulement le 1er du mois.
+    const rd = ((etat.rend ||= {})[pre] ||= [0, 0]); if (rd[0] >= 150 && !rd[1] && new Date().getUTCDate() !== 1) continue;
     const b = await brut(`https://index.commoncrawl.org/${k.id}-index?url=${encodeURIComponent(pre)}&output=json&fl=url,timestamp,filename,offset,length&filter=status:200`, { t: 120000 }); await sleep(2500);
     if (b === null) { if (Date.now() < FIN) etat.essai = { ...(etat.essai ?? {}), [cl]: (etat.essai?.[cl] ?? 0) + 1 }; if ((etat.essai?.[cl] ?? 0) >= 3) { etat.liste[cl] = new Date().toISOString().slice(0, 10); delete etat.essai[cl]; } continue; }
     const rows = [], brisee = []; for (const x of b.toString().split("\n")) if (x[0] === "{") { try { rows.push(JSON.parse(x)); } catch { brisee.push(1); } }
     // Réponse coupée : on prend ce qui est lisible et on redemandera la liste (trois fois au plus).
     let n = 0, complet = !brisee.length; if (!complet && (etat.essai = { ...(etat.essai ?? {}), [cl]: (etat.essai?.[cl] ?? 0) + 1 })[cl] >= 3) complet = true;
     for (const r of rows) { const i = id(r.url); if (!i || !neuf(i, r.timestamp)) continue; if (Date.now() > FIN) { complet = false; break; }
-      const o = Number(r.offset), w = await brut(`https://data.commoncrawl.org/${r.filename}`, { range: `bytes=${o}-${o + Number(r.length) - 1}`, t: 60000 }, 2); await sleep(300); if (!w) continue; lus++; fait(i, r.timestamp);
-      let h; try { h = zlib.gunzipSync(w).toString(/vandenborre/.test(r.url) ? "latin1" : "utf8"); } catch { continue; } if (noter(i, r.timestamp, prix(h, seul(i)))) { ajout++; n++; } await garder(); }
+      const o = Number(r.offset), w = await brut(`https://data.commoncrawl.org/${r.filename}`, { range: `bytes=${o}-${o + Number(r.length) - 1}`, t: 60000 }, 2); await sleep(300); if (!w) continue; lus++; rd[0]++; fait(i, r.timestamp);
+      let h; try { h = zlib.gunzipSync(w).toString(/vandenborre/.test(r.url) ? "latin1" : "utf8"); } catch { continue; } if (noter(i, r.timestamp, prix(h, seul(i)))) { ajout++; n++; rd[1]++; } await garder(); }
     if (complet) { etat.liste[cl] = new Date().toISOString().slice(0, 10); if (etat.essai) delete etat.essai[cl]; } console.log(`[cc ${k.id}] ${pre} : ${rows.length} pages, ${n} prix`);
   }
 }

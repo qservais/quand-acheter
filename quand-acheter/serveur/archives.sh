@@ -9,12 +9,11 @@ DEPOT=git@github.com:qservais/quand-acheter.git S="$HOME/site" B="$HOME/branche-
 cd "$S"
 git fetch -q --depth 1 origin main && git reset -q --hard origin/main
 D="$S/quand-acheter/data"
-# Point de départ : la copie du serveur, sauf si le site en a une plus fournie (relevé de secours lancé sur GitHub).
-total='const f=(p)=>{try{return Object.values(JSON.parse(require("fs").readFileSync(p,"utf8"))).reduce((a,l)=>a+l.length,0)}catch{return -1}};process.exit(f(process.argv[1])>=f(process.argv[2])?0:1)'
+# Point de départ : la copie du serveur réunie avec celle du site (une lecture de secours sur GitHub y a peut-être ajouté des prix).
 rm -rf "$B" && mkdir -p "$B"
 if git fetch -q --depth 1 origin donnees-archives 2>/dev/null; then
   git show FETCH_HEAD:anciens.json > "$B/anciens.json" && git show FETCH_HEAD:archives.json > "$B/archives.json"
-  if node -e "$total" "$B/anciens.json" "$D/anciens.json"; then cp "$B/anciens.json" "$B/archives.json" "$D/"; else echo "[archives] copie du site plus fournie, reprise depuis celle-ci"; fi
+  (cd "$S/quand-acheter" && node scripts/archives-fusion.mjs "$B" "$D" "$D") || echo "[archives] fusion impossible, copie du site gardée"
 fi
 # archives.mjs enregistre ce qu'il trouve toutes les deux minutes : un arrêt brutal ne perd presque rien.
 (cd "$S/quand-acheter" && ARCHIVE_MINUTES="${ARCHIVE_MINUTES:-300}" node scripts/archives.mjs) || echo "[archives] arrêt anormal, prix trouvés conservés"

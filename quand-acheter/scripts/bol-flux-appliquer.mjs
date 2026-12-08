@@ -4,11 +4,14 @@
 //  1. Si bol-flux.json a moins de 26 heures : prix du jour des fiches bol, prix bol des fiches des autres marchands
 //     (« Où l'acheter ») et courbe des prix de bol lui-même (data/bol.json). bol.mjs et bolhist.mjs sautent ensuite ces produits.
 //  2. Si awin-flux.json a moins de 26 heures : prix du jour des fiches des marchands Awin (Coolblue…) et leur prix sur les autres fiches.
-//  3. Écrit dans la copie la liste des codes-barres suivis (eans.txt) et la version des lecteurs que le serveur doit lancer.
+//  3. Si catalogue.json a moins de 26 heures (flux belges en français, tous produits) : les fiches du marchand y sont reliées par leur lien
+//     (prix du jour, code-barres manquant ajouté) et de nouvelles fiches sont créées, quelques-unes par jour et par rayon (FLUX_NOUVELLES).
+//  4. Écrit dans la copie la liste des codes-barres suivis (eans.txt) et la version des lecteurs que le serveur doit lancer.
 import fs from "node:fs/promises";
 import path from "node:path";
-import { noter } from "./collect.mjs";
-import { DATA, DIR, json, today } from "./garder.mjs";
+import { idOf, noter, slugify } from "./collect.mjs";
+import { DATA, DIR, json, ouvrir, today } from "./garder.mjs";
+import { CATEGORIES, categorize } from "../config/categories.mjs";
 import { SEULS_NL } from "../config/langues.mjs";
 import { MERCHANTS } from "../config/merchants.mjs";
 const DOSSIER = process.argv[2];
@@ -60,5 +63,53 @@ if (ageA < 26 && awin.v >= 2) {
   await fs.writeFile(OF, JSON.stringify(db));
   console.log(`[flux awin] relevé de ${awin.genere} : ${fiches} fiches, ${offres} prix sur d'autres fiches`);
 } else console.log(awin ? `[flux awin] relevé ${ageA < 26 ? "lu avant le tri des flux d'occasion" : "trop ancien"} (${awin.genere}), ignoré` : "[flux awin] pas encore de relevé du serveur");
+// Catalogue des flux belges. Une fiche créée ici n'entre pas dans tracked.json : seul le flux la relève (quatre fois par jour).
+// Elle reçoit tout de suite son nom néerlandais (flux en néerlandais) : son adresse sur wanneerkopen.com ne changera plus.
+// Les fiches existantes gardent le leur, pour ne pas déplacer des pages déjà publiées.
+const cat = await json(path.join(DOSSIER, "catalogue.json"), null), ageC = cat ? (Date.now() - Date.parse(cat.genere)) / 36e5 : Infinity;
+if (ageC < 26) {
+  const { P: TOUT, garder, fermer, n } = await ouvrir([]), LOT = / \+ |\bset\b|omnidesk|\bomen \d+l\b|desktop|mini ?pc|\bpc de bureau|objectif|\d+ ?mm f\//i;
+  const NB = Number(process.env.FLUX_NOUVELLES ?? 150), MAX = Object.fromEntries(CATEGORIES.map((c) => [c.slug, 2 * (c.max ?? 40)]));
+  const pris = new Set([...TOUT.values()].map((r) => r.gtin).filter(Boolean)), parRayon = {}, rejet = new Set(await json(path.join(DATA, "rejected.json"), []));
+  for (const r of TOUT.values()) parRayon[`${r.merchant}/${r.category}`] = (parRayon[`${r.merchant}/${r.category}`] ?? 0) + 1;
+  const NLF = path.join(DATA, "nl.json"), nl = await json(NLF, { rayons: {}, p: {} }), crees = {};
+  // Plafond par jour (l'étape repasse dans la journée, flux-journee.yml) : les fiches de ces marchands nées aujourd'hui comptent déjà.
+  const marchands = new Set(Object.values(PAR_MID)), deja = [...TOUT.values()].filter((r) => r.firstSeen === today && marchands.has(r.merchant)).length;
+  let relies = 0, codes = 0, prix = 0, total = 0;
+  for (const [mid, lignes] of Object.entries(cat.c)) {
+    const m = MERCHANTS.find((x) => x.id === PAR_MID[mid]); if (!m || m.requestOnly || !m.productUrl) continue;
+    const attente = {};
+    for (const [ean, nom, marque, p, url, image, , stock] of lignes) {
+      if (!m.productUrl.test(url) || !(p > 0)) continue;
+      const id = idOf(m, url), rec = TOUT.get(id);
+      if (rec) {
+        relies++; let ecrire = false;
+        if (!rec.gtin && ean && !pris.has(ean)) { rec.gtin = ean; pris.add(ean); codes++; ecrire = true; }
+        if (rec.history.at(-1)?.d !== today) { if (noter(rec, { price: p, inStock: !!stock })) prix++; ecrire = true; }
+        if (ecrire) await fs.writeFile(path.join(DIR, `${id}.json`), JSON.stringify(rec));
+        continue;
+      }
+      // Nouvelle fiche : produit en stock, pas un accessoire, pas un lot (« + Pack d'accessoires », « + jeu ») ni un PC de bureau,
+      // pas déjà vendu sur une autre fiche (son prix y est déjà comparé).
+      if (!stock || !nom || !image || rejet.has(url) || (ean && pris.has(ean)) || LOT.test(nom)) continue;
+      const k = categorize(`${slugify(nom)} ${url}`, p); if (!k) continue;
+      (attente[k] ||= []).push({ id, name: nom, brand: marque || null, image: image.replace(/\/max\/\d+x\d+\//, "/500x500/"), gtin: ean || null, url, price: p, inStock: true, nl: ean ? cat.nl?.[ean] : null });
+    }
+    // Un produit par rayon à tour de rôle : les créations du jour ne vont pas toutes au même rayon.
+    for (let tour = true; tour && deja + total < NB;) {
+      tour = false;
+      for (const [k, l] of Object.entries(attente)) {
+        const cle = `${m.id}/${k}`; if (deja + total >= NB) break; if (!l.length || (parRayon[cle] ?? 0) >= (MAX[k] ?? 80)) continue;
+        const x = l.shift(), avant = n.neufs; tour = true;
+        await garder(x, m.id, k); if (n.neufs === avant) continue;
+        total++; parRayon[cle] = (parRayon[cle] ?? 0) + 1; crees[k] = (crees[k] ?? 0) + 1; if (x.gtin) pris.add(x.gtin);
+        if (x.nl && x.nl !== x.name) nl.p[x.id] ??= [x.nl, ""];
+      }
+    }
+  }
+  await fermer();
+  if (total) await fs.writeFile(NLF, JSON.stringify({ rayons: nl.rayons ?? {}, p: Object.fromEntries(Object.entries(nl.p ?? {}).sort(([a], [b]) => a.localeCompare(b))) }, null, 0).replace(/(\],|\{)"(?=[a-z]+-)/g, '$1\n"') + "\n");
+  console.log(`[catalogue] relevé de ${cat.genere} : ${relies} fiches reliées par leur lien, ${prix} prix, ${codes} codes-barres ajoutés, ${total} nouvelles fiches${total ? ` (${Object.entries(crees).map(([k, v]) => `${k} ${v}`).join(", ")})` : ""}`);
+} else console.log(cat ? `[catalogue] relevé trop ancien (${cat.genere}), ignoré` : "[catalogue] pas encore de catalogue du serveur");
 await fs.writeFile(path.join(DOSSIER, "eans.txt"), [...new Set(P.map((r) => r.gtin))].sort().join("\n") + "\n");
 for (const f of ["bol-flux.mjs", "awin-flux.mjs"]) await fs.copyFile(path.join(path.dirname(new URL(import.meta.url).pathname), f), path.join(DOSSIER, f));

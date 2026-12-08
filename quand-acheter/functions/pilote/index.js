@@ -286,6 +286,7 @@ const page = (nonce) => `<!doctype html>
         </div></div>
         <div class="carte"><div class="tete"><h2>Commandes bol · 90 jours</h2></div><div class="defile" id="ve-liste"></div></div>
         <div class="carte"><div class="tete"><h2>Awin</h2></div><div class="corps" id="ve-awin"></div></div>
+        <div class="carte"><div class="tete"><h2>Daisycon · 30 jours</h2><span class="plus faible" id="ve-daisycon-maj"></span></div><div class="corps" id="ve-daisycon"></div></div>
       </section>
 
       <section class="vue grille" data-vue="journal" hidden><div id="jo-liste" class="grille"></div></section>
@@ -419,7 +420,7 @@ const dessiner = (sel) => { const c = $(sel), f = graphes.get(sel); if (c && f &
 let attenteTaille; addEventListener("resize", () => { clearTimeout(attenteTaille); attenteTaille = setTimeout(() => graphes.forEach((_, k) => dessiner(k)), 150); });
 
 /* ---------- Navigation ---------- */
-const VUES = { apercu: ["Aperçu", "Ce que fait le pilote et ce qu'il attend de vous"], decider: ["À décider", "Propositions, questions et alertes du pilote"], chiffres: ["Chiffres", "Clics en direct ; visites relevées chaque matin pour la veille"], usage: ["Usage", "Où l'on clique, jusqu'où l'on lit, où l'on repart : mesure anonyme, en direct"], ventes: ["Ventes", "Commandes bol importées et ventes Awin"], journal: ["Journal", "Les comptes rendus du pilote, du plus récent au plus ancien"] };
+const VUES = { apercu: ["Aperçu", "Ce que fait le pilote et ce qu'il attend de vous"], decider: ["À décider", "Propositions, questions et alertes du pilote"], chiffres: ["Chiffres", "Clics en direct ; visites relevées chaque matin pour la veille"], usage: ["Usage", "Où l'on clique, jusqu'où l'on lit, où l'on repart : mesure anonyme, en direct"], ventes: ["Ventes", "Commandes bol importées, ventes Awin et Daisycon"], journal: ["Journal", "Les comptes rendus du pilote, du plus récent au plus ancien"] };
 function montrer() {
   const v = VUES[location.hash.slice(1)] ? location.hash.slice(1) : "apercu";
   document.querySelectorAll(".vue").forEach((s) => (s.hidden = s.dataset.vue !== v));
@@ -690,6 +691,26 @@ async function ventes() {
   } catch (e) { erreur($("#ve-liste"), e); }
 }
 
+/* Daisycon en direct (/pilote/daisycon) : programmes et commissions des 30 derniers jours. */
+const ETAT_DC = { approved: ["ok", "Accepté"], open: ["warn", "En attente"], disapproved: ["bad", "Refusé"], canceled: ["neutre", "Arrêté"] };
+async function daisycon() {
+  const c = $("#ve-daisycon"); c.replaceChildren(...squelette(46, 2));
+  try {
+    const d = await local("/pilote/daisycon");
+    $("#ve-daisycon-maj").textContent = d.maj ? "relevé " + ilya(d.maj) : "";
+    if (d.configure === false) return c.replaceChildren(el("p", { classe: "aide", texte: "Pas encore branché : il manque les secrets DAISYCON_CLIENT_ID et DAISYCON_CLIENT_SECRET (GitHub, puis workflow « Secrets des Workers »)." }));
+    if (!d.connecte) return c.replaceChildren(el("p", { classe: "aide", texte: "Autorisez une fois la lecture de votre compte Daisycon. Vous serez renvoyé ici ensuite." + (d.erreur ? " (" + d.erreur + ")" : "") }),
+      el("a", { classe: "btn primaire", href: "/pilote/daisycon?connecter=1" }, "Connecter Daisycon"));
+    if (d.erreur) return c.replaceChildren(el("p", { classe: "erreur", texte: "Lecture Daisycon impossible : " + d.erreur }));
+    const v = d.ventes, ligne = (x) => [el("b", { texte: x.nom }), nb(x.n), eur(x.enAttente.commission), eur(x.acceptees.commission), eur(x.refusees.commission)];
+    c.replaceChildren(
+      el("p", {}, el("b", { texte: nb(v.n) + " vente" + (v.n > 1 ? "s" : "") + " · " + eur(v.commission) }), " · en attente " + eur(v.enAttente.commission) + " · acceptées " + eur(v.acceptees.commission) + " · refusées " + eur(v.refusees.commission)),
+      tableau([["Programme"], ["Ventes", "n"], ["En attente", "n"], ["Acceptées", "n"], ["Refusées", "n"]], v.parProgramme.map(ligne), "Aucune vente Daisycon sur 30 jours."),
+      tableau([["Programme"], ["Inscription"], ["Lien"]], d.programmes.map((p) => { const [k, l] = ETAT_DC[p.statut] ?? ["neutre", p.statut || "?"];
+        return [el("b", { texte: p.nom }), el("span", { classe: "pastille " + k }, l), p.lien ? el("span", { classe: "faible", texte: p.liensProfonds ? "prêt (liens profonds)" : "prêt" }) : el("span", { classe: "faible", texte: "–" })]; }), "Aucun programme."));
+  } catch (e) { erreur(c, e); }
+}
+
 /* Lecture du rapport .xlsx dans le navigateur (zip + XML), sans bibliothèque externe. */
 async function dezipper(buf, voulu) {
   const u8 = new Uint8Array(buf), dv = new DataView(buf); let e = -1;
@@ -743,7 +764,7 @@ async function importer(fichier) {
     b.textContent = "Envoi de " + out.length + " ligne" + (out.length > 1 ? "s" : "") + "…";
     const r = await local("/pilote/bol", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ lignes: out }) });
     toast(r.lues + " commande" + (r.lues > 1 ? "s" : "") + " lue" + (r.lues > 1 ? "s" : "") + ", dont " + r.nouvelles + " nouvelle" + (r.nouvelles > 1 ? "s" : "") + (r.ignorees ? " (" + r.ignorees + " ignorée" + (r.ignorees > 1 ? "s" : "") + ")" : "") + ".");
-    await Promise.all([ventes(), chiffres()]);
+    await Promise.all([ventes(), daisycon(), chiffres()]);
   } catch (e) { toast("Import impossible : " + e.message, true); }
   finally { b.textContent = avant; $("#fichier").value = ""; }
 }
@@ -754,10 +775,12 @@ const depot = $("#depot");
 depot.addEventListener("drop", (e) => e.dataTransfer.files[0] && importer(e.dataTransfer.files[0]));
 
 /* ---------- Démarrage ---------- */
+{ const r = new URLSearchParams(location.search).get("daisycon");
+  if (r) { toast(r === "ok" ? "Daisycon connecté." : r === "refus" ? "Connexion Daisycon annulée ou expirée : recommencez." : "Daisycon a refusé la connexion : vérifiez l'adresse de retour de l'application.", r !== "ok"); history.replaceState(null, "", location.pathname + location.hash); } }
 let charge = 0;
 async function tout() {
   const b = $("#actualiser"), i = b.querySelector("svg"); b.disabled = true; i.classList.add("tourne");
-  await Promise.allSettled([decisions(), journal(), chiffres(), ventes(), us.charge ? usage() : null]);
+  await Promise.allSettled([decisions(), journal(), chiffres(), ventes(), daisycon(), us.charge ? usage() : null]);
   charge = Date.now(); b.disabled = false; i.classList.remove("tourne");
 }
 $("#actualiser").addEventListener("click", tout);

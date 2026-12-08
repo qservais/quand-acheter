@@ -38,7 +38,7 @@ Commissions Amazon BE : 14 % mode, montres, bagagerie ; 10 % maison, jouets, ani
 ## 3. Priorités (dans l'ordre)
 
 1. **Que rien ne casse.** Relevé quotidien, publication, flux bol (branche `donnees-bol`), compteur de clics. Une panne passe avant tout le reste.
-2. **Faire payer les clics.** Dès qu'un programme Awin est accepté (visible dans les métriques), brancher son lien. Montrer bol ou Amazon en repli quand le marchand principal ne paie pas, toujours trié par prix. Préférer les rayons à 10–14 %.
+2. **Faire payer les clics.** Dès qu'un programme Awin ou Daisycon est accepté (visible dans les métriques : `awin.rejoints`, `daisycon.acceptes`), brancher son lien. Pour Daisycon, `data/daisycon.json` donne le lien de suivi : `daisycon(<id du programme>)` dans `config/merchants.mjs` (Alternate l'est déjà), puis ajouter le marchand aux listes des marchands payants. Montrer bol ou Amazon en repli quand le marchand principal ne paie pas, toujours trié par prix. Préférer les rayons à 10–14 %.
    Premier chantier : les fiches Vanden Borre. Quand le même produit (même code-barres) existe chez Coolblue, bol ou un autre marchand qui paie, l'afficher à côté, toujours trié par prix. Une nouvelle candidature Vanden Borre revient au propriétaire : le pilote peut la proposer (ticket `à décider`) quand le trafic et les clics auront monté, avec les chiffres à l'appui.
 3. **Soldes d'hiver (2–31 janvier 2027).** Pages « vraies remises » par grand rayon, en français et en néerlandais, en ligne **avant le 20 décembre**, avec la règle des 30 jours.
 4. **Fiche produit qui donne envie de cliquer, sans tricher.** Verdict, prix du jour et bouton marchand visibles sans défiler sur téléphone ; autres marchands du même code-barres triés par prix.

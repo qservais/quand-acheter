@@ -1,5 +1,18 @@
 // Marchands suivis. Collecte : sitemap public -> page produit -> données JSON-LD schema.org (prix public).
 // Affiliation : identifiants publics (visibles dans chaque lien), remplaçables par variable d'environnement.
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+
+// Programmes Daisycon acceptés, avec leur lien de suivi : data/daisycon.json, réécrit chaque matin par pilote/metriques.mjs.
+// Tant que le programme n'y figure pas (inscription en attente), le lien reste direct.
+const DAISYCON = (() => { try { return JSON.parse(readFileSync(join(process.cwd(), "data", "daisycon.json"), "utf8")).acceptes ?? []; } catch { return []; } })();
+export const daisycon = (programme) => {
+  const p = DAISYCON.find((x) => x.id === programme && x.liensProfonds && /^https:\/\//.test(x.lien ?? ""));
+  const base = p?.lien.replace(/#SUBID#/g, "");
+  if (!base || /#[A-Z_]+#/.test(base)) return (u) => u;
+  return (url) => `${base}${base.includes("?") ? "&" : "?"}dl=${encodeURIComponent(url)}`;
+};
+
 export const MERCHANTS = [
   {
     id: "coolblue",
@@ -21,7 +34,8 @@ export const MERCHANTS = [
     affiliate: (url) => { const mid = process.env.AWIN_VANDENBORRE_MID, aff = process.env.AWIN_AFFID || "3171293"; return mid ? `https://www.awin1.com/cread.php?awinmid=${mid}&awinaffid=${aff}&ued=${encodeURIComponent(url)}` : url; } },
   // Suivis seulement à la demande d'un visiteur (pas de découverte de catalogue).
   { id: "gomibo", name: "Gomibo", country: "BE", origin: "https://www.gomibo.be", requestOnly: true, productUrl: /gomibo\.be\/fr\//, affiliate: (u) => u },
-  { id: "alternate", name: "Alternate", country: "BE", origin: "https://fr.alternate.be", requestOnly: true, productUrl: /alternate\.be\/.*html\/product\//, affiliate: (u) => u },
+  // Alternate passe par Daisycon (programme 12698) : lien de suivi dès que l'inscription est acceptée.
+  { id: "alternate", name: "Alternate", country: "BE", origin: "https://fr.alternate.be", requestOnly: true, productUrl: /alternate\.be\/.*html\/product\//, affiliate: daisycon(12698) },
   // Lus par scripts/animaux.mjs et scripts/steam.mjs.
   { id: "zooplus", name: "Zooplus", country: "BE", origin: "https://www.zooplus.be", listOnly: true, productUrl: /zooplus\.be\/shop\/p\//, affiliate: (u) => u },
   // Zooplus en néerlandais (livre en Belgique) : fiches propres, affichées seulement sur wanneerkopen.com.

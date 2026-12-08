@@ -8,7 +8,7 @@ Un agent Claude tourne chaque jour vers 9 h 30 (heure belge) dans le cloud. Il l
 | `REGLES.md` | Ce que le pilote fait seul, ce qu'il demande, ce qu'il ne fait jamais |
 | `PROMPT.md` | Ses consignes, étape par étape |
 | `JOURNAL.md` | Ce qu'il a fait, pourquoi, et l'effet attendu |
-| `metriques.mjs` | Relève visites, clics et programmes Awin (workflow `pilote-metriques.yml`, 6 h 20) |
+| `metriques.mjs` | Relève visites, clics, programmes Awin et Daisycon (workflow `pilote-metriques.yml`, 6 h 20) |
 | `decisions.mjs`, `decisions.json` | Relais des choix faits sur la page pilote, et leur trace |
 | `metriques/` | Un fichier par jour. Les montants sont chiffrés (`.enc`) car le dépôt est public |
 
@@ -25,6 +25,8 @@ Le pilote ne crée et ne touche aucune clé. Rangez-les vous-même dans GitHub :
 | `CLOUDFLARE_API_TOKEN` | dash.cloudflare.com → *Mon profil* → *Jetons d'API* → *Créer un jeton* → *Jeton personnalisé* | Compte → **D1 → Lecture** ; Compte → **Account Analytics → Lecture**. Ressource : votre compte seulement | Clics (base `clics`) et visites (Web Analytics) |
 | `CLOUDFLARE_ACCOUNT_ID` | dash.cloudflare.com → *Workers & Pages* → colonne de droite, « ID de compte » | — | Dire à l'API quel compte lire |
 | `AWIN_API_TOKEN` | ui.awin.com → menu de votre profil (en haut à droite) → *API Credentials* → afficher le jeton | Lecture seule (c'est le seul type) | Programmes acceptés ou en attente, ventes et commissions |
+| `DAISYCON_CLIENT_ID` | my.daisycon.com → *Developer* → application « QuandAcheter pilote » → *Client ID* | Lecture des données de l'éditeur | Connexion OAuth de la page pilote. Recopié dans les Workers par le workflow « Secrets des Workers » |
+| `DAISYCON_CLIENT_SECRET` | Même page, *Client secret* (affiché une seule fois à la création) | — | Idem. Ensuite, bouton « Connecter Daisycon » sur quandacheter.com/pilote (onglet Ventes) : les jetons restent dans la base D1 du site |
 
 `PILOTE_CLE` (facultative, pas mise en place) : une phrase au hasard, à mettre à l'identique dans les secrets GitHub et dans les variables de l'environnement cloud du pilote. Avec elle, le pilote lirait aussi les montants des commissions, chiffrés. Sans elle, il voit le nombre de ventes par marchand, ce qui suffit pour décider ; les montants restent dans Awin.
 

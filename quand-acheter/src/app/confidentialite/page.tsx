@@ -3,7 +3,7 @@ import { CONTACT_EMAIL, SITE_NAME } from "../../../config/site.mjs";
 import Doc from "@/components/Doc";
 export const metadata = share({ title: "Politique de confidentialité", path: "/confidentialite/", img: "accueil" });
 export default function Page() {
-  return (<Doc title="Politique de confidentialité" note={<>Mise à jour le <time dateTime="2026-12-08">8 décembre 2026</time></>}>
+  return (<Doc title="Politique de confidentialité" note={<>Mise à jour le <time dateTime="2026-12-09">9 décembre 2026</time></>}>
     <section><h2>Le site</h2>
     <p>{SITE_NAME} ne demande aucun compte, ne dépose pas de cookie et n’affiche pas de publicité.
       Le site est hébergé par Cloudflare, qui traite des données techniques (dont l’adresse IP) pour livrer les pages et les protéger.
@@ -15,7 +15,14 @@ export default function Page() {
     <p>Pour améliorer le site, nous comptons aussi, sans cookie, sans identifiant et sans rien enregistrer sur votre appareil, les zones de la page où l’on clique, jusqu’où l’on fait défiler, le temps passé et le type d’écran : seulement des totaux par jour, gardés 90 jours, et rien du tout si votre navigateur demande à ne pas être suivi (« Do Not Track » ou « Global Privacy Control »).</p></section>
     <section><h2>Mes produits</h2>
     <p>Si vous suivez un prix, la liste est gardée sur votre appareil seulement, dans votre navigateur. Elle ne nous est pas envoyée. Retirez les produits pour l’effacer.</p>
-    <p>Pour vous proposer vos rayons sur l’accueil (section « Pour vous » et bannière), le site retient aussi sur votre appareil les 24 dernières fiches produit consultées, avec leur prix du moment. Rien ne nous est envoyé : le navigateur télécharge seulement la liste publique des prix de ces rayons. Le bouton « Ne plus retenir mes visites » efface cette liste et arrête de la tenir.</p></section>
+    <p>Avec chaque produit suivi, le site garde le prix au moment du suivi et le dernier prix que vous avez vu, sur la fiche ou dans « Mes produits ». Il s’en sert pour signaler une vraie baisse que vous n’avez pas encore vue : le chiffre rouge de l’en-tête, le nombre devant le titre de l’onglet et la section « Depuis votre visite » de l’accueil. Pour connaître les prix du jour, le navigateur télécharge des fichiers publics, les mêmes pour tout le monde : rien ne nous dit quels produits vous suivez.</p>
+    <p>Pour vous proposer vos rayons sur l’accueil (section « Pour vous » et bannière), le site retient aussi sur votre appareil les 24 dernières fiches produit consultées, avec leur prix du moment. Rien ne nous est envoyé : le navigateur télécharge seulement la liste publique des prix de ces rayons. Le bouton « Ne plus retenir mes visites » efface cette liste et arrête de la tenir.</p>
+    <p>Le site retient aussi sur votre appareil le jour de votre dernière visite, pour écrire « Depuis votre visite du 3 décembre » sur l’accueil, et le nombre de jours où vous avez ouvert une fiche, pour vous proposer de la suivre la deuxième fois. « Ne plus retenir mes visites » efface aussi ces dates.</p>
+    <p>Si vous répondez « Plus tard » à la proposition d’installer le site comme une application, la date de ce choix reste sur votre appareil, pour ne plus vous le proposer pendant 60 jours.</p></section>
+    <section><h2>Les alertes de baisse par e-mail</h2>
+    <p>Si vous demandez une alerte, votre adresse e-mail est confiée à Brevo (Sendinblue SAS, France), dans la liste des alertes, avec les produits choisis, leur prix de référence et le mois de la demande. Rien n’est envoyé avant que vous ayez confirmé votre adresse avec le lien reçu par e-mail (la première fois seulement).</p>
+    <p>Chaque jour, notre serveur (OVH, France) compare les prix publiés à vos prix de référence ; Brevo envoie un e-mail seulement quand un produit atteint le prix le plus bas que nous ayons relevé. Chaque e-mail contient deux liens : arrêter toutes les alertes, ou ne plus suivre ce produit. Un clic suffit et ces liens ne contiennent pas votre adresse e-mail.</p>
+    <p>Pour limiter les abus, une empreinte de votre adresse IP, recalculée chaque heure, est gardée une heure. Nous comptons aussi, par jour, le nombre d’alertes demandées et arrêtées : des totaux, sans rien qui vous concerne.</p></section>
     <section><h2>La lettre du jeudi</h2>
     <p>Si vous vous inscrivez à la lettre, votre adresse e-mail et les rayons choisis sont confiés à Brevo (Sendinblue SAS, France), qui envoie la lettre pour nous. Rien n’est envoyé avant que vous ayez confirmé votre adresse. Chaque lettre contient un lien de désinscription : votre adresse est alors retirée de la liste.</p></section>
     <section><h2>Les demandes de suivi</h2>

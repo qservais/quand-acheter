@@ -63,7 +63,17 @@ Le relevé du matin sur GitHub les réunit aux données du site (`scripts/releve
 IKEA, Coolblue (pages), Vanden Borre et Mr Bricolage refusent l'adresse de ce serveur : ils restent sur GitHub (Mr Bricolage refuse aussi GitHub depuis le 4 décembre 2026).
 À 14:40, `releve.sh indexnow` prévient les moteurs IndexNow (Bing…) des pages dont le prix a bougé, une fois la publication de la matinée en ligne.
 Suivi : `/home/bolflux/releve.log`. Essai à la main : `sudo -u bolflux -i env FORCER=1 ./releve.sh` (sinon, un seul passage par 12 heures).
-Les scripts `bol-flux.sh`, `archives.sh`, `releve.sh` et `photos.sh` sont des copies : après les avoir changés dans le dépôt, les réinstaller (copie dans un nouveau fichier puis `mv`, un passage peut être en cours).
+Les scripts `bol-flux.sh`, `archives.sh`, `releve.sh`, `photos.sh` et `alertes.sh` sont des copies : après les avoir changés dans le dépôt, les réinstaller (copie dans un nouveau fichier puis `mv`, un passage peut être en cours).
+
+## Alertes de baisse (`alertes.sh`)
+
+Chaque matin à 08:15 (heure belge), `alertes.sh` met à jour sa copie de `main` (`~/alertes`, clone https partiel : `scripts`, `functions`, `config`, sans npm), charge `~/.env` puis lance :
+1. `scripts/alertes.mjs` : e-mails de baisse par Brevo, seulement si `BREVO_API_KEY` est remplie ;
+2. `scripts/push-envoi.mjs` : notifications du navigateur. Il lit les abonnés des deux sites par `https://quandacheter.com/api/push/lot` (clé `PUSH_LOT_CLE`), les prix du jour de chaque site (`/api/prix/<k>.json`), envoie au plus une notification par abonné (clé privée `VAPID_PRIVATE`, qui ne vit qu'ici), puis renvoie au Worker les références annoncées et les abonnements morts.
+
+Les clés (`VAPID_PUBLIC`, `VAPID_PRIVATE`, `PUSH_LOT_CLE`, et au besoin `BREVO_API_KEY`) se posent depuis le Mac, à la racine du dépôt : `node quand-acheter/scripts/cles-alertes.mjs`. Il les écrit dans `/home/bolflux/.env` par SSH et range la clé publique et `PUSH_LOT_CLE` dans GitHub pour les Workers.
+Suivi : `/home/bolflux/alertes.log`. Essai sans rien envoyer : `sudo -u bolflux -i env APERCU=1 ./alertes.sh`.
+Installation sur le serveur existant : copier `alertes.sh` dans `/home/bolflux/` (propriétaire bolflux, droits 700) et la ligne `15 8 * * * bolflux /home/bolflux/alertes.sh >> /home/bolflux/alertes.log 2>&1` dans `/etc/cron.d/alertes` (le serveur est à l'heure de Bruxelles, voir `installer.sh`).
 
 ## Anciens prix (Wayback Machine, Common Crawl)
 

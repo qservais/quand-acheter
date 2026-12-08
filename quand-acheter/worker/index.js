@@ -8,6 +8,8 @@ import * as demande from "../functions/api/demande.js";
 import * as newsletter from "../functions/api/newsletter.js";
 import * as rappel from "../functions/api/rappel.js";
 import * as usage from "../functions/api/usage.js";
+import * as push from "../functions/api/push.js";
+import * as pushLot from "../functions/api/push-lot.js";
 import * as garde from "../functions/pilote/_middleware.js";
 import * as pilote from "../functions/pilote/index.js";
 import * as stats from "../functions/pilote/stats.js";
@@ -17,7 +19,7 @@ import * as usagePilote from "../functions/pilote/usage.js";
 import * as daisycon from "../functions/pilote/daisycon.js";
 import * as message from "../functions/pilote/message.js";
 
-const ROUTES = { "/api/alerte": alerte, "/api/clic": clic, "/api/bol": bol, "/api/demande": demande, "/api/newsletter": newsletter, "/api/rappel": rappel, "/api/usage": usage, "/pilote": pilote, "/pilote/stats": stats, "/pilote/decision": decision, "/pilote/bol": ventesBol, "/pilote/usage": usagePilote, "/pilote/daisycon": daisycon, "/pilote/message": message };
+const ROUTES = { "/api/alerte": alerte, "/api/clic": clic, "/api/bol": bol, "/api/demande": demande, "/api/newsletter": newsletter, "/api/rappel": rappel, "/api/usage": usage, "/api/push": push, "/api/push/lot": pushLot, "/pilote": pilote, "/pilote/stats": stats, "/pilote/decision": decision, "/pilote/bol": ventesBol, "/pilote/usage": usagePilote, "/pilote/daisycon": daisycon, "/pilote/message": message };
 // Comme Pages Functions : onRequestGet, onRequestPost… sinon onRequest ; HEAD se sert du GET.
 const gestion = (m, mod) => mod[`onRequest${m[0]}${m.slice(1).toLowerCase()}`] ?? (m === "HEAD" ? mod.onRequestGet : undefined) ?? mod.onRequest;
 

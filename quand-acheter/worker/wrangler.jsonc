@@ -1,6 +1,7 @@
 // Cloudflare Workers : quandacheter.com (par défaut) et wanneerkopen.com (--env nl, depuis .nl/worker/).
 // Déployé par .github/workflows/publier.yml (secret CLOUDFLARE_DEPLOY_TOKEN). Les secrets (BOL_CLIENT_ID, BOL_CLIENT_SECRET,
-// BREVO_API_KEY, PILOTE_MOT_DE_PASSE, DAISYCON_CLIENT_ID, DAISYCON_CLIENT_SECRET) viennent de GitHub par le workflow « Secrets des Workers » et ne sont jamais écrits ici.
+// BREVO_API_KEY, PILOTE_MOT_DE_PASSE, DAISYCON_CLIENT_ID, DAISYCON_CLIENT_SECRET,
+// VAPID_PUBLIC et PUSH_LOT_CLE des notifications, créées par scripts/cles-alertes.mjs) viennent de GitHub par le workflow « Secrets des Workers » et ne sont jamais écrits ici.
 // run_worker_first : sans lui, Cloudflare sert la page 404 aux navigations (Sec-Fetch-Mode: navigate) vers /pilote et /api
 // au lieu d'appeler le script, puisqu'aucun fichier n'y correspond.
 // Les domaines passent par des routes (les DNS restent tels quels) ; www → domaine nu est une règle de redirection de la zone.
@@ -14,7 +15,7 @@
   "preview_urls": false,
   "keep_vars": true,
   "observability": { "enabled": true },
-  // Ventes bol (functions/pilote/bol.js) : 6 h 10 et 14 h 10 UTC.
+  // Ventes bol (functions/pilote/bol.js) : 6 h 10 et 14 h 10 UTC. Les alertes de baisse (e-mails, notifications) partent du serveur OVH (serveur/alertes.sh).
   "triggers": { "crons": ["10 6 * * *", "10 14 * * *"] },
   "assets": { "directory": "../out", "binding": "ASSETS", "html_handling": "auto-trailing-slash", "not_found_handling": "404-page", "run_worker_first": ["/pilote", "/pilote/*", "/api/*"] },
   "kv_namespaces": [{ "binding": "DEMANDES", "id": "4cfe2622418c41d0913dacfff2df1411" }],

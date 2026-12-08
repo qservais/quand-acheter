@@ -1,6 +1,7 @@
 // Point d'entrée Cloudflare Workers (remplace Cloudflare Pages, limité à 20 000 fichiers).
 // Les pages statiques (out/) sont servies directement par Cloudflare ; ce script ne reçoit que les adresses
 // sans fichier : les fonctions de functions/ (mêmes fichiers que sous Pages) et, sinon, la page 404.
+import * as alerte from "../functions/api/alerte.js";
 import * as clic from "../functions/api/clic.js";
 import * as bol from "../functions/api/bol.js";
 import * as demande from "../functions/api/demande.js";
@@ -16,7 +17,7 @@ import * as usagePilote from "../functions/pilote/usage.js";
 import * as daisycon from "../functions/pilote/daisycon.js";
 import * as message from "../functions/pilote/message.js";
 
-const ROUTES = { "/api/clic": clic, "/api/bol": bol, "/api/demande": demande, "/api/newsletter": newsletter, "/api/rappel": rappel, "/api/usage": usage, "/pilote": pilote, "/pilote/stats": stats, "/pilote/decision": decision, "/pilote/bol": ventesBol, "/pilote/usage": usagePilote, "/pilote/daisycon": daisycon, "/pilote/message": message };
+const ROUTES = { "/api/alerte": alerte, "/api/clic": clic, "/api/bol": bol, "/api/demande": demande, "/api/newsletter": newsletter, "/api/rappel": rappel, "/api/usage": usage, "/pilote": pilote, "/pilote/stats": stats, "/pilote/decision": decision, "/pilote/bol": ventesBol, "/pilote/usage": usagePilote, "/pilote/daisycon": daisycon, "/pilote/message": message };
 // Comme Pages Functions : onRequestGet, onRequestPost… sinon onRequest ; HEAD se sert du GET.
 const gestion = (m, mod) => mod[`onRequest${m[0]}${m.slice(1).toLowerCase()}`] ?? (m === "HEAD" ? mod.onRequestGet : undefined) ?? mod.onRequest;
 

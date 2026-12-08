@@ -1,0 +1,385 @@
+{
+ "jour": "2026-12-07",
+ "genere": "2026-12-08T06:43:13.200Z",
+ "visites": {
+  "total": 171,
+  "belgique": 42,
+  "parSite": {
+   "quandacheter.com": {
+    "total": 129,
+    "belgique": 31
+   },
+   "wanneerkopen.com": {
+    "total": 38,
+    "belgique": 11
+   },
+   "wanneerkopen.pages.dev": {
+    "total": 4,
+    "belgique": 0
+   }
+  },
+  "parPays": {
+   "FR": 86,
+   "BE": 42,
+   "NL": 27,
+   "DE": 5,
+   "US": 5,
+   "IE": 2,
+   "LT": 1,
+   "GT": 1,
+   "CH": 1,
+   "KR": 1
+  },
+  "pagesBE": [
+   {
+    "site": "quandacheter.com",
+    "page": "/",
+    "visites": 19
+   },
+   {
+    "site": "wanneerkopen.com",
+    "page": "/product/kitchenaid-5kfc3516eer-4913045/",
+    "visites": 2
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/apple-tv-4k-128go-wifi-ethernet-2022-3097532/",
+    "visites": 2
+   },
+   {
+    "site": "wanneerkopen.com",
+    "page": "/product/google-pixel-11-pro-xl-512gb-zwart-5g-984753/",
+    "visites": 1
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/dreame-x60-pro-ultra-matrix-vision-985545/",
+    "visites": 1
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/de-longhi-nespresso-gran-lattissima-en640-b-noir-924981/",
+    "visites": 1
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/playstation-5-pro-digital-edition-954519/",
+    "visites": 1
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/apple-iphone-18-pro-256-go-argent-986131/",
+    "visites": 1
+   },
+   {
+    "site": "wanneerkopen.com",
+    "page": "/product/sage-nespresso-creatista-pro-roestvrij-staal-2035484/",
+    "visites": 1
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/selection/smartphones-moins-de-800-euros/",
+    "visites": 1
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/soldes/",
+    "visites": 1
+   },
+   {
+    "site": "wanneerkopen.com",
+    "page": "/vergelijken/oneplus-nord-6-of-oneplus-nord-5/",
+    "visites": 1
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/apple-iphone-17-256-go-noir-968961/",
+    "visites": 1
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/dyson-airwrap-id-straight-wavy-ceramic-pink-5117187/",
+    "visites": 1
+   },
+   {
+    "site": "wanneerkopen.com",
+    "page": "/gidsen/iphone-17-of-wachten-op-iphone-18/",
+    "visites": 1
+   }
+  ],
+  "sourcesBE": [
+   {
+    "source": "(direct)",
+    "visites": 32
+   },
+   {
+    "source": "www.google.com",
+    "visites": 5
+   },
+   {
+    "source": "chatgpt.com",
+    "visites": 3
+   },
+   {
+    "source": "quandacheter.com",
+    "visites": 1
+   },
+   {
+    "source": "wanneerkopen.com",
+    "visites": 1
+   }
+  ],
+  "appareilsBE": {
+   "desktop": 25,
+   "mobile": 17
+  }
+ },
+ "clics": {
+  "total": 55,
+  "payes": 35,
+  "parMarchand": {
+   "Bol": 17,
+   "Coolblue": 11,
+   "Gomibo": 8,
+   "Vanden Borre": 8,
+   "Amazon.com.be": 7,
+   "Alternate": 1,
+   "Electro Dépôt": 1,
+   "Steam": 1,
+   "MediaMarkt": 1
+  },
+  "parZone": {
+   "liste": 39,
+   "autres": 8,
+   "barre": 8
+  },
+  "parSite": {
+   "quandacheter.com": 43,
+   "wanneerkopen.com": 12
+  },
+  "pages": [
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/apple-iphone-17-pro-max-256-go-orange-968966/",
+    "n": 5
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/apple-airpods-5-986177/",
+    "n": 3
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/apple-iphone-17-256-go-noir-968961/",
+    "n": 2
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/apple-tv-4k-128go-wifi-ethernet-2022-3097532/",
+    "n": 2
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/garmin-lily-2-active-or-955076/",
+    "n": 2
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/nintendo-switch-2-the-legend-of-zelda-edition-40e-anniversaire-986118/",
+    "n": 2
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/samsung-galaxy-s25-fe-128-go-blanc-5g-968006/",
+    "n": 2
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/samsung-galaxy-s26-plus-512-go-blanc-5g-975467/",
+    "n": 2
+   },
+   {
+    "site": "wanneerkopen.com",
+    "page": "/product/dji-osmo-pocket-4-978118/",
+    "n": 2
+   },
+   {
+    "site": "wanneerkopen.com",
+    "page": "/product/google-pixel-11-pro-xl-512gb-zwart-5g-984753/",
+    "n": 2
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/1-x-franse-pokemon-mega-evolution-05-nuit-noire-blister-booster-frans-0196214142763/",
+    "n": 1
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/6526971-lego-super-mario-5702017816616/",
+    "n": 1
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/apple-imac-24-2024-m4-10-core-gpu-256go-vert-9596339/",
+    "n": 1
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/apple-watch-se-3-40-mm-minuit-bracelet-sport-m-l-969463/",
+    "n": 1
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/brabantia-c-avec-repose-fer-pour-generateur-a-vapeur-124-x-45-cm-cotton-fairtrad-5242106/",
+    "n": 1
+   }
+  ],
+  "partPayee": 63.6,
+  "tauxClicBE": 131
+ },
+ "awin": {
+  "rejoints": [
+   {
+    "id": 85165,
+    "nom": "Coolblue BE"
+   }
+  ],
+  "enAttente": [
+   {
+    "id": 8316,
+    "nom": "LaRedoute_BE_AW"
+   },
+   {
+    "id": 9226,
+    "nom": "Credafin BE"
+   },
+   {
+    "id": 12648,
+    "nom": "FNAC BE"
+   },
+   {
+    "id": 12878,
+    "nom": "Zooplus BE"
+   },
+   {
+    "id": 16159,
+    "nom": "DreamLand BE"
+   },
+   {
+    "id": 21992,
+    "nom": "Startselect BE"
+   },
+   {
+    "id": 22912,
+    "nom": "Kenwood BE"
+   },
+   {
+    "id": 22917,
+    "nom": "Delonghi BE"
+   },
+   {
+    "id": 25207,
+    "nom": "Back Market BE"
+   },
+   {
+    "id": 25798,
+    "nom": "KitchenAid BE"
+   },
+   {
+    "id": 26721,
+    "nom": "AEG BE"
+   },
+   {
+    "id": 26722,
+    "nom": "AEG Shop BE"
+   },
+   {
+    "id": 31173,
+    "nom": "Electro Depot BE"
+   },
+   {
+    "id": 67540,
+    "nom": "Sony BE"
+   },
+   {
+    "id": 68696,
+    "nom": "Maxi Zoo BE"
+   },
+   {
+    "id": 86417,
+    "nom": "tink BE"
+   },
+   {
+    "id": 125388,
+    "nom": "Pro Breeze (BE)"
+   }
+  ],
+  "ventes7j": {
+   "total": 1,
+   "parStatut": {
+    "pending": 1
+   },
+   "parProgramme": {
+    "Coolblue BE": 1
+   }
+  }
+ },
+ "daisycon": {
+  "acceptes": [],
+  "enAttente": 6,
+  "refuses": 0,
+  "ventes30j": {
+   "total": 0,
+   "enAttente": 0,
+   "acceptees": 0,
+   "refusees": 0,
+   "parProgramme": {}
+  }
+ },
+ "couverture": {
+  "bol": {
+   "fiches": 9235,
+   "avecOffrePayante": 0
+  },
+  "coolblue": {
+   "fiches": 1879,
+   "avecOffrePayante": 0
+  },
+  "ikea": {
+   "fiches": 1097,
+   "avecOffrePayante": 0
+  },
+  "maxizoo": {
+   "fiches": 167,
+   "avecOffrePayante": 7
+  },
+  "steam": {
+   "fiches": 320,
+   "avecOffrePayante": 0
+  },
+  "vandenborre": {
+   "fiches": 5914,
+   "avecOffrePayante": 3383
+  },
+  "zooplus": {
+   "fiches": 1261,
+   "avecOffrePayante": 284
+  },
+  "zooplusnl": {
+   "fiches": 1084,
+   "avecOffrePayante": 0
+  }
+ },
+ "manque": [],
+ "erreurs": [],
+ "bol": {
+  "periode": [
+   "2026-12-01",
+   "2026-12-07"
+  ],
+  "total": 0,
+  "parStatut": {},
+  "dernierImport": null,
+  "synchro": null
+ }
+}

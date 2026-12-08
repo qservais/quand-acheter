@@ -2816,5 +2816,7 @@
 "{0} produits {1} en stock, prix relevés chaque jour en Belgique, avec leur plus bas prix connu.": "{0} producten van {1} op voorraad, prijzen elke dag gemeten in België, met hun laagste bekende prijs.",
 "{0} produits {1} suivis chaque jour, les vraies baisses en tête. Chaque prix est comparé à son plus bas connu.": "{0} producten van {1} elke dag gevolgd, de echte prijsdalingen bovenaan. Elke prijs wordt vergeleken met de laagste bekende prijs.",
 " · le moins cher sur {0}": " · goedkoopste voor {0}",
-"{0} produits{1}{2}": "{0} producten{1}{2}"
+"{0} produits{1}{2}": "{0} producten{1}{2}",
+"Pas encore comparé ici : {0} (lien partenaire).": "Hier nog niet vergeleken: {0} (partnerlink).",
+"Krëfel": "Krëfel"
 }

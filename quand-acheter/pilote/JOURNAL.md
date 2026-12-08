@@ -24,6 +24,20 @@ Le bilan du lundi ajoute : les 5 chiffres sur 7 jours comparés à la semaine d'
 
 ---
 
+## 2026-12-08 — rodage
+
+**État** : ⚠️ Mr Bricolage refuse nos relevés depuis le 4/12 (alerte #182). Le reste tourne : relevé du jour fait (03:37 et 05:23 UTC, `lastRun` 04:13), publication réussie à 07:43 (celle de 06:42 avait échoué, « No matching export … token » dans `functions/api/bol.js`, réparée par #183), flux bol du jour (07:23 UTC), les deux sites en 200.
+**Chiffres d'hier (07/12)** : 42 visites BE (171 en tout, dont 86 FR) · 55 clics · 63,6 % payés · relevé ok · publication ok. Awin : 1 vente en attente sur 7 jours (Coolblue). Daisycon : 0 accepté, 6 en attente. bol : aucun rapport déposé (`dernierImport` vide).
+Remarque : `tauxClicBE` vaut 131 %, parce qu'il divise les clics de tous les pays par les seules visites belges. Le chiffre n'est pas fiable tant que les clics ne sont pas filtrés par pays.
+**Contrôle des actions passées** :
+- Couverture Vanden Borre (07/12) — attendu : `avecOffrePayante` de 202 à plusieurs milliers après le premier `bol-flux.json` — constaté : **3 383** fiches sur 5 914 (57 %) dès le 07/12 (tenu, en avance).
+**Fait aujourd'hui** :
+- #184 (à décider) — Mr Bricolage bloque GitHub et le serveur OVH : laisser partir ses fiches vers le 14/12 (recommandé), sans contourner le blocage — pourquoi : 0 prix sur 1 460 depuis 6 passages, marchand sans commission, 0 clic hier.
+- #185 (proposition) — Pages « vraies remises » des soldes d'hiver par rayon, en FR et en NL (règle des 30 jours). Aujourd'hui : 3 rayons en FR, 9 en NL. Les autres passeront le seuil de 14 jours d'historique vers le 12–13/12. Construction FR + NL ok, relue. Pourquoi : priorité 3, à mettre en ligne avant le 20/12. Effet attendu : au moins 6 rayons FR le 14/12, et des visites sur `/soldes/*` dès le 2/01. Contrôles : 14/12, puis 5/01.
+**En attente du propriétaire** : « ok #185 » (soldes, avant le 20/12) ; réponse à #184 ; rapport bol à déposer sur la page pilote (aucun import jusqu'ici).
+**Réponses au propriétaire** : rien (aucun nouveau commentaire ni aucune décision).
+**Prochaine idée** : compter les clics des seuls visiteurs belges dans les métriques, pour corriger le taux de clic.
+
 ## 2026-12-07 — rodage (chantier Vanden Borre, demandé par le propriétaire)
 
 **État** : ✅ clés Cloudflare et Awin en place, métriques du 06/12 remplies (47 visites BE, 52 clics, 65 % payés).

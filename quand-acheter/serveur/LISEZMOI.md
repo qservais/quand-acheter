@@ -50,7 +50,7 @@ Chaque nuit à 04:30, `releve.sh` lance sur une copie de `main` (`~/releve`) les
 Le relevé du matin sur GitHub les réunit aux données du site (`scripts/releve-fusion.mjs` : prix réunis par date, rien n'est perdu) et saute ces étapes. Un relevé raté ici, ou un dépôt de plus de 20 heures, est refait sur GitHub comme avant.
 IKEA, Coolblue (pages), Vanden Borre et Mr Bricolage refusent l'adresse de ce serveur : ils restent sur GitHub (Mr Bricolage refuse aussi GitHub depuis le 4 décembre 2026).
 À 14:40, `releve.sh indexnow` prévient les moteurs IndexNow (Bing…) des pages dont le prix a bougé, une fois la publication de la matinée en ligne.
-Suivi : `/home/bolflux/releve.log`. Essai à la main : `sudo -u bolflux -i ./releve.sh`.
+Suivi : `/home/bolflux/releve.log`. Essai à la main : `sudo -u bolflux -i env FORCER=1 ./releve.sh` (sinon, un seul passage par 12 heures).
 Les scripts `bol-flux.sh`, `archives.sh` et `releve.sh` sont des copies : après les avoir changés dans le dépôt, les réinstaller (copie dans un nouveau fichier puis `mv`, un passage peut être en cours).
 
 ## Anciens prix (Wayback Machine, Common Crawl)

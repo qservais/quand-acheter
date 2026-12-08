@@ -64,6 +64,7 @@ fs.rmSync(path.join(DEST, "src"), { recursive: true, force: true }); fs.rmSync(p
 const LANGUE = /^(src\/|config\/(categories|families|icons|site|merchants|sellers|bannieres|partenaires|consommations)\.mjs$)/;
 const copier = (d) => { for (const e of fs.readdirSync(path.join(RACINE, d), { withFileTypes: true })) {
   const r = path.posix.join(d, e.name); if (!d && (IGNORES.has(e.name) || /\.(png|tsbuildinfo)$/.test(e.name) || !/^(src|config|public|functions|worker|scripts|package\.json|tsconfig\.json|next\.config\.ts|next-env\.d\.ts)$/.test(e.name))) continue;
+  if (r === "src/app/fr" || r === "config/marchands-fr.mjs") continue; // Section France : seulement sur quandacheter.com.
   if (e.isDirectory()) { copier(r); continue; }
   let cible = r; if (r.startsWith("src/app/")) cible = r.split("/").map((s) => { const x = s.replace(/\.xml$/, ""); return Object.hasOwn(SEGMENTS, x) ? s.replace(x, SEGMENTS[x]) : s; }).join("/");
   const de = path.join(RACINE, r), a = path.join(DEST, cible); fs.mkdirSync(path.dirname(a), { recursive: true });

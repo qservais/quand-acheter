@@ -1,17 +1,36 @@
-/* Carte « Bon à savoir » (BonASavoir.tsx) : une offre partenaire discrète, dans le vocabulaire des sections du site. */
-.bas{margin-top:32px;padding:24px 26px 22px;border-radius:var(--r);background:var(--sand);display:flex;flex-direction:column;gap:8px;max-width:520px}
-.bas p{margin:0}
-.bas-e{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:13px;color:var(--muted)}.bas-e span{color:var(--ink);font-weight:600}
-.bas-t{font-size:19px;font-weight:600;letter-spacing:-.015em;line-height:1.25;text-wrap:balance}
-.bas-p{font-size:15px;line-height:1.5;color:var(--ink)}
-.bas-b{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:6px;padding:0 20px;border-radius:var(--pill);background:var(--ink);color:var(--paper);font-weight:600;font-size:15px;text-decoration:none;transition:opacity .2s var(--ease)}
-@media (hover:hover){.bas-b:hover{opacity:.85}}
-.bas-b:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-.bas-m{font-size:12.5px;line-height:1.45;color:var(--muted)}.bas-a{color:var(--red)}
-/* Guides : dans la marge de droite quand elle est assez large, collée en haut de l'écran pendant la lecture ; sinon à la fin des sections. */
+/* Bannière partenaire (BonASavoir.tsx) : le dessin des bannières du site (banniere.css, .bn-fond), pour une seule offre.
+   La mise en page suit la place disponible (requêtes de conteneur) : large dans un rayon, compacte dans une fiche ou un article, verticale dans la marge. */
+.bp-w{margin:40px 0}
+.bp{position:relative;container-type:inline-size;border-radius:var(--r);overflow:hidden;background:#0d0d0d;color:#fff;isolation:isolate}
+.bp-a{display:grid;grid-template-columns:auto minmax(0,1fr) 200px auto;grid-template-areas:"c t img go";align-items:center;gap:28px;min-height:180px;padding:26px 36px;color:inherit;text-decoration:none}
+.bp-c{grid-area:c}.bp-t{grid-area:t;min-width:0}.bp-img{grid-area:img}.bp-go{grid-area:go}
+.bp-c b{display:block;font-size:46px;font-weight:700;letter-spacing:-.035em;line-height:1;white-space:nowrap}
+.bp-c small{display:block;margin-top:6px;font-size:13px;color:#c9c9ce}
+.bp-t small{display:inline-block;padding:4px 12px;border-radius:var(--pill);background:#e8190c;font-size:13px;font-weight:500}
+.bp-t strong{display:block;margin:10px 0 6px;font-size:20px;font-weight:600;line-height:1.25;text-wrap:balance}
+.bp-t>span{display:block;font-size:15px;line-height:1.45;color:#c9c9ce}
+.bp-img{display:block;width:200px;height:155px}.bp-img img{display:block;width:100%;height:100%}
+.bp-go{justify-self:start;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 22px;border-radius:var(--pill);background:#fff;color:#0d0d0d;font-weight:600;font-size:15px;white-space:nowrap;transition:background-color .2s,color .2s}
+.bp-a:hover .bp-go,.bp-a:focus-visible .bp-go{background:#e8190c;color:#fff}
+.bp-a:focus-visible{outline:2px solid #fff;outline-offset:-6px;border-radius:var(--r)}
+.bp-m{margin:10px 4px 0;font-size:12.5px;line-height:1.45;color:var(--muted)}.bp-ap{color:var(--red)}
+/* Article, fiche : le bouton passe sous le texte. */
+@container (max-width:860px){.bp-a{grid-template-columns:auto minmax(0,1fr) 150px;grid-template-areas:"c t img" "c go img";row-gap:14px;padding:24px 28px}.bp-img{width:150px;height:116px}.bp-c b{font-size:40px}}
+/* Mobile : le chiffre et l'illustration en haut, le texte et le bouton dessous. */
+@container (max-width:560px){.bp-a{grid-template-columns:minmax(0,1fr) 120px;grid-template-areas:"c img" "t t" "go go";gap:14px 16px;padding:22px}.bp-img{width:120px;height:93px}.bp-c b{font-size:36px}.bp-go{justify-self:stretch;justify-content:center}}
+/* Marge d'un guide (240 px) : tout en colonne. */
+@container (max-width:300px){.bp-a{grid-template-columns:minmax(0,1fr);grid-template-areas:"img" "c" "t" "go";padding:20px}.bp-img{width:100%;height:auto;aspect-ratio:220/170}.bp-c b{font-size:34px;white-space:normal}.bp-t strong{font-size:17px}.bp-t>span{font-size:14px}}
+/* Entrées animées, rejouées à l'arrivée à l'écran (Apparait pose data-js puis data-on). */
+.bp[data-js]:not([data-on]) :is(.bp-c b,.bp-img,.bp-t strong){opacity:0}
+.bp[data-on] .bp-c b{animation:bn-pop .7s .1s cubic-bezier(.2,1.6,.4,1) both}
+.bp[data-on] .bp-img{animation:bn-glisse .8s .05s cubic-bezier(.2,.8,.2,1) both}
+.bp[data-on] .bp-t strong{animation:bn-prix .5s .35s ease-out both}
+.bp[data-on] .bp-go{animation:bp-pouls 2.4s 1.4s ease-in-out 2}
+@keyframes bp-pouls{50%{transform:scale(1.04)}}
+@media (prefers-reduced-motion:reduce){.bp *{animation:none!important}.bp[data-js]:not([data-on]) :is(.bp-c b,.bp-img,.bp-t strong){opacity:1}}
+/* Guides : dans la marge de droite quand elle est assez large, collée en haut de l'écran pendant la lecture ; sinon au milieu de l'article. */
 @media (min-width:1400px){
   .guide{position:relative}
   .bas-g{position:absolute;top:0;bottom:0;left:calc(100% + 32px);width:240px}
-  .bas-g .bas{position:sticky;top:calc(var(--hh) + 24px);margin-top:180px;padding:20px 20px 18px}
-  .bas-g .bas-t{font-size:17px}.bas-g .bas-p{font-size:14px}
+  .bas-g .bp-w{position:sticky;top:calc(var(--hh) + 24px);margin:180px 0 0}
 }

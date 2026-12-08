@@ -3,7 +3,7 @@
 
 /** @typedef {{ page: "guide" | "fiche" | "rayon" | "combustible", rayon?: string, guide?: string }} Contexte */
 /** @typedef {{ id: string, marchand: string, type: "energie" | "combustible" | "credit" | "placement", lien: string, du: string, au: string, priorite: number,
- *   contextes: { pages?: string[], rayons?: string[], guides?: string[] }, etiquette: string, titre: string, texte: string, bouton: string, mentions?: string[] }} Offre */
+ *   contextes: { pages?: string[], rayons?: string[], guides?: string[] }, accroche: string, sous: string, etiquette: string, image: string, titre: string, texte: string, bouton: string, mentions?: string[] }} Offre */
 
 /** Une offre s'applique-t-elle ici ? Page nommée, rayon ou guide de la page. */
 const ici = (/** @type {Offre} */ o, /** @type {Contexte} */ c) => !!(o.contextes.pages?.includes(c.page) || (c.rayon && o.contextes.rayons?.includes(c.rayon)) || (c.guide && o.contextes.guides?.includes(c.guide)));

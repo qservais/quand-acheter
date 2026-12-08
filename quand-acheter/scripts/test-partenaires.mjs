@@ -1,8 +1,9 @@
 // Vérifie le choix de la carte « Bon à savoir » (src/lib/partenaires.mjs) : node scripts/test-partenaires.mjs
 import assert from "node:assert/strict";
+import fs from "node:fs";
 import { choisir, remplir } from "../src/lib/partenaires.mjs";
 import { OFFRES } from "../config/partenaires.mjs";
-const base = { marchand: "M", type: "energie", lien: "https://exemple.be/", du: "2026-01-01", au: "2027-12-31", priorite: 1, etiquette: "e", titre: "t", texte: "x", bouton: "b" };
+const base = { marchand: "M", type: "energie", lien: "https://exemple.be/", du: "2026-01-01", au: "2027-12-31", priorite: 1, accroche: "a", sous: "s", etiquette: "e", image: "/i.svg", titre: "t", texte: "x", bouton: "b" };
 const o = (id, plus) => ({ ...base, id, ...plus });
 const jour = "2026-12-08";
 const mega = o("mega", { contextes: { rayons: ["lave-linge"] } });
@@ -36,7 +37,8 @@ assert.equal(remplir("~{kwh} kWh ≈ {euros}", { kwh: "180", euros: "64 €" }),
 assert.equal(remplir("sans valeur", {}), "sans valeur");
 // La configuration réelle : aucune offre active sans lien, aucun crédit publiable sans mentions.
 for (const x of OFFRES) {
-  assert.ok(x.id && x.marchand && x.etiquette.startsWith("Partenaire") && x.titre && x.texte && x.bouton, `offre ${x.id} incomplète`);
+  assert.ok(x.id && x.marchand && x.accroche && x.sous && x.etiquette.startsWith("Partenaire") && x.titre && x.texte && x.bouton, `offre ${x.id} incomplète`);
+  assert.ok(x.image.startsWith("/bannieres/") && fs.existsSync(`public${x.image}`), `${x.id} : image hébergée dans public/bannieres/`);
   if (x.type === "credit" || x.type === "placement") assert.ok(!x.mentions?.length || x.mentions.some((m) => /coûte aussi de l'argent|risque/.test(m)), `${x.id} : mention obligatoire absente`);
 }
 console.log("ok");

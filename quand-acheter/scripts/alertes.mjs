@@ -1,4 +1,4 @@
-// Alertes de baisse de prix : chaque jour, compare les produits suivis (attribut ALERTES, functions/api/alerte.js) aux prix
+// Alertes de baisse de prix (lancé chaque matin par le serveur OVH, serveur/alertes.sh, avec BREVO_API_KEY de son .env) : compare les produits suivis (attribut ALERTES, functions/api/alerte.js) aux prix
 // publiés par le site (/api/prix/<k>.json) et envoie au plus un e-mail par personne, seulement pour une vraie baisse (aSignaler).
 // Après l'e-mail, la référence devient le prix annoncé : rien de plus tant que le prix ne rebaisse pas vraiment. Suivi gardé un an.
 // APERCU=1 : affiche ce qui partirait, sans rien envoyer ni modifier. Jamais d'adresse e-mail dans le journal.

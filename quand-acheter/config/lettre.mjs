@@ -1,6 +1,6 @@
 // Lettre hebdomadaire des plus fortes baisses, envoyée par Brevo.
 // Identifiants Brevo non secrets (listes et modèles d'e-mail de confirmation) ; la clé d'API, elle, est un secret :
-// BREVO_API_KEY dans Cloudflare (inscriptions) et dans GitHub (envoi du jeudi).
+// BREVO_API_KEY dans Cloudflare (inscriptions), dans GitHub (envoi du jeudi) et sur le serveur OVH (alertes de baisse).
 // Tant qu'une liste vaut 0, l'inscription est fermée dans cette langue et la page n'est pas indexée.
 // rappel : liste et e-mail de confirmation des rappels « Me le rappeler en … » (functions/api/rappel.js, scripts/rappels.mjs).
 // alerte : liste et e-mail de confirmation des alertes de baisse de prix (functions/api/alerte.js, scripts/alertes.mjs).

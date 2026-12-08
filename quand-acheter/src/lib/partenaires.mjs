@@ -1,8 +1,8 @@
 // Choix de la carte « Bon à savoir » : au plus une offre partenaire par page (règles dans config/partenaires.mjs).
 // JavaScript pur pour être vérifié sans compilation : node scripts/test-partenaires.mjs.
 
-/** @typedef {{ page: "guide" | "fiche" | "rayon" | "mazout", rayon?: string, guide?: string }} Contexte */
-/** @typedef {{ id: string, marchand: string, type: "energie" | "mazout" | "credit" | "placement", lien: string, du: string, au: string, priorite: number,
+/** @typedef {{ page: "guide" | "fiche" | "rayon" | "combustible", rayon?: string, guide?: string }} Contexte */
+/** @typedef {{ id: string, marchand: string, type: "energie" | "combustible" | "credit" | "placement", lien: string, du: string, au: string, priorite: number,
  *   contextes: { pages?: string[], rayons?: string[], guides?: string[] }, etiquette: string, titre: string, texte: string, bouton: string, mentions?: string[] }} Offre */
 
 /** Une offre s'applique-t-elle ici ? Page nommée, rayon ou guide de la page. */

@@ -2,10 +2,10 @@
 // Une seule carte par page, jamais au-dessus du prix ni du verdict. Le choix : src/lib/partenaires.mjs (vérifié par scripts/test-partenaires.mjs).
 //
 // Champs d'une offre :
-//   id, marchand (compté dans le pilote), type: "energie" | "mazout" | "credit" | "placement"
+//   id, marchand (compté dans le pilote), type: "energie" | "combustible" | "credit" | "placement"
 //   lien : lien affilié. VIDE = en attente d'acceptation : rien n'est affiché sur le site (aperçu seulement avec next dev).
 //   du / au : dates incluses. priorite : la plus haute gagne ; à égalité, une offre par jour à tour de rôle.
-//   contextes : { pages: ["mazout"], rayons: ["lave-linge"], guides: ["consommation-electromenager"] }
+//   contextes : { pages: ["combustible"], rayons: ["lave-linge"], guides: ["consommation-electromenager"] }
 //   etiquette (commence par « Partenaire »), titre, texte, bouton.
 //   Dans titre et texte : {kwh} et {euros} (config/consommations.mjs, rayon de la page), {appareil} / {Appareil}, {prix} (mazout du jour).
 //   Une valeur absente sur la page = pas de carte.
@@ -26,8 +26,8 @@ export const OFFRES = [
     etiquette: "Partenaire · Électricité", titre: "{Appareil} : environ {kwh} kWh par an",
     texte: "En moyenne, près de {euros} par an. Avec un tarif dynamique, le prix du kWh change d’heure en heure : lancer l’appareil aux heures creuses fait baisser la note.",
     bouton: "Découvrir Frank Energie" },
-  { id: "octa", marchand: "Octa+", type: "mazout", lien: "", du: "2026-12-08", au: "2027-12-31", priorite: 1,
-    contextes: { pages: ["mazout"], rayons: ["chauffages", "poeles"] },
+  { id: "octa", marchand: "Octa+", type: "combustible", lien: "", du: "2026-12-08", au: "2027-12-31", priorite: 1,
+    contextes: { pages: ["combustible"], rayons: ["chauffages", "poeles"] },
     etiquette: "Partenaire · Mazout", titre: "Mazout : {prix} aujourd’hui",
     texte: "Prix maximum officiel du jour. Octa+ affiche son prix en ligne et livre partout en Belgique : comparez-le avant de commander.",
     bouton: "Voir le prix Octa+" },

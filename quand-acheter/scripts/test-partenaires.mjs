@@ -9,7 +9,7 @@ const mega = o("mega", { contextes: { rayons: ["lave-linge"] } });
 assert.equal(choisir({ page: "fiche", rayon: "lave-linge" }, [mega], jour, false)?.id, "mega");
 assert.equal(choisir({ page: "fiche", rayon: "smartphones" }, [mega], jour, false), null);
 // Les pages listées dans « pages » n'ont pas besoin de rayon.
-assert.equal(choisir({ page: "mazout" }, [o("octa", { contextes: { pages: ["mazout"] } })], jour, false)?.id, "octa");
+assert.equal(choisir({ page: "combustible" }, [o("octa", { contextes: { pages: ["combustible"] } })], jour, false)?.id, "octa");
 // Priorité la plus haute d'abord.
 const p1 = o("p1", { contextes: { rayons: ["lave-linge"] } }), p2 = o("p2", { priorite: 2, contextes: { rayons: ["lave-linge"] } });
 assert.equal(choisir({ page: "rayon", rayon: "lave-linge" }, [p1, p2], jour, false)?.id, "p2");

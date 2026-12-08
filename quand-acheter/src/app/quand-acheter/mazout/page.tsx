@@ -59,7 +59,7 @@ export default function Page() {
         <span>Plus bas sur un an <b>{litre(m.bas[1])}</b><small>{date(m.bas[0])}</small></span><span>Plus haut sur un an <b>{litre(m.haut[1])}</b><small>{date(m.haut[0])}</small></span></div>
       {change && <p className="stat mz-change">{change} Sur 30 jours : de {litre(m.bas30[1])} à {litre(m.haut30[1])}.</p>}
     </div>
-    <BonASavoir page="mazout" />
+    <BonASavoir page="combustible" />
     <section className="pp-sec" aria-labelledby="courbe"><h2 id="courbe">Le prix maximum jour après jour</h2>
       <p className="stat">Prix maximum pour 1 000 litres (livraison de moins de 2 000 litres), TVA comprise, sur les {m.jours} derniers jours.</p>
       <PriceChart history={m.serie.map(([d, p]) => ({ d, p: Math.round(p * 1000), s: 1 }))} merchant="Prix maximum, 1 000 L" id="spf" shops={[]} sans /></section>

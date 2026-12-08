@@ -42,7 +42,7 @@
 - Test: `quand-acheter/scripts/test-partenaires.mjs`
 
 **Interfaces:**
-- Produces: `choisir(ctx, offres, jour, apercu) -> Offre | null` où `ctx = { page: "guide"|"fiche"|"rayon"|"mazout", rayon?: string, guide?: string }`, `jour = "AAAA-MM-JJ"`, `apercu: boolean`.
+- Produces: `choisir(ctx, offres, jour, apercu) -> Offre | null` où `ctx = { page: "guide"|"fiche"|"rayon"|"combustible", rayon?: string, guide?: string }`, `jour = "AAAA-MM-JJ"`, `apercu: boolean`.
 - Produces: `remplir(texte, valeurs) -> string | null` — remplace `{kwh}`, `{euros}`, `{prix}` ; renvoie `null` si une valeur manque.
 - Offre : `{ id, marchand, type: "energie"|"mazout"|"credit"|"placement", lien, du, au, priorite, contextes: { pages?: string[], rayons?: string[], guides?: string[] }, etiquette, titre, texte, bouton, mentions? }`.
 
@@ -79,7 +79,7 @@
 - Modify: `quand-acheter/src/app/guides/[slug]/page.tsx` (after sections, before sources: `<div className="bas-g"><BonASavoir page="guide" guide={g.slug} rayon={g.cat ?? undefined} /></div>`)
 - Modify: `quand-acheter/src/app/produit/[slug]/page.tsx` (in `.pp-info`, after the offers: `page="fiche" rayon={p.category}`)
 - Modify: `quand-acheter/src/app/meilleur-moment-pour-acheter/[cat]/page.tsx` (before the FAQ: `page="rayon" rayon={c.slug}`)
-- Modify: `quand-acheter/src/app/quand-acheter/mazout/page.tsx` (replace the `mz-part` block and its `PROMOS` lookup with `page="mazout"`); remove the commented « mazout » slot from `config/bannieres.mjs` (now in `config/partenaires.mjs`).
+- Modify: `quand-acheter/src/app/quand-acheter/mazout/page.tsx` (replace the `mz-part` block and its `PROMOS` lookup with `page="combustible"`); remove the commented « mazout » slot from `config/bannieres.mjs` (now in `config/partenaires.mjs`).
 
 - [ ] **Step 1:** Place the four calls.
 - [ ] **Step 2:** Dev server: `/produit/<un lave-linge>/`, `/meilleur-moment-pour-acheter/lave-linge/`, `/quand-acheter/mazout/`, a guide — one card each in preview at 375 px and 1440 px; guide at 1100 px inline; no horizontal overflow; product without context (Sonos) → no card.

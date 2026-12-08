@@ -7,6 +7,8 @@ const lire = () => db ??= (() => { try { return JSON.parse(fs.readFileSync(path.
 // La plus grande taille que chaque marchand sert à la même adresse.
 const grand = (u: string) => u
   .replace(/^https:\/\/image\.coolblue\.nl\/500x500\//, "https://image.coolblue.nl/max/800x800/")
+  // Coolblue .be : même règle que .nl (800 px au lieu de 500, vérifié sur image.coolblue.be).
+  .replace(/^https:\/\/image\.coolblue\.be\/500x500\//, "https://image.coolblue.be/max/800x800/")
   .replace(/^(https:\/\/www\.ikea\.com\/.+\.(?:jpe?g|png|webp))\?f=(?:xxs|xs|s|m)$/, "$1?f=xl")
   .replace(/^(https:\/\/media\.zooplus\.com\/bilder\/\d+)\/400\//, "$1/800/");
 export function photos(p: Product): string[] {

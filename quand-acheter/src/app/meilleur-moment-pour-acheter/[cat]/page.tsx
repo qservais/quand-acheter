@@ -12,7 +12,7 @@ import Sort from "@/components/Sort";
 import { notFound } from "next/navigation";
 import Remind from "@/components/Remind";
 import ProductCard from "@/components/ProductCard";
-import { chefs } from "@/lib/variantes";
+import { chefs, groupe } from "@/lib/variantes";
 import { facing } from "@/lib/facings";
 import { univers, UniversHaut } from "@/lib/facings/univers";
 import { families } from "@/lib/families";
@@ -24,6 +24,9 @@ import Ariane from "@/components/Ariane";
 import Besoin from "@/components/Besoin";
 import { BESOINS, lireBatterie, type Item } from "@/lib/besoin";
 import { best } from "@/lib/offers";
+import BesoinTout from "@/components/BesoinTout";
+import type { ItemT } from "@/lib/besoin-tout";
+import { etiquettes } from "@/lib/facings/types";
 
 export const dynamicParams = false;
 export function generateStaticParams() { return categories.map((c) => ({ cat: c.slug })); }
@@ -49,6 +52,23 @@ export default async function Page({ params }: { params: Promise<{ cat: string }
   const when = periods(c), drops = seen(ps), faq = day ? questions(c, ps, day) : [];
   // « Décrivez votre besoin » : un modèle par carte, en stock seulement.
   const besoin: Item[] = BESOINS[c.slug] ? cartes.filter(inStock).map((p) => { const o = best(p); return { s: p.slug, n: p.name, i: (p.image ?? "").replace("/500x500/", "/300x300/"), p: o.stock ? o.price : p.v.current, m: o.stock ? o.name : "", bas: p.v.tone === "good", ...lireBatterie(p.name) }; }) : [];
+  // Les autres rayons : moteur commun (filtres du rayon, marques, budget, tailles, mots), sur les 200 premières versions en stock.
+  // Chaque version compte seule (le 65″ et le 55″ d'une même télé ont chacun leur prix) ; g relie les versions d'un même modèle.
+  const tout = BESOINS[c.slug] ? null : (() => {
+    const st = here.slice(0, 200), gs = new Map<unknown, number>();
+    if (st.length < 3) return null;
+    const ok = new Set(faces.flatMap((r) => r.opts.map((o) => `${r.id}:${o.v}`)));
+    const items: ItemT[] = st.map((p, r) => { const o = best(p), hi = Math.max(0, ...p.history.map((h) => h.p));
+      return { s: p.slug, n: p.name, i: (p.image ?? "").replace("/500x500/", "/300x300/"), p: o.stock ? o.price : p.v.current, m: o.stock ? o.name : "", bas: p.v.tone === "good", b: p.brand ?? "",
+        f: f ? etiquettes(f, c.slug, { ...p, id: `${p.id}~seul` }).split(" ").filter((k) => ok.has(k)) : [], d: hi ? Math.round((p.v.current / hi - 1) * 1000) : 0, r,
+        g: (() => { const k = groupe(p) ?? p.id; if (!gs.has(k)) gs.set(k, gs.size); return gs.get(k)!; })() }; });
+    const n = new Map<string, number>(); for (const i of items) if (i.b) n.set(i.b, (n.get(i.b) ?? 0) + 1);
+    const top = [...n].sort((a, b) => b[1] - a[1])[0]?.[0], prix = items.map((i) => i.p).sort((a, b) => a - b), med = prix[Math.floor(prix.length / 2)];
+    const budget = med < 20 ? Math.ceil(med / 5) * 5 : med < 200 ? Math.ceil(med / 10) * 10 : Math.ceil(med / 50) * 50;
+    const opt = faces.flatMap((r) => r.opts.map((o) => o.l)).find((l) => !/\d/.test(l))?.replace(/^\p{Lu}(?=[^\p{Lu}]*$)/u, (x) => x.toLowerCase());
+    const exemples = [faces[0]?.opts[0]?.l, top, `Moins de ${budget} €`, faces[1]?.opts[0]?.l ?? faces[0]?.opts[1]?.l, "Le moins cher possible", "La meilleure affaire du moment"].filter((x): x is string => !!x);
+    return { items, faces, marques: [...n.keys()], exemples, ph: `Ex. : ${[opt, top].filter(Boolean).join(", ") || "le moins cher possible"}, moins de ${budget} €` };
+  })();
   return (<>
     {(f?.habille && f.Haut || hab) && ps.length ? <div className={hab ? `fc-tete u-tete u-${hab}-tete full` : `fc-tete fc-${f!.id}-tete full`}>
       <Ariane l={[["Produits", "/produits/"]]} /><h1 className="h-ic"><Icon id={c.slug} className="ic-xl" /><span>{f?.h1 ? f.h1(c) : <>Quand acheter {c.one} ?</>}</span></h1>
@@ -60,7 +80,7 @@ export default async function Page({ params }: { params: Promise<{ cat: string }
     {f?.lead && <p className={`lead kg-lead fc-lead fc-${f.id}`}>{f.lead(c, ps)}</p>}
     <p className="cat-s"><span><small>Meilleurs mois</small> {c.bestMonths.map((x) => MONTHS[x - 1]).join(", ").replace(/, ([^,]+)$/, " et $1")}</span>{c.bestMonths.includes(new Date().getMonth() + 1) && <em>Ce mois-ci</em>}<a href="#quand">Pourquoi{"\u00a0"}?</a></p>
     </>}
-    {besoin.length > 2 && <Besoin cat={c.slug} items={besoin} />}
+    {besoin.length > 2 && <Besoin cat={c.slug} items={besoin} />}{tout && <BesoinTout {...tout} />}
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson([crumbs(["Produits", "/produits/"], [c.name]), { "@context": "https://schema.org", "@type": "FAQPage", dateModified: day, mainEntity: faq.map((x) => ({ "@type": "Question", name: x.q, acceptedAnswer: { "@type": "Answer", text: x.a } })) }, { "@context": "https://schema.org", "@type": "ItemList", name: c.name, numberOfItems: Math.min(240, cartes.length), itemListElement: cartes.slice(0, 240).map((p, i) => ({ "@type": "ListItem", position: i + 1, name: p.name, url: `${SITE_URL}/produit/${p.slug}/` })) }]) }} />
     {ps.length ? <div className={`rayon-w${f ? ` fc-${f.id}` : ""}${hab ? ` u-${hab}` : ""}`}>{f?.Haut && !f.habille && <f.Haut c={c} ps={ps} cartes={cartes} />}<Sort id="rayon" tri={typeof f?.tri === "function" ? f.tri(c.slug) : f?.tri} reperes={faces} brands={[...new Set(ps.map((p) => p.brand ?? "").filter(Boolean))].sort((a, b) => a.localeCompare(b, "fr"))} /><div id="rayon" className="products edge full">{cartes.slice(0, 240).map((p, i) => <ProductCard key={p.id} p={p} lead={i < 2} data modele facing={f?.id} />)}</div><div id="rayon-plus" />{cartes.length > 240 && <p className="all"><a className="btn" href={`/produits/?q=${encodeURIComponent(c.one.replace(/^une? /, ""))}`}>Chercher parmi les {ps.length} produits</a></p>}</div> : <p className="muted">Les premiers produits arrivent avec le prochain relevé.</p>}
     <Banniere emplacement="rayon" cat={c.slug} />

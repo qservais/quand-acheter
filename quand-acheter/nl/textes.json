@@ -2653,5 +2653,21 @@
 "Magnétique pour iPhone, moins de 50 €": "Magnetisch voor iPhone, minder dan 50 €",
 "Acceptée en avion": "Toegestaan in het vliegtuig",
 "src/lib/besoin.ts::compacte": "compact",
-"src/lib/besoin.ts::puissante": "krachtig"
+"src/lib/besoin.ts::puissante": "krachtig",
+"Le moins cher possible": "Zo goedkoop mogelijk",
+"La meilleure affaire du moment": "De beste deal van het moment",
+"Ex. : {0}, moins de {1} €": "Bv.: {0}, minder dan {1} €",
+"le moins cher possible": "zo goedkoop mogelijk",
+"Aucun critère reconnu : voici les modèles les plus intéressants du moment.": "Geen criterium herkend: dit zijn de interessantste modellen van het moment.",
+"src/lib/besoin-tout.ts::Go": "GB",
+"src/lib/besoin-tout.ts::To": "TB",
+"src/lib/besoin-tout.ts::pièces": "stukjes",
+"src/lib/besoin-tout.ts::$1 inch": "$1 inch",
+"src/lib/besoin-tout.ts::au plus {0}": "hoogstens {0}",
+"src/lib/besoin-tout.ts::au moins {0}": "minstens {0}",
+"src/lib/besoin-tout.ts::la marque": "het merk",
+"Moins cher, presque aussi bien": "Goedkoper, bijna even goed",
+"La meilleure affaire": "De beste deal",
+"bonne affaire": "goede deal",
+"haut de gamme": "topklasse"
 }

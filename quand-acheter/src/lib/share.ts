@@ -6,7 +6,7 @@ import { GUIDES } from "./guides";
 import { split } from "./title";
 import { collections, facts, gaps, gapList, kind } from "./collections";
 import { duels } from "./versus";
-import { nextCyber, nextSales } from "./events";
+import { blackFriday, nextCyber, nextSales } from "./events";
 import { langues } from "./langue";
 import { litre, mazout } from "./mazout";
 import { SITE_NAME } from "../../config/site.mjs";
@@ -30,6 +30,7 @@ const extra = (): [string, () => Card][] => [
   ["idees-cadeaux", () => ({ over: "Par budget", title: "Idées cadeaux par budget" })],
   ["comparer", () => ({ over: "Modèle contre modèle", title: nb("Lequel acheter ?") })],
   ["cyber-monday", () => ({ over: fr(nextCyber()), title: `Cyber Monday ${nextCyber().slice(0, 4)}`, list: deals.slice(0, 3).map((x) => ({ name: split(x.p.name).base, price: eur(x.p.v.current), off: `−${Math.round(x.d.off * 100)} %` })) })],
+  ["black-friday", () => { const y = Number(nextCyber().slice(0, 4)); return { over: fr(blackFriday(y)), title: `Black Friday ${y}`, sub: "Date et vraies baisses" }; }],
   ["soldes", () => { const s = nextSales(); return { over: "Belgique", title: `${s.name} ${s.from.slice(0, 4)}`, sub: `Du ${fr(s.from)} au ${fr(s.to)}` }; }],
   ["moins-cher", () => ({ over: `${gaps().length} écarts de prix`, title: "Même produit, moins cher ailleurs", list: gapList(3).map((x) => ({ name: split(x.p.name).base, price: eur(x.from.price), off: `−${eur(x.gap)}` })) })],
   ...collections().map((c): [string, () => Card] => [`${c.kind === "marque" ? "marque" : "selection"}-${c.slug}`, () => { const f = facts(c.items); return { over: c.kind === "marque" ? "Prix en Belgique" : "Prix du jour", title: c.h1, sub: `${f.here.length} en stock`, price: f.min ? `dès ${eur(f.min)}` : undefined }; }]),

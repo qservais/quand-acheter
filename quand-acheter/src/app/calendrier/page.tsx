@@ -25,6 +25,7 @@ function Repartition({ m, tout }: { m: Mois; tout?: boolean }) {
 function Fiche({ m, grand }: { m: Mois; grand?: boolean }) {
   return <div className={grand ? "cal-fiche grand" : "cal-fiche"} role="group" aria-label={`${Maj(m.nom)} en détail`}>
     <p className="cal-f-t"><b>{Maj(m.nom)}</b>{m.evenements.length > 0 && <span>{m.evenements.join(" · ")}</span>}</p>
+    {m.n === 11 && <p className="cal-f-n"><a href="/black-friday/">Black Friday : date et vraies baisses</a></p>}
     {m.rayons.length ? <>
       <p className="cal-f-n"><b>{m.rayons.length}</b> rayon{m.rayons.length > 1 ? "s" : ""} au bon moment, par univers</p>
       <Repartition m={m} tout={grand} />

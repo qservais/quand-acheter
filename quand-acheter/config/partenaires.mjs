@@ -13,7 +13,8 @@
 //   mentions : OBLIGATOIRES pour "credit" et "placement" (sinon la carte n'est jamais montrée).
 //     Crédit : « Attention, emprunter de l'argent coûte aussi de l'argent. » + l'exemple représentatif (montant, durée, taux débiteur fixe,
 //     TAEG, montant total dû) repris tel quel du matériel officiel du partenaire. Placement : l'avertissement de risque de perte en capital.
-// Campagnes Daisycon demandées le 8 décembre 2026 (en attente) : Mega, Frank Energie, Octa+ (13035), Mozzeno.
+// Campagnes Daisycon demandées le 8 décembre 2026 (en attente) : Mega, Frank Energie, Octa+ (13035).
+// Mozzeno (crédit, 14114) a refusé le média le 8 décembre 2026 : retiré. Pour un autre crédit, reprendre le type "credit" avec ses mentions.
 const ELECTROMENAGER = ["lave-linge", "seche-linge", "lave-vaisselle", "refrigerateurs", "congelateurs"];
 /** @type {import("../src/lib/partenaires.mjs").Offre[]} */
 export const OFFRES = [
@@ -35,11 +36,4 @@ export const OFFRES = [
     titre: "Votre mazout livré partout en Belgique, prix du jour en ligne",
     texte: "Comparez-le au prix maximum officiel avant de commander.",
     bouton: "Voir le prix Octa+" },
-  // Mozzeno : jamais sur une fiche produit. Mentions à reprendre du matériel officiel avant d'activer (lien + mentions).
-  { id: "mozzeno", marchand: "Mozzeno", type: "credit", lien: "", du: "2026-12-08", au: "2027-12-31", priorite: 1,
-    contextes: { guides: ["paiement-en-plusieurs-fois"] },
-    accroche: "TAEG", sous: "à comparer avant de signer", etiquette: "Partenaire · Prêt personnel", image: "/bannieres/credit.svg",
-    titre: "Un achat qui ne peut pas attendre ?",
-    texte: "Comparez le coût total d’un prêt avec l’économie du bon mois.",
-    bouton: "Voir Mozzeno", mentions: [] },
 ];

@@ -2235,8 +2235,6 @@
 "Quand acheter {0} en {1} ? Meilleur moment pour acheter": "Wanneer {0} kopen in {1}? Beste moment om te kopen",
 "Meilleur moment pour acheter {0} : {1}.{2} Courbe de prix de chaque modèle.": "Beste moment om {0} te kopen: {1}.{2} Prijscurve van elk model.",
 ", {0} au plus bas connu": ", {0} op de laagste bekende prijs",
-"{0} {1} en Belgique : dates ({2}) et vrais prix": "{0} {1} in België: data ({2}) en echte prijzen",
-"{0} {1} en Belgique : du {2} au {3}. Dates légales, règles et prix du jour comparés au plus bas connu, pour repérer les vraies remises.": "{0} {1} in België: van {2} tot {3}. Wettelijke data, regels en prijzen van vandaag naast de laagste bekende prijs, om echte kortingen te herkennen.",
 "Payer moins cher, pied de page": "Minder betalen, voettekst",
 "Rayons, pied de page": "Afdelingen, voettekst",
 "Tout le site": "De hele site",
@@ -2567,5 +2565,10 @@
 "Comparez-le au prix maximum officiel avant de commander.": "Vergelijk hem met de officiële maximumprijs voor u bestelt.",
 "TAEG": "JKP",
 "à comparer avant de signer": "te vergelijken voor u tekent",
-"Comparez le coût total d’un prêt avec l’économie du bon mois.": "Vergelijk de totale kosten van een lening met wat de juiste maand u bespaart."
+"Comparez le coût total d’un prêt avec l’économie du bon mois.": "Vergelijk de totale kosten van een lening met wat de juiste maand u bespaart.",
+"du {0} au {1} {2}": "van {0} tot {1} {2}",
+"du {0} {1} au {2} {3}": "van {0} {1} tot {2} {3}",
+"{0} {1} en Belgique : {2}": "{0} {1} in België: {2}",
+"Les {0} {1} en Belgique commencent le {2} {3} et se terminent le {4}. Dates légales, règles et vrais prix du jour, comparés au plus bas connu.": "De {0} {1} in België beginnen op {2} {3} en eindigen op {4}. Wettelijke data, regels en echte prijzen van vandaag, naast de laagste bekende prijs.",
+"src/app/soldes/page.tsx::1er": "1"
 }

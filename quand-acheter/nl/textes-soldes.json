@@ -1,0 +1,17 @@
+{
+"{0} : vraies remises des {1} {2}": "{0}: echte kortingen tijdens de {1} {2}",
+"{0} en Belgique : le prix du jour comparé au plus bas relevé des 30 jours précédents, comme le veut la règle belge des réductions. Soldes du {1} au {2}.": "{0} in België: de prijs van vandaag vergeleken met de laagste prijs van de 30 dagen ervoor, zoals de Belgische regel voor kortingen voorschrijft. Solden van {1} tot {2}.",
+"{0} : vraies remises": "{0}: echte kortingen",
+"{0} En Belgique, une réduction annoncée se calcule sur le prix le plus bas des 30 jours précédents : c’est cette comparaison que nous faisons ici.": "{0} In België wordt een aangekondigde korting berekend op de laagste prijs van de 30 dagen ervoor: die vergelijking maken we hier.",
+"{0} {1} en cours jusqu’au {2}.": "{0} {1} lopen nog tot {2}.",
+"{0} {1} du {2} au {3}.": "{0} {1} van {2} tot {3}.",
+"Sous leur plus bas des 30 jours": "Onder hun laagste prijs van de 30 dagen",
+"{0} sous le plus bas relevé depuis le {1} ({2})": "{0} onder de laagste prijs gezien sinds {1} ({2})",
+"Pas de vraie baisse aujourd’hui": "Vandaag geen echte prijsdaling",
+"Aucun produit de ce rayon n’est aujourd’hui moins cher que son plus bas prix des 30 jours précédents. Voici le prix à viser pour les produits les plus suivis.": "Geen enkel product in deze categorie is vandaag goedkoper dan zijn laagste prijs van de 30 dagen ervoor. Dit is de prijs om op te wachten voor de meest gevolgde producten.",
+"Prix à viser": "Richtprijs",
+"Plus bas des 30 jours": "Laagste van de 30 dagen",
+"depuis le {0}": "sinds {0}",
+"Toutes les dates des soldes": "Alle data van de solden",
+"Les vraies remises par rayon": "De echte kortingen per categorie"
+}

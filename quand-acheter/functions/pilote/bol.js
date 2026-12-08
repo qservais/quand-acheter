@@ -1,7 +1,9 @@
-// Ventes bol, importées depuis le rapport de commandes de l'espace partenaire (fichier .xlsx lu par le navigateur).
-// bol n'offre pas d'API pour ces chiffres : le propriétaire dépose le fichier sur la page pilote (protégée par _middleware.js).
+// Ventes bol, lues par l'API de rapports du programme partenaire (affiliate reports v2, mêmes clés BOL_CLIENT_ID et
+// BOL_CLIENT_SECRET que l'API catalogue) : deux fois par jour par le déclencheur du Worker (worker/index.js), et à l'ouverture
+// de la vue Ventes si la dernière lecture date de plus d'une heure. Le dépôt du rapport .xlsx sur la page pilote reste un secours.
 // Les montants restent dans la base D1 « clics » (privée) ; le relevé du matin n'en publie que le nombre de ventes.
 // POST : ajoute ou met à jour des lignes (par OrderItemId). GET : les 90 derniers jours.
+import { token } from "../api/bol.js";
 const H = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" };
 const json = (status, o) => new Response(JSON.stringify(o), { status, headers: H });
 export const TABLE_BOL = `CREATE TABLE IF NOT EXISTS ventes_bol (item TEXT PRIMARY KEY, commande TEXT NOT NULL, jour TEXT NOT NULL, heure TEXT NOT NULL DEFAULT '',
@@ -22,13 +24,42 @@ function ligne(l) {
     Number.isFinite(q) && q > 0 && q < 1000 ? q : 1, nombre(l.prixHt), nombre(l.prixTtc), nombre(l.taux), nombre(l.commission), texte(l.statut, 40), bit(l.final), bit(l.approuve)];
 }
 
+const TABLE_SYNCHRO = "CREATE TABLE IF NOT EXISTS bol_synchro (id INTEGER PRIMARY KEY CHECK (id = 1), quand TEXT NOT NULL, etat TEXT NOT NULL, lignes INTEGER NOT NULL DEFAULT 0)";
+const INSERER = `INSERT INTO ventes_bol (item, commande, jour, heure, produit, produit_id, categorie, lien, quantite, prix_ht, prix_ttc, taux, commission, statut, final, approuve, importe)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    ON CONFLICT(item) DO UPDATE SET quantite = excluded.quantite, prix_ht = excluded.prix_ht, prix_ttc = excluded.prix_ttc, taux = excluded.taux,
+      commission = excluded.commission, statut = excluded.statut, final = excluded.final, approuve = excluded.approuve, importe = excluded.importe`;
+
+// Lit les commandes des 90 derniers jours chez bol et les range dans ventes_bol. Note l'état dans bol_synchro.
+export async function synchroBol(env) {
+  const db = env.CLICS; if (!db || !env.BOL_CLIENT_ID || !env.BOL_CLIENT_SECRET) return null;
+  await db.prepare(TABLE_BOL).run(); await db.prepare(TABLE_SYNCHRO).run();
+  const maintenant = new Date().toISOString(), j = (n) => new Date(Date.now() - n * 864e5).toISOString().slice(0, 10);
+  let etat = "ok", n = 0;
+  try {
+    const r = await fetch(`https://api.bol.com/marketing/affiliate/reports/v2/order-report?startDate=${j(90)}&endDate=${j(0)}`,
+      { headers: { Authorization: `Bearer ${await token(env)}`, Accept: "application/json", "Accept-Language": "nl" } });
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    const items = (await r.json())?.items ?? [];
+    const lignes = items.map((x) => ligne({ item: x.orderItemId ?? `${x.orderId}-${x.productId}`, commande: x.orderId, jour: x.orderDate, heure: x.orderDateTime,
+      produit: x.productTitle, produitId: x.productId, categorie: x.chunkName, lien: x.subId || x.name, quantite: x.quantity, prixHt: x.priceExclVat,
+      prixTtc: x.priceInclVat, taux: x.commissionPercentage, commission: x.commission, statut: x.status, final: x.statusFinal, approuve: x.approvedForPayment })).filter(Boolean);
+    for (let i = 0; i < lignes.length; i += 50) await db.batch(lignes.slice(i, i + 50).map((l) => db.prepare(INSERER).bind(...l, maintenant)));
+    n = lignes.length;
+  } catch (e) { etat = String(e?.message ?? e).slice(0, 120); }
+  await db.prepare("INSERT INTO bol_synchro (id, quand, etat, lignes) VALUES (1, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET quand = excluded.quand, etat = excluded.etat, lignes = excluded.lignes").bind(maintenant, etat, n).run();
+  return { etat, lignes: n };
+}
+
 export async function onRequestGet({ env }) {
   const db = env.CLICS;
-  await db.prepare(TABLE_BOL).run();
+  await db.prepare(TABLE_BOL).run(); await db.prepare(TABLE_SYNCHRO).run();
+  let synchro = await db.prepare("SELECT quand, etat, lignes FROM bol_synchro WHERE id = 1").first();
+  if (!synchro || Date.now() - Date.parse(synchro.quand) > 36e5) { await synchroBol(env); synchro = await db.prepare("SELECT quand, etat, lignes FROM bol_synchro WHERE id = 1").first(); }
   const depuis = new Date(Date.now() - 90 * 864e5).toISOString().slice(0, 10);
   const { results } = await db.prepare("SELECT * FROM ventes_bol WHERE jour >= ? ORDER BY heure DESC, jour DESC LIMIT 500").bind(depuis).all();
   const dernier = await db.prepare("SELECT MAX(importe) AS d FROM ventes_bol").first("d");
-  return json(200, { ventes: results, dernierImport: dernier });
+  return json(200, { ventes: results, dernierImport: dernier, synchro });
 }
 
 export async function onRequestPost({ request, env }) {
@@ -44,10 +75,7 @@ export async function onRequestPost({ request, env }) {
   await db.prepare(TABLE_BOL).run();
   const avant = await db.prepare("SELECT COUNT(*) AS n FROM ventes_bol").first("n");
   const maintenant = new Date().toISOString();
-  const st = db.prepare(`INSERT INTO ventes_bol (item, commande, jour, heure, produit, produit_id, categorie, lien, quantite, prix_ht, prix_ttc, taux, commission, statut, final, approuve, importe)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-    ON CONFLICT(item) DO UPDATE SET quantite = excluded.quantite, prix_ht = excluded.prix_ht, prix_ttc = excluded.prix_ttc, taux = excluded.taux,
-      commission = excluded.commission, statut = excluded.statut, final = excluded.final, approuve = excluded.approuve, importe = excluded.importe`);
+  const st = db.prepare(INSERER);
   await db.batch(lignes.map((l) => st.bind(...l, maintenant)));
   const apres = await db.prepare("SELECT COUNT(*) AS n FROM ventes_bol").first("n");
   return json(200, { lues: lignes.length, nouvelles: apres - avant, ignorees: b.lignes.length - lignes.length });

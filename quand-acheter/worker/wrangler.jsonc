@@ -14,6 +14,8 @@
   "preview_urls": false,
   "keep_vars": true,
   "observability": { "enabled": true },
+  // Ventes bol (functions/pilote/bol.js) : 6 h 10 et 14 h 10 UTC.
+  "triggers": { "crons": ["10 6 * * *", "10 14 * * *"] },
   "assets": { "directory": "../out", "binding": "ASSETS", "html_handling": "auto-trailing-slash", "not_found_handling": "404-page", "run_worker_first": ["/pilote", "/pilote/*", "/api/*"] },
   "kv_namespaces": [{ "binding": "DEMANDES", "id": "4cfe2622418c41d0913dacfff2df1411" }],
   "d1_databases": [{ "binding": "CLICS", "database_name": "clics", "database_id": "0370363f-79f1-4157-b4c7-3db010b64a5c" }],
@@ -22,6 +24,7 @@
       "name": "wanneerkopen",
       "routes": [{ "pattern": "wanneerkopen.com/*", "zone_name": "wanneerkopen.com" }],
       "vars": { "LANGUE": "nl" },
+      "triggers": { "crons": [] },
       "kv_namespaces": [{ "binding": "DEMANDES", "id": "4cfe2622418c41d0913dacfff2df1411" }],
       "d1_databases": [{ "binding": "CLICS", "database_name": "clics", "database_id": "0370363f-79f1-4157-b4c7-3db010b64a5c" }]
     }

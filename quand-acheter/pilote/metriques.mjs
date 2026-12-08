@@ -90,13 +90,14 @@ async function awin() {
   return { publics: { ...publics, ventes7j: ventes }, revenus };
 }
 
-// Ventes bol des 7 derniers jours, importées par le propriétaire sur la page pilote (rapport de l'espace partenaire).
+// Ventes bol des 7 derniers jours, lues chez bol par le Worker (API de rapports, functions/pilote/bol.js).
 // Public : le nombre de ventes par statut seulement ; les montants restent dans la base privée.
 async function ventesBol() {
   const debut = new Date(Date.parse(jour) - 6 * 864e5).toISOString().slice(0, 10);
   const l = await sql("SELECT statut, SUM(quantite) AS n FROM ventes_bol WHERE jour BETWEEN ? AND ? GROUP BY 1", [debut, jour]);
   const dernier = (await sql("SELECT MAX(importe) AS d FROM ventes_bol"))[0]?.d ?? null;
-  return { periode: [debut, jour], total: l.reduce((t, x) => t + x.n, 0), parStatut: Object.fromEntries(l.map((x) => [x.statut || "?", x.n])), dernierImport: dernier };
+  const synchro = (await sql("SELECT quand, etat, lignes FROM bol_synchro WHERE id = 1").catch(() => []))[0] ?? null;
+  return { periode: [debut, jour], total: l.reduce((t, x) => t + x.n, 0), parStatut: Object.fromEntries(l.map((x) => [x.statut || "?", x.n])), dernierImport: dernier, synchro };
 }
 
 // Couverture : fiches à jour par marchand, et combien ont aussi un prix récent chez un marchand qui paie (bol…).

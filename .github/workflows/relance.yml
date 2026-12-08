@@ -23,6 +23,15 @@ jobs:
         if: always()
         continue-on-error: true
         run: gh workflow run pilote-decisions.yml -R "$R" --ref main
+      - name: Métriques du pilote si leur horaire a sauté
+        if: always()
+        continue-on-error: true
+        run: |
+          H=$((10#$(date -u +%H))); HIER=$(date -u -d yesterday +%F)
+          if [ "$H" -ge 5 ] && ! gh api "repos/$R/contents/quand-acheter/pilote/metriques/$HIER.json" --silent 2>/dev/null; then
+            EN=$(gh run list -R "$R" -w pilote-metriques.yml -L 5 --json status --jq '[.[]|select(.status!="completed")]|length' || echo 1)
+            if [ "$EN" = "0" ]; then gh workflow run pilote-metriques.yml -R "$R" --ref main; else echo "Métriques en cours."; fi
+          else echo "Métriques d'hier présentes (ou trop tôt)."; fi
       - name: Lancer le relevé s'il manque
         if: always()
         run: |

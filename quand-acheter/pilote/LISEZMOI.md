@@ -14,7 +14,7 @@ Un agent Claude tourne chaque jour vers 9 h 30 (heure belge) dans le cloud. Il l
 
 Pour l'arrêter : désactiver la tâche sur https://claude.ai/code/routines.
 Pour lui parler : commenter le ticket « Journal du pilote », ou répondre dans un ticket `à décider`.
-Pour valider d'un clic : **https://quandacheter.com/pilote** (mot de passe : secret Cloudflare Pages `PILOTE_MOT_DE_PASSE`, choisi par le propriétaire). Tableau de bord : aperçu, propositions, questions et alertes à valider, chiffres (clics en direct, visites), ventes (rapport bol à déposer, Awin) et journal ; les choix sont transmis à GitHub dans l'heure par `pilote-decisions.yml` et gardés dans `decisions.json`. Le dépôt est public : ce que vous écrivez là devient public aussi. Après 30 mots de passe faux dans la journée, la page se ferme jusqu'au lendemain.
+Pour valider d'un clic : **https://quandacheter.com/pilote** (mot de passe : secret Cloudflare Pages `PILOTE_MOT_DE_PASSE`, choisi par le propriétaire). Tableau de bord : aperçu, propositions, questions et alertes à valider, chiffres (clics en direct, visites), ventes (bol lu automatiquement par l'API de rapports, Awin, Daisycon) et journal ; les choix sont transmis à GitHub dans l'heure par `pilote-decisions.yml` et gardés dans `decisions.json`. Le dépôt est public : ce que vous écrivez là devient public aussi. Après 30 mots de passe faux dans la journée, la page se ferme jusqu'au lendemain.
 
 ## Les clés (créées par le propriétaire le 7 décembre 2026)
 
@@ -33,5 +33,5 @@ Le pilote ne crée et ne touche aucune clé. Rangez-les vous-même dans GitHub :
 ### Pas de clé possible (pour l'instant)
 
 - **Amazon Partenaires** : Amazon n'offre pas d'API pour les gains. Si vous voulez que le pilote les suive, collez une capture de *Rapports* dans le ticket Journal le lundi.
-- **bol** : je n'ai pas trouvé d'API publique pour les commissions du programme partenaire. Si votre espace partenaire propose une clé « rapportage », dites-le dans le ticket Journal ; sinon, même solution qu'Amazon.
+- **bol** : commandes et commissions lues par l'API de rapports du programme partenaire (`affiliate/reports/v2/order-report`), avec les clés `BOL_CLIENT_ID` et `BOL_CLIENT_SECRET` déjà utilisées pour le catalogue. Le Worker les lit à 6 h 10 et 14 h 10 UTC (`functions/pilote/bol.js`) ; l'état de la dernière lecture est dans les métriques (`bol.synchro`). Le dépôt du rapport .xlsx reste un secours.
 - **Google Search Console** (plus tard, utile pour le référencement) : demande un compte de service Google. Le pilote ouvrira un ticket `à décider` le moment venu.

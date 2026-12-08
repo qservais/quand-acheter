@@ -11,7 +11,7 @@ const lien = (u) => `https://partner.bol.com/click/click?p=2&t=url&s=${SITE}&f=T
 // Les fiches sont rangées en 64 paquets (même calcul dans src/app/api/fiches).
 export const paquet = (s) => { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h % 64; };
 let jeton = null, prises = null;
-async function token(env) {
+export async function token(env) {
   if (jeton && jeton.fin > Date.now()) return jeton.t;
   // Un seul appel à la fois : bol bannit les demandes de jeton répétées.
   prises ??= (async () => {

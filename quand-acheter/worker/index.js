@@ -7,6 +7,8 @@ import * as demande from "../functions/api/demande.js";
 import * as newsletter from "../functions/api/newsletter.js";
 import * as rappel from "../functions/api/rappel.js";
 import * as usage from "../functions/api/usage.js";
+import * as push from "../functions/api/push.js";
+import { envoiPush } from "../functions/push/envoi.js";
 import * as garde from "../functions/pilote/_middleware.js";
 import * as pilote from "../functions/pilote/index.js";
 import * as stats from "../functions/pilote/stats.js";
@@ -16,7 +18,7 @@ import * as usagePilote from "../functions/pilote/usage.js";
 import * as daisycon from "../functions/pilote/daisycon.js";
 import * as message from "../functions/pilote/message.js";
 
-const ROUTES = { "/api/clic": clic, "/api/bol": bol, "/api/demande": demande, "/api/newsletter": newsletter, "/api/rappel": rappel, "/api/usage": usage, "/pilote": pilote, "/pilote/stats": stats, "/pilote/decision": decision, "/pilote/bol": ventesBol, "/pilote/usage": usagePilote, "/pilote/daisycon": daisycon, "/pilote/message": message };
+const ROUTES = { "/api/clic": clic, "/api/bol": bol, "/api/demande": demande, "/api/newsletter": newsletter, "/api/rappel": rappel, "/api/usage": usage, "/api/push": push, "/pilote": pilote, "/pilote/stats": stats, "/pilote/decision": decision, "/pilote/bol": ventesBol, "/pilote/usage": usagePilote, "/pilote/daisycon": daisycon, "/pilote/message": message };
 // Comme Pages Functions : onRequestGet, onRequestPost… sinon onRequest ; HEAD se sert du GET.
 const gestion = (m, mod) => mod[`onRequest${m[0]}${m.slice(1).toLowerCase()}`] ?? (m === "HEAD" ? mod.onRequestGet : undefined) ?? mod.onRequest;
 
@@ -29,8 +31,10 @@ export default {
       next: async () => (h ? h(contexte) : new Response("Méthode non permise.", { status: 405, headers: { Allow: "GET, POST" } })) };
     return chemin.startsWith("/pilote") ? garde.onRequest(contexte) : contexte.next();
   },
-  // Déclencheur (wrangler.jsonc, « triggers ») : ventes bol lues par l'API de rapports, sur quandacheter.com seulement.
+  // Déclencheurs (wrangler.jsonc, « triggers »), sur quandacheter.com seulement : à 7 h 30 UTC, notifications de baisse
+  // pour les deux sites (functions/push/envoi.js) ; aux autres heures, ventes bol lues par l'API de rapports.
   async scheduled(event, env, ctx) {
-    if (env.LANGUE !== "nl") ctx.waitUntil(ventesBol.synchroBol(env));
+    if (env.LANGUE === "nl") return;
+    ctx.waitUntil(event.cron === "30 7 * * *" ? envoiPush(env) : ventesBol.synchroBol(env));
   },
 };

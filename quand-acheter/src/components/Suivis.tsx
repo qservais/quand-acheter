@@ -7,10 +7,13 @@ import { ecouterInstallation } from "@/lib/installer";
 import { synchroniserSiActif } from "@/lib/notifications";
 // « (2) » devant le titre de l'onglet et pastille sur l'icône de l'application installée, comme une messagerie.
 // Les deux pastilles de l'en-tête (ordinateur, téléphone) appellent ceci : le résultat est le même.
-let badge = false;
+let badge = false, compte = 0, veille: MutationObserver | null = null;
+const prefixer = () => { const t = document.title.replace(/^\(\d+\+?\) /, ""), x = compte > 0 ? `(${compte > 99 ? "99+" : compte}) ${t}` : t; if (document.title !== x) document.title = x; };
 function signaler(n: number) {
-  const t = document.title.replace(/^\(\d+\+?\) /, ""), x = n > 0 ? `(${n > 99 ? "99+" : n}) ${t}` : t;
-  if (document.title !== x) document.title = x;
+  compte = n; prefixer();
+  // React (métadonnées de la page) peut réécrire le titre après nous : on remet le « (N) » quand il change.
+  if (n > 0 && !veille) { veille = new MutationObserver(prefixer); veille.observe(document.head, { subtree: true, childList: true, characterData: true }); }
+  else if (!n && veille) { veille.disconnect(); veille = null; }
   const nav = navigator as Navigator & { setAppBadge?: (n: number) => Promise<void>; clearAppBadge?: () => Promise<void> };
   if (n > 0 && nav.setAppBadge) { badge = true; nav.setAppBadge(n).catch(() => {}); }
   else if (nav.clearAppBadge) { badge = false; nav.clearAppBadge().catch(() => {}); }

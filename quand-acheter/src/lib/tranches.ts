@@ -32,9 +32,9 @@ const REPERES: Record<string, [number, number, string][]> = {
   tablettes: [[0, 300, "Sous 300 €, des tablettes pour la vidéo et la lecture, dont l’iPad d’entrée de gamme en promotion."], [300, 700, "Entre 300 et 700 €, les iPad Air, les Galaxy Tab S d’entrée et les tablettes compatibles stylet."], [700, MAX, "Au-delà de 700 €, les iPad Pro et les grandes Galaxy Tab S, capables de remplacer un ordinateur."]],
 };
 export type Tranche = { slug: string; path: string; cat: string; c: Category; a: number; b: number; items: Item[]; ok: boolean; title: string; h1: string; short: string; q: string };
-// Accord du titre : « Meilleure machine à café », « Meilleur airfryer », « Meilleurs écouteurs ».
-export const accord = (c: Category) => { const f = c.one.startsWith("une "), pl = c.one.startsWith("des "), nom = c.one.replace(/^(une|un|des|een|de|het) /, "").replace(/ ou un | of een /, " ou ");
-  return { nom, meilleur: f ? "Meilleure" : pl ? "Meilleurs" : "Meilleur", quel: f ? "Quelle est la meilleure" : pl ? "Quels sont les meilleurs" : "Quel est le meilleur" }; };
+// Accord du titre : « Meilleure machine à café », « Meilleur airfryer », « Meilleurs écouteurs », « Meilleures croquettes » ; « pas cher », « pas chère »…
+export const accord = (c: Category) => { const pl = c.one.startsWith("des "), f = c.one.startsWith("une ") || c.one.startsWith("de la ") || pl && /^des (croquettes|cartouches|cartes|poêles)\b/.test(c.one), nom = c.one.replace(/^(une|un|des|de la|een|de|het) /, "").replace(/ ou une? | of een /, " ou ");
+  return { nom, meilleur: f ? pl ? "Meilleures" : "Meilleure" : pl ? "Meilleurs" : "Meilleur", quel: f ? pl ? "Quelles sont les meilleures" : "Quelle est la meilleure" : pl ? "Quels sont les meilleurs" : "Quel est le meilleur", pas: f ? pl ? "pas chères" : "pas chère" : pl ? "pas chers" : "pas cher" }; };
 export const euros = (n: number) => n.toLocaleString("fr-BE");
 let cache: Tranche[] | null = null;
 export const tranches = (): Tranche[] => cache ??= (() => {
@@ -47,7 +47,8 @@ export const tranches = (): Tranche[] => cache ??= (() => {
 })();
 export const tranche = (slug: string) => tranches().find((t) => t.slug === slug);
 export const duRayon = (cat: string) => tranches().filter((t) => t.cat === cat && t.ok);
-export const reperes = (t: Tranche) => (REPERES[t.cat] ?? []).filter(([de, a]) => de < t.b && a > t.a).map(([, , x]) => x);
+export const reperesEntre = (cat: string, de: number, a: number) => (REPERES[cat] ?? []).filter(([x, y]) => x < a && y > de).map(([, , t]) => t);
+export const reperes = (t: Tranche) => reperesEntre(t.cat, t.a, t.b);
 // Trois choix distincts : la meilleure affaire du jour, le plus complet du budget (le plus cher, s'il n'est pas à un prix haut), le moins cher.
 export function choix(t: Tranche) {
   const l = t.items.filter(buyable), pris = new Set<string>(), prendre = (p?: Item) => { if (p && !pris.has(p.id)) { pris.add(p.id); return p; } };

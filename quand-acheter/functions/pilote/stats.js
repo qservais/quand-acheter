@@ -4,17 +4,41 @@
 // - visites, sources et ventes Awin jour par jour, lues dans les métriques du matin (quand-acheter/pilote/metriques/<jour>.json).
 import { TABLE_BOL } from "./bol.js";
 const H = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" };
-// Marchands qui nous rémunèrent (même liste que pilote/metriques.mjs).
-const PAYANTS = [/coolblue/i, /\bbol\b/i, /amazon/i];
+// Annonceurs : réseau d'affiliation et statut. Pour Awin, le statut vient du relevé du matin (rejoints / en attente) ;
+// les autres sont tenus ici à la main. « accepte » = le lien rapporte une commission.
+const ANNONCEURS = [
+  { re: /coolblue/i, nom: "Coolblue", reseau: "Awin", awin: /coolblue/i },
+  { re: /\bbol\b/i, nom: "bol", reseau: "Partenaires bol", statut: "accepte" },
+  { re: /amazon/i, nom: "Amazon", reseau: "Amazon Partenaires", statut: "accepte" },
+  { re: /dreamland/i, nom: "DreamLand", reseau: "Awin", awin: /dreamland/i },
+  { re: /vanden ?borre/i, nom: "Vanden Borre", reseau: "Awin", statut: "refuse" },
+  { re: /zooplus/i, nom: "Zooplus", reseau: "Awin", awin: /zooplus be/i },
+  { re: /maxi ?zoo/i, nom: "Maxi Zoo", reseau: "Awin", awin: /maxi ?zoo/i },
+  { re: /electro ?d[ée]p[oô]t/i, nom: "Electro Dépôt", reseau: "Awin", awin: /electro ?d[ée]p[oô]t/i },
+  { re: /alternate/i, nom: "Alternate", reseau: "Daisycon", statut: "attente" },
+  { re: /kr[eë]fel/i, nom: "Krëfel", reseau: "Sovrn Commerce", statut: "a-faire" },
+  { re: /mediamarkt/i, nom: "MediaMarkt", reseau: "–", statut: "aucun" },
+  { re: /gomibo/i, nom: "Gomibo", reseau: "–", statut: "aucun" },
+  { re: /steam/i, nom: "Steam", reseau: "–", statut: "aucun" },
+  { re: /ikea/i, nom: "IKEA", reseau: "–", statut: "aucun" },
+  { re: /bricolage/i, nom: "Mr Bricolage", reseau: "–", statut: "aucun" },
+];
+let awinEtat = { rejoints: [], enAttente: [] };
+const annonceur = (m) => ANNONCEURS.find((a) => a.re.test(m));
+const statut = (a) => !a ? "aucun" : a.statut ?? (awinEtat.rejoints.some((x) => a.awin.test(x.nom)) ? "accepte" : awinEtat.enAttente.some((x) => a.awin.test(x.nom)) ? "attente" : "inconnu");
 const RAW = "https://raw.githubusercontent.com/qservais/quand-acheter/main/quand-acheter/pilote/metriques/";
 const jourMoins = (n) => new Date(Date.now() - n * 864e5).toISOString().slice(0, 10);
-const paye = (m) => PAYANTS.some((re) => re.test(m));
+const paye = (m) => statut(annonceur(m)) === "accepte";
 
 async function metriques(jours) {
   const l = await Promise.all(jours.map(async (j) => {
     try { const r = await fetch(RAW + j + ".json", { cf: { cacheTtl: 900, cacheEverything: true } }); return r.ok ? await r.json() : null; } catch { return null; }
   }));
   return l.filter(Boolean);
+}
+
+async function lireCumul() {
+  try { const r = await fetch(RAW + "cumul.json", { cf: { cacheTtl: 900, cacheEverything: true } }); return r.ok ? await r.json() : null; } catch { return null; }
 }
 
 // Statuts du rapport bol : « Open » tant que la commande peut encore être annulée ou retournée.
@@ -38,11 +62,15 @@ async function ventesBol(db, d7, d30) {
 
 export async function onRequestGet({ env }) {
   const db = env.CLICS, auj = jourMoins(0), d7 = jourMoins(6), d30 = jourMoins(29);
-  const [marchands, parJour, pages, sites] = await Promise.all([
+  const [m0, cumul] = await Promise.all([metriques([jourMoins(1)]), lireCumul()]);
+  awinEtat = { rejoints: m0[0]?.awin?.rejoints ?? [], enAttente: m0[0]?.awin?.enAttente ?? [] };
+  const [marchands, parJour, pages, sites, tout, mois] = await Promise.all([
     db.prepare("SELECT marchand, SUM(jour = ?) AS auj, SUM(jour >= ?) AS j7, COUNT(*) AS j30 FROM clics WHERE jour >= ? GROUP BY 1 ORDER BY j30 DESC").bind(auj, d7, d30).all(),
     db.prepare("SELECT jour, marchand, COUNT(*) AS n FROM clics WHERE jour >= ? GROUP BY 1, 2").bind(jourMoins(13)).all(),
     db.prepare("SELECT site, page, COUNT(*) AS n FROM clics WHERE jour >= ? GROUP BY 1, 2 ORDER BY n DESC LIMIT 10").bind(d7).all(),
     db.prepare("SELECT site, SUM(jour >= ?) AS j7, COUNT(*) AS j30 FROM clics WHERE jour >= ? GROUP BY 1").bind(d7, d30).all(),
+    db.prepare("SELECT marchand, COUNT(*) AS n, MIN(jour) AS premier, SUM(site LIKE 'wanneer%') AS nl FROM clics GROUP BY 1 ORDER BY n DESC").all(),
+    db.prepare("SELECT substr(jour, 1, 7) AS mois, marchand, COUNT(*) AS n FROM clics GROUP BY 1, 2").all(),
   ]);
   const bol = await ventesBol(db, d7, d30);
   const jours = {};
@@ -57,6 +85,16 @@ export async function onRequestGet({ env }) {
       return { jour: j, clics: jours[j]?.clics ?? 0, payes: jours[j]?.payes ?? 0, ventesBol: bol.parJour[j] ?? 0, visites: x?.visites?.total ?? null, belgique: x?.visites?.belgique ?? null }; }),
     hier: m[0] ? { jour: m[0].jour, sources: m[0].visites?.sourcesBE ?? [], pages: m[0].visites?.pagesBE ?? [], appareils: m[0].visites?.appareilsBE ?? {}, parSite: m[0].visites?.parSite ?? {} } : null,
     bol: { j7: bol.j7, j30: bol.j30, dernierImport: bol.dernierImport },
+    // Depuis le début : clics par annonceur (statut, réseau), mois par mois, et visites cumulées (pilote/metriques/cumul.json).
+    macro: {
+      debut: tout.results.reduce((d, x) => !d || x.premier < d ? x.premier : d, null),
+      annonceurs: tout.results.map((x) => { const a = annonceur(x.marchand); return { marchand: x.marchand, nom: a?.nom ?? x.marchand, reseau: a?.reseau ?? "–", statut: statut(a), n: x.n, nl: x.nl ?? 0, premier: x.premier }; }),
+      mois: Object.values(mois.results.reduce((o, x) => { const k = (o[x.mois] ??= { mois: x.mois, clics: 0, payes: 0 }); k.clics += x.n; if (paye(x.marchand)) k.payes += x.n; return o; },
+        Object.fromEntries(Object.keys(cumul?.mois ?? {}).map((k) => [k, { mois: k, clics: 0, payes: 0 }])))).sort((a, b) => a.mois.localeCompare(b.mois))
+        .map((k) => ({ ...k, visites: cumul?.mois?.[k.mois]?.visites ?? null, belgique: cumul?.mois?.[k.mois]?.belgique ?? null })),
+      visites: cumul ? { debut: cumul.debut, fin: cumul.fin, total: cumul.total.visites, belgique: cumul.total.belgique, sources: cumul.sourcesBE ?? [] } : null,
+      enAttente: awinEtat.enAttente.map((x) => x.nom),
+    },
     awin: m[0]?.awin ? { ventes7j: m[0].awin.ventes7j ?? null, rejoints: m[0].awin.rejoints ?? [], enAttente: (m[0].awin.enAttente ?? []).length } : null,
   }), { headers: H });
 }

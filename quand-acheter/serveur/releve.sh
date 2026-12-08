@@ -13,6 +13,8 @@ cd "$S"
 git fetch -q --depth 1 origin main && git reset -q --hard origin/main && git clean -qfd -- quand-acheter/data
 cd quand-acheter
 if [ "${1:-}" = "indexnow" ]; then node scripts/indexnow.mjs; exit 0; fi
+# Un seul relevé par 12 heures (quota d'appels bol de l'historique) ; FORCER=1 pour un essai à la main.
+if [ -z "${FORCER:-}" ] && [ -f "$HOME/releve.dernier" ] && [ $(( $(date +%s) - $(cat "$HOME/releve.dernier") )) -lt 43200 ]; then echo "[releve] déjà fait il y a moins de 12 heures"; exit 0; fi
 DEBUT=$(date -u +%FT%TZ) E=""
 lancer() { # nom, minutes au plus, commande
   local nom=$1 min=$2 t=$SECONDS; shift 2
@@ -32,5 +34,5 @@ cd "$B" && git init -q -b donnees-releve
 # Branche sans le vercel.json de main : sans ce fichier, l'ancien projet Vercel relié au dépôt tenterait de la construire (et échouerait).
 echo '{ "git": { "deploymentEnabled": false } }' > vercel.json
 git add -A && git -c user.name="serveur-bol" -c user.email="serveur-bol@users.noreply.github.com" commit -qm "[CF-Pages-Skip] Relevé du serveur $(date -u +%FT%H:%MZ)"
-git push -q -f "$DEPOT" donnees-releve:donnees-releve
+git push -q -f "$DEPOT" donnees-releve:donnees-releve && date +%s > "$HOME/releve.dernier"
 echo "[releve] déposé $(date -u +%FT%H:%MZ) : $(find data -type f | wc -l) fichiers, ${E%,}"

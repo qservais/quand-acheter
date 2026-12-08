@@ -51,7 +51,8 @@ jobs:
           git config user.name "quandacheter-bot"
           git config user.email "actions@users.noreply.github.com"
           git add data
-          if git diff --cached --quiet; then echo "Aucun prix changé."; exit 0; fi
+          # meta.json seul (heure du flux lu) : rien de neuf à publier.
+          if git diff --cached --quiet -- . ':!data/meta.json'; then echo "Aucun prix changé."; exit 0; fi
           git commit -qm "[CF-Pages-Skip] Prix des flux bol et Awin $(date -u +%FT%H:%MZ)"
           for i in 1 2 3 4; do git pull -q --rebase --autostash && git push -q && break; sleep 15; done
           # Publication tout de suite, sauf si une autre attend déjà son tour (elle prendra ces prix) ; publier.yml n'en fait qu'une à la fois.

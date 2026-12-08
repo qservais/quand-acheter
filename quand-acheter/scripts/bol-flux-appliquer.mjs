@@ -17,6 +17,8 @@ import { MERCHANTS } from "../config/merchants.mjs";
 const DOSSIER = process.argv[2];
 if (!DOSSIER) { console.error("usage : node scripts/bol-flux-appliquer.mjs <copie de la branche donnees-bol>"); process.exit(1); }
 // Un point par jour : le dernier prix lu remplace celui du même jour.
+// Prix du jour déjà noté : remplacé seulement s'il a changé (prix ou stock) et que le flux a été lu après lui (flux relu toutes les deux heures).
+const aJour = (r, prix, stock, genere) => { const h = r.history.at(-1); return h?.d === today && ((h.p === prix && h.s === stock) || (r.seenAt ? Date.parse(r.seenAt) : 0) >= Date.parse(genere)); };
 const point = (h, prix, n) => h.at(-1)?.[1] === prix ? h : [...h.filter(([d]) => d !== today), [today, prix]].slice(-n);
 // Lien belge en français : le flux donne la page néerlandaise.
 const be = (u) => u && /^https:\/\/www\.bol\.com\//.test(u) ? u.replace(/^https:\/\/www\.bol\.com\/(nl|be)\/(nl|fr)\//, "https://www.bol.com/be/fr/") : null;
@@ -29,7 +31,7 @@ if (age < 26) {
     const x = flux.p[r.gtin]; if (!x) continue;
     const [prix, vendeur, url] = x;
     if (r.merchant === "bol") {
-      if (r.history.at(-1)?.d === today) continue;
+      if (aJour(r, prix, 1, flux.genere)) continue;
       if (noter(r, { price: prix, inStock: true })) fiches++;
       await fs.writeFile(path.join(DIR, `${r.id}.json`), JSON.stringify(r)); continue;
     }
@@ -52,7 +54,7 @@ if (ageA < 26 && awin.v >= 2) {
     for (const [mid, [prix, stock, url]] of Object.entries(awin.p[r.gtin] ?? {})) {
       const m = PAR_MID[mid]; if (!m) continue;
       if (r.merchant === m) {
-        if (r.history.at(-1)?.d === today) continue; // déjà relevé aujourd'hui sur sa page
+        if (aJour(r, prix, stock ? 1 : 0, awin.genere)) continue;
         if (noter(r, { price: prix, inStock: !!stock })) fiches++;
         await fs.writeFile(path.join(DIR, `${r.id}.json`), JSON.stringify(r)); continue;
       }
@@ -85,7 +87,7 @@ if (ageC < 26) {
       if (rec) {
         relies++; let ecrire = false;
         if (!rec.gtin && ean && !pris.has(ean)) { rec.gtin = ean; pris.add(ean); codes++; ecrire = true; }
-        if (rec.history.at(-1)?.d !== today) { if (noter(rec, { price: p, inStock: !!stock })) prix++; ecrire = true; }
+        if (!aJour(rec, p, stock ? 1 : 0, cat.genere)) { if (noter(rec, { price: p, inStock: !!stock })) prix++; ecrire = true; }
         if (ecrire) await fs.writeFile(path.join(DIR, `${id}.json`), JSON.stringify(rec));
         continue;
       }
@@ -111,5 +113,9 @@ if (ageC < 26) {
   if (total) await fs.writeFile(NLF, JSON.stringify({ rayons: nl.rayons ?? {}, p: Object.fromEntries(Object.entries(nl.p ?? {}).sort(([a], [b]) => a.localeCompare(b))) }, null, 0).replace(/(\],|\{)"(?=[a-z]+-)/g, '$1\n"') + "\n");
   console.log(`[catalogue] relevé de ${cat.genere} : ${relies} fiches reliées par leur lien, ${prix} prix, ${codes} codes-barres ajoutés, ${total} nouvelles fiches${total ? ` (${Object.entries(crees).map(([k, v]) => `${k} ${v}`).join(", ")})` : ""}`);
 } else console.log(cat ? `[catalogue] relevé trop ancien (${cat.genere}), ignoré` : "[catalogue] pas encore de catalogue du serveur");
+// Heure de lecture des flux appliqués (mesure de l'âge des prix en ligne ; un changement de meta.json seul ne republie pas).
+const MF = path.join(DATA, "meta.json"), meta = await json(MF, {});
+meta.flux = { ...meta.flux, ...(age < 26 ? { bol: flux.genere } : {}), ...(ageA < 26 && awin.v >= 2 ? { awin: awin.genere } : {}) };
+await fs.writeFile(MF, JSON.stringify(meta, null, 1));
 await fs.writeFile(path.join(DOSSIER, "eans.txt"), [...new Set(P.map((r) => r.gtin))].sort().join("\n") + "\n");
 for (const f of ["bol-flux.mjs", "awin-flux.mjs"]) await fs.copyFile(path.join(path.dirname(new URL(import.meta.url).pathname), f), path.join(DOSSIER, f));

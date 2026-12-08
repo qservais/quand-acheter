@@ -1,6 +1,7 @@
 // Cloudflare Workers : quandacheter.com (par défaut) et wanneerkopen.com (--env nl, depuis .nl/worker/).
 // Déployé par .github/workflows/publier.yml (secret CLOUDFLARE_DEPLOY_TOKEN). Les secrets (BOL_CLIENT_ID, BOL_CLIENT_SECRET,
-// BREVO_API_KEY, PILOTE_MOT_DE_PASSE, DAISYCON_CLIENT_ID, DAISYCON_CLIENT_SECRET) viennent de GitHub par le workflow « Secrets des Workers » et ne sont jamais écrits ici.
+// BREVO_API_KEY, PILOTE_MOT_DE_PASSE, DAISYCON_CLIENT_ID, DAISYCON_CLIENT_SECRET,
+// VAPID_PUBLIC, VAPID_PRIVATE : clés des notifications, créées par scripts/vapid.mjs) viennent de GitHub par le workflow « Secrets des Workers » et ne sont jamais écrits ici.
 // run_worker_first : sans lui, Cloudflare sert la page 404 aux navigations (Sec-Fetch-Mode: navigate) vers /pilote et /api
 // au lieu d'appeler le script, puisqu'aucun fichier n'y correspond.
 // Les domaines passent par des routes (les DNS restent tels quels) ; www → domaine nu est une règle de redirection de la zone.
@@ -14,8 +15,9 @@
   "preview_urls": false,
   "keep_vars": true,
   "observability": { "enabled": true },
-  // Ventes bol (functions/pilote/bol.js) : 6 h 10 et 14 h 10 UTC.
-  "triggers": { "crons": ["10 6 * * *", "10 14 * * *"] },
+  // Ventes bol (functions/pilote/bol.js) : 6 h 10 et 14 h 10 UTC. Notifications de baisse (functions/push/envoi.js), pour les deux sites :
+  // 7 h 30 UTC (8 h 30 en Belgique l'hiver, 9 h 30 l'été). index.js choisit d'après event.cron : changer l'heure aux deux endroits.
+  "triggers": { "crons": ["10 6 * * *", "10 14 * * *", "30 7 * * *"] },
   "assets": { "directory": "../out", "binding": "ASSETS", "html_handling": "auto-trailing-slash", "not_found_handling": "404-page", "run_worker_first": ["/pilote", "/pilote/*", "/api/*"] },
   "kv_namespaces": [{ "binding": "DEMANDES", "id": "4cfe2622418c41d0913dacfff2df1411" }],
   "d1_databases": [{ "binding": "CLICS", "database_name": "clics", "database_id": "0370363f-79f1-4157-b4c7-3db010b64a5c" }],

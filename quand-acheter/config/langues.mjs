@@ -29,10 +29,10 @@ const inv = (o) => Object.fromEntries(Object.entries(o).map(([a, b]) => [b, a]))
 const SEULES = new Set(["produits", "newsletter", "baisses", "barometre", "quand-acheter", "moins-cher", "soldes", "idees-cadeaux", "comparer", "marque", "guides", "calendrier", "ajouter", "confidentialite", "mentions-legales", "cyber-monday", "contact", "a-propos", "robot", "meilleur"]);
 // « machines-a-cafe-entre-100-et-300-euros » <-> « koffiemachines-tussen-100-en-300-euro ».
 const tranche = (b, versNl, T) => { const m = b.match(versNl ? /^(.+)-entre-(\d+)-et-(\d+)-euros$/ : /^(.+)-tussen-(\d+)-en-(\d+)-euro$/), r = m && T.r[m[1]]; return r ? (versNl ? `${r}-tussen-${m[2]}-en-${m[3]}-euro` : `${r}-entre-${m[2]}-et-${m[3]}-euros`) : null; };
-// Même page dans l'autre langue, ou null si elle n'existe pas. rayonOk(slug français), fiche(slug) -> slug de l'autre langue ou null.
-export function autrePage(chemin, versNl, { rayonOk, fiche }) {
+// Même page dans l'autre langue, ou null si elle n'existe pas. rayonOk(slug français), fiche(slug) -> slug de l'autre langue ou null, soldesOk(slug de ce site) : l'autre site a aussi la page soldes de ce rayon.
+export function autrePage(chemin, versNl, { rayonOk, fiche, soldesOk }) {
   if (chemin === "/") return "/"; const [a, b, c] = chemin.split("/").filter(Boolean), T = versNl ? F : N, fr = versNl ? a : (N.vers[a] ?? a), x = versNl ? (SEGMENTS[a] ?? a) : fr; if (c) return null;
   if (!b) return SEULES.has(fr) ? `/${x}/` : null;
-  const s = fr === "meilleur-moment-pour-acheter" ? (rayonOk(versNl ? b : N.r[b] ?? b) ? T.r[b] ?? b : null) : fr === "quand-acheter" ? T.f[b] ?? b : fr === "guides" ? T.g[b] ?? b : fr === "produit" ? fiche(b) : fr === "meilleur" ? tranche(b, versNl, T) : null;
+  const s = fr === "meilleur-moment-pour-acheter" ? (rayonOk(versNl ? b : N.r[b] ?? b) ? T.r[b] ?? b : null) : fr === "quand-acheter" ? T.f[b] ?? b : fr === "guides" ? T.g[b] ?? b : fr === "produit" ? fiche(b) : fr === "meilleur" ? tranche(b, versNl, T) : fr === "soldes" ? (soldesOk?.(b) ? T.r[b] ?? b : null) : null;
   return s ? `/${x}/${s}/` : null;
 }

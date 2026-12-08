@@ -9,6 +9,7 @@ import { collections } from "@/lib/collections";
 import { tranches } from "@/lib/tranches";
 import { duels } from "@/lib/versus";
 import { GUIDES } from "@/lib/guides";
+import { rayonsSoldes } from "@/lib/soldes";
 import { ADRESSE, mazout } from "@/lib/mazout";
 import { changed, latest, latestAll } from "@/lib/changed";
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -16,6 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [...["", "/produits", "/baisses", "/barometre", "/quand-acheter", "/moins-cher", "/cyber-monday", "/soldes", "/idees-cadeaux", "/comparer", "/marque", "/meilleur"].map((x) => ({ url: u(x), lastModified: all })),
     ...["/calendrier", "/ajouter", "/contact", "/a-propos", "/mentions-legales", "/confidentialite", "/robot"].map((x) => ({ url: u(x) })), { url: u("/guides"), lastModified: guides },
     ...categories.map((c) => ({ url: u(`/meilleur-moment-pour-acheter/${c.slug}`), lastModified: latest(byCategory(c.slug)) })),
+    ...rayonsSoldes().map((c) => ({ url: u(`/soldes/${c.slug}`), lastModified: latest(byCategory(c.slug)) })),
     ...families.map((x) => ({ url: u(`/quand-acheter/${x.slug}`), lastModified: latest(members(x)) })),
     ...(mazout() ? [{ url: SITE_URL + ADRESSE, lastModified: mazout()!.jour }] : []),
     ...collections().filter((c) => c.ok).map((c) => ({ url: SITE_URL + c.path, lastModified: latest(c.items) })),

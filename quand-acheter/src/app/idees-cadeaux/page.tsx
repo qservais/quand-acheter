@@ -4,6 +4,7 @@ import { kind, noel, off, price, type Item } from "@/lib/collections";
 import { crumbs, itemList, ldJson, set } from "@/lib/market";
 import { page as share } from "@/lib/share";
 import "./cadeaux.css";
+import Ariane from "@/components/Ariane";
 export const metadata = share({ title: noel ? "Idées cadeaux de Noël par budget en Belgique" : "Idées cadeaux par budget en Belgique", description: `Cadeaux à moins de ${kind("cadeau").map((c) => c.max).join(", ")} € : high-tech, LEGO, jeux de société, cartes Pokémon… au bon prix, les vraies baisses d’abord.`, path: "/idees-cadeaux/", img: "idees-cadeaux" });
 // Quatre photos variées : un rayon différent par case tant que possible, sans reprendre un produit déjà montré ailleurs sur la page.
 const vitrine = (l: Item[], used: Set<string>, n = 4) => {
@@ -33,7 +34,7 @@ export default function Page() {
   const wb = larges(budgets.length), we = larges(envies.length);
   return (<><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson([crumbs(["Idées cadeaux"]), itemList("Idées cadeaux", l.map((c) => [c.h1, c.path]))]) }} />
     <header className="gc-tete">
-      <div><h1 className="h-ic"><Icon id="cadeaux" className="ic-xl" /><span>{noel ? "Idées cadeaux de Noël par budget" : "Idées cadeaux par budget"}</span></h1>
+      <div><Ariane l={[]} /><h1 className="h-ic"><Icon id="cadeaux" className="ic-xl" /><span>{noel ? "Idées cadeaux de Noël par budget" : "Idées cadeaux par budget"}</span></h1>
         <p className="gc-lead">Des cadeaux en stock chez les marchands belges, rangés par budget et par envie. Les vraies baisses passent d’abord : un prix sous sa médiane connue, pas une fausse promo.</p>
         <nav className="gc-chips" aria-label="Budgets">{l.map((c) => <a key={c.slug} href={c.path}>{c.short}</a>)}<a href="#envies">Par envie</a></nav></div>
       {deco.length === 3 && <div className="gc-deco" aria-hidden="true">{deco.map((p) => <span key={p.id}><img src={p.image!} srcSet={set(p.image!)} sizes="(max-width:760px) 30vw, 14vw" alt="" width={500} height={500} fetchPriority="high" /></span>)}</div>}

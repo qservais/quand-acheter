@@ -1,3 +1,4 @@
+import { titreQuand } from "@/lib/titres";
 import { byCategory, eur, inStock, MONTHS } from "@/lib/data";
 import { best } from "@/lib/offers";
 import { AU_KILO, format, kiloDe, poids, rangKilo, reperes, unite } from "@/lib/kilo";
@@ -11,7 +12,7 @@ export const kilo: Facing = {
   h1: (c) => `${c.name} : le moins cher au kilo`,
   lead: (c, ps) => { const k = moinsCher(c.slug); return <>Le prix au kilo de {ps.filter(inStock).length} produits en stock, recalculé chaque jour, pour comparer les petits et les grands formats, une marque et une autre.{k && <> Le moins cher aujourd’hui : <b>{k}</b>.</>}</>; },
   meta: (c) => { const k = moinsCher(c.slug), n = byCategory(c.slug).filter(inStock).length;
-    return { title: `${c.name} : prix au kilo et meilleur moment pour acheter`, description: `${c.name} : le prix au kilo de ${n} produits en stock, relevé chaque jour en Belgique.${k ? ` Le moins cher : ${k}.` : ""} Meilleurs mois : ${mois(c.bestMonths)}.` }; },
+    return { title: titreQuand(c, "Prix au kilo"), description: `Meilleurs mois pour acheter ${c.one} : ${mois(c.bestMonths)}. Le prix au kilo de ${n} produits en stock, relevé chaque jour en Belgique.${k ? ` Le moins cher : ${k}.` : ""}` }; },
   rang: rangKilo,
   tri: "Prix au kilo",
   reperes: (cat) => reperes(cat).map((r) => ({ ...r, opts: r.opts.map((o) => ({ v: o.v, l: o.l, t: (n: string) => o.t(n, poids(n)) })) })),

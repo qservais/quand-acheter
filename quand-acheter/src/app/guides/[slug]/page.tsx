@@ -7,7 +7,7 @@ import { page as share } from "@/lib/share";
 import { notFound } from "next/navigation";
 import { GUIDES } from "@/lib/guides";
 import ProductCard from "@/components/ProductCard";
-import { navCategories, byCategory, category, inStock, withVerdict, rond } from "@/lib/data";
+import { navCategories, byCategory, category, inStock, withVerdict, rond, meta } from "@/lib/data";
 import { crumbs, ldJson } from "@/lib/market";
 import { LANGUE } from "@/lib/langue";
 import { SITE_NAME, SITE_URL } from "../../../../config/site.mjs";
@@ -29,12 +29,14 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const sum = points(g);
   const ld = { "@context": "https://schema.org", "@type": "Article", headline: g.title, description: g.description, abstract: sum.map(([b, t]) => b ? b + DP + t : t).join(" "), dateModified: g.updated, datePublished: g.updated, inLanguage: "fr-BE", mainEntityOfPage: `${SITE_URL}/guides/${g.slug}/`, articleSection: g.topic, author: { "@type": "Organization", name: SITE_NAME, url: `${SITE_URL}/` }, publisher: { "@id": `${SITE_URL}/#org` } };
   const c = g.cat ? category(g.cat) : undefined, here = c ? byCategory(c.slug).filter((p) => inStock(p) && p.image).map(withVerdict) : [], prices = here.map((p) => p.v.current).sort((a, b) => a - b);
+  // « Mis à jour » reste la date du texte (et dateModified aussi) : seuls les prix du guide changent à chaque relevé, on l'écrit à part.
+  const prixDu = c && here.length > 1 ? meta().lastRun?.slice(0, 10) : undefined;
   const seen = new Set<string>(), picks = here.filter((p) => { const k = p.name.split(" ").slice(0, 3).join(" "); return !seen.has(k) && !!seen.add(k); }).slice(0, 4);
   // Les suivants du même thème d'abord : chaque guide reçoit ainsi des liens.
   const at = GUIDES.indexOf(g), turn = [...GUIDES.slice(at + 1), ...GUIDES.slice(0, at)], peer = turn.filter((x) => x.topic === g.topic), kin = turn.filter((x) => g.cat && x.cat === g.cat);
   const near = [...new Set([...kin.slice(0, 2), ...peer, ...kin, ...turn])].slice(0, 4);
   return (<article className="guide"><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson([crumbs(["Guides", "/guides/"], [g.title]), ld]) }} />
-    <nav className="pp-crumb" aria-label="Fil d’Ariane"><a href="/">Accueil</a><span aria-hidden="true">/</span><a href="/guides/">Guides</a></nav><h1>{g.title}</h1><p className="muted">Mis à jour le <time dateTime={g.updated}>{new Date(g.updated).toLocaleDateString("fr-BE", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}</time></p><p className="lead">{g.answer}</p>
+    <nav className="pp-crumb" aria-label="Fil d’Ariane"><a href="/">Accueil</a><span aria-hidden="true">/</span><a href="/guides/">Guides</a></nav><h1>{g.title}</h1><p className="muted">Mis à jour le <time dateTime={g.updated}>{new Date(g.updated).toLocaleDateString("fr-BE", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}</time>{prixDu && <>, prix vérifiés le <time dateTime={prixDu}>{new Date(prixDu).toLocaleDateString("fr-BE", { day: "numeric", month: "long", timeZone: "UTC" })}</time></>}</p><p className="lead">{g.answer}</p>
     <div className="g-sum"><h2>L’essentiel</h2><ul>{sum.map(([b, t]) => <li key={t}>{b && <><b>{b}</b>{DP}</>}{t}</li>)}</ul>{g.sections.length > 1 && <nav aria-label="Sommaire"><span>Dans ce guide</span>{g.sections.map((s) => <a key={s.h} href={`#${slugify(s.h)}`}>{s.h}</a>)}</nav>}</div>
     {g.sections.map((s, i) => <Fragment key={s.h}><section id={slugify(s.h)}><h2>{s.h}</h2>{s.p.map((t) => <p key={t}>{t}</p>)}</section>
       {i === Math.min(1, g.sections.length - 1) && <div className="bas-g"><BonASavoir page="guide" guide={g.slug} rayon={g.cat ?? undefined} /></div>}</Fragment>)}

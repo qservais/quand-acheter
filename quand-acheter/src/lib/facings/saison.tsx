@@ -1,3 +1,4 @@
+import { titreQuand } from "@/lib/titres";
 import { byCategory, category, eur, inStock, MONTHS, withVerdict, type Category, type Product } from "@/lib/data";
 import { best } from "@/lib/offers";
 import SaisonRoue, { liste } from "@/components/facings/saison-roue";
@@ -92,7 +93,7 @@ export const saison: Facing = {
   lead: (c, ps) => { const st = ps.filter(inStock), k = st.filter((p) => pos(p)).length;
     return <>{st.length} produits en stock, prix relevés chaque jour en Belgique.{k > 0 && <> Pour {k} d’entre eux, le prix du jour est comparé aux prix connus depuis plus de deux mois.</>}</>; },
   meta: (c) => { const m = moment(c.bestMonths), st = byCategory(c.slug).filter(inStock), b = st.filter((p) => pos(p)?.k === "bas").length;
-    return { title: `Quand acheter ${c.one} ? Meilleurs mois et prix du jour`, description: `${c.name} : meilleurs mois ${liste(c.bestMonths)}. ${m.on ? "C’est le moment d’acheter." : `Prochain mois favorable : ${MONTHS[m.prochain - 1]}, dans ${m.jours} jours.`} ${st.length} produits en stock${b ? `, dont ${b} au plus bas connu` : ""}.` }; },
+    return { title: titreQuand(c, "Meilleurs mois et prix du jour"), description: `${c.name} : meilleurs mois ${liste(c.bestMonths)}. ${m.on ? "C’est le moment d’acheter." : `Prochain mois favorable : ${MONTHS[m.prochain - 1]}, dans ${m.jours} jours.`} ${st.length} produits en stock${b ? `, dont ${b} au plus bas connu` : ""}.` }; },
   rang: (p) => rangPrix(p) + ({ good: 0, ok: 0.001, wait: 0.002, none: 0.003 })[withVerdict(p).v.tone],
   tri: "Au plus bas d’abord",
   reperes,

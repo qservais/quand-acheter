@@ -1,3 +1,4 @@
+import { titreQuand } from "@/lib/titres";
 import { byCategory, eur, inStock, MONTHS, type Category, type Product } from "@/lib/data";
 import { best } from "@/lib/offers";
 import { groupe } from "@/lib/variantes";
@@ -61,8 +62,8 @@ export const tech: Facing = {
     const st = stock(c), n = st.length, g = GEN_CATS.has(c.slug) ? gainMax(c.slug) : 0;
     const t = ECRAN.has(c.slug) ? TRANCHES[c.slug].map((x) => ({ x, l: st.filter((p) => tranche(c.slug, pouces(p.name, c.slug)) === x && best(p).stock) })).sort((a, b) => b.l.length - a.l.length)[0] : null;
     const plus = t && t.l.length ? ` Premier prix en ${t.x.l} : ${eur(Math.min(...t.l.map((p) => best(p).price)))}.` : g > 0 ? ` Génération précédente : jusqu’à ${eur(g)} de moins.` : "";
-    return { title: ECRAN.has(c.slug) ? `${c.name} : prix par taille d’écran et meilleur moment pour acheter` : `${c.name} : prix par génération et meilleur moment pour acheter`,
-      description: `${c.name} : ${n} modèles en stock, prix relevés chaque jour en Belgique.${plus} Meilleurs mois : ${mois(c.bestMonths)}.` };
+    return { title: ECRAN.has(c.slug) ? titreQuand(c, "Prix par taille d’écran") : titreQuand(c, "Prix par génération"),
+      description: `Meilleurs mois pour acheter ${c.one} : ${mois(c.bestMonths)}. ${n} modèles en stock, prix relevés chaque jour en Belgique.${plus}` };
   },
   reperes: reperesDe,
   carte: (p) => {

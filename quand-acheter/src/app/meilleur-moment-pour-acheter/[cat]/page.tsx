@@ -27,13 +27,16 @@ import { best } from "@/lib/offers";
 import BesoinTout from "@/components/BesoinTout";
 import type { ItemT } from "@/lib/besoin-tout";
 import { etiquettes } from "@/lib/facings/types";
+import { titreQuand } from "@/lib/titres";
+import { joursJusqua, soldesProches } from "@/lib/events";
+import { rayonsSoldes } from "@/lib/soldes";
 
 export const dynamicParams = false;
 export function generateStaticParams() { return categories.map((c) => ({ cat: c.slug })); }
 export async function generateMetadata({ params }: { params: Promise<{ cat: string }> }): Promise<Metadata> {
   const c = category((await params).cat); if (!c) return {};
   const m = facing(c.slug)?.meta?.(c); if (m) return share({ ...m, path: `/meilleur-moment-pour-acheter/${c.slug}/`, img: `rayon-${c.slug}` });
-  return share({ title: `Quand acheter ${c.one} ? Meilleur moment pour acheter en ${new Date().getMonth() === 11 ? new Date().getFullYear() + 1 : new Date().getFullYear()}`,
+  return share({ title: titreQuand(c, "Meilleurs mois et prix du jour"),
     description: (() => { const st = byCategory(c.slug).map(withVerdict).filter(inStock), min = st.length ? Math.min(...st.map((p) => p.v.current)) : 0, bas = st.filter((p) => p.v.tone === "good").length, d = meta().lastRun;
       return `Meilleur moment pour acheter ${c.one} : ${c.bestMonths.map((x) => MONTHS[x - 1]).join(", ").replace(/, ([^,]+)$/, " et $1")}.${min && d ? ` Prix du ${new Date(d).toLocaleDateString("fr-BE", { day: "numeric", month: "short", timeZone: "UTC" })} dès ${rond(min)}${bas ? `, ${bas} modèles au plus bas` : ""}.` : ""} Baisses déjà vues et prochaines dates.`; })(),
     path: `/meilleur-moment-pour-acheter/${c.slug}/`, img: `rayon-${c.slug}` });
@@ -50,6 +53,9 @@ export default async function Page({ params }: { params: Promise<{ cat: string }
   // Habillage : celui du rayon s'il en a un (TCG, LEGO, jouets), sinon celui de son univers.
   const hab = f?.habille && f.Haut ? null : univers(c.slug);
   const when = periods(c), drops = seen(ps), faq = day ? questions(c, ps, day) : [];
+  // Un mois avant les soldes et pendant : lien vers les soldes du rayon (ou la page soldes), recalculé à chaque publication.
+  const sp = (() => { const x = soldesProches(); if (!x) return null; const href = rayonsSoldes().some((r) => r.slug === c.slug) ? `/soldes/${c.slug}/` : "/soldes/";
+    return { href, texte: joursJusqua(x.from) <= 0 ? `${x.name} en cours` : `${x.name} dès le ${new Date(x.from).toLocaleDateString("fr-BE", { day: "numeric", month: "long", timeZone: "UTC" })}` }; })();
   // « Décrivez votre besoin » : un modèle par carte, en stock seulement.
   const besoin: Item[] = BESOINS[c.slug] ? cartes.filter(inStock).map((p) => { const o = best(p); return { s: p.slug, n: p.name, i: (p.image ?? "").replace("/500x500/", "/300x300/"), p: o.stock ? o.price : p.v.current, m: o.stock ? o.name : "", bas: p.v.tone === "good", ...lireBatterie(p.name) }; }) : [];
   // Les autres rayons : moteur commun (filtres du rayon, marques, budget, tailles, mots), sur les 200 premières versions en stock.
@@ -73,12 +79,12 @@ export default async function Page({ params }: { params: Promise<{ cat: string }
     {(f?.habille && f.Haut || hab) && ps.length ? <div className={hab ? `fc-tete u-tete u-${hab}-tete full` : `fc-tete fc-${f!.id}-tete full`}>
       <Ariane l={[["Produits", "/produits/"]]} /><h1 className="h-ic"><Icon id={c.slug} className="ic-xl" /><span>{f?.h1 ? f.h1(c) : <>Quand acheter {c.one} ?</>}</span></h1>
       {f?.lead && <p className={`lead kg-lead fc-lead fc-${f.id}`}>{f.lead(c, ps)}</p>}
-      <p className="cat-s"><span><small>Meilleurs mois</small> {c.bestMonths.map((x) => MONTHS[x - 1]).join(", ").replace(/, ([^,]+)$/, " et $1")}</span>{c.bestMonths.includes(new Date().getMonth() + 1) && <em>Ce mois-ci</em>}<a href="#quand">Pourquoi{"\u00a0"}?</a></p>
+      <p className="cat-s"><span><small>Meilleurs mois</small> {c.bestMonths.map((x) => MONTHS[x - 1]).join(", ").replace(/, ([^,]+)$/, " et $1")}</span>{c.bestMonths.includes(new Date().getMonth() + 1) && <em>Ce mois-ci</em>}<a href="#quand">Pourquoi{"\u00a0"}?</a>{sp && <a href={sp.href}>{sp.texte}</a>}</p>
       {hab ? <UniversHaut ps={ps} /> : f?.Haut && <f.Haut c={c} ps={ps} cartes={cartes} />}
     </div> : <>
     <Ariane l={[["Produits", "/produits/"]]} /><h1 className="h-ic"><Icon id={c.slug} className="ic-xl" /><span>{f?.h1 ? f.h1(c) : <>Quand acheter {c.one} ?</>}</span></h1>
     {f?.lead && <p className={`lead kg-lead fc-lead fc-${f.id}`}>{f.lead(c, ps)}</p>}
-    <p className="cat-s"><span><small>Meilleurs mois</small> {c.bestMonths.map((x) => MONTHS[x - 1]).join(", ").replace(/, ([^,]+)$/, " et $1")}</span>{c.bestMonths.includes(new Date().getMonth() + 1) && <em>Ce mois-ci</em>}<a href="#quand">Pourquoi{"\u00a0"}?</a></p>
+    <p className="cat-s"><span><small>Meilleurs mois</small> {c.bestMonths.map((x) => MONTHS[x - 1]).join(", ").replace(/, ([^,]+)$/, " et $1")}</span>{c.bestMonths.includes(new Date().getMonth() + 1) && <em>Ce mois-ci</em>}<a href="#quand">Pourquoi{"\u00a0"}?</a>{sp && <a href={sp.href}>{sp.texte}</a>}</p>
     </>}
     {besoin.length > 2 && <Besoin cat={c.slug} items={besoin} />}{tout && <BesoinTout {...tout} />}
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson([crumbs(["Produits", "/produits/"], [c.name]), { "@context": "https://schema.org", "@type": "FAQPage", dateModified: day, mainEntity: faq.map((x) => ({ "@type": "Question", name: x.q, acceptedAnswer: { "@type": "Answer", text: x.a } })) }, { "@context": "https://schema.org", "@type": "ItemList", name: c.name, numberOfItems: Math.min(240, cartes.length), itemListElement: cartes.slice(0, 240).map((p, i) => ({ "@type": "ListItem", position: i + 1, name: p.name, url: `${SITE_URL}/produit/${p.slug}/` })) }]) }} />

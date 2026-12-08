@@ -1,3 +1,4 @@
+import { titreQuand } from "@/lib/titres";
 import { byCategory, inStock, MONTHS, type Product } from "@/lib/data";
 import { best } from "@/lib/offers";
 import { groupe } from "@/lib/variantes";
@@ -87,7 +88,7 @@ export const meubles: Facing = {
   cats: ["armoires-dressings", "canapes", "lits", "matelas", "bureaux"],
   h1: (c) => `${c.name}, ${TITRE[c.slug] ?? "par taille"}`,
   lead: (c) => accroche(c.slug),
-  meta: (c) => ({ title: `${c.name} ${TITRE[c.slug] ?? "par taille"} : prix et meilleur moment pour acheter`, description: `${accroche(c.slug)} Prix relevés chaque jour en Belgique. Meilleurs mois : ${mois(c.bestMonths)}.` }),
+  meta: (c) => ({ title: titreQuand(c, `Prix ${TITRE[c.slug] ?? "par taille"}`), description: `Meilleurs mois pour acheter ${c.one} : ${mois(c.bestMonths)}. ${accroche(c.slug)} Prix relevés chaque jour en Belgique.` }),
   // Du plus petit au plus grand ; en stock d'abord, puis le moins cher à taille égale.
   rang: (p) => { const b = best(p); return (retenu(p) ? 0 : 2e9) + (b.stock ? 0 : 1e9) + taille(lu(p)) * 1e5 + Math.min(b.price, 99999); },
   tri: "Du plus petit au plus grand",

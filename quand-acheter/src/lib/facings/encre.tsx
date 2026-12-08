@@ -1,3 +1,4 @@
+import { titreQuand } from "@/lib/titres";
 import { byCategory, eur, inStock, MONTHS, withVerdict, type Category, type Product } from "@/lib/data";
 import { best } from "@/lib/offers";
 import { chefs } from "@/lib/variantes";
@@ -47,8 +48,8 @@ export const encre: Facing = {
     if (estMem(c)) { const k = moinsCherGo(c.slug); return <>Le prix par Go de {n} cartes et clés en stock, recalculé chaque jour, pour comparer une petite et une grande capacité.{k && <> Le Go le moins cher aujourd’hui{" "}: <b>{k}</b>.</>}</>; }
     return <>Le prix par cartouche de {n} cartouches, toners et flacons en stock, recalculé chaque jour, pour comparer les packs, les XL et les compatibles. Le filtre «{" "}Référence{" "}» retrouve la vôtre.</>; },
   meta: (c: Category) => { const n = byCategory(c.slug).filter(inStock).length;
-    if (estMem(c)) { const k = moinsCherGo(c.slug); return { title: `${c.name} : prix par Go et meilleur moment pour acheter`, description: `${c.name} : le prix par Go de ${n} produits en stock, relevé chaque jour en Belgique.${k ? ` Le moins cher : ${k}.` : ""} Meilleurs mois : ${mois(c.bestMonths)}.` }; }
-    return { title: `${c.name} : prix par cartouche et meilleur moment pour acheter`, description: `${c.name} : le prix par cartouche de ${n} produits en stock, packs, XL et compatibles compris, relevé chaque jour en Belgique. Meilleurs mois : ${mois(c.bestMonths)}.` }; },
+    if (estMem(c)) { const k = moinsCherGo(c.slug); return { title: titreQuand(c, "Prix par Go"), description: `Meilleurs mois pour acheter ${c.one} : ${mois(c.bestMonths)}. Le prix par Go de ${n} produits en stock, relevé chaque jour en Belgique.${k ? ` Le moins cher : ${k}.` : ""}` }; }
+    return { title: titreQuand(c, "Prix par cartouche"), description: `Meilleurs mois pour acheter ${c.one} : ${mois(c.bestMonths)}. Le prix par cartouche de ${n} produits en stock, packs, XL et compatibles compris, relevé chaque jour en Belgique.` }; },
   rang: cout,
   tri: (cat) => (cat === MEM ? "Prix par Go" : "Prix par cartouche"),
   reperes: (cat) => cat === MEM ? [

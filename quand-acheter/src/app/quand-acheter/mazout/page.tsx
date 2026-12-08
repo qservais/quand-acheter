@@ -1,3 +1,4 @@
+import BonASavoir from "@/components/BonASavoir";
 import "../../chart.css";
 import "./mazout.css";
 import type { Metadata } from "next";
@@ -8,7 +9,6 @@ import { page as share } from "@/lib/share";
 import { crumbs, ldJson } from "@/lib/market";
 import { category, rond } from "@/lib/data";
 import { ADRESSE, litre, mazout } from "@/lib/mazout";
-import { PROMOS } from "../../../../config/bannieres.mjs";
 import { SITE_NAME, SITE_URL } from "../../../../config/site.mjs";
 // « Quand acheter du mazout ? » : le prix maximum officiel du jour (SPF Économie) situé dans l'année écoulée. Aucune prévision.
 const date = (d: string) => new Date(d).toLocaleDateString("fr-BE", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
@@ -23,7 +23,6 @@ export async function generateMetadata(): Promise<Metadata> {
     description: m ? `Prix maximum officiel du mazout de chauffage le ${date(m.jour)} : ${litre(m.prix)} (moins de 2 000 L). Plus cher que ${m.sous} % des jours de l’année écoulée. Courbe sur un an, source SPF Économie.` : undefined,
     path: ADRESSE, img: "mazout" });
 }
-type Promo = { emplacements: string[]; du: string; au: string; lien: string; marchand?: string; etiquette?: string; titre?: string; detail?: string; bouton?: string };
 export default function Page() {
   const m = mazout();
   if (!m) return <><h1>Quand acheter du mazout{" "}?</h1><p className="lead">Le prix maximum officiel n’a pas pu être lu. Il sera de retour au prochain relevé.</p></>;
@@ -33,8 +32,6 @@ export default function Page() {
   const change = m.prec ? (m.depuis === m.jour ? `Nouveau prix aujourd’hui. Avant : ${litre(m.prec[1])}.` : `Prix inchangé depuis le ${date(m.depuis)}. Avant : ${litre(m.prec[1])}.`) : "";
   const ecart = m.grand ? m.prix - m.grand : 0, an = m.jour.slice(0, 4), moy = m.annees.map((x) => x[1]), maxi = Math.max(...moy, 0.01);
   const pire = m.annees.length ? m.annees.reduce((a, b) => (b[1] > a[1] ? b : a)) : null, mieux = m.annees.length ? m.annees.reduce((a, b) => (b[1] < a[1] ? b : a)) : null;
-  // Emplacement partenaire (config/bannieres.mjs, emplacement « mazout ») : vide tant qu'aucune offre n'y est inscrite.
-  const jour = new Date().toISOString().slice(0, 10), partenaire = (PROMOS as Promo[]).find((x) => x.emplacements.includes("mazout") && x.du <= jour && jour <= x.au);
   const voisins = ["chauffages", "poeles", "couvertures-chauffantes"].map((s) => category(s)).filter((c) => !!c);
   const faq = [
     { q: "Quel est le prix du mazout aujourd’hui ?", a: `Le ${date(m.jour)}, le prix maximum officiel du gasoil de chauffage est de ${litre(m.prix)} TVA comprise pour une livraison de moins de 2 000 litres${m.grand ? `, et de ${litre(m.grand)} à partir de 2 000 litres` : ""}. 1 000 litres coûtent donc au plus ${euros(m.prix * 1000)}.` },
@@ -62,7 +59,7 @@ export default function Page() {
         <span>Plus bas sur un an <b>{litre(m.bas[1])}</b><small>{date(m.bas[0])}</small></span><span>Plus haut sur un an <b>{litre(m.haut[1])}</b><small>{date(m.haut[0])}</small></span></div>
       {change && <p className="stat mz-change">{change} Sur 30 jours : de {litre(m.bas30[1])} à {litre(m.haut30[1])}.</p>}
     </div>
-    {partenaire && <aside className="mz-part" aria-label="Partenaire"><a href={partenaire.lien} rel="sponsored nofollow noopener" target="_blank" data-m={partenaire.marchand} data-z="banniere-mazout"><span><small>{partenaire.etiquette ?? "Partenaire"}</small><b>{partenaire.titre}</b>{partenaire.detail && <small>{partenaire.detail}</small>}</span><span className="go" aria-hidden="true">↗</span></a></aside>}
+    <BonASavoir page="mazout" />
     <section className="pp-sec" aria-labelledby="courbe"><h2 id="courbe">Le prix maximum jour après jour</h2>
       <p className="stat">Prix maximum pour 1 000 litres (livraison de moins de 2 000 litres), TVA comprise, sur les {m.jours} derniers jours.</p>
       <PriceChart history={m.serie.map(([d, p]) => ({ d, p: Math.round(p * 1000), s: 1 }))} merchant="Prix maximum, 1 000 L" id="spf" shops={[]} sans /></section>

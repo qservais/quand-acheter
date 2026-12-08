@@ -1,3 +1,4 @@
+import BonASavoir from "@/components/BonASavoir";
 import Banniere from "@/components/Banniere";
 import Facts from "@/components/Facts";
 import { page as share } from "@/lib/share";
@@ -62,6 +63,7 @@ export default async function Page({ params }: { params: Promise<{ cat: string }
       {here.length > 2 && <Facts items={[{ l: "En stock", v: here.length }, { l: "Prix", v: <>{rond(prices[0])} à {rond(prices.at(-1)!)}</> }, { l: "La moitié à moins de", v: rond(prices[Math.floor(prices.length / 2)]) }, { l: "Prix du", v: <time dateTime={day}>{date(day)}</time> }]} />}
       {navCategories.some((x) => x.slug === c.slug) && <Remind id={`rayon-${c.slug}`} months={c.bestMonths} />}
     </section>
+    <BonASavoir page="rayon" rayon={c.slug} />
     {families.some((x) => x.cat === c.slug) && <><h2>Par modèle</h2><div className="chips">{families.filter((x) => x.cat === c.slug).map((x) => <a key={x.slug} href={`/quand-acheter/${x.slug}/`}>Quand acheter {x.one}</a>)}</div></>}
     {(kind("budget").some((x) => x.cat === c.slug) || duRayon(c.slug).length > 0) && <><h2>Par budget</h2><div className="chips">{duRayon(c.slug).map((x) => <a key={x.slug} href={x.path}>{x.short}</a>)}{kind("budget").filter((x) => x.cat === c.slug).map((x) => <a key={x.slug} href={x.path}>{x.short}</a>)}</div></>}
     {duels().some((d) => d.a.cat === c.slug) && <><h2>Comparer</h2><div className="chips">{duels().filter((d) => d.a.cat === c.slug).slice(0, 14).map((d) => <a key={d.slug} href={`/comparer/${d.slug}/`}>{d.a.full} ou {d.b.full}</a>)}</div></>}

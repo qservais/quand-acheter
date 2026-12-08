@@ -1,3 +1,4 @@
+import BonASavoir from "@/components/BonASavoir";
 import Banniere from "@/components/Banniere";
 import { page as share } from "@/lib/share";
 import type { Metadata } from "next";
@@ -119,6 +120,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
           <ul className="pp-else" aria-label="Comparer aussi">{autres.filter((o) => o.name !== "Bol").map((o) => <li key={o.name}><a href={o.url} rel={`${o.aff ? "sponsored " : ""}nofollow noopener`} target="_blank" data-m={o.name} data-z="autres"><LogoMarchand nom={o.name} /><span>Chercher chez <b>{o.name}</b></span><span className="go" aria-hidden="true">↗</span></a></li>)}</ul>
           {near.some(inStock) && <nav className="pp-near" aria-label="Dans le même budget, en stock"><p>Dans le même budget</p><div className="chips">{near.filter(inStock).slice(0, 3).map((x) => <a key={x.id} href={`/produit/${x.slug}/`}>{brief(x.name, 34)}<small>{eur(offers(x)[0].price)}</small></a>)}</div></nav>}
         </section>
+        <BonASavoir page="fiche" rayon={p.category} />
       </div>
     </div>
     {vers.length > 0 && <section className="pp-sec" aria-labelledby="versions"><h2 id="versions">Autres versions</h2><div className="vers">{vers.map((x) => { const o = offers(x)[0]; return <a key={x.id} href={`/produit/${x.slug}/`}><span>{split(x.name, x.brand).specs.join(", ") || x.name}</span><b>{o.stock ? eur(o.price) : "Indisponible"}</b></a>; })}</div></section>}

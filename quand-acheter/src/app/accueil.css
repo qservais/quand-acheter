@@ -1,0 +1,56 @@
+/* Accueil : chiffres du jour, rayons en onglets, mois en cours, outils. Tout le contenu reste dans le HTML (référencement). */
+
+/* Chiffres du jour sous la recherche */
+.pouls{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 8px;margin:18px 0 0;font-size:15px;color:var(--muted)}
+.pouls a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:var(--pill);text-decoration:none;color:inherit;transition:background-color .2s,color .2s}
+.pouls b{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+.pouls a:first-child b{color:var(--red)}
+@media (hover:hover){.pouls a:hover{background:var(--sand);color:var(--ink)}}
+
+/* Tous les rayons : onglets par univers, rayons en pastilles */
+.rv{margin-top:56px}
+.rv-t{grid-column:1/-1;margin:0 0 4px;font-size:clamp(20px,1.8vw,26px);letter-spacing:-.02em}
+.rv .uv-p>section{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:32px}
+.rv .uv-s h4{margin-bottom:12px}
+.rv .chips{gap:6px}
+.rv .chips a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 10px;border-radius:var(--pill);font-size:15px}
+.rv .chips .ic{flex:none;width:22px;height:22px}
+.rv .chips small,.mois .chips small{color:var(--muted);font-variant-numeric:tabular-nums}
+
+/* Le mois en cours : deux réponses plutôt qu'un tableau de douze colonnes */
+.mois-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.mois-c{min-width:0;display:flex;flex-direction:column;gap:10px;padding:32px;border-radius:26px;background:var(--sand)}
+.mois-c h3{display:flex;align-items:baseline;gap:12px;margin:0;font-size:clamp(20px,1.7vw,24px);letter-spacing:-.02em;line-height:1.2}
+.mois-c h3 b{font-size:clamp(44px,4.4vw,64px);line-height:.9;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.mois-c.ok h3 b{color:var(--good)}
+.mois-c.wait h3 b{color:var(--muted)}
+.mois-c p{margin:0 0 8px;color:var(--muted)}
+.mois-c .chips{gap:6px}
+.mois-c .chips a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:var(--pill);background:var(--paper);font-size:15px}
+
+/* Avant d'acheter : trois outils côte à côte */
+.outils-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.outils-g>div{min-width:0;display:flex;flex-direction:column;gap:10px;padding:32px;border-radius:26px;background:var(--sand)}
+.outils-g h3{margin:0;font-size:clamp(20px,1.7vw,24px);letter-spacing:-.02em}
+.outils-g h3 a{text-decoration:none}
+.outils-g h3 a::after{content:" →";color:var(--red)}
+.outils-g p{margin:0 0 8px;color:var(--muted)}
+.outils-g .chips{gap:6px}
+.outils-g .chips a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:var(--pill);background:var(--paper);font-size:15px}
+@media (hover:hover){.mois-c .chips a:hover,.outils-g .chips a:hover{background:var(--ink);color:var(--paper)}.outils-g h3 a:hover{text-decoration:underline;text-underline-offset:4px}}
+
+@media (max-width:1100px){.outils-g{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){
+  .pouls{font-size:14px;gap:0}
+  .pouls a{padding:0 10px}
+  .rv{margin-top:36px}
+  .mois-g{grid-template-columns:minmax(0,1fr)}
+  .mois-c,.outils-g>div{padding:24px 20px;border-radius:22px}
+  /* Sur téléphone, les longues listes de pastilles défilent sur deux lignes au lieu de s'empiler. */
+  .rv .uv-p>section{gap:20px}
+  .rv .chips,.mois-c .chips,.outils-g .chips{display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,auto);justify-content:start;overflow-x:auto;margin-inline:-20px;padding-inline:20px;scrollbar-width:none}
+  .rv .chips{margin-inline:calc(var(--g)*-1);padding-inline:var(--g)}
+  .rv .chips a,.mois-c .chips a,.outils-g .chips a{white-space:nowrap}
+  .bien .guides{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:82%;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--g)*-1);padding-inline:var(--g);scroll-padding-inline:var(--g);scrollbar-width:none}
+  .bien .guides a{scroll-snap-align:start}
+}

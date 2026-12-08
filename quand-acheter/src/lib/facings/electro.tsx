@@ -1,3 +1,4 @@
+import { titreQuand } from "@/lib/titres";
 import { byCategory, eur, inStock, MONTHS, type Product } from "@/lib/data";
 import type { Facing, Repere } from "./types";
 import { caseDe, lu, parCase, parPose, rangDe, RAYONS, stats } from "./electro/rayons";
@@ -17,7 +18,7 @@ export const electro: Facing = {
   },
   meta: (c) => {
     const ps = byCategory(c.slug), n = ps.filter(inStock).length, l = parCase(c.slug, ps).map((x) => x.c.l.toLowerCase()).join(", ");
-    return { title: `${c.name} par taille : prix du jour et meilleur moment pour acheter`, description: `${c.name} : ${n} modèles en stock en Belgique, rangés par gabarit${l ? ` (${l})` : ""}, prix relevés chaque jour. Meilleurs mois : ${mois(c.bestMonths)}.` };
+    return { title: titreQuand(c, "Prix du jour par taille"), description: `Meilleurs mois pour acheter ${c.one} : ${mois(c.bestMonths)}. ${n} modèles en stock en Belgique, rangés par gabarit${l ? ` (${l})` : ""}, prix relevés chaque jour.` };
   },
   rang: rangDe,
   tri: "Moins chers par gabarit",

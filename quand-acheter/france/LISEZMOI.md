@@ -23,6 +23,14 @@ Décidée le 8 décembre 2026 : d'après la Search Console, 48 % des clics vienn
 - Plan du site : `/fr/sitemap.xml`, annoncé dans `robots.txt` à côté de `/sitemap.xml`.
 - Les canoniques pointent chacune sur leur propre page.
 
+## Visiteurs en France sur les pages belges
+
+`public/france.js`, chargé sur le site francophone. Le pays vient de Cloudflare (`/cdn-cgi/trace`), gardé en mémoire de session.
+
+- Le bandeau rouge du haut devient « Vous êtes en France ? » et mène à la page France jumelle (lien `hreflang="fr-FR"` de la page), sinon à `/fr/`. Même hauteur : la page ne bouge pas.
+- Les liens Amazon.com.be deviennent des liens Amazon.fr avec `quandachete0c-21` ; MediaMarkt et Alternate (Belgique) sont masqués sur les fiches.
+- Pas de redirection automatique : les fiches produit n'ont pas d'équivalent français, et les robots (qui ne visitent pas depuis la France) doivent voir la même page que tout le monde.
+
 ## Dates
 
 - Soldes : arrêté du 27 mai 2019, calculées pour chaque année (`soldesFr`). Quatre départements de l'Est, la Corse et l'outre-mer ont leurs propres dates (texte de la page soldes).

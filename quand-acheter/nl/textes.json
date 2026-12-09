@@ -3343,5 +3343,11 @@
 "produits moins chers dans un autre magasin": "producten goedkoper in een andere winkel",
 "Plus fortes baisses du jour": "Grootste prijsdalingen van vandaag",
 "Parcourez les rayons": "Bekijk de categorieën",
-"Rayons les plus cherchés": "Meest gezochte categorieën"
+"Rayons les plus cherchés": "Meest gezochte categorieën",
+"Prix actuel {0}, entre {1} et {2} : voir l’évolution du prix": "Huidige prijs {0}, tussen {1} en {2}: bekijk het prijsverloop",
+"Évolution du prix ↓": "Prijsverloop ↓",
+"Le moins cher en stock aujourd’hui : {0}.": "Vandaag het goedkoopst met voorraad: {0}.",
+"{0}, à {1}": "{0}, aan {1}",
+"pt pp-m": "pt pp-m",
+"pp-m": "pp-m"
 }

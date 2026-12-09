@@ -67,3 +67,7 @@
 /* Galerie de la fiche : vignettes des autres vues, posées en bas de la photo. */
 .pp-thumbs{position:absolute;inset:auto 0 14px;z-index:1;display:flex;justify-content:center;gap:8px}.pp-thumbs button{display:grid;place-items:center;width:52px;height:52px;padding:4px;border:0;border-radius:12px;background:var(--paper);box-shadow:0 0 0 1px #0000001a;cursor:pointer;transition:box-shadow .2s}.pp-thumbs button[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}.pp-thumbs img{width:100%;height:100%;object-fit:contain}.pp-thumbs button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 @media (max-width:760px){.pp-shot:has(.pp-thumbs){height:min(42svh,340px)}.pp-shot:has(.pp-thumbs)>img{height:calc(100% - 92px)}.pp-thumbs{bottom:10px}.pp-thumbs button{width:44px;height:44px}}
+/* Jauge cliquable vers l'évolution du prix ; photo principale qui s'ouvre en grand ; magasin le moins cher en lien. */
+a.pp-gauge{color:inherit;text-decoration:none}.pp-gv{align-self:end;font-size:14px;font-weight:600;color:var(--muted);transition:color .2s}
+.pp-m{cursor:zoom-in}.po-best a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;transition:text-decoration-color .2s}
+@media (hover:hover){a.pp-gauge:hover .pp-gv{color:var(--ink)}.po-best a:hover{text-decoration-color:var(--red)}}

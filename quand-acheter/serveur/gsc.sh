@@ -12,7 +12,8 @@ if [ ! -d "$S/.git" ]; then
 fi
 git -C "$S" fetch -q --depth 1 origin main && git -C "$S" reset -q --hard origin/main
 rm -rf "$B" && mkdir -p "$B"
-timeout 15m node "$S/quand-acheter/serveur/gsc.mjs" "$B/gsc.json"
+# IPv4 obligatoire : Google refuse les API à l'adresse IPv6 de Francky (403, constaté le 9 décembre 2026), pas à son IPv4.
+timeout 15m node --dns-result-order=ipv4first "$S/quand-acheter/serveur/gsc.mjs" "$B/gsc.json"
 cd "$B" && git init -q -b donnees-gsc
 echo '{ "git": { "deploymentEnabled": false } }' > vercel.json
 git add -A && git -c user.name="serveur-bol" -c user.email="serveur-bol@users.noreply.github.com" commit -qm "[CF-Pages-Skip] Search Console $(date -u +%FT%H:%MZ)"

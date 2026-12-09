@@ -1,16 +1,19 @@
 import Icon from "@/components/Icon";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { groups, MONTHS, type Category } from "@/lib/data";
+import { byCategory, groups, inStock, MONTHS, withVerdict, type Category } from "@/lib/data";
+import ProductCard from "@/components/ProductCard";
 import { ldJson } from "@/lib/market";
 import { blackFriday, cyberMonday, nextBlackFriday } from "@/lib/events";
 import { feteDesMeres, feteDesPeres, frenchDays, prochainsSoldesFr, soldesFr } from "@/lib/france";
 import { SITE_URL } from "../../../../../config/site.mjs";
-import { rayons, nomFr, imgRayonFr, cap, du, jourFr, Marchands, moisDe, NavFr, NOTE_LIENS, pageFr, universDe } from "../../commun";
+import { rayons, tousRayons, nomFr, imgRayonFr, cap, du, jourFr, Marchands, moisDe, NavFr, NOTE_LIENS, pageFr, universDe } from "../../commun";
 
 export const dynamicParams = false;
-export function generateStaticParams() { return rayons().map((c) => ({ cat: c.slug })); }
-const rayon = (slug: string) => rayons().find((c) => c.slug === slug);
+export function generateStaticParams() { return tousRayons().map((c) => ({ cat: c.slug })); }
+const rayon = (slug: string) => tousRayons().find((c) => c.slug === slug);
+// Produits du rayon : ceux en stock d'abord. Les fiches /fr/produit/ donnent les boutiques qui livrent la France.
+const MAX = 48;
 const annee = () => { const d = new Date(); return d.getMonth() === 11 ? d.getFullYear() + 1 : d.getFullYear(); };
 // Les textes des rayons parlent des soldes belges : dates françaises à la place.
 const whyFr = (t: string, y: number) => { const [h, e] = soldesFr(y), j = (d: string) => `le ${Number(d.slice(8))} ${MONTHS[Number(d.slice(5, 7)) - 1]}`;
@@ -46,6 +49,7 @@ export async function generateMetadata({ params }: { params: Promise<{ cat: stri
 export default async function Page({ params }: { params: Promise<{ cat: string }> }) {
   const c = rayon((await params).cat); if (!c) notFound();
   const y = annee(), m = new Date().getMonth() + 1, fav = c.bestMonths.includes(m), next = [...c.bestMonths].sort((a, b) => ((a - m + 12) % 12) - ((b - m + 12) % 12)).find((x) => x !== m) ?? c.bestMonths[0];
+  const ps = [...byCategory(c.slug).filter(inStock), ...byCategory(c.slug).filter((x) => !inStock(x))].map(withVerdict);
   const why = whyFr(c.why, y), p = periodesFr(c), s = prochainsSoldesFr(), autres = (groups.find((g) => g.list.some((x) => x.slug === c.slug))?.list ?? []).filter((x) => x.slug !== c.slug && rayons().some((r) => r.slug === x.slug)).map(nomFr);
   const faq = [
     { q: `Quel est le meilleur moment pour acheter ${c.one} en France ?`, a: `En général ${moisDe(c.bestMonths)}. ${why}` },
@@ -62,6 +66,7 @@ export default async function Page({ params }: { params: Promise<{ cat: string }
     <section id="quand" className="cat-q"><h2>Les bons moments en {y}</h2>
       <ol className="when" aria-label="Les bons moments">{p.map((w) => <li key={w.mois} className={w.on ? "now" : undefined}><Icon id={/soldes/i.test(w.titre) ? "soldes" : /black/i.test(w.titre) ? "black-friday" : /f[êe]te/i.test(w.titre) ? "cadeaux" : /nouve/i.test(w.titre) ? "nouveautes" : /rentrée/i.test(w.titre) ? "rentree" : "calendrier"} /><small>{w.mois}{w.on && ", ce mois-ci"}</small><b>{w.titre}</b><span>{w.texte}</span></li>)}</ol>
     </section>
+    {ps.length > 0 && <section aria-labelledby="suivis"><h2 id="suivis">{cap(c.name)} suivis</h2><p className="fr-note">Prix relevés chaque jour en Belgique, repère de tendance. Chaque fiche indique les boutiques qui livrent la France.</p><div className="products">{ps.slice(0, MAX).map((x) => <ProductCard key={x.id} p={x} />)}</div>{ps.length > MAX && <p><a href={`/fr/produits/?q=${encodeURIComponent(sans(c.one))}`}>Voir les {ps.length} produits</a></p>}</section>}
     <h2>Comparer les prix en France</h2>
     <Marchands requete={sans(c.one)} univers={universDe(c.slug)} zone="fr-rayon" />
     <p className="fr-note">{NOTE_LIENS}</p>

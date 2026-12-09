@@ -37,7 +37,9 @@ function calme(p: Product): Product {
 }
 export function allProducts(): Product[] {
   if (cache) return cache;
-  const files = fs.existsSync(DIR) ? fs.readdirSync(DIR).filter((f) => f.endsWith(".json")) : [];
+  const tous = fs.existsSync(DIR) ? fs.readdirSync(DIR).filter((f) => f.endsWith(".json")).sort() : [];
+  // QA_LIMITE (vérification locale seulement, jamais en CI) : un produit sur n, pour construire un échantillon de toutes les boutiques.
+  const lim = Number(process.env.QA_LIMITE) || 0, pas = lim > 0 ? Math.max(1, Math.floor(tous.length / lim)) : 1, files = pas > 1 ? tous.filter((_, i) => i % pas === 0) : tous;
   cache = files.map((f) => JSON.parse(fs.readFileSync(path.join(DIR, f), "utf8")) as Product)
     .map(avecAnciens)
     .filter((p) => !SEULS_NL.has(p.merchant)).map((p) => calme(pending({ ...p, name: propre(p.name.replace(/\s+/g, " ")) })))

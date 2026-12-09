@@ -1,0 +1,14 @@
+// Ce qu'une fiche montre selon le pays de la page : offres des magasins qui livrent, autres boutiques, promo, indexation.
+import type { Product } from "./data";
+import { elsewhere } from "./market";
+import { listed, offers, type Offer } from "./offers";
+import { promo } from "./soldes";
+import { boutiques, livre, liensBoutiques, PAYS, type Pays } from "./pays";
+export const offresPays = (p: Product, pays: Pays = PAYS): Offer[] => offers(p).filter((o) => livre(o.id, pays));
+// « Comparer aussi » : liens des magasins belges et des boutiques françaises qui livrent le pays.
+export const ailleurs = (p: Product, pays: Pays = PAYS) => pays === "BE" ? elsewhere(p.name, p.gtin, p.category)
+  : [...elsewhere(p.name, p.gtin, p.category).filter((o) => o.livre.includes(pays) && !liensBoutiques(p.name, p.gtin, p.category, "BE").some((x) => x.name === o.name)), ...liensBoutiques(p.name, p.gtin, p.category, pays)];
+// Promo vérifiée : seulement si le magasin suivi livre le pays de la page.
+export const promoPays = (p: Product, pays: Pays = PAYS) => livre(p.merchant, pays) ? promo(p) : null;
+// Fiche France indexable : déjà utile en Belgique (listed) et au moins une offre chiffrée livrable en France ou une boutique française affiliée active.
+export const indexableFr = (p: Product) => listed(p) && (offresPays(p, "FR").some((o) => o.stock || o.store) || boutiques(p.category, "FR").some((m) => m.actif));

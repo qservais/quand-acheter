@@ -1,15 +1,11 @@
 // Section France (quandacheter.com/fr/) : dates françaises et correspondance des adresses avec le site belge.
 // Pas de texte affiché ici : les textes sont dans src/app/fr/, que le site néerlandais ne reprend pas (scripts/nl.mjs).
-import { navCategories } from "./data";
+import { category, navCategories, product } from "./data";
+import { indexableFr } from "./fiche-pays";
 const iso = (d: Date) => d.toISOString().slice(0, 10), at = (y: number, m: number, d: number) => new Date(Date.UTC(y, m - 1, d));
 const plus = (d: Date, j: number) => new Date(+d + j * 864e5);
-// Arrêté du 27 mai 2019 : soldes de quatre semaines.
-// Hiver : 2e mercredi de janvier à 8 h, le 1er si le 2e tombe après le 12. Été : dernier mercredi de juin, l'avant-dernier s'il tombe après le 28.
-const mercredis = (y: number, m: number) => { const out: Date[] = []; for (let d = 1; d <= 31; d++) { const x = at(y, m, d); if (x.getUTCMonth() !== m - 1) break; if (x.getUTCDay() === 3) out.push(x); } return out; };
-export function soldesFr(y: number) {
-  const j = mercredis(y, 1), h = j[1].getUTCDate() > 12 ? j[0] : j[1], w = mercredis(y, 6), e0 = w.at(-1)!, e = e0.getUTCDate() > 28 ? w.at(-2)! : e0;
-  return [{ id: "hiver", from: iso(h), to: iso(plus(h, 27)) }, { id: "ete", from: iso(e), to: iso(plus(e, 27)) }];
-}
+import { mercredis, soldesFr } from "./soldes-fr";
+export { soldesFr };
 export const prochainsSoldesFr = (now = new Date()) => { const t = iso(now), y = now.getUTCFullYear(); return [...soldesFr(y), ...soldesFr(y + 1)].find((s) => s.to >= t)!; };
 // Pâques (algorithme de Meeus), pour la Pentecôte.
 const paques = (y: number) => { const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451), mo = Math.floor((h + l - 7 * m + 114) / 31), da = ((h + l - 7 * m + 114) % 31) + 1; return at(y, mo, da); };
@@ -24,13 +20,20 @@ export function frenchDays(y: number) {
 }
 // Rayons qui ont leur page France : ceux du menu (assez de produits suivis pour connaître leurs bons mois).
 export const rayonsFr = () => navCategories;
-const RAYON = "/meilleur-moment-pour-acheter/";
-const FIXES = new Set(["/", "/soldes/", "/calendrier/", "/black-friday/"]);
-// Page belge -> page France, ou null.
+// Pages belges sans jumelle France ouverte aux moteurs : elles parlent des magasins ou des prix belges (noindex sur /fr/).
+const BELGES = [/^\/magasin\//, /^\/black-friday\/[^/]+\/$/, /^\/quand-acheter\/mazout\/$/, /^\/barometre\/$/, /^\/moins-cher\/$/, /^\/baisses\/$/, /^\/newsletter\/$/, /^\/mes-produits\/$/, /^\/soldes\/[^/]+\/$/];
+// Pages propres à la France, sans jumelle belge.
+export const SEULES_FR = new Set(["/fr/french-days/"]);
+// Page belge -> page France jumelle ouverte aux moteurs, ou null. Toutes les pages du site ont leur jumelle sous /fr/ (scripts/france.mjs) ;
+// une fiche ne compte que si elle est indexable en France (offre livrable en France ou boutique française affiliée, lib/fiche-pays).
 export function versFr(chemin: string): string | null {
-  if (FIXES.has(chemin)) return `/fr${chemin}`;
-  if (chemin.startsWith(RAYON)) { const s = chemin.slice(RAYON.length).replace(/\/$/, ""); return rayonsFr().some((c) => c.slug === s) ? `/fr${RAYON}${s}/` : null; }
-  return null;
+  if (!chemin.startsWith("/") || chemin.startsWith("/fr/") || /^\/(api|pilote|partage)\//.test(chemin) || BELGES.some((r) => r.test(chemin))) return null;
+  const f = /^\/produit\/([^/]+)\/$/.exec(chemin); if (f) { const p = product(f[1]); return p && indexableFr(p) ? `/fr${chemin}` : null; }
+  if (chemin.startsWith(RAYON)) return category(chemin.slice(RAYON.length).replace(/\/$/, "")) ? `/fr${chemin}` : null;
+  return `/fr${chemin}`;
 }
+const RAYON = "/meilleur-moment-pour-acheter/";
 // Page France -> page belge, ou null.
 export function versBe(chemin: string): string | null { if (!chemin.startsWith("/fr/")) return null; const be = chemin.slice(3); return versFr(be) === chemin ? be : null; }
+// Page France ouverte aux moteurs : jumelle d'une page belge ouverte, ou page propre à la France.
+export const ouverteFr = (chemin: string) => SEULES_FR.has(chemin) || !!versBe(chemin);

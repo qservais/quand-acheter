@@ -7,8 +7,9 @@
   if (d.documentElement.lang !== "fr-BE" || location.pathname.indexOf("/fr/") === 0) return;
   function appliquer(p) {
     if (!FR.test(p)) return;
-    var alt = d.querySelector('link[rel="alternate"][hreflang="fr-FR"]'), b = d.querySelector("a.bandeau"), s = b && b.querySelector("span");
+    var alt = d.querySelector('link[rel="alternate"][hreflang="fr-FR"]'), b = d.querySelector(".bandeau a"), s = b && b.querySelector("span");
     if (b && s) {
+      b.parentNode.classList.add("fixe"); // un seul message, pas de rotation
       b.href = alt ? alt.href.replace(/^https?:\/\/[^/]+/, "") : "/fr/";
       b.setAttribute("hreflang", "fr-FR");
       s.textContent = alt ? "Vous êtes en France ? Cette page pour la France" : "Vous êtes en France ? Dates et boutiques françaises";

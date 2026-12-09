@@ -25,7 +25,7 @@ export function frenchDays(y: number) {
 // Rayons qui ont leur page France : ceux du menu (assez de produits suivis pour connaître leurs bons mois).
 export const rayonsFr = () => navCategories;
 const RAYON = "/meilleur-moment-pour-acheter/";
-const FIXES = new Set(["/", "/soldes/", "/calendrier/"]);
+const FIXES = new Set(["/", "/soldes/", "/calendrier/", "/black-friday/"]);
 // Page belge -> page France, ou null.
 export function versFr(chemin: string): string | null {
   if (FIXES.has(chemin)) return `/fr${chemin}`;

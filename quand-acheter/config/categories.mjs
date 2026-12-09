@@ -170,7 +170,7 @@ export const CATEGORIES = [
     minPrice: 30, bestMonths: [4, 5, 11], why: "Achetez au printemps, hors saison de chauffage, ou au Black Friday." },
   { slug: "couvertures-chauffantes", one: "une couverture chauffante", name: "Couvertures chauffantes", match: /(?!)/, liste: true,
     minPrice: 30, bestMonths: [3, 4], why: "Les prix baissent à la fin de l’hiver." },
-  { slug: "maison-connectee", one: "un objet connecté", name: "Maison connectée", match: /(?!)/, liste: true,
+  { slug: "maison-connectee", one: "un objet connecté", name: "Maison connectée", match: /(hue-play|ruban-led|bande-led|light-?strip)/, liste: true,
     minPrice: 15, bestMonths: [7, 11], why: "Prime Day et Black Friday donnent souvent les plus fortes remises." },
   { slug: "pese-personnes", one: "un pèse-personne", name: "Pèse-personnes", match: /(?!)/, liste: true,
     minPrice: 15, bestMonths: [1, 11], why: "Prime Day et Black Friday donnent souvent les plus fortes remises." },

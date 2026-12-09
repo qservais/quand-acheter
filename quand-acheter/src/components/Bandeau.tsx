@@ -5,8 +5,8 @@ import { coffrets } from "@/lib/coffrets";
 // Noël jusqu'au 24 décembre ; les soldes dix jours avant et pendant ; le reste de l'année, les vraies baisses du jour.
 export default function Bandeau() {
   const now = new Date(), t = now.toISOString().slice(0, 10), s = nextSales(now), jour = (d: string) => new Date(d).toLocaleDateString("fr-BE", { day: "numeric", month: "long", timeZone: "UTC" });
-  // Avant Noël, un jour sur deux : les coffrets cadeaux (s'il y en a assez), sinon les idées cadeaux par budget.
-  const c = coffrets(), [href, texte] = now.getUTCMonth() === 11 && now.getUTCDate() <= 24 ? (c.ok && now.getUTCDate() % 2 === 0 ? [c.path, "Coffrets cadeaux de Noël au prix du jour"] : ["/idees-cadeaux/", "Idées cadeaux de Noël par budget"])
+  // Du 1er au 24 décembre inclus (décision du 9 décembre 2026) : les coffrets cadeaux chaque jour (s'il y en a assez), sinon les idées cadeaux par budget ; dès le 25, le rythme habituel.
+  const c = coffrets(), [href, texte] = now.getUTCMonth() === 11 && now.getUTCDate() <= 24 ? (c.ok ? [c.path, "Coffrets cadeaux de Noël au prix du jour"] : ["/idees-cadeaux/", "Idées cadeaux de Noël par budget"])
     : t >= s.from ? ["/soldes/", `${s.name} : seulement les vraies baisses`]
     : Date.parse(s.from) - Date.parse(t) <= 10 * 864e5 ? ["/soldes/", `${s.name} le ${jour(s.from)} : les vrais prix à surveiller`]
     : ["/baisses/", deals.length > 1 ? `${deals.length} vraies baisses aujourd’hui` : "Les vraies baisses du jour"];

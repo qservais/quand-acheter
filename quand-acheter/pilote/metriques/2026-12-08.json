@@ -1,21 +1,29 @@
 {
  "jour": "2026-12-08",
- "genere": "2026-12-09T16:45:39.957Z",
+ "genere": "2026-12-09T17:30:29.092Z",
  "visites": {
   "total": 38,
   "belgique": 0,
+  "pagesVues": 45,
+  "pagesVuesBE": 1,
   "parSite": {
    "quandacheter.com": {
     "total": 27,
-    "belgique": 0
+    "belgique": 0,
+    "pagesVues": 30,
+    "pagesVuesBE": 1
    },
    "wanneerkopen.com": {
     "total": 10,
-    "belgique": 0
+    "belgique": 0,
+    "pagesVues": 14,
+    "pagesVuesBE": 0
    },
    "wanneerkopen.pages.dev": {
     "total": 1,
-    "belgique": 0
+    "belgique": 0,
+    "pagesVues": 1,
+    "pagesVuesBE": 0
    }
   },
   "parPays": {
@@ -28,19 +36,8 @@
    "AL": 1,
    "BE": 0
   },
-  "pagesBE": [
-   {
-    "site": "quandacheter.com",
-    "page": "/produit/pokemon-tcg-mega-evolution-aura-seeker-m7-boosterpack-5-kaarten-4521329462431/",
-    "visites": 0
-   }
-  ],
-  "sourcesBE": [
-   {
-    "source": "quandacheter.com",
-    "visites": 0
-   }
-  ],
+  "pagesBE": [],
+  "sourcesBE": [],
   "appareilsBE": {
    "mobile": 0
   }
@@ -270,7 +267,7 @@
    "avecOffrePayante": 0
   },
   "ikea": {
-   "fiches": 1461,
+   "fiches": 1695,
    "avecOffrePayante": 0
   },
   "maxizoo": {

@@ -7,6 +7,7 @@ Un agent Claude tourne chaque jour vers 9 h 30 (heure belge) dans le cloud. Il l
 | `OBJECTIFS.md` | Le cap, les chiffres suivis, les priorités |
 | `REGLES.md` | Ce que le pilote fait seul, ce qu'il demande, ce qu'il ne fait jamais |
 | `PROMPT.md` | Ses consignes, étape par étape |
+| `COMMISSIONS.md` | Ce que rapporte chaque rayon (grille Amazon.com.be), pour départager les tâches |
 | `JOURNAL.md` | Ce qu'il a fait, pourquoi, et l'effet attendu |
 | `metriques.mjs` | Relève visites, clics, programmes Awin et Daisycon (workflow `pilote-metriques.yml`, 6 h 20) |
 | `decisions.mjs`, `decisions.json` | Relais des choix faits sur la page pilote, et leur trace |

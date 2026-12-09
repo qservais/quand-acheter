@@ -1,4 +1,6 @@
-# Serveur des flux marchands (bol, Awin) et des anciens prix
+# Francky, le serveur des flux marchands (bol, Awin), des anciens prix et de la Search Console
+
+Le serveur s'appelle **Francky** (nom donné le 9 décembre 2026) : VPS OVH, hôte `vps-c18a087c.vps.ovh.ca`, utilisateur des tâches `bolflux`.
 
 bol n'ouvre son flux produits (tout le catalogue, prix belges, mis à jour toutes les deux heures) qu'à une seule adresse IPv4 fixe.
 Les relevés GitHub changent d'adresse à chaque passage : un petit VPS OVH télécharge donc le flux.
@@ -63,7 +65,7 @@ Le relevé du matin sur GitHub les réunit aux données du site (`scripts/releve
 IKEA, Coolblue (pages), Vanden Borre et Mr Bricolage refusent l'adresse de ce serveur : ils restent sur GitHub (Mr Bricolage refuse aussi GitHub depuis le 4 décembre 2026).
 À 14:40, `releve.sh indexnow` prévient les moteurs IndexNow (Bing…) des pages dont le prix a bougé, une fois la publication de la matinée en ligne.
 Suivi : `/home/bolflux/releve.log`. Essai à la main : `sudo -u bolflux -i env FORCER=1 ./releve.sh` (sinon, un seul passage par 12 heures).
-Les scripts `bol-flux.sh`, `archives.sh`, `releve.sh`, `photos.sh` et `alertes.sh` sont des copies : après les avoir changés dans le dépôt, les réinstaller (copie dans un nouveau fichier puis `mv`, un passage peut être en cours).
+Les scripts `bol-flux.sh`, `archives.sh`, `releve.sh`, `photos.sh`, `alertes.sh` et `gsc.sh` sont des copies : après les avoir changés dans le dépôt, les réinstaller (copie dans un nouveau fichier puis `mv`, un passage peut être en cours).
 
 ## Alertes de baisse (`alertes.sh`)
 
@@ -74,6 +76,17 @@ Chaque matin à 08:15 (heure belge), `alertes.sh` met à jour sa copie de `main`
 Les clés (`VAPID_PUBLIC`, `VAPID_PRIVATE`, `PUSH_LOT_CLE`, et au besoin `BREVO_API_KEY`) se posent depuis le Mac, à la racine du dépôt : `node quand-acheter/scripts/cles-alertes.mjs`. Il les écrit dans `/home/bolflux/.env` par SSH et range la clé publique et `PUSH_LOT_CLE` dans GitHub pour les Workers.
 Suivi : `/home/bolflux/alertes.log`. Essai sans rien envoyer : `sudo -u bolflux -i env APERCU=1 ./alertes.sh`.
 Installation sur le serveur existant : copier `alertes.sh` dans `/home/bolflux/` (propriétaire bolflux, droits 700) et la ligne `15 8 * * * bolflux /home/bolflux/alertes.sh >> /home/bolflux/alertes.log 2>&1` dans `/etc/cron.d/alertes` (le serveur est à l'heure de Bruxelles, voir `installer.sh`).
+
+## Search Console (`gsc.sh`)
+
+Chaque matin à 07:05 (heure belge), `gsc.sh` met à jour sa copie de `main` (`~/gsc`, clone https partiel : `serveur/` seulement) et lance `serveur/gsc.mjs`.
+Il lit Google Search Console avec un compte de service en lecture seule (portée `webmasters.readonly`) : 28 derniers jours de données disponibles (jusqu'à J-3, les jours plus récents sont incomplets) comparés aux 28 d'avant, pour `quandacheter.com` et `wanneerkopen.com` (propriété de domaine `sc-domain:` si elle existe, sinon l'adresse https).
+Le résultat, `gsc.json` (totaux, jours, requêtes, pages, pays, appareils et des pistes : requêtes presque en première page, bien placées mais peu cliquées, nouvelles, pages en baisse), part dans la branche `donnees-gsc` (un seul commit). La page pilote (onglet Recherche) le lit là ; `pilote-metriques.yml` le recopie chaque matin dans `pilote/metriques/<jour>.gsc.json` pour le pilote.
+
+La clé du compte de service est **uniquement** sur Francky : `/home/bolflux/gsc-cle.json` (propriétaire bolflux, droits 600). Ne jamais la mettre dans le dépôt ni dans GitHub. Sans clé, `gsc.json` est quand même déposé, avec `manque`.
+Mise en place de la clé (par le propriétaire) : Google Cloud → projet → activer « Google Search Console API » → compte de service → clé JSON ; dans la Search Console, Paramètres → Utilisateurs et autorisations → ajouter l'adresse du compte de service, autorisation « Restreint », pour chaque propriété ; puis, depuis le Mac :
+`scp -i ~/.ssh/ovh_bolflux <clé>.json ubuntu@51.161.177.120:/tmp/gsc.json && ssh -i ~/.ssh/ovh_bolflux ubuntu@51.161.177.120 'sudo install -o bolflux -g bolflux -m 600 /tmp/gsc.json /home/bolflux/gsc-cle.json && rm /tmp/gsc.json && sudo -u bolflux -i ./gsc.sh'`.
+Suivi : `/home/bolflux/gsc.log`. Installation sur le serveur existant : copier `gsc.sh` dans `/home/bolflux/` (bolflux, 700) et la ligne `5 7 * * * bolflux /home/bolflux/gsc.sh >> /home/bolflux/gsc.log 2>&1` dans `/etc/cron.d/gsc`.
 
 ## Anciens prix (Wayback Machine, Common Crawl)
 

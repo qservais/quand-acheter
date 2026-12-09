@@ -179,7 +179,8 @@ dialog .d-pied{display:flex;justify-content:flex-end;gap:8px;padding:16px 22px 2
   .app{grid-template-columns:1fr}
   .nav{position:fixed;inset:auto 0 0 0;height:auto;flex-direction:row;justify-content:space-around;padding:6px 6px calc(6px + env(safe-area-inset-bottom));border-right:0;border-top:1px solid var(--line);z-index:20;gap:0}
   .nav .marque,.nav .pied{display:none}
-  .nav a{flex-direction:column;gap:3px;font-size:11px;padding:6px 4px;min-width:64px;min-height:48px;position:relative}
+  .nav{overflow-x:auto;justify-content:flex-start}
+  .nav a{flex-direction:column;gap:3px;font-size:11px;padding:6px 4px;min-width:60px;flex:1 0 60px;min-height:48px;position:relative}
   .nav .badge{position:absolute;top:2px;left:calc(50% + 6px);margin:0;height:18px;min-width:18px;font-size:10.5px;padding:0 5px}
   .barre-haut{padding:12px 16px}.barre-haut .sous{display:none}
   main{padding:16px 16px 110px}
@@ -216,6 +217,7 @@ const page = (nonce) => `<!doctype html>
     <a href="#ecrire" data-vue="ecrire"><span data-i="message"></span>Écrire au pilote</a>
     <a href="#chiffres" data-vue="chiffres"><span data-i="graph"></span>Chiffres</a>
     <a href="#usage" data-vue="usage"><span data-i="cible"></span>Usage</a>
+    <a href="#recherche" data-vue="recherche"><span data-i="loupe"></span>Recherche</a>
     <a href="#ventes" data-vue="ventes"><span data-i="panier"></span>Ventes</a>
     <a href="#journal" data-vue="journal"><span data-i="livre"></span>Journal</a>
     <div class="pied">Dépôt public : vos réponses écrites sont visibles sur GitHub. Les montants restent ici.</div>
@@ -305,6 +307,33 @@ const page = (nonce) => `<!doctype html>
         <p class="aide">Mesure anonyme, sans cookie ni stockage sur l'appareil, sur les deux sites ; « Ne pas pister » et GPC sont respectés. <b>Rebond</b> : une visite arrivée d'ailleurs qui repart sans cliquer et avec moins de 10 secondes d'activité. <b>Clic mort</b> : sur un élément qui ne réagit pas. <b>Clic rageur</b> : trois clics en une seconde au même endroit. <b>Jamais cliqués</b> : éléments cliquables affichés (relevés sur une visite sur cinq) sans aucun clic sur la période. Les éléments s'appellent par leur repère dans le code (z:liste, #id, balise.classe). Données gardées 90 jours.</p>
       </section>
 
+      <section class="vue grille" data-vue="recherche" hidden>
+        <div class="filtres" id="re-site" role="group" aria-label="Site"></div>
+        <div id="re-etat"></div>
+        <div class="kpis" id="re-kpis"></div>
+        <div id="re-corps" class="grille">
+        <div class="deux">
+          <div class="carte"><div class="tete"><h2>Clics depuis Google par jour</h2><span class="plus faible" id="re-maj"></span></div><div class="corps" id="re-clics"></div></div>
+          <div class="carte"><div class="tete"><h2>Impressions par jour</h2></div><div class="corps" id="re-impressions"></div></div>
+        </div>
+        <div class="deux">
+          <div class="carte"><div class="tete"><h2>Presque en première page</h2><span class="plus faible">position 4 à 20, à pousser</span></div><div class="defile" id="re-presque"></div></div>
+          <div class="carte"><div class="tete"><h2>Bien placées, peu cliquées</h2><span class="plus faible">top 5, taux de clic sous 3 %</span></div><div class="defile" id="re-peu"></div></div>
+        </div>
+        <div class="carte"><div class="tete"><h2>Requêtes</h2><span class="plus faible">les 100 qui font le plus cliquer</span></div><div class="defile" id="re-requetes"></div></div>
+        <div class="deux">
+          <div class="carte"><div class="tete"><h2>Pages</h2></div><div class="defile" id="re-pages"></div></div>
+          <div class="carte"><div class="tete"><h2>Pages en baisse</h2></div><div class="defile" id="re-baisse"></div></div>
+        </div>
+        <div class="carte"><div class="tete"><h2>Nouvelles requêtes</h2><span class="plus faible">absentes des 28 jours d'avant</span></div><div class="defile" id="re-nouvelles"></div></div>
+        <div class="deux">
+          <div class="carte"><div class="tete"><h2>Pays</h2></div><div class="defile" id="re-pays"></div></div>
+          <div class="carte"><div class="tete"><h2>Appareils</h2></div><div class="defile" id="re-appareils"></div></div>
+        </div>
+        <p class="aide">Chiffres de Google Search Console, relevés chaque matin à 7 h 05 par Francky (le serveur), sur les 28 derniers jours disponibles (Google a environ 3 jours de retard), comparés aux 28 jours d'avant. <b>Impression</b> : le site est apparu dans une page de résultats. <b>Position</b> : place moyenne du site dans les résultats (1 = premier) ; ▲ = mieux placé qu'avant. <b>Page</b> : celle que Google montre le plus pour la requête. Google masque les requêtes trop rares. Le pilote lit les mêmes chiffres chaque matin et s'en sert pour choisir ses améliorations de référencement.</p>
+        </div>
+      </section>
+
       <section class="vue grille" data-vue="ventes" hidden>
         <div class="kpis" id="ve-kpis"></div>
         <div class="carte"><div class="tete"><h2>Ventes bol</h2><span class="plus faible" id="ve-import"></span></div><div class="corps">
@@ -337,6 +366,7 @@ const ICONES = {
   accueil: '<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>',
   boite: '<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>',
   graph: '<path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/>',
+  loupe: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/>',
   panier: '<circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3h2.6l2.4 12.2a1.6 1.6 0 0 0 1.6 1.3h8.7a1.6 1.6 0 0 0 1.6-1.2L21 8H6"/>',
   livre: '<path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M8 7h8M8 11h6"/>',
   actualiser: '<path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/>',
@@ -450,13 +480,14 @@ const dessiner = (sel) => { const c = $(sel), f = graphes.get(sel); if (c && f &
 let attenteTaille; addEventListener("resize", () => { clearTimeout(attenteTaille); attenteTaille = setTimeout(() => graphes.forEach((_, k) => dessiner(k)), 150); });
 
 /* ---------- Navigation ---------- */
-const VUES = { apercu: ["Aperçu", "Ce que fait le pilote et ce qu'il attend de vous"], decider: ["À décider", "Propositions, questions et alertes du pilote"], ecrire: ["Écrire au pilote", "Une demande, une idée, un souci vu sur le site : le pilote la prend en charge"], chiffres: ["Chiffres", "Clics en direct ; visites relevées chaque matin pour la veille"], usage: ["Usage", "Où l'on clique, jusqu'où l'on lit, où l'on repart : mesure anonyme, en direct"], ventes: ["Ventes", "Commandes bol importées, ventes Awin et Daisycon"], journal: ["Journal", "Les comptes rendus du pilote, du plus récent au plus ancien"] };
+const VUES = { apercu: ["Aperçu", "Ce que fait le pilote et ce qu'il attend de vous"], decider: ["À décider", "Propositions, questions et alertes du pilote"], ecrire: ["Écrire au pilote", "Une demande, une idée, un souci vu sur le site : le pilote la prend en charge"], chiffres: ["Chiffres", "Clics en direct ; visites relevées chaque matin pour la veille"], usage: ["Usage", "Où l'on clique, jusqu'où l'on lit, où l'on repart : mesure anonyme, en direct"], recherche: ["Recherche", "Ce que les gens tapent dans Google pour arriver sur le site : Search Console, relevée chaque matin par Francky"], ventes: ["Ventes", "Commandes bol importées, ventes Awin et Daisycon"], journal: ["Journal", "Les comptes rendus du pilote, du plus récent au plus ancien"] };
 function montrer() {
   const v = VUES[location.hash.slice(1)] ? location.hash.slice(1) : "apercu";
   document.querySelectorAll(".vue").forEach((s) => (s.hidden = s.dataset.vue !== v));
   document.querySelectorAll(".nav a").forEach((a) => a.dataset.vue === v ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
   graphes.forEach((_, k) => dessiner(k));
   if (v === "usage" && !us.charge) usage();
+  if (v === "recherche" && !re.charge) recherche();
   $("#vers-ecrire").style.display = v === "ecrire" ? "none" : "";
   $("#titre").textContent = VUES[v][0]; $("#sous").textContent = VUES[v][1]; document.title = VUES[v][0] + " · Pilote";
 }
@@ -689,6 +720,70 @@ function retour(r) {
     ...Object.entries(PROV).map(([k, l]) => ligne(el("b", { texte: l }), s[k].entrees, s[k].engagees)), ligne(el("b", { texte: "Total" }), tE, tG)]));
 }
 
+/* ---------- Recherche Google (Search Console relevée chaque matin par Francky) ---------- */
+const PAYS_G = { bel: "Belgique", fra: "France", nld: "Pays-Bas", can: "Canada", che: "Suisse", lux: "Luxembourg", usa: "États-Unis", deu: "Allemagne", gbr: "Royaume-Uni", mar: "Maroc", esp: "Espagne", ita: "Italie" };
+const APPAREILS_G = { DESKTOP: "Ordinateur", MOBILE: "Téléphone", TABLET: "Tablette" };
+const SITES_G = { "quandacheter.com": "quandacheter.com (BE, FR)", "wanneerkopen.com": "wanneerkopen.com (NL)" };
+const re = { d: null, site: "quandacheter.com", charge: false };
+const pctG = (x) => (x == null ? "–" : (x * 100).toLocaleString("fr-BE", { maximumFractionDigits: 1 }) + " %");
+const posG = (x) => (x == null ? "–" : Number(x).toLocaleString("fr-BE", { minimumFractionDigits: 1, maximumFractionDigits: 1 }));
+const evolG = (a, b) => { if (b == null) return el("span", { classe: "delta egal", title: "absent des 28 jours d'avant" }, "nouveau"); if (!b) return null;
+  const p = Math.round((a - b) / b * 100); return el("span", { classe: "delta " + (p > 0 ? "haut" : p < 0 ? "bas" : "egal"), title: "par rapport aux 28 jours d'avant (" + nb(b) + ")" }, (p > 0 ? "+" : "") + p + " %"); };
+const evolPosG = (a, b) => { if (a == null || b == null) return null; const d = Math.round((a - b) * 10) / 10;
+  return el("span", { classe: "delta " + (d < 0 ? "haut" : d > 0 ? "bas" : "egal"), title: "position moyenne sur les 28 jours d'avant : " + posG(b) }, d === 0 ? "=" : (d < 0 ? "▲ " : "▼ ") + posG(Math.abs(d))); };
+const cheminG = (p) => { try { return decodeURIComponent(new URL(p).pathname); } catch (e) { return p; } };
+const pageG = (p) => (p ? lien(p, el("span", { classe: "coupe", texte: cheminG(p) })) : el("span", { classe: "faible", texte: "–" }));
+const requeteG = (q) => lien("https://www.google.com/search?q=" + encodeURIComponent(q), el("span", { classe: "coupe", texte: q }));
+function attenteG(titre, d) {
+  const etapes = ["Google Cloud (console.cloud.google.com) : créer un projet, puis activer « Google Search Console API ».",
+    "Dans ce projet : IAM et administration → Comptes de service → créer un compte (sans rôle), puis Clés → Ajouter une clé → JSON. Le fichier se télécharge.",
+    "Search Console → Paramètres → Utilisateurs et autorisations → Ajouter un utilisateur : l'adresse du compte de service (…@….iam.gserviceaccount.com), autorisation « Restreint ». Pour quandacheter.com et pour wanneerkopen.com.",
+    "Déposer la clé sur Francky depuis le Mac (commande dans serveur/LISEZMOI.md, section Search Console). Les chiffres arrivent ici au passage suivant (chaque matin à 7 h 05)."];
+  return el("div", { classe: "carte" }, el("div", { classe: "corps" }, el("p", {}, el("b", { texte: titre })),
+    d?.manque?.length ? el("p", { classe: "faible", texte: "Manque : " + d.manque.join(" ; ") }) : null,
+    d?.erreurs?.length ? el("p", { classe: "erreur", texte: "Erreurs : " + d.erreurs.join(" ; ") }) : null,
+    el("ol", {}, etapes.map((t) => el("li", { texte: t })))));
+}
+async function recherche(force) {
+  re.charge = true;
+  if (!re.d || force) { if (!re.d) $("#re-kpis").replaceChildren(...squelette(118, 4));
+    try { re.d = JSON.parse(await gh("/contents/gsc.json?ref=donnees-gsc", "application/vnd.github.raw")); }
+    catch (e) { $("#re-kpis").replaceChildren(); $("#re-site").replaceChildren(); $("#re-corps").hidden = true;
+      if (String(e.message).includes("404")) $("#re-etat").replaceChildren(attenteG("Francky n'a encore rien déposé : le premier relevé part chaque matin à 7 h 05.", null)); else erreur($("#re-etat"), e); return; } }
+  const d = re.d, sites = Object.keys(d.proprietes ?? {});
+  if (!sites.length) { $("#re-kpis").replaceChildren(); $("#re-site").replaceChildren(); $("#re-corps").hidden = true; $("#re-etat").replaceChildren(attenteG("Francky attend la clé Google pour lire la Search Console.", d)); return; }
+  if (!sites.includes(re.site)) re.site = sites[0];
+  puces("#re-site", sites.map((s) => [s, SITES_G[s] ?? s]), re.site, (k) => { re.site = k; recherche(); });
+  $("#re-etat").replaceChildren(d.manque?.length || d.erreurs?.length ? el("p", { classe: "aide" }, el("b", { texte: "À noter : " }), [...(d.manque ?? []).map((x) => "manque " + x), ...(d.erreurs ?? [])].join(" ; ")) : "");
+  $("#re-corps").hidden = false;
+  const p = d.proprietes[re.site], t = p.total ?? {}, ta = p.totalAvant ?? {};
+  $("#re-maj").textContent = "du " + jj(p.periode[0]) + " au " + jj(p.periode[1]) + " · relevé par Francky " + ilya(d.genere);
+  $("#re-kpis").replaceChildren(
+    kpi("clic", "Clics depuis Google · 28 jours", el("span", {}, nb(t.clics), " ", evolG(t.clics, ta.clics)), "jusqu'au " + jj(p.periode[1]) + " (Google a 3 jours de retard)", sparkline(p.jours.map((j) => j.clics))),
+    kpi("oeil", "Impressions", el("span", {}, nb(t.impressions), " ", evolG(t.impressions, ta.impressions)), "fois où le site est apparu dans les résultats", sparkline(p.jours.map((j) => j.impressions))),
+    kpi("cible", "Taux de clic", pctG(t.ctr), "28 jours d'avant : " + pctG(ta.ctr)),
+    kpi("graph", "Position moyenne", el("span", {}, posG(t.position), " ", evolPosG(t.position, ta.position)), "1 = premier résultat ; plus bas, c'est mieux"));
+  graphe("#re-clics", (l) => barres(p.jours, [{ nom: "Clics", couleur: "var(--chart-1)", cle: (j) => j.clics }], { largeur: l }));
+  graphe("#re-impressions", (l) => barres(p.jours, [{ nom: "Impressions", couleur: "var(--chart-2)", cle: (j) => j.impressions }], { largeur: l }));
+  const pi = p.pistes ?? {};
+  $("#re-presque").replaceChildren(tableau([["Requête"], ["Impressions", "n"], ["Position", "n"], ["Page"]], (pi.presque ?? []).map((x) => [requeteG(x.requete), nb(x.impressions), posG(x.position), pageG(x.page)]),
+    "Aucune requête entre la 4e et la 20e place avec assez d'impressions."));
+  $("#re-peu").replaceChildren(tableau([["Requête"], ["Impressions", "n"], ["Taux de clic", "n"], ["Position", "n"], ["Page"]], (pi.peuCliquees ?? []).map((x) => [requeteG(x.requete), nb(x.impressions), pctG(x.ctr), posG(x.position), pageG(x.page)]),
+    "Rien à signaler : les requêtes bien placées sont cliquées normalement."));
+  $("#re-requetes").replaceChildren(tableau([["Requête"], ["Clics", "n"], ["Impressions", "n"], ["Taux de clic", "n"], ["Position", "n"], ["Évolution", "n"], ["Page"]],
+    (p.requetes ?? []).map((x) => [requeteG(x.requete), el("span", {}, nb(x.clics), " ", evolG(x.clics, x.avant?.clics)), nb(x.impressions), pctG(x.ctr), posG(x.position), evolPosG(x.position, x.avant?.position) ?? el("span", { classe: "faible", texte: "–" }), pageG(x.page)]),
+    "Pas encore de requête."));
+  $("#re-pages").replaceChildren(tableau([["Page"], ["Clics", "n"], ["Impressions", "n"], ["Taux de clic", "n"], ["Position", "n"], ["Évolution", "n"]],
+    (p.pages ?? []).map((x) => [pageG(x.page), el("span", {}, nb(x.clics), " ", evolG(x.clics, x.avant?.clics)), nb(x.impressions), pctG(x.ctr), posG(x.position), evolPosG(x.position, x.avant?.position) ?? el("span", { classe: "faible", texte: "–" })]),
+    "Pas encore de page."));
+  $("#re-baisse").replaceChildren(tableau([["Page"], ["Clics", "n"], ["Avant", "n"], ["Position", "n"], ["Avant", "n"]],
+    (pi.pagesEnBaisse ?? []).map((x) => [pageG(x.page), nb(x.clics), nb(x.clicsAvant), posG(x.position), posG(x.positionAvant)]), "Aucune page ne perd de clics."));
+  $("#re-nouvelles").replaceChildren(tableau([["Requête"], ["Impressions", "n"], ["Position", "n"], ["Page"]], (pi.nouvelles ?? []).map((x) => [requeteG(x.requete), nb(x.impressions), posG(x.position), pageG(x.page)]),
+    "Pas de nouvelle requête avec assez d'impressions."));
+  $("#re-pays").replaceChildren(tableau([["Pays"], ["Clics", "n"], ["Impressions", "n"], ["Position", "n"]], (p.pays ?? []).map((x) => [PAYS_G[x.pays] ?? x.pays.toUpperCase(), nb(x.clics), nb(x.impressions), posG(x.position)])));
+  $("#re-appareils").replaceChildren(tableau([["Appareil"], ["Clics", "n"], ["Impressions", "n"], ["Taux de clic", "n"], ["Position", "n"]], (p.appareils ?? []).map((x) => [APPAREILS_G[x.appareil] ?? x.appareil, nb(x.clics), nb(x.impressions), pctG(x.ctr), posG(x.position)])));
+}
+
 /* ---------- Usage ---------- */
 const MODELES = { "/": "Accueil", "/produit/*": "Fiche produit", "/meilleur-moment-pour-acheter/*": "Rayon", "/meilleur-moment-pour-acheter/": "Liste des rayons",
   "/guides/*": "Guide", "/guides/": "Liste des guides", "/quand-acheter/*": "Quand acheter : produit", "/quand-acheter/": "Quand acheter", "/comparer/*": "Comparatif",
@@ -902,7 +997,7 @@ depot.addEventListener("drop", (e) => e.dataTransfer.files[0] && importer(e.data
 let charge = 0;
 async function tout() {
   const b = $("#actualiser"), i = b.querySelector("svg"); b.disabled = true; i.classList.add("tourne");
-  await Promise.allSettled([decisions().then(messages), journal(), chiffres(), ventes(), daisycon(), us.charge ? usage() : null]);
+  await Promise.allSettled([decisions().then(messages), journal(), chiffres(), ventes(), daisycon(), us.charge ? usage() : null, re.charge ? recherche(true) : null]);
   charge = Date.now(); b.disabled = false; i.classList.remove("tourne");
 }
 $("#actualiser").addEventListener("click", tout);

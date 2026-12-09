@@ -12,3 +12,5 @@
 .fr-rdv li.now{background:var(--ink);color:var(--paper)}.fr-rdv li.now span{color:#c9c9ce}
 .fr-rdv b{font-size:18px}.fr-rdv small{display:block;font-size:14px;font-weight:500}.fr-rdv span{color:var(--muted)}.fr-rdv a{font-weight:600}
 @media (max-width:640px){.fr-rdv li{grid-template-columns:1fr}}
+/* Menu du site sur les pages France : « Plaques de cuisson » au lieu de « Taques de cuisson ». */
+body:has(.fr-nav) .mot-be{display:none}body:has(.fr-nav) .mot-fr{display:inline}

@@ -14,6 +14,7 @@ import tendance from "./bol-rayons/tendance.mjs";
 import mode from "./bol-rayons/mode.mjs";
 import loisirs from "./bol-rayons/loisirs.mjs";
 import bebeCuisine from "./bol-rayons/bebe-cuisine.mjs";
+import { propre } from "./noms-nl.mjs";
 export const RAYONS_BOL = {
   // Rayon venu uniquement de bol : la catégorie « Chariots de cuisine » (près de 500 produits), les 300 plus populaires.
   dessertes: { cats: ["30849"], max: 300 },
@@ -42,5 +43,5 @@ export function nomBol(titre) {
   // Un morceau trop long est coupé au mot plutôt qu'écarté : « Desserte de cuisine, Chariot de service à 3 niveaux en acier… ».
   for (const s of garde) { if (s === cg) continue; const n = t ? `${t}, ${s}` : s; if (n.length > 75 && t) { const c = n.slice(0, 75).replace(/[\s,(]+\S*$/, ""); if (c.length - t.length > 12) t = c; break; } t = n; }
   if (t.length > 75) t = t.slice(0, 75).replace(/[\s,]+\S*$/, "");
-  return cotes ? (t && !t.includes(cotes) ? `${t}, ${cotes}` : t || cotes) : t;
+  return propre(cotes ? (t && !t.includes(cotes) ? `${t}, ${cotes}` : t || cotes) : t);
 }

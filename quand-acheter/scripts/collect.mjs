@@ -1,6 +1,7 @@
 // Collecteur autonome : lancé chaque jour par GitHub Actions (gratuit), écrit dans data/ puis commit.
 // Respecte robots.txt (Disallow simples), 1 requête / 1,5 s par domaine, ne lit que des prix publics.
 import fs from "node:fs/promises";
+import { propre } from "../config/noms-nl.mjs";
 import path from "node:path";
 import { MERCHANTS } from "../config/merchants.mjs";
 import { parseLink } from "../config/links.mjs";
@@ -94,7 +95,7 @@ export function extractProduct(html) {
       const price = Number(String(o.price ?? "").replace(",", "."));
       if (!price) continue;
       return {
-        name: String(x.name || "").replace(/\s+/g, " ").trim(),
+        name: propre(String(x.name || "").replace(/\s+/g, " ")),
         brand: typeof x.brand === "string" ? x.brand : x.brand?.name || null,
         image: [].concat(x.image || [])[0] || null,
         gtin: x.gtin13 || x.gtin || x.gtin12 || x.ean || null,

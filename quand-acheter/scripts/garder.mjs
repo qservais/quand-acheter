@@ -3,6 +3,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { noter, slugify } from "./collect.mjs";
 import { SEULS_NL } from "../config/langues.mjs";
+import { propre } from "../config/noms-nl.mjs";
 const COTES_SEULES = /^([^,]{0,14}, )?\d+(?:[.,]\d+)? x \d+/;
 export const DATA = path.join(path.resolve(path.dirname(new URL(import.meta.url).pathname), ".."), "data"), DIR = path.join(DATA, "products");
 export const UA = "QuandAcheterBot/1.0 (+https://quandacheter.com/robot; suivi d'historique de prix)", today = new Date().toISOString().slice(0, 10);
@@ -13,7 +14,7 @@ export async function ouvrir(marchands) {
   const gtinNl = new Map(), table = (m) => SEULS_NL.has(m) ? gtinNl : gtin;
   for (const f of await fs.readdir(DIR)) { const r = await json(path.join(DIR, f)); if (!r) continue; P.set(r.id, r); if (r.gtin) table(r.merchant).set(r.gtin, r.id); }
   async function garder(x, merchant, category, neuve = true) {
-    if (!x.image || !x.name) return;
+    x = { ...x, name: propre(x.name) }; if (!x.image || !x.name) return;
     const autre = x.gtin && table(merchant).get(x.gtin);
     if (autre && autre !== x.id && P.get(autre)?.merchant !== merchant) { const l = (db.offers[autre] ||= {}), h = l[merchant]?.h ?? []; l[merchant] = { u: x.url, p: x.price, s: x.inStock ? 1 : 0, d: today, h: h.length && h.at(-1)[1] === x.price ? h : [...h, [today, x.price]].slice(-120) }; n.compares++; return; }
     if (autre && autre !== x.id) return; // doublon chez le même marchand

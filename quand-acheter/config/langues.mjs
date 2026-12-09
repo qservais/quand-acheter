@@ -1,5 +1,5 @@
 // Deux sites, un seul catalogue de prix : quandacheter.com (français) et wanneerkopen.com (néerlandais).
-import { nomNl } from "./noms-nl.mjs";
+import { nomNl, propre } from "./noms-nl.mjs";
 import { COFFRETS, FAMILLES, GUIDES, RAYONS, SEGMENTS } from "./adresses-nl.mjs";
 export const SITE_FR = "https://quandacheter.com", SITE_NL = "https://wanneerkopen.com";
 // Les liens entre les deux sites ne s'affichent qu'une fois le second en ligne.
@@ -12,8 +12,10 @@ const slugify = (t) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().
 // Maxi Zoo, IKEA et bol : seulement les fiches dont le nom néerlandais est connu.
 export const enNeerlandais = (p, db) => MARCHANDS_NL.has(p.merchant) && (!["maxizoo", "ikea", "bol"].includes(p.merchant) || !!db?.p?.[p.id]);
 // db : data/nl.json { p: { id: [nom publié ou null, chemin] } }
-export const nomDe = (p, db) => SEULS_NL.has(p.merchant) ? p.name : db?.p?.[p.id]?.[0] || nomNl(p.name, p.merchant);
-export const slugDe = (p, db) => { const fin = p.slug.match(/-(s?\d{4,})$/)?.[0] ?? "", n = slugify(nomDe(p, db)); return nomDe(p, db) === p.name ? p.slug : n.endsWith(fin) ? n : n + fin; };
+// L'adresse se calcule sur le nom brut (une adresse publiée ne change pas) ; le nom affiché a une ponctuation propre.
+const brut = (p, db) => SEULS_NL.has(p.merchant) ? p.name : db?.p?.[p.id]?.[0] || nomNl(p.name, p.merchant);
+export const nomDe = (p, db) => propre(brut(p, db));
+export const slugDe = (p, db) => { const fin = p.slug.match(/-(s?\d{4,})$/)?.[0] ?? "", n = slugify(brut(p, db)); return brut(p, db) === p.name ? p.slug : n.endsWith(fin) ? n : n + fin; };
 export function urlDe(p, db) {
   const c = db?.p?.[p.id]?.[1];
   if (p.merchant === "coolblue") return p.url.replace("/fr/produit/", "/nl/product/");

@@ -1,3 +1,4 @@
+import { propre } from "../../config/noms-nl.mjs";
 // Sépare le modèle (grand) de ses caractéristiques (petit).
 const COLOR = /^(noir|noire|blanc|blanche|gris|argent|argenté|bleu|rouge|vert|rose|or|violet|mauve|orange|beige|crème|jaune|titane|bordeaux|graphite|anthracite|minuit|lumière|bronze|black|white|grey|silver|pearl|menthe|turquoise|brun|cerise|acier|inox|zwart|lavande|squad)$/i;
 // Couleur, clavier ou bracelet : ce qui ne change ni la machine ni, en général, le prix.
@@ -18,7 +19,8 @@ export function split(name: string, brand?: string | null): { base: string; spec
   if (rest) { const parts = rest.match(/\d+\s?(?:Go|To|GB|TB)(?:\s?\/\s?\d+\s?(?:Go|To|GB|TB))?|\d{2}\s?mm|AZERTY|QWERTY|[45]G\b|Wifi(?:\s\+\s5G)?|Cellular|\+ .+$|[^\s].*?(?=\s(?:\d+\s?(?:Go|To|GB|TB|mm)|AZERTY|QWERTY|[45]G\b|Wifi|Cellular|\+ )|$)/gi) ?? [rest]; specs.push(...parts.map((x) => x.trim().replace(/^\+ /, "avec ")).filter(Boolean)); }
   // La marque seule ne suffit pas : « Bosch » devient « Bosch WGG244Z0FG ».
   if (!/\s/.test(base.trim()) && specs.length && base.trim() === name.trim().split(" ")[0]) base = `${base.trim()} ${specs.shift()}`;
-  return { base: base.replace(/[\s,/–-]+$/, ""), specs };
+  // Ponctuation laissée par ce qu'on a retiré : « De'Longhi, ECAM220.22.GB, Volautomatische » ne devient pas « De'Longhi, , Volautomatische ».
+  return { base: propre(base).replace(/[\s,/–-]+$/, ""), specs: specs.map(propre).filter(Boolean) };
 }
 
 // Nom court pour les résultats de recherche : sans détails entre parenthèses, coupé à un mot.

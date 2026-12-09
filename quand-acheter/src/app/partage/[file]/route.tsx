@@ -1,11 +1,28 @@
+import fs from "node:fs";
+import path from "node:path";
+import { createHash } from "node:crypto";
 import { ImageResponse } from "next/og";
-import { cards } from "@/lib/share";
+import { cards, type Card } from "@/lib/share";
+import { LANGUE } from "@/lib/langue";
 export const dynamic = "force-static"; export const dynamicParams = false;
 export const generateStaticParams = () => [...cards().keys()].map((k) => ({ file: `${k}.png` }));
 const cut = (t: string, n: number) => (t.length > n ? `${t.slice(0, n - 1).replace(/[\s,]+\S*$/, "")}…` : t);
+// Version du dessin : à changer quand le gabarit change, pour que les images gardées en cache soient refaites.
+const GABARIT = "1";
+// Avec PARTAGE_CACHE (dossier absolu), une image déjà dessinée pour la même carte est reprise telle quelle : <sha1 de la carte>.png.
 export async function GET(_: Request, { params }: { params: Promise<{ file: string }> }) {
-  const c = cards().get((await params).file.replace(/\.png$/, ""))!(), title = cut(c.title, 74);
-  const size = c.points && title.length > 18 ? 66 : c.list ? 84 : title.length > 52 ? 64 : title.length > 30 ? 78 : title.length > 18 ? 98 : 122;
+  const c = cards().get((await params).file.replace(/\.png$/, ""))!(), dir = process.env.PARTAGE_CACHE;
+  if (!dir) return dessin(c);
+  const f = path.join(dir, `${createHash("sha1").update(`${GABARIT}\n${LANGUE}\n${JSON.stringify(c)}`).digest("hex")}.png`), type = { "Content-Type": "image/png" };
+  try { const b = fs.readFileSync(f), t = new Date(); fs.utimesSync(f, t, t); return new Response(b, { headers: type }); } catch {}
+  const b = Buffer.from(await dessin(c).arrayBuffer());
+  // Plusieurs processus construisent en même temps : fichier temporaire, puis renommage.
+  try { fs.mkdirSync(dir, { recursive: true }); const tmp = `${f}.${process.pid}.${Date.now()}.tmp`; fs.writeFileSync(tmp, b); fs.renameSync(tmp, f); } catch {}
+  return new Response(b, { headers: type });
+}
+function dessin(c: Card) {
+  const title = cut(c.title, 74);
+  const size = c.points && title.length > 18 ? 66 : c.list ? (c.sub || title.length > 36 ? 64 : 84) : title.length > 52 ? 64 : title.length > 30 ? 78 : title.length > 18 ? 98 : 122;
   const W = 1040, H = 110, pts = c.points?.slice(-60), lo = pts ? Math.min(...pts) : 0, hi = pts ? Math.max(...pts) : 1;
   const line = pts?.map((p, i) => `${Math.round((i / (pts.length - 1)) * W)},${Math.round(6 + (1 - (p - lo) / (hi - lo || 1)) * (H - 12))}`).join(" ");
   return new ImageResponse(

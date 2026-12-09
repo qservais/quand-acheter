@@ -3000,5 +3000,14 @@
 "src/lib/push.ts::PushManager": "PushManager",
 "src/lib/push.ts::Notification": "Notification",
 "src/lib/push.ts::(display-mode: standalone)": "(display-mode: standalone)",
-"Quand vous arrivez sur le site, nous comptons aussi, de la même façon, si vous venez d’un de nos e-mails ou d’une de nos notifications, si le site est ouvert comme une application installée, ou si vous êtes venu sans passer par un autre site : ce sont seulement des totaux par jour, gardés 90 jours, et rien n’est lu ni enregistré sur votre appareil pour cela.": "Wanneer je op de site aankomt, tellen we op dezelfde manier ook of je via een van onze e-mails of meldingen komt, of de site als geïnstalleerde app geopend is, of dat je rechtstreeks kwam zonder langs een andere site te gaan: alleen totalen per dag, 90 dagen bewaard, en daarvoor wordt niets op je toestel gelezen of opgeslagen."
+"Quand vous arrivez sur le site, nous comptons aussi, de la même façon, si vous venez d’un de nos e-mails ou d’une de nos notifications, si le site est ouvert comme une application installée, ou si vous êtes venu sans passer par un autre site : ce sont seulement des totaux par jour, gardés 90 jours, et rien n’est lu ni enregistré sur votre appareil pour cela.": "Wanneer je op de site aankomt, tellen we op dezelfde manier ook of je via een van onze e-mails of meldingen komt, of de site als geïnstalleerde app geopend is, of dat je rechtstreeks kwam zonder langs een andere site te gaan: alleen totalen per dag, 90 dagen bewaard, en daarvoor wordt niets op je toestel gelezen of opgeslagen.",
+  "Prix relevés chaque jour": "Prijzen elke dag gemeten",
+  "{0} magasins belges comparés": "{0} Belgische winkels vergeleken",
+  "{0} marques suivies chaque jour": "{0} merken die we elke dag volgen",
+  "{0} sélections dans {1} rayons": "{0} selecties in {1} afdelingen",
+  "Suivi des prix": "Prijzen volgen",
+  "{0} produits déjà suivis chaque jour": "{0} producten die we al elke dag volgen",
+  "{0} produits en stock": "{0} producten op voorraad",
+  "Le moins cher sur {0} des {1} produits comparés": "Goedkoopste voor {0} van {1} vergeleken producten",
+  "{0} {1} en stock": "{0} {1} op voorraad"
 }

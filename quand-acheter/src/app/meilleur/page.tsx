@@ -2,7 +2,7 @@ import { tranches } from "@/lib/tranches";
 import { pasChers } from "@/lib/pas-cher";
 import { crumbs, ldJson } from "@/lib/market";
 import { page as share } from "@/lib/share";
-export const metadata = share({ title: "Quel modèle choisir pour votre budget ? Sélections par fourchette de prix", description: "Machine à café entre 100 et 300 €, téléviseur entre 500 et 800 €, smartphone entre 200 et 400 €… Pour chaque budget, les modèles en stock en Belgique et notre choix du jour, d’après les prix relevés.", path: "/meilleur/" });
+export const metadata = share({ title: "Quel modèle choisir pour votre budget ? Sélections par fourchette de prix", description: "Machine à café entre 100 et 300 €, téléviseur entre 500 et 800 €, smartphone entre 200 et 400 €… Pour chaque budget, les modèles en stock en Belgique et notre choix du jour, d’après les prix relevés.", path: "/meilleur/", img: "meilleurs" });
 export default function Page() {
   // Par rayon : le pas cher d'abord (quand il est indexable), puis les fourchettes.
   const l = tranches().filter((t) => t.ok), pc = pasChers().filter((x) => x.ok), rayons = [...new Map([...pc, ...l].map((t) => [t.cat, t.c])).values()].sort((a, b) => a.name.localeCompare(b.name, "fr"));

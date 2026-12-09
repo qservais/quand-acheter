@@ -11,7 +11,7 @@ export const dynamicParams = false;
 export const generateStaticParams = () => magasins().map((m) => ({ slug: m.slug }));
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const m = magasin((await params).slug); if (!m) return {};
-  return { ...share({ title: `${m.name} : vrais prix et promos du jour en Belgique`, description: m.moins.length ? `${m.items.length} produits ${m.name} en stock, prix relevés chaque jour. ${m.name} est le moins cher sur ${m.moins.length} d’entre eux${m.baisses.length ? `, ${m.baisses.length} en vraie baisse` : ""}.` : `${m.items.length} produits ${m.name} en stock, prix relevés chaque jour en Belgique, avec leur plus bas prix connu.`, path: m.path }), robots: { index: m.ok, follow: true } };
+  return { ...share({ title: `${m.name} : vrais prix et promos du jour en Belgique`, description: m.moins.length ? `${m.items.length} produits ${m.name} en stock, prix relevés chaque jour. ${m.name} est le moins cher sur ${m.moins.length} d’entre eux${m.baisses.length ? `, ${m.baisses.length} en vraie baisse` : ""}.` : `${m.items.length} produits ${m.name} en stock, prix relevés chaque jour en Belgique, avec leur plus bas prix connu.`, path: m.path, img: `magasin-${m.slug}` }), robots: { index: m.ok, follow: true } };
 }
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const m = magasin((await params).slug); if (!m) notFound();

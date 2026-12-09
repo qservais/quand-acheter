@@ -10,7 +10,7 @@ import type { PasCher } from "@/lib/pas-cher";
 const liste = (l: string[]) => l.join(", ").replace(/, ([^,]+)$/, " et $1");
 export const metaPasCher = (x: PasCher) => {
   const n1 = x.top[0], bas = Math.min(...x.liste.map((k) => price(k.p)));
-  return { ...share({ title: x.title, description: `Classement de ${x.liste.length} ${x.c.name.toLowerCase()} à moins de ${euros(x.max)} €, d’après leurs prix en Belgique. N° 1 du jour : ${n1.p.name} à ${rond(price(n1.p))} chez ${n1.chez}. Dès ${rond(bas)}.`, path: x.path, img: `rayon-${x.cat}` }), robots: { index: x.ok, follow: true } };
+  return { ...share({ title: x.title, description: `Classement de ${x.liste.length} ${x.c.name.toLowerCase()} à moins de ${euros(x.max)} €, d’après leurs prix en Belgique. N° 1 du jour : ${n1.p.name} à ${rond(price(n1.p))} chez ${n1.chez}. Dès ${rond(bas)}.`, path: x.path, img: `meilleur-${x.slug}` }), robots: { index: x.ok, follow: true } };
 };
 export default function PasCherPage({ x }: { x: PasCher }) {
   const c = x.c, n = x.top.length, n1 = x.top[0], day = meta().lastRun?.slice(0, 10) ?? "", mois = liste(c.bestMonths.map((m) => MONTHS[m - 1])), rep = reperesEntre(x.cat, 0, x.max);

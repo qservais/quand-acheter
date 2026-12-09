@@ -2,7 +2,7 @@
 // - clics vers les marchands, en direct, lus dans la base D1 « clics » (jours en UTC) ;
 // - ventes bol importées depuis le rapport de l'espace partenaire (table D1 « ventes_bol », montants privés) ;
 // - visites, sources et ventes Awin jour par jour, lues dans les métriques du matin (quand-acheter/pilote/metriques/<jour>.json) ;
-// - retour des visiteurs : alertes et notifications (table « fidelite »), abonnements actifs (« push_abonnes »), entrées par provenance (« usage_entrees »).
+// - retour des visiteurs : alertes, notifications et lettre du jeudi avec son encart (table « fidelite »), abonnements actifs (« push_abonnes »), entrées par provenance (« usage_entrees »).
 import { TABLE_BOL } from "./bol.js";
 import { PROVENANCES } from "../api/usage.js";
 import { SECTIONS, sectionDe } from "../../config/sections-suivies.mjs";
@@ -65,7 +65,7 @@ async function ventesBol(db, d7, d30) {
 
 // Retour des visiteurs sur 7 jours, 30 jours et depuis le début (fidelite est gardée sans limite, usage_entrees 90 jours).
 // Une table absente (rien encore inscrit) donne des zéros, jamais une erreur.
-const EVENEMENTS = ["alerte-demande", "alerte-arret", "push-abonnement", "push-arret", "push-envoi", "push-mort"];
+const EVENEMENTS = ["alerte-demande", "alerte-arret", "push-abonnement", "push-arret", "push-envoi", "push-mort", "encart-vu", "encart-ferme", "lettre-encart", "lettre-page"];
 export async function retour(db, d7, d30) {
   const lire = async (sql, ...a) => { try { return (await db.prepare(sql).bind(...a).all()).results ?? []; } catch { return []; } };
   const per = (x, k) => ({ j7: x?.[k + "7"] ?? 0, j30: x?.[k + "30"] ?? 0, tout: x?.[k] ?? 0 }), premier = (l) => l.reduce((d, x) => (!d || x.debut < d ? x.debut : d), null);

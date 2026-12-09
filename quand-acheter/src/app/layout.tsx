@@ -7,6 +7,7 @@ import Motion from "@/components/Motion";
 import Bandeau from "@/components/Bandeau";
 import TabBar from "@/components/TabBar";
 import Dock from "@/components/Dock";
+import EncartLettre from "@/components/EncartLettre";
 import Suivis from "@/components/Suivis";
 import Menu, { Burger, PiedRayons } from "@/components/Menu";
 import Espace from "@/components/Espace";
@@ -85,6 +86,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </footer>
         <TabBar />
         <Dock />
+        <EncartLettre />
         <Menu />
         <Motion />
         <Espace />

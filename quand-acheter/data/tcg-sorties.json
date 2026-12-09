@@ -1,0 +1,588 @@
+{
+ "note": "Prochaines sorties des jeux de cartes à collectionner (produits scellés). Dates lues sur les sites officiels : « officiel » = date écrite par l'éditeur sur la page citée (source) ; « a_confirmer » = pas de date officielle claire. verifie = dernière relecture à la main ; lu = dernière lecture réussie par scripts/tcg-sorties.mjs ; modifie = dernier jour où une date a changé. precision : jour, mois (periode AAAA-MM) ou trimestre (periode AAAA-Tn). langue : langue de la version dont la date est publiée.",
+ "jeux": {
+  "pokemon": {
+   "nom": "Pokémon JCC",
+   "verifie": "2026-12-09",
+   "lu": "2026-12-09T06:26:39.613Z",
+   "modifie": "2026-12-09",
+   "lecture": "https://press.pokemon.com/en/Items/Schedule?period=All&types=3",
+   "comment": "Site presse officiel de The Pokémon Company : un tableau HTML simple (Produit / Date de sortie), trié par date décroissante, qui se lit sans JavaScript. Ne contient que les extensions principales, pas chaque coffret. pokemon.com/fr est protégé par un anti-bot (« Pardon Our Interruption ») et ne doit pas servir à un script.",
+   "sorties": [
+    {
+     "nom_fr": "Méga-Évolution – Poings Fluides",
+     "nom_en": "Mega Evolution—Flowing Fists",
+     "type": "extension",
+     "date": "2027-02-06",
+     "precision": "jour",
+     "langue": "fr",
+     "statut": "officiel",
+     "source": "https://www.pokemon.com/fr/actualites/lextension-mega-evolution-poings-fluides-du-jcc-pokemon-arrive-le-6-fevrier-2027",
+     "extrait": "Date de sortie 6 févr. 2027",
+     "note": "Avant-premières à partir du 23 janvier 2027 (press.pokemon.com)."
+    },
+    {
+     "nom_fr": "Méga-Évolution – Poings Fluides : boosters, coffret Dresseur d'élite et collections",
+     "nom_en": "Mega Evolution—Flowing Fists Elite Trainer Box, booster packs, collections",
+     "type": "coffret",
+     "date": "2027-02-06",
+     "precision": "jour",
+     "langue": "en",
+     "statut": "officiel",
+     "source": "https://press.pokemon.com/en/MEDIA-ALERT-Z-Mega-Evolution-Pokemon-to-Debut-in-New-Pokemon-Trading-C",
+     "extrait": "available beginning Saturday, Feb. 6, 2027",
+     "note": "Le communiqué officiel cite les boosters, le coffret Dresseur d'élite et des collections, sans date propre à chaque produit."
+    }
+   ],
+   "dernieres": [
+    {
+     "nom_fr": "Méga-Évolution – Règne Delta",
+     "nom_en": "Mega Evolution—Delta Reign",
+     "type": "extension",
+     "date": "2026-11-06",
+     "precision": "jour",
+     "langue": "en",
+     "statut": "officiel",
+     "source": "https://press.pokemon.com/en/Items/Schedule?period=All&types=3",
+     "extrait": "Pokémon TCG: Mega Evolution—Delta Reign — November 6, 2026"
+    },
+    {
+     "nom_fr": "30e anniversaire",
+     "nom_en": "30th Celebration",
+     "type": "extension speciale",
+     "date": "2026-09-16",
+     "precision": "jour",
+     "langue": "en",
+     "statut": "officiel",
+     "source": "https://press.pokemon.com/en/Items/Schedule?period=All&types=3",
+     "extrait": "Pokémon TCG: 30th Celebration — September 16, 2026"
+    },
+    {
+     "nom_fr": "Méga-Évolution – Nuit Noire",
+     "nom_en": "Mega Evolution—Pitch Black",
+     "type": "extension",
+     "date": "2026-07-17",
+     "precision": "jour",
+     "langue": "en",
+     "statut": "officiel",
+     "source": "https://press.pokemon.com/en/Items/Schedule?period=All&types=3",
+     "extrait": "Pokémon TCG: Mega Evolution—Pitch Black — July 17, 2026"
+    }
+   ]
+  },
+  "onepiece": {
+   "nom": "One Piece Card Game",
+   "verifie": "2026-12-09",
+   "lu": "2026-12-09T06:26:43.494Z",
+   "modifie": "2026-12-09",
+   "lecture": "https://fr.onepiece-cardgame.com/products/",
+   "comment": "Le site officiel Bandai existe en version française. Liste HTML paginée (?page=2…) qui donne pour chaque produit le nom, le code [OP-xx] et « Date de sortie ». Facile à lire avec un script. La version anglaise NA/EU : https://en.onepiece-cardgame.com/products/. Attention : coquilles possibles (le DP-13 est daté « 20 novembre 2020 »).",
+   "sorties": [
+    {
+     "nom_fr": "DECK DE DÉMARRAGE -Les Pirates et la Princesse du Désert-",
+     "nom_en": "STARTER DECK -The Desert Princess and the Pirates-",
+     "code": "ST-37",
+     "type": "deck",
+     "date": "2026-12-18",
+     "precision": "jour",
+     "langue": "fr",
+     "statut": "officiel",
+     "source": "https://fr.onepiece-cardgame.com/products/",
+     "extrait": "Date de sortie 18 décembre 2026"
+    },
+    {
+     "nom_fr": "DECK DE DÉMARRAGE -Baroque Works-",
+     "nom_en": "STARTER DECK -Baroque Works-",
+     "code": "ST-38",
+     "type": "deck",
+     "date": "2026-12-18",
+     "precision": "jour",
+     "langue": "fr",
+     "statut": "officiel",
+     "source": "https://fr.onepiece-cardgame.com/products/",
+     "extrait": "Date de sortie 18 décembre 2026"
+    },
+    {
+     "nom_fr": "EXTRA BOOSTER -EAST BLUE-",
+     "nom_en": "EXTRA BOOSTER -EAST BLUE-",
+     "code": "EB-06",
+     "type": "extension",
+     "date": "2027-01-29",
+     "precision": "jour",
+     "langue": "fr",
+     "statut": "officiel",
+     "source": "https://fr.onepiece-cardgame.com/products/",
+     "extrait": "Date de sortie 29 janvier 2027"
+    },
+    {
+     "nom_fr": "BOOSTER -ALLÔ LE MONDE, VOUS M'ENTENDEZ ?-",
+     "nom_en": "BOOSTER PACK -COME IN, WORLD-",
+     "code": "OP-19",
+     "type": "extension",
+     "date": "2027-03-05",
+     "precision": "jour",
+     "langue": "fr",
+     "statut": "officiel",
+     "source": "https://fr.onepiece-cardgame.com/products/",
+     "extrait": "Date de sortie 5 mars 2027",
+     "note": "Avant-première le 26 février 2027 (site officiel en anglais)."
+    },
+    {
+     "nom_fr": "PREMIUM EXTRA BOOSTER -LE DESSIN DE VOS RÊVES-",
+     "nom_en": "PREMIUM EXTRA BOOSTER -THE DRAWING OF YOUR DREAMS-",
+     "code": "PEB-01",
+     "type": "extension",
+     "date": "2027-04-23",
+     "precision": "jour",
+     "langue": "fr",
+     "statut": "officiel",
+     "source": "https://fr.onepiece-cardgame.com/products/",
+     "extrait": "Date de sortie 23 avril 2027"
+    }
+   ],
+   "dernieres": [
+    {
+     "nom_fr": "Illustration Box Vol.9 / Vol.10",
+     "nom_en": "Illustration Box Vol.9 / Vol.10",
+     "type": "coffret",
+     "date": "2026-12-04",
+     "precision": "jour",
+     "langue": "fr",
+     "statut": "officiel",
+     "source": "https://fr.onepiece-cardgame.com/products/",
+     "extrait": "Date de sortie 4 décembre 2026"
+    },
+    {
+     "nom_fr": "BOOSTER -LA DOMINATION DE DIEU-",
+     "nom_en": "BOOSTER PACK -THE DOMINANCE OF GOD-",
+     "code": "OP-18",
+     "type": "extension",
+     "date": "2026-11-20",
+     "precision": "jour",
+     "langue": "fr",
+     "statut": "officiel",
+     "source": "https://fr.onepiece-cardgame.com/products/",
+     "extrait": "Date de sortie 20 novembre 2026"
+    },
+    {
+     "nom_fr": "EXTRA BOOSTER -ONE PIECE HEROINES EDITION vol.2-",
+     "nom_en": "EXTRA BOOSTER -ONE PIECE HEROINES EDITION vol.2-",
+     "code": "EB-05",
+     "type": "extension",
+     "date": "2026-10-30",
+     "precision": "jour",
+     "langue": "fr",
+     "statut": "officiel",
+     "source": "https://fr.onepiece-cardgame.com/products/?page=2",
+     "extrait": "Date de sortie 30 octobre 2026"
+    }
+   ]
+  },
+  "lorcana": {
+   "nom": "Disney Lorcana",
+   "verifie": "2026-12-09",
+   "lu": "2026-12-09T06:26:48.043Z",
+   "modifie": "2026-12-09",
+   "lecture": "https://disneylorcana.com/fr/product/into-the-inkdark/",
+   "comment": "Possible mais fragile. Chaque extension à venir a sa page (/fr/product/<slug>/) avec « Avant-première : … » et « Lancement officiel : … ». Une fois l'extension sortie, la page affiche seulement « Disponible maintenant ». La liste « Prochainement » se trouve sur https://disneylorcana.com/fr/ et un flux RSS des actualités existe : https://disneylorcana.com/en/feed/. La date est parfois donnée seulement au trimestre.",
+   "sorties": [
+    {
+     "nom_fr": "Entrez en Encresombre",
+     "nom_en": "Into the Inkdark",
+     "type": "extension",
+     "date": "2027-02-12",
+     "precision": "jour",
+     "langue": "fr",
+     "statut": "officiel",
+     "source": "https://disneylorcana.com/fr/product/into-the-inkdark/",
+     "extrait": "Lancement officiel: 12 février, 2027",
+     "note": "Avant-première le 5 février 2027."
+    },
+    {
+     "nom_fr": "Aventure Cosmique",
+     "nom_en": "Cosmic Quest",
+     "type": "extension",
+     "precision": "trimestre",
+     "periode": "2027-T2",
+     "langue": "fr",
+     "statut": "officiel",
+     "source": "https://disneylorcana.com/fr/product/cosmic-quest/",
+     "extrait": "Sortie prévue au 2e trimestre 2027"
+    }
+   ],
+   "dernieres": [
+    {
+     "nom_fr": "Hyperia City",
+     "nom_en": "Hyperia City",
+     "type": "extension",
+     "date": "2026-10-23",
+     "precision": "jour",
+     "langue": "en",
+     "statut": "officiel",
+     "source": "https://disneylorcana.com/en/news/2026/09/disney-lorcana-trading-card-game-heads-to-hyperia-city/",
+     "extrait": "will be available everywhere on October 23rd",
+     "note": "Avant-première le 16 octobre 2026."
+    },
+    {
+     "nom_fr": "Invasion épineuse!",
+     "nom_en": "Attack of the Vine!",
+     "type": "extension",
+     "date": "2026-07-24",
+     "precision": "jour",
+     "langue": "en",
+     "statut": "officiel",
+     "source": "https://disneylorcana.com/en/product/attack-of-the-vine/",
+     "extrait": "Everywhere: July 24, 2026"
+    }
+   ]
+  },
+  "magic": {
+   "nom": "Magic: The Gathering",
+   "verifie": "2026-12-09",
+   "lu": "2026-12-09T06:26:48.950Z",
+   "modifie": "2026-12-09",
+   "lecture": "https://magic.wizards.com/fr/products",
+   "comment": "Page « Produits » en français, rendue côté serveur. Elle sépare « Bientôt » et « Maintenant disponible » et donne la date de chaque extension (5 février 2027, etc.). Le format des dates n'est pas toujours le même (« 2 OCTOBRE 2026 », « Février 2027 » dans le bandeau) : prévoir un parseur tolérant. Pas de date par produit dérivé (bundle, collector, decks Commander), seulement la date de l'extension.",
+   "sorties": [
+    {
+     "nom_fr": "Nauctis : le royaume des profondeurs",
+     "nom_en": "Nauctis: The Sunken Realm",
+     "type": "extension",
+     "date": "2027-02-05",
+     "precision": "jour",
+     "langue": "fr",
+     "statut": "officiel",
+     "source": "https://magic.wizards.com/fr/products/nauctis-the-sunken-realm",
+     "extrait": "Date de sortie : 5 février 2027",
+     "note": "Boosters, boosters collector, bundle, decks Commander : la date est celle de l'extension, pas de date propre à chaque produit."
+    },
+    {
+     "nom_fr": "Magic: The Gathering | Marvel: Darkhold Destiny",
+     "nom_en": "Magic: The Gathering | Marvel: Darkhold Destiny",
+     "type": "extension",
+     "date": "2027-04-09",
+     "precision": "jour",
+     "langue": "fr",
+     "statut": "officiel",
+     "source": "https://magic.wizards.com/fr/products",
+     "extrait": "Marvel: Darkhold Destiny — 9 avril 2027",
+     "note": "La liste des produits donne le 9 avril 2027 ; la page du produit écrit « 9 avril » sans l'année."
+    },
+    {
+     "nom_fr": "Kamigawa : l'invasion des titans",
+     "nom_en": "Kamigawa: Titanbreach",
+     "type": "extension",
+     "date": "2027-06-04",
+     "precision": "jour",
+     "langue": "fr",
+     "statut": "officiel",
+     "source": "https://magic.wizards.com/fr/products/kamigawa-titanbreach",
+     "extrait": "Date de sortie : 4 juin 2027"
+    },
+    {
+     "nom_fr": "Zhalfir",
+     "nom_en": "Zhalfir",
+     "type": "extension",
+     "date": "2027-10-01",
+     "precision": "jour",
+     "langue": "fr",
+     "statut": "officiel",
+     "source": "https://magic.wizards.com/fr/products",
+     "extrait": "Zhalfir — 1er octobre 2027"
+    }
+   ],
+   "dernieres": [
+    {
+     "nom_fr": "Star Trek",
+     "nom_en": "Star Trek",
+     "type": "extension",
+     "date": "2026-11-13",
+     "precision": "jour",
+     "langue": "fr",
+     "statut": "officiel",
+     "source": "https://magic.wizards.com/fr/products",
+     "extrait": "Star Trek — 13 novembre 2026"
+    },
+    {
+     "nom_fr": "Réalité fracturée",
+     "nom_en": "Reality Fracture",
+     "type": "extension",
+     "date": "2026-10-02",
+     "precision": "jour",
+     "langue": "fr",
+     "statut": "officiel",
+     "source": "https://magic.wizards.com/fr/products",
+     "extrait": "Réalité fracturée — 2 OCTOBRE 2026"
+    },
+    {
+     "nom_fr": "Le Hobbit",
+     "nom_en": "The Hobbit",
+     "type": "extension",
+     "date": "2026-08-14",
+     "precision": "jour",
+     "langue": "fr",
+     "statut": "officiel",
+     "source": "https://magic.wizards.com/fr/products",
+     "extrait": "Le Hobbit — 14 août 2026"
+    }
+   ]
+  },
+  "yugioh": {
+   "nom": "Yu-Gi-Oh! JCC",
+   "verifie": "2026-12-09",
+   "lu": "2026-12-09T06:26:50.563Z",
+   "modifie": "2026-12-09",
+   "lecture": "https://www.yugioh-card.com/eu/fr/product-category/boosters/",
+   "comment": "Lecture en deux temps. Les pages de catégorie (boosters, decks-de-structure, autres, boites) listent les produits sans date. Chaque fiche produit (/eu/fr/product/<slug>/) a un champ « Release Date: 18 March 2027 » (en anglais, même sur le site FR). Faisable, mais il faut ouvrir chaque fiche. L'API WordPress n'est pas exposée (wp-json renvoie 404).",
+   "sorties": [
+    {
+     "nom_fr": "Deck De Structure : Seto Kaiba",
+     "nom_en": "Structure Deck: Seto Kaiba",
+     "type": "deck",
+     "date": "2026-12-10",
+     "precision": "jour",
+     "langue": "fr",
+     "statut": "officiel",
+     "source": "https://www.yugioh-card.com/eu/fr/product/structure-deck-seto-kaiba/",
+     "extrait": "Release Date: 10 December 2026"
+    },
+    {
+     "nom_fr": "Deck De Structure : Yugi Muto",
+     "nom_en": "Structure Deck: Yugi Muto",
+     "type": "deck",
+     "date": "2026-12-10",
+     "precision": "jour",
+     "langue": "fr",
+     "statut": "officiel",
+     "source": "https://www.yugioh-card.com/eu/fr/product/structure-deck-yugi-muto/",
+     "extrait": "Release Date: 10 December 2026"
+    },
+    {
+     "nom_fr": "Le Phénix Éternel",
+     "nom_en": "Immortal Phoenix",
+     "type": "extension",
+     "date": "2027-01-28",
+     "precision": "jour",
+     "langue": "fr",
+     "statut": "officiel",
+     "source": "https://www.yugioh-card.com/eu/fr/product/immortal-phoenix/",
+     "extrait": "Release Date: 28 January 2027"
+    },
+    {
+     "nom_fr": "Structure Deck: HERO Force",
+     "nom_en": "Structure Deck: HERO Force",
+     "type": "deck",
+     "date": "2027-02-25",
+     "precision": "jour",
+     "langue": "fr",
+     "statut": "officiel",
+     "source": "https://www.yugioh-card.com/eu/fr/product/structure-deck-hero-force/",
+     "extrait": "Release Date: 25 February 2027",
+     "note": "Nom français pas encore publié."
+    },
+    {
+     "nom_fr": "Maze of Machines",
+     "nom_en": "Maze of Machines",
+     "type": "extension",
+     "date": "2027-03-18",
+     "precision": "jour",
+     "langue": "fr",
+     "statut": "officiel",
+     "source": "https://www.yugioh-card.com/eu/fr/product/maze-of-machines/",
+     "extrait": "Release Date: 18 March 2027",
+     "note": "Nom français pas encore publié."
+    }
+   ],
+   "dernieres": [
+    {
+     "nom_fr": "Les Glorieux Vainqueurs",
+     "nom_en": "Glorious Victors",
+     "type": "extension",
+     "date": "2026-12-03",
+     "precision": "jour",
+     "langue": "fr",
+     "statut": "officiel",
+     "source": "https://www.yugioh-card.com/eu/fr/product/glorious-victors/",
+     "extrait": "Release Date: 3 December 2026"
+    },
+    {
+     "nom_fr": "Les Maîtres Fantastiques",
+     "nom_en": "Magnificent Maestros",
+     "type": "coffret",
+     "date": "2026-11-12",
+     "precision": "jour",
+     "langue": "fr",
+     "statut": "officiel",
+     "source": "https://www.yugioh-card.com/eu/fr/product/magnificent-maestros/",
+     "extrait": "Release Date: 12 November 2026"
+    },
+    {
+     "nom_fr": "Au-Delà du Courage",
+     "nom_en": "Beyond the Brave",
+     "type": "extension",
+     "date": "2026-10-08",
+     "precision": "jour",
+     "langue": "fr",
+     "statut": "officiel",
+     "source": "https://www.yugioh-card.com/eu/fr/product/beyond-the-brave/",
+     "extrait": "Release Date: 8 October 2026"
+    }
+   ]
+  },
+  "dragonball": {
+   "nom": "Dragon Ball Super Card Game (Fusion World et Masters)",
+   "verifie": "2026-12-09",
+   "lu": "2026-12-09T06:26:53.888Z",
+   "modifie": "2026-12-09",
+   "lecture": "https://www.dbs-cardgame.com/fw/en/products/",
+   "comment": "Fusion World : liste HTML en anglais (NA/LatAm/Europe/Océanie), avec code [FBxx] et « Release Date » par produit. Pas de version FR. Le format de date varie (« 2027.01.15 »). Masters : https://www.dbs-cardgame.com/europe-fr/produits/ (en français) affiche seulement la date du dernier set. Les dates se lisent sur les fiches /europe-fr/produits/dbs-bXX.php. Faisable avec un script.",
+   "sorties": [
+    {
+     "nom_fr": "BOOSTER PACK -REACH THE GOD- (Fusion World)",
+     "nom_en": "BOOSTER PACK -REACH THE GOD-",
+     "code": "FB12",
+     "type": "extension",
+     "date": "2026-12-18",
+     "precision": "jour",
+     "langue": "en",
+     "statut": "officiel",
+     "source": "https://www.dbs-cardgame.com/fw/en/products/",
+     "extrait": "BOOSTER PACK -REACH THE GOD- [FB12] December 18, 2026"
+    },
+    {
+     "nom_fr": "STORY BOOSTER 02 (Fusion World)",
+     "nom_en": "STORY BOOSTER 02",
+     "code": "ST02",
+     "type": "extension",
+     "date": "2027-01-15",
+     "precision": "jour",
+     "langue": "en",
+     "statut": "officiel",
+     "source": "https://www.dbs-cardgame.com/fw/en/products/",
+     "extrait": "STORY BOOSTER 02 [ST02] 2027.01.15"
+    },
+    {
+     "nom_fr": "STARTER DECK THE SAIYAN RAISED ON EARTH (Fusion World)",
+     "nom_en": "STARTER DECK THE SAIYAN RAISED ON EARTH",
+     "code": "FS13",
+     "type": "deck",
+     "date": "2027-01-22",
+     "precision": "jour",
+     "langue": "en",
+     "statut": "officiel",
+     "source": "https://www.dbs-cardgame.com/fw/en/products/",
+     "extrait": "[FS13] January 22, 2027"
+    },
+    {
+     "nom_fr": "STARTER DECK THE PRINCE OF SAIYAN (Fusion World)",
+     "nom_en": "STARTER DECK THE PRINCE OF SAIYAN",
+     "code": "FS14",
+     "type": "deck",
+     "date": "2027-01-22",
+     "precision": "jour",
+     "langue": "en",
+     "statut": "officiel",
+     "source": "https://www.dbs-cardgame.com/fw/en/products/",
+     "extrait": "[FS14] January 22, 2027"
+    }
+   ],
+   "dernieres": [
+    {
+     "nom_fr": "ULTRA-BOUT Series 05 -CHROMATIC ASCENSION- (Masters)",
+     "nom_en": "ULTRA-BOUT Series 05 -CHROMATIC ASCENSION-",
+     "code": "DBS-B32",
+     "type": "extension",
+     "date": "2026-12-04",
+     "precision": "jour",
+     "langue": "fr",
+     "statut": "officiel",
+     "source": "https://www.dbs-cardgame.com/europe-fr/produits/dbs-b32.php",
+     "extrait": "4 décembre 2026"
+    },
+    {
+     "nom_fr": "BOOSTER PACK -BRIGHTNESS OF HOPE- (Fusion World)",
+     "nom_en": "BOOSTER PACK -BRIGHTNESS OF HOPE-",
+     "code": "FB11",
+     "type": "extension",
+     "date": "2026-10-16",
+     "precision": "jour",
+     "langue": "en",
+     "statut": "officiel",
+     "source": "https://www.dbs-cardgame.com/fw/en/products/",
+     "extrait": "[FB11] October 16, 2026"
+    },
+    {
+     "nom_fr": "2nd ANNIVERSARY SET (Fusion World)",
+     "nom_en": "2nd ANNIVERSARY SET",
+     "type": "coffret",
+     "date": "2026-09-18",
+     "precision": "jour",
+     "langue": "en",
+     "statut": "officiel",
+     "source": "https://www.dbs-cardgame.com/fw/en/products/",
+     "extrait": "2nd ANNIVERSARY SET September 18, 2026"
+    },
+    {
+     "nom_fr": "ULTRA-BOUT Series 04 -IMPACT BEYOND DIMENSIONS- (Masters)",
+     "nom_en": "ULTRA-BOUT Series 04 -IMPACT BEYOND DIMENSIONS-",
+     "code": "DBS-B31",
+     "type": "extension",
+     "date": "2026-08-07",
+     "precision": "jour",
+     "langue": "fr",
+     "statut": "officiel",
+     "source": "https://www.dbs-cardgame.com/europe-fr/produits/dbs-b31.php",
+     "extrait": "7 Août 2026"
+    }
+   ],
+   "note": "Masters : aucune sortie après B32 n'est annoncée sur le site officiel FR (vérifié le 2026-12-09)."
+  },
+  "starwars": {
+   "nom": "Star Wars: Unlimited",
+   "verifie": "2026-12-09",
+   "lu": null,
+   "modifie": "2026-12-09",
+   "lecture": null,
+   "comment": "Pas réaliste. La page Produits est générée en JavaScript : la liste « Latest Releases » est vide pour un simple fetch. Les dates sont surtout données au mois dans les articles (/articles/<slug>). La fiche produit affiche « Available <date> » de façon irrégulière. Le plus simple : surveiller https://starwarsunlimited.com/articles à la main.",
+   "sorties": [
+    {
+     "nom_fr": "Legacy of Skywalker",
+     "nom_en": "Legacy of Skywalker",
+     "type": "extension",
+     "precision": "mois",
+     "periode": "2027-02",
+     "langue": "en",
+     "statut": "officiel",
+     "source": "https://starwarsunlimited.com/articles/legacy-of-skywalker",
+     "extrait": "the set's release in February!",
+     "note": "L'article officiel du 4 décembre 2026 annonce la sortie en février, sans jour précis."
+    }
+   ],
+   "dernieres": [
+    {
+     "nom_fr": "Icons 2027 Edition",
+     "nom_en": "Icons 2027 Edition",
+     "type": "extension (mini-set)",
+     "date": "2026-11-20",
+     "precision": "jour",
+     "langue": "en",
+     "statut": "officiel",
+     "source": "https://starwarsunlimited.com/products/icons-2027-edition",
+     "extrait": "Available November 20, 2026"
+    },
+    {
+     "nom_fr": "Homeworlds",
+     "nom_en": "Homeworlds",
+     "type": "extension",
+     "precision": "mois",
+     "periode": "2026-10",
+     "langue": "en",
+     "statut": "officiel",
+     "source": "https://starwarsunlimited.com/articles/homeworlds",
+     "extrait": "the set's release in October",
+     "note": "Sortie annoncée en octobre 2026, sans jour officiel."
+    }
+   ]
+  }
+ }
+}

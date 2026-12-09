@@ -1,0 +1,17 @@
+/* Prochaines sorties des cartes à collectionner (/prochaines-sorties/) : une ligne par sortie, la date d'abord. */
+.ts-lead{max-width:68ch}
+.ts-l{list-style:none;margin:0 0 32px;padding:0;border-top:1px solid var(--line)}
+.ts-s{display:grid;grid-template-columns:minmax(120px,190px) 1fr;gap:4px 24px;padding:18px 0;border-bottom:1px solid var(--line)}
+.ts-d{margin:0;font-size:18px;font-weight:600;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.ts-c h3{margin:0 0 4px;font-size:17px;font-weight:600;line-height:1.3}.ts-c h3 small{display:block;font-size:13px;font-weight:400;color:var(--muted)}
+.ts-code{font-weight:400;color:var(--muted)}
+.ts-m{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 6px;font-size:14px;color:var(--muted)}
+.ts-m b{font-weight:500;padding:1px 10px;border-radius:var(--pill)}.ts-ok{background:#e3f2ea;color:var(--good)}.ts-ac{background:#fff4d6;color:var(--amber)}
+.ts-conf .ts-d{color:var(--muted)}
+.ts-n,.ts-src,.ts-f{margin:0 0 4px;font-size:14px}.ts-n{color:var(--muted)}.ts-src a{overflow-wrap:anywhere}
+.ts-jeux{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;list-style:none;margin:0 0 36px;padding:0}
+.ts-jeux a{display:flex;align-items:center;gap:14px;min-height:76px;padding:14px 18px;border-radius:var(--r-s);background:var(--sand);color:var(--ink);text-decoration:none;transition:background-color .25s var(--ease)}
+.ts-jeux a:hover{background:var(--fog)}.ts-jeux b{display:block;font-size:17px}.ts-jeux small{display:block;font-size:14px;color:var(--muted)}
+.ts-ic{flex:none;width:36px;height:36px}
+@media (max-width:640px){.ts-s{grid-template-columns:1fr}}
+.ts-d::first-letter{text-transform:uppercase}

@@ -1,0 +1,317 @@
+{
+ "jour": "2026-12-08",
+ "genere": "2026-12-09T06:43:28.180Z",
+ "visites": {
+  "total": 38,
+  "belgique": 0,
+  "parSite": {
+   "quandacheter.com": {
+    "total": 27,
+    "belgique": 0
+   },
+   "wanneerkopen.com": {
+    "total": 10,
+    "belgique": 0
+   },
+   "wanneerkopen.pages.dev": {
+    "total": 1,
+    "belgique": 0
+   }
+  },
+  "parPays": {
+   "US": 32,
+   "RE": 1,
+   "MY": 1,
+   "MC": 1,
+   "CA": 1,
+   "TR": 1,
+   "AL": 1,
+   "BE": 0
+  },
+  "pagesBE": [
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/pokemon-tcg-mega-evolution-aura-seeker-m7-boosterpack-5-kaarten-4521329462431/",
+    "visites": 0
+   }
+  ],
+  "sourcesBE": [
+   {
+    "source": "quandacheter.com",
+    "visites": 0
+   }
+  ],
+  "appareilsBE": {
+   "mobile": 0
+  }
+ },
+ "clics": {
+  "total": 63,
+  "payes": 30,
+  "parMarchand": {
+   "Bol": 18,
+   "Vanden Borre": 14,
+   "Coolblue": 8,
+   "Gomibo": 6,
+   "Maxi Zoo": 4,
+   "Amazon.com.be": 3,
+   "MediaMarkt": 3,
+   "Electro Depot": 3,
+   "Amazon.fr": 1,
+   "Electro Dépôt": 1,
+   "Krëfel": 1,
+   "Alternate": 1
+  },
+  "parZone": {
+   "autres": 8,
+   "barre": 15,
+   "liste": 39,
+   "magasins": 1
+  },
+  "parSite": {
+   "quandacheter.com": 35,
+   "wanneerkopen.com": 28
+  },
+  "pages": [
+   {
+    "site": "wanneerkopen.com",
+    "page": "/product/apple-airpods-5-986177/",
+    "n": 4
+   },
+   {
+    "site": "wanneerkopen.com",
+    "page": "/product/garmin-vivoactive-6-smartwatch-sporthorloge-health-fitness-zwart-0753759342807/",
+    "n": 4
+   },
+   {
+    "site": "wanneerkopen.com",
+    "page": "/product/kitchenaid-5ksm125emh-4001209/",
+    "n": 4
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/google-pixel-10-pro-128-go-noir-5g-969261/",
+    "n": 3
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/tp-link-tapo-h200-8689547/",
+    "n": 3
+   },
+   {
+    "site": "wanneerkopen.com",
+    "page": "/product/samsung-galaxy-tab-a11-plus-128gb-gray-8806097855040/",
+    "n": 3
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/apple-iphone-17-pro-max-256-go-orange-968966/",
+    "n": 2
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/dji-avata-2-fly-smart-combo-3x-batteries-4115729/",
+    "n": 2
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/litiere-minerale-catsan-hygiene-plus-2-x-18-l-1790855/",
+    "n": 2
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/samsung-rf65dg960eb1ef-wifi-5492254/",
+    "n": 2
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/smeg-klf04bleu-9231309/",
+    "n": 2
+   },
+   {
+    "site": "wanneerkopen.com",
+    "page": "/product/garmin-vivoactive-5-sporthorloge-amoled-scherm-metallic-navy-0753759324926/",
+    "n": 2
+   },
+   {
+    "site": "wanneerkopen.com",
+    "page": "/product/jbl-partybox-wireless-micros-0010156/",
+    "n": 2
+   },
+   {
+    "site": "wanneerkopen.com",
+    "page": "/product/samsung-wf20dg8650bwu3-ecobubble-ai-wash-7061458/",
+    "n": 2
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/magasin/",
+    "n": 1
+   }
+  ],
+  "partPayee": 47.6
+ },
+ "sections": {
+  "tcg": {
+   "visites": 0,
+   "belgique": 0,
+   "pages": []
+  },
+  "coffrets": {
+   "visites": 0,
+   "belgique": 0,
+   "pages": []
+  }
+ },
+ "awin": {
+  "rejoints": [
+   {
+    "id": 16159,
+    "nom": "DreamLand BE"
+   },
+   {
+    "id": 85165,
+    "nom": "Coolblue BE"
+   }
+  ],
+  "enAttente": [
+   {
+    "id": 8316,
+    "nom": "LaRedoute_BE_AW"
+   },
+   {
+    "id": 9226,
+    "nom": "Credafin BE"
+   },
+   {
+    "id": 12648,
+    "nom": "FNAC BE"
+   },
+   {
+    "id": 12878,
+    "nom": "Zooplus BE"
+   },
+   {
+    "id": 21992,
+    "nom": "Startselect BE"
+   },
+   {
+    "id": 22912,
+    "nom": "Kenwood BE"
+   },
+   {
+    "id": 22917,
+    "nom": "Delonghi BE"
+   },
+   {
+    "id": 25207,
+    "nom": "Back Market BE"
+   },
+   {
+    "id": 25798,
+    "nom": "KitchenAid BE"
+   },
+   {
+    "id": 26721,
+    "nom": "AEG BE"
+   },
+   {
+    "id": 26722,
+    "nom": "AEG Shop BE"
+   },
+   {
+    "id": 31173,
+    "nom": "Electro Depot BE"
+   },
+   {
+    "id": 67540,
+    "nom": "Sony BE"
+   },
+   {
+    "id": 68696,
+    "nom": "Maxi Zoo BE"
+   },
+   {
+    "id": 86417,
+    "nom": "tink BE"
+   },
+   {
+    "id": 125388,
+    "nom": "Pro Breeze (BE)"
+   }
+  ],
+  "ventes7j": {
+   "total": 1,
+   "parStatut": {
+    "pending": 1
+   },
+   "parProgramme": {
+    "Coolblue BE": 1
+   }
+  }
+ },
+ "daisycon": {
+  "acceptes": [],
+  "enAttente": 5,
+  "refuses": 1,
+  "ventes30j": {
+   "total": 0,
+   "enAttente": 0,
+   "acceptees": 0,
+   "refusees": 0,
+   "parProgramme": {}
+  }
+ },
+ "couverture": {
+  "bol": {
+   "fiches": 9362,
+   "avecOffrePayante": 0
+  },
+  "coolblue": {
+   "fiches": 2029,
+   "avecOffrePayante": 0
+  },
+  "ikea": {
+   "fiches": 1082,
+   "avecOffrePayante": 0
+  },
+  "maxizoo": {
+   "fiches": 168,
+   "avecOffrePayante": 7
+  },
+  "steam": {
+   "fiches": 320,
+   "avecOffrePayante": 0
+  },
+  "vandenborre": {
+   "fiches": 5909,
+   "avecOffrePayante": 3452
+  },
+  "zooplus": {
+   "fiches": 1285,
+   "avecOffrePayante": 290
+  },
+  "zooplusnl": {
+   "fiches": 1080,
+   "avecOffrePayante": 0
+  }
+ },
+ "manque": [],
+ "erreurs": [],
+ "bol": {
+  "periode": [
+   "2026-12-02",
+   "2026-12-08"
+  ],
+  "total": 3,
+  "parStatut": {
+   "Open": 3
+  },
+  "dernierImport": "2026-12-09T06:10:57.366Z",
+  "synchro": {
+   "quand": "2026-12-09T06:10:57.366Z",
+   "etat": "ok",
+   "lignes": 3
+  }
+ }
+}

@@ -1,4 +1,4 @@
-# Francky, le serveur des flux marchands (bol, Awin), des anciens prix et de la Search Console
+# Francky, le serveur des flux marchands (bol, Awin), des anciens prix, de la Search Console et de l'horloge de secours
 
 Le serveur s'appelle **Francky** (nom donné le 9 décembre 2026) : VPS OVH, hôte `vps-c18a087c.vps.ovh.ca`, utilisateur des tâches `bolflux`.
 
@@ -65,7 +65,7 @@ Le relevé du matin sur GitHub les réunit aux données du site (`scripts/releve
 IKEA, Coolblue (pages), Vanden Borre et Mr Bricolage refusent l'adresse de ce serveur : ils restent sur GitHub (Mr Bricolage refuse aussi GitHub depuis le 4 décembre 2026).
 À 14:40, `releve.sh indexnow` prévient les moteurs IndexNow (Bing…) des pages dont le prix a bougé, une fois la publication de la matinée en ligne.
 Suivi : `/home/bolflux/releve.log`. Essai à la main : `sudo -u bolflux -i env FORCER=1 ./releve.sh` (sinon, un seul passage par 12 heures).
-Les scripts `bol-flux.sh`, `archives.sh`, `releve.sh`, `photos.sh`, `alertes.sh` et `gsc.sh` sont des copies : après les avoir changés dans le dépôt, les réinstaller (copie dans un nouveau fichier puis `mv`, un passage peut être en cours).
+Les scripts `bol-flux.sh`, `archives.sh`, `releve.sh`, `photos.sh`, `alertes.sh`, `gsc.sh` et `horloge.sh` sont des copies : après les avoir changés dans le dépôt, les réinstaller (copie dans un nouveau fichier puis `mv`, un passage peut être en cours).
 
 ## Alertes de baisse (`alertes.sh`)
 
@@ -98,6 +98,20 @@ Toutes les 6 heures, `archives.sh` (cron, 5 heures de lecture au plus) :
 
 Chaque matin, le workflow `archives.yml` recopie ces deux fichiers dans le site. Si le serveur se tait depuis trois jours, le workflow reprend le dimanche soir l'ancienne lecture sur GitHub.
 Suivi : `/home/bolflux/archives.log`. Essai à la main : `sudo -u bolflux -i env ARCHIVE_MINUTES=10 ./archives.sh`.
+
+## Horloge de secours (`horloge.sh`)
+
+Depuis le 9 décembre 2026 (05:51 UTC), GitHub ne déclenche plus aucun horaire (`schedule`) de ce dépôt ; les lancements à la main et les push marchent.
+Chaque heure à :50, `horloge.sh` pousse sur la branche `horloge` un commit orphelin d'une seule révision (`vercel.json` qui coupe Vercel, message `[CF-Pages-Skip]`)
+avec une copie de `.github/workflows/horloge.yml` prise dans `main` : GitHub lit le workflow dans le commit poussé, et ce push le lance.
+`horloge.yml` lance `scripts/horloge.mjs`, qui lit les `cron` de tous les workflows de `main` (heure UTC) et, pour chaque horaire tombé depuis le passage précédent
+(fenêtre de 90 minutes), lance le workflow (`workflow_dispatch`, ref `main`) s'il n'a eu aucune exécution depuis, quel que soit l'événement.
+Les workflows dont le comportement dépend de l'horaire (`collect-prices`, `publier`, `archives`, `alertes`, `rappels`) reçoivent l'entrée `horloge` (le cron remplacé) et se conduisent comme un passage programmé.
+Un workflow sans `workflow_dispatch` ou avec une entrée obligatoire est signalé et sauté. Si le planificateur de GitHub revient, ses passages comptent : rien n'est lancé deux fois
+(les horaires de moins de 20 minutes lui sont alors laissés). Journal de chaque passage : onglet Actions, « Horloge de secours ».
+Suivi côté serveur : `/home/bolflux/horloge.log`. Essai à la main : `sudo -u bolflux -i ./horloge.sh` ; essai sans rien lancer : `gh workflow run horloge.yml -f essai=true`.
+Installation sur le serveur existant : copier `horloge.sh` dans `/home/bolflux/` (bolflux, 700) et la ligne `50 * * * * bolflux /home/bolflux/horloge.sh >> /home/bolflux/horloge.log 2>&1` dans `/etc/cron.d/horloge`.
+Pour l'arrêter quand GitHub aura réparé ses horaires : `sudo rm /etc/cron.d/horloge` (sans risque de le laisser tourner : il ne lance que ce qui a sauté).
 
 ## Sécurité
 

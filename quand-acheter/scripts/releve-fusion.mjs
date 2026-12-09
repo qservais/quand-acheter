@@ -54,19 +54,22 @@ async function main() {
   if (!(age < 20)) { console.log(`[serveur] relevé du ${etat.genere} trop ancien, ignoré : GitHub fait ces relevés lui-même`); return; }
   const jour = etat.genere.slice(0, 10), vendeurs = new Set(etat.scripts?.offres === "ok" ? etat.vendeurs ?? [] : []), n = { fiches: 0, neuves: 0, autres: [] };
   const SRC = path.join(DOSSIER, "data");
+  // Relevés retirés (Steam, 9 décembre 2026) : un dépôt du serveur plus ancien ne les remet pas dans le site.
+  const RETIRE = (f) => f.startsWith("steam-") || f === "steam.json";
   for (const f of await fs.readdir(path.join(SRC, "products")).catch(() => [])) {
+    if (RETIRE(f)) continue;
     const b = await json(path.join(SRC, "products", f), null); if (!b?.id) continue;
     const cible = path.join(DATA, "products", f), a = await json(cible, null);
     await fs.writeFile(cible, JSON.stringify(fiche(a, b))); n.fiches++; if (!a) n.neuves++;
   }
   for (const f of await fs.readdir(SRC).catch(() => [])) {
-    if (!f.endsWith(".json")) continue;
+    if (!f.endsWith(".json") || RETIRE(f)) continue;
     const b = await json(path.join(SRC, f), null), cible = path.join(DATA, f); if (!b) continue;
     if (f === "offers.json") await fs.writeFile(cible, JSON.stringify(offres(await json(cible, { seen: {}, map: {}, offers: {} }), b, vendeurs, jour)));
     else if (f === "bol.json") await fs.writeFile(cible, JSON.stringify(courbes(await json(cible, {}), b)));
     else if (f === "nl.json") { const a = await json(cible, { rayons: {}, p: {} }), r = { ...b.rayons, ...a.rayons }; for (const [k, v] of Object.entries(b.rayons ?? {})) if ((v?.d ?? "") > (a.rayons?.[k]?.d ?? "")) r[k] = v;
       const p = { ...b.p, ...a.p }; await fs.writeFile(cible, JSON.stringify({ rayons: r, p: Object.fromEntries(Object.entries(p).sort(([x], [y]) => x.localeCompare(y))) }, null, 0).replace(/(\],|\{)"(?=[a-z]+-)/g, '$1\n"') + "\n"); }
-    else { await fs.copyFile(path.join(SRC, f), cible); } // état d'un relevé (steam.json…) : écrit par lui seul
+    else { await fs.copyFile(path.join(SRC, f), cible); } // état d'un relevé : écrit par lui seul
     n.autres.push(f);
   }
   const ok = Object.entries(etat.scripts ?? {}).filter(([, v]) => v === "ok").map(([k]) => k);

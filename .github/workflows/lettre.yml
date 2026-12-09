@@ -1,13 +1,17 @@
 name: Lettre du jeudi
 # Chaque jeudi à 6 h 30 (heure belge d'hiver) : les plus fortes baisses de la semaine, envoyées par Brevo
 # aux inscrits de chaque langue (config/lettre.mjs). Lancement manuel : « essai » = une adresse qui reçoit seule un test.
+# Premier jour des soldes belges (2 ou 3 janvier, 30 juin ou 1er juillet) : édition spéciale soldes ; les autres
+# passages de ces horaires ne font rien (scripts/lettre.mjs décide).
 on:
-  schedule: [{ cron: "30 5 * * 4" }]
+  schedule: [{ cron: "30 5 * * 4" }, { cron: "30 5 2,3 1 *" }, { cron: "30 4 30 6 *" }, { cron: "30 4 1 7 *" }]
   workflow_dispatch:
     inputs:
       essai: { description: "Adresse de test (vide = envoi à tous les inscrits)", required: false, default: "" }
       preparer: { description: "Préparer Brevo (listes, e-mails de confirmation) au lieu d'envoyer", type: boolean, default: false }
       expediteur: { description: "Remplace l'expéditeur de config/lettre.mjs (facultatif, pour preparer)", required: false, default: "" }
+      edition: { description: "« soldes » : force l'édition des soldes (pour un essai)", required: false, default: "" }
+      horloge: { description: "Horaire remplacé (cron), rempli par l'horloge de secours : passage traité comme programmé", default: "" }
 permissions: { contents: read }
 concurrency: { group: lettre, cancel-in-progress: false }
 jobs:
@@ -31,3 +35,5 @@ jobs:
         env:
           BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
           ESSAI: ${{ inputs.essai }}
+          EDITION: ${{ inputs.edition }}
+          PROGRAMME: ${{ (github.event_name == 'schedule' || inputs.horloge != '') && '1' || '' }}

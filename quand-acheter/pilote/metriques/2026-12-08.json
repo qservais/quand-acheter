@@ -1,6 +1,6 @@
 {
  "jour": "2026-12-08",
- "genere": "2026-12-09T06:43:28.180Z",
+ "genere": "2026-12-09T16:45:39.957Z",
  "visites": {
   "total": 38,
   "belgique": 0,
@@ -176,10 +176,6 @@
   ],
   "enAttente": [
    {
-    "id": 8316,
-    "nom": "LaRedoute_BE_AW"
-   },
-   {
     "id": 9226,
     "nom": "Credafin BE"
    },
@@ -251,8 +247,10 @@
   }
  },
  "daisycon": {
-  "acceptes": [],
-  "enAttente": 5,
+  "acceptes": [
+   "Lotana"
+  ],
+  "enAttente": 9,
   "refuses": 1,
   "ventes30j": {
    "total": 0,
@@ -264,7 +262,7 @@
  },
  "couverture": {
   "bol": {
-   "fiches": 9362,
+   "fiches": 10166,
    "avecOffrePayante": 0
   },
   "coolblue": {
@@ -272,7 +270,7 @@
    "avecOffrePayante": 0
   },
   "ikea": {
-   "fiches": 1082,
+   "fiches": 1461,
    "avecOffrePayante": 0
   },
   "maxizoo": {
@@ -307,11 +305,11 @@
   "parStatut": {
    "Open": 3
   },
-  "dernierImport": "2026-12-09T06:10:57.366Z",
+  "dernierImport": "2026-12-09T16:36:24.158Z",
   "synchro": {
-   "quand": "2026-12-09T06:10:57.366Z",
+   "quand": "2026-12-09T16:36:24.158Z",
    "etat": "ok",
-   "lignes": 3
+   "lignes": 4
   }
  }
 }

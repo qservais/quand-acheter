@@ -15,7 +15,8 @@ import { GUIDES } from "@/lib/guides";
 import { category, eur, merchant, meta, MONTHS, rond } from "@/lib/data";
 import { brief } from "@/lib/title";
 const court = (d?: string) => d ? new Date(d).toLocaleDateString("fr-BE", { day: "numeric", month: "short", timeZone: "UTC" }) : "";
-import { ldJson } from "@/lib/market";
+import { ldJson, set } from "@/lib/market";
+import { verdictMois } from "@/lib/verdict-mois";
 import { SITE_URL } from "../../../../config/site.mjs";
 export const dynamicParams = false;
 export const generateStaticParams = () => families.map((f) => ({ slug: f.slug }));
@@ -64,6 +65,10 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         return { label, x, fin: [coul.length > 1 ? `${coul.length} ${coul.every((c) => !/\b(bracelet|boucle|band|loop)\b/i.test(c)) ? "couleurs" : "finitions"}` : coul[0], clav.join(" ou ")].filter(Boolean).join(" · ") }; })
         // En stock d’abord, la moins chère en tête : les lignes repliées sont les moins utiles.
         .sort((a, b) => Number(!a.x.stock) - Number(!b.x.stock) || best(a.x.p).price - best(b.x.p).price) }; }); })();
+  // Haut de page : le verdict du mois (mois favorables du modèle) et les trois modèles en stock les moins chers aujourd'hui, un par modèle, en neuf.
+  const v = verdictMois(f.months);
+  const trois = (() => { const vus = new Set<string>(); return here.filter((x) => x.p.image && !/traces d.utilisation|refurb|reconditionn|occasion|seconde? ?(main|chance)/i.test(x.p.name)).map((x) => ({ p: x.p, o: best(x.p) })).filter((y) => y.o.stock).sort((a, b) => a.o.price - b.o.price)
+    .filter((y) => { const k = split(y.p.name, y.p.brand).base.toLowerCase(); return !vus.has(k) && !!vus.add(k); }).slice(0, 3); })();
   const sib = families.filter((x) => x.cat === f.cat && x.slug !== f.slug), guides = GUIDES.filter((g) => g.cat === f.cat).slice(0, 4);
   const ld = [{ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Accueil", item: `${SITE_URL}/` }, { "@type": "ListItem", position: 2, name: "Quand acheter", item: `${SITE_URL}/quand-acheter/` }, { "@type": "ListItem", position: 3, name: f.name }] },
     { "@context": "https://schema.org", "@type": "FAQPage", dateModified: day, mainEntity: faq.map((x) => ({ "@type": "Question", name: x.q, acceptedAnswer: { "@type": "Answer", text: x.a } })) },
@@ -71,12 +76,19 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   return (<>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(ld) }} />
     <nav className="pp-crumb" aria-label="Fil d’Ariane"><a href="/">Accueil</a><span aria-hidden="true">/</span><a href="/quand-acheter/">Quand acheter</a><span aria-hidden="true">/</span><a href={`/meilleur-moment-pour-acheter/${c.slug}/`}>{c.name}</a></nav>
+    <div className="qa-top"><div className="qa-l">
     <h1 className="qa-h1">Quand acheter {f.one}{"\u00a0"}?</h1>
+    {v && <p className="qa-vd"><em className={v.bon ? undefined : "rz-att"}>{v.texte}</em></p>}
     <p className="lead">{f.answer}</p>
     {pr && (pr.mot === "soldes" ? <p className="stat">Soldes vérifiés : <a href={`/produit/${pr.p.slug}/`}>{pr.p.name}</a> à {eur(pr.prix)} chez {merchant(pr.p.merchant).name}, −{Math.round(pr.off * 100)} % par rapport au plus bas des 30 jours précédents ({eur(pr.bas)}).</p>
       : <p className="stat">Promo vérifiée : <a href={`/produit/${pr.p.slug}/`}>{pr.p.name}</a> à {eur(pr.prix)} chez {merchant(pr.p.merchant).name}, −{Math.round(pr.off * 100)} % par rapport au plus bas des 30 jours précédents ({eur(pr.bas)}).</p>)}
     {here.length > 0 && <Facts items={[{ l: "En stock", v: here.length }, { l: "Prix", v: prices[0] === prices.at(-1) ? rond(prices[0]) : <>{rond(prices[0])} à {rond(prices.at(-1)!)}</> }, ...(atLow.length ? [{ l: "Au plus bas connu", v: atLow.length }] : []), { l: "Prix du", v: <time dateTime={day}>{date(day)}</time> }]} />}
     <Remind id={f.slug} months={f.months} />
+    </div>
+    {trois.length > 0 && <aside className="qa-3" aria-labelledby="qa-3-t"><h2 id="qa-3-t">Les moins chers en stock</h2>
+      <ol role="list">{trois.map(({ p, o }) => <li key={p.id}><a href={`/produit/${p.slug}/`}><img src={p.image!} srcSet={set(p.image!)} sizes="80px" alt="" width={80} height={80} /><span><b>{brief(p.name, 64)}</b><small><strong>{eur(o.price)}</strong> chez {o.name}</small></span></a></li>)}</ol>
+      <p className="muted">Prix du <time dateTime={day}>{date(day)}</time>, en neuf.</p></aside>}
+    </div>
     <h2>Les mois favorables</h2>
     <ol className="year">{MONTHS.map((n, i) => { const on = f.months.includes(i + 1); return <li key={n} className={`${on ? "best" : ""}${m === i + 1 ? " now" : ""}`}><span>{n[0].toUpperCase() + n.slice(1)}</span>{on && <small>favorable</small>}{m === i + 1 && !on && <small>ce mois-ci</small>}</li>; })}</ol>
     <h2>Prix par modèle</h2>

@@ -47,3 +47,64 @@
 }
 .products:has(>.product[style*="order"])>.rz-b{order:2147483647}
 .products>.rz-b>.lead{max-width:68ch;font-size:clamp(16px,1.3vw,19px)}
+/* Lettre du jeudi (/newsletter/) : l'adresse et le bouton d'abord, les rayons repliés sous « Tous les rayons » ;
+   sur ordinateur, les vraies baisses de la semaine à droite. */
+.nl-g{display:grid;gap:40px}
+.nl-g h1{margin-top:20px}
+.nl-a .ask{max-width:640px}
+.lt-d{margin:16px 0 0;border:0;padding:0}
+.lt-d summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:6px 8px 6px 22px;border-radius:var(--pill);background:var(--sand);font-size:15px;cursor:pointer;list-style:none}
+.lt-d summary::-webkit-details-marker{display:none}
+.lt-d summary b{font-weight:600}
+.lt-d .lt-m{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:var(--pill);background:var(--paper);font-size:14px;font-weight:500}
+.lt-d[open] .lt-m{background:var(--ink);color:var(--paper)}
+.lt-d summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.lt-d .lt-r{margin:16px 0 4px}
+.nl-p{align-self:start;padding:28px;border-radius:var(--r);background:var(--sand)}
+.nl-p h2{margin:0 0 18px;font-size:22px}
+.nl-p ol{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.nl-p a{display:flex;align-items:center;gap:14px;padding:10px;border-radius:16px;background:var(--paper);text-decoration:none;color:inherit}
+.nl-p img{flex:none;width:72px;height:72px;object-fit:contain;border-radius:10px}
+.nl-p span{display:grid;gap:4px;min-width:0}
+.nl-p b{font-size:15px;font-weight:500;line-height:1.3}
+.nl-p small{font-size:14px;color:var(--muted)}
+.nl-p em{font-style:normal;font-weight:700;color:var(--good)}
+@media (hover:hover){.nl-p a{transition:box-shadow .2s}.nl-p a:hover{box-shadow:0 0 0 1.5px var(--ink)}}
+@media (min-width:1001px){.nl-g{grid-template-columns:minmax(0,1fr) minmax(340px,440px);column-gap:clamp(40px,5vw,96px);align-items:start}.nl-p{margin-top:28px}}
+@media (max-width:760px){.nl-g{gap:32px}.nl-g h1{margin-top:12px}.nl-p{padding:20px 16px}}
+/* « Quand acheter X ? » (/quand-acheter/<modèle>/) : verdict du mois sous le titre ; à droite sur ordinateur, les trois modèles en stock les moins chers.
+   Sur téléphone : titre, verdict, puis tout de suite ces modèles. */
+.qa-vd{margin:0 0 16px}
+.qa-vd em{display:inline-block;padding:5px 14px;border-radius:var(--pill);background:var(--good);color:var(--paper);font-size:15px;font-style:normal;font-weight:600}
+.qa-vd .rz-att{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px currentColor}
+.qa-top .qa-h1{margin:4px 0 12px}
+.qa-3{padding:24px;border-radius:var(--r);background:var(--sand)}
+.qa-3 h2{margin:0 0 16px;font-size:20px}
+.qa-3 ol{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.qa-3 a{display:flex;align-items:center;gap:14px;padding:10px;border-radius:16px;background:var(--paper);color:inherit;text-decoration:none}
+.qa-3 img{flex:none;width:80px;height:80px;object-fit:contain}
+.qa-3 span{display:grid;gap:4px;min-width:0}
+.qa-3 b{font-size:15px;font-weight:500;line-height:1.3}
+.qa-3 small{font-size:14px;color:var(--muted)}
+.qa-3 strong{font-size:17px;font-weight:700;color:var(--ink)}
+.qa-3 .muted{margin:12px 4px 0;font-size:13px}
+@media (hover:hover){.qa-3 a{transition:box-shadow .2s}.qa-3 a:hover{box-shadow:0 0 0 1.5px var(--ink)}}
+@media (min-width:1001px){.qa-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,420px);column-gap:clamp(40px,5vw,96px);align-items:start}.qa-3{margin-top:24px}}
+@media (max-width:1000px){
+  .qa-top{display:flex;flex-direction:column}.qa-top .qa-l{display:contents}
+  .qa-top .qa-l>*{order:3}.qa-top .qa-h1{order:0}.qa-top .qa-vd{order:1}.qa-top .qa-3{order:2;margin:0 0 20px}
+}
+@media (max-width:760px){.qa-3{padding:16px 14px}.qa-3 h2{font-size:18px;margin-bottom:12px}.qa-3 img{width:64px;height:64px}.qa-3 a{padding:8px}}
+.qa-vd+.lead{margin-top:0}
+/* Résumés chiffrés des pages coffrets et soldes : sous les produits. */
+.lead.ls-apres{max-width:68ch;margin-top:40px;font-size:clamp(16px,1.3vw,19px)}
+/* Titre sous le fil d'Ariane : le même écart partout (celui des pages « Quand acheter X ? »). */
+.pp-crumb+h1{margin-top:20px}
+/* Coffrets : budgets et types en deux lignes qui défilent sur téléphone, les coffrets juste en dessous. */
+.cof-par h2{margin-block:28px 14px}
+.cof-par .chips+.chips{margin-top:8px}
+@media (max-width:760px){
+  .cof-par h2{margin-block:20px 10px;font-size:18px}
+  .cof-par .chips{flex-wrap:nowrap;margin-inline:calc(var(--g)*-1);padding-inline:var(--g);overflow-x:auto;scrollbar-width:none}
+  .cof-par .chips a{flex:none}
+}

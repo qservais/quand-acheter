@@ -35,9 +35,9 @@ export default function Coffrets({ x }: { x: Page }) {
     ...(rayons.length ? [{ title: "Les rayons", list: rayons }] : []), ...(jeux.length ? [{ title: "Par jeu", list: jeux }] : []),
     { title: "Voir aussi", list: [...(x.slug ? [{ href: coffrets().path, label: "Tous les coffrets cadeaux" }] : []), { href: "/idees-cadeaux/", label: "Idées cadeaux par budget" }, { href: "/baisses/", label: "Les vraies baisses du jour" }] }];
   const crumb = [{ href: "/", label: "Accueil" }, { href: "/idees-cadeaux/", label: "Idées cadeaux" }, ...(x.slug ? [{ href: coffrets().path, label: "Coffrets cadeaux" }] : [])];
-  return <Listing h1={x.h1} crumb={crumb} items={x.items} faq={faq} links={links} what="coffrets" max={150}>
-    <p className="lead">{reponse}</p>
-    {!x.slug && <section aria-labelledby="coffrets-par"><h2 id="coffrets-par">Par budget et par type</h2>
+  // Le résumé chiffré passe sous les produits : les coffrets d'abord.
+  return <Listing h1={x.h1} crumb={crumb} items={x.items} faq={faq} links={links} what="coffrets" max={150} apres={<p className="lead ls-apres">{reponse}</p>}>
+    {!x.slug && <section className="cof-par" aria-labelledby="coffrets-par"><h2 id="coffrets-par">Par budget et par type</h2>
       <div className="chips">{budgets.map((p) => <a key={p.slug} href={p.path}>{p.short} · {p.items.length}</a>)}</div>
       <div className="chips">{types.map((p) => <a key={p.slug} href={p.path}>{p.short} · {p.items.length}</a>)}</div></section>}
   </Listing>;

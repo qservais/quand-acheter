@@ -10,6 +10,7 @@ import Dock from "@/components/Dock";
 import EncartLettre from "@/components/EncartLettre";
 import Suivis from "@/components/Suivis";
 import Menu, { Burger, PiedRayons } from "@/components/Menu";
+import Bande from "@/components/Bande";
 import Espace from "@/components/Espace";
 import { VUE } from "@/lib/vue";
 import "./globals.css";
@@ -32,7 +33,6 @@ import "./ux-espace.css";
 import "./ux-focus.css";
 import "./premier-ecran.css";
 import { SITE_NAME, SITE_URL } from "../../config/site.mjs";
-import { navCategories } from "@/lib/data";
 import { AUTRE, LANGUE } from "@/lib/langue";
 import { OUVERT } from "../../config/langues.mjs";
 
@@ -66,12 +66,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Bandeau />
         <header className="site-head">
           <a className="skip" href="#contenu">Aller au contenu</a>
-          <nav aria-label="Catégories principales"><Burger />{navCategories.slice(0, 4).map((c) => <a key={c.slug} href={`/meilleur-moment-pour-acheter/${c.slug}/`}>{c.name}</a>)}</nav>
+          <Burger />
           <button type="button" className="hd-b hd-m" popoverTarget="menu" aria-haspopup="dialog" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16" /></svg></button>
           <a href="/" aria-label={`${SITE_NAME}, accueil`} className="brand"><Logo /></a>
-          <nav aria-label="Outils" className="tools"><Suivis /><a href="/baisses/">Baisses</a><a href="/moins-cher/">Moins cher</a><a href="/comparer/" className="t-x">Comparer</a><a href="/quand-acheter/">Quand acheter</a><a href="/guides/">Guides</a>{OUVERT && <a className="lg" data-langue="" suppressHydrationWarning href={`${AUTRE}/#langue`} hrefLang={LANGUE === "fr" ? "nl" : "fr"} aria-label="Lire ce site en néerlandais">NL</a>}</nav>
+          <button type="button" className="hd-q" popoverTarget="raccourcis" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.5 15.5 21 21" /></svg><span>Quel produit voulez-vous acheter ?</span></button>
+          <nav aria-label="Outils" className="tools"><Suivis /></nav>
           <button type="button" className="hd-b hd-s" popoverTarget="raccourcis" aria-haspopup="dialog" aria-label="Rechercher"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.5 15.5 21 21" /></svg></button>
           <Suivis className="sv sv-m" />
+          <Bande />
         </header>
         <main id="contenu" tabIndex={-1}>{children}</main>
         <footer className="site-foot">

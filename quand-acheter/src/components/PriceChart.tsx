@@ -168,7 +168,7 @@ function Chart({ history, merchant, id, shops, sans }: Props) {
         {w >= 520 && ticks(y0, y1, 4).map((v) => <g key={v}><line className="qc-grid" x1={P.l} x2={R} y1={Y(v)} y2={Y(v)} /><text x={P.l - 10} y={Y(v) + 5} textAnchor="end">{short(v)}</text></g>)}
         <line className="qc-base" x1={P.l} x2={R} y1={B} y2={B} />
         {xl.map((l, k) => <text key={k} x={X(l.t)} y={H - 10} textAnchor={k === 0 ? "start" : k === count - 1 ? "end" : "middle"}>{l.s}</text>)}
-        <g clipPath="url(#qc-clip)"><g className="qc-draw">
+        <g clipPath="url(#qc-clip)"><g>
           <path d={area} fill="url(#qc-fill)" />
           {lines.map((x) => <path key={x.id} className="qc-shop" stroke={x.c} d={x.pt.map((q, k) => (k && !x.pt[k - 1].a ? `H${X(q.t)}V${Y(q.p)}` : `M${X(q.t)},${Y(q.p)}`)).join("") + `H${X(x.end)}`} />)}{lines.map((x) => x.pt.some((q) => q.a) && <path key={x.id} className="qc-shop old" stroke={x.c} d={x.pt.map((q, k) => (k && x.pt[k - 1].a ? `M${X(x.pt[k - 1].t)},${Y(x.pt[k - 1].p)}L${X(q.t)},${Y(q.p)}` : "")).join("")} />)}<path className="qc-dash" d={dash.join("")} /><path className="qc-line" d={solid.join("")} />
           {history.map((h, k) => (h.a || n < 40 || k === n - 1) && <circle key={k} className={h.a ? "qc-arch" : "qc-own"} cx={X(ts[k])} cy={Y(h.p)} r={h.a ? 4.5 : 5} />)}

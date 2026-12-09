@@ -1,1 +1,31 @@
 /* Retours immédiats : confirmation par pulsation, icônes en fondu croisé, états :active. Tout mouvement passe par prefers-reduced-motion. */
+/* Appui : chaque bouton principal répond en moins de 100 ms (léger enfoncement), puis revient en douceur. On garde les transitions voisines. */
+.btn{transition:background .3s,scale .1s}.pp-buy{transition:background .25s,scale .1s}.fol .remind{transition:background-color .2s,color .2s,scale .1s}
+.chips a{transition:background-color .25s,color .25s,scale .1s}.chips button{transition:background-color .2s,color .2s,scale .1s}
+.share,.hd-b,.menu-x,.fol-l{transition:scale .1s}.site-head .sv{transition:background-size .35s var(--ease),scale .1s}
+@media (prefers-reduced-motion:no-preference){:is(.btn,.pp-buy,.fol .remind,.chips a,.chips button,.menu-x,.fol-l):active{scale:.97}:is(.share,.hd-b,.sv):active{scale:.92}}
+/* Mouvement réduit : l'appui assombrit au lieu d'enfoncer. */
+@media (prefers-reduced-motion:reduce){:is(.btn,.pp-buy,.fol .remind,.chips a,.chips button,.menu-x,.fol-l,.share,.hd-b,.sv):active{opacity:.75}}
+/* Suivre : seulement après un clic (data-a, posé par Follow), l'icône passe du contour au plein en fondu flouté et pulse ; un anneau s'efface autour du bouton. Rien au chargement. */
+@media (prefers-reduced-motion:no-preference){
+.fol .remind[data-a][aria-pressed=true]{animation:rt-anneau .4s cubic-bezier(.22,1,.36,1)}
+.fol .remind[data-a][aria-pressed=true] svg{animation:rt-suivi .3s cubic-bezier(.22,1,.36,1)}
+.fol .remind[data-a][aria-pressed=false] svg{animation:rt-ic .2s cubic-bezier(.22,1,.36,1)}
+@keyframes rt-suivi{from{scale:.8;opacity:.4;filter:blur(3px)}45%{scale:1.15;opacity:1;filter:blur(0)}}
+@keyframes rt-ic{from{scale:.8;opacity:.4;filter:blur(3px)}}
+@keyframes rt-anneau{from{box-shadow:0 0 0 0 #0d0d0d38}to{box-shadow:0 0 0 10px #0d0d0d00}}
+}
+/* Partager : la flèche laisse place à une coche verte (fondu croisé flouté, les deux icônes au même endroit) ; « Lien copié » glisse en place. */
+.share>svg{grid-area:1/1;transition:opacity .2s cubic-bezier(.22,1,.36,1),scale .2s cubic-bezier(.22,1,.36,1),filter .2s cubic-bezier(.22,1,.36,1)}
+.share .sh-ok{stroke-linecap:round;color:var(--good)}
+.share .sh-ok,.share[data-ok] .sh-go{opacity:0;scale:.8;filter:blur(3px)}.share[data-ok] .sh-ok{opacity:1;scale:1;filter:none}
+@media (prefers-reduced-motion:no-preference){
+.share[data-ok] .sh-ok{animation:rt-coche .3s cubic-bezier(.22,1,.36,1)}@keyframes rt-coche{from{scale:.8}45%{scale:1.12}to{scale:1}}
+.share span{transition:opacity .2s,translate .2s cubic-bezier(.22,1,.36,1)}@starting-style{.share span{opacity:0;translate:0 -36px}}
+}
+/* Compteur « Mes produits » : à l'arrivée du marque-page (data-pouls, posé par Follow), la pastille pulse et un anneau s'efface. */
+@media (prefers-reduced-motion:no-preference){
+.sv b{--rt-c:var(--ink)}.sv b.nv{--rt-c:var(--red)}
+.sv[data-pouls],.sv [data-pouls]{animation:rt-pastille .32s cubic-bezier(.22,1,.36,1)}
+@keyframes rt-pastille{from{box-shadow:0 0 0 0 var(--rt-c,var(--ink))}35%{scale:1.15}to{box-shadow:0 0 0 6px transparent}}
+}

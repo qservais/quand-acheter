@@ -1607,8 +1607,6 @@
    "https://www.coolblue.be/fr/produit/987651/samsung-business-tv-behx-h-50.html",
    "https://www.coolblue.be/fr/produit/986003/samsung-mini-led-100-m90h-2026.html",
    "https://www.coolblue.be/fr/produit/985942/lg-led-32-lr60006-2026.html",
-   "https://www.coolblue.be/fr/produit/985512/philips-hue-play-pro-ruban-led-pour-tv-de-90-a-100-pouces.html",
-   "https://www.coolblue.be/fr/produit/985509/philips-hue-play-gradient-ruban-led-pour-tv-de-75-a-85-pouces.html",
    "https://www.coolblue.be/fr/produit/985164/tcl-qled-4k-55p79k.html",
    "https://www.coolblue.be/fr/produit/984083/samsung-32-qled-fhd-q5f-2025.html",
    "https://www.coolblue.be/fr/produit/984082/tcl-qled-65-qled780k-2026.html",
@@ -1619,7 +1617,6 @@
    "https://www.coolblue.be/fr/produit/983702/sony-bravia-6-48-oled-2026.html",
    "https://www.coolblue.be/fr/produit/981894/lg-qned-gallery-tv-65-lx7-2026.html",
    "https://www.coolblue.be/fr/produit/981892/lg-led-stanbyme2-max-32-2026.html",
-   "https://www.coolblue.be/fr/produit/985511/philips-hue-play-pro-ruban-led-pour-tv-de-75-a-85-pouces.html",
    "https://www.coolblue.be/fr/produit/981893/lg-qned-gallery-tv-55-lx7-2026.html",
    "https://www.coolblue.be/fr/produit/981891/lg-led-stanbyme2-27-2026.html",
    "https://www.coolblue.be/fr/produit/981676/philips-ambilight-77-oled951-2026.html",
@@ -1643,6 +1640,11 @@
    "https://www.coolblue.be/fr/produit/981640/philips-led-43-pus7001-2026.html",
    "https://www.coolblue.be/fr/produit/981481/samsung-100-neo-qled-4k-qn80f-2025.html",
    "https://www.coolblue.be/fr/produit/980875/philips-ambilight-43-pus8550-qled-2025.html"
+  ],
+  "maison-connectee": [
+   "https://www.coolblue.be/fr/produit/985512/philips-hue-play-pro-ruban-led-pour-tv-de-90-a-100-pouces.html",
+   "https://www.coolblue.be/fr/produit/985509/philips-hue-play-gradient-ruban-led-pour-tv-de-75-a-85-pouces.html",
+   "https://www.coolblue.be/fr/produit/985511/philips-hue-play-pro-ruban-led-pour-tv-de-75-a-85-pouces.html"
   ],
   "projecteurs": [
    "https://www.coolblue.be/fr/produit/986569/xgimi-titan-noir.html",

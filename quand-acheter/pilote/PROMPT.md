@@ -78,6 +78,8 @@ Regarde toujours l'usage (étape 1.3) avant de choisir : une page très vue avec
 
 Regarde aussi la Recherche Google (étape 1.4) : une requête de `presque` avec beaucoup d'impressions, une page de `peuCliquees`, une page de `pagesEnBaisse` ou une `nouvelle` requête sans page qui y réponde vraiment sont de bons candidats. Une page à la fois, sans texte creux ni pages en masse : améliorer la page qui se classe déjà (titre, description, réponse claire en haut de page, liens internes depuis les pages proches), pas en créer une nouvelle pour chaque requête. Dans la consigne de l'exécutant, cite la requête, ses impressions, sa position et la page visée ; au contrôle (étape 2), compare position et clics de la même requête 14 jours plus tard.
 
+Pour départager deux tâches, regarde ce que rapporte chaque rayon dans `COMMISSIONS.md` (par exemple, sur Amazon, une console ne rapporte que 1 %, un jouet 10 %, une montre 14 %).
+
 S'il n'y a rien de bon à faire, ne fais rien : un jour calme est un bon jour.
 
 ## Étape 5 — Confier aux exécutants

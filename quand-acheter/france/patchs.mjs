@@ -34,6 +34,8 @@ export const PATCHS = [
   ["src/app/magasin/page.tsx", '<p className="mg-pas">Pas encore comparé ici : <a href="https://sovrn.co/lq4d2ml" rel="sponsored nofollow noopener" target="_blank" data-m="Krëfel" data-z="magasins">Krëfel</a> (lien partenaire).</p>', ""],
   // Offres des partenaires belges : pas sur les pages France.
   ["src/components/Banniere.tsx", ".filter((x) => x.emplacements.includes(emplacement) &&", ".filter((x) => (false as boolean) && x.emplacements.includes(emplacement) &&"],
+  // Offres des annonceurs Awin : marchands belges, pas sur la variante France.
+  ["src/components/Banniere.tsx", 'if (cat && emplacement !== "accueil") offres.unshift', 'if ((false as boolean) && cat && emplacement !== "accueil") offres.unshift'],
   ["src/components/BonASavoir.tsx", "  const apercu = process.env.NODE_ENV", "  if (OFFRES) return null; // Offres de partenaires belges.\n  const apercu = process.env.NODE_ENV"],
   // Liens de la recherche (index /api/recherche.json, commun aux deux sites) : la page France.
   ["src/components/Search.tsx", "<a href={p.href}>", "<a href={`/fr${p.href}`}>"],

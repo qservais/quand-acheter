@@ -60,7 +60,8 @@ export function preparer(P) {
 // Photo détourée du fond blanc, réduite ; renvoie le chemin relatif au projet, ou null si elle ne se télécharge pas.
 export async function photo(url, P, nom) {
   try {
-    const r = await fetch(url, { signal: AbortSignal.timeout(20000) });
+    // Un User-Agent qui dit qui nous sommes : certains marchands refusent celui de Node par défaut.
+    const r = await fetch(url, { headers: { "user-agent": "Mozilla/5.0 (compatible; quandacheter-shorts/1.0; +https://quandacheter.com)" }, signal: AbortSignal.timeout(20000) });
     if (!r.ok || !/^image\//.test(r.headers.get("content-type") ?? "")) throw new Error(`HTTP ${r.status}`);
     let img = sharp(Buffer.from(await r.arrayBuffer())).flatten({ background: "#ffffff" });
     try { img = sharp(await img.trim({ threshold: 12 }).toBuffer()); } catch {}

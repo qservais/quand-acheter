@@ -23,7 +23,7 @@ export async function composer(d, P, { date, deja }) {
   const bonne = Math.round(p.plusBas), kb = rep.indexOf(bonne), L = ["A", "B", "C"];
 
   const T1 = bt(4), T2 = bt(15), T2b = bt(17), T3 = bt(22), T4 = bt(27), TOTAL = bt(32);
-  const q = ["LE PLUS BAS", "DE L’ANNÉE POUR", ...lignes(maj(ce(p.one)), 14, 2)]; q[q.length - 1] += " ?";
+  const q = ["LE PLUS BAS", "DE L’ANNÉE", ...lignes("POUR " + maj(ce(p.one)), 12, 3)]; q[q.length - 1] += " ?";
   const h = titre("h", q, { w: 700, max: 210, hmax: 550, couleurs: q.map((_, k) => (k >= 2 ? ROUGE : "#fff")) });
   const pw = 400, ph = 290, px = 184, py = Math.min(h.bas + 64, 930 - ph);
   const s1 = scene({ id: "s1", debut: 0, duree: T1, fond: ENCRE, piste: 0, bande: bandeaux("s1", "DEVINE LE PRIX"), corps: `

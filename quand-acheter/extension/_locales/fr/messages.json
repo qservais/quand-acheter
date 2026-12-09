@@ -1,0 +1,74 @@
+{
+ "nom": {
+  "message": "QuandAcheter : moins cher ailleurs ?"
+ },
+ "description": {
+  "message": "Sur la page d’un produit chez Coolblue, bol, Vanden Borre et d’autres magasins belges, signale s’il est moins cher ailleurs."
+ },
+ "titre": {
+  "message": "QuandAcheter : comparer ce prix"
+ },
+ "langue": {
+  "message": "fr"
+ },
+ "carteNom": {
+  "message": "QuandAcheter : prix plus bas ailleurs"
+ },
+ "carteEntete": {
+  "message": "QuandAcheter · prix relevés"
+ },
+ "fermer": {
+  "message": "Fermer"
+ },
+ "moinsCherChez": {
+  "message": "Moins cher chez $1 : $2"
+ },
+ "ici": {
+  "message": "Ici : $1"
+ },
+ "voirComparatif": {
+  "message": "Voir le comparatif"
+ },
+ "plusSurCeSite": {
+  "message": "Ne plus montrer sur ce site"
+ },
+ "releveAujourdhui": {
+  "message": "prix relevé aujourd’hui"
+ },
+ "releveHier": {
+  "message": "prix relevé hier"
+ },
+ "releveLe": {
+  "message": "prix relevé le $1"
+ },
+ "popupMeilleur": {
+  "message": "Vous êtes au meilleur prix relevé."
+ },
+ "popupMeilleurDetail": {
+  "message": "Ici : $1. Aucun autre magasin de nos relevés n’est moins cher d’au moins 1 % et 1 €, en stock."
+ },
+ "popupSansPrix": {
+  "message": "Ce produit est dans nos relevés, mais le prix de cette page n’a pas pu être lu."
+ },
+ "popupInconnu": {
+  "message": "Ce produit n’est pas encore dans nos relevés."
+ },
+ "popupAucune": {
+  "message": "Ouvrez la page d’un produit dans l’un de ces magasins :"
+ },
+ "popupExplication": {
+  "message": "L’extension compare son prix à nos relevés du jour et vous prévient seulement s’il est moins cher ailleurs."
+ },
+ "afficherCarte": {
+  "message": "Montrer la carte sur ce site"
+ },
+ "viePrivee": {
+  "message": "La comparaison se fait dans votre navigateur : l’adresse des pages n’est envoyée à personne."
+ },
+ "lienViePrivee": {
+  "message": "Vie privée"
+ },
+ "urlViePrivee": {
+  "message": "https://quandacheter.com/confidentialite/#extension"
+ }
+}

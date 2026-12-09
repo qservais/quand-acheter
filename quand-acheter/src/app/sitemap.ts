@@ -18,10 +18,11 @@ import { magasinsBF } from "@/lib/black-friday";
 import { coffrets, pagesCoffrets } from "@/lib/coffrets";
 import { pagesTcg } from "@/lib/tcg-pages";
 import { ensembleOk, jeux, RACINE as SORTIES } from "@/lib/tcg-sorties";
+import { STORE } from "../../config/extension.mjs";
 export default function sitemap(): MetadataRoute.Sitemap {
   const u = (p: string) => `${SITE_URL}${p}/`, all = latestAll(), guides = GUIDES.map((g) => g.updated).sort().at(-1);
   return [...["", "/produits", "/baisses", "/barometre", "/quand-acheter", "/moins-cher", "/cyber-monday", "/soldes", "/idees-cadeaux", "/comparer", "/marque", "/magasin", "/meilleur"].map((x) => ({ url: u(x), lastModified: all })),
-    ...["/calendrier", "/ajouter", "/contact", "/a-propos", "/mentions-legales", "/confidentialite", "/robot"].map((x) => ({ url: u(x) })), { url: u("/guides"), lastModified: guides },
+    ...["/calendrier", "/ajouter", "/contact", "/a-propos", "/mentions-legales", "/confidentialite", "/robot", ...(STORE ? ["/extension"] : [])].map((x) => ({ url: u(x) })), { url: u("/guides"), lastModified: guides },
     ...categories.map((c) => ({ url: u(`/meilleur-moment-pour-acheter/${c.slug}`), lastModified: latest(byCategory(c.slug)) })),
     ...rayonsSoldes().map((c) => ({ url: u(`/soldes/${c.slug}`), lastModified: latest(byCategory(c.slug)) })),
     ...families.map((x) => ({ url: u(`/quand-acheter/${x.slug}`), lastModified: latest(members(x)) })),

@@ -75,6 +75,8 @@ const copier = (d) => { for (const e of fs.readdirSync(path.join(RACINE, d), { w
 copier("");
 for (const [f, c] of FICHIERS) { const a = path.join(DEST, f); fs.mkdirSync(path.dirname(a), { recursive: true }); fs.writeFileSync(a, c); }
 if (!fs.existsSync(path.join(DEST, "data"))) fs.symlinkSync(path.join("..", "data"), path.join(DEST, "data"));
+// Règles de l'extension Chrome (extension/src/commun.mjs), lues par les pages /extensie/, /privacy/ et les fichiers /api/ext/.
+if (!fs.existsSync(path.join(DEST, "extension"))) fs.symlinkSync(path.join("..", "extension"), path.join(DEST, "extension"));
 const oublies = [...manque].filter(([k]) => visible(k) || true);
 if (process.env.CLES) fs.writeFileSync(process.env.CLES, JSON.stringify(oublies, null, 1));
 console.log(`[nl] ${vus.size} textes traduits, ${oublies.length} manquants`); if (oublies.length) console.log(oublies.slice(0, 15).map(([k, f]) => `  ${f} : ${k.slice(0, 100)}`).join("\n"));

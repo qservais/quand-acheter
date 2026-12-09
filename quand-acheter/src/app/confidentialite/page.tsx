@@ -1,8 +1,10 @@
 import { page as share } from "@/lib/share";
 import { CONTACT_EMAIL, SITE_NAME } from "../../../config/site.mjs";
 import Doc from "@/components/Doc";
+import { MAGASINS } from "../../../extension/src/commun.mjs";
 export const metadata = share({ title: "Politique de confidentialité", path: "/confidentialite/", img: "accueil" });
 export default function Page() {
+  const n = MAGASINS.map((m) => m.nom), magasins = `${n.slice(0, -1).join(", ")} et ${n.at(-1)}`;
   return (<Doc title="Politique de confidentialité" note={<>Mise à jour le <time dateTime="2026-12-09">9 décembre 2026</time></>}>
     <section><h2>Le site</h2>
     <p>{SITE_NAME} ne demande aucun compte, ne dépose pas de cookie et n’affiche pas de publicité.
@@ -13,7 +15,7 @@ export default function Page() {
       Cloudflare reçoit la page vue, la page d’où vous venez, le pays, le type d’appareil et de navigateur et le temps de chargement ; nous ne voyons que des totaux.
       Quand vous cliquez vers un marchand, nous notons seulement le jour, la page, le marchand et l’endroit du bouton, sans adresse IP ni identifiant, pour savoir quelles pages sont utiles.</p>
     <p>Pour améliorer le site, nous comptons aussi, sans cookie, sans identifiant et sans rien enregistrer sur votre appareil, les zones de la page où l’on clique, jusqu’où l’on fait défiler, le temps passé et le type d’écran : seulement des totaux par jour, gardés 90 jours, et rien du tout si votre navigateur demande à ne pas être suivi (« Do Not Track » ou « Global Privacy Control »).</p>
-    <p>Quand vous arrivez sur le site, nous comptons aussi, de la même façon, si vous venez d’un de nos e-mails ou d’une de nos notifications, si le site est ouvert comme une application installée, ou si vous êtes venu sans passer par un autre site : ce sont seulement des totaux par jour, gardés 90 jours, et rien n’est lu ni enregistré sur votre appareil pour cela.</p></section>
+    <p>Quand vous arrivez sur le site, nous comptons aussi, de la même façon, si vous venez d’un de nos e-mails, d’une de nos notifications ou de notre extension Chrome, si le site est ouvert comme une application installée, ou si vous êtes venu sans passer par un autre site : ce sont seulement des totaux par jour, gardés 90 jours, et rien n’est lu ni enregistré sur votre appareil pour cela.</p></section>
     <section><h2>Mes produits</h2>
     <p>Si vous suivez un prix, la liste est gardée sur votre appareil seulement, dans votre navigateur. Elle ne nous est pas envoyée. Retirez les produits pour l’effacer.</p>
     <p>Avec chaque produit suivi, le site garde le prix au moment du suivi et le dernier prix que vous avez vu, sur la fiche ou dans « Mes produits ». Il s’en sert pour signaler une vraie baisse que vous n’avez pas encore vue : le chiffre rouge de l’en-tête, le nombre devant le titre de l’onglet et la section « Depuis votre visite » de l’accueil. Pour connaître les prix du jour, le navigateur télécharge des fichiers publics, les mêmes pour tout le monde : rien ne nous dit quels produits vous suivez.</p>
@@ -35,10 +37,12 @@ export default function Page() {
     <section><h2>Les liens affiliés</h2>
     <p>Certains liens vers les marchands, dont Coolblue (réseau Awin), Bol et Amazon, sont affiliés : si vous cliquez, le réseau d’affiliation et le marchand
       peuvent déposer des cookies pour attribuer l’achat. Leurs propres politiques s’appliquent.</p></section>
-    <section><h2>L’extension navigateur</h2>
-    <p>L’extension lit l’adresse et le code produit (GTIN) des pages Coolblue que vous visitez, uniquement pour afficher le verdict.
-      La comparaison se fait sur votre appareil : ces informations ne nous sont pas envoyées. L’extension télécharge la liste publique
-      des produits depuis {SITE_NAME} et la garde en cache localement pendant 6 heures. Elle ne collecte, ne vend et ne partage aucune donnée personnelle.</p></section>
+    <section id="extension"><h2>L’extension Chrome</h2>
+    <p>L’extension {SITE_NAME} pour Chrome (et Microsoft Edge) ne s’active que sur les sites de ces magasins : {magasins}. Sur la page d’un produit, elle lit dans la page le code EAN du produit et le prix affiché ; pour certains magasins, elle lit aussi le numéro du produit dans l’adresse de la page. Ces informations restent dans votre navigateur : elles ne sont envoyées ni à nous, ni à personne. Elle ne lit pas votre historique de navigation.</p>
+    <p>Pour comparer, l’extension télécharge sur quandacheter.com un fichier partagé, choisi parmi 256 d’après les deux premiers caractères d’une empreinte du code EAN ou de l’adresse. Chaque fichier couvre des dizaines de produits et c’est le même pour tout le monde : le demander ne dit pas quel produit vous regardez. Nous voyons seulement une demande de fichier, comme pour n’importe quelle page du site ; votre adresse IP est traitée par notre hébergeur Cloudflare, comme pour le site. Le navigateur peut garder ce fichier en cache pendant 6 heures, comme une page web. La comparaison se fait ensuite sur votre appareil.</p>
+    <p>L’extension enregistre seulement, dans votre navigateur : la liste des sites où vous avez choisi « Ne plus montrer sur ce site », jusqu’à ce que vous la désinstalliez ; et, le temps de la session, le résultat de l’onglet ouvert, pour l’afficher quand vous cliquez sur son icône. Pas de compte, pas de cookie, aucune mesure d’audience dans l’extension.</p>
+    <p>Quand vous cliquez sur « Voir le comparatif », notre fiche s’ouvre avec la mention « utm_source=extension » dans l’adresse : le site compte ainsi les visites venues de l’extension, comme décrit plus haut (des totaux par jour, sans identifiant). L’extension ne contient aucun lien d’affiliation et ne modifie ni les liens ni les codes promo des magasins.</p>
+    <p>Rien n’est vendu ni transmis à des tiers. Ses seules permissions : « storage » (pour la liste ci-dessus), l’accès aux sites des magasins listés et à quandacheter.com (pour télécharger les fichiers). La désinstaller efface tout ce qu’elle a enregistré. Une question : <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p></section>
     <section><h2>Vos droits</h2>
     <p>Si vous nous écrivez, votre message sert uniquement à vous répondre. Pour accéder à vos données, les corriger ou les faire supprimer,
       écrivez à <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Vous pouvez aussi saisir

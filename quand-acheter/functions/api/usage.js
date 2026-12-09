@@ -1,11 +1,11 @@
 // Mesure d'usage anonyme, « à la Hotjar » sans cookie : public/usage.js envoie à la sortie de chaque page vue
 // { p: page, a: appareil, v: vue, e: entrée sur le site, g: visite engagée, s: paliers de défilement, t: secondes actives, c: clics, i: éléments cliquables,
-//   u: utm_source d'un de nos messages, m: mode application, x: entrée sans site d'origine } (u, m, x seulement avec e ou g).
+//   u: utm_source d'un de nos messages ou de l'extension Chrome, m: mode application, x: entrée sans site d'origine } (u, m, x seulement avec e ou g).
 // Rien qui identifie la personne : ni cookie, ni stockage sur l'appareil, ni identifiant, ni adresse IP (seule une empreinte horaire limite les abus).
 // Tout est agrégé dès l'écriture (compteurs par jour, page et case de grille de 2 % × 50 px) dans la base D1 « CLICS », et effacé après 90 jours.
 // Rebond : une entrée sur le site (venue d'ailleurs) sans clic et avec moins de 10 secondes d'activité.
 // Provenance des entrées (usage_entrees), pour mesurer le retour des visiteurs : chaque entrée compte pour UNE seule source, par priorité :
-// lien d'un de nos messages (utm_source alerte, push, lettre ou brevo), sinon mode application, sinon « directe » (sans site d'origine :
+// lien d'un de nos messages (utm_source alerte, push, lettre ou brevo) ou de l'extension Chrome (utm_source extension), sinon mode application, sinon « directe » (sans site d'origine :
 // favori, adresse tapée, lien ouvert depuis une application). Les sources s'additionnent donc sans double compte. Les entrées venues
 // d'un autre site (moteur de recherche, lien) n'y sont pas. « engagees » : paquet g reçu avec la même source.
 import { SEGMENTS } from "../../config/adresses-nl.mjs";
@@ -25,7 +25,7 @@ export const TABLES = [
   `CREATE TABLE IF NOT EXISTS usage_entrees (jour TEXT NOT NULL, site TEXT NOT NULL, source TEXT NOT NULL, entrees INTEGER NOT NULL DEFAULT 0,
     engagees INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (jour, site, source))`,
 ];
-export const UTM = ["alerte", "push", "lettre", "brevo"], PROVENANCES = [...UTM, "application", "directe"];
+export const UTM = ["alerte", "push", "lettre", "brevo", "extension"], PROVENANCES = [...UTM, "application", "directe"];
 export const provenance = (b) => (UTM.includes(b.u) ? b.u : b.m === 1 ? "application" : b.x === 1 ? "directe" : null);
 let pret = false;
 export async function preparer(db) { if (!pret) { await db.batch(TABLES.map((t) => db.prepare(t))); pret = true; } }

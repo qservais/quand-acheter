@@ -7,6 +7,7 @@
     "build": "node scripts/publier.mjs",
     "construire": "node scripts/icones.mjs && next build && node scripts/slim.mjs",
     "construire:nl": "node scripts/nl.mjs && cd .nl && node scripts/icones.mjs && next build && node scripts/slim.mjs",
+    "construire:france": "node scripts/france.mjs && cd .france && node scripts/icones.mjs && next build && node scripts/slim.mjs && node scripts/france.mjs apres",
     "start": "next start",
     "collect": "node scripts/collect.mjs",
     "extension": "node extension/construire.mjs",

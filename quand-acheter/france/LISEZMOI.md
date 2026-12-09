@@ -5,9 +5,76 @@ Décidée le 8 décembre 2026 : d'après la Search Console, 48 % des clics vienn
 ## Forme
 
 - Une section du domaine actuel, `quandacheter.com/fr/`, qui profite de son autorité. Aucun nouveau domaine, aucun DNS.
-- Les pages sont dans `src/app/fr/`. Les dates sont calculées dans `src/lib/france.ts` et les marchands réglés dans `config/marchands-fr.mjs`.
-- Le site néerlandais ne reprend ni `src/app/fr/` ni `config/marchands-fr.mjs` (`scripts/nl.mjs`).
-- Pas de fiches produit avec des prix français : il n'y a pas encore de relevés en France. Elles viendront avec les flux des programmes Awin FR une fois acceptés.
+- Depuis le 9 décembre 2026 (conception : `docs/superpowers/specs/2026-12-09-france-fiches-design.md`), **tout le site a sa jumelle sous `/fr/`** : chaque fiche `/produit/<slug>/` a sa fiche `/fr/produit/<slug>/`, et le menu, la recherche, les rayons, les listes, les marques, les comparatifs et les guides restent sous `/fr/`.
+- Construction à part, comme le néerlandais : `npm run construire:france` (`scripts/france.mjs`, correctifs dans `france/patchs.mjs`) recopie le code dans `.france/`, range les dossiers de `src/app/` sous `src/app/fr/` et ajoute `/fr` devant les adresses du site (« / » devient « /fr/ »), sauf `/api`, `/pilote`, `/partage`, `/icones` et les fichiers de `public/`, servis par le Worker belge. Les pages de `src/app/fr/` sont les pages propres de la variante et gagnent sur leur jumelle belge.
+- `assetPrefix: "/fr"` : les fichiers de Next sont rangés dans `out/fr/_next` (`node scripts/france.mjs apres`).
+- Publication : job `france` de `.github/workflows/publier.yml`, en parallèle de `fr` et `nl`, vers le Worker `quand-acheter-france` (`worker/wrangler.jsonc`, env `france`, route `quandacheter.com/fr/*`, plus précise que `quandacheter.com/*` donc prioritaire).
+- Images de partage : celles du site belge (`/partage/…`), pas redessinées.
+- Vérification locale : jamais de construction complète (des dizaines de Go). `QA_LIMITE=300` (et `QA_RAYONS`, par défaut `smartphones,consoles,jeux-pc`) ne construit qu'un échantillon (`src/lib/data.ts`).
+
+## Pays de livraison
+
+Principe : un acheteur veut le moins cher qu'il peut **se faire livrer**. Chaque magasin déclare `livre: [...]` (`config/merchants.mjs`, `config/sellers.mjs`, `elsewhere()` dans `src/lib/market.ts`, `config/marchands-fr.mjs`). Une offre n'apparaît sur une fiche que si le magasin livre le pays de la fiche (`src/lib/pays.ts`, `src/lib/fiche-pays.ts`). **En cas de doute, la boutique ne compte pas pour ce pays.** Pays vérifiés par le propriétaire le 9 décembre 2026. Les sources marquées « relue » ont été relues le même jour ; les autres sont la page d'aide officielle où revérifier (plusieurs sites refusent les robots). À revérifier si une boutique change ses conditions.
+
+### Magasins suivis (prix relevés)
+
+| Magasin | `livre` | Source (page de livraison ou CGV officielle) |
+|---|---|---|
+| Coolblue | BE | https://www.coolblue.be/fr/service-client/livraison |
+| Vanden Borre | BE | https://www.vandenborre.be/fr/service-clients/livraison |
+| Gomibo | BE, FR | https://www.gomibo.fr/en/customer-service/shipping (France dans la liste des pays livrés), relue |
+| Alternate | BE | https://fr.alternate.be/aide/livraison |
+| Zooplus (.be et .nl) | BE | https://www.zooplus.be/info/legal/termsandconditions |
+| Maxi Zoo | BE | https://www.maxizoo.be/fr/service/livraison/ |
+| Mr Bricolage | BE | https://www.mr-bricolage.be/fr/livraison |
+| IKEA (Belgique) | BE | https://www.ikea.com/be/fr/customer-service/services/delivery/ |
+| Bol | BE | https://www.bol.com/be/fr/klantenservice/bezorgen/ |
+| DreamLand | BE | https://www.dreamland.be/fr/service-clients/livraison |
+| Lotana | BE, FR | https://www.lotana.be/fr/livraison |
+| Steam | BE, FR | https://store.steampowered.com/subscriber_agreement/ (produit dématérialisé) |
+| MediaMarkt (Belgique) | BE | https://www.mediamarkt.be/fr/content/service/livraison |
+| Electro Dépôt (Belgique) | BE | https://www.electrodepot.be/fr/livraison |
+| Art & Craft | BE | https://www.artandcraft.com/be-fr/ (doute : Belgique seulement) |
+| Krëfel (lien Sovrn, page /magasin/) | BE | https://www.krefel.be/fr/livraison |
+| Amazon.com.be (lien « Comparer aussi ») | BE | https://www.amazon.com.be/gp/help/customer/display.html?nodeId=GZXW7X6AKTHNUP6H — ne livre **pas** la France |
+
+### Boutiques françaises (liens de recherche, `config/marchands-fr.mjs`)
+
+| Boutique | `livre` | Source |
+|---|---|---|
+| Amazon.fr (Partenaires, `quandachete0c-21`) | FR, BE | https://www.amazon.fr/gp/help/customer/display.html?nodeId=GTBQ8DT8D86G97YA (livraison internationale) |
+| Cdiscount | FR, BE | https://www.cdiscount.com/livraison-garantie.html (Belgique parmi les pays livrés), relue |
+| Fnac | FR | https://www.fnac.com/help/livraison |
+| Darty | FR | https://www.darty.com/achat/services/livraison.html |
+| Boulanger | FR | https://www.boulanger.com/info/livraison |
+| LDLC | FR, BE | https://www.ldlc.com/aide/7-chronopost-chronopost-express/ (France, Belgique, Suisse), relue ; CGV belges : https://media.ldlc.com/pdf/ldlc/be/fr/cgv.pdf |
+| ManoMano | FR | https://www.manomano.fr/aide/livraison |
+| Back Market | FR | https://www.backmarket.fr/fr-fr/help |
+| Electro Dépôt (France) | FR | https://www.electrodepot.fr/livraison |
+| Decathlon | FR | https://www.decathlon.fr/landing/livraison/_/R-a-livraison |
+| Cultura | FR, BE | https://www.cultura.com/aide (à revérifier : des sites de réexpédition affirment que Cultura ne livre pas la Belgique) |
+| Rue du Commerce | FR | https://www.rueducommerce.fr/aide/livraison |
+| Ubaldi | FR | https://www.ubaldi.com/livraison |
+| Leroy Merlin | FR | https://www.leroymerlin.fr/aide/livraison |
+| Conforama | FR | https://www.conforama.fr/aide/livraison |
+
+Adresses de recherche de Decathlon, Cultura, Ubaldi, Leroy Merlin et Conforama : non vérifiables par robot (réponse 403, aucun contournement) ; à contrôler à la main une fois.
+
+### Ce que montre chaque fiche
+
+- **Fiche France** `/fr/produit/<slug>/` : d'abord les offres chiffrées des magasins suivis qui livrent la France (aujourd'hui Gomibo, Lotana, Steam), classées par prix ; puis les boutiques françaises du rayon (`PAR_UNIVERS`), en liens de recherche (code-barres, sinon nom), affiliés quand le programme est actif. L'historique des prix et l'avis viennent de nos relevés et sont marqués « relevés en Belgique ». Sans offre livrable : le prix belge comme repère dans la barre d'achat, et le bouton mène à la première boutique française. Pas de données structurées `Product` sans offre livrable.
+- **Fiche belge** : inchangée, sauf le `hreflang` fr-FR et, dans « Comparer aussi », les boutiques françaises qui livrent la Belgique (Amazon.fr, Cdiscount, LDLC pour le high-tech, Cultura pour les jeux et liseuses). Le site néerlandais n'en montre pas (`AVEC_BOUTIQUES_FR`, `nl/patchs.mjs`).
+
+## Référencement
+
+- Fiche France indexable seulement si la fiche belge l'est (`listed`) **et** qu'il y a au moins une offre chiffrée livrable en France ou une boutique française affiliée active (Amazon.fr aujourd'hui). Sinon `noindex, follow` (`indexableFr`, `src/lib/fiche-pays.ts`).
+- Les jumelles des pages sur les magasins ou les prix belges restent `noindex, follow` : magasins, Black Friday par magasin, mazout, baromètre, moins cher ailleurs, baisses, soldes par rayon, lettre, mes produits (`BELGES`, `src/lib/france.ts`).
+- `hreflang` : une page belge annonce sa jumelle `fr-FR` si elle est ouverte aux moteurs ; une page France annonce `fr-FR`, `fr-BE` et `nl-BE` si la page néerlandaise existe. Chacune a sa canonique.
+- `/fr/sitemap.xml` : le plan du site belge sous `/fr`, réduit aux pages France ouvertes aux moteurs, plus les pages propres à la France.
+
+## Textes propres à la Belgique adaptés sur /fr/ (`france/patchs.mjs`)
+
+Soldes françaises (`soldesFr`) au lieu des belges pour les mots « soldes »/« promo » et le conseil « quand acheter » ; pas de période d'attente ; « prochains soldes en France » ; fêtes des mères et des pères ; titre, description, langue (`fr-FR`) et locale `fr_FR` ; bannières et offres de partenaires belges retirées ; lien Krëfel retiré ; « Évolution du prix en Belgique » et « Notre avis, d'après les prix relevés en Belgique » sur les fiches. Les autres mentions de la Belgique décrivent où les prix sont relevés et restent telles quelles.
 
 ## Pages
 
@@ -16,7 +83,8 @@ Décidée le 8 décembre 2026 : d'après la Search Console, 48 % des clics vienn
 | `/fr/` | `/` |
 | `/fr/calendrier/` | `/calendrier/` |
 | `/fr/soldes/` | `/soldes/` |
-| `/fr/meilleur-moment-pour-acheter/<rayon>/` (rayons du menu) | `/meilleur-moment-pour-acheter/<rayon>/` |
+| `/fr/meilleur-moment-pour-acheter/<rayon>/` (tous les rayons, avec leurs produits) | `/meilleur-moment-pour-acheter/<rayon>/` |
+| toute autre page `/fr/<page>/`, dont `/fr/produit/<slug>/` | `/<page>/` |
 | `/fr/french-days/`, `/fr/black-friday/` | aucune |
 
 - hreflang : une page belge jumelle annonce `fr-BE`, `nl-BE` (si la page néerlandaise existe) et `fr-FR`. Une page France annonce `fr-FR` et `fr-BE`. Le site néerlandais ne change pas.
@@ -29,7 +97,8 @@ Décidée le 8 décembre 2026 : d'après la Search Console, 48 % des clics vienn
 
 - Le bandeau rouge du haut devient « Vous êtes en France ? » et mène à la page France jumelle (lien `hreflang="fr-FR"` de la page), sinon à `/fr/`. Même hauteur : la page ne bouge pas.
 - Les liens Amazon.com.be deviennent des liens Amazon.fr avec `quandachete0c-21` ; MediaMarkt et Alternate (Belgique) sont masqués sur les fiches.
-- Pas de redirection automatique : les fiches produit n'ont pas d'équivalent français, et les robots (qui ne visitent pas depuis la France) doivent voir la même page que tout le monde.
+- Pas de redirection automatique : les robots (qui ne visitent pas depuis la France) doivent voir la même page que tout le monde. Le bandeau mène à la jumelle `/fr/` annoncée en `hreflang` fr-FR.
+- Sur une fiche qui propose déjà Amazon.fr, le lien Amazon.com.be est masqué au lieu d'être recopié.
 
 ## Dates
 

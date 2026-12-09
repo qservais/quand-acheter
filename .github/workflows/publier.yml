@@ -6,7 +6,7 @@ name: Publier le site
 # Images de partage (/partage, /delen) : gardées d'une publication à l'autre (actions/cache, PARTAGE_CACHE, src/app/partage/[file]/route.tsx).
 # Quand : à chaque fusion de code (les données seules ne comptent pas), après chaque flux appliqué (flux-journee.yml) et toutes les 3 heures,
 # de 7 h 15 à 22 h 15 (heure belge), s'il y a du neuf.
-# quandacheter.com et wanneerkopen.com se construisent en même temps, sur deux machines (environ 25 minutes au lieu de 40 l'une après l'autre).
+# quandacheter.com, wanneerkopen.com et la variante France (quandacheter.com/fr/, scripts/france.mjs) se construisent en même temps, sur trois machines.
 on:
   push:
     branches: [main]
@@ -143,9 +143,35 @@ jobs:
           for i in $(seq 1 720); do [ -f /tmp/workers.code ] && break; sleep 5; done
           grep -v "^Uploaded [0-9]* of" /tmp/workers.log || true
           [ "$(cat /tmp/workers.code 2>/dev/null)" = 0 ] || { echo "Dépôt de wanneerkopen.com sur Workers raté ou trop long."; exit 1; }
+  # Variante France (quandacheter.com/fr/*, Worker « quand-acheter-france ») : pages construites par scripts/france.mjs, sans images de partage
+  # (reprises du site belge, /partage/). Si elle échoue, l'ancienne reste en ligne et quandacheter.com est publié quand même.
+  france:
+    needs: neuf
+    if: needs.neuf.outputs.non != '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    defaults: { run: { working-directory: quand-acheter } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "${{ needs.neuf.outputs.sha }}" }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: quand-acheter/package-lock.json }
+      - run: npm ci
+      - name: Construire quandacheter.com/fr/
+        run: |
+          npm run construire:france
+          N=$(find .france/out/fr -type f | wc -l); echo "$N fichiers, $(du -sh .france/out | cut -f1)"
+          if [ "$N" -le 3000 ] || [ ! -f .france/out/fr/index.html ] || [ ! -d .france/out/fr/_next ] || [ ! -f .france/out/fr/sitemap.xml ] || [ ! -d .france/worker ]; then echo "Construction incomplète."; exit 1; fi
+        env: { SITE_URL: "https://quandacheter.com", NODE_OPTIONS: "--max-old-space-size=6144" }
+      - name: Déposer sur Cloudflare Workers
+        env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_DEPLOY_TOKEN }}", CLOUDFLARE_ACCOUNT_ID: "${{ secrets.CLOUDFLARE_ACCOUNT_ID }}", WRANGLER_SEND_METRICS: "false" }
+        run: |
+          cd .france/worker && npx -y wrangler@4 deploy --env france > /tmp/workers.log 2>&1; C=$?
+          grep -v "^Uploaded [0-9]* of" /tmp/workers.log || true
+          [ "$C" = 0 ] || { echo "Dépôt de quandacheter.com/fr/ sur Workers raté."; exit 1; }
   # publication.json : les archives de secours et le commit construit ; ce commit prévient Cloudflare Pages (jusqu'au 14 décembre 2026).
   publier:
-    needs: [neuf, fr, nl]
+    needs: [neuf, fr, nl, france]
     if: always() && needs.fr.result == 'success'
     runs-on: ubuntu-latest
     defaults: { run: { working-directory: quand-acheter } }
@@ -180,3 +206,6 @@ jobs:
       - name: Échec du site néerlandais
         if: needs.nl.result != 'success'
         run: echo "::warning::wanneerkopen.com n'a pas été republié ; l'ancienne version reste en ligne."
+      - name: Échec de la variante France
+        if: needs.france.result != 'success'
+        run: echo "::warning::quandacheter.com/fr/ n'a pas été republié ; l'ancienne version reste en ligne."

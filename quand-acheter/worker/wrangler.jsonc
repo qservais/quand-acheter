@@ -1,4 +1,5 @@
-// Cloudflare Workers : quandacheter.com (par défaut) et wanneerkopen.com (--env nl, depuis .nl/worker/).
+// Cloudflare Workers : quandacheter.com (par défaut), wanneerkopen.com (--env nl, depuis .nl/worker/) et la variante France
+// quandacheter.com/fr/* (--env france, depuis .france/worker/ : pages construites par scripts/france.mjs).
 // Déployé par .github/workflows/publier.yml (secret CLOUDFLARE_DEPLOY_TOKEN). Les secrets (BOL_CLIENT_ID, BOL_CLIENT_SECRET,
 // BREVO_API_KEY, PILOTE_MOT_DE_PASSE, DAISYCON_CLIENT_ID, DAISYCON_CLIENT_SECRET,
 // VAPID_PUBLIC et PUSH_LOT_CLE des notifications, créées par scripts/cles-alertes.mjs) viennent de GitHub par le workflow « Secrets des Workers » et ne sont jamais écrits ici.
@@ -21,6 +22,14 @@
   "kv_namespaces": [{ "binding": "DEMANDES", "id": "4cfe2622418c41d0913dacfff2df1411" }],
   "d1_databases": [{ "binding": "CLICS", "database_name": "clics", "database_id": "0370363f-79f1-4157-b4c7-3db010b64a5c" }],
   "env": {
+    // Route plus précise que quandacheter.com/* : Cloudflare l'applique en premier. /api, /pilote, /partage et les fichiers de public/
+    // restent servis par le Worker belge (aucune adresse /fr/ n'en dépend). Pas de liaisons D1 ni KV : la variante n'a que des pages.
+    "france": {
+      "name": "quand-acheter-france",
+      "routes": [{ "pattern": "quandacheter.com/fr/*", "zone_name": "quandacheter.com" }],
+      "vars": { "LANGUE": "fr", "PAYS": "FR" },
+      "triggers": { "crons": [] }
+    },
     "nl": {
       "name": "wanneerkopen",
       "routes": [{ "pattern": "wanneerkopen.com/*", "zone_name": "wanneerkopen.com" }],

@@ -32,8 +32,8 @@ export default {
       next: async () => (h ? h(contexte) : new Response("Méthode non permise.", { status: 405, headers: { Allow: "GET, POST" } })) };
     return chemin.startsWith("/pilote") ? garde.onRequest(contexte) : contexte.next();
   },
-  // Déclencheur (wrangler.jsonc, « triggers ») : ventes bol lues par l'API de rapports, sur quandacheter.com seulement.
+  // Déclencheur (wrangler.jsonc, « triggers ») : ventes bol lues par l'API de rapports, sur quandacheter.com seulement (ni wanneerkopen.com ni la variante France).
   async scheduled(event, env, ctx) {
-    if (env.LANGUE !== "nl") ctx.waitUntil(ventesBol.synchroBol(env));
+    if (env.LANGUE !== "nl" && env.PAYS !== "FR") ctx.waitUntil(ventesBol.synchroBol(env));
   },
 };

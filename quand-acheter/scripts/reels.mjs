@@ -27,26 +27,31 @@ const eur = (n) => n.toLocaleString("fr-BE", { minimumFractionDigits: Number.isI
 // Coupe un texte en lignes d'environ n caractères (au mot), au plus k lignes.
 const lignes = (s, n, k) => { const out = []; let l = ""; for (const w of s.split(/\s+/)) { if ((l + " " + w).trim().length > n && l) { out.push(l); l = w; } else l = (l + " " + w).trim(); } if (l) out.push(l); return out.length > k ? [...out.slice(0, k - 1), out.slice(k - 1).join(" ").slice(0, n - 1) + "…"] : out; };
 const txt = (x, y, s, size, o = {}) => `<text x="${x}" y="${y}" font-family="${POLICE}" font-size="${size}" font-weight="${o.w ?? 700}" fill="${o.c ?? ENCRE}" text-anchor="${o.a ?? "middle"}" letter-spacing="${o.ls ?? 0}"${o.deco ? ` text-decoration="${o.deco}"` : ""}>${esc(s)}</text>`;
-const marque = (y, size, fond = "light") => `<text x="${W / 2}" y="${y}" font-family="${POLICE}" font-size="${size}" font-weight="800" text-anchor="middle" letter-spacing="-2"><tspan fill="${fond === "dark" ? "#fff" : ENCRE}">quand</tspan><tspan fill="${fond === "dark" ? "#fff" : ROUGE}">acheter</tspan></text>`;
-const svg = (body, bg) => Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><rect width="${W}" height="${H}" fill="${bg}"/>${body}</svg>`);
+// Logotype du site (mêmes tracés que src/components/Logo.tsx), centré, largeur w.
+const B = (x) => `M${x + 42} 42A21 21 0 1 1 ${x} 42A21 21 0 1 1 ${x + 42} 42Z`;
+const WM1 = [`${B(8)}M50 21V66H62V82H74`, "M84 21V44A19 19 0 0 0 122 44M122 21V63", `${B(142)}M184 21V63`, "M204 63V21M204 40A19 19 0 0 1 242 40V63", `${B(262)}M304 0V63`];
+const WM2 = [`${B(334)}M376 21V63`, "M434 28.500A21 21 0 1 0 434 55.500", "M454 0V63M454 40A19 19 0 0 1 492 40V63", "M512 44H553A21 21 0 1 0 547 56.500", "M580 4V48A15 15 0 0 0 597 63M567 23H597", "M610 44H651A21 21 0 1 0 645 56.500", "M670 63V21M670 42A20 20 0 0 1 692 22.500"];
+const traits = (l, c) => `<g fill="none" stroke="${c}" stroke-width="13" stroke-linecap="butt" stroke-linejoin="miter">${l.map((d) => `<path d="${d}"/>`).join("")}</g>`;
+const marque = (y, w, fond = "light") => { const k = w / 702; return `<g transform="translate(${(W - w) / 2} ${y}) scale(${k})">${traits(WM1, fond === "dark" ? "#fff" : ENCRE)}${traits(WM2, fond === "dark" ? "#fff" : ROUGE)}</g>`; };
+const svg = (body, bg) => Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${bg ? `<rect width="${W}" height="${H}" fill="${bg}"/>` : ""}${body}</svg>`);
 
 const ecrans = [];
 // 1. Accroche
 ecrans.push({ f: "0.png", t: 2.4, img: svg(`
-  ${txt(W / 2, 700, "Ces prix viennent", 92, { c: "#fff", w: 800, ls: -2 })}
-  ${txt(W / 2, 810, "de chuter", 92, { c: "#fff", w: 800, ls: -2 })}
-  <rect x="${W / 2 - 330}" y="900" width="660" height="230" rx="115" fill="#fff"/>
-  ${txt(W / 2, 1060, `−${choix[0].baisse} %`, 170, { c: ROUGE, w: 800, ls: -6 })}
-  ${txt(W / 2, 1260, "jusqu’à, en Belgique", 52, { c: "#fff", w: 600 })}
-  ${marque(1700, 70, "dark")}`, ROUGE) });
+  ${txt(W / 2, 640, "Ces prix viennent", 96, { c: "#fff", w: 800, ls: -2 })}
+  ${txt(W / 2, 755, "de chuter", 96, { c: "#fff", w: 800, ls: -2 })}
+  ${txt(W / 2, 900, "jusqu’à", 60, { c: "#fff", w: 600 })}
+  <rect x="${W / 2 - 330}" y="950" width="660" height="230" rx="115" fill="#fff"/>
+  ${txt(W / 2, 1110, `−${choix[0].baisse} %`, 170, { c: ROUGE, w: 800, ls: -6 })}
+  ${txt(W / 2, 1290, "Prix vérifiés en Belgique", 56, { c: "#fff", w: 600 })}
+  ${marque(1640, 520, "dark")}`, ROUGE) });
 
 // 2. Un écran par produit : photo sur carte blanche, remise, prix barré, nouveau prix, magasin.
 for (const [i, x] of choix.entries()) {
   const nom = lignes(x.nom, 26, 2), photo = await sharp(Buffer.from(await (await fetch(x.image, { signal: AbortSignal.timeout(20000) })).arrayBuffer()))
     .flatten({ background: "#ffffff" }).resize(820, 820, { fit: "contain", background: "#ffffff" }).png().toBuffer();
   const yN = 1270, yP = yN + nom.length * 78 + 120;
-  const fond = svg(`
-    <rect x="90" y="190" width="900" height="900" rx="56" fill="#fff"/>
+  const fond = svg(`<rect x="90" y="190" width="900" height="900" rx="56" fill="#fff"/>`, SABLE), dessus = svg(`
     <rect x="120" y="220" width="${x.baisse >= 10 ? 270 : 240}" height="110" rx="55" fill="${ROUGE}"/>
     ${txt(120 + (x.baisse >= 10 ? 135 : 120), 298, `−${x.baisse} %`, 64, { c: "#fff", w: 800 })}
     ${x.plusBas ? `<rect x="${W - 120 - 400}" y="220" width="400" height="80" rx="40" fill="${VERT}"/>${txt(W - 120 - 200, 274, "Plus bas jamais vu", 38, { c: "#fff", w: 700 })}` : ""}
@@ -54,13 +59,13 @@ for (const [i, x] of choix.entries()) {
     ${txt(W / 2, yP, eur(x.prix), 150, { c: ROUGE, w: 800, ls: -5 })}
     ${txt(W / 2, yP + 100, `au lieu de ${eur(x.avant)}`, 54, { c: GRIS, w: 500, deco: "line-through" })}
     ${x.chez ? txt(W / 2, yP + 190, `chez ${x.chez}`, 54, { w: 600 }) : ""}
-    ${txt(W / 2, 1830, `${i + 1} / ${choix.length}`, 40, { c: GRIS, w: 600 })}`, SABLE);
-  ecrans.push({ f: `${i + 1}.png`, t: 3.6, img: await sharp(fond).composite([{ input: photo, left: 130, top: 230 + 40 }]).png().toBuffer() });
+    ${txt(W / 2, 1830, `${i + 1} / ${choix.length}`, 40, { c: GRIS, w: 600 })}`);
+  ecrans.push({ f: `${i + 1}.png`, t: 3.6, img: await sharp(fond).composite([{ input: photo, left: 130, top: 230 + 40 }, { input: dessus, left: 0, top: 0 }]).png().toBuffer() });
 }
 
 // 3. Fin
 ecrans.push({ f: "fin.png", t: 2.6, img: svg(`
-  ${marque(820, 130)}
+  ${marque(700, 820)}
   ${txt(W / 2, 960, "Les vrais prix, suivis chaque jour", 56, { c: GRIS, w: 500 })}
   <rect x="${W / 2 - 360}" y="1080" width="720" height="140" rx="70" fill="${ROUGE}"/>
   ${txt(W / 2, 1172, "quandacheter.com", 64, { c: "#fff", w: 800 })}

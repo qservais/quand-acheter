@@ -1,0 +1,50 @@
+name: YouTube Shorts
+# Envoie le reel fabriqué par « Reels des baisses » (artefact « reel ») sur la chaîne QuandAcheter (scripts/youtube.mjs),
+# puis note les produits publiés dans deja.json sur la branche donnees-reels (le reel suivant les évite 21 jours).
+on:
+  workflow_run:
+    workflows: ["Reels des baisses"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      run_id: { description: "Run « Reels des baisses » dont on envoie le reel", required: true }
+      visibilite: { description: "public, unlisted ou private", default: "public" }
+permissions: { contents: write, actions: read }
+concurrency: { group: youtube, cancel-in-progress: false }
+jobs:
+  envoyer:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: quand-acheter/scripts/youtube.mjs, sparse-checkout-cone-mode: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Récupérer le reel
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN: ${{ inputs.run_id || github.event.workflow_run.id }}
+        run: gh run download "$RUN" --repo "$GITHUB_REPOSITORY" -n reel -D sortie-reels && ls -la sortie-reels
+      - name: Envoyer sur YouTube
+        id: yt
+        run: node quand-acheter/scripts/youtube.mjs
+        env:
+          DOSSIER: sortie-reels
+          VISIBILITE: ${{ inputs.visibilite || 'public' }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      - name: Noter les produits publiés (branche donnees-reels)
+        if: steps.yt.outputs.video != ''
+        run: |
+          git config user.name "quandacheter-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code origin donnees-reels >/dev/null; then git fetch -q --depth 1 origin donnees-reels && git worktree add -q d origin/donnees-reels && git -C d switch -q -c donnees-reels
+          else git worktree add -q --orphan -b donnees-reels d; fi
+          node -e '
+            const fs = require("fs"), j = (f, d) => { try { return JSON.parse(fs.readFileSync(f, "utf8")); } catch { return d; } };
+            const deja = j("d/deja.json", {}), log = j("d/videos.json", []), yt = j("sortie-reels/youtube.json", {}), now = new Date().toISOString();
+            for (const c of j("sortie-reels/choix.json", [])) deja[c.slug] = now;
+            log.unshift({ ...yt, le: now, produits: j("sortie-reels/choix.json", []).map((c) => c.slug) });
+            fs.writeFileSync("d/deja.json", JSON.stringify(deja, null, 1)); fs.writeFileSync("d/videos.json", JSON.stringify(log.slice(0, 400), null, 1));'
+          cd d && git add deja.json videos.json && git commit -qm "Short ${{ steps.yt.outputs.video }}" && git push -q origin donnees-reels

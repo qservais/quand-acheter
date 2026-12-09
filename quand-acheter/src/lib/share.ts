@@ -13,6 +13,7 @@ import { magasins } from "./magasins";
 import { choix, euros, tranches } from "./tranches";
 import { pasChers } from "./pas-cher";
 import { coffrets, pagesCoffrets } from "./coffrets";
+import { pagesTcg } from "./tcg-pages";
 import { rayonsSoldes, soldesRayon } from "./soldes";
 import { cartesFr } from "../app/fr/partage";
 import { SITE_NAME } from "../../config/site.mjs";
@@ -60,6 +61,8 @@ const extra = (): [string, () => Card][] => [
   ...cartesFr(),
   // Coffrets cadeaux : le nombre en stock et le premier prix, comme les sélections.
   ...[coffrets(), ...pagesCoffrets()].map((x): [string, () => Card] => [x.slug ? `coffrets-${x.slug}` : "coffrets-cadeaux", () => { const f = facts(x.items); return { over: "Prix du jour", title: x.h1, sub: `${f.here.length} en stock`, price: f.min ? `dès ${eur(f.min)}` : undefined }; }]),
+  // Cartes à collectionner par format ou extension : comme les coffrets.
+  ...pagesTcg().map((x): [string, () => Card] => [`meilleur-${x.slug}`, () => { const f = facts(x.items); return { over: "Prix du jour", title: nb(x.h1), sub: `${f.here.length} en stock`, price: f.min ? `dès ${eur(f.min)}` : undefined }; }]),
   ...collections().map((c): [string, () => Card] => [`${c.kind === "marque" ? "marque" : "selection"}-${c.slug}`, () => { const f = facts(c.items); return { over: c.kind === "marque" ? "Prix en Belgique" : "Prix du jour", title: c.h1, sub: `${f.here.length} en stock`, price: f.min ? `dès ${eur(f.min)}` : undefined }; }]),
   ...duels().map((d): [string, () => Card] => [`duel-${d.slug}`, () => ({ over: nb("Lequel acheter ?"), title: nb(`${d.a.full} ou ${d.b.full} ?`), list: [d.a, d.b].map((m) => ({ name: m.full, price: m.on ? `dès ${eur(m.min)}` : "Indisponible", off: "" })) })]),
 ];

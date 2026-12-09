@@ -5,6 +5,7 @@ import { facts, price } from "@/lib/collections";
 import { coffrets, pagesCoffrets, type Page } from "@/lib/coffrets";
 import { best } from "@/lib/offers";
 import { date } from "@/lib/market";
+import { pagesTcg } from "@/lib/tcg-pages";
 import { page as share } from "@/lib/share";
 export function metaCoffrets(x: Page) {
   const f = facts(x.items), dont = f.low.length ? `, dont ${f.low.length} au plus bas prix connu` : "";
@@ -26,10 +27,12 @@ export default function Coffrets({ x }: { x: Page }) {
     { q: "Comment cette sélection est-elle faite ?", a: methode }];
   // Rayons du type (cartes Pokémon, Magic…) : pour voir tous les produits, pas seulement les coffrets.
   const rayons = (x.type?.cats ?? []).filter((c) => categories.some((k) => k.slug === c)).map((c) => ({ href: `/meilleur-moment-pour-acheter/${c}/`, label: category(c)!.name }));
+  // Cartes : les pages coffrets et ETB de chaque jeu.
+  const jeux = x.type?.id === "cartes" ? pagesTcg().filter((p) => p.fmt === "coffret" || p.fmt === "etb").map((p) => ({ href: p.path, label: p.h1 })) : [];
   // L'accueil montre déjà budgets et types en haut de page.
   const links = [...(x.slug ? [{ title: "Par budget", list: budgets.filter((p) => p !== x).map((p) => ({ href: p.path, label: p.short })) },
     { title: "Par type", list: types.filter((p) => p !== x).map((p) => ({ href: p.path, label: p.short })) }] : []),
-    ...(rayons.length ? [{ title: "Les rayons", list: rayons }] : []),
+    ...(rayons.length ? [{ title: "Les rayons", list: rayons }] : []), ...(jeux.length ? [{ title: "Par jeu", list: jeux }] : []),
     { title: "Voir aussi", list: [...(x.slug ? [{ href: coffrets().path, label: "Tous les coffrets cadeaux" }] : []), { href: "/idees-cadeaux/", label: "Idées cadeaux par budget" }, { href: "/baisses/", label: "Les vraies baisses du jour" }] }];
   const crumb = [{ href: "/", label: "Accueil" }, { href: "/idees-cadeaux/", label: "Idées cadeaux" }, ...(x.slug ? [{ href: coffrets().path, label: "Coffrets cadeaux" }] : [])];
   return <Listing h1={x.h1} crumb={crumb} items={x.items} faq={faq} links={links} what="coffrets" max={150}>

@@ -8,18 +8,22 @@ import { date } from "@/lib/market";
 import { page as share } from "@/lib/share";
 import { pasCher, pasChers, pasCherDu } from "@/lib/pas-cher";
 import PasCherPage, { metaPasCher } from "./pas-cher";
+import { pageTcg, pagesTcg } from "@/lib/tcg-pages";
+import TcgPage, { metaTcg } from "./tcg";
 export const dynamicParams = false;
-// Deux familles d'adresses : les fourchettes (…-entre-100-et-300-euros) et le pas cher (…-pas-cher).
-export const generateStaticParams = () => [...tranches(), ...pasChers()].map((t) => ({ slug: t.slug }));
+// Trois familles d'adresses : les fourchettes (…-entre-100-et-300-euros), le pas cher (…-pas-cher) et les cartes à collectionner (display-pokemon, pokemon-regne-delta…).
+export const generateStaticParams = () => [...tranches(), ...pasChers(), ...pagesTcg()].map((t) => ({ slug: t.slug }));
 const liste = (l: string[]) => l.join(", ").replace(/, ([^,]+)$/, " et $1");
 const pct = (p: Item) => Math.round(off(p) * 100);
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const slug = (await params).slug, x = pasCher(slug); if (x) return metaPasCher(x);
+  const g = pageTcg(slug); if (g) return metaTcg(g);
   const t = tranche(slug); if (!t) return {}; const k = choix(t);
   return { ...share({ title: t.title, description: `${k.n} ${t.c.name.toLowerCase()} en stock entre ${euros(t.a)} et ${euros(t.b)} € en Belgique${k.affaire ? `. Notre choix du jour : ${k.affaire.name} à ${rond(price(k.affaire))}` : ""}. Prix comparés entre marchands, avec le plus bas connu.`, path: t.path, img: `meilleur-${t.slug}` }), robots: { index: t.ok, follow: true } };
 }
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const slug = (await params).slug, x = pasCher(slug); if (x) return <PasCherPage x={x} />;
+  const g = pageTcg(slug); if (g) return <TcgPage x={g} />;
   const t = tranche(slug); if (!t) notFound();
   const k = choix(t), c = t.c, day = meta().lastRun?.slice(0, 10) ?? "", mois = liste(c.bestMonths.map((x) => MONTHS[x - 1])), rep = reperes(t);
   const pourquoi = (p: Item) => pct(p) >= 5 ? `${pct(p)} % sous son prix médian, au plus bas connu` : p.v.reason;

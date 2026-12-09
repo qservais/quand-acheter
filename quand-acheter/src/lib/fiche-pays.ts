@@ -12,3 +12,5 @@ export const ailleurs = (p: Product, pays: Pays = PAYS) => pays === "BE" ? elsew
 export const promoPays = (p: Product, pays: Pays = PAYS) => livre(p.merchant, pays) ? promo(p) : null;
 // Fiche France indexable : déjà utile en Belgique (listed) et au moins une offre chiffrée livrable en France ou une boutique française affiliée active.
 export const indexableFr = (p: Product) => listed(p) && (offresPays(p, "FR").some((o) => o.stock || o.store) || boutiques(p.category, "FR").some((m) => m.actif));
+// Aucune offre livrable : une offre vide au prix de référence, pour que la page se construise (rien n'est montré comme achetable).
+export const aucune = (p: Product, prix: number): Offer => ({ id: "", name: "", url: "", price: prix, stock: false, date: p.lastSeen, own: false, aff: false });

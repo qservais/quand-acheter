@@ -8,6 +8,7 @@ const nextConfig: NextConfig = {
   // Identifiant fixe : une page inchangée garde le même contenu, Cloudflare ne la renvoie pas.
   generateBuildId: () => "qa",
   images: { unoptimized: true },
-  turbopack: { root: process.cwd().endsWith("/.nl") ? path.dirname(process.cwd()) : process.cwd() },
+  // Variantes néerlandaise (.nl/) et France (.france/) : construites dans un sous-dossier, avec le node_modules du dossier parent.
+  turbopack: { root: /\/\.(nl|france)$/.test(process.cwd()) ? path.dirname(process.cwd()) : process.cwd() },
 };
 export default nextConfig;

@@ -37,10 +37,11 @@ function calme(p: Product): Product {
 }
 export function allProducts(): Product[] {
   if (cache) return cache;
-  const tous = fs.existsSync(DIR) ? fs.readdirSync(DIR).filter((f) => f.endsWith(".json")).sort() : [];
-  // QA_LIMITE (vérification locale seulement, jamais en CI) : un produit sur n, pour construire un échantillon de toutes les boutiques.
-  const lim = Number(process.env.QA_LIMITE) || 0, pas = lim > 0 ? Math.max(1, Math.floor(tous.length / lim)) : 1, files = pas > 1 ? tous.filter((_, i) => i % pas === 0) : tous;
-  cache = files.map((f) => JSON.parse(fs.readFileSync(path.join(DIR, f), "utf8")) as Product)
+  const files = fs.existsSync(DIR) ? fs.readdirSync(DIR).filter((f) => f.endsWith(".json")) : [];
+  // QA_LIMITE (vérification locale seulement, jamais en CI) : échantillon = tous les produits des rayons QA_RAYONS, plus un produit sur n ailleurs.
+  const lim = Number(process.env.QA_LIMITE) || 0, pas = Math.max(1, Math.floor(files.length / (lim || 1))), qa = new Set((process.env.QA_RAYONS ?? "smartphones,consoles,jeux-pc").split(","));
+  const garde = (p: Product, i: number) => !lim || qa.has(p.category) || i % pas === 0;
+  cache = files.map((f) => JSON.parse(fs.readFileSync(path.join(DIR, f), "utf8")) as Product).filter(garde)
     .map(avecAnciens)
     .filter((p) => !SEULS_NL.has(p.merchant)).map((p) => calme(pending({ ...p, name: propre(p.name.replace(/\s+/g, " ")) })))
     .filter((p) => p.history?.length)

@@ -51,8 +51,8 @@ Commissions Amazon BE : 14 % mode, montres, bagagerie ; 10 % maison, jouets, ani
 - Pas de relevé sur Amazon : ses prix viennent de son programme, jamais du site.
 - Pas de relevé sur De'Longhi, Kenwood et tink : leurs prix viendront de leur flux Awin.
 - Pas de faux compte à rebours, de fausse rareté ni de prix barré inventé.
-- Pas de changement sur le serveur OVH : il est géré ailleurs. Le pilote lit seulement ce qu'il dépose dans `donnees-bol`.
+- Pas de changement sur Francky (le serveur OVH) : il est géré ailleurs. Le pilote lit seulement ce qu'il dépose dans `donnees-bol`, `donnees-archives`, `donnees-photos` et `donnees-gsc`.
 
 ## 5. Ce qui arrive bientôt
 
-Le serveur OVH (VPS à Singapour, depuis le 7 décembre 2026) lit chaque nuit le flux bol. Il lira ensuite les flux de tous les marchands affiliés (Awin, Amazon, bol…). Quand un nouveau flux arrive dans le dépôt, le pilote branche son contenu sur le site ; il ne touche pas au serveur lui-même.
+Francky, le serveur OVH (VPS depuis le 7 décembre 2026), lit le flux bol plusieurs fois par jour, les anciens prix et, chaque matin, la Search Console. Il lira ensuite les flux de tous les marchands affiliés (Awin, Amazon, bol…). Quand un nouveau flux arrive dans le dépôt, le pilote branche son contenu sur le site ; il ne touche pas au serveur lui-même.

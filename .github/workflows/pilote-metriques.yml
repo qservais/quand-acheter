@@ -1,5 +1,5 @@
 name: Pilote — métriques du matin
-# Chaque matin, avant le passage du pilote : visites et clics de la veille, et usage des 7 derniers jours (<jour>.usage.json), dans quand-acheter/pilote/metriques/.
+# Chaque matin, avant le passage du pilote : visites et clics de la veille, usage des 7 derniers jours (<jour>.usage.json) et Search Console relevée par Francky (<jour>.gsc.json), dans quand-acheter/pilote/metriques/.
 # Daisycon est lu par la page pilote du site (PILOTE_MOT_DE_PASSE) ; ses programmes acceptés vont dans data/daisycon.json.
 # Les montants des commissions sont chiffrés (PILOTE_CLE) : le dépôt est public.
 # Vérifie aussi que le pilote a écrit dans son journal ces deux derniers jours.
@@ -31,6 +31,11 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      - name: Recherche Google (déposée par Francky dans donnees-gsc)
+        env: { JOUR: "${{ inputs.jour }}" }
+        run: |
+          J="${JOUR:-$(date -u -d yesterday +%F)}"
+          if git fetch -q --depth 1 origin donnees-gsc 2>/dev/null; then git show FETCH_HEAD:gsc.json > "pilote/metriques/$J.gsc.json" && echo "gsc.json copié pour $J"; else echo "Branche donnees-gsc absente : Francky n'a encore rien déposé."; fi
       - name: Chiffrer les montants
         env: { PILOTE_CLE: "${{ secrets.PILOTE_CLE }}" }
         run: |

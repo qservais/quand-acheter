@@ -5,6 +5,7 @@
 // - retour des visiteurs : alertes et notifications (table « fidelite »), abonnements actifs (« push_abonnes »), entrées par provenance (« usage_entrees »).
 import { TABLE_BOL } from "./bol.js";
 import { PROVENANCES } from "../api/usage.js";
+import { SECTIONS, sectionDe } from "../../config/sections-suivies.mjs";
 const H = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" };
 // Annonceurs : réseau d'affiliation et statut. Pour Awin, le statut vient du relevé du matin (rejoints / en attente) ;
 // les autres sont tenus ici à la main. « accepte » = le lien rapporte une commission.
@@ -93,9 +94,14 @@ export async function onRequestGet({ env }) {
     db.prepare("SELECT substr(jour, 1, 7) AS mois, marchand, COUNT(*) AS n FROM clics GROUP BY 1, 2").all(),
   ]);
   const [bol, fidelite] = await Promise.all([ventesBol(db, d7, d30), retour(db, d7, d30)]);
+  // Sections suivies (cartes à collectionner, coffrets cadeaux) : clics des 7 derniers jours d'après l'adresse de la page, visites des métriques du matin.
+  const parPage = await db.prepare("SELECT page, marchand, COUNT(*) AS n FROM clics WHERE jour >= ? GROUP BY 1, 2").bind(d7).all().then((r) => r.results ?? []).catch(() => []);
   const jours = {};
   for (const { jour, marchand, n } of parJour.results) { const j = (jours[jour] ??= { clics: 0, payes: 0 }); j.clics += n; if (paye(marchand)) j.payes += n; }
   const m = await metriques(Array.from({ length: 14 }, (_, i) => jourMoins(i + 1)));
+  const sections = SECTIONS.map((s) => { const c = parPage.filter((x) => sectionDe(x.page) === s.id), v = m.slice(0, 7).map((x) => x.sections?.[s.id]).filter(Boolean);
+    return { id: s.id, nom: s.nom, clics7: c.reduce((n, x) => n + x.n, 0), payes7: c.reduce((n, x) => n + (paye(x.marchand) ? x.n : 0), 0),
+      visites7: v.length ? v.reduce((n, x) => n + x.visites, 0) : null, belgique7: v.length ? v.reduce((n, x) => n + x.belgique, 0) : null, jours: v.length, pages: m[0]?.sections?.[s.id]?.pages ?? [] }; });
   const somme = (k) => marchands.results.reduce((s, x) => s + (x[k] ?? 0), 0), payes = (k) => marchands.results.reduce((s, x) => s + (paye(x.marchand) ? x[k] ?? 0 : 0), 0);
   return new Response(JSON.stringify({
     genere: new Date().toISOString(),
@@ -104,6 +110,7 @@ export async function onRequestGet({ env }) {
     jours: Array.from({ length: 14 }, (_, i) => jourMoins(i)).map((j) => { const x = m.find((y) => y.jour === j);
       return { jour: j, clics: jours[j]?.clics ?? 0, payes: jours[j]?.payes ?? 0, ventesBol: bol.parJour[j] ?? 0, visites: x?.visites?.total ?? null, belgique: x?.visites?.belgique ?? null }; }),
     hier: m[0] ? { jour: m[0].jour, sources: m[0].visites?.sourcesBE ?? [], pages: m[0].visites?.pagesBE ?? [], appareils: m[0].visites?.appareilsBE ?? {}, parSite: m[0].visites?.parSite ?? {} } : null,
+    sections,
     bol: { j7: bol.j7, j30: bol.j30, dernierImport: bol.dernierImport },
     retour: fidelite,
     // Depuis le début : clics par annonceur (statut, réseau), mois par mois, et visites cumulées (pilote/metriques/cumul.json).

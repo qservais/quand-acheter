@@ -267,6 +267,7 @@ const page = (nonce) => `<!doctype html>
           <div class="carte"><div class="tete"><h2>Pages qui font cliquer · 7 jours</h2></div><div class="defile" id="ch-pages"></div></div>
           <div class="carte"><div class="tete"><h2 id="ch-sources-t">Sources des visiteurs belges</h2></div><div class="defile" id="ch-sources"></div></div>
         </div>
+        <div class="carte"><div class="tete"><h2>Sections suivies · 7 jours</h2><span class="plus faible">cartes à collectionner, coffrets cadeaux · pages les plus vues hier</span></div><div class="defile" id="ch-sections"></div></div>
         <div class="carte"><div class="tete"><h2>Jour par jour</h2></div><div class="defile" id="ch-jours"></div></div>
         <h2 class="sous-titre">Retour des visiteurs</h2>
         <div class="kpis" id="ch-retour-kpis"></div>
@@ -625,6 +626,10 @@ async function chiffres() {
     const h = s.hier;
     if (h) $("#ch-sources-t").textContent = "Sources des visiteurs belges · " + jj(h.jour);
     $("#ch-sources").replaceChildren(tableau([["Source"], ["Visites", "n"]], (h?.sources ?? []).map((x) => [x.source || "Direct", nb(x.visites)]), "Pas encore relevé."));
+    // Sections suivies : visites (métriques du matin, 7 derniers jours relevés) et clics ; sous chaque section, ses pages les plus vues hier.
+    $("#ch-sections").replaceChildren(tableau([["Section ou page"], ["Visites", "n"], ["Belgique", "n"], ["Clics", "n"], ["Rémunérés", "n"]], (s.sections ?? []).flatMap((x) => [
+      [el("b", { texte: x.nom }), nb(x.visites7), nb(x.belgique7), nb(x.clics7), nb(x.payes7)],
+      ...x.pages.slice(0, 5).map((p) => { const i = p.page.indexOf("/"), site = p.page.slice(0, i), page = p.page.slice(i); return [page_({ site, page }), nb(p.visites), "", "", ""]; })]), "Pas encore relevé."));
     $("#ch-jours").replaceChildren(tableau([["Jour"], ["Visites", "n"], ["Belgique", "n"], ["Clics", "n"], ["Rémunérés", "n"], ["Ventes bol", "n"]], s.jours.map((j) => [jj(j.jour), nb(j.visites), nb(j.belgique), nb(j.clics), nb(j.payes), j.ventesBol ? nb(j.ventesBol) : el("span", { classe: "faible", texte: "–" })])));
     macro(s.macro);
     retour(s.retour);

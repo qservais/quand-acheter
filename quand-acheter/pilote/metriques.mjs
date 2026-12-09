@@ -5,6 +5,7 @@
 // la liste des programmes acceptés et de leur lien de suivi, pour brancher les liens marchands au prochain build.
 // Sans clé, écrit quand même le fichier, avec la liste de ce qui manque. Ne plante jamais.
 import { writeFileSync, mkdirSync, readdirSync, readFileSync } from "node:fs";
+import { SECTIONS, sectionDe } from "../config/sections-suivies.mjs";
 
 const jour = process.argv[2] || new Date(Date.now() - 864e5).toISOString().slice(0, 10);
 const { CLOUDFLARE_API_TOKEN: CF, CLOUDFLARE_ACCOUNT_ID: ACC, AWIN_API_TOKEN: AWIN, PILOTE_MOT_DE_PASSE: PILOTE } = process.env;
@@ -12,7 +13,7 @@ const D1 = "0370363f-79f1-4157-b4c7-3db010b64a5c", AWIN_ID = "3171293";
 // Marchands dont le lien rapporte une commission. À compléter quand un programme Awin est accepté.
 const PAYANTS = [/coolblue/i, /\bbol\b/i, /amazon/i, /dreamland/i];
 
-const sortie = { jour, genere: new Date().toISOString(), visites: null, clics: null, awin: null, daisycon: null, couverture: null, manque: [], erreurs: [] };
+const sortie = { jour, genere: new Date().toISOString(), visites: null, clics: null, sections: null, awin: null, daisycon: null, couverture: null, manque: [], erreurs: [] };
 const dir = new URL("./metriques/", import.meta.url);
 mkdirSync(dir, { recursive: true });
 
@@ -48,6 +49,23 @@ async function visites() {
   v.sourcesBE = (a.sources ?? []).map((g) => ({ source: g.dimensions.refererHost || "(direct)", visites: g.sum.visits }));
   for (const g of a.appareils ?? []) v.appareilsBE[g.dimensions.deviceType] = g.sum.visits;
   return v;
+}
+
+// Sections suivies à part (cartes à collectionner, coffrets cadeaux) : visites du jour par page, tous pays et Belgique, regroupées d'après l'adresse.
+async function sections() {
+  const q = `query($acc: String!, $d: Date!) { viewer { accounts(filter: { accountTag: $acc }) {
+    pages: rumPageloadEventsAdaptiveGroups(limit: 5000, filter: { date: $d }) { sum { visits } dimensions { requestHost requestPath countryName } }
+  } } }`;
+  const j = await cf("graphql", { query: q, variables: { acc: ACC, d: jour } });
+  if (j.errors?.length) throw new Error(JSON.stringify(j.errors).slice(0, 300));
+  const s = Object.fromEntries(SECTIONS.map((x) => [x.id, { visites: 0, belgique: 0, pages: {} }]));
+  for (const g of j.data.viewer.accounts[0]?.pages ?? []) {
+    const id = sectionDe(g.dimensions.requestPath); if (!id) continue;
+    const x = s[id], n = g.sum.visits, k = g.dimensions.requestHost.replace(/^www\./, "") + g.dimensions.requestPath;
+    x.visites += n; if (g.dimensions.countryName === "BE") x.belgique += n; x.pages[k] = (x.pages[k] ?? 0) + n;
+  }
+  for (const x of Object.values(s)) x.pages = Object.entries(x.pages).sort((a, b) => b[1] - a[1]).slice(0, 10).map(([page, visites]) => ({ page, visites }));
+  return s;
 }
 
 async function clics() {
@@ -140,6 +158,7 @@ if (!CF || !ACC) sortie.manque.push("CLOUDFLARE_API_TOKEN et CLOUDFLARE_ACCOUNT_
 else {
   sortie.visites = await essai("visites", visites);
   sortie.clics = await essai("clics", clics);
+  sortie.sections = await essai("sections", sections);
   sortie.bol = await essai("bol", async () => { try { return await ventesBol(); } catch (e) { if (/no such table/i.test(e.message)) return null; throw e; } });
   if (sortie.visites?.belgique && sortie.clics) sortie.clics.tauxClicBE = Math.round((sortie.clics.total / sortie.visites.belgique) * 1000) / 10;
 }

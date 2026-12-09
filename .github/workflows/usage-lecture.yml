@@ -1,0 +1,22 @@
+name: Lecture de l'usage (totaux agrégés)
+# À la demande : affiche dans le journal les totaux d'usage des 30 derniers jours (pages vues, zones cliquées), pour ordonner menu et filtres.
+# Lecture seule (SELECT), aucune écriture, aucune donnée de visiteur.
+on:
+  workflow_dispatch:
+    inputs:
+      jours: { description: "Nombre de jours", default: "30" }
+permissions: { contents: read }
+jobs:
+  lire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults: { run: { working-directory: quand-acheter } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Lire
+        run: node pilote/usage-lecture.mjs "${{ inputs.jours }}"
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

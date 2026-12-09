@@ -39,7 +39,7 @@ export const MERCHANTS = [
   { id: "gomibo", livre: ["BE", "FR"], name: "Gomibo", country: "BE", origin: "https://www.gomibo.be", requestOnly: true, productUrl: /gomibo\.be\/fr\//, affiliate: (u) => u },
   // Alternate passe par Daisycon (programme 12698) : lien de suivi dès que l'inscription est acceptée.
   { id: "alternate", livre: ["BE"], name: "Alternate", country: "BE", origin: "https://fr.alternate.be", requestOnly: true, productUrl: /alternate\.be\/.*html\/product\//, affiliate: daisycon(12698) },
-  // Lus par scripts/animaux.mjs et scripts/steam.mjs.
+  // Lus par scripts/animaux.mjs.
   { id: "zooplus", livre: ["BE"], name: "Zooplus", country: "BE", origin: "https://www.zooplus.be", listOnly: true, productUrl: /zooplus\.be\/shop\/p\//, affiliate: (u) => u },
   // Zooplus en néerlandais (livre en Belgique) : fiches propres, affichées seulement sur wanneerkopen.com.
   { id: "zooplusnl", livre: ["BE"], name: "Zooplus", country: "BE", origin: "https://www.zooplus.nl", listOnly: true, productUrl: /zooplus\.nl\/shop\//, affiliate: (u) => u },

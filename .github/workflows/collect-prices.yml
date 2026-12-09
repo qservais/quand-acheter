@@ -44,7 +44,7 @@ jobs:
           git diff --cached --quiet && exit 0
           git -c user.name=quandacheter-bot -c user.email=actions@users.noreply.github.com commit -qm "[CF-Pages-Skip] Codes-barres suivis $(date -u +%F)"
           git push -q origin HEAD:donnees-bol || echo "Branche modifiée par le serveur entre-temps : liste envoyée au prochain relevé."
-      # Steam, rayons animaux, prix des autres marchands et historique bol : relevés la nuit par le serveur OVH (serveur/releve.sh).
+      # Rayons animaux, prix des autres marchands et historique bol : relevés la nuit par le serveur OVH (serveur/releve.sh).
       # Chaque relevé réussi là-bas est sauté ici ; un échec ou un dépôt de plus de 20 heures, et GitHub le fait lui-même.
       - name: Relevés du serveur OVH (branche donnees-releve)
         id: serveur
@@ -66,11 +66,6 @@ jobs:
         continue-on-error: true
         timeout-minutes: 85
         run: node scripts/listes.mjs
-      - name: Jeux Steam
-        if: ${{ !inputs.offres_seules && !inputs.repasse && steps.fait.outputs.oui != '1' && steps.serveur.outputs.steam != '1' }}
-        continue-on-error: true
-        timeout-minutes: 20
-        run: node scripts/steam.mjs
       - name: Rayons animaux
         if: ${{ !inputs.offres_seules && !inputs.repasse && steps.fait.outputs.oui != '1' && steps.serveur.outputs.animaux != '1' }}
         continue-on-error: true

@@ -23,7 +23,6 @@ import "./facing-electro.css";
 import "./facing-tech.css";
 import "./facing-saison.css";
 import "./facing-meubles.css";
-import "./facing-jeux.css";
 import "./facing-tcg.css";
 import "./facing-lego.css";
 import "./facing-jouets.css";

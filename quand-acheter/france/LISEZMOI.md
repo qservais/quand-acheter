@@ -10,7 +10,7 @@ Décidée le 8 décembre 2026 : d'après la Search Console, 48 % des clics vienn
 - `assetPrefix: "/fr"` : les fichiers de Next sont rangés dans `out/fr/_next` (`node scripts/france.mjs apres`).
 - Publication : job `france` de `.github/workflows/publier.yml`, en parallèle de `fr` et `nl`, vers le Worker `quand-acheter-france` (`worker/wrangler.jsonc`, env `france`, route `quandacheter.com/fr/*`, plus précise que `quandacheter.com/*` donc prioritaire).
 - Images de partage : celles du site belge (`/partage/…`), pas redessinées.
-- Vérification locale : jamais de construction complète (des dizaines de Go). `QA_LIMITE=300` (et `QA_RAYONS`, par défaut `smartphones,consoles,jeux-pc`) ne construit qu'un échantillon (`src/lib/data.ts`).
+- Vérification locale : jamais de construction complète (des dizaines de Go). `QA_LIMITE=300` (et `QA_RAYONS`, par défaut `smartphones,consoles,jeux-video`) ne construit qu'un échantillon (`src/lib/data.ts`).
 
 ## Pays de livraison
 

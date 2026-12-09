@@ -82,8 +82,6 @@ export const CATEGORIES = [
     minPrice: 80, bestMonths: [7, 11], why: "Black Friday et fin d’année concentrent les remises sur le petit électroménager." },
   { slug: "liseuses", one: "une liseuse", name: "Liseuses", match: /(?!)/, liste: true,
     minPrice: 80, bestMonths: [7, 11, 12], why: "Prime Day, Black Friday et fêtes donnent souvent les plus fortes remises." },
-  { slug: "jeux-pc", one: "un jeu PC", name: "Jeux PC", match: /(?!)/, liste: true,
-    minPrice: 5, bestMonths: [3, 6, 11, 12], why: "Steam fait quatre grandes promotions par an : au printemps, fin juin, en automne et fin décembre." },
   { slug: "pc-bureau", one: "un PC de bureau", name: "PC de bureau", match: /(?!)/, liste: true,
     minPrice: 250, bestMonths: [7, 8, 11], why: "La rentrée et le Black Friday sont les deux temps forts." },
   { slug: "claviers-souris", one: "un clavier ou une souris", name: "Claviers et souris", match: /(?!)/, liste: true,

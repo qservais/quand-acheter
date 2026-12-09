@@ -1,0 +1,30 @@
+name: Reels des baisses
+# Vidéo verticale (~15 s) des 3 plus fortes vraies baisses du jour (scripts/reels.mjs), pour YouTube Shorts.
+# Pour l'instant : fabrication seule, la vidéo est jointe au passage (artefact « reel »).
+on:
+  push: { branches: [reels], paths: ["quand-acheter/scripts/reels.mjs", ".github/workflows/reels.yml"] }
+  workflow_dispatch:
+    inputs:
+      horloge: { description: "Horaire remplacé (cron), rempli par l'horloge de secours", default: "" }
+permissions: { contents: read }
+concurrency: { group: reels, cancel-in-progress: false }
+jobs:
+  fabriquer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults: { run: { working-directory: quand-acheter } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Police du site (Hanken Grotesk)
+        run: |
+          mkdir -p ~/.fonts
+          curl -sSfL -o ~/.fonts/HankenGrotesk.ttf "https://github.com/google/fonts/raw/main/ofl/hankengrotesk/HankenGrotesk%5Bwght%5D.ttf"
+          fc-cache -f >/dev/null && fc-list | grep -i hanken | head -2
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Fabriquer le reel
+        run: node scripts/reels.mjs
+        env: { REELS_OUT: .reels }
+      - uses: actions/upload-artifact@v4
+        with: { name: reel, path: "quand-acheter/.reels/*", retention-days: 14 }

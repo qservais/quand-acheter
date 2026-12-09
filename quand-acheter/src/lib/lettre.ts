@@ -2,6 +2,7 @@ import { live, inStock, withVerdict, groupe as familleDe, groups, meta, type Pro
 import { uniques } from "./variantes";
 import { photos } from "./photos";
 import { brief } from "./title";
+import { offers } from "./offers";
 // Lettre de la semaine : par univers, les produits dont le prix a le plus baissé en 7 jours, en stock.
 export const slugUnivers = (n: string) => n.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 export const universLettre = () => groups.map((g) => ({ slug: slugUnivers(g.name), nom: g.name }));
@@ -18,5 +19,5 @@ export function lettre(n = 6) {
   }).sort((a, b) => b.baisse - a.baisse);
   const gardes = new Set(uniques(l.map((x) => x.p as Product)).map((p) => p.id));
   return universLettre().map((u) => ({ ...u, items: l.filter((x) => gardes.has(x.p.id) && familleDe(x.p.category) && slugUnivers(familleDe(x.p.category)!) === u.slug).slice(0, n)
-    .map((x) => ({ nom: brief(x.p.name, 60), slug: x.p.slug, image: photos(x.p)[0], prix: x.prix, avant: x.avant, baisse: Math.round(x.baisse * 100), plusBas: x.prix <= x.p.v.minAll })) }));
+    .map((x) => ({ nom: brief(x.p.name, 60), slug: x.p.slug, image: photos(x.p)[0], prix: x.prix, avant: x.avant, baisse: Math.round(x.baisse * 100), plusBas: x.prix <= x.p.v.minAll, chez: offers(x.p).find((o) => o.stock)?.name ?? null })) }));
 }

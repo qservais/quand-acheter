@@ -24,6 +24,20 @@ Le bilan du lundi ajoute : les 5 chiffres sur 7 jours comparés à la semaine d'
 
 ---
 
+## 2026-12-09 — rodage
+
+**État** : ⚠️ deux points à surveiller, rien de cassé. 1) Visites belges à **0** le 08/12 dans Web Analytics (38 visites en tout, dont 32 US), alors que les clics marchands sont à 63 : chiffre douteux. Le compteur Cloudflare est bien chargé sur les pages (vérifié avec un navigateur). 2) L'historique de `main` a été remplacé ce matin par un seul commit (« Publication du 2026-12-09 06:32 ») ; depuis, aucun horaire GitHub ne s'est déclenché (veille muette de 20:33 hier à 16:41 aujourd'hui, relancée à la main par le pilote : ✅, seul Mr Bricolage reste signalé). La chaîne `relance.yml` fait bien tourner relevé, décisions et métriques. Relevé ok (02:54, 09:43, `lastRun` 03:11), publication réussie (13:00), flux bol du jour (14:44 UTC), les deux sites en 200.
+**Chiffres d'hier (08/12)** : 0 visite BE (douteux, voir plus haut) · 63 clics · 47,6 % payés (Vanden Borre 14 clics, Gomibo 6) · relevé ok · publication ok. bol : 3 ventes ouvertes sur 7 jours, rapport importé ce matin. Daisycon : 0 accepté, 5 en attente, 1 refus. Awin : DreamLand BE rejoint en plus de Coolblue.
+**Contrôle des actions passées** :
+- #185 pages soldes — contrôle le 14/12 (pas encore).
+- #184 Mr Bricolage — le propriétaire a choisi la recommandation ; fiches attendues hors du site vers le 14/12, contrôle le 15/12 (pas encore).
+**Fait aujourd'hui** :
+- #184 fermé, réponse dans #182 (« corriger ce qui ne tourne pas » : le seul problème restant est le blocage Mr Bricolage, qu'on ne contourne pas).
+- #250 (proposition) — les métriques du matin enregistrent aussi les pages vues (total et Belgique), à côté des visites. Un fichier, 4 lignes, relu. Pourquoi : savoir si les visites belges à 0 viennent d'un manque de trafic ou du calcul des « visites ». Effet attendu : `pagesVuesBE` > 0 dès le premier relevé après fusion. Contrôle : le lendemain de la fusion.
+**En attente du propriétaire** : « ok #250 ». Savoir si le remplacement de l'historique de `main` ce matin était voulu (si oui, rien à faire).
+**Réponses au propriétaire** : #184 « d'accord avec la recommandation » → ticket fermé, rien à faire. #182 « corriger ce qui ne tourne pas » → réponse dans le ticket.
+**Prochaine idée** : si les horaires GitHub ne reviennent pas d'ici demain, proposer (ticket `à décider`) d'ajouter la veille à la chaîne `relance.yml`. DreamLand BE est accepté chez Awin : regarder s'il a des fiches à brancher.
+
 ## 2026-12-08 — rodage
 
 **État** : ⚠️ Mr Bricolage refuse nos relevés depuis le 4/12 (alerte #182). Le reste tourne : relevé du jour fait (03:37 et 05:23 UTC, `lastRun` 04:13), publication réussie à 07:43 (celle de 06:42 avait échoué, « No matching export … token » dans `functions/api/bol.js`, réparée par #183), flux bol du jour (07:23 UTC), les deux sites en 200.

@@ -12,6 +12,7 @@ import { litre, mazout } from "./mazout";
 import { magasins } from "./magasins";
 import { choix, euros, tranches } from "./tranches";
 import { pasChers } from "./pas-cher";
+import { coffrets, pagesCoffrets } from "./coffrets";
 import { rayonsSoldes, soldesRayon } from "./soldes";
 import { cartesFr } from "../app/fr/partage";
 import { SITE_NAME } from "../../config/site.mjs";
@@ -57,6 +58,8 @@ const extra = (): [string, () => Card][] => [
   ...tranches().map((t): [string, () => Card] => [`meilleur-${t.slug}`, () => { const k = choix(t); return { over: `${k.n} ${t.c.name.toLowerCase()} en stock`, title: t.h1, list: [k.affaire ?? k.haut, k.bas].filter((p): p is Item => !!p).map((p) => ligne(p)) }; }]),
   ...pasChers().map((x): [string, () => Card] => [`meilleur-${x.slug}`, () => ({ over: `${x.c.name} à moins de ${euros(x.max)} €`, title: nb(x.h1), list: x.top.slice(0, 2).map((k, i) => ({ name: `${i + 1}. ${split(k.p.name).base}`, price: eur(price(k.p)), off: "" })) })]),
   ...cartesFr(),
+  // Coffrets cadeaux : le nombre en stock et le premier prix, comme les sélections.
+  ...[coffrets(), ...pagesCoffrets()].map((x): [string, () => Card] => [x.slug ? `coffrets-${x.slug}` : "coffrets-cadeaux", () => { const f = facts(x.items); return { over: "Prix du jour", title: x.h1, sub: `${f.here.length} en stock`, price: f.min ? `dès ${eur(f.min)}` : undefined }; }]),
   ...collections().map((c): [string, () => Card] => [`${c.kind === "marque" ? "marque" : "selection"}-${c.slug}`, () => { const f = facts(c.items); return { over: c.kind === "marque" ? "Prix en Belgique" : "Prix du jour", title: c.h1, sub: `${f.here.length} en stock`, price: f.min ? `dès ${eur(f.min)}` : undefined }; }]),
   ...duels().map((d): [string, () => Card] => [`duel-${d.slug}`, () => ({ over: nb("Lequel acheter ?"), title: nb(`${d.a.full} ou ${d.b.full} ?`), list: [d.a, d.b].map((m) => ({ name: m.full, price: m.on ? `dès ${eur(m.min)}` : "Indisponible", off: "" })) })]),
 ];

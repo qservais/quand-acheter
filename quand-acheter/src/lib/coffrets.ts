@@ -17,7 +17,7 @@ const SOIN = new Set(["brosses-a-dents", "rasoirs", "epilateurs", "seche-cheveux
 const JOUETS = new Set(["lego", "coffrets-de-jeu", "jeux-de-societe", "puzzles"]);
 const PHOTO = new Set(["appareils-instantanes", "imprimantes-photo"]);
 const OUTILS = new Set(["perceuses-visseuses", "scies-ponceuses"]);
-const RAYONS_CARTES = ["cartes-pokemon", "cartes-magic", "cartes-lorcana", "cartes-yu-gi-oh", "cartes-dragon-ball"];
+const RAYONS_CARTES = ["cartes-pokemon", "cartes-magic", "cartes-lorcana", "cartes-yu-gi-oh", "cartes-dragon-ball", "cartes-one-piece", "cartes-star-wars"];
 export type Type = { id: string; slug: string; nom: string; h1: string; cats: string[]; test: (p: Item) => boolean };
 // Dans l'ordre d'affichage. slug : adresse de la page du type (si assez de coffrets).
 export const TYPES: Type[] = [

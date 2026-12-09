@@ -55,6 +55,9 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm, cache-dependency-path: quand-acheter/package-lock.json }
       - run: npm ci
+      - name: Offres des annonceurs Awin (codes promo, promotions)
+        run: node scripts/awin-offres.mjs
+        env: { AWIN_API_TOKEN: "${{ secrets.AWIN_API_TOKEN }}" }
       # Images de partage déjà dessinées (une par contenu de carte) : seules les cartes changées sont redessinées.
       - name: Images de partage déjà dessinées
         uses: actions/cache/restore@v4
@@ -111,6 +114,9 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm, cache-dependency-path: quand-acheter/package-lock.json }
       - run: npm ci
+      - name: Offres des annonceurs Awin (codes promo, promotions)
+        run: node scripts/awin-offres.mjs
+        env: { AWIN_API_TOKEN: "${{ secrets.AWIN_API_TOKEN }}" }
       - name: Images de partage déjà dessinées
         uses: actions/cache/restore@v4
         with: { path: "${{ runner.temp }}/partage", key: "partage-nl-${{ github.run_id }}", restore-keys: "partage-nl-" }
@@ -163,6 +169,9 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm, cache-dependency-path: quand-acheter/package-lock.json }
       - run: npm ci
+      - name: Offres des annonceurs Awin (codes promo, promotions)
+        run: node scripts/awin-offres.mjs
+        env: { AWIN_API_TOKEN: "${{ secrets.AWIN_API_TOKEN }}" }
       - name: Construire quandacheter.com/fr/
         run: |
           npm run construire:france

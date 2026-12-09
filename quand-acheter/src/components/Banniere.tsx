@@ -5,16 +5,21 @@ import { brief } from "@/lib/title";
 import { PROMOS } from "../../config/bannieres.mjs";
 import "./banniere.css";
 import Defil, { type Case } from "./Defil";
+import { codeGeneral, offresRayon } from "@/lib/offres-awin";
 type Promo = { emplacements: string[]; du: string; au: string; lien: string; marchand?: string; pleine?: boolean; image: string; texte?: string;
   accroche?: string; sous?: string; etiquette?: string; titre?: string; detail?: string; bouton?: string };
 const N = 4;
+// Simbye : si son code général (ESIM15…) est actif chez Awin, la case l'annonce et le lien l'applique.
+const simbye = (x: Promo): Promo => { if (x.marchand !== "Simbye") return x; const c = codeGeneral("107814"); return c ? { ...x, accroche: `−${c.pct} %`, sous: `code ${c.code}`, lien: c.lien } : x; };
 // Emplacement de bannière, ordinateur seulement : quatre cases qui défilent (5 s chacune).
 // Les offres actives (config/bannieres.mjs) passent d'abord ; le reste, ce sont les baisses du moment,
 // de préférence dans le rayon (ou l'univers) de la page.
 // Les cases possibles d'un emplacement : offres partenaires actives, puis baisses (rayon, univers, puis tout le site).
 export function casesPour(emplacement: string, cat?: string) {
   const jour = new Date().toISOString().slice(0, 10), actives = (PROMOS as Promo[]).filter((x) => x.emplacements.includes(emplacement) && x.du <= jour && jour <= x.au);
-  const offres: Case[] = actives.filter((x) => !x.pleine).map((x) => ({ cle: x.lien, href: x.lien, ext: x.marchand, gauche: x.accroche ?? "", sous: x.sous ?? "", etiquette: x.etiquette ?? "Offre", titre: x.titre ?? "", bas: x.detail, image: x.image, bouton: x.bouton ?? "Voir l’offre" }));
+  const offres: Case[] = actives.filter((x) => !x.pleine).map(simbye).map((x) => ({ cle: x.lien, href: x.lien, ext: x.marchand, gauche: x.accroche ?? "", sous: x.sous ?? "", etiquette: x.etiquette ?? "Offre", titre: x.titre ?? "", bas: x.detail, image: x.image, bouton: x.bouton ?? "Voir l’offre" }));
+  // Offres des annonceurs Awin qui concernent ce rayon (lib/offres-awin), avant les offres générales de config/bannieres.mjs.
+  if (cat && emplacement !== "accueil") offres.unshift(...offresRayon(cat));
   const g = cat ? groupe(cat) : null, ici = cat ? deals.filter((x) => x.p.category === cat) : [], famille = g ? deals.filter((x) => groupe(x.p.category) === g) : [];
   // Au-delà de 70 % sous le prix habituel, c'est presque toujours un prix de référence erroné : écarté.
   const baisses: Case[] = [...ici, ...famille, ...deals].filter((x, i, all) => x.d.off < 0.7 && all.findIndex((y) => y.p.id === x.p.id) === i).slice(0, 12)

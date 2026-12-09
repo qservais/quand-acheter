@@ -9,6 +9,8 @@ import TabBar from "@/components/TabBar";
 import Dock from "@/components/Dock";
 import Suivis from "@/components/Suivis";
 import Menu, { Burger, PiedRayons } from "@/components/Menu";
+import Espace from "@/components/Espace";
+import { VUE } from "@/lib/vue";
 import "./globals.css";
 import "./mobile.css";
 import "./pages.css";
@@ -52,6 +54,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="fr-BE" suppressHydrationWarning className={body.variable}>
       <body>
         {OUVERT && <script dangerouslySetInnerHTML={{ __html: SUIVRE }} />}
+        <script dangerouslySetInnerHTML={{ __html: VUE }} />
         <link rel="preconnect" href="https://image.coolblue.nl" />
         <link rel="alternate" type="application/rss+xml" title="Baisses de prix vérifiées" href="/baisses.xml" />
         {/* Invitation d'installation (Chrome, Edge) : gardée pour « Mes produits » au lieu de s'afficher toute seule (lib/installer). */}
@@ -84,6 +87,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Dock />
         <Menu />
         <Motion />
+        <Espace />
         <script src="/clics.js" defer />
         {LANGUE === "fr" && <script src="/france.js" defer />}
         <script type="speculationrules" dangerouslySetInnerHTML={{ __html: JSON.stringify({ prefetch: [{ where: { href_matches: "/*" }, eagerness: "moderate" }] }) }} />

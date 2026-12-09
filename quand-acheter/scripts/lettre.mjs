@@ -5,15 +5,25 @@
 import fs from "node:fs/promises";
 import { LETTRE } from "../config/lettre.mjs";
 const KEY = process.env.BREVO_API_KEY, ESSAI = process.env.ESSAI ?? "";
+// Premier jour des soldes belges : 3 janvier et 1er juillet, la veille si c'est un dimanche (src/lib/events.ts).
+const auj = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Brussels" }), jeudi = new Date(`${auj}T12:00:00Z`).getUTCDay() === 4;
+const debutSoldes = (y, m, d) => { const x = new Date(Date.UTC(y, m - 1, d)); if (x.getUTCDay() === 0) x.setUTCDate(d - 1); return x.toISOString().slice(0, 10); };
+const an = Number(auj.slice(0, 4)), SOLDES = process.env.EDITION === "soldes" || [debutSoldes(an, 1, 3), debutSoldes(an, 7, 1)].includes(auj);
+// Horaires de la lettre : chaque jeudi, plus les jours où les soldes peuvent commencer ; un passage programmé hors de ces deux cas ne fait rien.
+if (process.env.PROGRAMME && !jeudi && !SOLDES) { console.log(`[lettre] ${auj} : ni jeudi ni premier jour des soldes, pas de lettre`); process.exit(0); }
 const SITES = { fr: process.env.SITE_FR || "https://quandacheter.com", nl: process.env.SITE_NL || "https://wanneerkopen.com" };
 const T = {
   fr: { nom: "QuandAcheter", logo: ["quand", "acheter"], une: "À la une cette semaine", plusBas: "Au plus bas", en7: "en 7 jours", voir: "Voir le prix", avant: "avant",
     sujet: (x, n) => `−${x.baisse} % sur ${x.nom}${n > 1 ? ` et ${n - 1} autres baisses` : ""}`, apercu: "Les prix qui ont le plus baissé cette semaine, dans vos rayons.",
     intro: "Les prix qui ont le plus baissé en 7 jours dans les rayons que vous suivez, relevés chaque jour en Belgique.", vide: "Pas de baisse marquante cette semaine dans vos rayons. Les plus fortes, tous rayons confondus, sont ci-dessus.",
+    soldes: { une: "Les plus fortes baisses", sujet: (x) => `Les soldes commencent : −${x.baisse} % sur ${x.nom}`, apercu: "Premier jour des soldes : les vraies baisses, pas les prix barrés.",
+      intro: "Les soldes commencent aujourd’hui. Voici les prix qui ont vraiment baissé, relevés chaque jour en Belgique : comparés à leur prix des jours précédents, pas à un prix barré.", bouton: "Toutes les vraies remises des soldes", page: "/soldes/" },
     pied: "Vous recevez cette lettre parce que vous vous êtes inscrit sur", rayons: "Changer de rayons", desinscrire: "Se désinscrire", page: "/newsletter/", prix: (n) => n.toLocaleString("fr-BE", { style: "currency", currency: "EUR" }) },
   nl: { nom: "WanneerKopen", logo: ["wanneer", "kopen"], une: "Uitgelicht deze week", plusBas: "Laagste prijs ooit", en7: "in 7 dagen", voir: "Bekijk de prijs", avant: "eerst",
     sujet: (x, n) => `−${x.baisse}% op ${x.nom}${n > 1 ? ` en ${n - 1} andere prijsdalingen` : ""}`, apercu: "De grootste prijsdalingen van de week, in jouw categorieën.",
     intro: "De prijzen die de afgelopen 7 dagen het sterkst gedaald zijn in de categorieën die je volgt, elke dag gemeten in België.", vide: "Deze week geen opvallende daling in jouw categorieën. De grootste, over alle categorieën, staan hierboven.",
+    soldes: { une: "De grootste prijsdalingen", sujet: (x) => `De solden beginnen: −${x.baisse}% op ${x.nom}`, apercu: "Eerste soldendag: de echte prijsdalingen, geen doorstreepte prijzen.",
+      intro: "De solden beginnen vandaag. Dit zijn de prijzen die echt gedaald zijn, elke dag gemeten in België: vergeleken met hun prijs van de voorbije dagen, niet met een doorstreepte prijs.", bouton: "Alle echte soldenkortingen", page: "/solden/" },
     pied: "Je ontvangt deze nieuwsbrief omdat je je hebt ingeschreven op", rayons: "Categorieën wijzigen", desinscrire: "Uitschrijven", page: "/nieuwsbrief/", prix: (n) => n.toLocaleString("nl-BE", { style: "currency", currency: "EUR" }) },
 };
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -30,7 +40,7 @@ const carte = (x, t, utm) => `<td width="50%" valign="top" style="padding:6px"><
   <div style="margin-top:8px"><span style="display:inline-block;padding:3px 10px;border-radius:99px;background:#e8190c;color:#fff;font-size:13px;font-weight:600">−${x.baisse} % ${t.en7}</span>${x.plusBas ? ` <span style="display:inline-block;padding:3px 10px;border-radius:99px;background:#0b7048;color:#fff;font-size:13px;font-weight:600">${t.plusBas}</span>` : ""}</div></a></td>`;
 const grille = (l, t, utm) => `<table role="presentation" width="100%" cellpadding="0" cellspacing="0">${Array.from({ length: Math.ceil(l.length / 2) }, (_, i) => `<tr>${carte(l[2 * i], t, utm)}${l[2 * i + 1] ? carte(l[2 * i + 1], t, utm) : '<td width="50%"></td>'}</tr>`).join("")}</table>`;
 function composer(langue, d) {
-  const t = T[langue], site = d.site || SITES[langue], utm = `?utm_source=lettre&utm_medium=email&utm_campaign=${semaine()}`;
+  const t = SOLDES ? { ...T[langue], ...T[langue].soldes, page: T[langue].page } : T[langue], site = d.site || SITES[langue], utm = `?utm_source=lettre&utm_medium=email&utm_campaign=${SOLDES ? `soldes-${auj}` : semaine()}`;
   const tous = d.univers.flatMap((u) => u.items).sort((a, b) => b.baisse - a.baisse), une = tous.slice(0, 2), vus = new Set(une.map((x) => x.slug));
   const blocs = d.univers.map((u) => ({ ...u, items: u.items.filter((x) => !vus.has(x.slug)).slice(0, 4) })).filter((u) => u.items.length);
   const aucun = blocs.map((u) => `"|${u.slug}|" in contact.RAYONS`).join(" or ") || "false";
@@ -41,6 +51,7 @@ function composer(langue, d) {
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%">
 <tr><td style="padding:8px 6px 20px"><a href="${esc(site + "/" + utm)}" style="text-decoration:none;font-size:26px;font-weight:700;letter-spacing:-.02em"><span style="color:#0d0d0d">${t.logo[0]}</span><span style="color:#e8190c">${t.logo[1]}</span></a></td></tr>
 <tr><td style="padding:0 6px 8px;font-size:16px;line-height:1.5;color:#5c5c63">${esc(t.intro)}</td></tr>
+${SOLDES ? `<tr><td style="padding:12px 6px 4px"><a href="${esc(site + T[langue].soldes.page + utm)}" style="display:inline-block;padding:14px 24px;border-radius:99px;background:#e8190c;color:#ffffff;font-size:16px;font-weight:700;text-decoration:none">${esc(t.bouton)} →</a></td></tr>` : ""}
 <tr><td style="padding:20px 6px 4px;font-size:22px;font-weight:700">${esc(t.une)}</td></tr>
 <tr><td>${grille(une, t, utm)}</td></tr>
 ${blocs.map((u) => `{% if "|${u.slug}|" in contact.RAYONS %}<tr><td style="padding:28px 6px 4px;font-size:22px;font-weight:700">${esc(u.nom)}</td></tr><tr><td>${grille(u.items, t, utm)}</td></tr>{% endif %}`).join("\n")}
@@ -48,20 +59,20 @@ ${blocs.map((u) => `{% if "|${u.slug}|" in contact.RAYONS %}<tr><td style="paddi
 <tr><td style="padding:36px 6px 8px;font-size:13px;line-height:1.6;color:#5c5c63;border-top:1px solid #e4e4e7">${esc(t.pied)} <a href="${esc(site)}" style="color:#5c5c63">${esc(site.replace(/^https:\/\//, ""))}</a>.<br>
 <a href="${esc(site + t.page)}" style="color:#0d0d0d">${esc(t.rayons)}</a> · <a href="{{ unsubscribe }}" style="color:#0d0d0d">${esc(t.desinscrire)}</a></td></tr>
 </table></td></tr></table></body></html>`;
-  return { html, sujet: une.length ? t.sujet(une[0], tous.length) : t.apercu, n: tous.length };
+  return { html, sujet: une.length ? t.sujet(une[0], tous.length) : t.apercu, n: tous.length, apercu: t.apercu };
 }
 for (const langue of ["fr", "nl"]) {
   const cfg = LETTRE[langue];
   if (!cfg.liste && ESSAI !== "apercu") { console.log(`[lettre] ${langue} : pas de liste Brevo (config/lettre.mjs), rien à envoyer`); continue; }
   const d = await (await fetch(`${SITES[langue]}/api/lettre.json`, { signal: AbortSignal.timeout(30000) })).json();
-  const { html, sujet, n } = composer(langue, d);
+  const { html, sujet, n, apercu } = composer(langue, d);
   if (!n) { console.log(`[lettre] ${langue} : aucune baisse cette semaine, pas d'envoi`); continue; }
   if (ESSAI === "apercu") { await fs.writeFile(`lettre-${langue}.html`, html); console.log(`[lettre] ${langue} : aperçu écrit (${n} baisses) — « ${sujet} »`); continue; }
   if (!KEY) { console.log("[lettre] BREVO_API_KEY manquante : rien n'est envoyé"); break; }
   if (!cfg.expediteur) { console.log(`[lettre] ${langue} : expéditeur manquant (config/lettre.mjs)`); continue; }
   // Attributs de contact de la lettre : créés au premier passage, ignorés ensuite.
   for (const a of ["RAYONS", "LANGUE"]) await brevo("POST", `/contacts/attributes/normal/${a}`, { type: "text" }).catch(() => {});
-  const c = await brevo("POST", "/emailCampaigns", { name: `Lettre ${langue} ${semaine()}`, subject: sujet, previewText: T[langue].apercu, sender: { name: T[langue].nom, email: cfg.expediteur }, htmlContent: html, recipients: { listIds: [cfg.liste] } });
+  const c = await brevo("POST", "/emailCampaigns", { name: SOLDES ? `Lettre ${langue} soldes ${auj}` : `Lettre ${langue} ${semaine()}`, subject: sujet, previewText: apercu, sender: { name: T[langue].nom, email: cfg.expediteur }, htmlContent: html, recipients: { listIds: [cfg.liste] } });
   if (ESSAI) { await brevo("POST", `/emailCampaigns/${c.id}/sendTest`, { emailTo: [ESSAI] }); console.log(`[lettre] ${langue} : test envoyé (campagne ${c.id})`); continue; }
   await brevo("POST", `/emailCampaigns/${c.id}/sendNow`); console.log(`[lettre] ${langue} : campagne ${c.id} envoyée — « ${sujet} »`);
 }

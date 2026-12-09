@@ -83,6 +83,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <nav aria-label="Informations"><p>Le site</p><a href="/ajouter/">Faire suivre un produit</a><a href="/mes-produits/">Mes produits</a><a href="/a-propos/">À propos</a><a href="/contact/">Contact</a><a href="/robot/">Robot</a><a href="https://www.google.com/preferences/source?q=quandacheter.com" target="_blank" rel="noopener">Nous ajouter à vos sources Google</a>{OUVERT && <a data-langue="" suppressHydrationWarning href={`${AUTRE}/#langue`} hrefLang={LANGUE === "fr" ? "nl" : "fr"} lang={LANGUE === "fr" ? "nl" : "fr"}>Nederlands</a>}<a href="/confidentialite/">Confidentialité</a><a href="/mentions-legales/">Mentions légales</a></nav>
             <PiedRayons />
           </div>
+          <p className="foot-aff">Certains liens, dont ceux vers Coolblue (réseau Awin), Bol et Amazon, sont affiliés et nous rapportent une commission. En tant que Partenaire Amazon, nous réalisons un bénéfice sur les achats remplissant les conditions requises.</p>
           <Wordmark className="foot-mark" />
         </footer>
         <TabBar />

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Lancé chaque nuit par cron (04:30, heure belge) : les relevés qui fonctionnent depuis ce serveur (Steam, rayons animaux,
+# Lancé chaque nuit par cron (04:30, heure belge) : les relevés qui fonctionnent depuis ce serveur (rayons animaux,
 # prix des autres marchands, historique bol). IKEA, Coolblue, Vanden Borre et Mr Bricolage refusent ce serveur : ils restent sur GitHub.
 # Lit une copie de main (lecture seule) et dépose les fichiers de data/ qu'ils ont changés dans la branche donnees-releve.
 # Le relevé du matin (collect-prices.yml) les réunit aux données du site (scripts/releve-fusion.mjs) et saute ces étapes ;
@@ -21,7 +21,6 @@ lancer() { # nom, minutes au plus, commande
   if timeout "${min}m" "$@"; then E="$E\"$nom\":\"ok\","; else E="$E\"$nom\":\"echec\","; fi
   echo "[releve] $nom : $(( (SECONDS - t) / 60 )) min"
 }
-lancer steam 20 node scripts/steam.mjs
 lancer animaux 35 node scripts/animaux.mjs
 lancer offres 50 env OFFER_MINUTES=40 node scripts/offers.mjs
 lancer bolhist 45 node scripts/bolhist.mjs

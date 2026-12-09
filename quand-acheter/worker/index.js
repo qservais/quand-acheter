@@ -18,15 +18,25 @@ import * as ventesBol from "../functions/pilote/bol.js";
 import * as usagePilote from "../functions/pilote/usage.js";
 import * as daisycon from "../functions/pilote/daisycon.js";
 import * as message from "../functions/pilote/message.js";
+import retires from "./retires.json";
 
 const ROUTES = { "/api/alerte": alerte, "/api/clic": clic, "/api/bol": bol, "/api/demande": demande, "/api/newsletter": newsletter, "/api/rappel": rappel, "/api/usage": usage, "/api/push": push, "/api/push/lot": pushLot, "/pilote": pilote, "/pilote/stats": stats, "/pilote/decision": decision, "/pilote/bol": ventesBol, "/pilote/usage": usagePilote, "/pilote/daisycon": daisycon, "/pilote/message": message };
 // Comme Pages Functions : onRequestGet, onRequestPost… sinon onRequest ; HEAD se sert du GET.
+// Fiches retirées (worker/retires.json : les jeux PC Steam, qui ne rémunèrent pas les liens) et leur ancien rayon : redirection permanente
+// vers le rayon jeux vidéo, dans la langue et la variante du site. Seules les adresses sans fichier arrivent ici.
+const RETIRES = new Set(retires.slugs);
+const retire = (p, env) => {
+  const nl = env.LANGUE === "nl", fr = env.PAYS === "FR" ? "/fr" : "", rayon = nl ? "/beste-moment-om-te-kopen/videogames/" : `${fr}/meilleur-moment-pour-acheter/jeux-video/`;
+  const m = p.match(/^(?:\/fr)?\/(?:produit|product)\/([^/]+)\/?$/);
+  if (m && RETIRES.has(m[1])) return rayon;
+  return /^(?:\/fr)?\/(?:meilleur-moment-pour-acheter\/jeux-pc|beste-moment-om-te-kopen\/pc-games)\/?$/.test(p) ? rayon : null;
+};
 const gestion = (m, mod) => mod[`onRequest${m[0]}${m.slice(1).toLowerCase()}`] ?? (m === "HEAD" ? mod.onRequestGet : undefined) ?? mod.onRequest;
 
 export default {
   async fetch(request, env, ctx) {
     const u = new URL(request.url), chemin = u.pathname.replace(/\/+$/, "") || "/", mod = ROUTES[chemin];
-    if (!mod) return env.ASSETS.fetch(request);
+    if (!mod) { const r = retire(u.pathname, env); return r ? Response.redirect(new URL(r, u).href, 301) : env.ASSETS.fetch(request); }
     const h = gestion(request.method, mod);
     const contexte = { request, env, params: {}, data: {}, waitUntil: (p) => ctx.waitUntil(p), passThroughOnException: () => {},
       next: async () => (h ? h(contexte) : new Response("Méthode non permise.", { status: 405, headers: { Allow: "GET, POST" } })) };

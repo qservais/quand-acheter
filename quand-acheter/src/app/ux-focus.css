@@ -1,1 +1,27 @@
 /* Focus : apparitions par masque (graphique, verdict), fond atténué sous les feuilles, cibles tactiles de 44 px. */
+/* Graphique et verdict arrivés hors écran : un masque à bord doux balaie de gauche à droite, une seule fois (classes posées par Motion). Le masque n'existe que pendant l'animation : rien ne reste rogné, l'anneau de focus compris. */
+.msk-pre{opacity:0}
+.msk-in{animation:msk .5s cubic-bezier(.4,0,.2,1)}.pp-call.msk-in{animation-duration:.3s}
+@keyframes msk{from,to{-webkit-mask-image:linear-gradient(90deg,#000 45%,#0000 55%);mask-image:linear-gradient(90deg,#000 45%,#0000 55%);-webkit-mask-size:250% 100%;mask-size:250% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}from{-webkit-mask-position:100% 0;mask-position:100% 0}to{-webkit-mask-position:0 0;mask-position:0 0}}
+@media (prefers-reduced-motion:reduce),print{.msk-pre{opacity:1}}
+
+/* Liste de tri ouverte : le reste de la page s'efface un peu, la liste ressort seule. Le voile laisse passer les appuis (un appui à côté ferme la liste, comme avant). */
+.sel.on::before{content:"";position:fixed;inset:0;z-index:11;background:#0d0d0d1f;pointer-events:none;animation:voile .2s var(--ease)}.sel.on>button{position:relative;z-index:12}
+@keyframes voile{from{opacity:0}}
+/* Feuille de filtres : « Voir les N produits » reste le seul bouton plein ; les choix cochés passent en contour. */
+.fp-g input:checked+span{background:var(--paper);color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink);font-weight:500}
+
+/* Fiche : un seul aplat noir en haut de page, l'achat. La version choisie passe en contour. (« html » : chart.css et les feuilles de page arrivent après celle-ci.) */
+html .pp-opt a[aria-current]{background:var(--paper);color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}html .pp-opt a[aria-current].nul span{color:var(--muted)}
+@media (forced-colors:active){html .pp-opt a[aria-current]{outline:2px solid;outline-offset:-2px}}
+
+/* Doigt : 44 px au moins pour tout ce qui se touche. */
+@media (pointer:coarse){
+html :is(.mois-c,.outils-g) .chips a,html .bs-ex button{min-height:44px}
+html .outils-g h3 a{padding-block:9px}.site-foot nav a{min-width:44px}
+}
+/* Tablette tactile : liens d'en-tête élargis dans leur espacement (26 px), pastilles de la bannière sur 44 × 44 (trait inchangé). */
+@media (pointer:coarse) and (min-width:901px){
+html .site-head nav a:not(.sv){padding-inline:13px;margin-inline:-13px}html .site-head nav a.lg{padding-right:15px;margin-right:-15px}
+html .bn-dots button{width:44px;height:44px;margin-block:-10px}html .bn-dots button::before,html .bn-dots button::after{left:11px;right:11px}
+}

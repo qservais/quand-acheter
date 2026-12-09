@@ -1,5 +1,6 @@
 "use client";
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 // En-tête au défilement, et apparition des blocs là où les animations liées au défilement manquent.
 export default function Motion() {
   useEffect(() => {
@@ -24,5 +25,15 @@ export default function Motion() {
     addEventListener("scroll", tick, { passive: true });
     return () => { document.removeEventListener("error", onError, true); removeEventListener("scroll", tick); wait.forEach((e) => e.classList.remove("pre")); };
   }, []);
+  // Graphique de prix et verdict encore sous l'écran : dévoilés par un masque à leur arrivée, une seule fois (ux-focus.css).
+  const path = usePathname();
+  useEffect(() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const els = [...document.querySelectorAll<HTMLElement>(".qc-plot, .pp-call")].filter((e) => e.getBoundingClientRect().top > innerHeight);
+    const end = (e: AnimationEvent) => { const t = e.target as HTMLElement; if (e.animationName === "msk") t.classList.remove("msk-in"); };
+    const io = new IntersectionObserver((l) => l.forEach(({ isIntersecting, target: e }) => { if (!isIntersecting) return; io.unobserve(e); e.classList.replace("msk-pre", "msk-in"); }), { threshold: 0.2 });
+    els.forEach((e) => { e.classList.add("msk-pre"); e.addEventListener("animationend", end); io.observe(e); });
+    return () => { io.disconnect(); els.forEach((e) => { e.classList.remove("msk-pre", "msk-in"); e.removeEventListener("animationend", end); }); };
+  }, [path]);
   return null;
 }

@@ -4,11 +4,11 @@ import { useEffect, useRef } from "react";
 import { tel } from "@/lib/ouvrir";
 import Search from "./Search";
 import Icon from "./Icon";
-const L = [["/baisses/", "Baisses du jour", "baisses"], ["/moins-cher/", "Moins cher ailleurs", "moins-cher"], ["/comparer/", "Comparer", "comparer"], ["/quand-acheter/", "Quand acheter", "quand"], ["/mes-produits/", "Mes produits", "suivis"], ["/ajouter/", "Faire suivre un produit", "ajouter"]] as const;
+const L = [["/comparer/", "Comparer", "comparer"], ["/baisses/", "Baisses du jour", "baisses"], ["/quand-acheter/", "Quand acheter", "quand"], ["/mes-produits/", "Mes produits", "suivis"], ["/moins-cher/", "Moins cher ailleurs", "moins-cher"], ["/ajouter/", "Faire suivre un produit", "ajouter"]] as const;
 // Exemples tapés lettre à lettre dans la barre de recherche (ordinateur, au survol).
 const EX = ["iPhone 17", "PS5", "AirPods Pro", "Dyson V15", "TV OLED", "LEGO Star Wars", "Cartes Pokémon", "Apple Watch", "Switch 2"];
-const F = [["iphone", "iPhone"], ["ps5", "PS5"], ["airpods", "AirPods"], ["macbook", "MacBook"], ["tv-oled", "TV Oled"], ["apple-watch", "Apple Watch"], ["dyson", "Dyson"], ["switch-2", "Switch 2"]] as const;
-// Raccourcis et recherche, toujours à portée. S'ouvre et se ferme sans JavaScript (popover natif).
+const F = [["ps5", "PS5"], ["iphone", "iPhone"], ["switch-2", "Switch 2"], ["macbook", "MacBook"], ["airpods", "AirPods"], ["tv-oled", "TV Oled"], ["apple-watch", "Apple Watch"], ["dyson", "Dyson"]] as const;
+// Raccourcis et recherche, toujours à portée. Raccourcis et « Souvent cherchés » dans l'ordre de l'usage réel (pilote/usage-lecture.mjs), mêmes liens. S'ouvre et se ferme sans JavaScript (popover natif).
 // Téléphone : plein écran, champ fixe en haut ; la hauteur suit l'espace laissé par le clavier, rien ne se déplace.
 export default function Dock() {
   const p = usePathname(), ref = useRef<HTMLDivElement>(null), w = useRef<HTMLSpanElement>(null), tour = useRef(0);

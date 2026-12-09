@@ -165,6 +165,30 @@ for (const f of actifs) {
     console.log(`[flux awin] ${f.nom} (${f.fid}, ${f.format || "?"}) : ${lignes} produits, ${gardees} suivis`);
   } catch (e) { lus[f.fid] = null; console.log(`[flux awin] ${f.nom} (${f.fid}) : ${e.message}`); if (CACHE && !/colonnes/.test(e.message)) await fs.rm(path.join(CACHE, `${f.fid}.maj`), { force: true }); }
 }
+// Flux produits Daisycon (programmes qui nous ont acceptés) : lien public lié à notre média, sans clé. Rangés dans p sous « d<programme> »
+// (champ awin de config/merchants.mjs). Le lien du flux est déjà un lien de suivi Daisycon : on garde l'adresse du magasin (paramètre dl),
+// en version française, et config/merchants.mjs remet le suivi au clic.
+const DAISYCON = [{ programme: 17333, nom: "Lotana", site: "https://www.lotana.be/", langue: "nl", fr: (chemin) => chemin.replace(/^nl\//, "fr/") }];
+for (const d of DAISYCON) {
+  const mid = `d${d.programme}`; let lignes = 0, gardees = 0;
+  try {
+    const r = await fetch(`https://daisycon.io/datafeed/?media_id=458049&standard_id=1&language_code=${d.langue}&locale_id=1&type=JSON&program_id=${d.programme}&html_transform=none&rawdata=false&encoding=utf8&general=false`, { signal: AbortSignal.timeout(600e3) });
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    for (const prog of (await r.json()).datafeed?.programs ?? []) for (const { product_info: x, update_info: u } of prog.products ?? []) {
+      lignes++;
+      if (u?.status && u.status !== "active") continue;
+      if (x.condition && x.condition !== "new") continue;
+      const code = [x.ean, x.gtin].map((e) => cle(e ?? "")).find((e) => e.length >= 8 && eans.has(e)); if (!code) continue;
+      const prix = montant(x.price); if (!(prix > 0)) continue;
+      const stock = /^(1|true|yes)$/i.test(String(x.in_stock ?? "")) ? 1 : 0;
+      let url = ""; try { const dl = new URL(x.link).searchParams.get("dl"); if (dl) url = new URL(d.fr(decodeURIComponent(dl).replace(/^\//, "")), d.site).href; } catch {}
+      const g = eans.get(code), ancien = p[g]?.[mid];
+      if (!ancien || stock > ancien[1] || (stock === ancien[1] && prix < ancien[0])) { (p[g] ||= {})[mid] = [prix, stock, url]; if (!ancien) gardees++; }
+    }
+    lus[mid] = { mid, nom: d.nom, lignes, gardees };
+    console.log(`[flux daisycon] ${d.nom} (${d.programme}) : ${lignes} produits, ${gardees} suivis`);
+  } catch (e) { lus[mid] = null; console.log(`[flux daisycon] ${d.nom} (${d.programme}) : ${e.message}`); }
+}
 // v : 2 = flux d'occasion écartés ; le site ignore les relevés plus anciens (scripts/bol-flux-appliquer.mjs).
 await fs.writeFile("awin-flux.json", JSON.stringify({ v: 2, genere: new Date().toISOString(), flux: lus, p }));
 await fs.writeFile("catalogue.json", JSON.stringify({ genere: new Date().toISOString(), c: Object.fromEntries(Object.entries(cat).filter(([, l]) => l.size).map(([m, l]) => [m, [...l.values()]])), nl }));

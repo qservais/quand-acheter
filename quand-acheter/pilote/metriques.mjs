@@ -11,7 +11,7 @@ const jour = process.argv[2] || new Date(Date.now() - 864e5).toISOString().slice
 const { CLOUDFLARE_API_TOKEN: CF, CLOUDFLARE_ACCOUNT_ID: ACC, AWIN_API_TOKEN: AWIN, PILOTE_MOT_DE_PASSE: PILOTE } = process.env;
 const D1 = "0370363f-79f1-4157-b4c7-3db010b64a5c", AWIN_ID = "3171293";
 // Marchands dont le lien rapporte une commission. À compléter quand un programme Awin est accepté.
-const PAYANTS = [/coolblue/i, /\bbol\b/i, /amazon/i, /dreamland/i];
+const PAYANTS = [/coolblue/i, /\bbol\b/i, /amazon/i, /dreamland/i, /lotana/i];
 
 const sortie = { jour, genere: new Date().toISOString(), visites: null, clics: null, sections: null, awin: null, daisycon: null, couverture: null, manque: [], erreurs: [] };
 const dir = new URL("./metriques/", import.meta.url);

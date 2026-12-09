@@ -131,3 +131,9 @@ h1.pp-name{font-size:clamp(24px,2vw,31px)!important;line-height:1.18;letter-spac
 .aj-chiffres span{margin-right:18px;color:var(--muted)}
 .aj-chiffres .btn{align-self:center}
 @media (max-width:760px){.aj-etapes{margin-top:64px}.aj-etapes ol{grid-template-columns:1fr}.aj-etapes li{padding:22px}}
+/* Page Soldes : compte à rebours à côté de la réponse directe ; conseil par rayon en couleur. */
+.sd-top{display:flex;align-items:center;gap:20px 32px;margin-top:28px}.sd-top .lead{margin:0}
+.sd-n{flex:none;display:grid;place-items:center;width:132px;aspect-ratio:1;margin:0;border-radius:50%;background:var(--red);color:#fff;text-align:center;line-height:1.05}
+.sd-n b{font-size:52px;letter-spacing:-.04em}.sd-n span{max-width:10ch;font-size:13px;font-weight:500}
+.sd-c .sd-ok{color:var(--good);font-weight:600}.sd-c .sd-mt{color:var(--up);font-weight:600}
+@media (max-width:760px){.sd-top{flex-direction:column;align-items:flex-start}.sd-n{width:104px}.sd-n b{font-size:40px}}

@@ -8,7 +8,7 @@ const s = prochainsSoldesFr(), y = s.from.slice(0, 4), nom = s.id === "hiver" ? 
 const court = (a: string, b: string) => { const m = (d: string) => new Date(d).toLocaleDateString("fr-FR", { month: "long", timeZone: "UTC" }), j = (d: string) => Number(d.slice(8, 10)); return m(a) === m(b) ? `${j(a)}-${j(b)} ${m(b)}` : `${j(a)} ${m(a)}-${j(b)} ${m(b)}`; };
 export const metadata = pageFr({ path: "/fr/soldes/", img: "fr-soldes", title: `${nom} ${y} en France : dates (${court(s.from, s.to)}) et règles`, description: `${nom} ${y} en France : ${du(s.from, s.to)}. Dates nationales, départements à part, règles des soldes et produits qui baissent vraiment.` });
 export default function Page() {
-  const open = new Date().toISOString().slice(0, 10) >= s.from, n = Number(y), suite = [...soldesFr(n), ...soldesFr(n + 1)].filter((x) => x.from >= s.from).slice(0, 4);
+  const t = new Date().toISOString().slice(0, 10), open = t >= s.from, k = Math.round((Date.parse(open ? s.to : s.from) - Date.parse(t)) / 864e5) + (open ? 1 : 0), n = Number(y), suite = [...soldesFr(n), ...soldesFr(n + 1)].filter((x) => x.from >= s.from).slice(0, 4);
   const faq = [
     { q: `Quand commencent les ${nom.toLowerCase()} ${y} ?`, a: `Le ${jourFr(s.from)} à 8 heures, jusqu’au ${jourFr(s.to)} inclus, en magasin comme sur internet.` },
     { q: "Comment sont fixées les dates des soldes ?", a: "Par l’arrêté du 27 mai 2019. Les soldes d’hiver commencent le deuxième mercredi de janvier (le premier si le deuxième tombe après le 12), les soldes d’été le dernier mercredi de juin (l’avant-dernier s’il tombe après le 28). Chaque période dure quatre semaines." },
@@ -20,7 +20,8 @@ export default function Page() {
   return (<>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson([{ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "France", item: `${SITE_URL}/fr/` }, { "@type": "ListItem", position: 2, name: "Soldes", item: `${SITE_URL}/fr/soldes/` }] }, { "@context": "https://schema.org", "@type": "FAQPage", inLanguage: "fr-FR", mainEntity: faq.map((x) => ({ "@type": "Question", name: x.q, acceptedAnswer: { "@type": "Answer", text: x.a } })) }]) }} />
     <h1 className="h-ic"><Icon id="soldes" className="ic-xl" /><span>{nom} {y} en France</span></h1>
-    <p className="lead">{open ? `En cours jusqu’au ${jourFr(s.to)}.` : `${du(s.from, s.to).replace(/^du/, "Du")}, partout en métropole sauf quelques départements.`}</p>
+    <div className="sd-top"><p className="sd-n"><b>{k}</b><span>{open ? (k === 1 ? "dernier jour des soldes" : "jours de soldes restants") : k === 1 ? "jour avant les soldes" : "jours avant les soldes"}</span></p>
+      <p className="lead">{`Les ${nom.toLowerCase()} ${y} en France commencent le ${jourFr(s.from)} à 8 heures et se terminent le ${jourFr(s.to)}, partout en métropole sauf quelques départements.`}{open && ` En cours jusqu’au ${jourFr(s.to)}.`}</p></div>
     <NavFr ici="/fr/soldes/" />
     <h2>Les prochaines dates</h2>
     <ul className="dates">{suite.map((x) => <li key={x.from}><b>{x.id === "hiver" ? "Soldes d’hiver" : "Soldes d’été"} {x.from.slice(0, 4)}</b><span>{du(x.from, x.to)}</span></li>)}</ul>

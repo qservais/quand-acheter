@@ -31,6 +31,7 @@ import { titreQuand } from "@/lib/titres";
 import { joursJusqua, soldesProches } from "@/lib/events";
 import { rayonsSoldes } from "@/lib/soldes";
 import { jeu, quand } from "@/lib/tcg-sorties";
+import { verdictMois } from "@/lib/verdict-mois";
 
 export const dynamicParams = false;
 export function generateStaticParams() { return categories.map((c) => ({ cat: c.slug })); }
@@ -76,20 +77,24 @@ export default async function Page({ params }: { params: Promise<{ cat: string }
     const exemples = [faces[0]?.opts[0]?.l, top, `Moins de ${budget} €`, faces[1]?.opts[0]?.l ?? faces[0]?.opts[1]?.l, "Le moins cher possible", "La meilleure affaire du moment"].filter((x): x is string => !!x);
     return { items, faces, marques: [...n.keys()], exemples, ph: `Ex. : ${[opt, top].filter(Boolean).join(", ") || "le moins cher possible"}, moins de ${budget} €` };
   })();
+  // Verdict du mois (meilleurs mois du rayon), puis les repères habituels : une seule ligne sous le titre.
+  const v = verdictMois(c.bestMonths);
+  const ligne = <p className="cat-s rz-v">{v && <em className={v.bon ? undefined : "rz-att"}>{v.texte}</em>}<span><small>Meilleurs mois</small> {c.bestMonths.map((x) => MONTHS[x - 1]).join(", ").replace(/, ([^,]+)$/, " et $1")}</span><a href="#quand">Pourquoi{"\u00a0"}?</a>{sp && <a href={sp.href}>{sp.texte}</a>}</p>;
+  // Sous la première rangée de produits : l'accroche du rayon, ses repères visuels (tailles, gabarits) et « Décrivez votre besoin ».
+  const suite = <>{f?.lead && <p className={`lead kg-lead fc-lead fc-${f.id}`}>{f.lead(c, ps)}</p>}{f?.Haut && !f.habille && <f.Haut c={c} ps={ps} cartes={cartes} />}{besoin.length > 2 && <Besoin cat={c.slug} items={besoin} />}{tout && <BesoinTout {...tout} />}</>;
+  const premiers = cartes.slice(0, 4), reste = cartes.slice(4, 240);
   return (<>
-    {(f?.habille && f.Haut || hab) && ps.length ? <div className={hab ? `fc-tete u-tete u-${hab}-tete full` : `fc-tete fc-${f!.id}-tete full`}>
+    {(f?.habille && f.Haut || hab) && ps.length ? <div className={hab ? `fc-tete u-tete u-${hab}-tete rz full` : `fc-tete fc-${f!.id}-tete rz full`}>
       <Ariane l={[["Produits", "/produits/"]]} /><h1 className="h-ic"><Icon id={c.slug} className="ic-xl" /><span>{f?.h1 ? f.h1(c) : <>Quand acheter {c.one} ?</>}</span></h1>
-      {f?.lead && <p className={`lead kg-lead fc-lead fc-${f.id}`}>{f.lead(c, ps)}</p>}
-      <p className="cat-s"><span><small>Meilleurs mois</small> {c.bestMonths.map((x) => MONTHS[x - 1]).join(", ").replace(/, ([^,]+)$/, " et $1")}</span>{c.bestMonths.includes(new Date().getMonth() + 1) && <em>Ce mois-ci</em>}<a href="#quand">Pourquoi{"\u00a0"}?</a>{sp && <a href={sp.href}>{sp.texte}</a>}</p>
+      {ligne}
       {hab ? <UniversHaut ps={ps} /> : f?.Haut && <f.Haut c={c} ps={ps} cartes={cartes} />}
     </div> : <>
     <Ariane l={[["Produits", "/produits/"]]} /><h1 className="h-ic"><Icon id={c.slug} className="ic-xl" /><span>{f?.h1 ? f.h1(c) : <>Quand acheter {c.one} ?</>}</span></h1>
-    {f?.lead && <p className={`lead kg-lead fc-lead fc-${f.id}`}>{f.lead(c, ps)}</p>}
-    <p className="cat-s"><span><small>Meilleurs mois</small> {c.bestMonths.map((x) => MONTHS[x - 1]).join(", ").replace(/, ([^,]+)$/, " et $1")}</span>{c.bestMonths.includes(new Date().getMonth() + 1) && <em>Ce mois-ci</em>}<a href="#quand">Pourquoi{"\u00a0"}?</a>{sp && <a href={sp.href}>{sp.texte}</a>}</p>
+    {ligne}
     </>}
-    {besoin.length > 2 && <Besoin cat={c.slug} items={besoin} />}{tout && <BesoinTout {...tout} />}
+    {!ps.length && suite}
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson([crumbs(["Produits", "/produits/"], [c.name]), { "@context": "https://schema.org", "@type": "FAQPage", dateModified: day, mainEntity: faq.map((x) => ({ "@type": "Question", name: x.q, acceptedAnswer: { "@type": "Answer", text: x.a } })) }, { "@context": "https://schema.org", "@type": "ItemList", name: c.name, numberOfItems: Math.min(240, cartes.length), itemListElement: cartes.slice(0, 240).map((p, i) => ({ "@type": "ListItem", position: i + 1, name: p.name, url: `${SITE_URL}/produit/${p.slug}/` })) }]) }} />
-    {ps.length ? <div className={`rayon-w${f ? ` fc-${f.id}` : ""}${hab ? ` u-${hab}` : ""}`}>{f?.Haut && !f.habille && <f.Haut c={c} ps={ps} cartes={cartes} />}<Sort id="rayon" tri={typeof f?.tri === "function" ? f.tri(c.slug) : f?.tri} reperes={faces} brands={[...new Set(ps.map((p) => p.brand ?? "").filter(Boolean))].sort((a, b) => a.localeCompare(b, "fr"))} /><div id="rayon" className="products edge full">{cartes.slice(0, 240).map((p, i) => <ProductCard key={p.id} p={p} lead={i < 2} data modele facing={f?.id} />)}</div><div id="rayon-plus" />{cartes.length > 240 && <p className="all"><a className="btn" href={`/produits/?q=${encodeURIComponent(c.one.replace(/^une? /, ""))}`}>Chercher parmi les {ps.length} produits</a></p>}</div> : <p className="muted">Les premiers produits arrivent avec le prochain relevé.</p>}
+    {ps.length ? <div className={`rayon-w${f ? ` fc-${f.id}` : ""}${hab ? ` u-${hab}` : ""}`}><Sort id="rayon" tri={typeof f?.tri === "function" ? f.tri(c.slug) : f?.tri} reperes={faces} brands={[...new Set(ps.map((p) => p.brand ?? "").filter(Boolean))].sort((a, b) => a.localeCompare(b, "fr"))} /><div id="rayon" className="products edge full">{premiers.map((p, i) => <ProductCard key={p.id} p={p} lead={i < 2} data modele facing={f?.id} />)}<div className="rz-b">{suite}</div>{reste.map((p) => <ProductCard key={p.id} p={p} data modele facing={f?.id} />)}</div><div id="rayon-plus" />{cartes.length > 240 && <p className="all"><a className="btn" href={`/produits/?q=${encodeURIComponent(c.one.replace(/^une? /, ""))}`}>Chercher parmi les {ps.length} produits</a></p>}</div> : <p className="muted">Les premiers produits arrivent avec le prochain relevé.</p>}
     <Banniere emplacement="rayon" cat={c.slug} />
     <section id="quand" className="cat-q"><h2>Quel est le meilleur moment pour acheter {c.one}{"\u00a0"}?</h2>
       <p className="lead">Les meilleurs mois pour acheter des {c.name.toLowerCase()} sont en général {c.bestMonths.map((x) => MONTHS[x - 1]).join(", ").replace(/, ([^,]+)$/, " et $1")}. {c.why.replace(/ ([:;?!])/g, "\u00a0$1")}</p>

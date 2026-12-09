@@ -1,0 +1,49 @@
+/* Premier écran des rayons (.rz) : bandeau court — titre, verdict du mois, chiffres en une ligne —, puis tout de suite la première rangée de produits.
+   Le décor de chaque rayon (facing-*.css) reste : seuls les espacements et la taille des repères changent. */
+.rz.fc-tete{margin-bottom:12px;padding-bottom:22px}
+.rz h1.h-ic{margin:18px 0 10px}
+.rz .cat-s{gap:6px 14px;margin:0 0 14px}
+.rz .cat-s a{min-height:36px}
+.rz .cat-s em{font-weight:600}
+.rz .cat-s .rz-att{background:none;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+/* Chiffres du rayon : une ligne de petites pastilles, chacune garde la couleur de son univers. */
+.rz :is(.u-k,.tcg-k,.lg-k,.jt-haut dl){display:flex;flex-wrap:nowrap;gap:8px;margin:0;overflow-x:auto;scrollbar-width:none}
+.rz :is(.u-k,.tcg-k,.lg-k,.jt-haut dl)>div{flex:none;flex-direction:row;align-items:baseline;gap:6px;min-width:0;padding:6px 12px;margin:0}
+.rz :is(.u-k,.tcg-k,.lg-k,.jt-haut dl) dt{font-size:13px}
+.rz :is(.u-k,.tcg-k,.lg-k,.jt-haut dl) dd{margin:0;font-size:16px;line-height:1.2}
+.rz .lg-k div::before{display:none}
+.rz :is(.u-haut,.lg-haut,.jt-haut){margin:0}
+.rz .tcg-haut{gap:12px;margin:0;padding:0;background:none}
+.rz .tcg-haut::before,.rz .tcg-haut::after{display:none}
+.rz .tcg-haut .tcg-k>div{padding:0}
+.rz~.rayon-w .fb{margin-top:4px}
+.rz :is(.tcg-jeux,.tcg-f){flex-wrap:nowrap;margin-inline:calc(var(--g)*-1);padding-inline:var(--g);overflow-x:auto;scrollbar-width:none}
+.rz :is(.tcg-jeux,.tcg-f) a{flex:none}
+.rz .tcg-jeux a{min-height:44px}
+/* Sous la première rangée : accroche, repères visuels du rayon et « Décrivez votre besoin », sur toute la largeur.
+   L'ordre visuel suit la rangée (4, 3 ou 2 colonnes) ; dès qu'un tri est choisi, le bloc passe après les produits. */
+.products>.rz-b{grid-column:1/-1;order:1;display:flex;flex-direction:column;gap:28px;min-width:0;margin-block:8px 12px}
+.products>.rz-b:empty{display:none}
+.products>.rz-b>*{margin-block:0}
+.products>.product:nth-child(n+5 of .product){order:2}
+@media (max-width:1000px){.products>.product:nth-child(n+4 of .product){order:2}}
+@media (max-width:760px){
+  .products>.product:nth-child(n+3 of .product){order:2}
+  .rz.fc-tete{padding-bottom:16px}
+  .rz h1.h-ic{margin:12px 0 8px;font-size:25px!important}
+  .rz .cat-s{gap:4px 12px;margin-bottom:10px;font-size:14px}
+  .rz .cat-s small{font-size:13px}
+  .rz .cat-s a{min-height:32px}
+  .rz .cat-s em{padding:3px 10px;font-size:13px}
+  .rz.u-tete{padding-bottom:30px}
+  .rz.u-tete::before{-webkit-mask-image:linear-gradient(to top,#000 0 16px,#0000 26px);mask-image:linear-gradient(to top,#000 0 16px,#0000 26px)}
+  .rz.fc-tcg-tete h1.h-ic{font-size:22px!important}
+  .rz .tcg-haut{gap:10px}
+  .rz .tcg-jeux a{min-height:40px;font-size:14px}
+  .rz .tcg-f a{min-height:36px}
+  .rz :is(.u-k,.tcg-k,.lg-k,.jt-haut dl){margin-inline:calc(var(--g)*-1);padding-inline:var(--g)}
+  .rz :is(.u-k,.tcg-k,.lg-k,.jt-haut dl)>div{padding:5px 10px}
+  .rz :is(.u-k,.tcg-k,.lg-k,.jt-haut dl) dd{font-size:15px}
+}
+.products:has(>.product[style*="order"])>.rz-b{order:2147483647}
+.products>.rz-b>.lead{max-width:68ch;font-size:clamp(16px,1.3vw,19px)}

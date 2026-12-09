@@ -33,3 +33,6 @@
 .fc-tcg-tete .tcg-haut{margin:26px 0 0;padding:0 0 30px;background:none;overflow:visible}.fc-tcg-tete .tcg-haut::before,.fc-tcg-tete .tcg-haut::after{content:none}
 body:has(.fc-tcg-tete) .site-head::before{background:#0e0b1a;box-shadow:none}body:has(.fc-tcg-tete) .site-head{color:#fff}
 body:has(.fc-tcg-tete) .site-head .wm-1{stroke:#fff}body:has(.fc-tcg-tete) .burger{background:#ffffff1f;color:#fff}
+
+/* Un seul effet au survol : celui du rayon, sans le zoom de l’image. */
+.fc-tcg .product:is(:hover,:focus-visible) .shot img{transform:none}

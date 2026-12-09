@@ -127,7 +127,7 @@ details{padding:14px 0;border-bottom:1px solid var(--line)}.market details{borde
 .pp-call{border-radius:20px}.tag{border-radius:var(--pill);padding:4px 12px}.btn{border-radius:var(--pill);min-height:52px;padding:0 28px;font-size:16px}.pp-buy{border-radius:var(--pill)}
 .jump a,.qc-ranges,.qc-ranges button{border-radius:var(--pill)}.season thead .now{border-radius:8px}.season i{border-radius:3px}.pp-gauge .bar{border-radius:4px}
 .search input{border-radius:var(--pill);padding-inline:26px;box-shadow:0 0 0 1px var(--line)}.search input:focus{outline:2px solid transparent;box-shadow:0 0 0 2px var(--ink)}.wide-search input{height:60px;background:var(--sand);box-shadow:none}
-.detail{border-radius:0 0 var(--r) var(--r)}.products{gap:44px 14px}.edge{padding-inline:var(--g)}.edge .line1,.edge .delta,.edge .sac{padding-inline:4px}.row{gap:14px}
+.detail{border-radius:0}/* l’image (overflow:hidden) découpe le bandeau à sa forme : carré, arrondi ou en arche selon le rayon */.products{gap:44px 14px}.edge{padding-inline:var(--g)}.edge .line1,.edge .delta,.edge .sac{padding-inline:4px}.row{gap:14px}
 .tabs h2,main>section>h2,#liste h2{font-size:clamp(28px,3vw,44px);letter-spacing:-.035em;line-height:1.1}
 .tab-head label{padding:0 18px;border-radius:var(--pill);background:none;font-size:15px;transition:background-color .25s,color .25s}.tab-head label:hover{background:var(--sand)}.tab-head>div{gap:4px}
 .tabs>input:nth-of-type(n):checked~.tab-head label{font-weight:400}

@@ -132,3 +132,6 @@ body:has(.u-tech-tete) .site-head::before{background:#0b1324;box-shadow:none}bod
   .u-haut{margin-top:24px}.u-k{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.u-k div{min-width:0;padding:12px 14px 14px}.u-k dd{font-size:23px}.u-k dt{font-size:13px}
   .u-k .u-l{grid-column:1/-1}.u-mode-tete .u-k div{padding-left:30px}
 }
+
+/* Un seul effet au survol : le rayon a déjà le sien sur la vignette, pas de zoom de l’image en plus. */
+.rayon-w:is(.u-tech,.u-jv,.u-gros,.u-cuisine,.u-meubles,.u-soin,.u-brico,.u-animaux,.u-bebe,.u-mode,.u-sport) .product:is(:hover,:focus-visible) .shot img{transform:none}

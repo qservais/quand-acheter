@@ -20,3 +20,6 @@
 .fc-lego .sort :is(button,select){border-radius:8px}
 @media (max-width:760px){.fc-lego-tete{margin-bottom:44px;padding-bottom:30px}.fc-lego-tete::before{--tn:24px;background-image:radial-gradient(circle at 50% 50%,#ffd52e 0 6.5px,#0000 7px),radial-gradient(circle at calc(50% + 1px) calc(50% + 2px),#d9a900 0 7px,#0000 7.5px);-webkit-mask-image:linear-gradient(to top,#000 0 150px,#0000 190px);mask-image:linear-gradient(to top,#000 0 150px,#0000 190px)}
   .lg-haut{margin-top:26px}.lg-k{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 8px}.lg-k div{min-width:0;padding:10px 12px 12px}.lg-k div::before{left:8px;right:8px;background-size:22px 8px}.lg-k .lg-w{grid-column:1/-1}.lg-k dd{font-size:23px}.lg-k dt{font-size:13px}.lg-n{right:6px;top:6px;font-size:11px}}
+
+/* Un seul effet au survol : celui du rayon, sans le zoom de l’image. */
+.fc-lego .product:is(:hover,:focus-visible) .shot img{transform:none}

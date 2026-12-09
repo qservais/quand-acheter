@@ -16,7 +16,7 @@ const recent = new Set(Object.entries(deja).filter(([, d]) => Date.now() - Date.
 
 const d = await (await fetch(`${SITE}/api/lettre.json`, { signal: AbortSignal.timeout(30000) })).json();
 // Une baisse par univers d'abord (variété), puis les suivantes ; 15 % minimum, photo obligatoire.
-const parU = d.univers.map((u) => u.items.filter((x) => x.image && x.baisse >= 15 && !recent.has(x.slug)));
+const parU = d.univers.map((u) => u.items.filter((x) => x.image && x.baisse >= 15 && !recent.has(x.slug) && !/-pc-\d+$/.test(x.slug)));
 const choix = [];
 for (let r = 0; choix.length < NB && r < 6; r++) for (const l of parU.toSorted((a, b) => (b[r]?.baisse ?? 0) - (a[r]?.baisse ?? 0))) if (l[r] && choix.length < NB) choix.push(l[r]);
 if (choix.length < NB) { console.log(`[reels] seulement ${choix.length} baisses disponibles, pas de reel aujourd'hui`); process.exit(0); }

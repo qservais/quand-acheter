@@ -3203,5 +3203,18 @@
 "{0}e trimestre {1}": "{0}e kwartaal {1}",
 "Version française": "Franstalige versie",
 "Version anglaise": "Engelstalige versie",
-"src/lib/tcg-sorties.ts::extensions": "uitbreidingen"
+"src/lib/tcg-sorties.ts::extensions": "uitbreidingen",
+"un coffret parfum": "een parfumgiftset",
+"Coffrets parfum": "Parfumgiftsets",
+"Les coffrets parfum (un parfum avec son gel douche, son lait pour le corps ou un format voyage) arrivent en rayon dès octobre pour Noël. Les remises tombent surtout au Black Friday, fin novembre, puis aux soldes (dès le 3 janvier en Belgique), quand les coffrets de Noël restants sont écoulés.": "Parfumgiftsets (een parfum met douchegel, bodylotion of reisformaat) liggen vanaf oktober in de winkel voor Kerstmis. De kortingen vallen vooral op Black Friday, eind november, en tijdens de solden (vanaf 3 januari in België), wanneer de overgebleven kerstsets worden uitverkocht.",
+"un coffret beauté": "een verzorgingsgiftset",
+"Coffrets soin et maquillage": "Verzorgings- en make-upgiftsets",
+"Coffrets de soins du visage, de maquillage et de soins capillaires : la plupart sont des éditions de fin d’année, mises en rayon dès octobre. Les prix baissent surtout au Black Friday et aux soldes (dès le 3 janvier en Belgique), quand ces éditions sont écoulées.": "Giftsets voor huidverzorging, make-up en haarverzorging: de meeste zijn eindejaarsedities die vanaf oktober in de winkel liggen. De prijzen dalen vooral op Black Friday en tijdens de solden (vanaf 3 januari in België), wanneer die edities worden uitverkocht.",
+"un coffret gourmand": "een culinaire geschenkset",
+"Coffrets gourmands (chocolat, thé)": "Culinaire geschenksets (chocolade, thee)",
+"Chocolats, pralines et thés en coffret : la demande culmine avant Noël, la Saint-Valentin et Pâques. Les coffrets de fin d’année restants sont souvent remisés en janvier ; regardez alors la date de consommation.": "Chocolade, pralines en thee in geschenkverpakking: de vraag piekt voor Kerstmis, Valentijnsdag en Pasen. Overgebleven eindejaarssets krijgen in januari vaak korting; kijk dan wel naar de houdbaarheidsdatum.",
+"Parfum": "Parfum",
+"Gourmands": "Culinair",
+"Coffrets gourmands : chocolat et thé": "Culinaire geschenksets: chocolade en thee",
+"Coffrets": "Giftsets"
 }

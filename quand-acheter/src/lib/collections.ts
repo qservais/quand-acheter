@@ -35,7 +35,7 @@ export const ENVIES = [
   { slug: "idees-cadeaux-montres", short: "Au poignet", h1: "Idées cadeaux : montres et montres connectées", cats: ["montres-connectees", "montres"], ton: 3 },
   { slug: "idees-cadeaux-photographes", short: "Pour les photographes", h1: "Idées cadeaux pour les photographes", cats: ["appareils-photo", "appareils-instantanes", "drones"], ton: 0 },
   { slug: "idees-cadeaux-lecteurs", short: "Pour les lecteurs", h1: "Idées cadeaux pour les lecteurs", cats: ["liseuses", "tablettes"], ton: 2 },
-  { slug: "idees-cadeaux-soin-de-soi", short: "Pour prendre soin de soi", h1: "Idées cadeaux pour prendre soin de soi", cats: ["parfums", "soin-visage"], ton: 4 },
+  { slug: "idees-cadeaux-soin-de-soi", short: "Pour prendre soin de soi", h1: "Idées cadeaux pour prendre soin de soi", cats: ["parfums", "soin-visage", "coffrets-parfum", "coffrets-beaute"], ton: 4 },
 ];
 let cache: Collection[] | null = null;
 export const collections = (): Collection[] => cache ??= (() => {

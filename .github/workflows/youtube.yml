@@ -47,4 +47,4 @@ jobs:
             for (const c of j("sortie-reels/choix.json", [])) deja[c.slug] = now;
             log.unshift({ ...yt, le: now, produits: j("sortie-reels/choix.json", []).map((c) => c.slug) });
             fs.writeFileSync("d/deja.json", JSON.stringify(deja, null, 1)); fs.writeFileSync("d/videos.json", JSON.stringify(log.slice(0, 400), null, 1));'
-          cd d && git add deja.json videos.json && git commit -qm "Short ${{ steps.yt.outputs.video }}" && git push -q origin donnees-reels
+          cd d && git sparse-checkout disable 2>/dev/null; git add --sparse deja.json videos.json && git commit -qm "Short ${{ steps.yt.outputs.video }}" && git push -q origin donnees-reels

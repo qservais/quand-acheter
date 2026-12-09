@@ -1,13 +1,12 @@
 import Icon from "@/components/Icon";
 import Arrows from "@/components/Arrows";
 import { page as share } from "@/lib/share";
-import { Fragment } from "react";
 import ProductCard from "@/components/ProductCard";
 import { chefs, uniques } from "@/lib/variantes";
-import Hero from "@/components/Hero";
+import { saison } from "@/components/Bande";
+import { rayonsSoldes } from "@/lib/soldes";
 import Banniere from "@/components/Banniere";
 import PourVous from "@/components/PourVous";
-import "./hero.css";
 import "./accueil.css";
 import Search from "@/components/Search";
 import { live, inStock, navCategories, withVerdict, eur, MONTHS, byCategory, groups, univers, partenaire, partenairesDabord, meta } from "@/lib/data";
@@ -19,7 +18,7 @@ import { duels } from "@/lib/versus";
 import { deals } from "@/lib/deals";
 import { families } from "@/lib/families";
 import { FEATURED, GUIDES } from "@/lib/guides";
-import { quote, set } from "@/lib/market";
+import { date, quote, set } from "@/lib/market";
 
 export const metadata = share({ path: "/", absolute: true, title: "J’achète ou j’attends ? Prix high-tech en Belgique | QuandAcheter", description: "Historique des prix et verdict « acheter maintenant ou attendre » pour les produits high-tech en Belgique." });
 // Une seule couleur par modèle dans les carrousels.
@@ -32,34 +31,49 @@ export default function Home() {
   const good = partenairesDabord(uniques(deals.map((x) => x.p))).slice(0, 12);
   const cats = groups[0].list.toSorted((a, b) => Number(b.bestMonths.includes(m)) - Number(a.bestMonths.includes(m)));
   const of = (slug: string) => byCategory(slug).filter((p) => p.image).map(withVerdict).sort((a, b) => Number(inStock(b)) - Number(inStock(a)) || Number(partenaire(b.merchant)) - Number(partenaire(a.merchant)) || Number(PACK.test(a.name)) - Number(PACK.test(b.name)) || rank[a.v.tone] - rank[b.v.tone] || b.v.current - a.v.current);
-  // Scènes du hero : une par rayon. D'abord les plus fortes baisses connues, puis les produits les plus recherchés ; partenaires en tête de chaque groupe.
+  // Photos des rayons : d'abord les plus fortes baisses connues, puis les produits les plus recherchés ; partenaires en tête de chaque groupe.
   const photo = stock.filter((p) => p.image), drop = (p: (typeof ps)[number]) => p.v.current / p.history.find((h) => Date.now() - Date.parse(h.d) < 548 * 864e5)!.p - 1;
   const WANTED = /oled evo 55|nintendo switch 2 \(|iphone 17 pro max|dyson v15|airpods pro|ipad|fenix 8|macbook|surface laptop|alpha|saros|odyssey|sonos move|airfryer/i;
   const picks = [...partenairesDabord(photo.filter((p) => drop(p) < -0.05).sort((x, y) => drop(x) - drop(y))), ...partenairesDabord(photo.filter((p) => WANTED.test(p.name)).sort((x, y) => y.v.current - x.v.current)), ...partenairesDabord(photo)];
-  const chosen = navCategories.map((c) => picks.find((p) => p.category === c.slug)).filter((p) => !!p).slice(0, 9).sort((x, y) => drop(x) - drop(y));
-  const scenes = chosen.map((p) => ({ slug: p.slug, name: p.name, base: split(p.name).base, specs: split(p.name).specs.join(", "), image: p.image!, tone: p.v.tone, category: navCategories.find((c) => c.slug === p.category)!.name, points: p.history.map(({ d, p: x }) => ({ d, p: x })) }));
   // Le rendez-vous du moment, seulement quand il approche.
   const near = (d: string, before: number, after: number) => { const x = (Date.parse(d) - Date.now()) / 864e5; return x <= before && x >= -after; }, y = new Date().getUTCFullYear(), sale = nextSales();
   const soon = near(cyberMonday(y), 6, 1.2) ? { href: "/cyber-monday/", name: `Cyber Monday ${y}` } : near(sale.from, 31, 28) ? { href: "/soldes/", name: sale.name } : new Date().getUTCMonth() === 11 && new Date().getUTCDate() < 25 ? { href: "/idees-cadeaux/", name: "Idées cadeaux" } : null;
   const gapTop = gapList(5);
-  const star = scenes[0];
   // Grille des catégories : un visuel simple (pas de lot), deux cases larges si besoin pour finir les rangées de quatre.
-  const covers = groups[0].list.slice(0, 8).map((c) => { const all = byCategory(c.slug), here = photo.filter((p) => p.category === c.slug), plain = here.filter((p) => !PACK.test(p.name));
-    return { c, n: all.length, min: Math.min(...(here.length ? here : all.map(withVerdict)).map((p) => p.v.current)), f: plain.find((p) => WANTED.test(p.name)) ?? plain[0] ?? here[0] }; });
-  const wide = [0, 9, 4].slice(0, (4 - (covers.length % 4)) % 4);
+  const cover = (c: (typeof navCategories)[number]) => { const all = byCategory(c.slug), here = photo.filter((p) => p.category === c.slug), plain = here.filter((p) => !PACK.test(p.name));
+    return { c, n: all.length, min: Math.min(...(here.length ? here : all.map(withVerdict)).map((p) => p.v.current)), f: plain.find((p) => WANTED.test(p.name)) ?? plain[0] ?? here[0] }; };
+  // Rangée de rayons en photos, comme « Parcourez nos catégories » chez Coolblue : les plus cherchés, toutes familles confondues.
+  const RANGEE = ["smartphones", "televiseurs", "ordinateurs-portables", "consoles", "ecouteurs-casques", "tablettes", "machines-a-cafe", "aspirateurs-robots", "friteuses-air", "lave-linge", "lego", "montres-connectees"];
+  const covers = RANGEE.map((r) => navCategories.find((c) => c.slug === r)).filter((c) => !!c).map(cover).filter((x) => x.f?.image);
   // Chiffres du jour, sous la recherche : la preuve que les prix sont vraiment relevés.
   const run = meta().lastRun, jour = run ? new Date(run).toLocaleDateString("fr-BE", { day: "numeric", month: "long", timeZone: "Europe/Brussels" }) : null;
   const bons = cats.filter((c) => c.bestMonths.includes(m)), plusTard = cats.filter((c) => !c.bestMonths.includes(m)).map((c) => ({ c, mois: MONTHS[(c.bestMonths.find((x) => x > m) ?? Math.min(...c.bestMonths)) - 1] }));
   const tabs = [...(drops.length > 3 ? [{ id: "baisses", name: "En baisse", items: partenairesDabord(uniques(drops)).slice(0, 12) }] : []), ...(good.length > 3 ? [{ id: "plus-bas", name: "Au plus bas", items: good }] : []),
     ...cats.map((c) => ({ id: c.slug, name: c.name, modele: true, items: chefs(of(c.slug)).filter((p, i, all) => all.findIndex((x) => stem(x.name) === stem(p.name)) === i).slice(0, 10) }))].slice(0, 8);
+  // Vitrine du haut (comme Coolblue ou Amazon) : le rendez-vous du moment en grand, les baisses et les écarts à côté, puis les plus fortes baisses.
+  const sx = saison(), ouvert = new Date().toISOString().slice(0, 10) >= sale.from, dans = Math.round((Date.parse(sale.from) - Date.parse(new Date().toISOString().slice(0, 10))) / 864e5);
+  const camp = sx?.[0] === "/idees-cadeaux/" ? { href: sx[0], e: "Noël", t: "Idées cadeaux de Noël", s: "Par budget, au vrai prix du jour.", go: "Toutes les idées cadeaux", l: kind("cadeau").slice(0, 6).map((c) => [c.path, c.short] as const) }
+    : sx?.[0] === "/soldes/" ? { href: sx[0], e: ouvert ? "En cours" : `Dans ${dans} jours`, t: `${sale.name} ${sale.from.slice(0, 4)}`, s: ouvert ? `Jusqu’au ${date(sale.to)} : seulement les vraies remises.` : `Du ${date(sale.from)} au ${date(sale.to)}. Les prix à surveiller dès maintenant.`, go: "Les vraies remises des soldes", l: rayonsSoldes().slice(0, 6).map((c) => [`/soldes/${c.slug}/`, c.name] as const) }
+    : sx?.[0] === "/black-friday/" ? { href: sx[0], e: "Novembre", t: `Black Friday ${y}`, s: "Les vraies baisses, comparées au prix des semaines précédentes.", go: "Le Black Friday", l: [] as (readonly [string, string])[] }
+    : { href: "/calendrier/", e: "Ce mois-ci", t: `Faut-il acheter en ${MONTHS[m - 1]} ?`, s: `${bons.length} rayons sont au bon moment.`, go: "Le calendrier des achats", l: bons.slice(0, 6).map((c) => [`/meilleur-moment-pour-acheter/${c.slug}/`, c.name] as const) };
+  const vus = new Set<string>(), img = (l: { id: string; image?: string | null }[], n: number) => l.filter((p) => p.image && !vus.has(p.id) && !!vus.add(p.id)).slice(0, n);
+  const fortes = img(partenairesDabord(uniques(drops)), 4), campImg = img(good, 3), baisseImg = img(good, 1)[0], ecart = gapTop.find((g) => g.p.image)?.p;
   return (<>
-    <Hero scenes={scenes}>
-      <h1><span className="sr">J’achète ou j’attends ? Prix high-tech en Belgique</span>
-        {["J’achète", "ou j’attends ?"].map((l, n) => <span key={l} className="big" aria-hidden="true">{[...l].map((x, i) => <Fragment key={i}>{x === " " ? "\u00a0" : <span style={{ "--i": n * 6 + i } as React.CSSProperties}>{x}</span>}</Fragment>)}</span>)}
-      </h1>
+    <section className="acc-t" aria-label="Recherche">
+      <h1>J’achète ou j’attends ? <span>Prix high-tech en Belgique</span></h1>
       <Search />
       <p className="pouls"><a href="/baisses/"><b>{deals.length}</b> vraies baisses</a><a href="/moins-cher/"><b>{gaps().length}</b> écarts entre magasins</a><a href="/produits/"><b>{live().length.toLocaleString("fr-BE")}</b> prix relevés{jour ? ` le ${jour}` : ""}</a></p>
-    </Hero>
+    </section>
+    <section className="vt" aria-label="À la une">
+      <div className={`vt-g${camp.href === "/calendrier/" ? " vt-n" : ""}`}><span className="vt-e">{camp.e}</span><a className="vt-t" href={camp.href}>{camp.t}</a><p>{camp.s}</p>
+        {camp.l.length > 0 && <div className="vt-l">{camp.l.map(([h, t]) => <a key={h} href={h}>{t}</a>)}</div>}
+        <span className="vt-go" aria-hidden="true">{camp.go} →</span>
+        <div className="vt-i" aria-hidden="true">{campImg.map((p) => <img key={p.id} src={p.image!} alt="" width={300} height={300} decoding="async" />)}</div></div>
+      <a className="vt-c" href="/baisses/"><span className="vt-e">Aujourd’hui</span><b>{deals.length}</b><span>vraies baisses</span>{baisseImg && <img src={baisseImg.image!} alt="" width={200} height={200} loading="lazy" decoding="async" />}</a>
+      <a className="vt-c vt-c2" href="/moins-cher/"><span className="vt-e">Moins cher ailleurs</span><b>{gaps().length}</b><span>produits moins chers dans un autre magasin</span>{ecart?.image && <img src={ecart.image} alt="" width={200} height={200} loading="lazy" decoding="async" />}</a>
+    </section>
+    {fortes.length === 4 && <section className="vt-d" aria-label="Plus fortes baisses du jour">{fortes.map((p) => { const q = quote(p as (typeof ps)[number]); return <a key={p.id} href={`/produit/${(p as (typeof ps)[number]).slug}/`}><span className="vt-p">{Math.round(q.changePct)} %</span><img src={p.image!} alt="" width={200} height={200} loading="lazy" decoding="async" /><span className="vt-n">{split(q.name).base}</span><b>{eur(q.price)}</b></a>; })}</section>}
+    {covers.length >= 6 && <section className="vt-r" aria-labelledby="parcourir"><h2 id="parcourir">Parcourez les rayons</h2><nav aria-label="Rayons les plus cherchés">{covers.map(({ c, f, min }) => <a key={c.slug} href={`/meilleur-moment-pour-acheter/${c.slug}/`}><img src={f!.image!} srcSet={set(f!.image!)} sizes="160px" alt="" width={300} height={300} loading="lazy" decoding="async" /><b>{c.name}</b><small>dès {eur(min)}</small></a>)}</nav></section>}
     <section className="tabs full" aria-label="Produits par catégorie">
       {tabs.map((t, i) => <input key={t.id} className="sr" type="radio" name="rayon" id={`t-${t.id}`} defaultChecked={i === 0} />)}
       <div className="tab-head"><h2>Les prix du moment</h2><div tabIndex={0} role="group" aria-label="Choisir une catégorie">{tabs.map((t) => <label key={t.id} htmlFor={`t-${t.id}`}>{t.name}</label>)}</div><Arrows of=".panels .row" label="Faire défiler les produits" /></div>
@@ -70,10 +84,6 @@ export default function Home() {
     <Banniere emplacement="accueil" />
     {gapTop.length > 3 && <section><h2>Même produit, moins cher ailleurs</h2><Gaps list={gapTop} /><p className="all"><a className="btn" href="/moins-cher/">Les {gaps().length} écarts du jour</a></p></section>}
     <section className="cats" aria-labelledby="rayons"><h2 id="rayons">Les rayons</h2>
-      <nav className="bento" aria-label="Rayons les plus suivis">{covers.map(({ c, f, n, min }, i) => <a key={c.slug} className={wide.includes(i) ? "w" : undefined} href={`/meilleur-moment-pour-acheter/${c.slug}/`}>
-        <span className="bt"><b>{c.name}</b><small>{n} produits</small></span>
-        {f?.image && <img src={f.image} srcSet={set(f.image)} sizes="(max-width:760px) 40vw, 22vw" alt="" width={500} height={500} loading="lazy" decoding="async" />}
-        <span className="bp">dès {eur(min)}</span></a>)}</nav>
       <nav className="uv mq rv" aria-label="Tous les rayons">
         <h3 className="rv-t">Tous les rayons</h3>
         <div className="uv-r" role="radiogroup" aria-label="Univers">{univers.map((g, i) => <label key={g.name}><input type="radio" name="univers-accueil" defaultChecked={i === 0} />{g.name}</label>)}</div>

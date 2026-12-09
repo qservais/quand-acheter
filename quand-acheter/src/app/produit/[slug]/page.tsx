@@ -116,12 +116,13 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
           {v.fakePromo && <p><b>Promo à relativiser :</b> le prix a été remonté ces 30 derniers jours avant de baisser. Plus bas sur 90 jours : {eur(v.min90)}.</p>}
         </div>
         {opts.length > 0 && <nav className="pp-opt" aria-label="Versions">{opts.map((o) => <div key={o.axe}><p id={`axe-${o.axe.replace(/ /g, "-")}`}>{o.axe}</p><ul aria-labelledby={`axe-${o.axe.replace(/ /g, "-")}`}>{o.list.map((x) => <li key={x.v}><a href={x.href} aria-current={x.on ? "true" : undefined} className={x.stock ? undefined : "nul"}><span>{x.v}</span>{kilo && o.axe === "Conditionnement" && x.stock ? <small>{!x.on && <>{rond(x.prix)} · </>}{parKg(x.v, x.prix)}</small> : !x.on && <small>{x.stock ? rond(x.prix) : "Indisponible"}</small>}</a></li>)}</ul></div>)}</nav>}
-        {hi > lo && <div className="pp-gauge" role="img" aria-label={`Prix actuel ${eur(v.current)}, entre ${eur(lo)} et ${eur(hi)}`}>
+        {/* La jauge est très cliquée (carte de chaleur, décembre 2026) : elle mène à l’évolution du prix. */}
+        {hi > lo && <a className="pp-gauge" href="#prix" aria-label={`Prix actuel ${eur(v.current)}, entre ${eur(lo)} et ${eur(hi)} : voir l’évolution du prix`}>
           <div className="bar"><i style={{ left: `clamp(9px, ${Math.min(100, Math.max(0, ((v.current - lo) / (hi - lo)) * 100))}%, calc(100% - 9px))` }} /></div>
-          <span>Plus bas <b>{eur(lo)}</b><small>{date(low.d)}</small></span><span>Plus haut <b>{eur(high.p)}</b><small>{date(high.d)}</small></span></div>}
+          <span>Plus bas <b>{eur(lo)}</b><small>{date(low.d)}</small></span><span className="pp-gv" aria-hidden="true">Évolution du prix ↓</span><span>Plus haut <b>{eur(high.p)}</b><small>{date(high.d)}</small></span></a>}
         <section aria-labelledby="ou"><h2 id="ou">Où l’acheter moins cher</h2>
           <p className="po-aff">Liens rémunérés : certains magasins nous versent une commission, sans changer votre prix.</p>
-          {inS.length > 1 && <p className="po-best">Le moins cher en stock aujourd’hui : <b>{inS[0].name}</b>, à {eur(inS[0].price)}.</p>}
+          {inS.length > 1 && <p className="po-best">Le moins cher en stock aujourd’hui : <a href={inS[0].url} rel={`${inS[0].aff ? "sponsored " : ""}nofollow noopener`} target="_blank" data-m={inS[0].name} data-z="phrase"><b>{inS[0].name}</b>, à {eur(inS[0].price)}</a>.</p>}
           {pr && (pr.mot === "soldes" ? <p className="po-best">Soldes vérifiés chez <b>{m.name}</b> : −{Math.round(pr.off * 100)} % par rapport au plus bas des 30 jours précédents ({eur(pr.bas)}).</p> : <p className="po-best">Promo vérifiée chez <b>{m.name}</b> : −{Math.round(pr.off * 100)} % par rapport au plus bas des 30 jours précédents ({eur(pr.bas)}).</p>)}
           <Offres slug={p.slug} bol={autres.find((o) => o.name === "Bol")?.url} list={list.map((o) => ({ id: o.id, name: o.name, url: o.url, rel: `${o.aff ? "sponsored " : ""}nofollow noopener`, info: `${o.stock ? "En stock" : o.store ? "Stock selon le magasin" : "Indisponible"}, ${dm(o.date)}${heure(o.at)}`, price: o.price, label: stale(p) && o.own ? "n. c." : eur(o.price), stock: o.stock, store: o.store, aff: o.aff }))} />
           <Follow slug={p.slug} price={cheap.stock ? cheap.price : v.current} />

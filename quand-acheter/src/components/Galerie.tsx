@@ -21,7 +21,7 @@ export default function Galerie({ list, alt }: { list: string[]; alt: string }) 
     im.style.removeProperty("translate"); if (s.dy && !matchMedia("(prefers-reduced-motion:reduce)").matches) im.animate([{ translate: `0 ${s.dy}px` }, { translate: "0 0" }], { duration: 200, easing: "cubic-bezier(.25,1,.5,1)" }); };
   const vignettes = n > 1 && <div className="pp-thumbs" role="group" aria-label="Photos">{list.map((u, k) => <button key={u} type="button" aria-label={`Photo ${k + 1} sur ${n}`} aria-pressed={k === i} onClick={() => voir(k)}><img src={u} alt="" width={56} height={56} loading="lazy" /></button>)}</div>;
   return (<>
-    <img src={list[i]} alt={alt} width={560} height={560} fetchPriority="high" className={petite(list[i]) ? "pt" : undefined} />
+    <img src={list[i]} alt={alt} width={560} height={560} fetchPriority="high" className={petite(list[i]) ? "pt pp-m" : "pp-m"} onClick={ouvrir} />
     <button type="button" className="pp-zoom" aria-label="Agrandir la photo" aria-haspopup="dialog" {...cmd("show-modal")} onClick={ouvrir}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-6 6M4 20l6-6" /></svg></button>
     {vignettes}
     <dialog ref={d} id="pp-big" className="pp-big" aria-label={alt} closedby="any" onCancel={(e) => { e.preventDefault(); fermer(); }}

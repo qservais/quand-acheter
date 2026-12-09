@@ -134,6 +134,12 @@ jobs:
         continue-on-error: true
         timeout-minutes: 5
         run: node scripts/mazout.mjs
+      # Dates des prochaines sorties de cartes à collectionner, relues sur les pages officielles des éditeurs (data/tcg-sorties.json).
+      - name: Prochaines sorties des cartes à collectionner
+        if: ${{ steps.fait.outputs.oui != '1' }}
+        continue-on-error: true
+        timeout-minutes: 5
+        run: node scripts/tcg-sorties.mjs
       - name: Photographie du baromètre
         if: ${{ steps.fait.outputs.oui != '1' }}
         continue-on-error: true

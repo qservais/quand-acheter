@@ -38,7 +38,7 @@ export default function Page() {
   const now = new Date().getMonth() + 1, mois = moisDuCalendrier(), univers = rayonsParUnivers(), ici = mois[now - 1];
   return (<>
     <h1 className="h-ic"><Icon id="calendrier" className="ic-xl" /><span>Quel mois acheter quoi ?</span></h1>
-    <p className="lead cal-lead">Mois par mois, les rayons dont les prix sont habituellement au plus bas, et les grands rendez-vous des promotions en Belgique. Survolez ou touchez un mois pour le détail.</p>
+    <p className="lead cal-lead">Mois par mois, les rayons dont les prix sont habituellement au plus bas, et les grands rendez-vous des promotions en Belgique. Survolez ou touchez un mois pour le détail. Cartes à collectionner : <a href="/prochaines-sorties/">les prochaines sorties</a>.</p>
     <div className="calq">
       <nav className="cal-onglets" aria-label="Vues du calendrier"><a href="#annee">Année</a><a href="#rayons">Par rayon</a><a href="#ce-mois">Ce mois-ci</a></nav>
 

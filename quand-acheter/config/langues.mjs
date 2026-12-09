@@ -28,7 +28,7 @@ export function urlDe(p, db) {
 }
 export const offreNl = (u) => u.replace(/^https:\/\/fr\.alternate\.be\//, "https://www.alternate.be/");
 const inv = (o) => Object.fromEntries(Object.entries(o).map(([a, b]) => [b, a])), F = { vers: SEGMENTS, r: RAYONS, g: GUIDES, f: FAMILLES }, N = { vers: inv(SEGMENTS), r: inv(RAYONS), g: inv(GUIDES), f: inv(FAMILLES) };
-const SEULES = new Set(["produits", "newsletter", "baisses", "barometre", "quand-acheter", "moins-cher", "soldes", "idees-cadeaux", "comparer", "marque", "guides", "calendrier", "ajouter", "confidentialite", "mentions-legales", "cyber-monday", "black-friday", "contact", "a-propos", "robot", "meilleur"]);
+const SEULES = new Set(["produits", "newsletter", "baisses", "barometre", "quand-acheter", "moins-cher", "soldes", "idees-cadeaux", "comparer", "marque", "guides", "calendrier", "ajouter", "confidentialite", "mentions-legales", "cyber-monday", "black-friday", "contact", "a-propos", "robot", "meilleur", "prochaines-sorties"]);
 // « machines-a-cafe-entre-100-et-300-euros » <-> « koffiemachines-tussen-100-en-300-euro » ; « friteuses-air-pas-cher » <-> « airfryers-goedkoop ».
 const tranche = (b, versNl, T) => { const pc = b.match(versNl ? /^(.+)-pas-cher$/ : /^(.+)-goedkoop$/), q = pc && T.r[pc[1]]; if (q) return versNl ? `${q}-goedkoop` : `${q}-pas-cher`; const m = b.match(versNl ? /^(.+)-entre-(\d+)-et-(\d+)-euros$/ : /^(.+)-tussen-(\d+)-en-(\d+)-euro$/), r = m && T.r[m[1]]; return r ? (versNl ? `${r}-tussen-${m[2]}-en-${m[3]}-euro` : `${r}-entre-${m[2]}-et-${m[3]}-euros`) : null; };
 // Cartes à collectionner par jeu et format ou extension (src/lib/tcg-pages.ts) : adresse de l'autre langue, ou null. Les codes d'extension (one-piece-op-13) sont les mêmes dans les deux langues.
@@ -41,6 +41,6 @@ export function autrePage(chemin, versNl, { rayonOk, fiche, soldesOk, tcgOk }) {
   if (fr === "idees-cadeaux" && b && (versNl ? b : N.vers[b]) === "coffrets") { const k = c && (versNl ? COFFRETS : inv(COFFRETS))[c]; return d || c && !k ? null : `/${x}/${versNl ? SEGMENTS.coffrets : "coffrets"}/${k ? `${k}/` : ""}`; }
   if (c) return null;
   if (!b) return SEULES.has(fr) ? `/${x}/` : null;
-  const s = fr === "meilleur-moment-pour-acheter" ? (rayonOk(versNl ? b : N.r[b] ?? b) ? T.r[b] ?? b : null) : fr === "quand-acheter" ? T.f[b] ?? b : fr === "guides" ? T.g[b] ?? b : fr === "produit" ? fiche(b) : fr === "meilleur" ? tranche(b, versNl, T) ?? (tcgOk?.(b) ? tcgVers(b, versNl) : null) : fr === "soldes" ? (soldesOk?.(b) ? T.r[b] ?? b : null) : null;
+  const s = fr === "meilleur-moment-pour-acheter" ? (rayonOk(versNl ? b : N.r[b] ?? b) ? T.r[b] ?? b : null) : fr === "quand-acheter" ? T.f[b] ?? b : fr === "guides" ? T.g[b] ?? b : fr === "produit" ? fiche(b) : fr === "meilleur" ? tranche(b, versNl, T) ?? (tcgOk?.(b) ? tcgVers(b, versNl) : null) : fr === "soldes" ? (soldesOk?.(b) ? T.r[b] ?? b : null) : fr === "prochaines-sorties" ? T.r[b] ?? b : null;
   return s ? `/${x}/${s}/` : null;
 }

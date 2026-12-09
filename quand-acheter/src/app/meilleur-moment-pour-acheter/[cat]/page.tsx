@@ -30,6 +30,7 @@ import { etiquettes } from "@/lib/facings/types";
 import { titreQuand } from "@/lib/titres";
 import { joursJusqua, soldesProches } from "@/lib/events";
 import { rayonsSoldes } from "@/lib/soldes";
+import { jeu, quand } from "@/lib/tcg-sorties";
 
 export const dynamicParams = false;
 export function generateStaticParams() { return categories.map((c) => ({ cat: c.slug })); }
@@ -100,6 +101,7 @@ export default async function Page({ params }: { params: Promise<{ cat: string }
     {families.some((x) => x.cat === c.slug) && <><h2>Par modèle</h2><div className="chips">{families.filter((x) => x.cat === c.slug).map((x) => <a key={x.slug} href={`/quand-acheter/${x.slug}/`}>Quand acheter {x.one}</a>)}</div></>}
     {(kind("budget").some((x) => x.cat === c.slug) || duRayon(c.slug).length > 0) && <><h2>Par budget</h2><div className="chips">{duRayon(c.slug).map((x) => <a key={x.slug} href={x.path}>{x.short}</a>)}{kind("budget").filter((x) => x.cat === c.slug).map((x) => <a key={x.slug} href={x.path}>{x.short}</a>)}</div></>}
     {duels().some((d) => d.a.cat === c.slug) && <><h2>Comparer</h2><div className="chips">{duels().filter((d) => d.a.cat === c.slug).slice(0, 14).map((d) => <a key={d.slug} href={`/comparer/${d.slug}/`}>{d.a.full} ou {d.b.full}</a>)}</div></>}
+    {jeu(c.slug) && (() => { const j = jeu(c.slug)!, n = j.officiels[0]; return <><h2>Prochaines sorties</h2><div className="chips"><a href={j.path}>{n ? <>Nouvelle extension {j.nom} : {quand(n)}</> : <>Prochaines sorties {j.nom}</>}</a></div></>; })()}
     {GUIDES.some((g) => g.cat === c.slug) && <><h2>Bien choisir</h2><div className="gl">{GUIDES.filter((g) => g.cat === c.slug).map((g) => <a key={g.slug} href={`/guides/${g.slug}/`}><span><b>{g.title}</b><small>{g.description}</small></span></a>)}</div></>}
     {drops.length >= 3 && <section><h2>Les baisses déjà vues</h2><div className="dv-wrap" tabIndex={0} role="group" aria-label="Baisses déjà vues"><table className="dv"><thead><tr><th scope="col">Modèle</th><th scope="col">Plus haut connu</th><th scope="col">Aujourd’hui</th><th scope="col">Écart</th></tr></thead><tbody>{drops.map((x) => <tr key={x.p.id}><th scope="row"><a href={`/produit/${x.p.slug}/`}>{x.p.name}</a></th><td>{rond(x.hi)} <small>{x.hd}</small></td><td>{rond(x.now)}</td><td><b>−{Math.round(x.off * 100)} %</b></td></tr>)}</tbody></table></div></section>}
     {faq.length > 0 && <section className="pp-faq qa-faq"><h2>Questions fréquentes</h2>{faq.map((x, i) => <details key={x.q} className="acc" open={i === 0}><summary>{x.q.replace(/ \?$/, "\u00a0?")}</summary><p>{x.a}</p></details>)}</section>}

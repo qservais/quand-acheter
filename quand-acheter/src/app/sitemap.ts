@@ -17,6 +17,7 @@ import { changed, latest, latestAll } from "@/lib/changed";
 import { magasinsBF } from "@/lib/black-friday";
 import { coffrets, pagesCoffrets } from "@/lib/coffrets";
 import { pagesTcg } from "@/lib/tcg-pages";
+import { ensembleOk, jeux, RACINE as SORTIES } from "@/lib/tcg-sorties";
 export default function sitemap(): MetadataRoute.Sitemap {
   const u = (p: string) => `${SITE_URL}${p}/`, all = latestAll(), guides = GUIDES.map((g) => g.updated).sort().at(-1);
   return [...["", "/produits", "/baisses", "/barometre", "/quand-acheter", "/moins-cher", "/cyber-monday", "/soldes", "/idees-cadeaux", "/comparer", "/marque", "/magasin", "/meilleur"].map((x) => ({ url: u(x), lastModified: all })),
@@ -28,6 +29,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...collections().filter((c) => c.ok).map((c) => ({ url: SITE_URL + c.path, lastModified: latest(c.items) })),
     ...magasins().filter((m) => m.ok).map((m) => ({ url: SITE_URL + m.path, lastModified: latest(m.items) })),
     ...[coffrets(), ...pagesCoffrets()].filter((x) => x.ok).map((x) => ({ url: SITE_URL + x.path, lastModified: latest(x.items) })),
+    // Prochaines sorties de cartes : seulement les jeux avec au moins 2 dates officielles à venir et un rayon garni.
+    ...(ensembleOk() ? [{ url: SITE_URL + SORTIES, lastModified: jeux().map((j) => j.modifie).sort().at(-1) }] : []), ...jeux().filter((j) => j.ok).map((j) => ({ url: SITE_URL + j.path, lastModified: j.modifie })),
     { url: u("/black-friday"), lastModified: all }, ...magasinsBF().filter((x) => x.ok).map((x) => ({ url: SITE_URL + x.path, lastModified: latest(x.m.items) })),
     ...tranches().filter((t) => t.ok).map((t) => ({ url: SITE_URL + t.path, lastModified: latest(t.items) })),
     ...pasChers().filter((x) => x.ok).map((x) => ({ url: SITE_URL + x.path, lastModified: latest(x.items) })),

@@ -1,5 +1,5 @@
 "use client";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type KeyboardEvent, type MouseEvent } from "react";
 import { query, score, search, words } from "@/lib/search";
 import { ouvrir, tel } from "@/lib/ouvrir";
 import { long, photo, type Compact } from "@/lib/index-recherche";
@@ -17,25 +17,48 @@ const ouvrirIndex = (c: Compact): Db => ({ pages: c.pages, items: c.lignes.map((
 let load: Promise<Db> | null = null;
 export const index = () => (load ??= fetch("/api/recherche.json").then((r) => r.json() as Promise<Compact>).then(ouvrirIndex).catch((e) => { load = null; throw e; }));
 const NONE: Db = { items: [], pages: [] };
+// Recherches récentes (ce navigateur seulement) : les 5 dernières pages ouvertes depuis la recherche.
+type Recent = { h: string; l: string };
+const CLE = "qa-recents";
+const lire = (): Recent[] => { try { return JSON.parse(localStorage.getItem(CLE) ?? "[]").slice(0, 5); } catch { return []; } };
+const noter = (h: string, l: string) => { try { localStorage.setItem(CLE, JSON.stringify([{ h, l }, ...lire().filter((r) => r.h !== h)].slice(0, 5))); } catch { /* stockage refusé */ } };
+// Modèles les plus cherchés (ordre de l'usage réel, pilote/usage-lecture.mjs).
+export const SOUVENT = [["ps5", "PS5"], ["iphone", "iPhone"], ["switch-2", "Switch 2"], ["macbook", "MacBook"], ["airpods", "AirPods"], ["tv-oled", "TV Oled"], ["apple-watch", "Apple Watch"], ["dyson", "Dyson"]] as const;
+// Flèches haut et bas : passer du champ aux résultats et entre eux ; Échap : vider, puis quitter.
+function clavier(e: KeyboardEvent<HTMLFormElement>, q: string, vider: () => void) {
+  const f = e.currentTarget, champ = f.elements.namedItem("q") as HTMLInputElement, ls = [...f.querySelectorAll<HTMLAnchorElement>(".s-v a, ul a")], i = ls.indexOf(document.activeElement as HTMLAnchorElement);
+  if (e.key === "ArrowDown" && ls.length) { e.preventDefault(); ls[(i + 1) % ls.length].focus(); }
+  else if (e.key === "ArrowUp" && ls.length) { e.preventDefault(); (i <= 0 ? champ : ls[i - 1]).focus(); }
+  else if (e.key === "Escape" && f.id === "f-hq") { e.preventDefault(); if (q) { vider(); champ.focus(); } else (document.activeElement as HTMLElement)?.blur(); }
+}
 export default function Search({ id = "q" }: { id?: string }) {
-  const [q, setQ] = useState(""), [db, setDb] = useState<Db | null>(null), on = !!db, { items, pages } = db ?? NONE;
+  const [q, setQ] = useState(""), [db, setDb] = useState<Db | null>(null), [rec, setRec] = useState<Recent[]>([]), on = !!db, { items, pages } = db ?? NONE;
   const start = () => { if (db) return; index().then(setDb, () => {}); };
+  const tete = id === "hq", garde = (e: MouseEvent) => { if (tete) e.preventDefault(); }, va = (h: string, l: string) => () => noter(h, l);
   // L'index n'est construit qu'au premier usage.
   const idx = useMemo(() => on ? { it: new Map(items.map((i) => [i.slug, words(`${i.name} ${i.cat}`)])), pg: new Map(pages.map((p) => [p.href, words(p.keys)])) } : null, [on, items, pages]);
   const link = /^(https?:\/\/|www\.)\S+\.\S+/i.test(q.trim()) && q.length < 601;
   const w = query(q), { list: tous, exact } = idx && w.length ? search(q, items, (i) => idx.it.get(i.slug)!, (i) => i.stock ? 3 : 0) : { list: [], exact: true }, list = parModele(tous);
   const pg = idx && w.length && exact ? pages.map((p) => ({ p, s: score(w, idx.pg.get(p.href)!, true), n: idx.pg.get(p.href)!.length })).filter((x) => x.s > 0).sort((a, b) => b.s - a.s || a.n - b.n).slice(0, 2).map((x) => x.p) : [];
-  const pop = id === "dq", max = pop ? 14 : 8;
-  return (<form className="search" role="search" aria-label={id === "q" ? "Accueil" : "Raccourcis"} action="/produits/">
+  const pop = id === "dq", vignettes = pop || tete, max = pop ? 14 : 8;
+  // En-tête : « / » ou Ctrl/Cmd + K place le curseur dans la recherche, depuis n'importe où sur la page.
+  useEffect(() => { if (!tete) return; const k = (e: globalThis.KeyboardEvent) => { const t = e.target as HTMLElement, champ = document.getElementById(id) as HTMLInputElement | null;
+    if (!champ || !champ.offsetParent) return; if ((e.key === "k" && (e.metaKey || e.ctrlKey)) || (e.key === "/" && !t.closest("input,textarea,select,[contenteditable]"))) { e.preventDefault(); champ.focus(); champ.select(); } };
+    addEventListener("keydown", k); return () => removeEventListener("keydown", k); }, [tete, id]);
+  return (<form id={`f-${id}`} className="search" role="search" aria-label={id === "q" ? "Accueil" : tete ? "En-tête" : "Raccourcis"} action="/produits/" onKeyDown={(e) => clavier(e, q, () => setQ(""))} onSubmit={() => { if (q.trim()) noter(`/produits/?q=${encodeURIComponent(q.trim())}`, q.trim()); }}>
     <label htmlFor={id}>Quel produit voulez-vous acheter ?</label>
-    <input id={id} name="q" type="search" enterKeyHint="search" autoCorrect="off" spellCheck={false} value={q} onMouseDown={(e) => { if (!pop && tel() && "showPopover" in e.currentTarget) e.preventDefault(); }} onClick={(e) => { if (!pop && tel() && !ouvrir()) e.currentTarget.focus(); }} onPointerEnter={start} onTouchStart={start} onFocus={start} onChange={(e) => { start(); setQ(e.target.value); }} placeholder={pop ? "Rechercher un produit" : "Quel produit voulez-vous acheter ?"} autoComplete="off" />
+    <input id={id} name="q" type="search" enterKeyHint="search" autoCorrect="off" spellCheck={false} value={q} onMouseDown={(e) => { if (!pop && tel() && "showPopover" in e.currentTarget) e.preventDefault(); }} onClick={(e) => { if (!pop && tel() && !ouvrir()) e.currentTarget.focus(); }} onPointerEnter={start} onTouchStart={start} onFocus={() => { start(); setRec(lire()); }} onChange={(e) => { start(); setQ(e.target.value); }} placeholder={pop ? "Rechercher un produit" : tete ? "Rechercher un produit, une marque…" : "Quel produit voulez-vous acheter ?"} autoComplete="off" />
     {link && <ul role="list"><li className="pg"><a href={`/ajouter/?u=${encodeURIComponent(q.trim())}`}><span>Analyser ce lien</span></a></li></ul>}
     {pop && q && <button type="button" className="s-c" aria-label="Effacer la recherche" onClick={(e) => { setQ(""); (e.currentTarget.form?.elements.namedItem("q") as HTMLInputElement)?.focus(); }}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button>}
+    {!q && (tete || (pop && rec.length > 0)) && <div className="s-v" onMouseDown={garde}>
+      {rec.length > 0 && <div className="s-r"><b>Récentes</b><button type="button" onClick={() => { try { localStorage.removeItem(CLE); } catch { /* rien */ } setRec([]); }}>Effacer</button><ul role="list">{rec.map((r) => <li key={r.h}><a href={r.h}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v5l3 2M21 12a9 9 0 1 1-9-9 9 9 0 0 1 9 9z" /></svg><span>{r.l}</span></a></li>)}</ul></div>}
+      {tete && <div className="s-p"><b>Souvent cherchés</b><div className="chips">{SOUVENT.map(([s, l]) => <a key={s} href={`/quand-acheter/${s}/`} onClick={va(`/quand-acheter/${s}/`, l)}>{l}</a>)}</div></div>}
+    </div>}
     {/* Index pas encore arrivé : des lignes grisées à la place du vide, le temps du chargement. */}
-    {!link && w.length > 0 && !idx && <ul role="list" className="s-sk" aria-busy="true"><li className="sr" role="status">Recherche en cours…</li>{[0, 1, 2, 3].slice(0, pop ? 4 : 3).map((k) => <li key={k} aria-hidden="true"><span>{pop && <i className="sk sk-img" />}<i className="sk sk-t" /><i className="sk sk-p" /></span></li>)}</ul>}
-    {!link && w.length > 0 && idx && <ul role="list" onTouchMove={() => { if (pop) (document.activeElement as HTMLElement)?.blur(); }}>{pg.map((p) => <li key={p.href} className="pg"><a href={p.href}><span>{p.label}</span></a></li>)}
+    {!link && w.length > 0 && !idx && <ul role="list" className="s-sk" aria-busy="true"><li className="sr" role="status">Recherche en cours…</li>{[0, 1, 2, 3].slice(0, pop ? 4 : 3).map((k) => <li key={k} aria-hidden="true"><span>{vignettes && <i className="sk sk-img" />}<i className="sk sk-t" /><i className="sk sk-p" /></span></li>)}</ul>}
+    {!link && w.length > 0 && idx && <ul role="list" onMouseDown={garde} onTouchMove={() => { if (pop) (document.activeElement as HTMLElement)?.blur(); }}>{pg.map((p) => <li key={p.href} className="pg"><a href={p.href}><span>{p.label}</span></a></li>)}
       {!exact && list.length > 0 && <li className="empty">Pas de résultat exact. Les plus proches :</li>}
-      {list.slice(0, max - pg.length).map((i) => <li key={i.slug}><a href={`/produit/${i.slug}/`}>{pop && <i className="s-i">{i.img && <img src={i.img} alt="" width={48} height={48} loading="lazy" />}</i>}<span>{i.n > 1 ? i.gb : i.name}{i.n > 1 && <small> {i.n} versions</small>}</span><b>{i.stock ? i.price : "Indisponible"}</b></a></li>)}
+      {list.slice(0, max - pg.length).map((i) => <li key={i.slug}><a href={`/produit/${i.slug}/`} onClick={va(`/produit/${i.slug}/`, i.n > 1 ? i.gb ?? i.name : i.name)}>{vignettes && <i className="s-i">{i.img && <img src={i.img} alt="" width={48} height={48} loading="lazy" />}</i>}<span>{i.n > 1 ? i.gb : i.name}{i.n > 1 && <small> {i.n} versions</small>}</span><b>{i.stock ? i.price : "Indisponible"}</b></a></li>)}
       {list.length > max - pg.length && <li className="pg"><a href={`/produits/?q=${encodeURIComponent(q.trim())}`}><span>Voir les {list.length} résultats</span></a></li>}
       {!list.length && !pg.length && <li className="empty">Aucun produit suivi ne correspond.</li>}{!list.length && !pg.length && <li className="pg"><a href="/ajouter/"><span>Faire suivre un produit</span></a></li>}</ul>}
   </form>);

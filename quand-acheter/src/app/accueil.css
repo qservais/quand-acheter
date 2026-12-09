@@ -91,3 +91,13 @@
 @media (max-width:760px){.acc-t{grid-template-columns:1fr;padding-top:20px}.acc-t .search{display:block;max-width:none}.acc-t .search label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.acc-t .pouls{justify-content:flex-start;margin:0 -14px}.vt-g{min-height:0;padding:24px}.vt-l{max-width:none}.vt-l a:nth-child(n+5){display:none}.vt-i{position:static;align-self:flex-end;margin-top:12px}.vt-i img:nth-child(2){translate:0 -10px}.vt-i img{width:92px;height:92px;margin-left:-18px}
   .vt-c{padding:18px}.vt-c img{max-width:120px}.vt-x b{font-size:20px}.vt-c .vt-p{position:static;align-self:flex-start;order:-1;font-size:13px}.vt-c .vt-e{font-size:11px}.vt-x s{font-size:12px}.vt-h{margin-inline:0}
   .vt-r nav{display:flex;gap:12px;overflow-x:auto;margin-inline:calc(var(--g)*-1);padding-inline:var(--g);scrollbar-width:none}.vt-d{grid-template-columns:1fr}.vt-r a{flex:0 0 132px}}
+
+/* Éventail animé de la carte « Idées cadeaux » : ouverture depuis la pile, puis flottement léger et décalé. */
+@media (prefers-reduced-motion:no-preference){
+.vt-i img{animation:vt-in .9s cubic-bezier(.2,.9,.25,1.2) both,vt-flotte var(--fd,6.4s) ease-in-out infinite}
+.vt-i img:nth-child(1){animation-delay:.15s,-1.4s;--fd:6.1s;--fr:-1.6deg}
+.vt-i img:nth-child(2){animation-delay:.27s,-3.3s;--fd:7.2s;--fr:1.3deg}
+.vt-i img:nth-child(3){animation-delay:.39s,-2.4s;--fd:6.7s;--fr:1.8deg}
+@keyframes vt-in{from{opacity:0;translate:0 36px;rotate:0deg;scale:.82}}
+@keyframes vt-flotte{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-8px) rotate(var(--fr,1deg))}}
+}

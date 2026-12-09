@@ -3062,5 +3062,11 @@
   "src/lib/coffrets.ts::packs-console": "consolebundels",
   "src/lib/coffrets.ts::outils": "gereedschap",
   "src/lib/coffrets.ts::cafe": "koffie",
-  "src/lib/coffrets.ts::/idees-cadeaux/coffrets/": "/cadeau-ideeen/geschenksets/"
+  "src/lib/coffrets.ts::/idees-cadeaux/coffrets/": "/cadeau-ideeen/geschenksets/",
+"des cartes One Piece": "One Piece-kaarten",
+"Cartes One Piece": "One Piece-kaarten",
+"Quatre à cinq boosters par an (OP-xx), plus des decks de démarrage. À la sortie, les displays partent vite et les prix montent chez les revendeurs ; les réassorts des semaines suivantes les ramènent souvent vers le prix public.": "Vier tot vijf boosters per jaar (OP-xx), plus starterdecks. Bij de release zijn de displays snel weg en stijgen de prijzen bij verkopers; nieuwe voorraden in de weken erna brengen ze vaak terug naar de adviesprijs.",
+"des cartes Star Wars: Unlimited": "Star Wars: Unlimited-kaarten",
+"Cartes Star Wars: Unlimited": "Star Wars: Unlimited-kaarten",
+"Trois extensions par an environ. Les prix montent à la sortie puis se tassent avec les réassorts ; les remises arrivent surtout au Black Friday et aux soldes (dès le 3 janvier en Belgique).": "Ongeveer drie uitbreidingen per jaar. De prijzen stijgen bij de release en zakken met nieuwe voorraden; kortingen komen vooral met Black Friday en de solden (vanaf 3 januari in België)."
 }

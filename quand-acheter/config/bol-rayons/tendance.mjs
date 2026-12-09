@@ -1,6 +1,6 @@
 // Nouveaux rayons « tendance » alimentés par bol seulement (format : voir config/bol.mjs).
 // Accessoires et lots qui ne sont pas des produits scellés : classeurs, protège-cartes, cartes à l'unité, lots au hasard.
-const CARTES = /acryl|vitrine|display ?case|protège|protege|sleeves?|hoesjes|toploader|classeur|portfolio|verzamelmap|\bmap\b|binder|album|dossier|deck ?box|tapis|playmat|speelmat|aléatoire|aleatoire|willekeurig|random|mystery|surprise|grab ?bag|à l'unité|losse kaart|\bsingle\b|graded|\bpsa\b|\bcgc\b|\bbgs\b|proxy|custom|\bfake\b|gold(en)? (card|kaart)|metal(en)? (card|kaart)|carte métal|\d+ ?stuks|\blot de\b|occasion|tweedehands|seconde main/i;
+const CARTES = /acryl|vitrine|display ?case|protège|protege|sleeves?|hoesjes|toploader|classeur|portfolio|verzamelmap|\bmap\b|binder|album|dossier|deck ?box|tapis|playmat|speelmat|aléatoire|aleatoire|willekeurig|random|mystery|surprise|grab ?bag|à l'unité|losse kaart|\bsingle\b|graded|\bpsa\b|\bcgc\b|\bbgs\b|proxy|custom|\bfake\b|gold(en)? (card|kaart)|metal(en)? (card|kaart)|carte métal|\d+ ?stuks|\blot de\b|porte-cartes|kaarthouder|\bcgg\b|squish|peluche|knuffel|plush|figurine|occasion|tweedehands|seconde main/i;
 export default {
   // bol : « Jeux de construction » (bol.com/be/fr/l/jeux-de-construction/20001/), 8 895 articles, surtout des sets LEGO, aussi Meccano et tuiles magnétiques.
   // On ne garde que les titres qui contiennent « LEGO » ; on écarte briques et éclairages « pour LEGO », vitrines, occasion.
@@ -16,6 +16,9 @@ export default {
   "cartes-yu-gi-oh": { cats: ["55043"], max: 60, exclut: CARTES },
   // bol : bol.com/be/fr/l/dragon-ball/55044/
   "cartes-dragon-ball": { cats: ["55044"], max: 60, exclut: CARTES },
+  // One Piece et Star Wars: Unlimited n'ont pas de sous-catégorie bol : « Cartes à échanger » (bol.com/be/fr/l/cartes-a-echanger/20303/), titres qui nomment le jeu.
+  "cartes-one-piece": { cats: ["20303"], max: 60, exclut: new RegExp(`^(?!.*\\bone ?piece\\b)|${CARTES.source}`, "i") },
+  "cartes-star-wars": { cats: ["20303"], max: 60, exclut: new RegExp(`^(?!.*\\bstar wars\\b.*\\bunlimited\\b)|${CARTES.source}`, "i") },
   // bol : « Jeux de société » (bol.com/be/fr/l/jeux-de-societe/20300/), 4 359 articles, et « Jeux de fête » (bol.com/be/fr/l/jeux-de-fete/48372/), 947 articles (Hitster, 30 Seconds…).
   "jeux-de-societe": { cats: ["20300", "48372"], max: 50, exclut: /roue de la fortune|rad van fortuin|sleeves?|protège-cartes|hoesjes|insert|organi[sz]er|opberg|table de jeu|speeltafel|speelmat|pièces? de rechange|occasion|tweedehands|seconde main/i },
   // bol : « Puzzles 2D » (bol.com/be/fr/l/puzzles-2d/10564/), 46 711 articles : Jan van Haasteren, Ravensburger, Wasgij, Clementoni, mais aussi puzzles en bois sans marque et accessoires.

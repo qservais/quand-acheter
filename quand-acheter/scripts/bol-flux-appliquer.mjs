@@ -18,6 +18,8 @@ const DOSSIER = process.argv[2];
 if (!DOSSIER) { console.error("usage : node scripts/bol-flux-appliquer.mjs <copie de la branche donnees-bol>"); process.exit(1); }
 // Un point par jour : le dernier prix lu remplace celui du même jour.
 // Prix du jour déjà noté : remplacé seulement s'il a changé (prix ou stock) et que le flux a été lu après lui (flux relu toutes les deux heures).
+// Code-barres sans ses zéros de tête : « 0196214144064 » (bol) et « 196214144064 » (flux Awin) sont le même produit.
+const code = (e) => e ? String(e).replace(/^0+/, "") : e;
 const aJour = (r, prix, stock, genere) => { const h = r.history.at(-1); return h?.d === today && ((h.p === prix && h.s === stock) || (r.seenAt ? Date.parse(r.seenAt) : 0) >= Date.parse(genere)); };
 const point = (h, prix, n) => h.at(-1)?.[1] === prix ? h : [...h.filter(([d]) => d !== today), [today, prix]].slice(-n);
 // Lien belge en français : le flux donne la page néerlandaise.
@@ -72,29 +74,29 @@ const cat = await json(path.join(DOSSIER, "catalogue.json"), null), ageC = cat ?
 if (ageC < 26) {
   const { P: TOUT, garder, fermer, n } = await ouvrir([]), LOT = / \+ |\bset\b|omnidesk|\bomen \d+l\b|desktop|mini ?pc|\bpc de bureau|objectif|\d+ ?mm f\//i;
   const NB = Number(process.env.FLUX_NOUVELLES ?? 150), MAX = Object.fromEntries(CATEGORIES.map((c) => [c.slug, 2 * (c.max ?? 40)]));
-  const pris = new Set([...TOUT.values()].map((r) => r.gtin).filter(Boolean)), parRayon = {}, rejet = new Set(await json(path.join(DATA, "rejected.json"), []));
+  const pris = new Set([...TOUT.values()].map((r) => code(r.gtin)).filter(Boolean)), parRayon = {}, rejet = new Set(await json(path.join(DATA, "rejected.json"), []));
   for (const r of TOUT.values()) parRayon[`${r.merchant}/${r.category}`] = (parRayon[`${r.merchant}/${r.category}`] ?? 0) + 1;
   const NLF = path.join(DATA, "nl.json"), nl = await json(NLF, { rayons: {}, p: {} }), crees = {};
   // Plafond par jour (l'étape repasse dans la journée, flux-journee.yml) : les fiches de ces marchands nées aujourd'hui comptent déjà.
   const marchands = new Set(Object.values(PAR_MID)), deja = [...TOUT.values()].filter((r) => r.firstSeen === today && marchands.has(r.merchant)).length;
   let relies = 0, codes = 0, prix = 0, total = 0;
   for (const [mid, lignes] of Object.entries(cat.c)) {
-    const m = MERCHANTS.find((x) => x.id === PAR_MID[mid]); if (!m || m.requestOnly || m.sansCreation || !m.productUrl) continue;
+    const m = MERCHANTS.find((x) => x.id === PAR_MID[mid]); if (!m || m.requestOnly || m.sansCreation && !m.creerDans || !m.productUrl) continue;
     const attente = {};
     for (const [ean, nom, marque, p, url, image, , stock] of lignes) {
       if (!m.productUrl.test(url) || !(p > 0)) continue;
       const id = idOf(m, url), rec = TOUT.get(id);
       if (rec) {
         relies++; let ecrire = false;
-        if (!rec.gtin && ean && !pris.has(ean)) { rec.gtin = ean; pris.add(ean); codes++; ecrire = true; }
+        if (!rec.gtin && ean && !pris.has(code(ean))) { rec.gtin = ean; pris.add(code(ean)); codes++; ecrire = true; }
         if (!aJour(rec, p, stock ? 1 : 0, cat.genere)) { if (noter(rec, { price: p, inStock: !!stock })) prix++; ecrire = true; }
         if (ecrire) await fs.writeFile(path.join(DIR, `${id}.json`), JSON.stringify(rec));
         continue;
       }
       // Nouvelle fiche : produit en stock, pas un accessoire, pas un lot (« + Pack d'accessoires », « + jeu ») ni un PC de bureau,
       // pas déjà vendu sur une autre fiche (son prix y est déjà comparé).
-      if (!stock || !nom || !image || rejet.has(url) || (ean && pris.has(ean)) || LOT.test(nom)) continue;
-      const k = categorize(`${slugify(nom)} ${url}`, p); if (!k) continue;
+      if (!stock || !nom || !image || rejet.has(url) || (ean && pris.has(code(ean))) || LOT.test(nom)) continue;
+      const k = categorize(`${slugify(nom)} ${url}`, p); if (!k || m.creerDans && !m.creerDans.test(k)) continue;
       (attente[k] ||= []).push({ id, name: nom, brand: marque || null, image: image.replace(/\/max\/\d+x\d+\//, "/500x500/"), gtin: ean || null, url, price: p, inStock: true, nl: ean ? cat.nl?.[ean] : null });
     }
     // Un produit par rayon à tour de rôle : les créations du jour ne vont pas toutes au même rayon.
@@ -104,7 +106,7 @@ if (ageC < 26) {
         const cle = `${m.id}/${k}`; if (deja + total >= NB) break; if (!l.length || (parRayon[cle] ?? 0) >= (MAX[k] ?? 80)) continue;
         const x = l.shift(), avant = n.neufs; tour = true;
         await garder(x, m.id, k); if (n.neufs === avant) continue;
-        total++; parRayon[cle] = (parRayon[cle] ?? 0) + 1; crees[k] = (crees[k] ?? 0) + 1; if (x.gtin) pris.add(x.gtin);
+        total++; parRayon[cle] = (parRayon[cle] ?? 0) + 1; crees[k] = (crees[k] ?? 0) + 1; if (x.gtin) pris.add(code(x.gtin));
         if (x.nl && x.nl !== x.name) nl.p[x.id] ??= [x.nl, ""];
       }
     }

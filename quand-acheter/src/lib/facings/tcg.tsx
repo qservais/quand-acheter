@@ -4,7 +4,7 @@ import { jour } from "@/lib/when";
 import type { Facing, P } from "./types";
 // Cartes à collectionner (TCG) : un habillage propre aux jeux de cartes. En tête, un bandeau holographique qui passe d'un jeu à l'autre,
 // sur la carte le format du produit scellé (booster, display, coffret, deck), et un reflet « foil » au survol (facing-tcg.css).
-export const JEUX = ["cartes-pokemon", "cartes-magic", "cartes-lorcana", "cartes-yu-gi-oh", "cartes-dragon-ball"];
+export const JEUX = ["cartes-pokemon", "cartes-magic", "cartes-lorcana", "cartes-yu-gi-oh", "cartes-dragon-ball", "cartes-one-piece", "cartes-star-wars"];
 // Format d'un produit scellé, d'après son nom (le premier qui convient) : un display avant un booster, un deck avant un coffret.
 const FORMATS = [
   ["display", "Display", /display|booster ?box|boîte de boosters|\b(18|24|36) ?(boosters?|packs?)\b/i],

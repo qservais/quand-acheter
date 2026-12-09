@@ -24,7 +24,12 @@ export const TYPES: Type[] = [
   { id: "cartes", slug: "cartes-a-collectionner", nom: "Cartes à collectionner", h1: "Coffrets de cartes à collectionner", cats: RAYONS_CARTES,
     test: (p) => RAYONS_CARTES.includes(p.category) && (CARTES.test(p.name) || p.category === "cartes-magic" && /\bbundle\b/i.test(p.name)) && !PAS_CARTES.test(p.name) && price(p) <= MAX_CARTES },
   { id: "jouets", slug: "lego-et-jouets", nom: "LEGO et jouets", h1: "Coffrets LEGO et jouets", cats: [...JOUETS], test: (p) => JOUETS.has(p.category) && COFFRET.test(p.name) },
-  { id: "soin", slug: "soin-et-beaute", nom: "Soin et beauté", h1: "Coffrets soin et beauté", cats: [...SOIN], test: (p) => SOIN.has(p.category) && COFFRET.test(p.name) },
+  // Parfum : le rayon des coffrets parfum, et les coffrets du rayon parfums.
+  { id: "parfum", slug: "parfum", nom: "Parfum", h1: "Coffrets parfum", cats: ["coffrets-parfum", "parfums"],
+    test: (p) => p.category === "coffrets-parfum" || p.category === "parfums" && COFFRET.test(p.name) },
+  { id: "soin", slug: "soin-et-beaute", nom: "Soin et beauté", h1: "Coffrets soin et beauté", cats: ["coffrets-beaute", ...SOIN],
+    test: (p) => p.category === "coffrets-beaute" || SOIN.has(p.category) && COFFRET.test(p.name) },
+  { id: "gourmands", slug: "gourmands", nom: "Gourmands", h1: "Coffrets gourmands : chocolat et thé", cats: ["coffrets-gourmands"], test: (p) => p.category === "coffrets-gourmands" },
   // Appareil photo instantané avec ses films : le nom doit le dire.
   { id: "photo", slug: "photo-instantanee", nom: "Photo instantanée", h1: "Coffrets photo instantanée", cats: [...PHOTO],
     test: (p) => PHOTO.has(p.category) && (COFFRET.test(p.name) || /everything box|\bbox\b|(?:pack|bundel|bundle).*(?:film|photo|feuille|foto)|\+\s*\d+\s*(?:film|feuille)|\+ pack de films/i.test(p.name)) },
@@ -38,7 +43,7 @@ export const TYPES: Type[] = [
 export const typeDe = (p: Item) => FAUX.test(p.name) ? undefined : TYPES.find((t) => t.test(p));
 // Public : seulement ce que dit le rayon (jouets et LEGO) ou le nom (« pour homme », « pour femme ») d'un soin.
 export const publicDe = (p: Item): "enfants" | "homme" | "femme" | undefined => JOUETS.has(p.category) ? "enfants"
-  : SOIN.has(p.category) ? (/\b(?:pour (?:homme|lui)|men|heren|mannen)\b/i.test(p.name) ? "homme" : /\b(?:pour (?:femme|elle)|women|dames|vrouwen)\b/i.test(p.name) ? "femme" : undefined) : undefined;
+  : SOIN.has(p.category) || p.category === "coffrets-parfum" || p.category === "coffrets-beaute" ? (/\b(?:pour (?:homme|lui)|men|heren|mannen)\b/i.test(p.name) ? "homme" : /\b(?:pour (?:femme|elle)|women|dames|vrouwen)\b/i.test(p.name) ? "femme" : undefined) : undefined;
 // Tranches de budget : bornes incluses en haut (« moins de 20 € » : jusqu'à 20 €).
 export type Budget = { slug: string; a: number; b: number; short: string; h1: string };
 export const BUDGETS: Budget[] = [

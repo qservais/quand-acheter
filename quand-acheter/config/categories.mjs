@@ -269,6 +269,13 @@ export const CATEGORIES = [
   // Rayons à forte commission, alimentés par bol seulement (config/bol-rayons/mode, loisirs, bebe-cuisine).
   { slug: "parfums", one: "un parfum", name: "Parfums", match: /(?!)/, liste: true,
     minPrice: 20, bestMonths: [1, 7, 11], why: "Les grands parfums sont le plus remisés au Black Friday, fin novembre, et pendant les soldes (dès le 3 janvier et le 1er juillet en Belgique). Avant Noël, la Saint-Valentin et la fête des mères, la demande soutient les prix." },
+  // Coffrets cadeaux alimentés par bol (catégories « giftsets ») : décision du 9 décembre 2026.
+  { slug: "coffrets-parfum", one: "un coffret parfum", name: "Coffrets parfum", match: /(?!)/, liste: true,
+    minPrice: 20, bestMonths: [1, 11], why: "Les coffrets parfum (un parfum avec son gel douche, son lait pour le corps ou un format voyage) arrivent en rayon dès octobre pour Noël. Les remises tombent surtout au Black Friday, fin novembre, puis aux soldes (dès le 3 janvier en Belgique), quand les coffrets de Noël restants sont écoulés." },
+  { slug: "coffrets-beaute", one: "un coffret beauté", name: "Coffrets soin et maquillage", match: /(?!)/, liste: true,
+    minPrice: 10, bestMonths: [1, 11], why: "Coffrets de soins du visage, de maquillage et de soins capillaires : la plupart sont des éditions de fin d’année, mises en rayon dès octobre. Les prix baissent surtout au Black Friday et aux soldes (dès le 3 janvier en Belgique), quand ces éditions sont écoulées." },
+  { slug: "coffrets-gourmands", one: "un coffret gourmand", name: "Coffrets gourmands (chocolat, thé)", match: /(?!)/, liste: true,
+    minPrice: 10, bestMonths: [1], why: "Chocolats, pralines et thés en coffret : la demande culmine avant Noël, la Saint-Valentin et Pâques. Les coffrets de fin d’année restants sont souvent remisés en janvier ; regardez alors la date de consommation." },
   { slug: "montres", one: "une montre", name: "Montres", match: /(?!)/, liste: true,
     minPrice: 20, bestMonths: [1, 7, 11], why: "Les montres de marque sont surtout remisées au Black Friday, fin novembre, et pendant les soldes (dès le 3 janvier et le 1er juillet en Belgique). En décembre, la demande des cadeaux de fin d'année tire les prix vers le haut." },
   { slug: "valises", one: "une valise", name: "Valises", match: /(?!)/, liste: true,

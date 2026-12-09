@@ -155,6 +155,9 @@ export const ICONS = {
   "coffrets-de-jeu": [["M5 13h22v14H5zM5 13l3-5h16l3 5"], [["M16 17a2 2 0 1 0 .01 0M13.500 25v-3h5v3", "pop"]]],
   // Mode, loisirs, bébé
   parfums: [["M9 13h14v15H9zM13 9h6v4h-6z"], [[dot(24, 6), "blink"], [dot(27, 9), "blink"], [dot(27, 4), "blink"]]],
+  "coffrets-parfum": [["M5 15h22v13H5zM16 15v13"], [["M13 4h6v3h-6zM12 7h8v6h-8z", "up"]]],
+  "coffrets-beaute": [["M5 15h22v13H5zM16 15v13"], [["M11 13V6l3-2v9M18 13V8h4v5", "up"]]],
+  "coffrets-gourmands": [["M5 15h22v13H5zM16 15v13"], [["M9 9h4v4H9zM14 9h4v4h-4zM19 9h4v4h-4z", "pop"]]],
   montres: [[drum(7, 16), "M12 4h8l1 6M11 10l1-6M12 28h8l1-6M11 22l1 6"], [["M16 12v4l2.500 2", "spin", "16px 16px"]]],
   valises: [["M6 10h20v16H6zM12 10V6h8v4M9 26v2M23 26v2"], [["M12 14v8M20 14v8", "draw"]]],
   "jeux-video": [["M9 11h14a5 5 0 0 1 5 5v3a4 4 0 0 1-7 2.600L19 19h-6l-2 2.600A4 4 0 0 1 4 19v-3a5 5 0 0 1 5-5z"], [["M10 13.500v4M8 15.500h4", "pop"], [dot(21, 14.5), "blink"], [dot(23.5, 17), "blink"]]],

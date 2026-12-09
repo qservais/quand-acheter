@@ -155,6 +155,13 @@ body:has(.fb) .rail{margin-bottom:0}
 .inst>div:not(.inst-b){flex:1 1 280px}.inst b{font-weight:600}.inst p{margin:2px 0 0;color:var(--muted);font-size:14px}.inst p b{font-weight:500;color:var(--ink)}
 .inst-b{display:flex;align-items:center;gap:6px 16px}.inst .btn{min-height:44px;border:0;font:inherit;font-weight:500;cursor:pointer}.inst-x{min-height:44px;padding:0 4px;border:0;background:none;font:inherit;font-size:14px;color:var(--muted);text-decoration:underline;text-underline-offset:3px;cursor:pointer}.inst-x:hover{color:var(--ink)}
 .pv-d+.pv{padding-top:48px}
+/* Extension Chrome : invitation en ligne (ExtensionEncart), ordinateur seulement. */
+.ext-e{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:start;gap:14px;margin-top:20px;padding:18px 12px 18px 22px;border:1px solid var(--line);border-radius:var(--r);background:var(--paper)}.ext-e>svg{width:26px;height:26px;margin-top:1px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
+.ext-e b{font-weight:600}.ext-e p{margin:2px 0 6px;max-width:60ch;color:var(--muted);font-size:14px}.ext-e a{display:inline-flex;align-items:center;min-height:32px;font-size:14px;font-weight:500;text-underline-offset:3px}
+.ext-e-x{display:grid;place-items:center;width:44px;height:44px;margin:-10px 0 0;padding:0;border:0;border-radius:50%;background:none;color:var(--muted);cursor:pointer;transition:background-color .2s,color .2s}.ext-e-x svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}.ext-e-x:hover{background:var(--sand);color:var(--ink)}
+@media (prefers-reduced-motion:no-preference){.ext-e{animation:ext-e .35s var(--ease)}@keyframes ext-e{from{opacity:0;translate:0 6px}}}
+@media (max-width:1023px),(pointer:coarse){.ext-e{display:none}}
+@media print{.ext-e{display:none}}
 .app-n{display:flex;flex-wrap:wrap;align-items:center;gap:0 12px}.app-n small{flex-basis:100%;color:var(--muted);font-size:13px}.app-n p{margin:0;color:var(--muted);font-size:14px}.app-n .fol-l:disabled{opacity:.5;cursor:default}
 .fol .app-n{flex-basis:100%}.mi-al .app-n{margin-top:16px}
 

@@ -662,7 +662,7 @@ function macro(x) {
 }
 
 // Retour des visiteurs : alertes e-mail, notifications, et entrées sur le site par provenance (7 jours, 30 jours, depuis le début).
-const PROV = { alerte: "Alerte e-mail", push: "Notification", lettre: "Lettre du jeudi", brevo: "Rappel par e-mail", application: "Mode application", directe: "Directe" };
+const PROV = { alerte: "Alerte e-mail", push: "Notification", lettre: "Lettre du jeudi", brevo: "Rappel par e-mail", extension: "Extension Chrome", application: "Mode application", directe: "Directe" };
 const EVTS = [["alerte-demande", "Demandes d'alerte e-mail", "confirmées chez Brevo"], ["alerte-arret", "Désinscriptions des alertes"], ["push-abonnement", "Abonnements aux notifications"],
   ["push-arret", "Arrêts des notifications"], ["push-envoi", "Notifications envoyées"], ["push-mort", "Abonnements morts", "supprimés"]];
 function retour(r) {
@@ -686,7 +686,7 @@ function retour(r) {
 const MODELES = { "/": "Accueil", "/produit/*": "Fiche produit", "/meilleur-moment-pour-acheter/*": "Rayon", "/meilleur-moment-pour-acheter/": "Liste des rayons",
   "/guides/*": "Guide", "/guides/": "Liste des guides", "/quand-acheter/*": "Quand acheter : produit", "/quand-acheter/": "Quand acheter", "/comparer/*": "Comparatif",
   "/comparer/": "Comparer", "/marque/*": "Marque", "/selection/*": "Sélection", "/meilleur/*": "Par budget", "/meilleur/": "Par budget : liste", "/produits/": "Catalogue et recherche",
-  "/baisses/": "Baisses du jour", "/moins-cher/": "Moins cher ailleurs", "/idees-cadeaux/": "Idées cadeaux", "/idees-cadeaux/*": "Idées cadeaux : thème", "/newsletter/": "Lettre du jeudi",
+  "/baisses/": "Baisses du jour", "/moins-cher/": "Moins cher ailleurs", "/idees-cadeaux/": "Idées cadeaux", "/idees-cadeaux/*": "Idées cadeaux : thème", "/newsletter/": "Lettre du jeudi", "/extension/": "Extension Chrome",
   "/mes-produits/": "Mes produits", "/ajouter/": "Faire suivre un produit", "/calendrier/": "Calendrier", "/soldes/": "Soldes", "/barometre/": "Baromètre", autre: "Autres pages" };
 const REPERES = { "z:liste": "liste des offres", "z:barre": "barre d'achat", "z:autres": "« Comparer aussi »" };
 const APPAREILS = { o: ["Ordinateur", 1280, 900], a: ["Tablette", 820, 1100], t: ["Téléphone", 390, 800] };

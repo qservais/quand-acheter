@@ -27,6 +27,7 @@ import PriceChart from "@/components/PriceChart";
 import Icon from "@/components/Icon";
 import Follow from "@/components/Follow";
 import Offres from "@/components/Offres";
+import ExtensionEncart from "@/components/ExtensionEncart";
 import LogoMarchand from "@/components/LogoMarchand";
 import { elsewhere, ldJson, set } from "@/lib/market";
 import { promo } from "@/lib/soldes";
@@ -126,6 +127,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
           <Follow slug={p.slug} price={cheap.stock ? cheap.price : v.current} />
           {v.tone !== "good" && (fam || navCategories.some((x) => x.slug === c.slug)) && <Remind id={fam ? fam.slug : `rayon-${c.slug}`} months={fam ? fam.months : c.bestMonths} />}
           <ul className="pp-else" aria-label="Comparer aussi">{autres.filter((o) => o.name !== "Bol").map((o) => <li key={o.name}><a href={o.url} rel={`${o.aff ? "sponsored " : ""}nofollow noopener`} target="_blank" data-m={o.name} data-z="autres"><LogoMarchand nom={o.name} /><span>Chercher chez <b>{o.name}</b></span><span className="go" aria-hidden="true">↗</span></a></li>)}</ul>
+          <ExtensionEncart />
           {near.some(inStock) && <nav className="pp-near" aria-label="Dans le même budget, en stock"><p>Dans le même budget</p><div className="chips">{near.filter(inStock).slice(0, 3).map((x) => <a key={x.id} href={`/produit/${x.slug}/`}>{brief(x.name, 34)}<small>{eur(offers(x)[0].price)}</small></a>)}</div></nav>}
         </section>
         <BonASavoir page="fiche" rayon={p.category} />

@@ -1,0 +1,74 @@
+{
+ "nom": {
+  "message": "WanneerKopen: ergens anders goedkoper?"
+ },
+ "description": {
+  "message": "Op de productpagina bij Coolblue, bol, Vanden Borre en andere Belgische winkels zie je of het ergens anders goedkoper is."
+ },
+ "titre": {
+  "message": "WanneerKopen: deze prijs vergelijken"
+ },
+ "langue": {
+  "message": "nl"
+ },
+ "carteNom": {
+  "message": "WanneerKopen: ergens anders goedkoper"
+ },
+ "carteEntete": {
+  "message": "WanneerKopen · gemeten prijzen"
+ },
+ "fermer": {
+  "message": "Sluiten"
+ },
+ "moinsCherChez": {
+  "message": "Goedkoper bij $1: $2"
+ },
+ "ici": {
+  "message": "Hier: $1"
+ },
+ "voirComparatif": {
+  "message": "Bekijk de vergelijking"
+ },
+ "plusSurCeSite": {
+  "message": "Niet meer tonen op deze site"
+ },
+ "releveAujourdhui": {
+  "message": "prijs vandaag gemeten"
+ },
+ "releveHier": {
+  "message": "prijs gisteren gemeten"
+ },
+ "releveLe": {
+  "message": "prijs gemeten op $1"
+ },
+ "popupMeilleur": {
+  "message": "Je zit aan de laagste gemeten prijs."
+ },
+ "popupMeilleurDetail": {
+  "message": "Hier: $1. Geen andere winkel uit onze metingen is minstens 1 % en 1 € goedkoper, op voorraad."
+ },
+ "popupSansPrix": {
+  "message": "Dit product staat in onze metingen, maar de prijs op deze pagina kon niet gelezen worden."
+ },
+ "popupInconnu": {
+  "message": "Dit product staat nog niet in onze metingen."
+ },
+ "popupAucune": {
+  "message": "Open de pagina van een product in een van deze winkels:"
+ },
+ "popupExplication": {
+  "message": "De extensie vergelijkt de prijs met onze metingen van vandaag en waarschuwt je alleen als het ergens anders goedkoper is."
+ },
+ "afficherCarte": {
+  "message": "De kaart tonen op deze site"
+ },
+ "viePrivee": {
+  "message": "De vergelijking gebeurt in je browser: het adres van de pagina’s wordt naar niemand verstuurd."
+ },
+ "lienViePrivee": {
+  "message": "Privacy"
+ },
+ "urlViePrivee": {
+  "message": "https://wanneerkopen.com/privacy/#extension"
+ }
+}

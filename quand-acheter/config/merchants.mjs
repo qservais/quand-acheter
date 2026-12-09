@@ -10,7 +10,8 @@ export const daisycon = (programme) => {
   const p = DAISYCON.find((x) => x.id === programme && x.liensProfonds && /^https:\/\//.test(x.lien ?? ""));
   const base = p?.lien.replace(/#SUBID#/g, "");
   if (!base || /#[A-Z_]+#/.test(base)) return (u) => u;
-  return (url) => `${base}${base.includes("?") ? "&" : "?"}dl=${encodeURIComponent(url)}`;
+  // dl = chemin de la page sur le site du magasin (Daisycon refuse l'adresse complète : page 404).
+  return (url) => { let dl = url; try { const u = new URL(url); dl = u.pathname.replace(/^\//, "") + u.search; } catch {} return `${base}${base.includes("?") ? "&" : "?"}dl=${encodeURIComponent(dl)}`; };
 };
 
 export const MERCHANTS = [
@@ -52,6 +53,11 @@ export const MERCHANTS = [
   // sauf dans les rayons de cartes à collectionner (creerDans) : boosters, coffrets et decks scellés en français, que bol vend peu.
   { id: "dreamland", name: "DreamLand", country: "BE", origin: "https://www.dreamland.be", listOnly: true, sansCreation: true, creerDans: /^cartes-(?!memoire)/, awin: "16159", productUrl: /dreamland\.be\/fr\/produits\//,
     affiliate: (url) => `https://www.awin1.com/cread.php?awinmid=16159&awinaffid=${process.env.AWIN_AFFID || "3171293"}&ued=${encodeURIComponent(url)}` },
+  // Lotana (jeux de société et puzzles, Daisycon 17333, accepté le 9 décembre 2026) : seulement par son flux Daisycon (scripts/awin-flux.mjs, « d17333 »).
+  // Ses prix s'ajoutent, par code-barres, aux fiches existantes ; aucune fiche créée (flux en néerlandais seulement).
+  { id: "lotana", name: "Lotana", country: "BE", origin: "https://www.lotana.be", listOnly: true, sansCreation: true, awin: "d17333", productUrl: /lotana\.be\/(fr|nl)\//,
+    // Lien de suivi Daisycon (identifiants publics du lien du flux) ; dl = chemin sur lotana.be, pas l'adresse complète (sinon page 404).
+    affiliate: (url) => { try { const u = new URL(url); return /(^|\.)lotana\.be$/.test(u.hostname) ? `https://jdt8.net/c/?si=17333&li=1760419&wi=458049&ws=&dl=${encodeURIComponent(u.pathname.replace(/^\//, "") + u.search)}` : url; } catch { return url; } } },
   { id: "steam", name: "Steam", country: "BE", origin: "https://store.steampowered.com", listOnly: true, productUrl: /store\.steampowered\.com\/app\//, affiliate: (u) => u },
   // MediaMarkt renvoie 403 aux robots : désactivé (à remplacer par son flux Awin une fois inscrit).
   {

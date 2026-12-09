@@ -18,6 +18,7 @@ const ANNONCEURS = [
   { re: /zooplus/i, nom: "Zooplus", reseau: "Awin", awin: /zooplus be/i },
   { re: /maxi ?zoo/i, nom: "Maxi Zoo", reseau: "Awin", awin: /maxi ?zoo/i },
   { re: /electro ?d[ée]p[oô]t/i, nom: "Electro Dépôt", reseau: "Awin", awin: /electro ?d[ée]p[oô]t/i },
+  { re: /lotana/i, nom: "Lotana", reseau: "Daisycon", statut: "accepte" },
   { re: /alternate/i, nom: "Alternate", reseau: "Daisycon", statut: "attente" },
   { re: /kr[eë]fel/i, nom: "Krëfel", reseau: "Sovrn Commerce", statut: "attente" },
   { re: /mediamarkt/i, nom: "MediaMarkt", reseau: "–", statut: "aucun" },

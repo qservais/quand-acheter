@@ -22,7 +22,8 @@ export default function Mine() {
   }, []);
   if (!l) return <p className="lead">La liste a besoin de JavaScript.</p>;
   if (!l.length) return <><p className="lead">Aucun produit suivi.</p><p className="all"><a className="btn" href="/produits/">Choisir un produit</a></p>{ok && <div className="ask-m good"><b>{MSG_CONFIRME.t}</b><p>{MSG_CONFIRME.p}</p></div>}</>;
-  if (!db) return <p className="lead" role="status">Lecture des prix</p>;
+  // Prix pas encore lus : des lignes grisées à la place de la liste, à la même hauteur (pas de saut à l'arrivée) ; le texte reste annoncé.
+  if (!db) return <><p className="sr" role="status">Lecture des prix</p><ul className="mine mine-sk" role="list" aria-hidden="true">{l.slice(0, 8).map((x) => <li key={x.s}><span className="mi-sk"><i className="sk sk-img" /><i className="sk sk-t" /><i className="sk sk-p" /></span></li>)}</ul></>;
   const rang = (x: Suivi) => nv.has(x.s) ? 0 : vraie(px.get(x.s)) ? 1 : 2, liste = l.map((x, i) => ({ x, i })).sort((a, b) => rang(a.x) - rang(b.x) || a.i - b.i).map(({ x }) => x);
   // Alerte e-mail : les 20 derniers produits suivis, chacun avec son prix de référence (le plus bas entre suivi, dernier vu et prix du jour).
   const alerte = l.slice(0, 20).map((x) => { const e = px.get(x.s); return { s: x.s, p: e && e[1] === 1 ? Math.min(reference(x), e[0]) : reference(x) }; });

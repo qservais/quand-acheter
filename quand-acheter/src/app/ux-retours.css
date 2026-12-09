@@ -29,3 +29,6 @@
 .sv[data-pouls],.sv [data-pouls]{animation:rt-pastille .32s cubic-bezier(.22,1,.36,1)}
 @keyframes rt-pastille{from{box-shadow:0 0 0 0 var(--rt-c,var(--ink))}35%{scale:1.15}to{box-shadow:0 0 0 6px transparent}}
 }
+/* « Mes produits » pendant la lecture des prix : squelettes à la hauteur des vraies lignes (Mine.tsx). */
+.mi-sk{display:flex;align-items:center;gap:20px;flex:1;min-height:104px;padding:12px 8px 12px 14px}.mi-sk .sk-img{width:80px;height:80px;border-radius:14px}.mi-sk .sk-t{flex:1;max-width:46%}.mine-sk li:nth-child(2n) .sk-t{max-width:58%}.mine-sk .sk{background:linear-gradient(90deg,var(--fog) 30%,var(--paper) 50%,var(--fog) 70%);background-size:300% 100%}
+@media (max-width:760px){.mi-sk{gap:14px;min-height:124px}.mi-sk .sk-img{width:64px;height:64px}}

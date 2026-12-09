@@ -1,7 +1,8 @@
 import Icon from "@/components/Icon";
 import Name from "@/components/Name";
 import { best } from "@/lib/offers";
-import { eur, inStock, live, meta, navCategories, withVerdict } from "@/lib/data";
+import { eur, inStock, live, meta, MONTHS, navCategories, withVerdict } from "@/lib/data";
+import { magasins } from "@/lib/magasins";
 import { attente, joursJusqua, nextSales, sales } from "@/lib/events";
 import { date as dateBrute, ldJson } from "@/lib/market";
 // « 1er janvier », pas « 1 janvier ».
@@ -19,6 +20,15 @@ export default function Page() { const run = meta().lastRun?.slice(0, 10) ?? "";
   const autre = [...sales(Number(year)), ...sales(Number(year) + 1)].find((x) => x.from > s.from)!, autreAn = autre.from.slice(0, 4);
   const etat = open ? (reste <= 1 ? "Dernier jour aujourd’hui." : `En cours : encore ${reste} jours, jusqu’au ${long(s.to)}.`)
     : avant === 1 ? `Demain, ${long(s.from)}, jusqu’au ${date(s.to)}.` : avant <= 60 ? `Dans ${avant} jours : du ${long(s.from)} au ${long(s.to)}.` : `Du ${long(s.from)} au ${long(s.to)}.`;
+  // Réponse directe à « quand commencent les soldes » (la question la plus tapée), avec la raison quand ils commencent la veille.
+  const veille = /-(01-02|06-30)$/.test(s.from), lendemain = new Date(Date.parse(s.from) + 864e5).toISOString().slice(0, 10);
+  const reponse = `Les ${s.name.toLowerCase()} ${year} en Belgique commencent le ${long(s.from)} et se terminent le ${long(s.to)}.`;
+  const n = open ? reste : avant;
+  // Attendre les soldes ou acheter maintenant : les meilleurs mois de chaque grand rayon (config/categories.mjs).
+  const mois = Number(s.from.slice(5, 7)), ici = new Date().getUTCMonth() + 1, liste = (l: number[]) => l.map((m) => MONTHS[m - 1]).join(", ");
+  const conseils = rayonsSoldes().slice(0, 20).map((c) => ({ c, bon: c.bestMonths.includes(mois), now: c.bestMonths.includes(ici), proche: [...c.bestMonths].sort((x, y) => ((x - ici + 12) % 12) - ((y - ici + 12) % 12))[0] }));
+  // Les magasins où nos relevés voient de vraies baisses aujourd'hui (page de chaque magasin).
+  const chez = magasins().filter((m) => m.ok && m.baisses.length > 0).sort((a, b) => b.baisses.length - a.baisses.length).slice(0, 12);
   const essentiel: [string, string][] = [[`${s.name} ${year}`, `du ${long(s.from)} au ${long(s.to)} inclus.`],
     ["Pré-soldes", `du ${date(at.from)} au ${date(at.to)}, les magasins de vêtements, de chaussures et de maroquinerie ne peuvent pas annoncer de réductions.`],
     ["Prix barré", "le prix « avant » affiché doit être le plus bas pratiqué pendant les 30 jours qui précèdent la réduction."],
@@ -32,8 +42,13 @@ export default function Page() { const run = meta().lastRun?.slice(0, 10) ?? "";
     { q: "Le high-tech est-il soldé ?", a: "Les soldes concernent surtout la mode. En high-tech, les baisses visent plutôt les fins de série : comparez avec le plus bas prix connu." }];
   const rows = navCategories.map((c) => ({ c, l: live().map(withVerdict).filter((p) => p.category === c.slug && inStock(p) && new Set(p.history.map((h) => h.d)).size >= 3).sort((a, b) => b.history.length - a.history.length).slice(0, 5) })).filter((x) => x.l.length >= 2);
   return (<><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson({ "@context": "https://schema.org", "@type": "FAQPage", ...(run ? { dateModified: run } : {}), mainEntity: faq.map((x) => ({ "@type": "Question", name: x.q, acceptedAnswer: { "@type": "Answer", text: x.a } })) }) }} />
-    <h1 className="h-ic"><Icon id="soldes" className="ic-xl" /><span>{s.name} {year} en Belgique</span></h1><p className="lead">{etat}</p>
+    <h1 className="h-ic"><Icon id="soldes" className="ic-xl" /><span>{s.name} {year} en Belgique</span></h1><div className="sd-top"><p className="sd-n"><b>{n}</b><span>{open ? (n === 1 ? "dernier jour des soldes" : "jours de soldes restants") : n === 1 ? "jour avant les soldes" : "jours avant les soldes"}</span></p>
+      <p className="lead">{reponse}{veille && ` C’est un jour plus tôt que d’habitude : le ${date(lendemain)} tombe un dimanche.`}{open && ` ${etat}`}</p></div>
     <div className="g-sum"><h2>L’essentiel</h2><ul>{essentiel.map(([b, t]) => <li key={b}><b>{b}</b>{"\u00a0"}: {t}</li>)}</ul></div>
+    {conseils.length > 0 && <><h2>Attendre les soldes ou acheter maintenant ?</h2><p className="stat">Les meilleurs mois de chaque rayon, d’après les prix relevés chaque jour.</p>
+      <div className="qa-wrap" tabIndex={0} role="group" aria-label="Attendre les soldes ou acheter maintenant"><table className="qa-table sd-c"><thead><tr><th scope="col">Rayon</th><th scope="col">Meilleurs mois</th><th scope="col">Notre conseil</th></tr></thead><tbody>
+        {conseils.map(({ c, bon, now, proche }) => <tr key={c.slug}><th scope="row"><a href={`/soldes/${c.slug}/`}>{c.name}</a></th><td>{liste(c.bestMonths)}</td><td className={bon ? "sd-ok" : now ? "sd-mt" : undefined}>{bon ? "Attendre les soldes" : now ? "Acheter maintenant" : `Attendre ${MONTHS[proche - 1]}`}</td></tr>)}</tbody></table></div></>}
+    {chez.length > 0 && <><h2>Les vraies baisses par magasin</h2><p className="stat">Aujourd’hui, sous le prix habituel du produit.</p><div className="chips">{chez.map((m) => <a key={m.slug} href={m.path}>{m.name} · {m.baisses.length}</a>)}</div></>}
     <h2>{open ? "Le bon prix à viser" : "Les prix avant les soldes"}</h2><p className="stat">Prix du <time dateTime={run}>{date(run)}</time>.</p>
     <div className="qa-wrap" tabIndex={0} role="group" aria-label="Prix avant les soldes"><table className="qa-table"><thead><tr><th scope="col">Produit</th><th scope="col">Aujourd’hui</th><th scope="col">Plus bas connu</th></tr></thead><tbody>{rows.flatMap(({ l }) => l.map((p) => { const lo = p.history.reduce((a, b) => (b.p < a.p ? b : a)), o = best(p); return <tr key={p.id}><th scope="row"><a href={`/produit/${p.slug}/`}><Name name={p.name} /></a></th><td><b>{eur(o.price)}</b>{!o.own && <small>{o.name}</small>}</td><td>{eur(lo.p)}<small>{date(lo.d)}</small></td></tr>; }))}</tbody></table></div>
     {rayonsSoldes().length > 0 && <><h2>Les vraies remises par rayon</h2><div className="chips">{rayonsSoldes().map((c) => <a key={c.slug} href={`/soldes/${c.slug}/`}>{c.name}</a>)}</div></>}

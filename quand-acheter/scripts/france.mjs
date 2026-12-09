@@ -16,6 +16,8 @@ if (process.argv[2] === "apres") {
   fs.rmSync(path.join(out, "fr", "_next"), { recursive: true, force: true });
   fs.renameSync(path.join(out, "_next"), path.join(out, "fr", "_next"));
   console.log("[france] out/_next rangé sous out/fr/_next");
+  // Fichier témoin : le job « neuf » de publier.yml le lit sur quandacheter.com/fr/ pour savoir si la variante est en ligne (FRANCE_EN_LIGNE, src/lib/france.ts).
+  fs.writeFileSync(path.join(out, "fr", "france-en-ligne.txt"), "quand-acheter-france\n");
   process.exit(0);
 }
 

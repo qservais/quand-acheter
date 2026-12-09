@@ -25,7 +25,7 @@ const tcgOk = (slug: string) => { const x = pageTcg(slug); if (!x) return false;
 export const autre = (chemin: string): string | null => OUVERT ? autrePage(chemin, !nl(), { rayonOk, fiche, soldesOk, tcgOk }) : null;
 // Section France (quandacheter.com/fr/) : fr-FR à côté de fr-BE, dans les deux sens. Le site néerlandais n'en parle pas.
 export function langues(chemin: string): Record<string, string> | undefined {
-  if (!nl() && chemin.startsWith("/fr/")) { const be = versBe(chemin); const a = be ? autre(be) : null; return be ? { "fr-FR": SITE_FR + chemin, "fr-BE": SITE_FR + be, ...(a ? { "nl-BE": SITE_NL + a } : {}) } : undefined; }
+  if (!nl() && chemin.startsWith("/fr/")) { const be = versBe(chemin); return be ? { "fr-FR": SITE_FR + chemin, "fr-BE": SITE_FR + be } : undefined; } // pas de nl-BE : le site néerlandais ne renvoie pas vers /fr/
   const a = autre(chemin), f = nl() ? null : versFr(chemin); if (!a && !f) return undefined;
   if (nl()) return { "nl-BE": SITE_NL + chemin, "fr-BE": SITE_FR + a };
   return { "fr-BE": SITE_FR + chemin, ...(a ? { "nl-BE": SITE_NL + a } : {}), ...(f ? { "fr-FR": SITE_FR + f } : {}) };

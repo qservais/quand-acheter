@@ -62,15 +62,33 @@ Adresses de recherche de Decathlon, Cultura, Ubaldi, Leroy Merlin et Conforama :
 
 ### Ce que montre chaque fiche
 
-- **Fiche France** `/fr/produit/<slug>/` : d'abord les offres chiffrées des magasins suivis qui livrent la France (aujourd'hui Gomibo, Lotana, Steam), classées par prix ; puis les boutiques françaises du rayon (`PAR_UNIVERS`), en liens de recherche (code-barres, sinon nom), affiliés quand le programme est actif. L'historique des prix et l'avis viennent de nos relevés et sont marqués « relevés en Belgique ». Sans offre livrable : le prix belge comme repère dans la barre d'achat, et le bouton mène à la première boutique française. Pas de données structurées `Product` sans offre livrable.
+- **Fiche France** `/fr/produit/<slug>/` : d'abord les offres chiffrées des magasins suivis qui livrent la France (aujourd'hui Gomibo, Lotana, Steam), classées par prix ; puis les boutiques françaises du rayon (`PAR_UNIVERS`), en liens de recherche (code-barres, sinon nom), affiliés quand le programme est actif. L'historique des prix et l'avis viennent de nos relevés et sont marqués « relevés en Belgique ». Sans offre livrable : aucun prix de magasin belge (ni Bol, ni Vanden Borre, ni Coolblue…) dans la barre d'achat, « Autres versions », « Modèle précédent » ou « Dans le même budget » (« Voir les boutiques » à la place), et le bouton mène à la première boutique française. Pas de données structurées `Product` sans offre livrable.
+- **Cartes produit** (listes, rayons, recherche par filtre) dans la variante : prix de la meilleure offre livrable en France ; sans elle, « Voir les boutiques » et pas de prix (`ProductCard`, correctifs de `france/patchs.mjs`).
+- **Lien Gomibo** : les prix Gomibo sont relevés sur gomibo.be (plan du site `Sitemap_be.xml`, pages `/fr/`, `config/sellers.mjs`). Le lien reste donc gomibo.be, qui livre la France : le prix affiché est celui de la page ouverte.
 - **Fiche belge** : inchangée, sauf le `hreflang` fr-FR et, dans « Comparer aussi », les boutiques françaises qui livrent la Belgique (Amazon.fr, Cdiscount, LDLC pour le high-tech, Cultura pour les jeux et liseuses). Le site néerlandais n'en montre pas (`AVEC_BOUTIQUES_FR`, `nl/patchs.mjs`).
 
 ## Référencement
 
-- Fiche France indexable seulement si la fiche belge l'est (`listed`) **et** qu'il y a au moins une offre chiffrée livrable en France ou une boutique française affiliée active (Amazon.fr aujourd'hui). Sinon `noindex, follow` (`indexableFr`, `src/lib/fiche-pays.ts`).
+- Fiche France indexable seulement si la fiche belge l'est (`listed`) **et** qu'il y a au moins une offre chiffrée livrable en France, en stock ou en magasin (`indexableFr`, `src/lib/fiche-pays.ts`). Une boutique française affiliée (lien de recherche sans prix) ne suffit pas. Les autres fiches : `noindex, follow`, hors `/fr/sitemap.xml`, et la fiche belge n'annonce pas de `hreflang` fr-FR vers elles.
 - Les jumelles des pages sur les magasins ou les prix belges restent `noindex, follow` : magasins, Black Friday par magasin, mazout, baromètre, moins cher ailleurs, baisses, soldes par rayon, lettre, mes produits (`BELGES`, `src/lib/france.ts`).
-- `hreflang` : une page belge annonce sa jumelle `fr-FR` si elle est ouverte aux moteurs ; une page France annonce `fr-FR`, `fr-BE` et `nl-BE` si la page néerlandaise existe. Chacune a sa canonique.
+- `hreflang` : une page belge annonce sa jumelle `fr-FR` si elle est ouverte aux moteurs ; une page France annonce `fr-FR` et `fr-BE` (pas `nl-BE` : le site néerlandais ne renvoie pas vers `/fr/`, le lien ne serait pas réciproque). Chacune a sa canonique.
 - `/fr/sitemap.xml` : le plan du site belge sous `/fr`, réduit aux pages France ouvertes aux moteurs, plus les pages propres à la France.
+
+## Mise en ligne : `FRANCE_EN_LIGNE`
+
+Le site belge ne doit jamais renvoyer (`hreflang` fr-FR, bandeau « Vous êtes en France ? » de `public/france.js`) vers une page `/fr/` qui n'existe pas. Or les deux sites se construisent en parallèle et la route `quandacheter.com/fr/*` n'existe qu'une fois le Worker France déployé.
+
+- `france.mjs apres` écrit le fichier témoin `out/fr/france-en-ligne.txt` (contenu `quand-acheter-france`), servi par le Worker France.
+- Le job `neuf` de `publier.yml` le lit sur `https://quandacheter.com/fr/france-en-ligne.txt` et passe `FRANCE_EN_LIGNE=1` à la construction belge (job `fr`) seulement s'il répond 200 avec ce contenu. La valeur est gardée dans `publication.json` (`france`) : un changement d'état suffit à relancer la publication programmée, même sans commit.
+- Sans `FRANCE_EN_LIGNE=1`, `versFr` (`src/lib/france.ts`) garde l'ancien comportement : seulement les pages `/fr/` que le build belge construit lui-même (`src/app/fr` : accueil, soldes, calendrier, Black Friday, rayons du menu). Avec, toutes les jumelles (fiches indexables, rayons, pages générales). La variante force `true` (`france/patchs.mjs`).
+- Déroulé : 1er passage, la France se déploie, le site belge reste comme avant ; passage suivant, le témoin répond et le site belge annonce les jumelles. Si la France tombe, le témoin ne répond plus et le passage suivant retire ces liens.
+- Le secours Cloudflare Pages (jusqu'au 14 décembre 2026) reprend l'archive du job `fr`, donc le même réglage.
+
+## Retour arrière
+
+- Supprimer la route `quandacheter.com/fr/*` du Worker `quand-acheter-france` (tableau de bord Cloudflare ou `wrangler delete --env france`) suffit : `/fr/` est de nouveau servi par le Worker belge, avec l'ancienne section construite depuis `src/app/fr` (gardée côté belge pour ça ; ses pages ne montrent que la section d'avant tant que `PAYS` vaut `"BE"`).
+- Le fichier témoin disparaît avec la route : au passage suivant de `publier.yml`, `FRANCE_EN_LIGNE` retombe à 0 et le site belge ne renvoie plus que vers ces pages-là.
+- Pour arrêter la construction : retirer le job `france` de `publier.yml` (et `france` de `needs` du job `publier`).
 
 ## Textes propres à la Belgique adaptés sur /fr/ (`france/patchs.mjs`)
 

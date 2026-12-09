@@ -5,6 +5,8 @@ const FICHE = "src/app/produit/[slug]/page.tsx";
 export const PATCHS = [
   // Pays des pages : offres des magasins qui livrent la France, boutiques françaises (src/lib/pays.ts, src/lib/fiche-pays.ts).
   ["src/lib/pays.ts", 'export const PAYS: Pays = "BE";', 'export const PAYS: Pays = "FR";'],
+  // France en ligne par définition dans la variante : toutes les jumelles sous /fr/ (src/lib/france.ts, EN_LIGNE).
+  ["src/lib/france.ts", 'const EN_LIGNE = process.env.FRANCE_EN_LIGNE === "1";', "const EN_LIGNE = true;"],
   // Construction sous /fr : fichiers de Next dans /fr/_next (rangés là par « france.mjs apres »).
   ["next.config.ts", 'output: "export",', 'output: "export",\n  assetPrefix: "/fr",'],
   // Soldes françaises (arrêté du 27 mai 2019) au lieu des soldes belges, pour les mots « soldes » et « promo » et le conseil « quand acheter ».
@@ -39,6 +41,13 @@ export const PATCHS = [
   ["src/components/TabBar.tsx", 'h === "/" ? p === "/"', 'h === "/fr/" ? p === "/fr/"'],
   // Noms de rayons à la française partout (pas seulement sur les pages qui chargent fr.css).
   ["src/components/Menu.tsx", "const Nom = ({ t }: { t: string }) => { const f = motFr(t); return f === t ? t : <><span className=\"mot-be\">{t}</span><span className=\"mot-fr\">{f}</span></>; };", "const Nom = ({ t }: { t: string }) => motFr(t);"],
+  // Cartes produit : prix de la meilleure offre livrable en France ; sans elle, pas de prix (jamais Bol, Vanden Borre ou Coolblue).
+  ["src/components/ProductCard.tsx", 'import { best } from "@/lib/offers";', 'import { best } from "@/lib/offers";\nimport { offresPays } from "@/lib/fiche-pays";'],
+  ["src/components/ProductCard.tsx", "const q = quote(p), bo = best(p),", "const q = quote(p), fr = offresPays(p)[0], bo = fr ?? { ...best(p), stock: false, own: true },"],
+  ["src/components/ProductCard.tsx", "const prix = bo.stock ? bo.price : p.v.current,", "const prix = bo.stock ? bo.price : fr ? fr.price : p.v.current,"],
+  ["src/components/ProductCard.tsx", '{k?.prix ?? <b>{g && <small className="des">dès </small>}{eur(prix)}</b>}', '{!fr ? <b><small className="des">Voir les boutiques</small></b> : k?.prix ?? <b>{g && <small className="des">dès </small>}{eur(prix)}</b>}'],
+  ["src/components/ProductCard.tsx", "{k?.sous ?? (!bo.own", "{(fr ? k?.sous : null) ?? (!bo.own"],
+  ["src/components/ProductCard.tsx", "{q.change !== 0 && <span", "{fr && q.change !== 0 && <span"],
   // Plan du site /fr/sitemap.xml : celui du site belge, sous /fr, réduit aux pages France ouvertes aux moteurs, plus les pages propres à la France.
   ["src/app/sitemap.ts", 'import { listed } from "@/lib/offers";', 'import { indexableFr } from "@/lib/fiche-pays";\nimport { ouverteFr } from "@/lib/france";'],
   ["src/app/sitemap.ts", "export default function sitemap(): MetadataRoute.Sitemap {", "export default function sitemap(): MetadataRoute.Sitemap { return tout().filter((x) => ouverteFr(new URL(x.url).pathname)); }\nfunction tout(): MetadataRoute.Sitemap {"],
@@ -66,10 +75,18 @@ export const PATCHS = [
   [FICHE, '<h2 id="prix">Évolution du prix</h2>', '<h2 id="prix">Évolution du prix en Belgique</h2>'],
   [FICHE, '<p className="pp-lead">{p.name} {stale(p)', '<p className="pp-lead">Relevés faits en Belgique : un repère de tendance pour la France. {p.name} {stale(p)'],
   [FICHE, "chez {m.name} au {date(p.lastSeen)}.", "chez {m.name} (Belgique) au {date(p.lastSeen)}."],
-  // Barre d'achat : sans offre livrable, le prix belge comme repère et la première boutique française.
+  // Barre d'achat : sans offre livrable, pas de prix (jamais un prix de magasin belge) et la première boutique française.
   [FICHE, '<div className="buybar">', '{list.length > 0 ? <div className="buybar">'],
   [FICHE, "<Share title={p.name} /></div>",
-    '<Share title={p.name} /></div> : <div className="buybar"><div><b>{eur(v.current)}</b><small>Relevé en Belgique</small></div>{autres[0] && <a className="pp-buy" href={autres[0].url} rel={`${autres[0].aff ? "sponsored " : ""}nofollow noopener`} target="_blank" data-m={autres[0].name} data-z="barre">Chercher chez {autres[0].name} <span aria-hidden="true">↗</span></a>}<Share title={p.name} /></div>}'],
+    '<Share title={p.name} /></div> : <div className="buybar"><div><b>Pas de prix en France</b><small>Boutiques françaises</small></div>{autres[0] && <a className="pp-buy" href={autres[0].url} rel={`${autres[0].aff ? "sponsored " : ""}nofollow noopener`} target="_blank" data-m={autres[0].name} data-z="barre">Chercher chez {autres[0].name} <span aria-hidden="true">↗</span></a>}<Share title={p.name} /></div>}'],
+  // Autres versions, modèle précédent, même budget, produit suivi : prix des seules offres livrables en France ; sinon pas de prix.
+  [FICHE, "<small>{eur(offers(x)[0].price)}</small>", "{offresPays(x)[0]?.stock && <small>{eur(offresPays(x)[0].price)}</small>}"],
+  [FICHE, '{vers.map((x) => { const o = offers(x)[0]; return', '{vers.map((x) => { const o = offresPays(x)[0]; return'],
+  [FICHE, '<b>{o.stock ? eur(o.price) : "Indisponible"}</b>', '<b>{!o ? "Voir les boutiques" : o.stock ? eur(o.price) : "Indisponible"}</b>'],
+  [FICHE, "const s0 = split(x.name, x.brand), bo = offers(x)[0];", "const s0 = split(x.name, x.brand), bo = offresPays(x)[0];"],
+  [FICHE, '<strong>{bo.stock ? eur(bo.price) : "Indisponible"}</strong>', '<strong>{!bo ? "Voir les boutiques" : bo.stock ? eur(bo.price) : "Indisponible"}</strong>'],
+  [FICHE, "const a = offers(p)[0], z = offers(old.p)[0]; if (!a.stock || !z.stock || !old.same) return null;", "const a = offresPays(p)[0], z = offresPays(old.p)[0]; if (!a?.stock || !z?.stock || !old.same) return null;"],
+  [FICHE, "p={(() => { const o = best(p); return o.stock ? o.price : 0; })()}", "p={(() => { const o = offresPays(p)[0]; return o?.stock ? o.price : 0; })()}"],
 ];
 // Fichiers ajoutés ou remplacés dans .france/ : [chemin, contenu].
 export const FICHIERS = [

@@ -24,15 +24,27 @@ export const rayonsFr = () => navCategories;
 const BELGES = [/^\/magasin\//, /^\/black-friday\/[^/]+\/$/, /^\/quand-acheter\/mazout\/$/, /^\/barometre\/$/, /^\/moins-cher\/$/, /^\/baisses\/$/, /^\/newsletter\/$/, /^\/mes-produits\/$/, /^\/soldes\/[^/]+\/$/];
 // Pages propres à la France, sans jumelle belge.
 export const SEULES_FR = new Set(["/fr/french-days/"]);
-// Page belge -> page France jumelle ouverte aux moteurs, ou null. Toutes les pages du site ont leur jumelle sous /fr/ (scripts/france.mjs) ;
-// une fiche ne compte que si elle est indexable en France (offre livrable en France ou boutique française affiliée, lib/fiche-pays).
+// La variante France (scripts/france.mjs, Worker sur quandacheter.com/fr/*) est-elle en ligne ? Le job « neuf » de publier.yml
+// le vérifie avant le build belge (fichier témoin /fr/france-en-ligne.txt, écrit par « france.mjs apres ») et passe FRANCE_EN_LIGNE=1.
+// Sans elle, le site belge ne pointe que vers les pages /fr/ qu'il construit lui-même (src/app/fr) : jamais de lien vers une page absente.
+// La variante force true (france/patchs.mjs).
+const EN_LIGNE = process.env.FRANCE_EN_LIGNE === "1";
+const RAYON = "/meilleur-moment-pour-acheter/";
+const FIXES = new Set(["/", "/soldes/", "/calendrier/", "/black-friday/"]);
+// Page belge -> page France jumelle ouverte aux moteurs, ou null.
+// France en ligne : toutes les pages du site ont leur jumelle sous /fr/ ; une fiche ne compte que si elle est indexable en France
+// (offre chiffrée livrable en France, lib/fiche-pays). Sinon : accueil, soldes, calendrier, Black Friday et rayons du menu, comme avant.
 export function versFr(chemin: string): string | null {
+  if (!EN_LIGNE) {
+    if (FIXES.has(chemin)) return `/fr${chemin}`;
+    if (chemin.startsWith(RAYON)) { const s = chemin.slice(RAYON.length).replace(/\/$/, ""); return rayonsFr().some((c) => c.slug === s) ? `/fr${RAYON}${s}/` : null; }
+    return null;
+  }
   if (!chemin.startsWith("/") || chemin.startsWith("/fr/") || /^\/(api|pilote|partage)\//.test(chemin) || BELGES.some((r) => r.test(chemin))) return null;
   const f = /^\/produit\/([^/]+)\/$/.exec(chemin); if (f) { const p = product(f[1]); return p && indexableFr(p) ? `/fr${chemin}` : null; }
   if (chemin.startsWith(RAYON)) return category(chemin.slice(RAYON.length).replace(/\/$/, "")) ? `/fr${chemin}` : null;
   return `/fr${chemin}`;
 }
-const RAYON = "/meilleur-moment-pour-acheter/";
 // Page France -> page belge, ou null.
 export function versBe(chemin: string): string | null { if (!chemin.startsWith("/fr/")) return null; const be = chemin.slice(3); return versFr(be) === chemin ? be : null; }
 // Page France ouverte aux moteurs : jumelle d'une page belge ouverte, ou page propre à la France.

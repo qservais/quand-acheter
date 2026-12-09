@@ -26,6 +26,7 @@
     // restent servis par le Worker belge (aucune adresse /fr/ n'en dépend). Liaisons D1 et KV reprises comme pour nl (non héritées par les environnements).
     "france": {
       "name": "quand-acheter-france",
+      "workers_dev": false,
       "routes": [{ "pattern": "quandacheter.com/fr/*", "zone_name": "quandacheter.com" }],
       "vars": { "LANGUE": "fr", "PAYS": "FR" },
       "triggers": { "crons": [] },

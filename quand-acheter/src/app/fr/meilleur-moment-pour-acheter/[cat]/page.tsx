@@ -7,11 +7,14 @@ import { ldJson } from "@/lib/market";
 import { blackFriday, cyberMonday, nextBlackFriday } from "@/lib/events";
 import { feteDesMeres, feteDesPeres, frenchDays, prochainsSoldesFr, soldesFr } from "@/lib/france";
 import { SITE_URL } from "../../../../../config/site.mjs";
+import { PAYS } from "@/lib/pays";
 import { rayons, tousRayons, nomFr, imgRayonFr, cap, du, jourFr, Marchands, moisDe, NavFr, NOTE_LIENS, pageFr, universDe } from "../../commun";
 
 export const dynamicParams = false;
-export function generateStaticParams() { return tousRayons().map((c) => ({ cat: c.slug })); }
-const rayon = (slug: string) => tousRayons().find((c) => c.slug === slug);
+// Variante France (scripts/france.mjs) : tous les rayons et leurs produits. Build belge : la section /fr/ d’avant (rayons du menu), servie tant que la France n’est pas en ligne et au retour arrière.
+const liste = () => PAYS === "FR" ? tousRayons() : rayons();
+export function generateStaticParams() { return liste().map((c) => ({ cat: c.slug })); }
+const rayon = (slug: string) => liste().find((c) => c.slug === slug);
 // Produits du rayon : ceux en stock d'abord. Les fiches /fr/produit/ donnent les boutiques qui livrent la France.
 const MAX = 48;
 const annee = () => { const d = new Date(); return d.getMonth() === 11 ? d.getFullYear() + 1 : d.getFullYear(); };
@@ -66,7 +69,7 @@ export default async function Page({ params }: { params: Promise<{ cat: string }
     <section id="quand" className="cat-q"><h2>Les bons moments en {y}</h2>
       <ol className="when" aria-label="Les bons moments">{p.map((w) => <li key={w.mois} className={w.on ? "now" : undefined}><Icon id={/soldes/i.test(w.titre) ? "soldes" : /black/i.test(w.titre) ? "black-friday" : /f[êe]te/i.test(w.titre) ? "cadeaux" : /nouve/i.test(w.titre) ? "nouveautes" : /rentrée/i.test(w.titre) ? "rentree" : "calendrier"} /><small>{w.mois}{w.on && ", ce mois-ci"}</small><b>{w.titre}</b><span>{w.texte}</span></li>)}</ol>
     </section>
-    {ps.length > 0 && <section aria-labelledby="suivis"><h2 id="suivis">{cap(c.name)} suivis</h2><p className="fr-note">Prix relevés chaque jour en Belgique, repère de tendance. Chaque fiche indique les boutiques qui livrent la France.</p><div className="products">{ps.slice(0, MAX).map((x) => <ProductCard key={x.id} p={x} />)}</div>{ps.length > MAX && <p><a href={`/fr/produits/?q=${encodeURIComponent(sans(c.one))}`}>Voir les {ps.length} produits</a></p>}</section>}
+    {PAYS === "FR" && ps.length > 0 && <section aria-labelledby="suivis"><h2 id="suivis">{cap(c.name)} suivis</h2><p className="fr-note">Prix relevés chaque jour en Belgique, repère de tendance. Chaque fiche indique les boutiques qui livrent la France.</p><div className="products">{ps.slice(0, MAX).map((x) => <ProductCard key={x.id} p={x} />)}</div>{ps.length > MAX && <p><a href={`/fr/produits/?q=${encodeURIComponent(sans(c.one))}`}>Voir les {ps.length} produits</a></p>}</section>}
     <h2>Comparer les prix en France</h2>
     <Marchands requete={sans(c.one)} univers={universDe(c.slug)} zone="fr-rayon" />
     <p className="fr-note">{NOTE_LIENS}</p>

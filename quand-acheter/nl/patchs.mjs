@@ -50,6 +50,8 @@ export const PATCHS = [
   // Aperçus de partage : pas de cartes de la section France (src/app/fr/ n'est pas copié).
   ["src/lib/share.ts", "import { cartesFr } from \"../app/fr/partage\";", "const cartesFr = (): [string, () => Card][] => [];"],
   ["src/components/Menu.tsx", "import { motFr } from \"@/app/fr/partage\";", "const motFr = (t: string) => t;"],
+  // Pas de boutiques françaises dans « Comparer aussi » sur wanneerkopen.com.
+  ["src/lib/pays.ts", "export const AVEC_BOUTIQUES_FR = true;", "export const AVEC_BOUTIQUES_FR = false;"],
 ];
 // Fichiers remplacés.
 export const FICHIERS = [

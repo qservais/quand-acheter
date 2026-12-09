@@ -8,3 +8,4 @@ next-env.d.ts
 .nl/
 /extension/dist/
 /extension/*.zip
+.france/

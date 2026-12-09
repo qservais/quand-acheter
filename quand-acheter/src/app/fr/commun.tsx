@@ -1,7 +1,7 @@
 // Section France : outils communs aux pages de quandacheter.com/fr/ (absente du site néerlandais, voir scripts/nl.mjs).
 import LogoMarchand from "@/components/LogoMarchand";
 import { page as share } from "@/lib/share";
-import { groupe, MONTHS } from "@/lib/data";
+import { categories, MONTHS } from "@/lib/data";
 import { blackFriday, cyberMonday } from "@/lib/events";
 import { feteDesMeres, feteDesPeres, frenchDays, rayonsFr, soldesFr } from "@/lib/france";
 import { nomFr } from "./partage";
@@ -22,6 +22,8 @@ export const moisDe = (l: number[]) => liste(l.map((x) => MONTHS[x - 1]));
 
 export { nomFr, imgRayonFr } from "./partage";
 export const rayons = () => rayonsFr().map(nomFr);
+// Tous les rayons ont leur page France (ceux du menu et les autres), comme sur le site belge.
+export const tousRayons = () => categories.map(nomFr);
 // Les grands rendez-vous de l'année en France, dans l'ordre, à partir d'aujourd'hui.
 export type Rdv = { id: string; nom: string; from: string; to?: string; estime?: boolean; texte: string; lien?: string };
 export function rendezVous(now = new Date()) {
@@ -54,9 +56,7 @@ export function NavFr({ ici }: { ici?: string }) {
 }
 
 // Où chercher le produit en France. Les liens deviennent affiliés quand le programme du marchand est accepté.
-const UNIVERS: Record<string, keyof typeof PAR_UNIVERS> = { "Gros électroménager": "maison", "Maison et cuisine": "maison", "Soin et beauté": "maison", "Bricolage et jardin": "brico" };
-const INFO = new Set(["ordinateurs-portables", "ecrans", "pc-bureau", "claviers-souris", "stockage", "routeurs", "imprimantes", "cartes-memoire", "casques-gaming", "jeux-pc"]), MOBILE = new Set(["smartphones", "tablettes", "montres-connectees"]);
-export const universDe = (slug: string): keyof typeof PAR_UNIVERS => INFO.has(slug) ? "info" : MOBILE.has(slug) ? "mobile" : groupe(slug) === "High-tech" ? "tech" : UNIVERS[groupe(slug) ?? ""] ?? "autre";
+export { universDe } from "@/lib/pays";
 export function Marchands({ requete, univers, zone }: { requete?: string; univers: keyof typeof PAR_UNIVERS; zone: string }) {
   const l = PAR_UNIVERS[univers].map((id) => MARCHANDS_FR.find((m) => m.id === id)!).filter(Boolean);
   return (<ul className="po fr-po" aria-label={requete ? `Chercher ${requete} chez un marchand français` : "Marchands français"}>{l.map((m) => { const x = lienFr(m, requete); return (

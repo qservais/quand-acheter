@@ -14,9 +14,11 @@ export const daisycon = (programme) => {
   return (url) => { let dl = url; try { const u = new URL(url); dl = u.pathname.replace(/^\//, "") + u.search; } catch {} return `${base}${base.includes("?") ? "&" : "?"}dl=${encodeURIComponent(dl)}`; };
 };
 
+// livre : pays où le magasin livre, d’après sa page de livraison officielle (france/LISEZMOI.md). En cas de doute, le pays n’y est pas.
+// Une offre n’apparaît sur une fiche que si le magasin livre le pays de la fiche (src/lib/pays.ts).
 export const MERCHANTS = [
   {
-    id: "coolblue",
+    id: "coolblue", livre: ["BE"],
     name: "Coolblue",
     country: "BE",
     origin: "https://www.coolblue.be",
@@ -31,38 +33,38 @@ export const MERCHANTS = [
     },
   },
   // Lu par scripts/listes.mjs (pages de rayon), pas par la collecte fiche par fiche.
-  { id: "vandenborre", name: "Vanden Borre", country: "BE", origin: "https://www.vandenborre.be", listOnly: true, productUrl: /vandenborre\.be\/fr\//,
+  { id: "vandenborre", livre: ["BE"], name: "Vanden Borre", country: "BE", origin: "https://www.vandenborre.be", listOnly: true, productUrl: /vandenborre\.be\/fr\//,
     affiliate: (url) => { const mid = process.env.AWIN_VANDENBORRE_MID, aff = process.env.AWIN_AFFID || "3171293"; return mid ? `https://www.awin1.com/cread.php?awinmid=${mid}&awinaffid=${aff}&ued=${encodeURIComponent(url)}` : url; } },
   // Suivis seulement à la demande d'un visiteur (pas de découverte de catalogue).
-  { id: "gomibo", name: "Gomibo", country: "BE", origin: "https://www.gomibo.be", requestOnly: true, productUrl: /gomibo\.be\/fr\//, affiliate: (u) => u },
+  { id: "gomibo", livre: ["BE", "FR"], name: "Gomibo", country: "BE", origin: "https://www.gomibo.be", requestOnly: true, productUrl: /gomibo\.be\/fr\//, affiliate: (u) => u },
   // Alternate passe par Daisycon (programme 12698) : lien de suivi dès que l'inscription est acceptée.
-  { id: "alternate", name: "Alternate", country: "BE", origin: "https://fr.alternate.be", requestOnly: true, productUrl: /alternate\.be\/.*html\/product\//, affiliate: daisycon(12698) },
+  { id: "alternate", livre: ["BE"], name: "Alternate", country: "BE", origin: "https://fr.alternate.be", requestOnly: true, productUrl: /alternate\.be\/.*html\/product\//, affiliate: daisycon(12698) },
   // Lus par scripts/animaux.mjs et scripts/steam.mjs.
-  { id: "zooplus", name: "Zooplus", country: "BE", origin: "https://www.zooplus.be", listOnly: true, productUrl: /zooplus\.be\/shop\/p\//, affiliate: (u) => u },
+  { id: "zooplus", livre: ["BE"], name: "Zooplus", country: "BE", origin: "https://www.zooplus.be", listOnly: true, productUrl: /zooplus\.be\/shop\/p\//, affiliate: (u) => u },
   // Zooplus en néerlandais (livre en Belgique) : fiches propres, affichées seulement sur wanneerkopen.com.
-  { id: "zooplusnl", name: "Zooplus", country: "BE", origin: "https://www.zooplus.nl", listOnly: true, productUrl: /zooplus\.nl\/shop\//, affiliate: (u) => u },
-  { id: "maxizoo", name: "Maxi Zoo", country: "BE", origin: "https://www.maxizoo.be", listOnly: true, productUrl: /maxizoo\.be\/fr\/p\//, affiliate: (u) => u },
-  { id: "mrbricolage", name: "Mr Bricolage", country: "BE", origin: "https://www.mr-bricolage.be", listOnly: true, productUrl: /mr-bricolage\.be\//, affiliate: (u) => u },
+  { id: "zooplusnl", livre: ["BE"], name: "Zooplus", country: "BE", origin: "https://www.zooplus.nl", listOnly: true, productUrl: /zooplus\.nl\/shop\//, affiliate: (u) => u },
+  { id: "maxizoo", livre: ["BE"], name: "Maxi Zoo", country: "BE", origin: "https://www.maxizoo.be", listOnly: true, productUrl: /maxizoo\.be\/fr\/p\//, affiliate: (u) => u },
+  { id: "mrbricolage", livre: ["BE"], name: "Mr Bricolage", country: "BE", origin: "https://www.mr-bricolage.be", listOnly: true, productUrl: /mr-bricolage\.be\//, affiliate: (u) => u },
   // IKEA : lu par scripts/ikea.mjs (fiches de meubles).
-  { id: "ikea", name: "IKEA", country: "BE", origin: "https://www.ikea.com", listOnly: true, productUrl: /ikea\.com\/be\/fr\/p\//, affiliate: (u) => u },
+  { id: "ikea", livre: ["BE"], name: "IKEA", country: "BE", origin: "https://www.ikea.com", listOnly: true, productUrl: /ikea\.com\/be\/fr\/p\//, affiliate: (u) => u },
   // bol : lu par scripts/bol.mjs (rayons alimentés par son catalogue, config/bol.mjs). Lien partenaire bol.
-  { id: "bol", name: "Bol", country: "BE", origin: "https://www.bol.com", listOnly: true, productUrl: /bol\.com\/be\/(fr|nl)\/p\//,
+  { id: "bol", livre: ["BE"], name: "Bol", country: "BE", origin: "https://www.bol.com", listOnly: true, productUrl: /bol\.com\/be\/(fr|nl)\/p\//,
     affiliate: (u) => `https://partner.bol.com/click/click?p=2&t=url&s=1565503&f=TXL&url=${encodeURIComponent(u)}&name=fiche` },
   // DreamLand (jouets, annonceur Awin 16159, accepté le 8 décembre 2026) : seulement par son flux Awin (aucune lecture de son site).
   // Ses prix s'ajoutent, par code-barres, aux fiches existantes (LEGO, jeux de société…) ; pas de nouvelles fiches (les rayons jouets viennent de bol),
   // sauf dans les rayons de cartes à collectionner (creerDans) : boosters, coffrets et decks scellés en français, que bol vend peu.
-  { id: "dreamland", name: "DreamLand", country: "BE", origin: "https://www.dreamland.be", listOnly: true, sansCreation: true, creerDans: /^cartes-(?!memoire)/, awin: "16159", productUrl: /dreamland\.be\/fr\/produits\//,
+  { id: "dreamland", livre: ["BE"], name: "DreamLand", country: "BE", origin: "https://www.dreamland.be", listOnly: true, sansCreation: true, creerDans: /^cartes-(?!memoire)/, awin: "16159", productUrl: /dreamland\.be\/fr\/produits\//,
     affiliate: (url) => `https://www.awin1.com/cread.php?awinmid=16159&awinaffid=${process.env.AWIN_AFFID || "3171293"}&ued=${encodeURIComponent(url)}` },
   // Lotana (jeux de société et puzzles, Daisycon 17333, accepté le 9 décembre 2026) : seulement par son flux Daisycon (scripts/awin-flux.mjs, « d17333 »).
   // Ses prix s'ajoutent, par code-barres, aux fiches existantes ; aucune fiche créée (flux en néerlandais seulement).
-  { id: "lotana", name: "Lotana", country: "BE", origin: "https://www.lotana.be", listOnly: true, sansCreation: true, awin: "d17333", productUrl: /lotana\.be\/(fr|nl)\//,
+  { id: "lotana", livre: ["BE", "FR"], name: "Lotana", country: "BE", origin: "https://www.lotana.be", listOnly: true, sansCreation: true, awin: "d17333", productUrl: /lotana\.be\/(fr|nl)\//,
     // Lien de suivi Daisycon (identifiants publics du lien du flux) ; dl = chemin sur lotana.be, pas l'adresse complète (sinon page 404).
     affiliate: (url) => { try { const u = new URL(url); return /(^|\.)lotana\.be$/.test(u.hostname) ? `https://jdt8.net/c/?si=17333&li=1760419&wi=458049&ws=&dl=${encodeURIComponent(u.pathname.replace(/^\//, "") + u.search)}` : url; } catch { return url; } } },
-  { id: "steam", name: "Steam", country: "BE", origin: "https://store.steampowered.com", listOnly: true, productUrl: /store\.steampowered\.com\/app\//, affiliate: (u) => u },
+  { id: "steam", livre: ["BE", "FR"], name: "Steam", country: "BE", origin: "https://store.steampowered.com", listOnly: true, productUrl: /store\.steampowered\.com\/app\//, affiliate: (u) => u },
   // MediaMarkt renvoie 403 aux robots : désactivé (à remplacer par son flux Awin une fois inscrit).
   {
     disabled: true,
-    id: "mediamarkt",
+    id: "mediamarkt", livre: ["BE"],
     name: "MediaMarkt",
     country: "BE",
     origin: "https://www.mediamarkt.be",

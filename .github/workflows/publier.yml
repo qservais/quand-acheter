@@ -6,7 +6,7 @@ name: Publier le site
 # Images de partage (/partage, /delen) : gardées d'une publication à l'autre (actions/cache, PARTAGE_CACHE, src/app/partage/[file]/route.tsx).
 # Quand : à chaque fusion de code (les données seules ne comptent pas), après chaque flux appliqué (flux-journee.yml) et toutes les 3 heures,
 # de 7 h 15 à 22 h 15 (heure belge), s'il y a du neuf.
-# quandacheter.com et wanneerkopen.com se construisent en même temps, sur deux machines (environ 25 minutes au lieu de 40 l'une après l'autre).
+# quandacheter.com, wanneerkopen.com et la variante France (quandacheter.com/fr/, scripts/france.mjs) se construisent en même temps, sur trois machines.
 on:
   push:
     branches: [main]
@@ -23,7 +23,7 @@ jobs:
   # Rien de changé depuis la dernière publication (hors page pilote) : la publication programmée est sautée.
   neuf:
     runs-on: ubuntu-latest
-    outputs: { non: "${{ steps.v.outputs.non }}", src: "${{ steps.v.outputs.src }}", sha: "${{ steps.v.outputs.sha }}", pages: "${{ steps.v.outputs.pages }}" }
+    outputs: { non: "${{ steps.v.outputs.non }}", src: "${{ steps.v.outputs.src }}", sha: "${{ steps.v.outputs.sha }}", pages: "${{ steps.v.outputs.pages }}", france: "${{ steps.v.outputs.france }}" }
     steps:
       - uses: actions/checkout@v4
         with: { ref: main, fetch-depth: 300 }
@@ -35,7 +35,13 @@ jobs:
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"; echo "src=$SRC" >> "$GITHUB_OUTPUT"
           # FIN_PAGES : secours Cloudflare Pages (archives + construction chez Pages) jusqu'au 14 décembre 2026 inclus.
           FIN_PAGES=2026-12-15; if [[ "$(date -u +%F)" < "$FIN_PAGES" ]]; then echo "pages=1" >> "$GITHUB_OUTPUT"; else echo "Secours Pages arrêté depuis le $FIN_PAGES."; fi
-          if { [ "${{ github.event_name }}" = "schedule" ] || [ -n "${{ inputs.horloge }}" ]; } && [ "$DERNIERE" = "$SRC" ]; then echo "Rien de neuf depuis la dernière publication."; echo "non=1" >> "$GITHUB_OUTPUT"; fi
+          # Variante France en ligne (Worker « quand-acheter-france » sur quandacheter.com/fr/*) ? Fichier témoin écrit par « france.mjs apres ».
+          # Oui : le site belge pointe vers toutes les jumelles /fr/ (hreflang fr-FR, bandeau). Non : seulement vers les pages /fr/ qu'il construit (src/lib/france.ts).
+          # Un changement d'état suffit à reconstruire : la France vient d'arriver (le site belge l'annonce) ou elle est tombée (il cesse d'y renvoyer).
+          FRANCE=0; if curl -fsS --max-time 20 https://quandacheter.com/fr/france-en-ligne.txt 2>/dev/null | grep -qx "quand-acheter-france"; then FRANCE=1; fi
+          AVANT=$(node -p 'JSON.parse(require("fs").readFileSync("quand-acheter/publication.json","utf8")).france ?? 0')
+          echo "France en ligne : $FRANCE (dernière publication : $AVANT)"; echo "france=$FRANCE" >> "$GITHUB_OUTPUT"
+          if { [ "${{ github.event_name }}" = "schedule" ] || [ -n "${{ inputs.horloge }}" ]; } && [ "$DERNIERE" = "$SRC" ] && [ "$FRANCE" = "$AVANT" ]; then echo "Rien de neuf depuis la dernière publication."; echo "non=1" >> "$GITHUB_OUTPUT"; fi
   fr:
     needs: neuf
     if: needs.neuf.outputs.non != '1'
@@ -59,7 +65,7 @@ jobs:
           npm run construire
           N=$(find out -type f | wc -l); echo "$N fichiers, $(du -sh out | cut -f1)"
           if [ "$N" -lt 3000 ] || [ ! -f out/index.html ]; then echo "Construction incomplète."; exit 1; fi
-        env: { SITE_URL: "https://quandacheter.com", NODE_OPTIONS: "--max-old-space-size=6144", PARTAGE_CACHE: "${{ runner.temp }}/partage" }
+        env: { SITE_URL: "https://quandacheter.com", NODE_OPTIONS: "--max-old-space-size=6144", PARTAGE_CACHE: "${{ runner.temp }}/partage", FRANCE_EN_LIGNE: "${{ needs.neuf.outputs.france }}" }
       # L'envoi à Cloudflare Workers (réseau) et l'archive de secours (calcul) se font en même temps.
       - name: Déposer sur Cloudflare Workers (en arrière-plan)
         env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_DEPLOY_TOKEN }}", CLOUDFLARE_ACCOUNT_ID: "${{ secrets.CLOUDFLARE_ACCOUNT_ID }}", WRANGLER_SEND_METRICS: "false" }
@@ -143,9 +149,35 @@ jobs:
           for i in $(seq 1 720); do [ -f /tmp/workers.code ] && break; sleep 5; done
           grep -v "^Uploaded [0-9]* of" /tmp/workers.log || true
           [ "$(cat /tmp/workers.code 2>/dev/null)" = 0 ] || { echo "Dépôt de wanneerkopen.com sur Workers raté ou trop long."; exit 1; }
+  # Variante France (quandacheter.com/fr/*, Worker « quand-acheter-france ») : pages construites par scripts/france.mjs, sans images de partage
+  # (reprises du site belge, /partage/). Si elle échoue, l'ancienne reste en ligne et quandacheter.com est publié quand même.
+  france:
+    needs: neuf
+    if: needs.neuf.outputs.non != '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    defaults: { run: { working-directory: quand-acheter } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "${{ needs.neuf.outputs.sha }}" }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: quand-acheter/package-lock.json }
+      - run: npm ci
+      - name: Construire quandacheter.com/fr/
+        run: |
+          npm run construire:france
+          N=$(find .france/out/fr -type f | wc -l); echo "$N fichiers, $(du -sh .france/out | cut -f1)"
+          if [ "$N" -le 3000 ] || [ ! -f .france/out/fr/index.html ] || [ ! -d .france/out/fr/_next ] || [ ! -f .france/out/fr/sitemap.xml ] || [ ! -d .france/worker ]; then echo "Construction incomplète."; exit 1; fi
+        env: { SITE_URL: "https://quandacheter.com", NODE_OPTIONS: "--max-old-space-size=6144" }
+      - name: Déposer sur Cloudflare Workers
+        env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_DEPLOY_TOKEN }}", CLOUDFLARE_ACCOUNT_ID: "${{ secrets.CLOUDFLARE_ACCOUNT_ID }}", WRANGLER_SEND_METRICS: "false" }
+        run: |
+          cd .france/worker && npx -y wrangler@4 deploy --env france > /tmp/workers.log 2>&1; C=$?
+          grep -v "^Uploaded [0-9]* of" /tmp/workers.log || true
+          [ "$C" = 0 ] || { echo "Dépôt de quandacheter.com/fr/ sur Workers raté."; exit 1; }
   # publication.json : les archives de secours et le commit construit ; ce commit prévient Cloudflare Pages (jusqu'au 14 décembre 2026).
   publier:
-    needs: [neuf, fr, nl]
+    needs: [neuf, fr, nl, france]
     if: always() && needs.fr.result == 'success'
     runs-on: ubuntu-latest
     defaults: { run: { working-directory: quand-acheter } }
@@ -162,10 +194,10 @@ jobs:
             # Site néerlandais pas reconstruit : l'ancienne archive reste.
             NL=${NLNEUF:-$(node -p 'JSON.stringify(JSON.parse(require("fs").readFileSync("publication.json","utf8")).nl ?? null)')}
             if [ "$PAGES" = 1 ]; then
-              echo "{\"fichier\":\"${{ needs.fr.outputs.fichier }}\",\"sha256\":\"${{ needs.fr.outputs.sha256 }}\",\"nl\":$NL,\"source\":\"${{ needs.neuf.outputs.src }}\"}" > publication.json; M=""
+              echo "{\"fichier\":\"${{ needs.fr.outputs.fichier }}\",\"sha256\":\"${{ needs.fr.outputs.sha256 }}\",\"nl\":$NL,\"source\":\"${{ needs.neuf.outputs.src }}\",\"france\":${{ needs.neuf.outputs.france || 0 }}}" > publication.json; M=""
             else
               # Secours Pages arrêté : publication.json ne garde que le commit construit (lu par le job neuf), Pages ne construit plus rien.
-              echo "{\"pages\":false,\"source\":\"${{ needs.neuf.outputs.src }}\"}" > publication.json; M=" [CF-Pages-Skip]"
+              echo "{\"pages\":false,\"source\":\"${{ needs.neuf.outputs.src }}\",\"france\":${{ needs.neuf.outputs.france || 0 }}}" > publication.json; M=" [CF-Pages-Skip]"
             fi
             git add publication.json && git commit -qm "Publication du $(date -u '+%F %H:%M')$M" && git push -q && exit 0
             git reset -q --hard origin/main; sleep 10
@@ -180,3 +212,6 @@ jobs:
       - name: Échec du site néerlandais
         if: needs.nl.result != 'success'
         run: echo "::warning::wanneerkopen.com n'a pas été republié ; l'ancienne version reste en ligne."
+      - name: Échec de la variante France
+        if: needs.france.result != 'success'
+        run: echo "::warning::quandacheter.com/fr/ n'a pas été republié ; l'ancienne version reste en ligne."

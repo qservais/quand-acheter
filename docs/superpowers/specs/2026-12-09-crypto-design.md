@@ -1,6 +1,6 @@
 # crypto.quandacheter.com : frais réels et historique des cours
 
-Statut : brouillon, à valider par l'utilisateur.
+Statut : en pause (décision de l’utilisateur, 9 décembre 2026). Rien n’est construit.
 
 ## Intention
 

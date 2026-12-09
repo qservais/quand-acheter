@@ -16,6 +16,7 @@ import { ADRESSE, mazout } from "@/lib/mazout";
 import { changed, latest, latestAll } from "@/lib/changed";
 import { magasinsBF } from "@/lib/black-friday";
 import { coffrets, pagesCoffrets } from "@/lib/coffrets";
+import { pagesTcg } from "@/lib/tcg-pages";
 export default function sitemap(): MetadataRoute.Sitemap {
   const u = (p: string) => `${SITE_URL}${p}/`, all = latestAll(), guides = GUIDES.map((g) => g.updated).sort().at(-1);
   return [...["", "/produits", "/baisses", "/barometre", "/quand-acheter", "/moins-cher", "/cyber-monday", "/soldes", "/idees-cadeaux", "/comparer", "/marque", "/magasin", "/meilleur"].map((x) => ({ url: u(x), lastModified: all })),
@@ -30,6 +31,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: u("/black-friday"), lastModified: all }, ...magasinsBF().filter((x) => x.ok).map((x) => ({ url: SITE_URL + x.path, lastModified: latest(x.m.items) })),
     ...tranches().filter((t) => t.ok).map((t) => ({ url: SITE_URL + t.path, lastModified: latest(t.items) })),
     ...pasChers().filter((x) => x.ok).map((x) => ({ url: SITE_URL + x.path, lastModified: latest(x.items) })),
+    ...pagesTcg().filter((x) => x.ok).map((x) => ({ url: SITE_URL + x.path, lastModified: latest(x.items) })),
     ...duels().map((d) => ({ url: u(`/comparer/${d.slug}`), lastModified: latest([...d.a.list, ...d.b.list]) })),
     ...GUIDES.map((g) => ({ url: u(`/guides/${g.slug}`), lastModified: g.updated })),
     ...allProducts().filter(listed).map((p) => ({ url: u(`/produit/${p.slug}`), lastModified: changed(p) }))];

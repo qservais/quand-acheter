@@ -1,6 +1,6 @@
 // Deux sites, un seul catalogue de prix : quandacheter.com (français) et wanneerkopen.com (néerlandais).
 import { nomNl, propre } from "./noms-nl.mjs";
-import { COFFRETS, FAMILLES, GUIDES, RAYONS, SEGMENTS } from "./adresses-nl.mjs";
+import { COFFRETS, FAMILLES, GUIDES, RAYONS, SEGMENTS, TCG } from "./adresses-nl.mjs";
 export const SITE_FR = "https://quandacheter.com", SITE_NL = "https://wanneerkopen.com";
 // Les liens entre les deux sites ne s'affichent qu'une fois le second en ligne.
 export const OUVERT = true;
@@ -31,13 +31,16 @@ const inv = (o) => Object.fromEntries(Object.entries(o).map(([a, b]) => [b, a]))
 const SEULES = new Set(["produits", "newsletter", "baisses", "barometre", "quand-acheter", "moins-cher", "soldes", "idees-cadeaux", "comparer", "marque", "guides", "calendrier", "ajouter", "confidentialite", "mentions-legales", "cyber-monday", "black-friday", "contact", "a-propos", "robot", "meilleur"]);
 // « machines-a-cafe-entre-100-et-300-euros » <-> « koffiemachines-tussen-100-en-300-euro » ; « friteuses-air-pas-cher » <-> « airfryers-goedkoop ».
 const tranche = (b, versNl, T) => { const pc = b.match(versNl ? /^(.+)-pas-cher$/ : /^(.+)-goedkoop$/), q = pc && T.r[pc[1]]; if (q) return versNl ? `${q}-goedkoop` : `${q}-pas-cher`; const m = b.match(versNl ? /^(.+)-entre-(\d+)-et-(\d+)-euros$/ : /^(.+)-tussen-(\d+)-en-(\d+)-euro$/), r = m && T.r[m[1]]; return r ? (versNl ? `${r}-tussen-${m[2]}-en-${m[3]}-euro` : `${r}-entre-${m[2]}-et-${m[3]}-euros`) : null; };
-// Même page dans l'autre langue, ou null si elle n'existe pas. rayonOk(slug français), fiche(slug) -> slug de l'autre langue ou null, soldesOk(slug de ce site) : l'autre site a aussi la page soldes de ce rayon.
-export function autrePage(chemin, versNl, { rayonOk, fiche, soldesOk }) {
+// Cartes à collectionner par jeu et format ou extension (src/lib/tcg-pages.ts) : adresse de l'autre langue, ou null. Les codes d'extension (one-piece-op-13) sont les mêmes dans les deux langues.
+const TCG_FR = inv(TCG);
+export const tcgVers = (b, versNl) => (versNl ? TCG : TCG_FR)[b] ?? (/^(?:one-piece|dragon-ball)-(?:op|eb|fb)-\d{2}$/.test(b) ? b : null);
+// Même page dans l'autre langue, ou null si elle n'existe pas. rayonOk(slug français), fiche(slug) -> slug de l'autre langue ou null, soldesOk(slug de ce site) : l'autre site a aussi la page soldes de ce rayon ; tcgOk(slug de ce site) : idem pour une page de cartes à collectionner.
+export function autrePage(chemin, versNl, { rayonOk, fiche, soldesOk, tcgOk }) {
   if (chemin === "/") return "/"; const [a, b, c, d] = chemin.split("/").filter(Boolean), T = versNl ? F : N, fr = versNl ? a : (N.vers[a] ?? a), x = versNl ? (SEGMENTS[a] ?? a) : fr;
   // Coffrets cadeaux : l'accueil et les pages par budget (les pages par type dépendent des fiches de chaque langue : pas de lien).
   if (fr === "idees-cadeaux" && b && (versNl ? b : N.vers[b]) === "coffrets") { const k = c && (versNl ? COFFRETS : inv(COFFRETS))[c]; return d || c && !k ? null : `/${x}/${versNl ? SEGMENTS.coffrets : "coffrets"}/${k ? `${k}/` : ""}`; }
   if (c) return null;
   if (!b) return SEULES.has(fr) ? `/${x}/` : null;
-  const s = fr === "meilleur-moment-pour-acheter" ? (rayonOk(versNl ? b : N.r[b] ?? b) ? T.r[b] ?? b : null) : fr === "quand-acheter" ? T.f[b] ?? b : fr === "guides" ? T.g[b] ?? b : fr === "produit" ? fiche(b) : fr === "meilleur" ? tranche(b, versNl, T) : fr === "soldes" ? (soldesOk?.(b) ? T.r[b] ?? b : null) : null;
+  const s = fr === "meilleur-moment-pour-acheter" ? (rayonOk(versNl ? b : N.r[b] ?? b) ? T.r[b] ?? b : null) : fr === "quand-acheter" ? T.f[b] ?? b : fr === "guides" ? T.g[b] ?? b : fr === "produit" ? fiche(b) : fr === "meilleur" ? tranche(b, versNl, T) ?? (tcgOk?.(b) ? tcgVers(b, versNl) : null) : fr === "soldes" ? (soldesOk?.(b) ? T.r[b] ?? b : null) : null;
   return s ? `/${x}/${s}/` : null;
 }

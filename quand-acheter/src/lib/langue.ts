@@ -1,10 +1,12 @@
 // Lien entre quandacheter.com et wanneerkopen.com : même page, autre langue.
 import fs from "node:fs";
 import path from "node:path";
-import { autrePage, enNeerlandais, OUVERT, SEULS_NL, SITE_FR, SITE_NL, slugDe } from "../../config/langues.mjs";
+import { autrePage, enNeerlandais, MARCHANDS_NL, nomDe, OUVERT, SEULS_NL, SITE_FR, SITE_NL, slugDe } from "../../config/langues.mjs";
 import { allProducts, byCategory, product, stale } from "./data";
 import { versBe, versFr } from "./france";
 import { suivis } from "./soldes";
+import { extension, formatTcg, PAGE, pageTcg } from "./tcg-pages";
+import { solo } from "./collections";
 export const LANGUE: "fr" | "nl" = "fr";
 const nl = () => (LANGUE as string) === "nl";
 export const AUTRE = nl() ? SITE_FR : SITE_NL;
@@ -14,7 +16,13 @@ const fiche = (slug: string): string | null => { const p = product(slug) as (Ret
 const rayonOk = (cat: string) => nl() || byCategory(cat).some((p) => enNeerlandais(p, noms()));
 // Page soldes d'un rayon : l'autre site l'a aussi s'il y compte au moins 8 de ces produits (même seuil que lib/soldes).
 const soldesOk = (cat: string) => suivis(cat).filter((p) => nl() ? !SEULS_NL.has(p.merchant) : enNeerlandais(p, noms())).length >= 8;
-export const autre = (chemin: string): string | null => OUVERT ? autrePage(chemin, !nl(), { rayonOk, fiche, soldesOk }) : null;
+// Cartes à collectionner : l'autre site a la page s'il y compte au moins 4 produits du format ou de l'extension, lus sous leur nom dans l'autre langue, dédoublonnés comme là-bas
+// (fiches du site néerlandais : celles de son data.ts ; nom français : nomFr, ajouté par nl/patchs.mjs). Même seuil que lib/tcg-pages.
+const tcgOk = (slug: string) => { const x = pageTcg(slug); if (!x) return false;
+  const l = nl() ? x.items.map((p) => ({ ...p, name: (p as typeof p & { nomFr?: string }).nomFr ?? p.name }))
+    : x.items.filter((p) => MARCHANDS_NL.has(p.merchant) && (p.merchant !== "maxizoo" || !!noms().p[p.id])).map((p) => ({ ...p, name: nomDe(p, noms()) }));
+  return solo(l.filter((p) => x.fmt ? formatTcg(p) === x.fmt : extension(p)?.slug === x.ext?.slug)).length >= PAGE; };
+export const autre = (chemin: string): string | null => OUVERT ? autrePage(chemin, !nl(), { rayonOk, fiche, soldesOk, tcgOk }) : null;
 // Section France (quandacheter.com/fr/) : fr-FR à côté de fr-BE, dans les deux sens. Le site néerlandais n'en parle pas.
 export function langues(chemin: string): Record<string, string> | undefined {
   if (!nl() && chemin.startsWith("/fr/")) { const be = versBe(chemin); return be ? { "fr-FR": SITE_FR + chemin, "fr-BE": SITE_FR + be } : undefined; }

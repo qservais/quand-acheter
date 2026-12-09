@@ -25,7 +25,14 @@ export default function Dock() {
     const on = (e: Event) => { const open = (e as ToggleEvent).newState === "open";
       if (open) { fit(); v?.addEventListener("resize", fit); v?.addEventListener("scroll", fit); if (matchMedia("(hover:hover)").matches) d.querySelector<HTMLInputElement>("input[type=search]")?.focus(); }
       else { v?.removeEventListener("resize", fit); v?.removeEventListener("scroll", fit); } };
-    d.addEventListener("toggle", on); return () => { d.removeEventListener("toggle", on); v?.removeEventListener("resize", fit); v?.removeEventListener("scroll", fit); }; }, []);
+    // Le panneau naît du bouton qui l'ouvre (loupe flottante, loupe de l'en-tête, onglet, champ de l'accueil) : centre du déclencheur en variables CSS (ux-espace.css).
+    let src: Element | null = null, t = 0; const vise = (e: Event) => { src = e.target as Element; t = Date.now(); };
+    const avant = (e: Event) => { if ((e as ToggleEvent).newState !== "open") return; const de = (e as ToggleEvent & { source?: Element | null }).source ?? (Date.now() - t < 1500 ? src : null) ?? document.activeElement;
+      const r = de && de !== document.body && !d.contains(de) ? de.getBoundingClientRect() : null, h = document.documentElement;
+      if (!r?.width) return ["--ox", "--oy", "--dx", "--dy"].forEach((k) => d.style.removeProperty(k));
+      const x = r.left + r.width / 2, y = r.top + r.height / 2; d.style.setProperty("--ox", `${Math.round(x)}px`); d.style.setProperty("--oy", `${Math.round(y)}px`); d.style.setProperty("--dx", `${Math.round(h.clientWidth - x)}px`); d.style.setProperty("--dy", `${Math.round(h.clientHeight - y)}px`); };
+    document.addEventListener("pointerdown", vise, { capture: true, passive: true }); d.addEventListener("beforetoggle", avant);
+    d.addEventListener("toggle", on); return () => { d.removeEventListener("toggle", on); d.removeEventListener("beforetoggle", avant); document.removeEventListener("pointerdown", vise, { capture: true }); v?.removeEventListener("resize", fit); v?.removeEventListener("scroll", fit); }; }, []);
   return (<>
     <button type="button" className="dock-b" popoverTarget="raccourcis" aria-haspopup="dialog" aria-label="Rechercher" onMouseEnter={ecrire} onMouseLeave={stop} onClick={stop}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.5 15.5 21 21" /></svg><span className="dock-t" aria-hidden="true">Rechercher<span className="dock-w" ref={w} /></span></button>
     <div id="raccourcis" ref={ref} popover="auto" role="dialog" aria-label="Recherche et raccourcis" className="dock">

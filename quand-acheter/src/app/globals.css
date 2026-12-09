@@ -139,3 +139,5 @@ details{padding:14px 0;border-bottom:1px solid var(--line)}.market details{borde
 .tab-head{gap:16px 32px}.tab-head>div{flex-wrap:wrap}.guides{gap:14px}
 @media (max-width:760px){.tab-head{gap:12px}.tab-head>div{flex-wrap:nowrap}}
 h1+.lead{max-width:56ch}.stat{margin:12px 0 36px;color:var(--muted);max-width:62ch}h1:has(+.lead){margin-bottom:16px}.lead+.rail{margin-top:28px}
+/* Mot de France dans le menu (« plaque » et non « taque ») : montré seulement sur les pages /fr/, voir fr/fr.css. */
+.mot-fr{display:none}

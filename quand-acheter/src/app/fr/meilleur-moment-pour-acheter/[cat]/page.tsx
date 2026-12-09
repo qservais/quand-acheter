@@ -6,7 +6,7 @@ import { ldJson } from "@/lib/market";
 import { blackFriday, cyberMonday, nextBlackFriday } from "@/lib/events";
 import { feteDesMeres, feteDesPeres, frenchDays, prochainsSoldesFr, soldesFr } from "@/lib/france";
 import { SITE_URL } from "../../../../../config/site.mjs";
-import { rayons, nomFr, cap, du, jourFr, Marchands, moisDe, NavFr, NOTE_LIENS, pageFr, universDe } from "../../commun";
+import { rayons, nomFr, imgRayonFr, cap, du, jourFr, Marchands, moisDe, NavFr, NOTE_LIENS, pageFr, universDe } from "../../commun";
 
 export const dynamicParams = false;
 export function generateStaticParams() { return rayons().map((c) => ({ cat: c.slug })); }
@@ -40,7 +40,7 @@ function periodesFr(c: Category) {
 }
 export async function generateMetadata({ params }: { params: Promise<{ cat: string }> }): Promise<Metadata> {
   const c = rayon((await params).cat); if (!c) return {};
-  return pageFr({ path: `/fr/meilleur-moment-pour-acheter/${c.slug}/`, img: `rayon-${c.slug}`, title: `Quand acheter ${c.one} en France ? Meilleur moment en ${annee()}`,
+  return pageFr({ path: `/fr/meilleur-moment-pour-acheter/${c.slug}/`, img: imgRayonFr(c.slug), title: `Quand acheter ${c.one} en France ? Meilleur moment en ${annee()}`,
     description: `Meilleur moment pour acheter ${c.one} en France : ${moisDe(c.bestMonths)}. Soldes, French Days et Black Friday ${annee()} : les dates, et où comparer les prix.` });
 }
 export default async function Page({ params }: { params: Promise<{ cat: string }> }) {

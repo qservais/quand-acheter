@@ -4,7 +4,7 @@ import { page as share } from "@/lib/share";
 import { groupe, MONTHS } from "@/lib/data";
 import { blackFriday, cyberMonday } from "@/lib/events";
 import { feteDesMeres, feteDesPeres, frenchDays, rayonsFr, soldesFr } from "@/lib/france";
-import type { Category } from "@/lib/data";
+import { nomFr } from "./partage";
 import { lienFr, MARCHANDS_FR, PAR_UNIVERS } from "../../../config/marchands-fr.mjs";
 import "./fr.css";
 
@@ -20,9 +20,7 @@ export const cap = (t: string) => t[0].toUpperCase() + t.slice(1);
 export const liste = (l: string[]) => l.length > 1 ? `${l.slice(0, -1).join(", ")} et ${l.at(-1)}` : l[0] ?? "";
 export const moisDe = (l: number[]) => liste(l.map((x) => MONTHS[x - 1]));
 
-// Noms de rayons à la française (le site belge dit « taque »).
-const MOTS: [RegExp, string][] = [[/\bTaques de cuisson\b/g, "Plaques de cuisson"], [/\btaque de cuisson\b/g, "plaque de cuisson"]];
-export const nomFr = <T extends Category>(c: T): T => ({ ...c, name: MOTS.reduce((t, [a, b]) => t.replace(a, b), c.name), one: MOTS.reduce((t, [a, b]) => t.replace(a, b), c.one) });
+export { nomFr, imgRayonFr } from "./partage";
 export const rayons = () => rayonsFr().map(nomFr);
 // Les grands rendez-vous de l'année en France, dans l'ordre, à partir d'aujourd'hui.
 export type Rdv = { id: string; nom: string; from: string; to?: string; estime?: boolean; texte: string; lien?: string };

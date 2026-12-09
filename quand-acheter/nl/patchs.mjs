@@ -12,7 +12,7 @@ export const PATCHS = [
   ["src/lib/variantes.ts", ".Couleur", ".Kleur"],
   ["config/site.mjs", "process.env.SITE_URL || \"https://quandacheter.com\"", "process.env.SITE_NL || \"https://wanneerkopen.com\""],
   ["src/lib/langue.ts", "export const LANGUE: \"fr\" | \"nl\" = \"fr\"", "export const LANGUE: \"fr\" | \"nl\" = \"nl\""],
-  ["src/lib/data.ts", ".filter((p) => !SEULS_NL.has(p.merchant)).map((p) => calme(pending({ ...p, name: p.name.replace(/\\s+/g, \" \") })))", ".filter((p) => MARCHANDS_NL.has(p.merchant) && (p.merchant !== \"maxizoo\" || !!nlDb().p[p.id])).map((p) => calme(pending(enNl(p))))"],
+  ["src/lib/data.ts", ".filter((p) => !SEULS_NL.has(p.merchant)).map((p) => calme(pending({ ...p, name: propre(p.name.replace(/\\s+/g, \" \")) })))", ".filter((p) => MARCHANDS_NL.has(p.merchant) && (p.merchant !== \"maxizoo\" || !!nlDb().p[p.id])).map((p) => calme(pending(enNl(p))))"],
   ["src/lib/data.ts", "const DIR = path.join(process.cwd(), \"data\", \"products\");", "import { MARCHANDS_NL, nomDe, slugDe, urlDe } from \"../../config/langues.mjs\";\nimport { RAYONS as VERS } from \"../../config/adresses-nl.mjs\";\nconst DIR = path.join(process.cwd(), \"data\", \"products\");\nlet nl0: { p: Record<string, [string | null, string]> } | null = null;\nconst nlDb = () => nl0 ??= (() => { try { return JSON.parse(fs.readFileSync(path.join(process.cwd(), \"data\", \"nl.json\"), \"utf8\")); } catch { return { p: {} }; } })()!;\nconst enNl = (p: Product): Product => { const q = { ...p, name: p.name.replace(/\\s+/g, \" \") }; return { ...q, fr: p.slug, name: nomDe(q, nlDb()), slug: slugDe(q, nlDb()), url: urlDe(q, nlDb()), category: (VERS as Record<string, string>)[p.category] ?? p.category }; };"],
   ["src/lib/data.ts", "seenAt?: string;", "seenAt?: string; fr?: string;"],
   ["src/lib/title.ts", "/^(noir|noire|blanc|", "/^(zwart|wit|grijs|zilver|blauw|rood|groen|roze|goud|paars|lila|oranje|geel|titanium|grafiet|antraciet|middernacht|sterrenlicht|brons|mint|bruin|kers|staal|lavendel|spacegrijs|nachtblauw|hemelsblauw|azuurblauw|marineblauw|roségoud|(?:licht|donker)(?:blauw|grijs|groen|roze|paars|rood|bruin|brons)|noir|noire|blanc|"],
@@ -49,6 +49,7 @@ export const PATCHS = [
   ["src/lib/versus.ts", "|mm|go|to|", "|mm|go|to|gb|tb|inch|"],
   // Aperçus de partage : pas de cartes de la section France (src/app/fr/ n'est pas copié).
   ["src/lib/share.ts", "import { cartesFr } from \"../app/fr/partage\";", "const cartesFr = (): [string, () => Card][] => [];"],
+  ["src/components/Menu.tsx", "import { motFr } from \"@/app/fr/partage\";", "const motFr = (t: string) => t;"],
 ];
 // Fichiers remplacés.
 export const FICHIERS = [

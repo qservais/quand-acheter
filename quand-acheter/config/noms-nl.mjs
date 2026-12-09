@@ -14,6 +14,8 @@ const PH = [
 const EXACT = new Set(["de", "du", "le", "la", "les", "to", "go", "l", "or", "rose", "orange", "son", "et", "en", "menthe", "perle", "bronze", "chrome", "graphite", "granite", "clair", "machine", "generator", "lampe", "motor", "portable", "naturel", "avec", "sans", "pour", "naturel"]);
 // Mots aussi utilisés comme noms de modèles : traduits seulement quand ils sont écrits à la française, en fin de nom ou entre parenthèses.
 const PRUDENTS = new Set(["or", "rose", "orange", "menthe", "bronze", "chrome", "graphite", "granite", "clair", "portable", "machine", "perle", "de", "du", "le", "la", "les", "l", "ambiance", "naturel", "platine", "azur", "to", "go", "rechargeable"]);
+// Ponctuation d'un nom, toutes langues : « De'Longhi, , Volautomatische » (référence retirée), « Flex , Bluetooth », « dect ,senioren », « ponçage :, 12 500/min », virgule ou deux-points en fin de nom.
+export const propre = (t) => String(t ?? "").replace(/[\u200b-\u200d\ufeff]/g, "").replace(/[^\S\u00a0\u202f]+/g, " ").replace(/\s*:\s*,/g, ",").replace(/\s+(?=,)/g, "").replace(/,(?:\s*,)+/g, ",").replace(/,(?=\p{L})/gu, ", ").replace(/^[\s,;:]+|[\s,;:–—-]+$/g, "");
 export function nomNl(nom, marchand = "coolblue") {
   let t = nom.replace(/\s+/g, " ").trim(); if (marchand === "steam") return t;
   for (const [a, b] of PH) t = t.replace(a, b);

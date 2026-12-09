@@ -8,6 +8,9 @@ import Logo from "./Logo";
 import Icon from "./Icon";
 import { AUTRE, LANGUE } from "@/lib/langue";
 import { OUVERT } from "../../config/langues.mjs";
+import { motFr } from "@/app/fr/partage";
+// Nom de rayon : sur les pages /fr/, fr.css montre le mot de France (« Plaques de cuisson ») au lieu du mot belge.
+const Nom = ({ t }: { t: string }) => { const f = motFr(t); return f === t ? t : <><span className="mot-be">{t}</span><span className="mot-fr">{f}</span></>; };
 // Calculé une fois pour toutes les pages, dans l'ordre des sous-catégories.
 type R = { slug: string; name: string; n: number; low: number; from: string; fam: { slug: string; name: string }[] };
 type U = { name: string; subs: { name: string; list: R[] }[] };
@@ -20,7 +23,7 @@ const POP = ["iphone", "samsung-galaxy", "google-pixel", "ps5", "switch-2", "mac
 const BR = ["apple", "samsung", "sony", "lg", "garmin", "bose", "jura", "hp"];
 // Rayons du pied de page : les six premiers de chaque grande famille, dans l'ordre du site.
 const ordre = (slug: string) => navCategories.findIndex((c) => c.slug === slug);
-export const PiedRayons = () => <nav className="foot-r" aria-label="Rayons, pied de page">{rayons().map((g) => <div key={g.name}><p>{g.name}</p>{g.subs.flatMap((s) => s.list).toSorted((a, b) => ordre(a.slug) - ordre(b.slug)).slice(0, 6).map((c) => <a key={c.slug} href={`/meilleur-moment-pour-acheter/${c.slug}/`}>{c.name}</a>)}</div>)}<div><p>Tout le site</p><a href="/produits/">Tous les rayons</a><a href="/marque/">Toutes les marques</a><a href="/quand-acheter/">Tous les modèles</a></div></nav>;
+export const PiedRayons = () => <nav className="foot-r" aria-label="Rayons, pied de page">{rayons().map((g) => <div key={g.name}><p>{g.name}</p>{g.subs.flatMap((s) => s.list).toSorted((a, b) => ordre(a.slug) - ordre(b.slug)).slice(0, 6).map((c) => <a key={c.slug} href={`/meilleur-moment-pour-acheter/${c.slug}/`}><Nom t={c.name} /></a>)}</div>)}<div><p>Tout le site</p><a href="/produits/">Tous les rayons</a><a href="/marque/">Toutes les marques</a><a href="/quand-acheter/">Tous les modèles</a></div></nav>;
 // Menu complet. S'ouvre et se ferme sans JavaScript (popover natif).
 export const Burger = () => <button type="button" className="burger" popoverTarget="menu" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16" /></svg><span>Menu</span></button>;
 export default function Menu() {
@@ -32,7 +35,7 @@ export default function Menu() {
     <div className="menu-g">
       <nav aria-label="Tous les rayons" className="uv">
         <div className="uv-r" role="radiogroup" aria-label="Rayons">{rayons().map((g, i) => <label key={g.name}><input type="radio" name="rayon" defaultChecked={i === 0} />{g.name}</label>)}</div>
-        <div className="uv-p">{rayons().map((g) => <section key={g.name} aria-label={g.name}><h2 className="uv-h">{g.name}</h2>{g.subs.map((s) => <div key={s.name} className="uv-s">{g.subs.length > 1 && <h3>{s.name}</h3>}<ul role="list">{s.list.map((c) => <li key={c.slug}><a href={`/meilleur-moment-pour-acheter/${c.slug}/`}><Icon id={c.slug} /><span><b>{c.name}</b><small>Dès {c.from}{c.low > 0 && <em>, {c.low} prix bas</em>}</small></span></a>{c.fam.length > 0 && <p className="uv-f">{c.fam.map((f) => <a key={f.slug} href={`/quand-acheter/${f.slug}/`}>{f.name}</a>)}</p>}</li>)}</ul></div>)}</section>)}</div>
+        <div className="uv-p">{rayons().map((g) => <section key={g.name} aria-label={g.name}><h2 className="uv-h">{g.name}</h2>{g.subs.map((s) => <div key={s.name} className="uv-s">{g.subs.length > 1 && <h3>{s.name}</h3>}<ul role="list">{s.list.map((c) => <li key={c.slug}><a href={`/meilleur-moment-pour-acheter/${c.slug}/`}><Icon id={c.slug} /><span><b><Nom t={c.name} /></b><small>Dès {c.from}{c.low > 0 && <em>, {c.low} prix bas</em>}</small></span></a>{c.fam.length > 0 && <p className="uv-f">{c.fam.map((f) => <a key={f.slug} href={`/quand-acheter/${f.slug}/`}>{f.name}</a>)}</p>}</li>)}</ul></div>)}</section>)}</div>
       </nav>
       <div className="menu-c">
         <nav aria-label="Payer moins cher"><h2>Payer moins cher</h2><ul role="list">{L.map(([h, l, n, ic]) => <li key={h}><a href={h}><Icon id={ic} /><span>{l}</span>{n > 0 && <small>{n}</small>}</a></li>)}</ul></nav>

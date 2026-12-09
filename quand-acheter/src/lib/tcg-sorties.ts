@@ -21,7 +21,8 @@ export const JEUX = [
   { id: "starwars", cat: "cartes-star-wars", nom: "Star Wars Unlimited", quoi: "extensions" },
 ];
 export const RACINE = "/prochaines-sorties/";
-// Une page n'est proposée à Google qu'avec au moins 2 sorties à venir datées par l'éditeur, et si le rayon a des fiches.
+// Une page n'est proposée à Google qu'avec au moins 2 extensions DISTINCTES à venir datées par l'éditeur (décision du 9 décembre 2026 : les boosters et l'ETB
+// d'une même extension ne comptent qu'une fois, les decks ne comptent pas), et si le rayon a des fiches. Sinon la page reste en ligne, en noindex et hors sitemap.
 const MIN = 2;
 export type Fiche = { p: Item; prix: number; stock: boolean };
 export type Ligne = Sortie & { nom: string; fiches: Fiche[] };
@@ -72,8 +73,9 @@ export const jeux = (): Jeu[] => cache ??= (() => {
     const avenir = b.sorties.filter(vient).sort((x, y) => cle(x).localeCompare(cle(y))).map(ligne);
     const dernieres = [...b.sorties.filter((s) => !vient(s)), ...b.dernieres].filter((s) => bornes(s)).sort((x, y) => cle(y).localeCompare(cle(x))).slice(0, 4).map(ligne);
     const officiels = avenir.filter((s) => s.statut === "officiel" && bornes(s)), rayon = categories.some((c) => c.slug === j.cat);
+    const extensions = new Set(officiels.filter((s) => s.type === "extension").map((s) => s.code ? net(s.code) : net(coeur(s.nom_en ?? s.nom_fr))));
     const verifie = [b.verifie, b.lu?.slice(0, 10) ?? ""].sort().at(-1)!;
-    return { ...j, path: `${RACINE}${j.cat}/`, verifie, modifie: b.modifie ?? b.verifie, avenir, dernieres, officiels, rayon, ok: rayon && officiels.length >= MIN };
+    return { ...j, path: `${RACINE}${j.cat}/`, verifie, modifie: b.modifie ?? b.verifie, avenir, dernieres, officiels, rayon, ok: rayon && extensions.size >= MIN };
   });
 })();
 export const jeu = (cat: string) => jeux().find((j) => j.cat === cat);

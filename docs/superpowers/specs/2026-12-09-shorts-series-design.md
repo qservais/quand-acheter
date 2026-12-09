@@ -1,6 +1,6 @@
 # Séries de Shorts QuandAcheter : conception
 
-Date : 9 décembre 2026. Statut : en attente de validation.
+Date : 9 décembre 2026. Statut : validé par l’utilisateur le 9 décembre 2026.
 
 ## Intention
 

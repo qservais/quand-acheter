@@ -22,13 +22,13 @@
 QuandAcheter compare, pendant que vous faites vos achats, le prix de la page que vous regardez avec les prix relevés chaque jour dans d’autres magasins belges.
 
 Comment ça marche
-- Ouvrez la page d’un produit chez Coolblue, bol, Vanden Borre, DreamLand, Gomibo, Alternate, Electro Dépôt, Maxi Zoo, Mr Bricolage, Zooplus, MediaMarkt, Krëfel ou Fnac.
-- Si un autre magasin le vend moins cher d’au moins 1 % et 1 €, en stock, une petite carte apparaît en bas à droite, par exemple : « Moins cher chez bol : 196,69 € (−23,31 €) ». Un badge s’affiche aussi sur l’icône.
-- Sinon, rien ne s’affiche. Un clic sur l’icône indique alors « Vous êtes au meilleur prix relevé ».
+- Ouvrez la page d’un produit dans l’un des grands magasins en ligne belges que nous comparons (liste complète sur quandacheter.com/extension).
+- Si un autre magasin le vend moins cher d’au moins 1 % et 1 €, en stock, une petite carte apparaît en bas à droite, avec le prix et l’économie. Un badge s’affiche aussi sur l’icône.
+- Sinon, rien ne s’affiche. Un clic sur l’icône indique alors que vous êtes au meilleur prix relevé.
 - « Voir le comparatif » ouvre la fiche du produit sur quandacheter.com : tous les prix relevés et leur historique.
 
 Ce qu’elle ne fait pas
-- Elle ne lit pas votre historique et n’envoie pas l’adresse des pages que vous visitez : elle télécharge un fichier partagé par des dizaines de produits et compare dans votre navigateur.
+- Elle ne lit pas votre historique et n’envoie pas l’adresse des pages que vous visitez : elle télécharge un fichier de prix partagé et compare dans votre navigateur.
 - Elle ne modifie ni les liens ni les codes promo des magasins, ne contient aucun lien d’affiliation et n’affiche aucune fausse urgence.
 - Pas de compte, pas de cookie, aucune mesure d’audience.
 
@@ -36,20 +36,20 @@ La carte se ferme d’un clic. « Ne plus montrer sur ce site » la masque sur u
 
 Bon à savoir : quandacheter.com est gratuit. Le site peut toucher une commission quand vous achetez en suivant un lien de ses fiches ; les prix affichés et la comparaison n’en dépendent pas. Les prix sont relevés une fois par jour : le prix final est celui du magasin.
 
-Une question : quent.servais@gmail.com · Vie privée : https://quandacheter.com/confidentialite/#extension
+Vie privée : https://quandacheter.com/confidentialite/#extension
 
 **Description détaillée — NL**
 
 WanneerKopen vergelijkt tijdens het winkelen de prijs op de pagina die je bekijkt met de prijzen die we elke dag bij andere Belgische winkels meten.
 
 Hoe het werkt
-- Open de pagina van een product bij Coolblue, bol, Vanden Borre, DreamLand, Gomibo, Alternate, Electro Dépôt, Maxi Zoo, Mr Bricolage, Zooplus, MediaMarkt, Krëfel of Fnac.
-- Verkoopt een andere winkel het minstens 1 % en 1 € goedkoper, op voorraad, dan verschijnt rechtsonder een klein kaartje, bijvoorbeeld: “Goedkoper bij bol: 196,69 € (−23,31 €)”. Ook het icoon krijgt een badge.
-- Anders verschijnt er niets. Een klik op het icoon toont dan “Je zit aan de laagste gemeten prijs”.
+- Open de pagina van een product in een van de grote Belgische webwinkels die we vergelijken (volledige lijst op wanneerkopen.com/extensie).
+- Verkoopt een andere winkel het minstens 1 % en 1 € goedkoper, op voorraad, dan verschijnt rechtsonder een klein kaartje met de prijs en de besparing. Ook het icoon krijgt een badge.
+- Anders verschijnt er niets. Een klik op het icoon toont dan dat je aan de laagste gemeten prijs zit.
 - “Bekijk de vergelijking” opent de productpagina op wanneerkopen.com: alle gemeten prijzen en hun verloop.
 
 Wat ze niet doet
-- Ze leest je geschiedenis niet en verstuurt het adres van de pagina’s die je bezoekt niet: ze downloadt een bestand dat tientallen producten deelt en vergelijkt in je browser.
+- Ze leest je geschiedenis niet en verstuurt het adres van de pagina’s die je bezoekt niet: ze downloadt een gedeeld prijsbestand en vergelijkt in je browser.
 - Ze verandert geen links of kortingscodes van winkels, bevat geen affiliatelinks en toont geen valse urgentie.
 - Geen account, geen cookies, geen bezoekersmeting.
 
@@ -57,7 +57,7 @@ Het kaartje sluit je met één klik. “Niet meer tonen op deze site” verbergt
 
 Goed om te weten: wanneerkopen.com is gratis. De site kan een commissie krijgen als je koopt via een link op de productpagina’s; de getoonde prijzen en de vergelijking hangen daar niet van af. De prijzen worden één keer per dag gemeten: de eindprijs is die van de winkel.
 
-Vragen: quent.servais@gmail.com · Privacy: https://wanneerkopen.com/privacy/#extension
+Privacy: https://wanneerkopen.com/privacy/#extension
 
 **Visuels** (dans `extension/store/`) : icône 128 px (générée dans le zip), captures 1280×800 `1-bol.png`, `2-vandenborre.png`, petite tuile 440×280 `tuile-440x280.png`, tuile marquee 1400×560 `tuile-1400x560.png`.
 
@@ -84,6 +84,9 @@ Certifier : pas de vente à des tiers ; pas d’usage sans rapport avec l’obje
 
 ## Distribution
 Visibilité : publique · Pays : tous (pensée pour la Belgique) · Gratuite.
+
+## Règle de la fiche
+Ne jamais énumérer les magasins dans la description (refus « Yellow Argon », spam de mots-clés, 2026-12-09) : renvoyer vers la page /extension/.
 
 ## Historique des versions
 - 1.0.0 (2026-12-09) : première version. Carte « Moins cher chez … », badge, fenêtre de l’icône, masquage par site, FR/NL.

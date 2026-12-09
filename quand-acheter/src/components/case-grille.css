@@ -1,0 +1,30 @@
+/* Case grand format dans la grille d'un rayon (CaseGrille) : deux colonnes, même hauteur que la rangée de produits.
+   Après la 12e carte : la rangée commence toujours au même endroit, en 4, 3 ou 2 colonnes.
+   Elle s'efface dès qu'un tri est choisi, et quand la carte qui la précède est masquée (filtre ou « Voir plus »). */
+.products>.cg{grid-column:span 2;order:2;align-self:stretch;display:flex;min-width:0}
+.products:has(>.product[style*="order"])>.cg,.products>.product[hidden]+.cg{display:none}
+.cg-a{position:relative;isolation:isolate;flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);align-items:center;gap:28px;min-height:340px;padding:36px;border-radius:var(--r);overflow:hidden;background:#0d0d0d;color:#fff;text-decoration:none}
+.cg-txt{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.cg-e{padding:4px 12px;border-radius:var(--pill);background:#0b7048;font-size:13px;font-weight:500}
+.cg-o .cg-e{background:#e8190c}
+.cg-g{margin-top:24px;font-size:clamp(44px,4.6vw,72px);font-weight:700;letter-spacing:-.04em;line-height:1}
+.cg-s{margin-top:6px;font-size:14px;color:#c9c9ce}
+.cg-t{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;margin:24px 0 10px;overflow:hidden;font-size:clamp(19px,1.6vw,24px);font-weight:600;line-height:1.25}
+.cg-d{color:#c9c9ce;font-size:15px}
+.cg-go{margin-top:26px;padding:14px 22px;border-radius:var(--pill);background:#fff;color:#0d0d0d;font-size:15px;font-weight:600;transition:background-color .2s,color .2s}
+.cg-o .cg-go{background:#e8190c;color:#fff}
+.cg-a:is(:hover,:focus-visible) .cg-go{background:#e8190c;color:#fff}
+.cg-o:is(:hover,:focus-visible) .cg-go{background:#fff;color:#0d0d0d}
+.cg-a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.cg-img{align-self:stretch;display:grid;place-items:center;min-height:220px;border-radius:20px;background:#fff;overflow:hidden}
+.cg-img img{width:80%;height:80%;max-height:300px;object-fit:contain}
+.cg-o .cg-img{background:none}
+.cg-o .cg-img img{width:100%;height:100%}
+@media (max-width:760px){
+  .products>.cg{grid-column:1/-1}
+  .cg-a{grid-template-columns:minmax(0,1fr) 112px;gap:16px;min-height:0;padding:22px}
+  .cg-img{align-self:center;min-height:0;aspect-ratio:1;border-radius:14px}
+  .cg-g{margin-top:16px;font-size:44px}
+  .cg-t{margin:14px 0 6px;font-size:17px}
+  .cg-go{margin-top:16px;padding:11px 18px;font-size:14px}
+}

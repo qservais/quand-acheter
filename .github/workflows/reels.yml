@@ -27,7 +27,7 @@ jobs:
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Fabriquer le reel
         run: node scripts/reels.mjs
-        env: { REELS_OUT: .reels }
+        env: { REELS_OUT: sortie-reels }
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: reel, path: "quand-acheter/.reels/*", retention-days: 14 }
+        with: { name: reel, path: "quand-acheter/sortie-reels/*", retention-days: 14 }

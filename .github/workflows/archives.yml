@@ -7,6 +7,7 @@ on:
     inputs:
       minutes: { description: "Durée en minutes (lecture ici, serveur muet ou source choisie)", default: "290" }
       source: { description: "cc, wayback, ikea (fiches IKEA une à une) ou vide", default: "" }
+      horloge: { description: "Horaire remplacé (cron), rempli par l'horloge de secours : passage traité comme programmé", default: "" }
 permissions: { contents: write, actions: write }
 concurrency: { group: archives, cancel-in-progress: false }
 jobs:
@@ -29,7 +30,7 @@ jobs:
           mkdir -p /tmp/serveur && mv /tmp/anciens.json /tmp/archives.json /tmp/serveur/
           node scripts/archives-fusion.mjs /tmp/serveur data data && echo "frais=1" >> "$GITHUB_OUTPUT"
       - name: Lecture ici (serveur muet le dimanche, ou lancement à la main avec une source)
-        if: steps.serveur.outputs.frais != '1' && (github.event.schedule == '15 22 * * 0' || github.event_name == 'workflow_dispatch') || inputs.source != ''
+        if: steps.serveur.outputs.frais != '1' && ((github.event.schedule || inputs.horloge) == '15 22 * * 0' || (github.event_name == 'workflow_dispatch' && !inputs.horloge)) || inputs.source != ''
         continue-on-error: true
         run: node scripts/archives.mjs
         env: { ARCHIVE_MINUTES: "${{ inputs.minutes || '290' }}", ARCHIVE_ONLY: "${{ inputs.source }}" }

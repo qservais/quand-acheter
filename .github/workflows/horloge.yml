@@ -1,0 +1,31 @@
+name: Horloge de secours
+# GitHub ne lance plus les horaires (schedule) de ce dépôt depuis le 9 décembre 2026 (05:51 UTC) ; les lancements à la main et les push marchent.
+# Francky (serveur/horloge.sh) pousse chaque heure à :50 un commit orphelin sur la branche « horloge », avec une copie de ce fichier
+# (GitHub lit le workflow dans le commit poussé) : ce push lance l'horloge. Modifier ce fichier dans main suffit, la copie suit.
+# scripts/horloge.mjs (lu dans main) lance chaque workflow dont un horaire est tombé depuis le passage précédent et qui n'a pas tourné depuis.
+# Si le planificateur de GitHub revient, ses passages comptent : rien n'est lancé deux fois.
+# Pour l'arrêter : retirer /etc/cron.d/horloge sur Francky (ou désactiver ce workflow dans l'onglet Actions).
+on:
+  push:
+    branches: [horloge]
+  workflow_dispatch:
+    inputs:
+      essai: { description: "Essai : afficher ce qui serait lancé, sans rien lancer", type: boolean, default: false }
+permissions: { contents: read, actions: write }
+# Un passage à la fois : le suivant voit les lancements du précédent.
+concurrency: { group: horloge, cancel-in-progress: false }
+jobs:
+  tic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/
+            /quand-acheter/scripts/horloge.mjs
+      - name: Lancer les horaires sautés
+        run: node quand-acheter/scripts/horloge.mjs
+        env: { GH_TOKEN: "${{ github.token }}", R: "${{ github.repository }}", HORLOGE_ESSAI: "${{ inputs.essai && '1' || '' }}" }

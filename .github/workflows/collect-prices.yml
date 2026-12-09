@@ -8,6 +8,7 @@ on:
       decouverte: { description: "Relire tout le catalogue", type: boolean, default: false }
       offres_seules: { description: "Seulement les autres magasins", type: boolean, default: false }
       repasse: { description: "Second passage Coolblue", type: boolean, default: false }
+      horloge: { description: "Horaire remplacé (cron), rempli par l'horloge de secours : passage traité comme programmé", default: "" }
 permissions: { contents: write, actions: write }
 concurrency: { group: collect, cancel-in-progress: false }
 jobs:
@@ -23,7 +24,7 @@ jobs:
         name: Déjà relevé aujourd'hui ?
         run: |
           J=$(node -p "try{JSON.parse(require('fs').readFileSync('data/meta.json')).lastRun.slice(0,10)}catch{''}")
-          if [ "${{ github.event_name }}" = "schedule" ] && [ "$J" = "$(date -u +%F)" ]; then echo "oui=1" >> $GITHUB_OUTPUT; echo "Relevé du jour déjà fait."; fi
+          if { [ "${{ github.event_name }}" = "schedule" ] || [ -n "${{ inputs.horloge }}" ]; } && [ "$J" = "$(date -u +%F)" ]; then echo "oui=1" >> $GITHUB_OUTPUT; echo "Relevé du jour déjà fait."; fi
       - name: Demandes des visiteurs
         if: ${{ !inputs.offres_seules && !inputs.repasse && steps.fait.outputs.oui != '1' }}
         continue-on-error: true

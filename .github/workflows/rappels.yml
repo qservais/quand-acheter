@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       apercu: { description: "Aperçu seulement (rien n'est envoyé)", type: boolean, default: true }
+      horloge: { description: "Horaire remplacé (cron), rempli par l'horloge de secours : passage traité comme programmé", default: "" }
 permissions: { contents: read }
 concurrency: { group: rappels, cancel-in-progress: false }
 jobs:
@@ -20,4 +21,4 @@ jobs:
       - run: node scripts/rappels.mjs
         env:
           BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
-          APERCU: ${{ inputs.apercu }}
+          APERCU: ${{ !inputs.horloge && inputs.apercu || '' }}

@@ -11,7 +11,7 @@
 // Simbye (Awin 107814, inscrit le 7 décembre 2026) : eSIM de voyage. Prix « dès 1,95 € » repris du site Simbye (titre de simbye.com/fr).
 // Page mazout et offres hors shopping (énergie, crédit…) : config/partenaires.mjs (carte « Bon à savoir »).
 export const PROMOS = [
-  { emplacements: ["accueil", "rayon", "fiche"], du: "2026-12-07", au: "2027-12-31",
+  { emplacements: ["accueil", "rayon", "fiche", "grille"], du: "2026-12-07", au: "2027-12-31",
     accroche: "dès 1,95 €", sous: "sans contrat, prépayé", etiquette: "Partenaire · eSIM voyage", titre: "Internet à l’étranger, dans plus de 190 pays",
     detail: "Code QR reçu tout de suite, zéro frais d’itinérance", image: "/bannieres/esim.svg",
     lien: "https://www.awin1.com/cread.php?awinmid=107814&awinaffid=3171293&ued=https%3A%2F%2Fsimbye.com%2Ffr", marchand: "Simbye", bouton: "Voir les forfaits" },

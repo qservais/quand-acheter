@@ -8,7 +8,7 @@ avec l'accord du propriétaire du dépôt. Licence vérifiée sur la page de cha
 
 | Fichier | Rôle | Son d'origine | Auteur | Page | Traitement |
 | --- | --- | --- | --- | --- | --- |
-| `musique.mp3` | musique de fond (140 bpm) | Electronic Loop "Bop'it" – 140bpm | tukyo.eth | https://freesound.org/people/tukyo.eth/sounds/625530/ | aucun |
+| `musique.mp3` | musique de fond (120 bpm) | Funky Beats 2 | Ncone | https://freesound.org/people/Ncone/sounds/723173/ | aucun (lue à partir de 16,03 s, un temps fort) |
 | `whoosh-1.mp3` | coupes et balayages | SWOSH-01 44.1kHz | qubodup | https://freesound.org/people/qubodup/sounds/59988/ | coupé à 0,03 s, −0,6 dB, fondu de sortie |
 | `whoosh-2.mp3` | coupes et balayages | quick woosh | florianreichelt | https://freesound.org/people/florianreichelt/sounds/683101/ | coupé à 0,19 s, +3,6 dB, fondu de sortie |
 | `whoosh-long.mp3` | pastille qui devient le fond, ouverture de fin | Whoosh.wav | crackles04 | https://freesound.org/people/crackles04/sounds/369698/ | extrait 3,4–5,3 s, +5,4 dB, fondus |
@@ -16,9 +16,10 @@ avec l'accord du propriétaire du dépôt. Licence vérifiée sur la page de cha
 | `pop-2.mp3` | atterrissage du prix, pastille de remise | Pop sound | deraj | https://freesound.org/people/deraj/sounds/202230/ | coupé à 0,18 s, +5 dB |
 | `impact.mp3` | la remise qui s'écrase (une fois) | Cinematic Low Pitch Impact | Jofae | https://freesound.org/people/Jofae/sounds/408141/ | 2,8 premières secondes, −0,7 dB, fondu de sortie |
 
-Candidats écoutés en mesure mais non retenus (même licence CC0) : Electronic Loop "Push'it"
-(tukyo.eth, 625531 : tempo détecté instable), Funky Beats 2 (Ncone, 723173 : 120 bpm, ne tombe pas
-sur la grille des mesures), Dramatic Hit (qubodup, 222517 : moins présent au-dessus de 150 Hz).
+Candidats mesurés mais non retenus (même licence CC0) : Electronic Loop "Push'it"
+(tukyo.eth, 625531 : tempo détecté instable), Electronic Loop "Bop'it" (tukyo.eth, 625530 : 140 bpm,
+utilisée par le premier reel ; les séries de Shorts suivent une grille de 120 bpm), Dramatic Hit
+(qubodup, 222517 : moins présent au-dessus de 150 Hz).
 
 `sons.json` décrit le tempo, les volumes et l'avance de chaque son (délai entre le début du
 fichier et son premier transitoire franc, ou son pic pour `whoosh-long`), pour que l'attaque tombe

@@ -28,11 +28,12 @@ export function verdict(meilleurs, date) {
   return { bon: false, prochain };
 }
 
-// Premier sujet pas publié depuis 60 jours, dans un ordre mélangé avec la date pour graine (stable sur la journée).
-export function choisirSujet(sujets, deja, date, prefixe = "qa", jours = 60) {
+// Sujets pas publiés depuis 60 jours, dans un ordre mélangé avec la date pour graine (stable sur la journée).
+export function sujetsPossibles(sujets, deja, date, prefixe = "qa", jours = 60) {
   const vu = (s) => { const d = deja?.[`${prefixe}:${s.slug}`]; return d && date - Date.parse(d) < jours * JOUR; };
-  return melanger(sujets, graineDuJour(date)).find((s) => !vu(s)) ?? null;
+  return melanger(sujets, graineDuJour(date)).filter((s) => !vu(s));
 }
+export const choisirSujet = (sujets, deja, date, prefixe, jours) => sujetsPossibles(sujets, deja, date, prefixe, jours)[0] ?? null;
 
 // Trois réponses entières et distinctes, mélangées : la bonne et deux leurres à 12–30 % d'elle, jamais égaux au prix du jour.
 export function reponses(bonne, prixJour, graine) {

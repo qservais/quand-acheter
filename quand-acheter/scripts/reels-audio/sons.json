@@ -1,8 +1,8 @@
 {
- "bpm": 140,
+ "bpm": 120,
  "musique": {
   "fichier": "musique.mp3",
-  "debut": 0,
+  "debut": 16.03,
   "volume": 0.56
  },
  "whoosh": [

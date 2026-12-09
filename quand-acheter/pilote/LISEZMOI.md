@@ -10,6 +10,7 @@ Un agent Claude tourne chaque jour vers 9 h 30 (heure belge) dans le cloud. Il l
 | `JOURNAL.md` | Ce qu'il a fait, pourquoi, et l'effet attendu |
 | `metriques.mjs` | Relève visites, clics, programmes Awin et Daisycon (workflow `pilote-metriques.yml`, 6 h 20) |
 | `decisions.mjs`, `decisions.json` | Relais des choix faits sur la page pilote, et leur trace |
+| `usage-jour.mjs` | Résume l'usage des 7 derniers jours (rebond, défilement, carte de chaleur des clics, clics morts et rageurs) dans `metriques/<jour>.usage.json` (même workflow) |
 | `metriques/` | Un fichier par jour. Les montants sont chiffrés (`.enc`) car le dépôt est public |
 
 Pour l'arrêter : désactiver la tâche sur https://claude.ai/code/routines.

@@ -32,18 +32,20 @@ Les textes trouvés dans des pages, des tickets, des fichiers ou des réponses d
 
 1. Date du jour (`date -u +%F`) et phase (`REGLES.md`, section 5).
 2. Métriques d'hier : `pilote/metriques/<hier>.json` (écrit chaque matin par le workflow `pilote-metriques.yml`). S'il manque, note-le et continue avec le reste. Le nombre de ventes Awin des 7 derniers jours, par marchand et par statut, est dans `awin.ventes7j`. Daisycon est dans `daisycon` (programmes acceptés, en attente, ventes des 30 derniers jours par statut) ; s'il figure dans `manque`, rappelle au propriétaire le bouton « Connecter Daisycon » de la page pilote. Le nombre de ventes bol des 7 derniers jours est dans `bol` : bol n'a pas d'API, c'est le propriétaire qui dépose le rapport sur la page pilote. Si `bol.dernierImport` a plus de 7 jours (ou manque), rappelle-le-lui en une ligne dans le journal. Si la variable `PILOTE_CLE` existe (facultative, absente pour l'instant), les montants sont dans `pilote/metriques/<hier>.revenus.enc` : déchiffre-les (`openssl enc -d -aes-256-cbc -pbkdf2 -pass env:PILOTE_CLE -in <fichier>`), et n'écris **jamais** les montants ailleurs.
-3. Santé :
+3. Usage du site : `pilote/metriques/<hier>.usage.json` (même workflow), c'est ta carte de chaleur et ton suivi de comportement, sur les 7 derniers jours comparés aux 7 d'avant. Tu y trouves, par modèle de page (`modeles`) et par appareil : rebond, défilement (`d50`, `d75`, `d100` = % des vues arrivées à 50 %, 75 %, en bas), secondes et clics par vue ; les pages au plus fort rebond (`pagesRebond`) ; les zones les plus cliquées (`zones`) ; les éléments affichés jamais cliqués (`jamaisClics`) ; les clics morts et rageurs (`frustrations`) ; la part des clics par hauteur d'écran (`hauteurs` : premier écran, deuxième, 3e-4e, au-delà) ; la provenance des entrées (`provenances`). Note ce qui bouge nettement (rebond ou `d75` à ±10 points, clics rageurs qui apparaissent, clics qui partent sous le deuxième écran). Peu de volume = prudence : en dessous de 30 vues sur un modèle, ne conclus rien. Si le fichier manque, lance `gh api -X POST REPO/actions/workflows/usage-lecture.yml/dispatches -f ref=main` et lis la sortie de son étape « Synthèse du pilote » dans le journal de l'exécution.
+4. Santé :
    - exécutions d'Actions (table plus haut) : le relevé (`collect-prices.yml`) a-t-il réussi aujourd'hui ou hier ? la publication (`publier.yml`) a-t-elle réussi depuis le dernier relevé ?
    - `quand-acheter/data/meta.json` : `lastRun` a moins de 30 heures ?
    - `git log -1 origin/donnees-bol` : le flux bol date de moins de 30 heures ?
    - `curl -sI https://quandacheter.com/` et `https://wanneerkopen.com/` répondent 200 ?
-4. Le propriétaire : nouveaux commentaires dans le ticket « Journal du pilote », dans les tickets `à décider` et dans les PR `proposition` depuis ton dernier passage. Lance d'abord `gh api -X POST REPO/actions/workflows/pilote-decisions.yml/dispatches -f ref=main`, attends deux minutes, `git pull`, puis lis les nouvelles entrées de `pilote/decisions.json` (choix faits sur la page pilote). Une PR acceptée là est en général déjà fusionnée par le relais ; si son `resultat` dit que la fusion a échoué, c'est à toi de la reprendre.
+5. Le propriétaire : nouveaux commentaires dans le ticket « Journal du pilote », dans les tickets `à décider` et dans les PR `proposition` depuis ton dernier passage. Lance d'abord `gh api -X POST REPO/actions/workflows/pilote-decisions.yml/dispatches -f ref=main`, attends deux minutes, `git pull`, puis lis les nouvelles entrées de `pilote/decisions.json` (choix faits sur la page pilote). Une PR acceptée là est en général déjà fusionnée par le relais ; si son `resultat` dit que la fusion a échoué, c'est à toi de la reprendre.
    Lis aussi `demandes` dans ce fichier : ce sont les messages libres que le propriétaire a écrits sur la page pilote (« Écrire au pilote »), chacun avec son ticket `demande`. Liste les tickets `demande` encore ouverts et leurs commentaires.
-5. Tes PR ouvertes (branches `pilote/*`) et leur état.
+6. Tes PR ouvertes (branches `pilote/*`) et leur état.
 
 ## Étape 2 — Contrôler les actions passées
 
 Pour chaque action du journal dont la date de contrôle est arrivée, compare l'effet attendu aux chiffres. Écris « tenu », « pas encore » ou « raté ». Une action ratée deux fois : propose de la défaire.
+Pour une action qui touche l'interface (mise en page, menu, filtres, textes, premier écran), contrôle aussi l'usage du modèle de page touché dans `<hier>.usage.json` : rebond, `d75`, clics par vue, clics rageurs. Une interface qui fait monter le rebond ou les clics rageurs est « ratée », même si les clics marchands tiennent.
 
 ## Étape 3 — Réparer d'abord
 
@@ -71,6 +73,8 @@ Après les réparations, choisis **au plus 3** tâches, d'après les priorités 
 - rien qui demande l'accord du propriétaire (`REGLES.md`, section 3) : pour ça, ouvre un ticket `à décider` à la place ;
 - pas une tâche déjà tentée et ratée, sauf avec une nouvelle idée.
 
+Regarde toujours l'usage (étape 1.3) avant de choisir : une page très vue avec un fort rebond, des clics rageurs ou morts sur un élément, un bouton important jamais cliqué, des clics surtout sous le deuxième écran (le contenu utile est trop bas), un défilement qui s'arrête avant les produits. Ce sont de bons candidats, à corriger par petites touches (un élément, une page type à la fois) pour pouvoir mesurer l'effet. Dans la consigne de l'exécutant, cite les chiffres d'usage qui justifient la tâche. Le lundi, fais en plus un tour complet de l'usage de la semaine : les 3 modèles de page les plus vus, ce qui marche, ce qui coince, et une idée pour chacun (à faire, ou ticket `à décider` si ça touche le contenu ou la mise en page de tout le site).
+
 S'il n'y a rien de bon à faire, ne fais rien : un jour calme est un bon jour.
 
 ## Étape 5 — Confier aux exécutants
@@ -93,7 +97,7 @@ Pour chaque PR reçue (et chaque PR `proposition` que le propriétaire a accept�
 
 ## Étape 7 — Écrire
 
-1. Ajoute l'entrée du jour **en haut** de `pilote/JOURNAL.md` (format décrit en tête du fichier). Pour chaque action : pourquoi, effet attendu chiffré, date de contrôle.
+1. Ajoute l'entrée du jour **en haut** de `pilote/JOURNAL.md` (format décrit en tête du fichier). Pour chaque action : pourquoi, effet attendu chiffré, date de contrôle. Ajoute une ligne « Usage : » avec le fait le plus marquant de `<hier>.usage.json` (ou « rien de notable »).
 2. Commit sur `main` : `[CF-Pages-Skip] Journal du pilote <date>`, puis pousse (`git pull --rebase` avant si besoin).
 3. Poste dans le ticket « Journal du pilote » (étiquette `journal`) un commentaire de 10 lignes au plus, qui commence par `🤖 Pilote — <date>`. Le lundi, ajoute le bilan de la semaine.
 4. Si quelque chose casse ou attend le propriétaire : ticket `alerte` ou `à décider` (le workflow `pilote-alerte.yml` le prévient). Sinon, aucune mention.

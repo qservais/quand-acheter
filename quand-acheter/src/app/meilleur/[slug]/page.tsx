@@ -16,7 +16,7 @@ const pct = (p: Item) => Math.round(off(p) * 100);
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const slug = (await params).slug, x = pasCher(slug); if (x) return metaPasCher(x);
   const t = tranche(slug); if (!t) return {}; const k = choix(t);
-  return { ...share({ title: t.title, description: `${k.n} ${t.c.name.toLowerCase()} en stock entre ${euros(t.a)} et ${euros(t.b)} € en Belgique${k.affaire ? `. Notre choix du jour : ${k.affaire.name} à ${rond(price(k.affaire))}` : ""}. Prix comparés entre marchands, avec le plus bas connu.`, path: t.path, img: `rayon-${t.cat}` }), robots: { index: t.ok, follow: true } };
+  return { ...share({ title: t.title, description: `${k.n} ${t.c.name.toLowerCase()} en stock entre ${euros(t.a)} et ${euros(t.b)} € en Belgique${k.affaire ? `. Notre choix du jour : ${k.affaire.name} à ${rond(price(k.affaire))}` : ""}. Prix comparés entre marchands, avec le plus bas connu.`, path: t.path, img: `meilleur-${t.slug}` }), robots: { index: t.ok, follow: true } };
 }
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const slug = (await params).slug, x = pasCher(slug); if (x) return <PasCherPage x={x} />;

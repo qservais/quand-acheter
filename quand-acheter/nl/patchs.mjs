@@ -47,6 +47,8 @@ export const PATCHS = [
   ["src/lib/search.ts", "[/\\bmoniteurs?\\b/g, \"ecran\"], [/\\bcameras?\\b|\\bappareils? photos?\\b/g, \"photo appareil\"], [/\\baspi\\b/g, \"aspirateur\"], [/\\brobots? aspirateurs?\\b|\\baspirateurs? robots?\\b/g, \"aspirateur robot\"], [/\\btablets?\\b/g, \"tablette\"], [/\\b(\\d+) ?gb\\b/g, \"$1 go\"], [/\\b(\\d) ?tb\\b/g, \"$1 to\"],", "[/\\btablets?\\b/g, \"tablet\"], [/\\b(\\d+) ?go\\b/g, \"$1 gb\"], [/\\b(\\d) ?to\\b/g, \"$1 tb\"],"],
   ["src/lib/search.ts", "w.replace(/(?:s|x)$/, \"\")", "w.replace(/(?:s|en)$/, \"\")"],
   ["src/lib/versus.ts", "|mm|go|to|", "|mm|go|to|gb|tb|inch|"],
+  // Aperçus de partage : pas de cartes de la section France (src/app/fr/ n'est pas copié).
+  ["src/lib/share.ts", "import { cartesFr } from \"../app/fr/partage\";", "const cartesFr = (): [string, () => Card][] => [];"],
 ];
 // Fichiers remplacés.
 export const FICHIERS = [

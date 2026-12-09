@@ -6,7 +6,7 @@ import { du, jourFr, Marchands, NavFr, NOTE_LIENS, pageFr } from "../commun";
 
 // Prochaine édition : celle du printemps tant qu'elle n'est pas passée, sinon celle de l'année suivante.
 const auj = new Date().toISOString().slice(0, 10), y0 = new Date().getUTCFullYear(), a = frenchDays(y0), y = a.printemps[1] >= auj ? y0 : y0 + 1, fd = frenchDays(y), passe = frenchDays(y - 1);
-export const metadata = pageFr({ path: "/fr/french-days/", img: "calendrier", title: `French Days ${y} : dates du printemps et de la rentrée`, description: `French Days ${y} : ${fd.estime ? `dates attendues fin avril, vers le ${jourFr(fd.printemps[0])}, puis en septembre` : du(fd.printemps[0], fd.printemps[1])}. Ce qui baisse vraiment et comment repérer une fausse promo.` });
+export const metadata = pageFr({ path: "/fr/french-days/", img: "fr-french-days", title: `French Days ${y} : dates du printemps et de la rentrée`, description: `French Days ${y} : ${fd.estime ? `dates attendues fin avril, vers le ${jourFr(fd.printemps[0])}, puis en septembre` : du(fd.printemps[0], fd.printemps[1])}. Ce qui baisse vraiment et comment repérer une fausse promo.` });
 export default function Page() {
   const faq = [
     { q: `Quand ont lieu les French Days ${y} ?`, a: fd.estime ? `Les marchands n’ont pas encore annoncé les dates. La première édition se tient chaque année fin avril ou début mai (en ${y - 1} : ${du(passe.printemps[0], passe.printemps[1])}), la seconde en septembre${passe.automne ? ` (en ${y - 1} : ${du(passe.automne[0], passe.automne[1])})` : ""}.` : `Au printemps ${du(fd.printemps[0], fd.printemps[1])}.` },

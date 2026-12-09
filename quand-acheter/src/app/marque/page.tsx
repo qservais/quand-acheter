@@ -3,7 +3,7 @@ import { rond } from "@/lib/data";
 import { rayons } from "@/components/Menu";
 import { page as share } from "@/lib/share";
 import LogoMarque, { logoMot } from "@/components/LogoMarque";
-export const metadata = share({ title: "Toutes les marques : prix high-tech en Belgique", description: "Apple, Samsung, Sony, LG, Garmin, Bose : prix du jour et baisses, marque par marque, rangées par rayon.", path: "/marque/" });
+export const metadata = share({ title: "Toutes les marques : prix high-tech en Belgique", description: "Apple, Samsung, Sony, LG, Garmin, Bose : prix du jour et baisses, marque par marque, rangées par rayon.", path: "/marque/", img: "marques" });
 type M = { c: Collection; n: number; from: number };
 // Les marques d'un groupe de rayons, les mieux fournies d'abord.
 const dans = (l: Collection[], cats: Set<string>, max: number): M[] => l.map((c) => { const ici = facts(c.items).here.filter((p) => cats.has(p.category)); return { c, n: ici.length, from: Math.min(...ici.map(price)) }; }).filter((x) => x.n > 0).toSorted((a, b) => Number(!phare(a)) - Number(!phare(b)) || b.n - a.n).slice(0, max);

@@ -7,7 +7,7 @@ import { SITE_URL } from "../../../config/site.mjs";
 import { rayons, nomFr, du, jourFr, NavFr, pageFr, quandCourt, rendezVous } from "./commun";
 
 const annee = () => { const d = new Date(); return d.getMonth() === 11 ? d.getFullYear() + 1 : d.getFullYear(); };
-export const metadata = pageFr({ path: "/fr/", title: `Quand acheter en France ? Calendrier ${annee()} des soldes et des promos`, description: `Soldes d’hiver et d’été, French Days, Black Friday : les dates ${annee()} en France et le meilleur moment pour acheter une TV, un smartphone, un lave-linge ou un aspirateur.` });
+export const metadata = pageFr({ path: "/fr/", img: "fr-accueil", title: `Quand acheter en France ? Calendrier ${annee()} des soldes et des promos`, description: `Soldes d’hiver et d’été, French Days, Black Friday : les dates ${annee()} en France et le meilleur moment pour acheter une TV, un smartphone, un lave-linge ou un aspirateur.` });
 export default function Page() {
   const m = new Date().getMonth() + 1, r = rendezVous(), s = prochainsSoldesFr(), y = annee(), fd = frenchDays(y), bf = nextBlackFriday();
   const ce = rayons().filter((c) => c.bestMonths.includes(m)), suivis = allProducts().filter((p) => !stale(p)).length;

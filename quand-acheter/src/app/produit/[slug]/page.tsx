@@ -7,7 +7,7 @@ import { notFound } from "next/navigation";
 import { families } from "@/lib/families";
 import Remind from "@/components/Remind";
 import Name from "@/components/Name";
-import { best, bolPts, illustre, listed, offers, shops } from "@/lib/offers";
+import { best, bolPts, listed, offers, shops } from "@/lib/offers";
 import { vitrine } from "@/lib/vitrine";
 import { all as models } from "@/lib/models";
 import { choix, groupe, uniques } from "@/lib/variantes";
@@ -55,7 +55,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title,
     description: b.stock ? ref + `Où acheter ${brief(p.name, 44)} le moins cher ? ${rond(b.price)} chez ${b.name}${n > 1 ? `, le moins cher des ${n} magasins en stock` : ""}. ${conseil ? conseil + " " : ""}Plus bas relevé : ${rond(Math.min(v.minAll, b.price))}. Historique des prix.`
       : `${brief(p.name, 44)} : indisponible. Plus bas relevé : ${rond(v.minAll)}. Historique des prix et bons mois pour acheter.`,
-    path: `/produit/${p.slug}/`, img: illustre(p) ? `produit-${p.slug}` : `rayon-${p.category}` }),
+    path: `/produit/${p.slug}/`, img: listed(p) ? `produit-${p.slug}` : `rayon-${p.category}` }),
     title: { absolute: title },
     robots: { index: listed(p), follow: true }, // au moins 3 dates de prix réelles
   };

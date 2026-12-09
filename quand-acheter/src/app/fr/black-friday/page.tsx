@@ -5,7 +5,7 @@ import { SITE_URL } from "../../../../config/site.mjs";
 import { rayons, jourFr, Marchands, NavFr, NOTE_LIENS, pageFr } from "../commun";
 
 const bf = nextBlackFriday(), y = bf.slice(0, 4), cm = cyberMonday(Number(y));
-export const metadata = pageFr({ path: "/fr/black-friday/", img: "cyber-monday", title: `Black Friday ${y} en France : date, Cyber Monday et vraies promos`, description: `Black Friday ${y} : le ${jourFr(bf)}, Cyber Monday le ${jourFr(cm)}. Ce qui baisse vraiment, la règle du prix barré sur 30 jours et les rayons à surveiller.` });
+export const metadata = pageFr({ path: "/fr/black-friday/", img: "fr-black-friday", title: `Black Friday ${y} en France : date, Cyber Monday et vraies promos`, description: `Black Friday ${y} : le ${jourFr(bf)}, Cyber Monday le ${jourFr(cm)}. Ce qui baisse vraiment, la règle du prix barré sur 30 jours et les rayons à surveiller.` });
 export default function Page() {
   const nov = rayons().filter((c) => c.bestMonths.includes(11));
   const faq = [

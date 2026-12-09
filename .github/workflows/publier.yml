@@ -1,6 +1,9 @@
 name: Publier le site
 # Construit les pages ici (6 heures possibles, contre 20 minutes chez Cloudflare), les dépose sur Cloudflare Workers et dans la version « site » du dépôt,
 # puis un commit de publication prévient Cloudflare Pages (secours), qui télécharge et vérifie le dépôt (scripts/publier.mjs).
+# Secours Pages arrêté à partir du 15 décembre 2026 (UTC) : condition « FIN_PAGES » du job neuf ; pour la retirer, supprimer la sortie pages,
+# les étapes « Archive de secours » et l'objet fichier/sha256/nl de publication.json (scripts/publier.mjs n'en a plus besoin).
+# Images de partage (/partage, /delen) : gardées d'une publication à l'autre (actions/cache, PARTAGE_CACHE, src/app/partage/[file]/route.tsx).
 # Quand : à chaque fusion de code (les données seules ne comptent pas), après chaque flux appliqué (flux-journee.yml) et toutes les 3 heures,
 # de 7 h 15 à 22 h 15 (heure belge), s'il y a du neuf.
 # quandacheter.com et wanneerkopen.com se construisent en même temps, sur deux machines (environ 25 minutes au lieu de 40 l'une après l'autre).
@@ -10,7 +13,7 @@ on:
     paths: ["quand-acheter/**", "!quand-acheter/publication.json", "!quand-acheter/pilote/**", "!quand-acheter/data/**"]
   schedule: [{ cron: "15 6,9,12,15,18,21 * * *" }]
   workflow_dispatch:
-permissions: { contents: write }
+permissions: { contents: write, actions: write }
 # Une publication à la fois ; la dernière demandée attend son tour.
 concurrency: { group: publier, cancel-in-progress: false }
 env: { GH_TOKEN: "${{ github.token }}", R: "${{ github.repository }}" }
@@ -18,7 +21,7 @@ jobs:
   # Rien de changé depuis la dernière publication (hors page pilote) : la publication programmée est sautée.
   neuf:
     runs-on: ubuntu-latest
-    outputs: { non: "${{ steps.v.outputs.non }}", src: "${{ steps.v.outputs.src }}", sha: "${{ steps.v.outputs.sha }}" }
+    outputs: { non: "${{ steps.v.outputs.non }}", src: "${{ steps.v.outputs.src }}", sha: "${{ steps.v.outputs.sha }}", pages: "${{ steps.v.outputs.pages }}" }
     steps:
       - uses: actions/checkout@v4
         with: { ref: main, fetch-depth: 300 }
@@ -28,12 +31,14 @@ jobs:
           DERNIERE=$(node -p 'JSON.parse(require("fs").readFileSync("quand-acheter/publication.json","utf8")).source ?? ""')
           # Les deux sites sont construits à partir de ce même commit (SHA), même si main avance entre-temps.
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"; echo "src=$SRC" >> "$GITHUB_OUTPUT"
+          # FIN_PAGES : secours Cloudflare Pages (archives + construction chez Pages) jusqu'au 14 décembre 2026 inclus.
+          FIN_PAGES=2026-12-15; if [[ "$(date -u +%F)" < "$FIN_PAGES" ]]; then echo "pages=1" >> "$GITHUB_OUTPUT"; else echo "Secours Pages arrêté depuis le $FIN_PAGES."; fi
           if [ "${{ github.event_name }}" = "schedule" ] && [ "$DERNIERE" = "$SRC" ]; then echo "Rien de neuf depuis la dernière publication."; echo "non=1" >> "$GITHUB_OUTPUT"; fi
   fr:
     needs: neuf
     if: needs.neuf.outputs.non != '1'
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 90
     outputs: { fichier: "${{ steps.archive.outputs.fichier }}", sha256: "${{ steps.archive.outputs.sha256 }}" }
     defaults: { run: { working-directory: quand-acheter } }
     steps:
@@ -42,12 +47,17 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm, cache-dependency-path: quand-acheter/package-lock.json }
       - run: npm ci
+      # Images de partage déjà dessinées (une par contenu de carte) : seules les cartes changées sont redessinées.
+      - name: Images de partage déjà dessinées
+        uses: actions/cache/restore@v4
+        with: { path: "${{ runner.temp }}/partage", key: "partage-fr-${{ github.run_id }}", restore-keys: "partage-fr-" }
       - name: Construire quandacheter.com
         run: |
+          mkdir -p "$PARTAGE_CACHE"; ls "$PARTAGE_CACHE" | sort > /tmp/partage-avant
           npm run construire
           N=$(find out -type f | wc -l); echo "$N fichiers, $(du -sh out | cut -f1)"
           if [ "$N" -lt 3000 ] || [ ! -f out/index.html ]; then echo "Construction incomplète."; exit 1; fi
-        env: { SITE_URL: "https://quandacheter.com", NODE_OPTIONS: "--max-old-space-size=6144" }
+        env: { SITE_URL: "https://quandacheter.com", NODE_OPTIONS: "--max-old-space-size=6144", PARTAGE_CACHE: "${{ runner.temp }}/partage" }
       # L'envoi à Cloudflare Workers (réseau) et l'archive de secours (calcul) se font en même temps.
       - name: Déposer sur Cloudflare Workers (en arrière-plan)
         env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_DEPLOY_TOKEN }}", CLOUDFLARE_ACCOUNT_ID: "${{ secrets.CLOUDFLARE_ACCOUNT_ID }}", WRANGLER_SEND_METRICS: "false" }
@@ -56,15 +66,27 @@ jobs:
           ( cd worker && npx -y wrangler@4 deploy --env="" > /tmp/workers.log 2>&1; echo $? > /tmp/workers.code ) &
       - name: Archive de secours (Cloudflare Pages)
         id: archive
+        if: needs.neuf.outputs.pages == '1'
         run: |
           F="site-${{ github.run_id }}.tar.gz"; Z=$(command -v pigz || echo gzip)
-          tar --sort=name --mtime=@0 --owner=0 --group=0 -cf - -C out . | $Z -n > "/tmp/$F"
+          tar --sort=name --mtime=@0 --owner=0 --group=0 --exclude=./partage --exclude=./delen -cf - -C out . | $Z -n > "/tmp/$F"
           gh release view site -R "$R" >/dev/null 2>&1 || gh release create site -R "$R" --prerelease --title "Pages du site" --notes "Pages construites automatiquement, reprises par Cloudflare Pages."
           for i in 1 2 3; do gh release upload site "/tmp/$F" -R "$R" --clobber && break; [ $i = 3 ] && exit 1; sleep 15; done
           echo "fichier=$F" >> "$GITHUB_OUTPUT"; echo "sha256=$(sha256sum "/tmp/$F" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      # Cartes plus utilisées depuis 7 jours retirées ; sauvegarde seulement s'il y en a assez de nouvelles (une sauvegarde pèse ~1 Go).
+      - name: Élaguer les images de partage
+        id: partage
+        run: |
+          P="${{ runner.temp }}/partage"; find "$P" -name '*.tmp' -delete; find "$P" -name '*.png' -mtime +7 -delete
+          N=$(ls "$P" | sort | comm -13 /tmp/partage-avant - | wc -l); echo "$N nouvelles images de partage, $(ls "$P" | wc -l) en tout, $(du -sh "$P" | cut -f1)"
+          echo "nouvelles=$N" >> "$GITHUB_OUTPUT"; df -h / | tail -1
+      - name: Garder les images de partage
+        if: steps.partage.outputs.nouvelles >= 200
+        uses: actions/cache/save@v4
+        with: { path: "${{ runner.temp }}/partage", key: "partage-fr-${{ github.run_id }}" }
       - name: Fin du dépôt sur Cloudflare Workers
         run: |
-          for i in $(seq 1 360); do [ -f /tmp/workers.code ] && break; sleep 5; done
+          for i in $(seq 1 720); do [ -f /tmp/workers.code ] && break; sleep 5; done
           grep -v "^Uploaded [0-9]* of" /tmp/workers.log || true
           [ "$(cat /tmp/workers.code 2>/dev/null)" = 0 ] || { echo "Dépôt de quandacheter.com sur Workers raté ou trop long."; exit 1; }
   # Site néerlandais : s'il n'a pas pu être construit ou déposé, l'ancien reste en ligne et quandacheter.com est publié quand même.
@@ -72,7 +94,7 @@ jobs:
     needs: neuf
     if: needs.neuf.outputs.non != '1'
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 90
     outputs: { nl: "${{ steps.archive.outputs.nl }}" }
     defaults: { run: { working-directory: quand-acheter } }
     steps:
@@ -81,12 +103,16 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm, cache-dependency-path: quand-acheter/package-lock.json }
       - run: npm ci
+      - name: Images de partage déjà dessinées
+        uses: actions/cache/restore@v4
+        with: { path: "${{ runner.temp }}/partage", key: "partage-nl-${{ github.run_id }}", restore-keys: "partage-nl-" }
       - name: Construire wanneerkopen.com
         run: |
+          mkdir -p "$PARTAGE_CACHE"; ls "$PARTAGE_CACHE" | sort > /tmp/partage-avant
           npm run construire:nl
           N=$(find .nl/out -type f | wc -l); echo "$N fichiers, $(du -sh .nl/out | cut -f1)"
           if [ "$N" -le 3000 ] || [ ! -f .nl/out/index.html ] || [ ! -d .nl/worker ]; then echo "Construction incomplète."; exit 1; fi
-        env: { NODE_OPTIONS: "--max-old-space-size=6144" }
+        env: { NODE_OPTIONS: "--max-old-space-size=6144", PARTAGE_CACHE: "${{ runner.temp }}/partage" }
       - name: Déposer sur Cloudflare Workers (en arrière-plan)
         env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_DEPLOY_TOKEN }}", CLOUDFLARE_ACCOUNT_ID: "${{ secrets.CLOUDFLARE_ACCOUNT_ID }}", WRANGLER_SEND_METRICS: "false" }
         run: |
@@ -94,16 +120,28 @@ jobs:
           ( cd .nl/worker && npx -y wrangler@4 deploy --env nl > /tmp/workers.log 2>&1; echo $? > /tmp/workers.code ) &
       - name: Archive de secours (Cloudflare Pages)
         id: archive
+        if: needs.neuf.outputs.pages == '1'
         run: |
           G="site-nl-${{ github.run_id }}.tar.gz"; Z=$(command -v pigz || echo gzip)
-          tar --sort=name --mtime=@0 --owner=0 --group=0 -cf - -C .nl/out . | $Z -n > "/tmp/$G"
+          tar --sort=name --mtime=@0 --owner=0 --group=0 --exclude=./partage --exclude=./delen -cf - -C .nl/out . | $Z -n > "/tmp/$G"
           for i in 1 2 3; do gh release upload site "/tmp/$G" -R "$R" --clobber && echo "nl={\"fichier\":\"$G\",\"sha256\":\"$(sha256sum "/tmp/$G" | cut -d' ' -f1)\"}" >> "$GITHUB_OUTPUT" && break; sleep 15; done
+      # Cartes plus utilisées depuis 7 jours retirées ; sauvegarde seulement s'il y en a assez de nouvelles (une sauvegarde pèse ~1 Go).
+      - name: Élaguer les images de partage
+        id: partage
+        run: |
+          P="${{ runner.temp }}/partage"; find "$P" -name '*.tmp' -delete; find "$P" -name '*.png' -mtime +7 -delete
+          N=$(ls "$P" | sort | comm -13 /tmp/partage-avant - | wc -l); echo "$N nouvelles images de partage, $(ls "$P" | wc -l) en tout, $(du -sh "$P" | cut -f1)"
+          echo "nouvelles=$N" >> "$GITHUB_OUTPUT"; df -h / | tail -1
+      - name: Garder les images de partage
+        if: steps.partage.outputs.nouvelles >= 200
+        uses: actions/cache/save@v4
+        with: { path: "${{ runner.temp }}/partage", key: "partage-nl-${{ github.run_id }}" }
       - name: Fin du dépôt sur Cloudflare Workers
         run: |
-          for i in $(seq 1 360); do [ -f /tmp/workers.code ] && break; sleep 5; done
+          for i in $(seq 1 720); do [ -f /tmp/workers.code ] && break; sleep 5; done
           grep -v "^Uploaded [0-9]* of" /tmp/workers.log || true
           [ "$(cat /tmp/workers.code 2>/dev/null)" = 0 ] || { echo "Dépôt de wanneerkopen.com sur Workers raté ou trop long."; exit 1; }
-  # publication.json : les archives de secours et le commit construit ; ce commit prévient Cloudflare Pages.
+  # publication.json : les archives de secours et le commit construit ; ce commit prévient Cloudflare Pages (jusqu'au 14 décembre 2026).
   publier:
     needs: [neuf, fr, nl]
     if: always() && needs.fr.result == 'success'
@@ -113,7 +151,7 @@ jobs:
       - uses: actions/checkout@v4
         with: { ref: main }
       - name: Prévenir Cloudflare
-        env: { NLNEUF: "${{ needs.nl.result == 'success' && needs.nl.outputs.nl || '' }}" }
+        env: { NLNEUF: "${{ needs.nl.result == 'success' && needs.nl.outputs.nl || '' }}", PAGES: "${{ needs.neuf.outputs.pages }}" }
         run: |
           git config user.name "quandacheter-bot"
           git config user.email "actions@users.noreply.github.com"
@@ -121,13 +159,22 @@ jobs:
             git pull -q --rebase --autostash
             # Site néerlandais pas reconstruit : l'ancienne archive reste.
             NL=${NLNEUF:-$(node -p 'JSON.stringify(JSON.parse(require("fs").readFileSync("publication.json","utf8")).nl ?? null)')}
-            echo "{\"fichier\":\"${{ needs.fr.outputs.fichier }}\",\"sha256\":\"${{ needs.fr.outputs.sha256 }}\",\"nl\":$NL,\"source\":\"${{ needs.neuf.outputs.src }}\"}" > publication.json
-            git add publication.json && git commit -qm "Publication du $(date -u '+%F %H:%M')" && git push -q && exit 0
+            if [ "$PAGES" = 1 ]; then
+              echo "{\"fichier\":\"${{ needs.fr.outputs.fichier }}\",\"sha256\":\"${{ needs.fr.outputs.sha256 }}\",\"nl\":$NL,\"source\":\"${{ needs.neuf.outputs.src }}\"}" > publication.json; M=""
+            else
+              # Secours Pages arrêté : publication.json ne garde que le commit construit (lu par le job neuf), Pages ne construit plus rien.
+              echo "{\"pages\":false,\"source\":\"${{ needs.neuf.outputs.src }}\"}" > publication.json; M=" [CF-Pages-Skip]"
+            fi
+            git add publication.json && git commit -qm "Publication du $(date -u '+%F %H:%M')$M" && git push -q && exit 0
             git reset -q --hard origin/main; sleep 10
           done; exit 1
       - name: Garder les trois derniers dépôts
         continue-on-error: true
         run: gh release view site -R "$R" --json assets --jq '(.assets|map(select(.name|startswith("site-nl-")))|sort_by(.createdAt)|reverse|.[3:][].name),(.assets|map(select(.name|startswith("site-nl-")|not))|sort_by(.createdAt)|reverse|.[3:][].name)' | while read -r n; do gh release delete-asset site "$n" -R "$R" -y; done
+      # Une seule sauvegarde des images de partage par site (~1 Go chacune) : les plus anciennes sont effacées.
+      - name: Garder la dernière sauvegarde des images de partage
+        continue-on-error: true
+        run: for s in fr nl; do gh cache list -R "$R" --key "partage-$s-" --sort created_at --order desc --limit 50 --json id --jq '.[1:][].id' | while read -r i; do gh cache delete "$i" -R "$R"; done; done
       - name: Échec du site néerlandais
         if: needs.nl.result != 'success'
         run: echo "::warning::wanneerkopen.com n'a pas été republié ; l'ancienne version reste en ligne."

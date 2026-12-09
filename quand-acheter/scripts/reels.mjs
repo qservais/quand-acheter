@@ -54,32 +54,52 @@ const AUD = join(import.meta.dirname, "reels-audio");
 const sons = existsSync(join(AUD, "sons.json")) ? JSON.parse(readFileSync(join(AUD, "sons.json"), "utf8")) : null;
 const BPM = sons?.bpm ?? 140;
 
-// Minutage sur la grille de la musique : chaque temps arrondi à l'image (30 i/s), calculé depuis son indice.
-// Zone sûre Shorts/Reels/TikTok : x 120–888, y 288–1248 (l'appli dessine le reste).
-// Grammaire (HyperFrames motion.md, video-shotcraft trailer-grammar / slam-entrance / crash-zoom-punch) :
-// (mesures de 4 temps ; on change de plan sur la mesure, on coupe sur le temps)
-//  0–3 temps   ouverture en 3 coupes sèches d'un temps, titre déjà à l'écran (la 1re image est l'accroche) ;
-//  3–8         le fond vire au rouge sous le titre (colour flood), la remise s'écrase au 1er temps de la
-//              2e mesure (seul impact du film), puis la pastille blanche devient le fond des produits ;
-//  8, 16, 24   un produit toutes les 2 mesures : prix barré, compteur qui dévale, atterrissage sur le temps 3,
-//              remise sur le temps 4 ;
-//  32–40       fin en cercle depuis la remise : logotype tracé, adresse, « Lien en bio » tenu plus de 2 s.
+// Motion design sur la grille de la musique (140 BPM, mesures de 4 temps) : chaque temps arrondi à l'image (30 i/s),
+// calculé depuis son indice. Rien n'est un diaporama : typographie cinétique, prix qui roulent, formes et masques
+// pour chaque transition, caméra qui pousse en continu. Zone sûre Shorts/Reels/TikTok : x 120–888, y 288–1248.
+//  0–8 temps    fond noir, titre justifié déjà à l'écran (la 1re image est l'accroche) ; les lettres de « CHUTER »
+//               tombent hors du cadre (temps 1), un bloc rouge monte (temps 2), « jusqu'à », la remise roule de −0
+//               à −X % et s'écrase au 1er temps de la 2e mesure (seul impact du film) ;
+//  8, 16, 24    un produit toutes les 2 mesures, sur fond noir / rouge / noir, entré par un iris, un balayage
+//               diagonal puis vertical : carte photo qui vole en 3D, nom mot à mot, prix barré, compteur qui
+//               atterrit sur le temps 4, pastille sur le temps 4,5 ;
+//  32–40        iris rouge depuis la pastille : logotype tracé, slogan lettre à lettre, adresse, « Lien en bio ».
 const bt = (n) => Math.round((n * 60 / BPM) * 30) / 30;
-const T0 = bt(8), TP = bt(8), N = choix.length, fin = bt(8 + 8 * N), TOTAL = bt(16 + 8 * N);
+const W = bt(0.75); // durée d'un volet (il se referme sur le temps fort)
+const N = choix.length, T0 = bt(8), TP = bt(8), fin = bt(8 + 8 * N), TOTAL = bt(16 + 8 * N);
 const prixA = (x) => eur(x.avant, deci(x.avant) || deci(x.prix));
 const prixN = (x) => eur(x.prix, deci(x.avant) || deci(x.prix));
-// Taille du grand prix selon sa longueur (tient dans 720 px).
-const taille = (x) => Math.min(124, Math.floor(720 / (Math.max(prixA(x).length, prixN(x).length) * 0.56)));
-const scene = (x, i) => { const nom = lignes(x.nom, 22, 2);
-  return `<div id="p${i}" class="clip scene" data-start="${bt(8 + 8 * i)}" data-duration="${TP}" data-track-index="1"><div class="in" id="p${i}-in"><div class="cam" id="p${i}-cam">
-    <div class="ombre" id="p${i}-om" data-t="−${x.baisse}%" data-layout-ignore></div>
-    <div class="barre">${choix.map((_, k) => `<b><i id="p${i}-b${k}"></i></b>`).join("")}</div>
-    <div class="photo" id="p${i}-ph"><img src="assets/p${i}.png" alt=""></div>
-    <div class="pill" id="p${i}-pc">−${x.baisse} %</div>${x.plusBas ? `<div class="bas" id="p${i}-bas">Plus bas jamais vu</div>` : ""}
-    <div class="nom" id="p${i}-nom">${nom.map(esc).join("<br>")}</div>
-    ${x.chez ? `<div class="chez" id="p${i}-chez">chez ${esc(x.chez)}</div>` : ""}
-    <div class="prix" data-layout-allow-overlap style="--t:${taille(x)}px"><div class="avant" id="p${i}-av"><span>${prixA(x)}<i id="p${i}-tr"></i></span></div><div class="neuf" id="p${i}-nf">${prixA(x)}</div><div class="onde" id="p${i}-on"></div></div>
-  </div></div></div>`; };
+// Chasse de Hanken Grotesk en graisse 800 (millièmes d'em, mesurée dans Chromium) : titres justifiés sans mesure asynchrone.
+const ADV = { 0: 560, 1: 560, 2: 560, 3: 560, 4: 560, 5: 560, 6: 560, 7: 560, 8: 560, 9: 560, A: 686, B: 615, C: 711, D: 671, E: 575, F: 555, G: 737, H: 698, I: 269, J: 557, K: 672, L: 507, M: 862, N: 694, O: 747, P: 564, Q: 789, R: 615, S: 579, T: 583, U: 658, V: 677, W: 987, X: 679, Y: 632, Z: 613, À: 686, Â: 686, Ç: 711, É: 575, È: 575, Ê: 575, Ë: 575, Î: 269, Ï: 269, Ô: 747, Ù: 658, Û: 658, Ü: 658, " ": 260, " ": 260, "%": 731, "€": 560, "−": 560, "-": 327, ",": 240, ".": 240, "'": 199, "’": 273, "!": 256, "?": 514, "/": 322, ":": 240, "&": 705, "+": 560 };
+const em = (t, ls) => [...t].reduce((a, c) => a + (ADV[c] ?? 600), 0) / 1000 + ls * [...t].length;
+const fit = (t, w, ls = -0.03, max = 999) => Math.min(max, Math.floor(w / em(t, ls)));
+const lettres = (t) => [...t].map((c) => `<span class="l">${c === " " ? "&nbsp;" : esc(c)}</span>`).join("");
+const mots = (lignesTxt) => lignesTxt.map((l) => l.split(" ").map((w) => `<span class="m"><span class="w">${esc(w)}</span></span>`).join(" ")).join("<br>");
+// Fonds alternés et couleurs qui en découlent.
+const FOND = (i) => (i % 2 ? ROUGE : ENCRE);
+const defile = (id, t, y, trait) => `<div class="defile" id="${id}" data-t="${esc(t)}" style="top:${y}px;--trait:${trait}" data-layout-ignore></div>`;
+const rangee = (t) => Array(8).fill(t).join("  •  ");
+
+// Accroche : trois lignes justifiées sur 768 px.
+const L1 = "CES PRIX", L2 = "VIENNENT DE", L3 = "CHUTER";
+const tailles = [L1, L2, L3].map((t) => fit(t, 700));
+const tops = [64]; for (let k = 1; k < 3; k++) tops[k] = tops[k - 1] + tailles[k - 1] * 0.9;
+const ligne = (id, t, k, cls = "") => `<div class="ligne ${cls}" id="${id}" style="top:${Math.round(tops[k])}px;font-size:${tailles[k]}px">${lettres(t)}</div>`;
+
+const scene = (x, i) => { const nom = lignes(x.nom, 21, 2), sur = i % 2 ? ROUGE : ENCRE, txt = "#ffffff", t = fit(prixA(x), 680, -0.045, 138);
+  const trait = i % 2 ? "rgba(255,255,255,.22)" : "rgba(255,255,255,.11)";
+  return `<div id="p${i}" class="clip scene" data-start="${+(bt(8 + 8 * i) - W).toFixed(3)}" data-duration="${+(TP + W).toFixed(3)}" data-track-index="${1 + (i % 2)}">
+  <div class="stage" id="p${i}-st" style="background:${sur}">
+    ${defile(`p${i}-d0`, rangee(`−${x.baisse} %`), -60, trait)}${defile(`p${i}-d1`, rangee(`−${x.baisse} %`), 1280, trait)}${defile(`p${i}-d2`, rangee(`−${x.baisse} %`), 1580, trait)}
+    <div class="in"><div class="cam" id="p${i}-cam"><div class="punch" id="p${i}-pu">
+      <div class="idx" id="p${i}-idx"><b>0${i + 1}</b>/0${N}</div>${x.plusBas ? `<div class="bas" id="p${i}-bas">Plus bas jamais vu</div>` : ""}
+      <div class="carte" id="p${i}-ca"><div class="photo"><img src="assets/p${i}.png" alt=""></div>
+        <div class="pill ${i % 2 ? "noire" : ""}" id="p${i}-pc">−${x.baisse} %</div></div>
+      <div class="nom" id="p${i}-nom" style="color:${txt}">${mots(nom)}</div>
+      ${x.chez ? `<div class="chez" id="p${i}-chez">chez ${esc(x.chez)}</div>` : ""}
+      <div class="prix" data-layout-allow-overlap style="--t:${t}px"><div class="avant" id="p${i}-av"><span>${prixA(x)}<i id="p${i}-tr" style="background:${i % 2 ? ENCRE : ROUGE}"></i></span></div><div class="neuf" id="p${i}-nf" style="color:${i % 2 ? "#ffffff" : ROUGE}">${prixA(x)}</div><div class="onde" id="p${i}-on" style="border-color:${i % 2 ? "#ffffff" : ROUGE}"></div></div>
+    </div></div></div>
+  </div><div class="lame" id="p${i}-lame"></div></div>`; };
 
 // Sons placés sur l'image qui les cause : le premier transitoire franc arrive une image après le geste.
 const pistes = [];
@@ -92,14 +112,13 @@ if (sons) {
     const d = Math.min(duree(f.fichier), +(TOTAL - at).toFixed(3)); let l = fins.findIndex((e) => e <= at); if (l < 0) l = fins.length; fins[l] = at + d;
     pistes.push(`<audio id="sfx${pistes.length}" class="clip" src="assets/audio/${f.fichier}" data-start="${at}" data-duration="${d}" data-track-index="${9 + l}" data-volume="${f.volume ?? 0.8}"></audio>`); };
   const n = { whoosh: 0, pop: 0 };
-  [1, 2].forEach((b) => son(prend("whoosh", n.whoosh++), bt(b)));
-  son(prend("whoosh", n.whoosh++), bt(3) - 0.05);
-  son(sons.impact, bt(4));
-  son(sons.whooshLong, T0 - 0.1); // le pic du souffle sur l'instant le plus rapide de la pastille qui grandit
+  son(prend("whoosh", n.whoosh++), bt(1) + 0.12); // les lettres de « CHUTER » tombent
+  son(prend("whoosh", n.whoosh++), bt(2) + 0.1); // le bloc rouge monte
+  son(sons.impact, bt(4)); // la remise s'écrase
   choix.forEach((_, i) => { const s = bt(8 + 8 * i);
-    if (i > 0) son(prend("whoosh", n.whoosh++), s - 0.04);
-    son(prend("pop", n.pop++), s + bt(3)); son(prend("pop", n.pop++), s + bt(4)); });
-  son(sons.whooshLong, fin + 0.36);
+    son(i ? prend("whoosh", n.whoosh++) : sons.whooshLong, s - 0.06); // volet d'entrée (pic sur sa fin)
+    son(prend("pop", n.pop++), s + bt(4)); son(prend("pop", n.pop++), s + bt(4.5)); });
+  son(sons.whooshLong, fin - 0.06);
   const m = sons.musique;
   pistes.unshift(`<audio id="music" class="clip" data-timeline-role="music" src="assets/audio/${m.fichier}" data-start="0" data-duration="${TOTAL}" data-media-start="${m.debut ?? 0}" data-track-index="8" data-volume="${m.volume ?? 0.5}" data-fade-out="0.8"></audio>`);
   mkdirSync(join(P, "assets", "audio"), { recursive: true });
@@ -113,148 +132,169 @@ const html = `<!doctype html>
 <style>
 @font-face { font-family: "Hanken Grotesk"; src: url("assets/fonts/HankenGrotesk.ttf"); font-weight: 100 900; }
 * { margin: 0; padding: 0; box-sizing: border-box; }
-html, body { width: 1080px; height: 1920px; overflow: hidden; background: #fff; }
-#root { position: relative; width: 100%; height: 100%; font-family: "Hanken Grotesk", sans-serif; color: ${ENCRE}; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: ${ENCRE}; }
+#root { position: relative; width: 100%; height: 100%; font-family: "Hanken Grotesk", sans-serif; color: #fff; }
 .scene { position: absolute; inset: 0; overflow: hidden; }
-.in { position: absolute; left: 120px; top: 288px; width: 768px; height: 960px; }
-.cam { position: absolute; inset: 0; transform-origin: 384px 847px; }
-/* Accroche : 3 coupes sous le titre, puis le fond vire au rouge et la remise s'écrase */
-#s0-fond { position: absolute; inset: 0; background: #fff; z-index: 0; }
-#s0 .in { z-index: 1; }
-.acc { position: absolute; left: 0; right: 0; top: 40px; text-align: center; font-size: 104px; font-weight: 800; letter-spacing: -0.04em; line-height: 1.0; z-index: 3; }
-.acc em { font-style: normal; color: ${ROUGE}; }
-.coupe { position: absolute; left: 64px; top: 430px; width: 640px; height: 500px; }
-.coupe img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
-.coupe .pill { left: -4px; top: -40px; }
-.pre { position: absolute; left: 0; right: 0; top: 410px; text-align: center; color: #fff; font-size: 60px; font-weight: 700; z-index: 3; }
-.grosw { position: absolute; left: 0; right: 0; top: 520px; text-align: center; z-index: 1; }
-.gros { position: relative; display: inline-block; white-space: nowrap; background: #fff; color: ${ROUGE}; font-size: 210px; font-weight: 800; letter-spacing: -0.05em; padding: 0 64px; border-radius: 200px; line-height: 1.16; }
+.stage { position: absolute; inset: 0; overflow: hidden; }
+.in { position: absolute; left: 120px; top: 288px; width: 768px; height: 960px; perspective: 1600px; }
+.cam { position: absolute; inset: 0; transform-origin: 384px 480px; }
+.punch { position: absolute; inset: 0; transform-origin: 384px 700px; }
+.l { display: inline-block; }
+.m { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.08em; }
+.w { display: inline-block; }
+/* Bandeaux de texte géant en contour qui défilent (décor, rien à lire) */
+.defile { position: absolute; left: -200px; height: 300px; white-space: nowrap; }
+.defile::before { content: attr(data-t); font-size: 300px; font-weight: 900; line-height: 1; letter-spacing: -0.04em; color: transparent; -webkit-text-stroke: 3px var(--trait); }
+.lame { position: absolute; background: #fff; opacity: 0; pointer-events: none; }
+/* Accroche */
+#s0 .stage { background: ${ENCRE}; }
+#s0-rouge { position: absolute; inset: 0; background: ${ROUGE}; clip-path: polygon(0% 115%, 100% 100%, 100% 115%, 0% 115%); }
+.ligne { position: absolute; left: 34px; white-space: nowrap; font-weight: 800; letter-spacing: -0.03em; line-height: 0.9; color: #fff; }
+.ligne.rouge { color: ${ROUGE}; }
+.pre { position: absolute; left: 0; right: 0; top: 350px; text-align: center; font-size: 64px; font-weight: 800; letter-spacing: -0.02em; }
+.grosw { position: absolute; left: 0; right: 0; top: 450px; text-align: center; }
+.gros { position: relative; display: inline-block; white-space: nowrap; background: #fff; color: ${ROUGE}; font-size: 230px; font-weight: 800; letter-spacing: -0.05em; padding: 0 60px; border-radius: 200px; line-height: 1.16; font-variant-numeric: tabular-nums; }
 #s0-ring { position: absolute; left: 50%; top: 50%; width: 200px; height: 200px; margin: -100px 0 0 -100px; border-radius: 50%; border: 12px solid #fff; opacity: 0; }
-#s0-flash { position: absolute; inset: 0; background: #fff; opacity: 0; z-index: 4; }
+#s0-flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
 /* Produits */
-/* Grand pourcentage fantôme qui défile sous la zone sûre (décor sous l'interface de l'appli, rien à lire). */
-.ombre { position: absolute; left: -40px; top: 990px; height: 400px; }
-.ombre::before { content: attr(data-t); font-size: 400px; font-weight: 800; letter-spacing: -0.06em; color: #f1f1f2; white-space: nowrap; line-height: 1; }
-.barre { position: absolute; left: 24px; right: 24px; top: 0; display: flex; gap: 10px; }
-.barre b { flex: 1; height: 8px; border-radius: 4px; background: #e6e6e8; overflow: hidden; }
-.barre i { display: block; height: 100%; background: ${ENCRE}; transform-origin: left center; }
-.pill { position: absolute; left: 24px; top: 36px; z-index: 2; background: ${ROUGE}; color: #fff; font-size: 76px; font-weight: 800; letter-spacing: -0.03em; padding: 2px 34px 4px; border-radius: 80px; white-space: nowrap; }
-.bas { position: absolute; right: 24px; top: 58px; z-index: 2; background: ${VERT}; color: #fff; font-size: 34px; font-weight: 700; padding: 12px 24px; border-radius: 60px; }
-.photo { position: absolute; left: 94px; top: 118px; width: 580px; height: 436px; mix-blend-mode: multiply; }
+.idx { position: absolute; left: 30px; top: 40px; font-size: 40px; font-weight: 700; color: rgba(255,255,255,.88); letter-spacing: -0.02em; }
+.idx b { font-size: 52px; font-weight: 800; color: #fff; }
+.bas { position: absolute; right: 30px; top: 46px; background: ${VERT}; color: #fff; font-size: 32px; font-weight: 700; padding: 10px 22px; border-radius: 60px; }
+.carte { position: absolute; left: 104px; top: 150px; width: 560px; height: 390px; background: #fff; border-radius: 34px; box-shadow: 0 40px 70px rgba(0,0,0,.45), 0 10px 20px rgba(0,0,0,.25); transform-style: preserve-3d; }
+.photo { position: absolute; inset: 26px; }
 .photo img { width: 100%; height: 100%; object-fit: contain; }
-.nom { position: absolute; left: 24px; right: 24px; top: 566px; text-align: center; font-size: 48px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
-.chez { position: absolute; left: 0; right: 0; top: 684px; text-align: center; font-size: 34px; font-weight: 600; color: ${GRIS}; }
-.prix { position: absolute; left: 0; right: 0; top: 736px; height: 190px; }
-.avant, .neuf { position: absolute; left: 0; right: 0; margin: 0 auto; width: fit-content; top: 46px; text-align: center; font-size: var(--t); font-weight: 800; letter-spacing: -0.045em; line-height: 1.05; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.avant { transform-origin: 50% 0; }
+.pill { position: absolute; left: -34px; top: -40px; background: ${ROUGE}; color: #fff; font-size: 72px; font-weight: 800; letter-spacing: -0.03em; padding: 0 30px 4px; border-radius: 80px; white-space: nowrap; box-shadow: 0 14px 30px rgba(0,0,0,.35); }
+.pill.noire { background: ${ENCRE}; }
+.nom { position: absolute; left: 0; right: 0; top: 560px; text-align: center; font-size: 48px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
+.chez { position: absolute; left: 0; right: 0; top: 668px; text-align: center; font-size: 32px; font-weight: 600; color: rgba(255,255,255,.8); }
+.prix { position: absolute; left: 0; right: 0; top: 704px; height: 214px; }
+.avant, .neuf { position: absolute; left: 0; right: 0; margin: 0 auto; width: fit-content; top: 60px; font-size: var(--t); font-weight: 800; letter-spacing: -0.045em; line-height: 1.0; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.avant { transform-origin: 50% 0; color: #fff; }
 .avant span { position: relative; display: inline-block; }
-.avant i { position: absolute; left: -5%; width: 110%; top: 46%; height: 13px; border-radius: 8px; background: ${ROUGE}; transform-origin: left center; }
-.neuf { color: ${ROUGE}; }
-.onde { position: absolute; left: 50%; top: 111px; width: 160px; height: 160px; margin: -80px 0 0 -80px; border-radius: 50%; border: 8px solid ${ROUGE}; opacity: 0; }
+.avant i { position: absolute; left: -5%; width: 110%; top: 46%; height: 14px; border-radius: 8px; transform-origin: left center; }
+.onde { position: absolute; left: 50%; top: 134px; width: 160px; height: 160px; margin: -80px 0 0 -80px; border-radius: 50%; border: 8px solid; opacity: 0; }
 /* Fin */
-#fin { background: ${ROUGE}; }
-#fin .in { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: #fff; }
+#fin .stage { background: ${ROUGE}; }
+#fin .cam { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
 .wm { overflow: visible; }
 .wm path { fill: none; stroke-width: 13; stroke-dasharray: 1; }
-.slogan { font-size: 50px; font-weight: 700; letter-spacing: -0.02em; margin: 56px 0 60px; line-height: 1.1; }
-.cta { background: #fff; color: ${ROUGE}; font-size: 66px; font-weight: 800; letter-spacing: -0.02em; padding: 24px 56px; border-radius: 100px; }
-.bio { font-size: 46px; font-weight: 700; margin-top: 44px; }
+.slogan { font-size: 58px; font-weight: 800; letter-spacing: -0.03em; margin: 54px 0 56px; line-height: 1.05; }
+.cta { background: #fff; color: ${ROUGE}; font-size: 66px; font-weight: 800; letter-spacing: -0.02em; padding: 24px 56px; border-radius: 100px; box-shadow: 0 20px 40px rgba(0,0,0,.25); }
+.bio { font-size: 46px; font-weight: 800; margin-top: 44px; }
 </style></head>
 <body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="${TOTAL}" data-width="1080" data-height="1920">
-  <div id="s0" class="clip scene" data-start="0" data-duration="${T0}" data-track-index="0"><div id="s0-fond"></div><div class="in" id="s0-in">
-    <div class="acc" id="s0-t">Ces prix<br>viennent de<br><em id="s0-em">chuter</em></div>
-    ${choix.map((x, i) => `<div class="coupe" id="c${i}"><img src="assets/c${i}.png" alt=""><div class="pill" id="c${i}-pc">−${x.baisse} %</div></div>`).join("\n    ")}
-    <div class="pre" id="s0-pre" data-layout-allow-overlap>jusqu’à</div>
-    <div class="grosw"><div class="gros" id="s0-g">−${choix[0].baisse} %<div id="s0-ring"></div></div></div>
-  </div><div id="s0-flash"></div></div>
-  ${choix.map(scene).join("\n  ")}
-  <div id="fin" class="clip scene" data-start="${fin}" data-duration="${+(TOTAL - fin).toFixed(3)}" data-track-index="0"><div class="in" id="fin-in">
-    ${marque("fin-wm", 680, "#fff", "#fff")}
-    <div class="slogan" id="fin-s">Les vrais prix,<br>suivis chaque jour</div>
-    <div class="cta" id="fin-c">quandacheter.com</div>
-    <div class="bio" id="fin-b">Lien en bio</div>
+  <div id="s0" class="clip scene" data-start="0" data-duration="${T0}" data-track-index="0"><div class="stage" id="s0-st">
+    ${defile("s0-d0", rangee("PRIX EN CHUTE"), 1300, "rgba(255,255,255,.10)")}${defile("s0-d1", rangee("PRIX EN CHUTE"), 1600, "rgba(255,255,255,.10)")}
+    <div id="s0-rouge"></div>
+    <div class="in"><div class="cam" id="s0-cam">
+      ${ligne("s0-l1", L1, 0)}${ligne("s0-l2", L2, 1)}${ligne("s0-l3", L3, 2, "rouge")}
+      <div class="pre" id="s0-pre" data-layout-allow-overlap>${mots(["jusqu’à"])}</div>
+      <div class="grosw"><div class="gros" id="s0-g"><span id="s0-n">−0 %</span><div id="s0-ring"></div></div></div>
+    </div></div>
+    <div id="s0-flash"></div>
   </div></div>
+  ${choix.map(scene).join("\n  ")}
+  <div id="fin" class="clip scene" data-start="${+(fin - W).toFixed(3)}" data-duration="${+(TOTAL - fin + W).toFixed(3)}" data-track-index="3"><div class="stage" id="fin-st">
+    ${defile("fin-d0", rangee("QUANDACHETER.COM"), -60, "rgba(255,255,255,.2)")}${defile("fin-d1", rangee("QUANDACHETER.COM"), 1290, "rgba(255,255,255,.2)")}${defile("fin-d2", rangee("QUANDACHETER.COM"), 1590, "rgba(255,255,255,.2)")}
+    <div class="in"><div class="cam" id="fin-cam">
+      ${marque("fin-wm", 680, "#fff", "#fff")}
+      <div class="slogan" id="fin-s">${lettres("Les vrais prix,")}<br>${lettres("suivis chaque jour")}</div>
+      <div class="cta" id="fin-c">quandacheter.com</div>
+      <div class="bio" id="fin-b">Lien en bio</div>
+    </div></div>
+  </div><div class="lame" id="fin-lame"></div></div>
   ${pistes.join("\n  ")}
 </div>
 <script>
 const tl = gsap.timeline({ paused: true });
 const bt = (n) => Math.round((n * 60 / ${BPM}) * 30) / 30;
-const P = ${JSON.stringify(choix.map((x) => ({ a: x.avant, n: x.prix, d: deci(x.avant) || deci(x.prix) })))};
+const W = ${W}, TP = ${TP}, FIN = ${fin}, TOTAL = ${TOTAL};
+const P = ${JSON.stringify(choix.map((x) => ({ a: x.avant, n: x.prix, d: deci(x.avant) || deci(x.prix), b: x.baisse })))};
 const eur = (v, d) => v.toLocaleString("fr-BE", { minimumFractionDigits: d ? 2 : 0, maximumFractionDigits: d ? 2 : 0 }) + " €";
 // NB : un fromTo affiche son état de départ dès le début du film ; immediateRender: false pour ce qui doit rester caché avant.
-// Secousse à enveloppe exponentielle, une valeur par image (rejouable à n'importe quel instant).
 const shake = (sel, t, amp, n) => { for (let k = 0; k < n; k++) tl.set(sel, { x: (k % 2 ? -1 : 1) * amp * Math.exp(-k / 1.8), y: (k % 2 ? 1 : -1) * amp * 0.7 * Math.exp(-k / 1.8) }, t + k / 30); tl.set(sel, { x: 0, y: 0 }, t + n / 30); };
+// Bandeaux qui défilent en sens alternés pendant toute la scène.
+const defile = (sc, debut, duree) => document.querySelectorAll("#" + sc + " .defile").forEach((el, k) => tl.fromTo(el, { x: k % 2 ? -900 : 0 }, { x: k % 2 ? 0 : -900, duration: duree, ease: "none" }, debut));
+// Caméra qui pousse en continu (1 → 1,04), linéaire : rien n'est jamais immobile.
+const pousse = (sel, debut, duree) => tl.fromTo(sel, { scale: 1 }, { scale: 1.04, duration: duree, ease: "none" }, debut);
 
-// 1. Ouverture : 3 coupes sèches d'un temps. Chaque plan arrive un peu grand et se pose (réplique d'obturateur),
-//    puis pousse lentement ; la remise s'écrase sur la photo. La 1re image montre déjà titre, produit et remise.
-[0, 1, 2].forEach((i) => {
-  const t = bt(i), c = "#c" + i;
-  tl.set(c, { autoAlpha: i === 0 ? 1 : 0 }, 0);
-  if (i > 0) tl.set(c, { autoAlpha: 1 }, t);
-  if (i < 2) tl.set(c, { autoAlpha: 0 }, bt(i + 1));
-  // Le 1er plan est la vignette : posé dès l'image 0 (pas d'arrivée), il pousse seulement.
-  if (i > 0) tl.fromTo(c, { scale: 1.1, y: -18 }, { scale: 1, y: 0, duration: 0.2, ease: "expo.out" }, t);
-  tl.fromTo(c, { scale: 1 }, { scale: 1.04, duration: bt(i + 1) - t - (i ? 0.2 : 0), ease: "none", immediateRender: !i }, t + (i ? 0.2 : 0));
-  if (i > 0) tl.fromTo(c + "-pc", { scale: 1.45, rotation: -10 }, { scale: 1, rotation: -4, duration: 0.24, ease: "back.out(2.2)" }, t);
-  else tl.set(c + "-pc", { rotation: -4 }, 0);
-});
-// 2. Le fond vire au rouge sous le titre (qui reste), la photo s'efface, « jusqu'à », puis la remise s'écrase.
-const f = bt(3), g = bt(4);
-tl.to("#c2", { scale: 0.7, autoAlpha: 0, filter: "blur(14px)", duration: 0.26, ease: "power3.in" }, f - 0.12);
-tl.fromTo("#s0-fond", { backgroundColor: "#ffffff" }, { backgroundColor: "${ROUGE}", duration: 0.4, ease: "power2.inOut" }, f - 0.1);
-tl.to("#s0-t", { color: "#ffffff", duration: 0.4, ease: "power2.inOut" }, f - 0.1);
-tl.to("#s0-em", { color: "#ffffff", duration: 0.4, ease: "power2.inOut" }, f - 0.1);
-tl.fromTo("#s0-pre", { autoAlpha: 0, filter: "blur(8px)" }, { autoAlpha: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, f + 0.2);
-// Remise suspendue devant l'objectif (grande, floue, à demi transparente), puis ease-in : elle s'écrase sur le temps 4.
-tl.fromTo("#s0-g", { autoAlpha: 0, scale: 2.8, rotation: 6, filter: "blur(12px)" }, { autoAlpha: 0.85, scale: 2.6, filter: "blur(10px)", duration: g - f - 0.4, ease: "none" }, f + 0.2);
-tl.to("#s0-g", { autoAlpha: 1, scale: 0.96, rotation: 0, filter: "blur(0px)", duration: 0.2, ease: "power2.in" }, g - 0.2);
-tl.to("#s0-g", { scale: 1, duration: 0.55, ease: "elastic.out(1, 0.45)" }, g);
-tl.fromTo("#s0-ring", { scale: 0.6, opacity: 1 }, { scale: 10, opacity: 0, duration: 0.6, ease: "power3.out", immediateRender: false }, g);
+// 1. Accroche (fond noir) : la 1re image est déjà le titre complet.
+defile("s0", 0, ${T0}); pousse("#s0-cam", 0, ${T0});
+tl.fromTo("#s0-l1", { x: -10 }, { x: 0, duration: bt(1), ease: "power2.out" }, 0);
+tl.fromTo("#s0-l2", { x: 10 }, { x: 0, duration: bt(1), ease: "power2.out" }, 0);
+// Temps 1 : les lettres de « CHUTER » tombent hors du cadre, une par une, en tournant.
+gsap.utils.toArray("#s0-l3 .l").forEach((el, k) => { const t = bt(1) + k * 0.045;
+  tl.to(el, { y: -26, rotation: (k % 2 ? 1 : -1) * 4, duration: 0.1, ease: "power2.out" }, t);
+  tl.to(el, { y: 1500, rotation: (k % 2 ? 1 : -1) * (25 + k * 9), duration: 0.6, ease: "power3.in" }, t + 0.1); });
+// Temps 2 : un bloc rouge monte derrière le titre, bord en biais.
+tl.to("#s0-rouge", { clipPath: "polygon(0% -12%, 100% -28%, 100% 115%, 0% 115%)", duration: bt(1), ease: "expo.inOut" }, bt(2) - bt(0.25));
+// Temps 3 : « jusqu'à » monte de son masque ; la remise arrive devant l'objectif en roulant de −0 à −X %.
+tl.fromTo("#s0-pre .w", { yPercent: 110 }, { yPercent: 0, duration: 0.35, ease: "expo.out" }, bt(3));
+const g = bt(4), o0 = { v: 0 };
+tl.fromTo("#s0-g", { autoAlpha: 0, scale: 2.8, rotation: 7, filter: "blur(12px)" }, { autoAlpha: 0.9, scale: 2.55, filter: "blur(9px)", duration: g - 0.2 - bt(3.25), ease: "none" }, bt(3.25));
+tl.to("#s0-g", { autoAlpha: 1, scale: 0.95, rotation: -2, filter: "blur(0px)", duration: 0.2, ease: "power2.in" }, g - 0.2);
+tl.fromTo(o0, { v: 0 }, { v: P[0].b, duration: g - bt(3.25), ease: "power2.in", onUpdate: () => { document.querySelector("#s0-n").textContent = "−" + Math.round(o0.v) + " %"; } }, bt(3.25));
+tl.to("#s0-g", { scale: 1, rotation: -2, duration: 0.55, ease: "elastic.out(1, 0.42)" }, g);
+tl.fromTo("#s0-ring", { scale: 0.6, opacity: 1 }, { scale: 11, opacity: 0, duration: 0.6, ease: "power3.out", immediateRender: false }, g);
 tl.fromTo("#s0-flash", { opacity: 0.9 }, { opacity: 0, duration: 0.14, ease: "power2.out", immediateRender: false }, g);
-shake("#s0-in", g, 20, 6);
-// La pastille blanche devient le monde : elle grandit au-delà du cadre, le reste flou s'efface.
-const w = bt(6.5);
-tl.to(["#s0-t", "#s0-pre"], { autoAlpha: 0, filter: "blur(15px)", duration: 0.3, ease: "power2.in" }, w);
-tl.to("#s0-g", { scale: 14, color: "#ffffff", borderRadius: 0, duration: ${T0} - w, ease: "power3.in" }, w);
+shake("#s0-st", g, 22, 6);
+tl.to(["#s0-l1", "#s0-l2"], { x: (k) => (k ? 12 : -12), duration: bt(4), ease: "none" }, g);
 
-// 3. Produits : le prix d'avant se fait barrer et monte se ranger, le compteur dévale et atterrit sur le temps 3,
-//    la remise claque sur le temps 4.
+// 2. Produits.
 P.forEach((p, i) => {
-  const s = bt(8 + 8 * i), q = (id) => "#p" + i + "-" + id, land = s + bt(3), badge = s + bt(4), bas = s + bt(4.5);
-  if (i === 0) tl.fromTo(q("in"), { autoAlpha: 0, scale: 1.06 }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: "expo.out" }, s - 0.02);
-  else if (i % 2) tl.fromTo(q("in"), { x: 320, filter: "blur(18px)" }, { x: 0, filter: "blur(0px)", duration: 0.32, ease: "expo.out" }, s);
-  else tl.fromTo(q("in"), { y: 420, filter: "blur(18px)" }, { y: 0, filter: "blur(0px)", duration: 0.34, ease: "expo.out" }, s);
-  for (let k = 0; k < P.length; k++) tl.fromTo(q("b" + k), { scaleX: k < i ? 1 : 0 }, { scaleX: k <= i ? 1 : 0, duration: k === i ? ${TP} : 0.01, ease: "none" }, s);
-  tl.fromTo(q("om"), { x: 140 }, { x: -180, duration: ${TP}, ease: "none" }, s);
-  tl.fromTo(q("ph"), { scale: 1.18, y: 24 }, { scale: 1, y: 0, duration: 1.0, ease: "expo.out" }, s);
-  tl.fromTo(q("nom"), { autoAlpha: 0, filter: "blur(8px)" }, { autoAlpha: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, s + 0.12);
-  tl.fromTo(q("av"), { autoAlpha: 0, filter: "blur(8px)" }, { autoAlpha: 1, filter: "blur(0px)", duration: 0.15, ease: "power4.out" }, s + 0.2);
-  tl.fromTo(q("tr"), { scaleX: 0 }, { scaleX: 1, duration: 0.22, ease: "power3.out" }, s + 0.42);
-  // L'ancien prix rétrécit et monte se ranger au-dessus ; le nouveau prend sa place et dévale.
-  tl.to(q("av"), { scale: 0.42, y: -46, color: "${GRIS}", duration: 0.38, ease: "power3.inOut" }, s + 0.62);
-  tl.fromTo(q("nf"), { autoAlpha: 0, scale: 1.2 }, { autoAlpha: 1, scale: 1.06, duration: 0.18, ease: "power2.out" }, s + 0.66);
+  const s = bt(8 + 8 * i), q = (id) => "#p" + i + "-" + id, land = s + bt(4), badge = s + bt(4.5), bas = s + bt(1.25), e = s + TP;
+  defile("p" + i, s - W, TP + W); pousse(q("cam"), s - W, TP + W);
+  // Volet d'entrée qui se referme sur le temps fort : iris, balayage diagonal, puis vertical ; une lame blanche le précède.
+  if (i === 0) {
+    tl.fromTo(q("st"), { clipPath: "circle(0px at 540px 880px)" }, { clipPath: "circle(1500px at 540px 880px)", duration: W, ease: "power3.in" }, s - W);
+    tl.set(q("lame"), { left: 440, top: 780, width: 200, height: 200, borderRadius: "50%", background: "transparent", border: "16px solid #fff", opacity: 1 }, s - W);
+    tl.fromTo(q("lame"), { scale: 0 }, { scale: 15, duration: W, ease: "power3.in" }, s - W);
+    tl.set(q("lame"), { opacity: 0 }, s);
+  } else if (i % 2) {
+    tl.fromTo(q("st"), { clipPath: "polygon(0% 0%, 0% 0%, -32% 100%, -32% 100%)" }, { clipPath: "polygon(0% 0%, 135% 0%, 103% 100%, -32% 100%)", duration: W, ease: "power3.in" }, s - W);
+    tl.set(q("lame"), { left: -60, top: -300, width: 54, height: 2520, rotation: 9.6, opacity: 1 }, s - W);
+    tl.fromTo(q("lame"), { x: -120 }, { x: 1300, duration: W, ease: "power3.in" }, s - W);
+    tl.set(q("lame"), { opacity: 0 }, s);
+  } else {
+    tl.fromTo(q("st"), { clipPath: "polygon(0% 100%, 100% 115%, 100% 115%, 0% 115%)" }, { clipPath: "polygon(0% -18%, 100% 0%, 100% 115%, 0% 115%)", duration: W, ease: "power3.in" }, s - W);
+    tl.set(q("lame"), { left: -300, top: 0, width: 1680, height: 54, rotation: 14.9, opacity: 1 }, s - W);
+    tl.fromTo(q("lame"), { y: 2080 }, { y: -400, duration: W, ease: "power3.in" }, s - W);
+    tl.set(q("lame"), { opacity: 0 }, s);
+  }
+  // La carte vole en 3D et se pose, légèrement inclinée, puis continue de tourner doucement.
+  tl.fromTo(q("ca"), { x: 760, rotationY: -55, rotation: 14, scale: 0.8 }, { x: 0, rotationY: -9, rotation: -3, scale: 1, duration: 0.5, ease: "expo.out" }, s - 0.05);
+  tl.to(q("ca"), { rotationY: 5, rotation: -1.5, duration: TP - 0.5, ease: "none" }, s + 0.45);
+  tl.fromTo(q("idx"), { x: -60, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 0.35, ease: "expo.out" }, s);
+  tl.fromTo(q("nom") + " .w", { yPercent: 110 }, { yPercent: 0, duration: 0.4, stagger: 0.05, ease: "expo.out" }, s + bt(0.25));
+  // Prix d'avant qui claque, barre qui se trace, puis il monte se ranger ; le compteur dévale et atterrit.
+  tl.fromTo(q("av"), { autoAlpha: 0, scale: 1.5 }, { autoAlpha: 1, scale: 1, duration: 0.22, ease: "back.out(2)" }, s + bt(1.5));
+  tl.fromTo(q("tr"), { scaleX: 0 }, { scaleX: 1, duration: 0.2, ease: "power3.out" }, s + bt(2));
+  tl.to(q("av"), { scale: 0.4, y: -58, opacity: 0.6, duration: 0.34, ease: "power3.inOut" }, s + bt(2.5));
+  tl.fromTo(q("nf"), { autoAlpha: 0, scale: 1.25 }, { autoAlpha: 1, scale: 1.06, duration: 0.18, ease: "power2.out" }, s + bt(2.5) + 0.04);
   const o = { v: p.a };
-  tl.fromTo(o, { v: p.a }, { v: p.n, duration: land - s - 0.66, ease: "power3.inOut", onUpdate: () => { document.querySelector(q("nf")).textContent = eur(p.d ? Math.round(o.v * 100) / 100 : Math.round(o.v), p.d); } }, s + 0.66);
-  // Atterrissage : écrasement court puis rebond, onde, et poussée de caméra vers le prix (rebond, pas de secousse).
-  tl.to(q("nf"), { scale: 0.94, duration: 0.07, ease: "power2.in" }, land - 0.07);
-  tl.to(q("nf"), { scale: 1, duration: 0.5, ease: "elastic.out(1, 0.5)" }, land);
-  tl.fromTo(q("on"), { scale: 0.5, opacity: 0.9 }, { scale: 4.4, opacity: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, land);
-  tl.fromTo(q("cam"), { scale: 1 }, { scale: 1.07, duration: 0.2, ease: "power3.in" }, land - 0.2);
-  tl.to(q("cam"), { scale: 1, duration: 0.7, ease: "elastic.out(1, 0.6)" }, land);
-  tl.fromTo(q("pc"), { autoAlpha: 0, scale: 2.2, rotation: -18 }, { autoAlpha: 1, scale: 1, rotation: -4, duration: 0.3, ease: "back.out(2.2)" }, badge - 0.1);
-  if (document.querySelector(q("bas"))) tl.fromTo(q("bas"), { autoAlpha: 0, x: 40 }, { autoAlpha: 1, x: 0, duration: 0.3, ease: "expo.out" }, bas - 0.1);
-  if (document.querySelector(q("chez"))) tl.fromTo(q("chez"), { autoAlpha: 0, filter: "blur(6px)" }, { autoAlpha: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, bas);
-  // Sorties : balayage horizontal vers le 2e, vertical vers le 3e (l'entrée suivante reprend la même direction).
-  const e = s + ${TP};
-  if (i < P.length - 1) tl.to(q("in"), (i + 1) % 2 ? { x: -320, filter: "blur(18px)", autoAlpha: 0, duration: 0.18, ease: "power3.in" } : { y: -420, filter: "blur(18px)", autoAlpha: 0, duration: 0.18, ease: "power3.in" }, e - 0.18);
+  tl.fromTo(o, { v: p.a }, { v: p.n, duration: land - s - bt(2.5) - 0.04, ease: "power3.inOut", onUpdate: () => { document.querySelector(q("nf")).textContent = eur(p.d ? Math.round(o.v * 100) / 100 : Math.round(o.v), p.d); } }, s + bt(2.5) + 0.04);
+  tl.to(q("nf"), { scale: 0.93, duration: 0.07, ease: "power2.in" }, land - 0.07);
+  tl.to(q("nf"), { scale: 1, duration: 0.5, ease: "elastic.out(1, 0.45)" }, land);
+  tl.fromTo(q("on"), { scale: 0.5, opacity: 0.9 }, { scale: 4.6, opacity: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, land);
+  tl.fromTo(q("pu"), { scale: 1 }, { scale: 1.045, duration: 0.18, ease: "power3.in" }, land - 0.18);
+  tl.to(q("pu"), { scale: 1, duration: 0.7, ease: "elastic.out(1, 0.6)" }, land);
+  // Pastille avec dépassement, puis le magasin ; « Plus bas jamais vu » arrive avec la carte (le temps de le lire).
+  tl.fromTo(q("pc"), { autoAlpha: 0, scale: 2.6, rotation: -24 }, { autoAlpha: 1, scale: 1, rotation: -7, duration: 0.34, ease: "back.out(3)" }, badge - 0.06);
+  if (document.querySelector(q("bas"))) tl.fromTo(q("bas"), { autoAlpha: 0, x: 50, scale: 0.8 }, { autoAlpha: 1, x: 0, scale: 1, duration: 0.32, ease: "back.out(2)" }, bas);
+  if (document.querySelector(q("chez"))) tl.fromTo(q("chez"), { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.3, ease: "expo.out" }, badge + 0.1);
 });
-// 4. Fin : ouverture en cercle depuis la remise du dernier produit, le logotype se trace, puis l'adresse.
-tl.fromTo("#fin", { clipPath: "circle(0% at 300px 370px)" }, { clipPath: "circle(150% at 300px 370px)", duration: 0.42, ease: "power3.in" }, ${fin});
-tl.fromTo("#fin-wm path", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.6, stagger: 0.03, ease: "power2.inOut" }, ${fin} + 0.2);
-tl.fromTo("#fin-s", { autoAlpha: 0, filter: "blur(8px)" }, { autoAlpha: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, ${fin} + 0.45);
-tl.fromTo("#fin-c", { scale: 0.6, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.45, ease: "back.out(1.6)" }, ${fin} + 0.6);
-tl.fromTo("#fin-b", { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.3, ease: "expo.out" }, ${fin} + 0.85);
+
+// 3. Fin : iris rouge depuis la pastille du dernier produit, logotype tracé, slogan lettre à lettre, adresse.
+defile("fin", FIN - W, TOTAL - FIN + W); pousse("#fin-cam", FIN - W, TOTAL - FIN + W);
+tl.fromTo("#fin-st", { clipPath: "circle(0px at 250px 420px)" }, { clipPath: "circle(2100px at 250px 420px)", duration: W, ease: "power3.in" }, FIN - W);
+tl.set("#fin-lame", { left: 150, top: 320, width: 200, height: 200, borderRadius: "50%", background: "transparent", border: "16px solid #fff", opacity: 1 }, FIN - W);
+tl.fromTo("#fin-lame", { scale: 0 }, { scale: 21, duration: W, ease: "power3.in" }, FIN - W);
+tl.set("#fin-lame", { opacity: 0 }, FIN);
+tl.fromTo("#fin-wm path", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.6, stagger: 0.03, ease: "power2.inOut" }, FIN + 0.05);
+tl.fromTo("#fin-s .l", { autoAlpha: 0, y: 40, rotation: 8 }, { autoAlpha: 1, y: 0, rotation: 0, duration: 0.3, stagger: 0.015, ease: "back.out(2)" }, FIN + bt(1));
+tl.fromTo("#fin-c", { scale: 0.4, autoAlpha: 0, rotation: -6 }, { scale: 1, autoAlpha: 1, rotation: 0, duration: 0.45, ease: "back.out(2)" }, FIN + bt(2));
+tl.fromTo("#fin-b", { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.35, ease: "expo.out" }, FIN + bt(2.5));
 window.__timelines["main"] = tl;
 tl.seek(0);
 </script>

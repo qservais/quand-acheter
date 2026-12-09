@@ -7,6 +7,7 @@ import Motion from "@/components/Motion";
 import Bandeau from "@/components/Bandeau";
 import TabBar from "@/components/TabBar";
 import Dock from "@/components/Dock";
+import Search from "@/components/Search";
 import EncartLettre from "@/components/EncartLettre";
 import Suivis from "@/components/Suivis";
 import Menu, { Burger, PiedRayons } from "@/components/Menu";
@@ -69,7 +70,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Burger />
           <button type="button" className="hd-b hd-m" popoverTarget="menu" aria-haspopup="dialog" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16" /></svg></button>
           <a href="/" aria-label={`${SITE_NAME}, accueil`} className="brand"><Logo /></a>
-          <button type="button" className="hd-q" popoverTarget="raccourcis" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.5 15.5 21 21" /></svg><span>Quel produit voulez-vous acheter ?</span></button>
+          <div className="hd-q"><Search id="hq" /></div>
           <nav aria-label="Outils" className="tools"><Suivis /></nav>
           <button type="button" className="hd-b hd-s" popoverTarget="raccourcis" aria-haspopup="dialog" aria-label="Rechercher"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.5 15.5 21 21" /></svg></button>
           <Suivis className="sv sv-m" />
@@ -91,6 +92,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Dock />
         <EncartLettre />
         <Menu />
+        <script dangerouslySetInnerHTML={{ __html: '(function(){var m=document.getElementById("menu");if(!m)return;m.addEventListener("beforetoggle",function(e){if(e.newState!=="open")return;var b=document.querySelector(".bandeau");m.style.setProperty("--mh",Math.max(0,Math.round(b?b.getBoundingClientRect().bottom:0))+"px")})})()' }} />
         <Motion />
         <Espace />
         <script src="/clics.js" defer />

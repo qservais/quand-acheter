@@ -49,26 +49,29 @@ for (const [i, x] of choix.entries()) {
 }
 
 // Sons (facultatifs) : scripts/reels-audio/sons.json décrit la musique et les bruitages (CC0, voir CREDITS.md).
-// Sans ce dossier, le film sort muet et suit une grille de 124 BPM.
+// Sans ce dossier, le film sort muet et suit la même grille à 140 BPM.
 const AUD = join(import.meta.dirname, "reels-audio");
 const sons = existsSync(join(AUD, "sons.json")) ? JSON.parse(readFileSync(join(AUD, "sons.json"), "utf8")) : null;
-const BPM = sons?.bpm ?? 124;
+const BPM = sons?.bpm ?? 140;
 
 // Minutage sur la grille de la musique : chaque temps arrondi à l'image (30 i/s), calculé depuis son indice.
 // Zone sûre Shorts/Reels/TikTok : x 120–888, y 288–1248 (l'appli dessine le reste).
 // Grammaire (HyperFrames motion.md, video-shotcraft trailer-grammar / slam-entrance / crash-zoom-punch) :
+// (mesures de 4 temps ; on change de plan sur la mesure, on coupe sur le temps)
 //  0–3 temps   ouverture en 3 coupes sèches d'un temps, titre déjà à l'écran (la 1re image est l'accroche) ;
-//  3–7         le fond vire au rouge sous le titre (colour flood), la remise s'écrase au temps 4 (seul impact) ;
-//  7, 14, 21   un produit tous les 7 temps : prix barré, compteur qui dévale, atterrissage sur le temps, remise ;
-//  28–35       fin en cercle depuis la remise : logotype tracé, adresse, « Lien en bio » tenu plus de 2 s.
+//  3–8         le fond vire au rouge sous le titre (colour flood), la remise s'écrase au 1er temps de la
+//              2e mesure (seul impact du film), puis la pastille blanche devient le fond des produits ;
+//  8, 16, 24   un produit toutes les 2 mesures : prix barré, compteur qui dévale, atterrissage sur le temps 3,
+//              remise sur le temps 4 ;
+//  32–40       fin en cercle depuis la remise : logotype tracé, adresse, « Lien en bio » tenu plus de 2 s.
 const bt = (n) => Math.round((n * 60 / BPM) * 30) / 30;
-const T0 = bt(7), TP = bt(7), N = choix.length, fin = bt(7 + 7 * N), TOTAL = bt(14 + 7 * N);
+const T0 = bt(8), TP = bt(8), N = choix.length, fin = bt(8 + 8 * N), TOTAL = bt(16 + 8 * N);
 const prixA = (x) => eur(x.avant, deci(x.avant) || deci(x.prix));
 const prixN = (x) => eur(x.prix, deci(x.avant) || deci(x.prix));
 // Taille du grand prix selon sa longueur (tient dans 720 px).
 const taille = (x) => Math.min(124, Math.floor(720 / (Math.max(prixA(x).length, prixN(x).length) * 0.56)));
 const scene = (x, i) => { const nom = lignes(x.nom, 22, 2);
-  return `<div id="p${i}" class="clip scene" data-start="${bt(7 + 7 * i)}" data-duration="${TP}" data-track-index="1"><div class="in" id="p${i}-in"><div class="cam" id="p${i}-cam">
+  return `<div id="p${i}" class="clip scene" data-start="${bt(8 + 8 * i)}" data-duration="${TP}" data-track-index="1"><div class="in" id="p${i}-in"><div class="cam" id="p${i}-cam">
     <div class="ombre" id="p${i}-om" data-t="−${x.baisse}%" data-layout-ignore></div>
     <div class="barre">${choix.map((_, k) => `<b><i id="p${i}-b${k}"></i></b>`).join("")}</div>
     <div class="photo" id="p${i}-ph"><img src="assets/p${i}.png" alt=""></div>
@@ -82,17 +85,21 @@ const scene = (x, i) => { const nom = lignes(x.nom, 22, 2);
 const pistes = [];
 if (sons) {
   const prend = (role, k) => { const l = [].concat(sons[role]); return l[k % l.length]; };
-  const son = (s, t, k = 0) => { const f = typeof s === "string" ? { fichier: s } : s; const at = Math.max(0, +(t + 1 / 30 - (f.avance ?? 0)).toFixed(3));
-    pistes.push(`<audio id="sfx${pistes.length}" class="clip" src="assets/audio/${f.fichier}" data-start="${at}" data-track-index="9" data-volume="${f.volume ?? 0.8}"></audio>`); };
+  // Durée réelle de chaque fichier (ffprobe), et une piste libre par son pour qu'aucun ne se chevauche sur sa piste.
+  const duree = (f) => +Number(execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", join(AUD, f)], { encoding: "utf8" })).toFixed(3);
+  const fins = [];
+  const son = (s, t) => { const f = typeof s === "string" ? { fichier: s } : s; const at = Math.max(0, +(t + 1 / 30 - (f.avance ?? 0)).toFixed(3));
+    const d = Math.min(duree(f.fichier), +(TOTAL - at).toFixed(3)); let l = fins.findIndex((e) => e <= at); if (l < 0) l = fins.length; fins[l] = at + d;
+    pistes.push(`<audio id="sfx${pistes.length}" class="clip" src="assets/audio/${f.fichier}" data-start="${at}" data-duration="${d}" data-track-index="${9 + l}" data-volume="${f.volume ?? 0.8}"></audio>`); };
   const n = { whoosh: 0, pop: 0 };
   [1, 2].forEach((b) => son(prend("whoosh", n.whoosh++), bt(b)));
   son(prend("whoosh", n.whoosh++), bt(3) - 0.05);
   son(sons.impact, bt(4));
-  son(prend("whoosh", n.whoosh++), bt(6.25) + 0.2);
-  choix.forEach((_, i) => { const s = bt(7 + 7 * i);
-    if (i > 0) son(prend("whoosh", n.whoosh++), s - 0.12);
-    son(prend("pop", n.pop++), s + bt(3)); son(prend("pop", n.pop++), s + bt(3.5)); });
-  son(prend("whoosh", n.whoosh++), fin - 0.05);
+  son(sons.whooshLong, T0 - 0.1); // le pic du souffle sur l'instant le plus rapide de la pastille qui grandit
+  choix.forEach((_, i) => { const s = bt(8 + 8 * i);
+    if (i > 0) son(prend("whoosh", n.whoosh++), s - 0.04);
+    son(prend("pop", n.pop++), s + bt(3)); son(prend("pop", n.pop++), s + bt(4)); });
+  son(sons.whooshLong, fin + 0.36);
   const m = sons.musique;
   pistes.unshift(`<audio id="music" class="clip" data-timeline-role="music" src="assets/audio/${m.fichier}" data-start="0" data-duration="${TOTAL}" data-media-start="${m.debut ?? 0}" data-track-index="8" data-volume="${m.volume ?? 0.5}" data-fade-out="0.8"></audio>`);
   mkdirSync(join(P, "assets", "audio"), { recursive: true });
@@ -125,8 +132,9 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #fff; 
 #s0-ring { position: absolute; left: 50%; top: 50%; width: 200px; height: 200px; margin: -100px 0 0 -100px; border-radius: 50%; border: 12px solid #fff; opacity: 0; }
 #s0-flash { position: absolute; inset: 0; background: #fff; opacity: 0; z-index: 4; }
 /* Produits */
-.ombre { position: absolute; left: -40px; top: 150px; height: 400px; }
-.ombre::before { content: attr(data-t); font-size: 400px; font-weight: 800; letter-spacing: -0.06em; color: #f2f2f3; white-space: nowrap; line-height: 1; }
+/* Grand pourcentage fantôme qui défile sous la zone sûre (décor sous l'interface de l'appli, rien à lire). */
+.ombre { position: absolute; left: -40px; top: 990px; height: 400px; }
+.ombre::before { content: attr(data-t); font-size: 400px; font-weight: 800; letter-spacing: -0.06em; color: #f1f1f2; white-space: nowrap; line-height: 1; }
 .barre { position: absolute; left: 24px; right: 24px; top: 0; display: flex; gap: 10px; }
 .barre b { flex: 1; height: 8px; border-radius: 4px; background: #e6e6e8; overflow: hidden; }
 .barre i { display: block; height: 100%; background: ${ENCRE}; transform-origin: left center; }
@@ -206,13 +214,14 @@ tl.fromTo("#s0-ring", { scale: 0.6, opacity: 1 }, { scale: 10, opacity: 0, durat
 tl.fromTo("#s0-flash", { opacity: 0.9 }, { opacity: 0, duration: 0.14, ease: "power2.out", immediateRender: false }, g);
 shake("#s0-in", g, 20, 6);
 // La pastille blanche devient le monde : elle grandit au-delà du cadre, le reste flou s'efface.
-const w = bt(6.25);
+const w = bt(6.5);
 tl.to(["#s0-t", "#s0-pre"], { autoAlpha: 0, filter: "blur(15px)", duration: 0.3, ease: "power2.in" }, w);
 tl.to("#s0-g", { scale: 14, color: "#ffffff", borderRadius: 0, duration: ${T0} - w, ease: "power3.in" }, w);
 
-// 3. Produits : le prix d'avant se fait barrer et monte se ranger, le compteur dévale et atterrit sur le temps 3.
+// 3. Produits : le prix d'avant se fait barrer et monte se ranger, le compteur dévale et atterrit sur le temps 3,
+//    la remise claque sur le temps 4.
 P.forEach((p, i) => {
-  const s = bt(7 + 7 * i), q = (id) => "#p" + i + "-" + id, land = s + bt(3), badge = s + bt(3.5), bas = s + bt(4);
+  const s = bt(8 + 8 * i), q = (id) => "#p" + i + "-" + id, land = s + bt(3), badge = s + bt(4), bas = s + bt(4.5);
   if (i === 0) tl.fromTo(q("in"), { autoAlpha: 0, scale: 1.06 }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: "expo.out" }, s - 0.02);
   else if (i % 2) tl.fromTo(q("in"), { x: 320, filter: "blur(18px)" }, { x: 0, filter: "blur(0px)", duration: 0.32, ease: "expo.out" }, s);
   else tl.fromTo(q("in"), { y: 420, filter: "blur(18px)" }, { y: 0, filter: "blur(0px)", duration: 0.34, ease: "expo.out" }, s);
@@ -220,13 +229,13 @@ P.forEach((p, i) => {
   tl.fromTo(q("om"), { x: 140 }, { x: -180, duration: ${TP}, ease: "none" }, s);
   tl.fromTo(q("ph"), { scale: 1.18, y: 24 }, { scale: 1, y: 0, duration: 1.0, ease: "expo.out" }, s);
   tl.fromTo(q("nom"), { autoAlpha: 0, filter: "blur(8px)" }, { autoAlpha: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, s + 0.12);
-  tl.fromTo(q("av"), { autoAlpha: 0, filter: "blur(8px)" }, { autoAlpha: 1, filter: "blur(0px)", duration: 0.15, ease: "power4.out" }, s + 0.26);
-  tl.fromTo(q("tr"), { scaleX: 0 }, { scaleX: 1, duration: 0.24, ease: "power3.out" }, s + 0.52);
+  tl.fromTo(q("av"), { autoAlpha: 0, filter: "blur(8px)" }, { autoAlpha: 1, filter: "blur(0px)", duration: 0.15, ease: "power4.out" }, s + 0.2);
+  tl.fromTo(q("tr"), { scaleX: 0 }, { scaleX: 1, duration: 0.22, ease: "power3.out" }, s + 0.42);
   // L'ancien prix rétrécit et monte se ranger au-dessus ; le nouveau prend sa place et dévale.
-  tl.to(q("av"), { scale: 0.42, y: -46, color: "${GRIS}", duration: 0.4, ease: "power3.inOut" }, s + 0.78);
-  tl.fromTo(q("nf"), { autoAlpha: 0, scale: 1.2 }, { autoAlpha: 1, scale: 1.06, duration: 0.18, ease: "power2.out" }, s + 0.84);
+  tl.to(q("av"), { scale: 0.42, y: -46, color: "${GRIS}", duration: 0.38, ease: "power3.inOut" }, s + 0.62);
+  tl.fromTo(q("nf"), { autoAlpha: 0, scale: 1.2 }, { autoAlpha: 1, scale: 1.06, duration: 0.18, ease: "power2.out" }, s + 0.66);
   const o = { v: p.a };
-  tl.fromTo(o, { v: p.a }, { v: p.n, duration: land - s - 0.84, ease: "power3.inOut", onUpdate: () => { document.querySelector(q("nf")).textContent = eur(p.d ? Math.round(o.v * 100) / 100 : Math.round(o.v), p.d); } }, s + 0.84);
+  tl.fromTo(o, { v: p.a }, { v: p.n, duration: land - s - 0.66, ease: "power3.inOut", onUpdate: () => { document.querySelector(q("nf")).textContent = eur(p.d ? Math.round(o.v * 100) / 100 : Math.round(o.v), p.d); } }, s + 0.66);
   // Atterrissage : écrasement court puis rebond, onde, et poussée de caméra vers le prix (rebond, pas de secousse).
   tl.to(q("nf"), { scale: 0.94, duration: 0.07, ease: "power2.in" }, land - 0.07);
   tl.to(q("nf"), { scale: 1, duration: 0.5, ease: "elastic.out(1, 0.5)" }, land);

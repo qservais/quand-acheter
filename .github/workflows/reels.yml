@@ -33,9 +33,13 @@ jobs:
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Chrome de HyperFrames
         run: npx --yes "$HF" browser ensure && npx --yes "$HF" doctor
+      - name: Produits déjà publiés (branche donnees-reels, écrite après chaque mise en ligne)
+        run: |
+          mkdir -p sortie-reels
+          if git fetch -q --depth=1 origin donnees-reels 2>/dev/null && git show FETCH_HEAD:deja.json > deja.json 2>/dev/null; then echo "deja.json : $(node -e 'console.log(Object.keys(JSON.parse(require("fs").readFileSync("deja.json","utf8"))).length)') produits"; else echo '{}' > deja.json; echo "pas encore de deja.json"; fi
       - name: Fabriquer le reel
         run: node scripts/reels.mjs
-        env: { REELS_OUT: sortie-reels }
+        env: { REELS_OUT: sortie-reels, DEJA: deja.json }
       - name: Contrôle de la composition et planche d'images
         if: always()
         run: |

@@ -4,9 +4,12 @@ import { fermer, inscrire, mesure, prendre, rendre } from "@/lib/encart";
 import "./encart.css";
 type Msg = { t: string; p?: string };
 const TITRE = "Restez au courant des vraies baisses et des tendances";
-// Encart de la lettre du jeudi : non bloquant, en bas de l'écran. Sur téléphone, une bande d'une ligne qui ne s'ouvre qu'au toucher.
+// Sur téléphone, la bande pliée garde un titre court pour tenir sur une ou deux lignes.
+const COURT = "Les vraies baisses, chaque jeudi";
+// Encart de la lettre du jeudi : non bloquant, en bas de l'écran. Partout une bande pliée (titre, « S’inscrire », fermer) qui ne s'ouvre qu'au clic ;
+// sur ordinateur elle se pose en bas à gauche, sous la photo de la fiche, loin des offres et des prix.
 export default function EncartForm({ rayons, annoncer }: { rayons: string[]; annoncer: (t: string) => void }) {
-  const [plie, setPlie] = useState(() => matchMedia("(max-width:760px)").matches), [etat, setEtat] = useState<"la" | "part" | "parti">("la");
+  const [plie, setPlie] = useState(true), [tel] = useState(() => matchMedia("(max-width:760px)").matches), [etat, setEtat] = useState<"la" | "part" | "parti">("la");
   const [email, setEmail] = useState(""), [busy, setBusy] = useState(false), [err, setErr] = useState<Msg | null>(null), [ok, setOk] = useState(false);
   const moi = useRef<HTMLElement>(null), champ = useRef<HTMLInputElement>(null), trap = useRef<HTMLInputElement>(null), dit = useRef(false);
   const partir = (compter: boolean) => {
@@ -16,6 +19,17 @@ export default function EncartForm({ rayons, annoncer }: { rayons: string[]; ann
   };
   const fermerIci = () => partir(!ok);
   useEffect(() => { prendre("lettre"); return () => rendre("lettre"); }, []);
+  // Bande pliée : elle s'efface tant qu'une offre, un prix ou le graphique passe dans le bas de l'écran (jamais par-dessus un prix), et revient ensuite.
+  const [cache, setCache] = useState(false);
+  useEffect(() => {
+    if (!plie || ok) return setCache(false);
+    const vus = new Set<Element>(), io = new IntersectionObserver((l) => {
+      // Seulement ce qui passe sous la bande (même colonne) : sur ordinateur, les offres à droite ne la font pas disparaître.
+      const a = moi.current?.getBoundingClientRect();
+      l.forEach((e) => { const c = e.boundingClientRect; if (e.isIntersecting && (!a || (c.left < a.right && c.right > a.left))) vus.add(e.target); else vus.delete(e.target); }); setCache(vus.size > 0); }, { rootMargin: "-76% 0px 0px 0px" });
+    document.querySelectorAll(".po li,.pp-else li,.pp-gauge,.qc-plot,.product").forEach((e) => io.observe(e));
+    return () => io.disconnect();
+  }, [plie, ok]);
   useEffect(() => { if (dit.current) return; dit.current = true; annoncer(TITRE); mesure("encart-vu"); }, [annoncer]);
   // Échap ferme l'encart quand le focus y est, ou nulle part ailleurs (jamais pendant une saisie dans la page ou un menu ouvert).
   useEffect(() => {
@@ -39,8 +53,8 @@ export default function EncartForm({ rayons, annoncer }: { rayons: string[]; ann
     finally { setBusy(false); }
   };
   if (etat === "parti") return null;
-  return (<aside ref={moi} className="enc" aria-labelledby="enc-t" data-plie={plie && !ok ? "" : undefined} data-part={etat === "part" ? "" : undefined}>
-    <p id="enc-t" className="enc-t">{TITRE}</p>
+  return (<aside ref={moi} className="enc" aria-labelledby="enc-t" data-plie={plie && !ok ? "" : undefined} data-part={etat === "part" ? "" : undefined} data-cache={cache ? "" : undefined}>
+    <p id="enc-t" className="enc-t">{tel && plie && !ok ? COURT : TITRE}</p>
     {plie && !ok && <button type="button" className="enc-o" aria-expanded="false" aria-controls="enc-c" onClick={ouvrir}>S’inscrire</button>}
     <button type="button" className="enc-x" aria-label="Fermer" onClick={fermerIci}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
     {ok ? <p className="enc-ok" role="status"><b>Vérifiez votre boîte : un clic pour confirmer.</b></p> : <div id="enc-c" className="enc-c" hidden={plie}>

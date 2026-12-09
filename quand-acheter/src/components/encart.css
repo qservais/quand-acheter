@@ -1,0 +1,27 @@
+/* Encart de la lettre du jeudi : carte en bas à droite, au-dessus du bouton de recherche (.dock-b, 56 px à 24 px du bord) ; sur téléphone, bande au-dessus de la barre d'onglets ou d'achat. */
+.enc{position:fixed;z-index:18;right:24px;bottom:96px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;width:min(360px,calc(100vw - 48px));padding:18px 8px 18px 22px;border-radius:var(--r);background:var(--paper);color:var(--ink);box-shadow:0 0 0 1px #0000000f,0 24px 60px -18px #0006;transition:opacity .26s var(--ease),translate .32s cubic-bezier(.22,1,.36,1)}
+@starting-style{.enc{opacity:0;translate:0 16px}}
+.enc[data-part]{opacity:0;translate:0 12px;transition-duration:.2s}
+html:has(:popover-open) .enc{visibility:hidden}html:has(dialog[open]) .enc{visibility:hidden}
+.enc-t{grid-column:1;margin:4px 0 0;text-wrap:balance;font-size:17px;font-weight:600;line-height:1.3;letter-spacing:-.01em}
+.enc-x{grid-column:-2;grid-row:1;display:grid;place-items:center;width:44px;height:44px;margin:-10px 0 0;padding:0;border:0;border-radius:50%;background:none;color:var(--muted);cursor:pointer;transition:background-color .2s,color .2s}.enc-x svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+@media (hover:hover){.enc-x:hover{background:var(--sand);color:var(--ink)}}
+.enc-c,.enc-ok{grid-column:1/-1;padding-right:14px}.enc-c{transition:opacity .22s var(--ease)}@starting-style{.enc-c{opacity:0}}
+.enc-p{margin:6px 0 14px;text-wrap:pretty;font-size:15px;line-height:1.45;color:var(--muted)}
+.enc-f{display:flex;gap:8px}.enc-f input{flex:1;min-width:0;height:48px;padding:0 18px;border:0;border-radius:var(--pill);background:var(--sand);font:inherit;font-size:16px;color:var(--ink)}.enc-f input::placeholder{color:var(--muted);opacity:1}
+.enc-f input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}.enc-f input[aria-invalid]{box-shadow:inset 0 0 0 2px #b3140a}
+.enc-f .btn{flex:none;min-height:48px;padding:0 20px;border:0;font:inherit;font-size:15px;font-weight:500;cursor:pointer}.enc-f .btn:disabled{background:var(--fog);color:var(--muted);cursor:default}
+.enc-m{margin:0;font-size:14px;line-height:1.4}.enc-m:not(:empty){margin-top:10px}.enc-m b{color:#b3140a;font-weight:600}
+.enc-l{display:inline-flex;align-items:center;min-height:44px;margin:0 0 -10px;font-size:13px;color:var(--muted);text-underline-offset:3px}.enc-l:hover{color:var(--ink)}
+.enc-ok{margin:10px 0 2px;font-size:16px;line-height:1.4;transition:opacity .25s var(--ease),translate .3s var(--ease)}.enc-ok b{font-weight:600;color:var(--good)}@starting-style{.enc-ok{opacity:0;translate:0 4px}}
+.enc-o{grid-column:2;grid-row:1;align-self:center;min-height:44px;padding:0 16px;border:0;border-radius:var(--pill);background:var(--ink);color:var(--paper);font:inherit;font-size:15px;font-weight:500;white-space:nowrap;cursor:pointer}
+.enc[data-plie]{grid-template-columns:minmax(0,1fr) auto auto;gap:0 4px}.enc[data-plie] .enc-x{grid-column:3}
+@media (min-width:761px) and (max-width:1000px){body:has(.hv) .enc{bottom:220px}}
+@media (max-width:760px){
+.enc{left:12px;right:12px;bottom:calc(var(--bar) + 8px);width:auto;max-width:480px;margin:0 auto;padding:12px 6px 14px 18px;border-radius:22px}
+.enc[data-plie]{align-items:center;padding-block:8px}.enc[data-plie] .enc-t{margin:0;font-size:15px;font-weight:500}.enc[data-plie] .enc-x{margin:0}
+.enc-t{font-size:16px}.enc-x{margin:-6px 0 0}.enc-p{font-size:14px;margin-bottom:12px}
+/* Pendant la saisie, la barre du bas laisse la place au clavier. */
+body:has(.enc input:focus) :is(.tabbar,.buybar){display:none}body:has(.enc input:focus) .enc{bottom:calc(8px + env(safe-area-inset-bottom))}
+}
+@media print{.enc{display:none}}

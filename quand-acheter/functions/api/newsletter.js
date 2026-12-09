@@ -1,6 +1,7 @@
-// Inscription à la lettre du jeudi : POST /api/newsletter { email, rayons: ["high-tech", …] }.
+// Inscription à la lettre du jeudi : POST /api/newsletter { email, rayons: ["high-tech", …], source?: "encart" }.
 // L'adresse part chez Brevo en double opt-in : rien n'est envoyé tant que la personne n'a pas cliqué le lien de confirmation.
-// Se réinscrire avec d'autres rayons les remplace, après une nouvelle confirmation. Rien n'est gardé de notre côté.
+// Se réinscrire avec d'autres rayons les remplace, après une nouvelle confirmation. Rien n'est gardé de notre côté sur la personne :
+// seule une demande réussie est comptée par jour, site et provenance (« lettre-encart » ou « lettre-page ») dans la table D1 « fidelite », lue par le pilote.
 import { LETTRE } from "../../config/lettre.mjs";
 const MAX_OCTETS = 2000, MAX_IP = 6;
 const H = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff", "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'", "Referrer-Policy": "no-referrer" };
@@ -14,7 +15,16 @@ async function tropDeDemandes(request) {
   if (n >= MAX_IP) return true;
   await caches.default.put(k, new Response(String(n + 1), { headers: { "Cache-Control": "public, max-age=3600" } })); return false;
 }
-export async function onRequestPost({ request, env }) {
+let table = false;
+async function compter(env, request, evenement) {
+  try {
+    const db = env.CLICS; if (!db) return;
+    if (!table) { await db.prepare("CREATE TABLE IF NOT EXISTS fidelite (jour TEXT NOT NULL, site TEXT NOT NULL, evenement TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (jour, site, evenement))").run(); table = true; }
+    await db.prepare("INSERT INTO fidelite (jour, site, evenement, n) VALUES (?, ?, ?, 1) ON CONFLICT (jour, site, evenement) DO UPDATE SET n = n + 1")
+      .bind(new Date().toISOString().slice(0, 10), new URL(request.url).hostname.replace(/^www\./, ""), evenement).run();
+  } catch (e) { console.error("fidelite", String(e).slice(0, 160)); }
+}
+export async function onRequestPost({ request, env, waitUntil }) {
   try {
     const langue = env.LANGUE === "nl" ? "nl" : "fr", cfg = LETTRE[langue];
     if (!env.BREVO_API_KEY || !cfg.liste || !cfg.modele) return rep(503, { etat: "ferme" });
@@ -37,6 +47,7 @@ export async function onRequestPost({ request, env }) {
       body: JSON.stringify({ email, attributes: { RAYONS: `|${rayons.join("|")}|`, LANGUE: langue }, includeListIds: [cfg.liste], templateId: cfg.modele, redirectionUrl: `${u.origin}${langue === "nl" ? "/nieuwsbrief/" : "/newsletter/"}?confirme=1` }),
     });
     if (!r.ok) { console.error("brevo", r.status, (await r.text()).slice(0, 300)); return rep(502, { etat: "brevo" }); }
+    const c = compter(env, request, b.source === "encart" ? "lettre-encart" : "lettre-page"); if (waitUntil) waitUntil(c); else await c;
     return rep(200, { etat: "ok" });
   } catch (e) { console.error("newsletter", String(e)); return rep(500, { etat: "erreur" }); }
 }

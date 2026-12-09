@@ -8,6 +8,8 @@
 // lien d'un de nos messages (utm_source alerte, push, lettre ou brevo) ou de l'extension Chrome (utm_source extension), sinon mode application, sinon « directe » (sans site d'origine :
 // favori, adresse tapée, lien ouvert depuis une application). Les sources s'additionnent donc sans double compte. Les entrées venues
 // d'un autre site (moteur de recherche, lien) n'y sont pas. « engagees » : paquet g reçu avec la même source.
+// Événements d'interface (paquet { p, a, f } envoyé seul par src/lib/encart.ts) : affichages et fermetures de l'encart de la lettre,
+// comptés par jour et par site dans la table « fidelite » (la même que les alertes et les notifications), lue par le pilote.
 import { SEGMENTS } from "../../config/adresses-nl.mjs";
 const MAX_OCTETS = 8000, MAX_IP = 240, MAX_JOUR = 80000, GARDE = 90;
 const fini = () => new Response(null, { status: 204, headers: { "Cache-Control": "no-store" } });
@@ -25,6 +27,8 @@ export const TABLES = [
   `CREATE TABLE IF NOT EXISTS usage_entrees (jour TEXT NOT NULL, site TEXT NOT NULL, source TEXT NOT NULL, entrees INTEGER NOT NULL DEFAULT 0,
     engagees INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (jour, site, source))`,
 ];
+export const INTERFACE = ["encart-vu", "encart-ferme"];
+const FIDELITE = "CREATE TABLE IF NOT EXISTS fidelite (jour TEXT NOT NULL, site TEXT NOT NULL, evenement TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (jour, site, evenement))";
 export const UTM = ["alerte", "push", "lettre", "brevo", "extension"], PROVENANCES = [...UTM, "application", "directe"];
 export const provenance = (b) => (UTM.includes(b.u) ? b.u : b.m === 1 ? "application" : b.x === 1 ? "directe" : null);
 let pret = false;
@@ -63,6 +67,13 @@ export async function onRequestPost({ request, env, waitUntil }) {
     const t = await request.text(); if (t.length > MAX_OCTETS) return fini();
     const b = JSON.parse(t); if (!b || typeof b !== "object" || Array.isArray(b)) return fini();
     const page = normaliser(b.p), app = ["t", "a", "o"].includes(b.a) ? b.a : null; if (!page || !app) return fini();
+    if (b.f !== undefined) {
+      if (!INTERFACE.includes(b.f) || await tropDeDemandes(request)) return fini();
+      const jour = new Date().toISOString().slice(0, 10), site = u.hostname.replace(/^www\./, "");
+      if ((await db.prepare("SELECT n FROM usage_jour WHERE jour = ?").bind(jour).first("n").catch(() => 0)) >= MAX_JOUR) return fini();
+      await db.batch([db.prepare(FIDELITE), db.prepare("INSERT INTO fidelite (jour, site, evenement, n) VALUES (?, ?, ?, 1) ON CONFLICT(jour, site, evenement) DO UPDATE SET n = n + 1").bind(jour, site, b.f)]);
+      return fini();
+    }
     const vue = b.v === 1 ? 1 : 0, entree = vue && b.e === 1 ? 1 : 0, engagee = b.g === 1 ? 1 : 0, paliers = ent(b.s, 15) ?? 0, sec = ent(b.t, 1800) ?? 0;
     const clics = (Array.isArray(b.c) ? b.c : []).slice(0, 60).filter((c) => Array.isArray(c) && ent(c[0], 49) !== null && ent(c[1], 399) !== null
       && typeof c[2] === "string" && CIBLE.test(c[2]) && ["c", "m", "r"].includes(c[3]) && ent(c[4], 50));

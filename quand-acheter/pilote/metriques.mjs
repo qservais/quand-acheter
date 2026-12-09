@@ -37,12 +37,12 @@ async function visites() {
   const j = await cf("graphql", { query: q, variables: { acc: ACC, d: jour } });
   if (j.errors?.length) throw new Error(JSON.stringify(j.errors).slice(0, 300));
   const a = j.data.viewer.accounts[0] ?? {};
-  const v = { total: 0, belgique: 0, parSite: {}, parPays: {}, pagesBE: [], sourcesBE: [], appareilsBE: {} };
+  const v = { total: 0, belgique: 0, pagesVues: 0, pagesVuesBE: 0, parSite: {}, parPays: {}, pagesBE: [], sourcesBE: [], appareilsBE: {} };
   for (const g of a.pays ?? []) {
-    const n = g.sum.visits, site = g.dimensions.requestHost.replace(/^www\./, ""), p = g.dimensions.countryName;
-    v.total += n; v.parPays[p] = (v.parPays[p] ?? 0) + n;
-    v.parSite[site] ??= { total: 0, belgique: 0 }; v.parSite[site].total += n;
-    if (p === "BE") { v.belgique += n; v.parSite[site].belgique += n; }
+    const n = g.sum.visits, pv = g.count ?? 0, site = g.dimensions.requestHost.replace(/^www\./, ""), p = g.dimensions.countryName;
+    v.total += n; v.pagesVues += pv; v.parPays[p] = (v.parPays[p] ?? 0) + n;
+    v.parSite[site] ??= { total: 0, belgique: 0, pagesVues: 0, pagesVuesBE: 0 }; v.parSite[site].total += n; v.parSite[site].pagesVues += pv;
+    if (p === "BE") { v.belgique += n; v.pagesVuesBE += pv; v.parSite[site].belgique += n; v.parSite[site].pagesVuesBE += pv; }
   }
   v.parPays = Object.fromEntries(Object.entries(v.parPays).sort((x, y) => y[1] - x[1]).slice(0, 10));
   v.pagesBE = (a.pages ?? []).map((g) => ({ site: g.dimensions.requestHost.replace(/^www\./, ""), page: g.dimensions.requestPath, visites: g.sum.visits }));

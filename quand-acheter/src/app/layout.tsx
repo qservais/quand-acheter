@@ -31,6 +31,7 @@ import "./facing-univers.css";
 import "./ux-retours.css";
 import "./ux-espace.css";
 import "./ux-focus.css";
+import "./premier-ecran.css";
 import { SITE_NAME, SITE_URL } from "../../config/site.mjs";
 import { navCategories } from "@/lib/data";
 import { AUTRE, LANGUE } from "@/lib/langue";

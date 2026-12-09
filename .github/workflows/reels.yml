@@ -22,9 +22,12 @@ jobs:
           mkdir -p ~/.fonts
           curl -sSfL -o ~/.fonts/HankenGrotesk.ttf "https://github.com/google/fonts/raw/main/ofl/hankengrotesk/HankenGrotesk%5Bwght%5D.ttf"
           fc-cache -f >/dev/null && fc-list | grep -i hanken | head -2
+      - name: ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null && ffmpeg -version | head -1
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Fabriquer le reel
         run: node scripts/reels.mjs
         env: { REELS_OUT: .reels }
       - uses: actions/upload-artifact@v4
+        if: always()
         with: { name: reel, path: "quand-acheter/.reels/*", retention-days: 14 }

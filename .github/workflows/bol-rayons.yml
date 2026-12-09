@@ -6,7 +6,8 @@ on:
       rayons: { description: "Rayons, séparés par des virgules (ex. dessertes,lego)", default: "dessertes" }
       pages: { description: "Pages bol au plus (50 produits par page)", default: "20" }
 permissions: { contents: write, actions: write }
-concurrency: { group: collect, cancel-in-progress: false }
+# File à part : un ajout demandé démarre tout de suite, sans attendre la fin du relevé (concurrence « collect »).
+concurrency: { group: bol-manuel, cancel-in-progress: false }
 jobs:
   bol:
     runs-on: ubuntu-latest
@@ -25,4 +26,5 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add data
           git diff --cached --quiet || (git commit -m "[CF-Pages-Skip] Rayons bol : ${{ inputs.rayons }}")
-          for i in 1 2 3 4; do git pull --rebase --autostash && git push && exit 0; sleep 15; done; exit 1
+          # Un ajout manuel (bol-rayons.yml) peut tourner en même temps que le relevé : en cas de conflit sur un même fichier, on garde la version de ce passage.
+          for i in 1 2 3 4; do { git pull --rebase --autostash || { git rebase --abort 2>/dev/null; git pull --rebase -X theirs --autostash; }; } && git push && exit 0; sleep 15; done; exit 1

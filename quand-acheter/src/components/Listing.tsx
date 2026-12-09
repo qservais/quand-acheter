@@ -9,7 +9,7 @@ import { facts, type Item } from "@/lib/collections";
 import { SITE_URL } from "../../config/site.mjs";
 export type Link = { href: string; label: string };
 const nb = (t: string) => t.replace(/ ([?!:;])/g, " $1");
-export default function Listing({ logo, h1, crumb, items: tous, faq, links, what, children, max = 48 }: { logo?: React.ReactNode; h1: string; crumb: Link[]; items: Item[]; faq: { q: string; a: string }[]; links: { title: string; list: Link[] }[]; what: string; children?: React.ReactNode; max?: number }) {
+export default function Listing({ logo, h1, crumb, items: tous, faq, links, what, children, apres, max = 48 }: { logo?: React.ReactNode; apres?: React.ReactNode; h1: string; crumb: Link[]; items: Item[]; faq: { q: string; a: string }[]; links: { title: string; list: Link[] }[]; what: string; children?: React.ReactNode; max?: number }) {
   const items = chefs(tous), f = facts(tous), day = meta().lastRun?.slice(0, 10) ?? "";
   const ld = [{ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [...crumb, { href: "", label: h1 }].map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.label, ...(c.href ? { item: SITE_URL + c.href } : {}) })) },
     { "@context": "https://schema.org", "@type": "ItemList", name: h1, numberOfItems: items.length, itemListElement: items.slice(0, 30).map((p, i) => ({ "@type": "ListItem", position: i + 1, name: p.name, url: `${SITE_URL}/produit/${p.slug}/` })) },
@@ -23,6 +23,7 @@ export default function Listing({ logo, h1, crumb, items: tous, faq, links, what
     <div className="rayon-w">
     {items.length > 12 && <Sort id="rayon" brands={[...new Set(items.slice(0, max).map((p) => p.brand ?? "").filter(Boolean))].sort((a, b) => a.localeCompare(b, "fr"))} />}
     <div id="rayon" className="products edge full">{items.slice(0, max).map((p, i) => <ProductCard key={p.id} p={p} lead={i < 2} data modele />)}</div><div id="rayon-plus" /></div>
+    {apres}
     {faq.length > 0 && <section className="pp-faq qa-faq"><h2>Questions fréquentes</h2>{faq.map((x, i) => <details key={x.q} className="acc" open={i === 0}><summary>{nb(x.q)}</summary><p>{x.a}</p></details>)}</section>}
     {links.filter((l) => l.list.length).map((l) => <section key={l.title}><h2>{l.title}</h2><div className="chips">{l.list.map((x) => <a key={x.href} href={x.href}>{x.label}</a>)}</div></section>)}
   </>);

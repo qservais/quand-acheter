@@ -16,7 +16,6 @@ const MAX_CARTES = 300;
 const SOIN = new Set(["brosses-a-dents", "rasoirs", "epilateurs", "seche-cheveux", "soin-visage", "parfums", "masques-led", "massage"]);
 const JOUETS = new Set(["lego", "coffrets-de-jeu", "jeux-de-societe", "puzzles"]);
 const PHOTO = new Set(["appareils-instantanes", "imprimantes-photo"]);
-const OUTILS = new Set(["perceuses-visseuses", "scies-ponceuses"]);
 const RAYONS_CARTES = ["cartes-pokemon", "cartes-magic", "cartes-lorcana", "cartes-yu-gi-oh", "cartes-dragon-ball", "cartes-one-piece", "cartes-star-wars"];
 export type Type = { id: string; slug: string; nom: string; h1: string; cats: string[]; test: (p: Item) => boolean };
 // Dans l'ordre d'affichage. slug : adresse de la page du type (si assez de coffrets).
@@ -35,9 +34,6 @@ export const TYPES: Type[] = [
     test: (p) => PHOTO.has(p.category) && (COFFRET.test(p.name) || /everything box|\bbox\b|(?:pack|bundel|bundle).*(?:film|photo|feuille|foto)|\+\s*\d+\s*(?:film|feuille)|\+ pack de films/i.test(p.name)) },
   // Console vendue avec un jeu : pas les packs de manettes, d'objets virtuels ou de lunettes.
   { id: "consoles", slug: "packs-console", nom: "Packs console + jeu", h1: "Packs console + jeu", cats: ["consoles"], test: (p) => p.category === "consoles" && /\bpack (?!nintendo\b|avec\b)|\bbundel\b|\bbundle\b|\s\+\s|inclut le jeu/i.test(p.name) && !/lunettes|xr\b|dualsense|manette|controller|v-bucks|cosm[ée]tique/i.test(p.name) },
-  // Outil livré en coffret ou en kit, avec batterie : pas les machines nues ni les jeux d'accessoires.
-  { id: "outils", slug: "outils", nom: "Outils", h1: "Coffrets d’outils", cats: [...OUTILS],
-    test: (p) => OUTILS.has(p.category) && /coffret|koffer|\bkit\b|\bset\b(?! de)|\bpack\b/i.test(p.name) && !/sans batter|zonder accu|corps|basic|body|accessoires|calendrier|advent/i.test(p.name) },
   { id: "cafe", slug: "cafe", nom: "Café", h1: "Coffrets café", cats: ["machines-a-cafe", "cafetieres"], test: (p) => (p.category === "machines-a-cafe" || p.category === "cafetieres") && COFFRET.test(p.name) },
 ];
 export const typeDe = (p: Item) => FAUX.test(p.name) ? undefined : TYPES.find((t) => t.test(p));

@@ -43,7 +43,7 @@ function noter(id, t, x) {
   const l = (pts[id] ||= []); if (l.some((y) => y[0] === d)) return false; l.push([d, x.p, x.s]); l.sort((a, b) => a[0].localeCompare(b[0])); return true;
 }
 if (ONLY !== "ikea") delete etat.manque; if (etat.fini && ONLY !== "ikea") { delete etat.fini; delete etat.tours; delete etat.essai; }
-let lus = 0, ajout = 0, dernier = Date.now();
+let lus = 0, ajout = 0, echecs = 0, dernier = Date.now();
 async function garder(force) { if (!force && Date.now() - dernier < 120000) return; dernier = Date.now(); await fs.writeFile(OUT, JSON.stringify(pts)); await fs.writeFile(ETAT, JSON.stringify(etat)); }
 // bol : le numéro de 16 chiffres en fin d’adresse, quel que soit le texte qui le précède (« /p/-/9200… » est fréquent dans les archives).
 const id = (u) => { const o = u.match(/bol\.com(?::80)?\/be\/(?:fr|nl)\/p\/[^?#]*?\/(\d{16})\/?(?:[?#]|$)/i); if (o) return bolnum.get(o[1]); const m = u.match(/coolblue\.be(?::80)?\/(?:fr\/produit|nl\/product|en\/product)\/(\d{4,8})\b/i); if (m) return num.get(m[1]); const k = u.match(/ikea\.com(?::80)?\/be\/(?:fr|nl)\/p\/[^?#]*?-(s?\d{8})\/?(?:[?#]|$)/i); if (k) return ikea.get(k[1].toLowerCase()); const v = u.replace(/:80\//, "/"); return (/vandenborre\.be/i.test(v) ? adr.get(rayonCle(v)) : undefined) ?? exact.get(cleUrl(v)); };
@@ -68,7 +68,9 @@ async function wayback() {
     if (Date.now() > FIN) return;
     const rd = ((etat.rend ||= {})[`wb:${nom}`] ||= [0, 0]); if (rd[0] >= 150 && !rd[1] && new Date().getUTCDate() !== 1) { console.log(`[wayback ${nom}] source stérile (${rd[0]} pages, 0 prix), réessai le 1er du mois`); continue; }
     const { out, fini } = await liste(pre); console.log(`[wayback ${nom}] ${out.length} captures de nos produits`);
-    if (!fini) etat.manque = true; const l0 = lus, a0 = ajout; await lire(out); rd[0] += lus - l0; rd[1] += ajout - a0;
+    if (!fini) etat.manque = true; const l0 = lus, a0 = ajout, e0 = echecs; await lire(out); rd[0] += lus - l0; rd[1] += ajout - a0;
+    // Captures listées mais illisibles (Internet Archive en panne, délai dépassé) : visible dans le journal, relues au passage suivant.
+    if (echecs > e0 || out.length) console.log(`[wayback ${nom}] ${lus - l0} pages lues, ${echecs - e0} échecs de lecture, ${ajout - a0} prix`);
   }
 }
 // Captures lues des plus récentes aux plus anciennes, une par produit et par mois.
@@ -79,7 +81,7 @@ async function lire(out) {
   for (let k = 0; files.some((l) => k < l.length); k++) for (const l of files) {
     const r = l[k]; if (!r) continue; const [i, t, u] = r;
     if (Date.now() > FIN) return; if (!neuf(i, t)) continue;
-    const b = await brut(`https://web.archive.org/web/${t}id_/${u}`, { t: 60000 }, 2); await sleep(1500); if (!b) continue; lus++; fait(i, t);
+    const b = await brut(`https://web.archive.org/web/${t}id_/${u}`, { t: 60000 }, 2); await sleep(1500); if (!b) { echecs++; continue; } lus++; fait(i, t);
     if (noter(i, t, prix(b.toString("utf8"), seul(i)))) ajout++; await garder();
   }
 }
@@ -115,5 +117,5 @@ async function commoncrawl() {
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === new URL(import.meta.url).pathname) {
   if (ONLY === "ikea") await ikeaSeul(); else { if (ONLY !== "cc") { await wayback(); await ikeaSeul(); } if (ONLY !== "wayback") await commoncrawl(); } if (Date.now() < FIN && !ONLY && (!etat.manque || (etat.tours = (etat.tours ?? 0) + 1) >= 8)) etat.fini = new Date().toISOString().slice(0, 10); await garder(true);
-  const v = Object.values(pts); console.log(`FIN ${lus} pages lues, ${ajout} prix ajoutés ; total ${v.reduce((a, l) => a + l.length, 0)} prix sur ${v.filter((l) => l.length).length} produits`);
+  const v = Object.values(pts); console.log(`FIN ${lus} pages lues, ${echecs} échecs de lecture, ${ajout} prix ajoutés ; total ${v.reduce((a, l) => a + l.length, 0)} prix sur ${v.filter((l) => l.length).length} produits`);
 }

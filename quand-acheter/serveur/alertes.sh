@@ -1,5 +1,6 @@
 #!/bin/bash
-# Lancé chaque matin par cron (08:15, heure belge) : alertes de baisse de prix, e-mails (scripts/alertes.mjs, si BREVO_API_KEY est remplie)
+# Lancé chaque matin par cron (08:15, heure belge) : alertes de baisse de prix. Les e-mails partent de GitHub (.github/workflows/alertes.yml) ;
+# ici seulement si BREVO_API_KEY est dans le .env (ne pas la mettre aux deux endroits : double envoi)
 # puis notifications du navigateur (scripts/push-envoi.mjs, avec VAPID_PUBLIC, VAPID_PRIVATE et PUSH_LOT_CLE).
 # Lit une copie de main (~/alertes, lecture seule, clone https partiel : scripts, functions et config seulement). Aucune dépendance npm.
 # APERCU=1 : ce qui partirait, sans rien envoyer ni modifier. Code de sortie non nul si l'une des deux étapes échoue.

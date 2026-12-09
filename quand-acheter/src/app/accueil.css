@@ -95,9 +95,9 @@
 /* Éventail animé de la carte « Idées cadeaux » : ouverture depuis la pile, puis flottement léger et décalé. */
 @media (prefers-reduced-motion:no-preference){
 .vt-i img{animation:vt-in .9s cubic-bezier(.2,.9,.25,1.2) both,vt-flotte var(--fd,6.4s) ease-in-out infinite}
-.vt-i img:nth-child(1){animation-delay:.15s,-1.4s;--fd:6.1s;--fr:-1.6deg}
-.vt-i img:nth-child(2){animation-delay:.27s,-3.3s;--fd:7.2s;--fr:1.3deg}
-.vt-i img:nth-child(3){animation-delay:.39s,-2.4s;--fd:6.7s;--fr:1.8deg}
+.vt-i img:nth-child(1){animation-delay:.15s,-1.4s;--fd:6.1s;--pivot:-1.6deg}
+.vt-i img:nth-child(2){animation-delay:.27s,-3.3s;--fd:7.2s;--pivot:1.3deg}
+.vt-i img:nth-child(3){animation-delay:.39s,-2.4s;--fd:6.7s;--pivot:1.8deg}
 @keyframes vt-in{from{opacity:0;translate:0 36px;rotate:0deg;scale:.82}}
-@keyframes vt-flotte{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-8px) rotate(var(--fr,1deg))}}
+@keyframes vt-flotte{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-8px) rotate(var(--pivot,1deg))}}
 }

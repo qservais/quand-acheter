@@ -13,6 +13,8 @@ on:
     paths: ["quand-acheter/**", "!quand-acheter/publication.json", "!quand-acheter/pilote/**", "!quand-acheter/data/**"]
   schedule: [{ cron: "15 6,9,12,15,18,21 * * *" }]
   workflow_dispatch:
+    inputs:
+      horloge: { description: "Horaire remplacé (cron), rempli par l'horloge de secours : passage traité comme programmé", default: "" }
 permissions: { contents: write, actions: write }
 # Une publication à la fois ; la dernière demandée attend son tour.
 concurrency: { group: publier, cancel-in-progress: false }
@@ -33,7 +35,7 @@ jobs:
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"; echo "src=$SRC" >> "$GITHUB_OUTPUT"
           # FIN_PAGES : secours Cloudflare Pages (archives + construction chez Pages) jusqu'au 14 décembre 2026 inclus.
           FIN_PAGES=2026-12-15; if [[ "$(date -u +%F)" < "$FIN_PAGES" ]]; then echo "pages=1" >> "$GITHUB_OUTPUT"; else echo "Secours Pages arrêté depuis le $FIN_PAGES."; fi
-          if [ "${{ github.event_name }}" = "schedule" ] && [ "$DERNIERE" = "$SRC" ]; then echo "Rien de neuf depuis la dernière publication."; echo "non=1" >> "$GITHUB_OUTPUT"; fi
+          if { [ "${{ github.event_name }}" = "schedule" ] || [ -n "${{ inputs.horloge }}" ]; } && [ "$DERNIERE" = "$SRC" ]; then echo "Rien de neuf depuis la dernière publication."; echo "non=1" >> "$GITHUB_OUTPUT"; fi
   fr:
     needs: neuf
     if: needs.neuf.outputs.non != '1'

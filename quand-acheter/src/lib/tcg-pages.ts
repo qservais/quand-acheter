@@ -24,10 +24,11 @@ export const FORMATS: { id: Fmt; slug: string; h1: (j: string, cat: string) => s
   { id: "booster", slug: "booster", h1: (j) => `Boosters ${j}`, court: "Boosters", mot: "boosters" },
 ];
 const ETB = /elite trainer|\betb\b|dresseur d.?[ée]lite/i;
-// Le format de facings/tcg, affiné : un « display » de decks ou de mini tins n'est pas une boîte de boosters, et un « display » à moins de 30 € est un booster vendu sous ce nom.
+// Le format de facings/tcg, affiné : un « display » de decks ou de mini tins n'est pas une boîte de boosters, et un « display » sous 30 € (édition japonaise ou chinoise)
+// ou sous 80 € (française ou anglaise, 18 à 36 boosters) est un booster vendu sous ce nom, ou une annonce douteuse : pas classé parmi les displays.
 export function formatTcg(p: Item): Fmt | null {
   const f = format(p.name)?.[0]; if (!f) return null;
-  if (f === "display") return /\bdecks?\b/i.test(p.name) ? "deck" : /\btins?\b/i.test(p.name) ? "coffret" : price(p) < 30 ? "booster" : "display";
+  if (f === "display") return /\bdecks?\b/i.test(p.name) ? "deck" : /\btins?\b/i.test(p.name) ? "coffret" : price(p) < (asiatique(p) ? 30 : 80) ? "booster" : "display";
   return f === "coffret" && p.category === "cartes-pokemon" && ETB.test(p.name) ? "etb" : f;
 }
 // Édition : seulement quand le nom la donne (ou le marchand : DreamLand ne vend que des éditions françaises). Les noms d'extensions propres au Japon ou à la Chine comptent.

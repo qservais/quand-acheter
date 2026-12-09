@@ -58,3 +58,6 @@
   .jt-haut{margin-top:24px}.jt-k{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.jt-k div{min-width:0;padding:12px 14px 14px}.jt-k dd{font-size:23px}.jt-k dt{font-size:13px}
   .jt-k .jt-l{grid-column:1/-1}.fc-puzzles-tete .jt-k{gap:12px 22px}.jt-p{right:6px;top:6px;font-size:11px}
 }
+
+/* Un seul effet au survol : celui du rayon, sans le zoom de l’image. */
+:is(.fc-societe,.fc-puzzles,.fc-coffrets) .product:is(:hover,:focus-visible) .shot img{transform:none}

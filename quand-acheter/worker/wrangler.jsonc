@@ -23,12 +23,14 @@
   "d1_databases": [{ "binding": "CLICS", "database_name": "clics", "database_id": "0370363f-79f1-4157-b4c7-3db010b64a5c" }],
   "env": {
     // Route plus précise que quandacheter.com/* : Cloudflare l'applique en premier. /api, /pilote, /partage et les fichiers de public/
-    // restent servis par le Worker belge (aucune adresse /fr/ n'en dépend). Pas de liaisons D1 ni KV : la variante n'a que des pages.
+    // restent servis par le Worker belge (aucune adresse /fr/ n'en dépend). Liaisons D1 et KV reprises comme pour nl (non héritées par les environnements).
     "france": {
       "name": "quand-acheter-france",
       "routes": [{ "pattern": "quandacheter.com/fr/*", "zone_name": "quandacheter.com" }],
       "vars": { "LANGUE": "fr", "PAYS": "FR" },
-      "triggers": { "crons": [] }
+      "triggers": { "crons": [] },
+      "kv_namespaces": [{ "binding": "DEMANDES", "id": "4cfe2622418c41d0913dacfff2df1411" }],
+      "d1_databases": [{ "binding": "CLICS", "database_name": "clics", "database_id": "0370363f-79f1-4157-b4c7-3db010b64a5c" }]
     },
     "nl": {
       "name": "wanneerkopen",

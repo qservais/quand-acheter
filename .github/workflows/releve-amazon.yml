@@ -1,0 +1,25 @@
+# Relevé Amazon Partenaires (pas d'API de ventes) : enregistre les chiffres du rapport dans le pilote (/pilote/amazon, base D1 privée).
+# Authentifié par le secret PILOTE_JETON, qui n'ouvre que cet enregistrement. Lancé à la main avec les chiffres du rapport.
+name: Relevé Amazon
+on:
+  workflow_dispatch:
+    inputs:
+      magasin: { description: "BE ou FR", required: true, default: "BE", type: choice, options: [BE, FR] }
+      debut: { description: "Début (AAAA-MM-JJ)", required: true }
+      fin: { description: "Fin (AAAA-MM-JJ)", required: true }
+      clics: { description: "Clics", required: true }
+      articles: { description: "Articles commandés", required: true }
+      gains: { description: "Gains en euros (ex. 12.61)", required: true }
+permissions: {}
+jobs:
+  enregistrer:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Envoyer au pilote
+        env:
+          JETON: ${{ secrets.PILOTE_JETON }}
+          CORPS: ${{ toJSON(inputs) }}
+        run: |
+          code=$(curl -s -o /tmp/r.txt -w '%{http_code}' -X POST https://quandacheter.com/pilote/amazon \
+            -H "Authorization: Bearer $JETON" -H "Origin: https://quandacheter.com" -H "Content-Type: application/json" --data "$CORPS")
+          cat /tmp/r.txt; echo; [ "$code" = 200 ]

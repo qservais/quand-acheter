@@ -1,6 +1,6 @@
 # Robots pâtissiers : rayon, gammes, guide et duels
 
-Statut : à valider par l'utilisateur.
+Statut : validée par l’utilisateur le 10 décembre 2026.
 
 ## Intention
 

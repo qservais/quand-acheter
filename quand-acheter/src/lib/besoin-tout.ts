@@ -72,7 +72,8 @@ export function lireEnvieT(t: string, faces: Face[], marques: string[]): EnvieT 
   // Une option entière en englobe une autre (« Mini-LED » et « LED ») : on garde la plus précise.
   const lib = (k: string) => { const [id, v] = k.split(":"); return mots(faces.find((f) => f.id === id)?.opts.find((o) => o.v === v)?.l ?? ""); };
   e.opts = e.opts.filter((k) => { const mien = lib(k); return !e.opts.some((j) => j !== k && j.split(":")[0] === k.split(":")[0] && lib(j).length > mien.length && mien.every((w) => lib(j).includes(w))); });
-  e.unites = tl.filter((u) => !pris.has(u.n)).map(({ n: _, ...u }) => u);
+  // Une taille d’écran exacte (« 55 pouces ») reste exigée même si elle tombe dans une tranche du rayon (« 48 à 55″ »).
+  e.unites = tl.filter((u) => !pris.has(u.n) || ["po", "cm", "mm"].includes(u.u) && !u.max).map(({ n: _, ...u }) => u);
   for (const u of tl) mots(u.n).forEach((w) => pris.add(w));
   const reste = new Set(mots(x.replace(RE_UNITE, " ")));
   e.mots = [...reste].filter((w) => w.length >= 3 && !VIDES.has(w) && !pris.has(w) && !/^\d{1,2}$/.test(w) && !UNITES.some(([r]) => r.test(w)));

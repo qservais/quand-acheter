@@ -1,6 +1,6 @@
 # Assistant d'achat v2 : Claude comprend la demande, puis choisit — conception
 
-Statut : à valider par l'utilisateur. Sites : quandacheter.com (FR) et wanneerkopen.com (NL), même code.
+Statut : validée par l'utilisateur le 2026-12-11 (« fais tout ce dont on a parlé »). Sites : quandacheter.com (FR) et wanneerkopen.com (NL), même code.
 
 ## Pourquoi
 
@@ -131,3 +131,9 @@ Phrases test, sur les deux sites, en ligne :
 - « wanneer wordt de PS5 goedkoper » sur wanneerkopen.com.
 - « écris-moi un poème » → réponse polie hors sujet, avec des idées de rayons.
 - Capture ordinateur 1440 px et téléphone 375 px : cartes alignées, rien ne déborde.
+
+## Arbitrages après relecture (décidés par Claude, l'utilisateur dormait)
+
+- Version France (/fr/) : l'assistant y est masqué pour l'instant (sinon dates de soldes et marchands belges). À reprendre quand la France aura ses partenaires.
+- Question générale sans rayon lié (soldes, guides sans rayon) : Claude donne le rayon le plus proche s'il y en a un ; sinon pas de produits, mais des raccourcis vers les rayons populaires.
+- Réponse touchée après une précision : ajoutée aux critères (`mots`) sans rappeler le temps 1 ; un seul appel Claude (temps 2). Compte comme une question.

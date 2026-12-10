@@ -68,3 +68,49 @@
 .as-gd{font-weight:600}
 @media (max-width:760px){.as .as-r{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:72%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;overscroll-behavior-x:contain}.as .as-c{scroll-snap-align:start}}
 @media (prefers-reduced-motion:reduce){.as-img img{transition:none}}
+/* v3 : un vrai fil de discussion au style du site. Réponses sans cadre, à côté d'un petit ✦ ; verdict en pastille ;
+   critères en gris ; cartes compactes (photo à gauche) au téléphone ; composeur collé en bas. */
+.as-d{background:var(--paper)}
+.as-h{border-bottom:1px solid var(--line)}
+.as-h :is(h2,strong,b,span){font-weight:700;letter-spacing:-.01em}
+.as-x{color:var(--ink)}
+.as-fil{gap:22px}
+.as-b{position:relative;max-width:760px;padding:0 0 0 40px;border-radius:0;background:none;font-size:16px;line-height:1.5}
+.as-b::before{content:"✦";position:absolute;left:0;top:-2px;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--paper);font-size:13px}
+.as-b>p{margin:0 0 12px}
+.as-moi{max-width:80%;padding:10px 16px;border-radius:22px 22px 6px 22px;font-size:16px;line-height:1.4}
+.as button{color:var(--ink);font:inherit}
+.as a{color:inherit}
+.as-q{font-size:14px;color:var(--muted)}
+.as-ques{font-size:18px;font-weight:700;letter-spacing:-.01em}
+.as-v span{display:inline-flex;align-items:center;gap:8px;min-height:34px;padding:0 14px;border-radius:var(--pill);font-size:15px;font-weight:700}
+.as-v span::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.as-v.ok span{background:#e3f3ea;color:var(--good)}
+.as-v.att span{background:#fdeae8;color:var(--red)}
+.as-gd{display:inline-flex;align-items:center;min-height:40px;font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.as-l{margin:0 0 0 6px;min-height:32px;padding:0 12px;background:var(--sand)}
+.as .as-r{margin:4px 0 14px}
+.as-c{padding:12px;border-radius:22px;background:var(--paper);box-shadow:0 0 0 1px var(--line),0 6px 18px rgb(0 0 0/.05)}
+.as-t{display:inline-block;width:fit-content;padding:3px 10px;border-radius:var(--pill);background:var(--sand);color:var(--ink);font-size:12px}
+.as-px b{font-size:20px;letter-spacing:-.02em}
+.as-go{min-height:46px;font-size:15px}
+.as-dots{padding-left:40px}
+.as>.bs-ex{flex-wrap:nowrap;overflow-x:auto;margin:0 calc(clamp(12px,3vw,32px)*-1) 10px;padding:2px clamp(12px,3vw,32px);scrollbar-width:none}
+.as>.bs-ex::-webkit-scrollbar{display:none}
+.as>.bs-ex button{flex:none;background:var(--sand);box-shadow:none}
+.as-d .bs-f{position:sticky;bottom:0;max-width:none;margin:0 calc(clamp(12px,3vw,32px)*-1);padding:8px clamp(12px,3vw,32px) calc(8px + env(safe-area-inset-bottom));border-radius:0;background:var(--paper);box-shadow:0 -1px 0 var(--line)}
+.as-d .bs-f input{border-radius:var(--pill);background:var(--sand)}
+.as-d .bs-f .btn{min-width:48px;padding:0 18px}
+@media (max-width:760px){
+  .as-b{padding-left:0;padding-top:36px}
+  .as-b::before{top:0}
+  .as .as-r{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:1fr;overflow:visible;gap:12px}
+  .as-c{display:grid;grid-template-columns:96px minmax(0,1fr);gap:4px 12px;padding:10px}
+  .as-k{display:contents}
+  .as-img{grid-row:1/6;width:96px;height:96px;aspect-ratio:auto;border-radius:16px}
+  .as-img .tag{display:none}
+  .as-nm{min-height:0;font-size:15px}
+  .as .as-why{font-size:13px}
+  .as-go{grid-column:1/-1;margin-top:6px}
+  .as-n{font-size:12px}
+}

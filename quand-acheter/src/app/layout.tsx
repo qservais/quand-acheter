@@ -1,3 +1,4 @@
+import AssistantPlein from "@/components/AssistantPlein";
 import { LETTRE } from "../../config/lettre.mjs";
 import type { Metadata, Viewport } from "next";
 import { Hanken_Grotesk } from "next/font/google";
@@ -77,6 +78,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Bande />
         </header>
         <main id="contenu" tabIndex={-1}>{children}</main>
+        <AssistantPlein />
         <footer className="site-foot">
           <div className="foot">
             <div><p className="foot-title">Acheter au bon moment</p><a className="btn" href="/produits/">Tous les produits</a></div>

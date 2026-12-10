@@ -1,0 +1,87 @@
+"use client";
+import { useRef, useState } from "react";
+import { choisirT, comprisT, lireEnvieT } from "@/lib/besoin-tout";
+import type { ItemA, RayonA } from "@/lib/assistant";
+import "./besoin.css";
+import "./assistant.css";
+// Assistant d'achat : le visiteur écrit ce qu'il cherche, on devine le rayon, on dit si c'est le moment et on propose trois modèles.
+// Sans IA : tout est calculé dans le navigateur à partir de nos fichiers publiés (prix relevés, verdicts, meilleurs mois). Aucun prix inventé.
+type Idx = { s: string; n: string; nom: string[]; mots: string[]; marques: string[] }[];
+type Rep = { r: RayonA; autres: { s: string; n: string }[]; q: string };
+type Msg = { moi: string } | { rep: Rep } | { rien: string; idees: { s: string; n: string }[] };
+const eur = (x: number) => x.toLocaleString("fr-BE", { style: "currency", currency: "EUR", minimumFractionDigits: x % 1 ? 2 : 0 });
+const sans = (t: string) => t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+const proche = (a: string, b: string) => a === b || a.length >= 5 && b.length >= 5 && a.slice(0, 5) === b.slice(0, 5) || a.length >= 4 && b.length >= 4 && a + "s" === b || b + "s" === a;
+let idx: Promise<Idx> | null = null;
+const rayons = new Map<string, Promise<RayonA | null>>();
+const charger = (s: string) => { let p = rayons.get(s); if (!p) rayons.set(s, p = fetch(`/api/assistant-rayon/${s}.json`).then((r) => r.json())); return p; };
+
+// Le rayon de la phrase : son nom compte le plus, puis ses marques, puis les mots fréquents de ses produits.
+function deviner(q: string, l: Idx) {
+  const ws = sans(q).split(/[^a-z0-9]+/).filter((w) => w.length >= 3);
+  return l.map((r) => ({ r, n: ws.reduce((s, w) => s + (r.nom.some((x) => proche(w, x)) ? 6 : 0) + (r.marques.includes(w) ? 2 : 0) + (r.mots.some((x) => proche(w, x)) ? 1 : 0), 0) }))
+    .filter((x) => x.n > 0).sort((a, b) => b.n - a.n);
+}
+const EXEMPLES = ["Une télé OLED de 55 pouces, moins de 1000 €", "Un aspirateur robot pour les poils de chat", "Une console pour Noël", "Un airfryer pas cher", "Un casque à réduction de bruit"];
+const SUITES = ["Moins cher", "Haut de gamme", "La meilleure affaire"];
+
+function Carte({ titre, it }: { titre: string; it: ItemA }) {
+  return (<li className="as-c">
+    <small>{titre}</small>
+    <span className="bs-img">{it.i && <img src={it.i} alt="" width={120} height={120} loading="lazy" />}</span>
+    <b>{it.n}</b>
+    <span className="bs-p"><strong>{eur(it.p)}</strong> chez {it.m}{it.bas && <i>Prix bas</i>}</span>
+    <span className="as-v">Notre avis : {it.v}</span>
+    <span className="as-a"><a className="btn" href={it.u} target="_blank" rel="sponsored nofollow noopener">Voir chez {it.m}</a><a href={`/produit/${it.s}/`}>Historique des prix</a></span>
+  </li>);
+}
+
+function Reponse({ rep, choisir }: { rep: Rep; choisir: (s: string) => void }) {
+  const { r, q } = rep, e = lireEnvieT(q, r.faces, r.marques), x = choisirT(r.items, e, r.faces), vu = comprisT(e, r.faces, x.lus);
+  return (<div className="as-b">
+    <p>Vous cherchez dans le rayon <a href={`/meilleur-moment-pour-acheter/${r.s}/`}><b>{r.n}</b></a>.{rep.autres.length > 0 && <> Ou plutôt : {rep.autres.map((a) => <button key={a.s} type="button" className="as-l" onClick={() => choisir(a.s)}>{a.n}</button>)} ?</>}</p>
+    <p className={r.mois?.bon ? "as-ok" : "as-att"}><b>{r.mois ? r.mois.texte : "Pas de saison marquée pour ce rayon"}.</b> {r.why}</p>
+    <p>Aujourd’hui, {r.bas} des {r.total} modèles en stock chez nos partenaires sont à leur prix le plus bas relevé.</p>
+    {vu.length > 0 && <p className="bs-vu">Compris : {vu.map((v) => <em key={v}>{v}</em>)}{x.assoupli.length > 0 && <span> Rien ne coche tout : on a laissé de côté {x.assoupli.join(", ")}.</span>}</p>}
+    {x.choix.length ? <ol className="as-r">{x.choix.map((c) => <Carte key={c.it.s} titre={c.titre} it={c.it as ItemA} />)}</ol> : <p>Aucun modèle en stock chez nos partenaires pour l’instant.</p>}
+  </div>);
+}
+
+export default function Assistant() {
+  const [t, setT] = useState(""), [msgs, setMsgs] = useState<Msg[]>([]), [cur, setCur] = useState<{ s: string; q: string } | null>(null), [occupe, setOccupe] = useState(false);
+  const fin = useRef<HTMLDivElement>(null);
+  const montrer = async (s: string, q: string, autres: { s: string; n: string }[]) => {
+    const r = await charger(s);
+    if (!r) return setMsgs((m) => [...m, { rien: "Ce rayon n’a pas assez de modèles en stock chez nos partenaires.", idees: autres }]);
+    setCur({ s, q }); setMsgs((m) => [...m, { rep: { r, autres, q } }]);
+  };
+  const envoyer = async (q: string) => {
+    q = q.trim(); if (!q || occupe) return;
+    setT(""); setOccupe(true); setMsgs((m) => [...m, { moi: q }]);
+    try {
+      const l: Idx = await (idx ??= fetch("/api/assistant.json").then((r) => r.json()));
+      const g = deviner(q, l), top = g[0];
+      // Une nouvelle sorte de produit (son nom est dans la phrase) : on change de rayon ; sinon la phrase précise la recherche en cours.
+      if (top && (!cur || top.r.s !== cur.s && top.n >= 6)) await montrer(top.r.s, q, g.slice(1, 3).filter((x) => x.n >= top.n / 2).map((x) => ({ s: x.r.s, n: x.r.n })));
+      else if (cur) await montrer(cur.s, `${cur.q} ${q}`, []);
+      else setMsgs((m) => [...m, { rien: "Je n’ai pas reconnu le type de produit. Essayez avec son nom (télé, aspirateur, casque…) ou choisissez un rayon :", idees: l.slice(0, 8).map((r: Idx[number]) => ({ s: r.s, n: r.n })) }]);
+    } catch { setMsgs((m) => [...m, { rien: "Impossible de charger nos données pour l’instant. Réessayez dans un instant.", idees: [] }]); }
+    setOccupe(false); requestAnimationFrame(() => fin.current?.scrollIntoView({ behavior: "smooth", block: "end" }));
+  };
+  const choisir = async (s: string) => { setOccupe(true); await montrer(s, "", []); setOccupe(false); };
+  return (<section className="bs as" aria-label="Assistant d’achat">
+    <div className="as-fil" aria-live="polite">
+      {msgs.length === 0 && <div className="as-b"><p>Bonjour ! Dites-moi ce que vous cherchez, votre budget et à quoi il servira. Je vous dis si c’est le bon moment d’acheter et je vous propose trois modèles, d’après nos relevés de prix.</p></div>}
+      {msgs.map((m, k) => "moi" in m ? <p key={k} className="as-moi">{m.moi}</p> : "rep" in m ? <Reponse key={k} rep={m.rep} choisir={choisir} />
+        : <div key={k} className="as-b"><p>{m.rien}</p>{m.idees.length > 0 && <div className="bs-ex">{m.idees.map((i) => <button key={i.s} type="button" onClick={() => choisir(i.s)}>{i.n}</button>)}</div>}</div>)}
+      {occupe && <p className="as-b as-dots" aria-label="Recherche en cours">…</p>}
+      <div ref={fin} />
+    </div>
+    <div className="bs-ex">{(cur ? SUITES : EXEMPLES).map((x) => <button key={x} type="button" onClick={() => envoyer(x)}>{x}</button>)}</div>
+    <form className="bs-f" onSubmit={(ev) => { ev.preventDefault(); envoyer(t); }}>
+      <input type="text" aria-label="Votre question" value={t} onChange={(ev) => setT(ev.target.value)} placeholder={cur ? "Précisez : budget, marque, taille…" : "Ex. : une télé de 55 pouces, moins de 800 €"} autoComplete="off" enterKeyHint="send" maxLength={200} />
+      <button type="submit" className="btn" disabled={occupe}>Envoyer</button>
+    </form>
+    <p className="as-n">Réponses calculées sur nos relevés de prix, sans intelligence artificielle. Les liens « Voir chez » sont des liens partenaires : nous pouvons toucher une commission, sans surcoût pour vous.</p>
+  </section>);
+}

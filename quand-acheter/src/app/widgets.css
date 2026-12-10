@@ -218,3 +218,45 @@ html .site-head .bande a.bd-s{flex:none;min-height:30px;margin-inline:0 2px;padd
 .dock-h{margin:0 48px 0 0;font-size:18px;font-weight:600;letter-spacing:-.01em;line-height:44px}
 @media (min-width:761px){.dock .search{display:none}.dock{height:auto}.dock nav{margin-top:12px}}
 @media (max-width:760px){.dock-h{display:none}}
+/* Menu en deux niveaux. Ordinateur : sans choix, le premier univers est affiché comme avant. */
+.uv-0{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.uv-back,.uv-r .ic,.uv-c{display:none}
+.uv:has(.uv-0:checked) .uv-p>section:first-child{display:grid}
+.uv:has(.uv-0:checked) .uv-r label:first-child{background:var(--ink);color:var(--paper)}
+/* Téléphone : d'abord les univers en tuiles, sans défilement ; un toucher ouvre le panneau de l'univers, « ← Tous les univers » revient. */
+@media (max-width:760px){
+  .menu .uv{gap:12px}
+  .menu .uv:has(.uv-0:checked) .uv-r label:first-child{background:var(--sand);color:inherit}
+  .menu .uv:has(.uv-0:checked) .uv-p>section:first-child{display:none}
+  .menu .uv:has(.uv-0:checked) .uv-r{position:static;display:grid;grid-template-columns:1fr 1fr;gap:8px;overflow:visible;margin:0;padding:0;background:none}
+  .menu .uv:has(.uv-0:checked) .uv-r label{display:grid;grid-template-columns:26px minmax(0,1fr);align-items:center;column-gap:10px;min-height:52px;padding:6px 10px;border-radius:16px;background:var(--sand);font-size:14px;font-weight:600;line-height:1.15;white-space:normal}
+  .menu .uv:has(.uv-0:checked) .uv-r .ic{display:block;width:26px;height:26px}
+  .menu .uv:not(:has(.uv-0:checked)) .uv-r{display:none}
+  .menu .uv:not(:has(.uv-0:checked)) .uv-back{display:inline-flex;align-items:center;justify-self:start;min-height:44px;padding:0 16px;border-radius:var(--pill);background:var(--sand);font-weight:600;cursor:pointer}
+  .menu .uv-h{position:static;width:auto;height:auto;overflow:visible;clip-path:none;margin:4px 0 8px;font-size:24px}
+  .menu .uv-p>section{gap:16px}
+  .menu .uv-s h3{margin-bottom:6px;padding-bottom:6px}
+  .menu .uv-s ul{grid-template-columns:1fr 1fr;gap:4px}
+  .menu .uv-s li>a{min-height:48px;margin:0;padding:6px 8px;gap:10px;font-size:14px;line-height:1.2}
+  .menu .uv-s li small,.menu .uv-s .uv-f{display:none}
+  .menu .uv-s .ic{width:24px;height:24px}
+  .menu .menu-g:has(.uv-0:not(:checked)) .menu-c{display:none}
+  .menu .menu-g{gap:20px}
+  /* Raccourcis : deux rangées de pastilles qui défilent sur le côté. */
+  .menu .menu-c{display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,44px);grid-auto-columns:max-content;gap:8px;overflow-x:auto;margin-inline:calc(var(--g)*-1);padding:14px var(--g) 4px;border-top:0;scrollbar-width:none}
+  .menu .menu-c::-webkit-scrollbar{display:none}
+  .menu .menu-c :is(nav,ul,li){display:contents}
+  .menu .menu-c h2,.menu .menu-c>nav:not(:first-child) li:not(:last-child){display:none}
+  .menu .menu-c a{flex:none;justify-content:flex-start;gap:8px;min-height:44px;padding:0 14px;border-radius:var(--pill);background:var(--sand);font-size:14px;font-weight:600;white-space:nowrap}
+  .menu .menu-c a small{display:none}
+  .menu .menu-c .ic{width:20px;height:20px}
+  .menu .menu-l{display:contents}
+}
+@media (max-width:760px) and (prefers-reduced-motion:no-preference){.menu .uv:not(:has(.uv-0:checked)) .uv-p>section{animation:uv-in .28s var(--ease) both}}
+@keyframes uv-in{from{opacity:0;translate:18px 0}}
+/* Pied de page : la liste des rayons est repliée. */
+.foot-d{grid-column:1/-1}
+.foot-d>summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:var(--pill);background:var(--sand);font-weight:600;cursor:pointer;list-style:none}
+.foot-d>summary::-webkit-details-marker{display:none}
+.foot-d>summary::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;rotate:45deg;translate:0 -2px;transition:rotate .2s}
+.foot-d[open]>summary::after{rotate:225deg;translate:0 2px}

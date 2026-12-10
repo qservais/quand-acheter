@@ -1,7 +1,7 @@
 // Rayons alimentés par le catalogue bol : les produits les plus populaires de catégories bol (API Marketing Catalog, /products/lists/popular).
 // Lus par scripts/bol.mjs à travers notre /api/bol?rayon=…&cat=…, qui détient les identifiants bol et compte les appels.
 // Un fichier par famille de rayons dans config/bol-rayons/. Chaque rayon du site :
-//   cats   : catégories bol (le numéro de l'adresse bol.com/be/fr/l/<nom>/<numéro>/), au plus 3 ;
+//   cats   : catégories bol (le numéro de l'adresse bol.com/be/fr/l/<nom>/<numéro>/), en général 3 au plus (consoles : 5) ;
 //   max    : fiches gardées par catégorie, les plus populaires d'abord (50 par page lue) ;
 //   exclut : facultatif, expression testée sur le titre bol en français (accessoires, pièces, consommables du rayon) ;
 //   min    : facultatif, prix plancher propre à bol (sinon le minPrice du rayon).

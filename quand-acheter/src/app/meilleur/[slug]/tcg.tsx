@@ -1,4 +1,4 @@
-// Cartes à collectionner par jeu et format (/meilleur/display-pokemon/) ou par extension (/meilleur/pokemon-regne-delta/) : les produits scellés en stock, au prix du jour.
+// Cartes à collectionner par jeu et format (/meilleur/display-pokemon/) ou par extension (/meilleur/pokemon-regne-delta/) : les produits scellés en stock, au prix d’aujourd’hui.
 import Listing from "@/components/Listing";
 import { meta, MONTHS, rond } from "@/lib/data";
 import { facts, price, type Item } from "@/lib/collections";

@@ -38,6 +38,6 @@ export default function Follow({ slug, price }: { slug: string; price: number })
     {!on && fois >= 2 && <p className="fol-2">{fois === 2 ? "Vous regardez ce produit pour la deuxième fois." : `Vous regardez ce produit pour la ${fois}e fois.`} Suivez son prix : vous verrez ici quand il baisse vraiment.</p>}
     {ALERTES && (on || retour) && !mail && <button type="button" className="fol-l" onClick={() => setMail(true)}>Me prévenir par e-mail s’il baisse vraiment</button>}
     {on && <Appareil />}
-    {ALERTES && mail && (on || retour) && <Alerte id={`alerte-${slug}`} produits={[{ s: slug, p: ref() }]} titre="Recevoir un e-mail s’il baisse vraiment" depart={retour ? MSG_CONFIRME : null} auto />}
+    {ALERTES && mail && (on || retour) && <Alerte id={`alerte-${slug}`} produits={[{ s: slug, p: ref() }]} titre="Prévenez-moi quand le prix baisse" depart={retour ? MSG_CONFIRME : null} auto />}
     {on && deux && <Installer />}</div>;
 }

@@ -87,7 +87,7 @@ export const pagesTcg = (): PageTcg[] => cache ??= (() => {
     };
     for (const f of FORMATS) { const h1 = f.h1(j.nom, j.cat); add(`${f.slug}-${j.slug}`, mine.filter((p) => formatTcg(p) === f.id), MIN, { fmt: f.id, h1, title: `${h1} : prix du jour et plus bas relevé en Belgique`, short: f.court }); }
     const exts = new Map(mine.map((p) => extension(p)).filter((e): e is Ext => !!e).map((e) => [e.slug, e]));
-    for (const e of exts.values()) { const h1 = `${j.nom} ${e.nom}${e.code ? ` (${e.code})` : ""}`; add(`${j.slug}-${e.slug}`, mine.filter((p) => extension(p)?.slug === e.slug), MIN_EXT, { ext: e, h1, title: `${h1} : produits scellés au prix du jour en Belgique`, short: e.nom }); }
+    for (const e of exts.values()) { const h1 = `${j.nom} ${e.nom}${e.code ? ` (${e.code})` : ""}`; add(`${j.slug}-${e.slug}`, mine.filter((p) => extension(p)?.slug === e.slug), MIN_EXT, { ext: e, h1, title: `${h1} : produits scellés au prix d’aujourd’hui en Belgique`, short: e.nom }); }
   }
   return out;
 })();

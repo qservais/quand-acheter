@@ -1,6 +1,6 @@
 import { uniques } from "./variantes";
 import { live, inStock, deal, withVerdict, type Deal } from "./data";
-// Baisses vérifiables : prix au plus bas connu et nettement sous le prix médian. Une couleur par modèle.
+// Baisses vérifiables : prix au plus bas connu et nettement sous le prix habituel. Une couleur par modèle.
 const stem = (n: string) => n.split(" ").slice(0, 4).join(" ").toLowerCase();
 const baisses = live().filter((p) => p.image && inStock(p)).map((p) => ({ p: withVerdict(p), d: deal(p, 2) }))
   .filter((x): x is { p: ReturnType<typeof withVerdict>; d: Deal } => !!x.d && x.p.v.current <= x.d.low && x.d.off >= 0.05)

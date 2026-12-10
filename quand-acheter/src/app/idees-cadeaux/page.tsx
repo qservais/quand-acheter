@@ -6,7 +6,7 @@ import { page as share } from "@/lib/share";
 import "./cadeaux.css";
 import Ariane from "@/components/Ariane";
 import { coffrets } from "@/lib/coffrets";
-export const metadata = share({ title: noel ? "Idées cadeaux de Noël par budget en Belgique" : "Idées cadeaux par budget en Belgique", description: `Cadeaux à moins de ${kind("cadeau").map((c) => c.max).join(", ")} € : high-tech, LEGO, jeux de société, cartes Pokémon… au bon prix, les vraies baisses d’abord.`, path: "/idees-cadeaux/", img: "idees-cadeaux" });
+export const metadata = share({ title: noel ? "Idées cadeaux de Noël par budget en Belgique" : "Idées cadeaux par budget en Belgique", description: `Cadeaux à moins de ${kind("cadeau").map((c) => c.max).join(", ")} € : high-tech, LEGO, jeux de société, cartes Pokémon… au bon prix, les vraies promos d’abord.`, path: "/idees-cadeaux/", img: "idees-cadeaux" });
 // Quatre photos variées : un rayon différent par case tant que possible, sans reprendre un produit déjà montré ailleurs sur la page.
 const vitrine = (l: Item[], used: Set<string>, n = 4) => {
   const ok = l.filter((p) => p.image && !used.has(p.id)), out: Item[] = [], cats = new Set<string>();
@@ -23,7 +23,7 @@ function Cases({ l, pct }: { l: Item[]; pct?: boolean }) {
 }
 export default function Page() {
   const l = kind("cadeau"), used = new Set<string>();
-  // Les vraies baisses parmi les idées cadeaux : sous leur prix médian connu, au plus deux par rayon.
+  // Les vraies promos parmi les idées cadeaux : sous leur prix habituel, au plus deux par rayon.
   const tous = [...new Map(l.flatMap((c) => c.items).map((p) => [p.id, p])).values()], parRayon = new Map<string, number>();
   const baisses = tous.filter((p) => p.image && off(p) >= 0.05).sort((a, b) => off(b) - off(a)).filter((p) => { const k = (parRayon.get(p.category) ?? 0) + 1; parRayon.set(p.category, k); return k <= 2; }).slice(0, 8);
   baisses.forEach((p) => used.add(p.id));
@@ -36,7 +36,7 @@ export default function Page() {
   return (<><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson([crumbs(["Idées cadeaux"]), itemList("Idées cadeaux", l.map((c) => [c.h1, c.path]))]) }} />
     <header className="gc-tete">
       <div><Ariane l={[]} /><h1 className="h-ic"><Icon id="cadeaux" className="ic-xl" /><span>{noel ? "Idées cadeaux de Noël par budget" : "Idées cadeaux par budget"}</span></h1>
-        <p className="gc-lead">Des cadeaux en stock chez les marchands belges, rangés par budget et par envie. Les vraies baisses passent d’abord : un prix sous sa médiane connue, pas une fausse promo.</p>
+        <p className="gc-lead">Des cadeaux en stock chez les marchands belges, rangés par budget et par envie. Les vraies promos passent d’abord : un prix moins cher que d’habitude, pas une fausse promo.</p>
         <nav className="gc-chips" aria-label="Budgets">{l.map((c) => <a key={c.slug} href={c.path}>{c.short}</a>)}<a href="#envies">Par envie</a>{coffrets().ok && <a href={coffrets().path}>Coffrets cadeaux</a>}</nav></div>
       {deco.length === 3 && <div className="gc-deco" aria-hidden="true">{deco.map((p) => <span key={p.id}><img src={p.image!} srcSet={set(p.image!)} sizes="(max-width:760px) 30vw, 14vw" alt="" width={500} height={500} fetchPriority="high" /></span>)}</div>}
     </header>
@@ -44,11 +44,11 @@ export default function Page() {
       <div className="gt-grid">{budgets.map(({ c, min, l: x }, i) => <article key={c.slug} className={tuile(i % 8, i < wb)}>
         <h3><a href={c.path}>{c.short}</a></h3><p className="gt-s">{c.items.length} idées · dès {eur(min)}</p>
         <Cases l={x} /><a className="gt-c" href={c.path}>Les {c.items.length} idées</a></article>)}</div></section>
-    {baisses.length >= 4 && <section className="gc-baisses full" aria-labelledby="baisses"><div className="gc-bh"><h2 id="baisses">Cadeaux en vraie baisse</h2><p>Sous leur prix médian connu, en stock aujourd’hui.</p></div>
+    {baisses.length >= 4 && <section className="gc-baisses full" aria-labelledby="baisses"><div className="gc-bh"><h2 id="baisses">Cadeaux en vraie promo</h2><p>Sous leur prix habituel, en stock aujourd’hui.</p></div>
       <ul className="gc-row">{baisses.map((p) => <li key={p.id}><a href={`/produit/${p.slug}/`}>
         <span className="gc-shot"><img src={p.image!} srcSet={set(p.image!)} sizes="(max-width:760px) 60vw, 18vw" alt="" width={500} height={500} loading="lazy" decoding="async" /><span className="gt-o">−{Math.round(off(p) * 100)} %</span></span>
         <span className="gc-nm">{p.name}</span><b>{eur(price(p))}</b></a></li>)}</ul>
-      <p className="gc-all"><a className="btn" href="/baisses/">Les vraies baisses du jour</a></p></section>}
+      <p className="gc-all"><a className="btn" href="/baisses/">Les vraies promos du jour</a></p></section>}
     <section aria-labelledby="envies"><h2 id="envies">Par envie</h2>
       <div className="gt-grid">{envies.map(({ c, min, l: x }, i) => <article key={c.slug} className={tuile(c.ton ?? i % 8, i < we)}>
         <h3><a href={c.path}>{c.short}</a></h3><p className="gt-s">{c.items.length} idées · dès {eur(min)}</p>

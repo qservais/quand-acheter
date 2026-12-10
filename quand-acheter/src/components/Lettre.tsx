@@ -15,7 +15,7 @@ export default function Lettre({ univers, ouverte }: { univers: { slug: string; 
     setBusy(true); setM(null);
     try {
       const r = await fetch("/api/newsletter", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: email.trim(), rayons: choix, site: trap.current?.value ?? "" }) }), b = await r.json().catch(() => ({})) as { etat?: string };
-      if (r.ok) { try { inscrire(); } catch {} setM({ tone: "good", t: "Vérifiez votre boîte mail.", p: "Cliquez le lien de confirmation pour recevoir la lettre. Pensez à regarder dans les indésirables." }); setEmail(""); }
+      if (r.ok) { try { inscrire(); } catch {} setM({ tone: "good", t: "Vérifiez votre boîte mail.", p: "Cliquez sur le lien reçu par e-mail pour confirmer. Pensez à regarder dans les indésirables." }); setEmail(""); }
       else if (b.etat === "email") setM({ tone: "bad", t: "Cette adresse e-mail n’est pas valide." });
       else if (b.etat === "limite") setM({ tone: "wait", t: "Trop d’essais.", p: "Réessayez dans une heure." });
       else if (b.etat === "ferme") setM({ tone: "wait", t: "Les inscriptions ouvrent très bientôt." });

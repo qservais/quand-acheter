@@ -48,7 +48,7 @@
 .products:has(>.product[style*="order"])>.rz-b{order:2147483647}
 .products>.rz-b>.lead{max-width:68ch;font-size:clamp(16px,1.3vw,19px)}
 /* Lettre du jeudi (/newsletter/) : l'adresse et le bouton d'abord, les rayons repliés sous « Tous les rayons » ;
-   sur ordinateur, les vraies baisses de la semaine à droite. */
+   sur ordinateur, les vraies promos de la semaine à droite. */
 .nl-g{display:grid;gap:40px}
 .nl-g h1{margin-top:20px}
 .nl-a .ask{max-width:640px}

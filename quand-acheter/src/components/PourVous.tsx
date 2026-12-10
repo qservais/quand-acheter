@@ -7,7 +7,7 @@ import { suggestions, type Suggestions, type Carte } from "@/lib/suggestions";
 import Name from "./Name";
 const eur = (n: number) => n.toLocaleString("fr-BE", { style: "currency", currency: "EUR" });
 type Rayon = { nom: string; produits: [string, string, string, number, 0 | 1][] };
-// « Depuis votre visite du … » : les produits suivis qui ont une vraie baisse pas encore vue (même règle que la pastille).
+// « Depuis votre visite du … » : les produits suivis qui ont une vraie promo pas encore vue (même règle que la pastille).
 // Seulement pour qui revient un autre jour et suit des produits ; on ne charge que les paquets de prix et les rayons concernés.
 async function depuis(): Promise<{ jour: string; cartes: Carte[] } | null> {
   const jour = visitePrecedente(), l = lire(); if (!jour || !l.length) return null;
@@ -16,7 +16,7 @@ async function depuis(): Promise<{ jour: string; cartes: Carte[] } | null> {
   const rs = await Promise.all(cats.map((c) => fetch(`/api/rayon/${c}.json`).then((r) => (r.ok ? (r.json() as Promise<Rayon>) : null)).catch(() => null)));
   const fiche = new Map<string, [Rayon["produits"][number], string, string]>(); rs.forEach((r, i) => r?.produits.forEach((x) => fiche.set(x[0], [x, r.nom, cats[i]])));
   const cartes = nv.flatMap((x): Carte[] => { const f = fiche.get(x.s), e = m.get(x.s)!; if (!f || !f[0][2]) return []; const [p, rayon, c] = f, baisse = Math.round((x.p - e[0]) * 100) / 100;
-    return [{ s: x.s, c, nom: p[1], img: p[2], prix: e[0], stock: true, rayon, tag: "Plus bas relevé", pct: e[2], baisse: baisse > 0 ? baisse : undefined }]; });
+    return [{ s: x.s, c, nom: p[1], img: p[2], prix: e[0], stock: true, rayon, tag: "Son prix le plus bas", pct: e[2], baisse: baisse > 0 ? baisse : undefined }]; });
   return cartes.length ? { jour, cartes } : null;
 }
 const quand = (j: string) => { const d = new Date(`${j}T12:00:00`); return d.toLocaleDateString("fr-BE", { day: "numeric", month: "long", ...(d.getFullYear() !== new Date().getFullYear() ? { year: "numeric" } : {}) }); };

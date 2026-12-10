@@ -28,7 +28,7 @@ const pas = (h: number[]) => h.filter((x, i) => i === 0 || x !== h[i - 1]).slice
 const ligne = (p: Item, prix = best(p).price) => ({ name: split(p.name).base, price: eur(prix), off: off(p) >= 0.05 ? pct(off(p)) : "" });
 const fixed: Record<string, () => Card> = {
   accueil: () => ({ over: "Prix high-tech en Belgique", title: nb("J’achète ou j’attends ?"), sub: `${allProducts().filter((p) => !stale(p)).length.toLocaleString("fr-BE")} produits suivis` }),
-  baisses: () => ({ over: `Relevé du ${fr(day())}`, title: "Les vraies baisses du jour", list: deals.slice(0, 3).map((x) => ({ name: split(x.p.name).base, price: eur(x.p.v.current), off: `−${Math.round(x.d.off * 100)} %` })) }),
+  baisses: () => ({ over: `Relevé du ${fr(day())}`, title: "Les vraies promos du jour", list: deals.slice(0, 3).map((x) => ({ name: split(x.p.name).base, price: eur(x.p.v.current), off: `−${Math.round(x.d.off * 100)} %` })) }),
   barometre: () => ({ over: "Belgique", title: "Le baromètre des prix high-tech" }),
   guides: () => ({ over: `${GUIDES.length} guides`, title: "Acheter au bon prix en Belgique" }),
   "quand-acheter": () => ({ over: "iPhone, PS5, TV, MacBook, Dyson", title: nb("Quand acheter ?") }),
@@ -41,7 +41,7 @@ const extra = (): [string, () => Card][] => [
   ["idees-cadeaux", () => ({ over: "Par budget", title: "Idées cadeaux par budget" })],
   ["comparer", () => ({ over: "Modèle contre modèle", title: nb("Lequel acheter ?") })],
   ["cyber-monday", () => ({ over: fr(nextCyber()), title: `Cyber Monday ${nextCyber().slice(0, 4)}`, list: deals.slice(0, 3).map((x) => ({ name: split(x.p.name).base, price: eur(x.p.v.current), off: `−${Math.round(x.d.off * 100)} %` })) })],
-  ["black-friday", () => { const y = Number(nextCyber().slice(0, 4)); return { over: fr(blackFriday(y)), title: `Black Friday ${y}`, sub: "Date et vraies baisses" }; }],
+  ["black-friday", () => { const y = Number(nextCyber().slice(0, 4)); return { over: fr(blackFriday(y)), title: `Black Friday ${y}`, sub: "Date et vraies promos" }; }],
   ["soldes", () => { const s = nextSales(); return { over: "Belgique", title: `${s.name} ${s.from.slice(0, 4)}`, sub: `Du ${fr(s.from)} au ${fr(s.to)}` }; }],
   ["moins-cher", () => ({ over: `${gaps().length} écarts de prix`, title: "Même produit, moins cher ailleurs", list: gapList(3).map((x) => ({ name: split(x.p.name).base, price: eur(x.from.price), off: `−${eur(x.gap)}` })) })],
   // Index : magasins (nom en texte, jamais de logo), marques, budgets, ajout d'un produit.

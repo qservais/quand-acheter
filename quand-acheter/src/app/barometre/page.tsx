@@ -8,7 +8,7 @@ import { offers } from "@/lib/offers";
 import { deals } from "@/lib/deals";
 import { ldJson } from "@/lib/market";
 import { SITE_NAME, SITE_URL } from "../../../config/site.mjs";
-export const metadata = share({ title: "Baromètre des prix high-tech en Belgique", description: "Part des produits au plus bas connu, écart médian avec le plus bas et prix médian, rayon par rayon, mis à jour à chaque relevé.", path: "/barometre/", img: "barometre" });
+export const metadata = share({ title: "Baromètre des prix high-tech en Belgique", description: "Part des produits au plus bas connu, écart habituel avec le plus bas, rayon par rayon, mis à jour à chaque relevé.", path: "/barometre/", img: "barometre" });
 const med = (a: number[]) => { const s = a.toSorted((x, y) => x - y), k = s.length >> 1; return s.length ? (s.length % 2 ? s[k] : (s[k - 1] + s[k]) / 2) : 0; };
 export default function Page() {
   const day = meta().lastRun?.slice(0, 10) ?? "", date = new Date(day).toLocaleDateString("fr-BE", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
@@ -24,7 +24,7 @@ export default function Page() {
     <h1 className="h-ic"><Icon id="barometre" className="ic-xl" /><span>Baromètre des prix high-tech</span></h1>
     <p className="lead">{all.low} % des {all.k} produits en stock à l’historique assez long sont au plus bas connu.</p>
     <Facts items={[{ l: "Produits en stock", v: all.n }, { l: "La moitié à moins de", v: rond(all.price) }, { l: "Baisses vérifiées", v: <a href="/baisses/">{deals.length}</a> }, { l: "Prix du", v: <time dateTime={day}>{date}</time> }]} />
-    <div className="baro">{rows.filter((x) => x.r.k >= 5).map(({ c, r }) => <a key={c.slug} href={`/meilleur-moment-pour-acheter/${c.slug}/`}><span>{c.name}</span><i aria-hidden="true"><b style={{ width: `${r.low}%` }} /></i><strong>{r.low} %</strong><small>au plus bas connu, sur {r.k} produits. {r.gap ? `Écart médian : +${r.gap} %. ` : ""}Prix médian : {eur(r.price)}.</small></a>)}</div>
+    <div className="baro">{rows.filter((x) => x.r.k >= 5).map(({ c, r }) => <a key={c.slug} href={`/meilleur-moment-pour-acheter/${c.slug}/`}><span>{c.name}</span><i aria-hidden="true"><b style={{ width: `${r.low}%` }} /></i><strong>{r.low} %</strong><small>au plus bas connu, sur {r.k} produits. {r.gap ? `Écart habituel : +${r.gap} %. ` : ""}Prix habituel : {eur(r.price)}.</small></a>)}</div>
     {trend.length >= 5 && <section><h2>Produits au plus bas connu, jour après jour</h2><svg className="trend" viewBox="0 0 600 160" role="img" aria-label={`De ${trend[0].v} % le ${date2(trend[0].d)} à ${trend.at(-1)!.v} % le ${date2(trend.at(-1)!.d)}`}><polyline points={trend.map((x, i) => `${10 + (i / (trend.length - 1)) * 580},${150 - (x.v / Math.max(...trend.map((y) => y.v), 1)) * 130}`).join(" ")} /></svg></section>}
     {shops.length > 1 && <section><h2>Quel magasin est le moins cher ?</h2><p className="stat">Sur {multi.length} produits vendus par plusieurs magasins.</p><div className="baro">{shops.map((s) => <a key={s.name} href="/moins-cher/"><span>{s.name}</span><i aria-hidden="true"><b style={{ width: `${s.pct}%` }} /></i><strong>{s.pct} %</strong><small>le moins cher pour {s.win} produits sur {s.n} comparés.</small></a>)}</div></section>}</>);
 }

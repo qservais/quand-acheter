@@ -26,7 +26,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const g = pageTcg(slug); if (g) return <TcgPage x={g} />;
   const t = tranche(slug); if (!t) notFound();
   const k = choix(t), c = t.c, day = meta().lastRun?.slice(0, 10) ?? "", mois = liste(c.bestMonths.map((x) => MONTHS[x - 1])), rep = reperes(t);
-  const pourquoi = (p: Item) => pct(p) >= 5 ? `${pct(p)} % sous son prix médian, au plus bas connu` : p.v.reason;
+  const pourquoi = (p: Item) => pct(p) >= 5 ? `${pct(p)} % sous son prix habituel, au plus bas connu` : p.v.reason;
   const reponse = `${day ? `Au ${date(day)}, ` : ""}${k.n} ${c.name.toLowerCase()} entre ${euros(t.a)} et ${euros(t.b)} € sont en stock chez les marchands belges que nous suivons.`
     + (k.affaire ? ` Notre choix du moment : ${k.affaire.name}, à ${rond(price(k.affaire))} chez ${k.chez(k.affaire)} (${pourquoi(k.affaire).replace(/\.$/, "")}).` : "")
     + (k.bas ? ` Le moins cher : ${k.bas.name}, à ${rond(price(k.bas))}.` : "")

@@ -27,7 +27,7 @@ export default function Alerte({ id, produits, titre, bouton = "Me prévenir", d
       if (r.ok) { setM({ tone: "good", t: "C’est noté.", p: "Si c’est votre première alerte, confirmez votre adresse avec le lien reçu par e-mail. Pensez à regarder dans les indésirables." }); setEmail(""); }
       else if (b.etat === "email") setM({ tone: "bad", t: "Cette adresse e-mail n’est pas valide." });
       else if (b.etat === "limite") setM({ tone: "wait", t: "Trop d’essais.", p: "Réessayez dans une heure." });
-      else if (b.etat === "ferme") setM({ tone: "wait", t: "Les alertes par e-mail ouvrent très bientôt.", p: "En attendant, la pastille de « Mes produits » montre les vraies baisses quand vous revenez." });
+      else if (b.etat === "ferme") setM({ tone: "wait", t: "Les alertes par e-mail ouvrent très bientôt.", p: "En attendant, la pastille de « Mes produits » montre les vraies promos quand vous revenez." });
       else setM({ tone: "bad", t: "L’alerte n’a pas pu être enregistrée.", p: "Réessayez dans un instant." });
     } catch { setM({ tone: "bad", t: "La connexion a échoué.", p: "Réessayez dans un instant." }); }
     finally { setBusy(false); }

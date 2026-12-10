@@ -1,5 +1,5 @@
 // Prix du jour en 64 petits paquets (config/prix.mjs) : le navigateur ne charge que ceux des produits suivis,
-// les alertes (e-mail, notifications) les lisent tous. Entrée : adresse → [prix, en stock, vraie baisse en %, rayon].
+// les alertes (e-mail, notifications) les lisent tous. Entrée : adresse → [prix, en stock, vraie promo en %, rayon].
 import { live, withVerdict } from "@/lib/data";
 import { best } from "@/lib/offers";
 import { off } from "@/lib/collections";

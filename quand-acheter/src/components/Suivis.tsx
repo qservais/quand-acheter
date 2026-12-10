@@ -19,7 +19,7 @@ function signaler(n: number) {
   else if (nav.clearAppBadge) { badge = false; nav.clearAppBadge().catch(() => {}); }
 }
 // Les produits suivis, dans l'en-tête : « Suivre ce prix » y envoie le produit (animation de Follow) et le compteur s'y met à jour.
-// S'il y a de vraies baisses pas encore vues (lib/prix), la pastille montre leur nombre, en rouge. Sinon, le nombre de produits suivis.
+// S'il y a de vraies promos pas encore vues (lib/prix), la pastille montre leur nombre, en rouge. Sinon, le nombre de produits suivis.
 export default function Suivis({ className = "sv" }: { className?: string }) {
   const [n, set] = useState(0), [b, setB] = useState(0);
   useEffect(() => {

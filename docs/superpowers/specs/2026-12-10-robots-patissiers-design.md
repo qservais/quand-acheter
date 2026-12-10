@@ -94,6 +94,24 @@ Pourquoi les robots pâtissiers :
   - meilleurs mois : novembre et décembre, comme les robots de cuisine aujourd'hui ;
   - les duels entre marques passent par une petite liste écrite dans `versus.ts`, à côté des duels automatiques.
 
+## Précisions (relecture)
+
+Mes choix :
+
+- **Duels entre gammes, pas entre références.** On cherche « Kenwood Chef ou KitchenAid Artisan », pas deux codes produit. Un duel compare deux gammes de `config/families.mjs` :
+  - le prix le plus bas du jour de chaque gamme, avec son marchand ;
+  - l'historique de ce plus bas ;
+  - les mois les plus favorables.
+
+  C'est un nouveau type de duel, à côté des duels automatiques entre références.
+  - Adresse : `/comparer/<gamme-a>-ou-<gamme-b>/`.
+  - « Kenwood Chef XL » n'est pas une gamme à part : il reste dans « Kenwood Chef ». Le premier duel devient donc « Kenwood Chef ou KitchenAid Artisan ».
+- **Les robots pâtissiers chauffants vont dans `robots-patissiers`**, Cooking Chef compris : ce sont des robots sur socle avec un bol. `robots-cuisine` garde les robots chauffants multifonctions à cuve (type Monsieur Cuisine, Thermomix) et les robots multifonctions.
+- **Les duels ne comparent que les prix**, comme aujourd'hui. Les caractéristiques n'apparaissent que dans le guide :
+  - une courte ligne par gamme (capacité du bol, puissance) ;
+  - chaque chiffre est tiré de la page du fabricant et cité en source ;
+  - pas de tableau tenu référence par référence.
+
 ## Laissé au constructeur
 
 - Le numéro de la catégorie bol, les exclusions d'accessoires, l'expression de classement et le prix plancher.

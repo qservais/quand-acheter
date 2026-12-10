@@ -69,6 +69,12 @@ async function releve(jeton) {
     lire(jeton, "subscriptions", { media_id: MEDIA, per_page: 1000 }),
     lire(jeton, "transactions", { media_id: MEDIA, start: horodatage(debut), end: horodatage(fin), per_page: 1000 }),
   ]);
+  // Clics vus par Daisycon, par programme (statistics/program) : bruts et uniques. Une erreur ici n'empêche pas le reste.
+  const jourIso = (d) => d.toISOString().slice(0, 10);
+  const stats = await lire(jeton, "statistics/program", { start: jourIso(debut), end: jourIso(fin), currency_code: "EUR", media_id: MEDIA, per_page: 1000 }).catch(() => null);
+  const clics = stats ? { bruts: stats.reduce((t, x) => t + (Number(x.click_raw) || 0), 0), uniques: stats.reduce((t, x) => t + (Number(x.click_unique) || 0), 0),
+    parProgramme: stats.map((x) => ({ id: Number(x.program_id), nom: String(x.program_name ?? x.program_id), bruts: Number(x.click_raw) || 0, uniques: Number(x.click_unique) || 0 }))
+      .filter((x) => x.bruts > 0).sort((a, b) => b.bruts - a.bruts) } : null;
   const statutProg = new Map();
   for (const a of abonnements) for (const id of [].concat(a.program_ids ?? a.program_id ?? [])) statutProg.set(Number(id), String(a.status ?? ""));
   const ids = [...statutProg.keys()];
@@ -93,7 +99,7 @@ async function releve(jeton) {
   const net = (x) => ({ ...x, commission: arrondi(x.commission), enAttente: { ...x.enAttente, commission: arrondi(x.enAttente.commission) },
     acceptees: { ...x.acceptees, commission: arrondi(x.acceptees.commission) }, refusees: { ...x.refusees, commission: arrondi(x.refusees.commission) } });
   return {
-    connecte: true, maj: fin.toISOString(), media: MEDIA, programmes,
+    connecte: true, maj: fin.toISOString(), media: MEDIA, programmes, clics,
     ventes: { jours: JOURS, debut: debut.toISOString().slice(0, 10), fin: fin.toISOString().slice(0, 10), ...net(total),
       parProgramme: [...parProg.values()].map(net).sort((a, b) => b.commission - a.commission) },
   };

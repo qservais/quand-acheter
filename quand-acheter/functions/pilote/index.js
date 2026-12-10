@@ -921,8 +921,10 @@ async function daisycon() {
     if (d.erreur) return c.replaceChildren(el("p", { classe: "erreur", texte: "Lecture Daisycon impossible : " + d.erreur }));
     const v = d.ventes, ligne = (x) => [el("b", { texte: x.nom }), nb(x.n), eur(x.enAttente.commission), eur(x.acceptees.commission), eur(x.refusees.commission)];
     c.replaceChildren(
-      el("p", {}, el("b", { texte: nb(v.n) + " vente" + (v.n > 1 ? "s" : "") + " · " + eur(v.commission) }), " · en attente " + eur(v.enAttente.commission) + " · acceptées " + eur(v.acceptees.commission) + " · refusées " + eur(v.refusees.commission)),
+      el("p", {}, el("b", { texte: (d.clics ? nb(d.clics.bruts) + " clic" + (d.clics.bruts > 1 ? "s" : "") + " · " : "") + nb(v.n) + " vente" + (v.n > 1 ? "s" : "") + " · " + eur(v.commission) }), " · en attente " + eur(v.enAttente.commission) + " · acceptées " + eur(v.acceptees.commission) + " · refusées " + eur(v.refusees.commission)),
       tableau([["Programme"], ["Ventes", "n"], ["En attente", "n"], ["Acceptées", "n"], ["Refusées", "n"]], v.parProgramme.map(ligne), "Aucune vente Daisycon sur 30 jours."),
+      d.clics ? tableau([["Programme"], ["Clics", "n"], ["Clics uniques", "n"]], d.clics.parProgramme.map((x) => [el("b", { texte: x.nom }), nb(x.bruts), nb(x.uniques)]), "Aucun clic Daisycon sur 30 jours.")
+        : el("p", { classe: "aide", texte: "Clics Daisycon indisponibles pour l'instant (statistiques non lues)." }),
       tableau([["Programme"], ["Inscription"], ["Lien"]], d.programmes.map((p) => { const [k, l] = ETAT_DC[p.statut] ?? ["neutre", p.statut || "?"];
         return [el("b", { texte: p.nom }), el("span", { classe: "pastille " + k }, l), p.lien ? el("span", { classe: "faible", texte: p.liensProfonds ? "prêt (liens profonds)" : "prêt" }) : el("span", { classe: "faible", texte: "–" })]; }), "Aucun programme."));
   } catch (e) { erreur(c, e); }

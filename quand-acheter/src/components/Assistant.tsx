@@ -4,12 +4,17 @@ import { choisirT, comprisT, lireEnvieT } from "@/lib/besoin-tout";
 import type { ItemA, RayonA } from "@/lib/assistant";
 import "./besoin.css";
 import "./assistant.css";
-// Assistant d'achat : le visiteur écrit ce qu'il cherche, on devine le rayon, on dit si c'est le moment et on propose trois modèles.
-// Sans IA : tout est calculé dans le navigateur à partir de nos fichiers publiés (prix relevés, verdicts, meilleurs mois). Aucun prix inventé.
+// Assistant d'achat v2 (docs/superpowers/specs/2026-12-11-assistant-achat-v2-design.md).
+// D'abord Claude (functions/api/assistant-ia.js) : il comprend la phrase, choisit le rayon, pose au besoin UNE question, répond aux
+// questions générales d'après nos guides, puis choisit trois modèles parmi nos relevés. Prix, magasins et liens viennent de nos fichiers.
+// Sans IA (pas de clé, quota, erreur ou plus de 14 s) : le calcul dans le navigateur à partir de nos fichiers publiés.
 type Idx = { s: string; n: string; nom: string[]; mots: string[]; marques: string[] }[];
-type IA = { compris: string; choix: { s: string; titre: string; pourquoi: string }[] };
-type Rep = { r: RayonA; autres: { s: string; n: string }[]; q: string; ia?: IA | null };
-type Msg = { moi: string } | { rep: Rep } | { rien: string; idees: { s: string; n: string }[] };
+type Pick = { s: string; n: string; i: string; p: number; m: string; u: string; bas: boolean; d: number; titre: string; pourquoi: string };
+type Fiche = Record<string, unknown> & { precision?: unknown };
+type ResIA = { etat: "ok" | "precision" | "reponse" | "hors_sujet"; fiche: Fiche; compris: string; reponse: string | null; guide: { s: string; t: string } | null;
+  precision?: { question: string; reponses: string[] }; rayon?: { s: string; n: string; mois: RayonA["mois"]; why: string; bas: number; total: number }; choix: Pick[]; assoupli?: string[] };
+type Rep = { r: RayonA; autres: { s: string; n: string }[]; q: string };
+type Msg = { moi: string } | { rep: Rep } | { ia: ResIA; dernier: boolean } | { rien: string; idees: { s: string; n: string }[] };
 const eur = (x: number) => x.toLocaleString("fr-BE", { style: "currency", currency: "EUR", minimumFractionDigits: x % 1 ? 2 : 0 });
 const sans = (t: string) => t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
 const proche = (a: string, b: string) => a === b || a.length >= 5 && b.length >= 5 && a.slice(0, 5) === b.slice(0, 5) || a.length >= 4 && b.length >= 4 && a + "s" === b || b + "s" === a;
@@ -17,94 +22,117 @@ let idx: Promise<Idx> | null = null;
 const rayons = new Map<string, Promise<RayonA | null>>();
 const charger = (s: string) => { let p = rayons.get(s); if (!p) rayons.set(s, p = fetch(`/api/assistant-rayon/${s}.json`).then((r) => r.json())); return p; };
 
-// Le rayon de la phrase : son nom compte le plus, puis ses marques, puis les mots fréquents de ses produits.
+// Secours sans IA : le rayon dont le NOM est dans la phrase (les mots vides sont retirés à la publication, src/lib/assistant.ts).
 function deviner(q: string, l: Idx) {
   const ws = sans(q).split(/[^a-z0-9]+/).filter((w) => w.length >= 3);
   return l.map((r) => ({ r, n: ws.reduce((s, w) => s + (r.nom.some((x) => proche(w, x)) ? 6 : 0) + (r.marques.includes(w) ? 2 : 0) + (r.mots.some((x) => proche(w, x)) ? 1 : 0), 0) }))
-    .filter((x) => x.n > 0).sort((a, b) => b.n - a.n);
+    .filter((x) => x.n >= 6).sort((a, b) => b.n - a.n);
 }
-const EXEMPLES = ["Une télé OLED de 55 pouces, moins de 1000 €", "Un aspirateur robot pour les poils de chat", "Une console pour Noël", "Un airfryer pas cher", "Un casque à réduction de bruit"];
+const EXEMPLES = ["Une télé OLED de 55 pouces, moins de 1000 €", "Une batterie pour iPhone", "Quand commencent les soldes ?", "Un aspirateur robot pour les poils de chat", "Un casque à réduction de bruit"];
 const SUITES = ["Moins cher", "Haut de gamme", "La meilleure affaire"];
 const SENS: Record<string, string> = { "Moins cher": "le moins cher", "Haut de gamme": "haut de gamme", "La meilleure affaire": "en promo" };
+const LAISSE: Record<string, string> = { mots: "certains mots", marques: "la marque", budget: "le budget" };
 
-// Même carte que le reste du site : toute la carte mène à la fiche (historique des prix) ; le lien marchand est à part, sous la carte.
-function Carte({ titre, it, k, pourquoi }: { titre: string; it: ItemA; k: number; pourquoi: string }) {
-  const ecart = it.d < -30 ? `${Math.round(-it.d / 10)} % sous son prix le plus haut` : null;
+// Carte au style du site : image carrée sur fond sable, nom sur deux lignes, prix ; toute la carte mène à la fiche (historique),
+// le bouton noir « Voir chez … » mène au magasin partenaire (data-z="assistant" : clics comptés dans le pilote).
+function Carte({ c, k }: { c: Pick; k: number }) {
+  const ecart = c.d < -30 ? Math.round(-c.d / 10) : 0;
   return (<li className="as-c" style={{ "--k": k } as CSSProperties}>
-    <small>{titre}</small>
-    <p className="as-why">{pourquoi}.</p>
-    <a href={`/produit/${it.s}/`} className="product">
-      <span className="shot">{it.i && <img src={it.i} alt="" width={300} height={300} loading="lazy" decoding="async" />}{it.bas && <span className="tag good">Prix le plus bas</span>}</span>
-      <span className="line1"><span className="nm">{it.n}</span><b>{eur(it.p)}</b></span>
-      <span className="via">chez {it.m}{ecart ? ` · ${ecart}` : ""}</span>
+    <a href={`/produit/${c.s}/`} className="as-k">
+      <span className="as-img">{c.i && <img src={c.i} alt="" width={300} height={300} loading="lazy" decoding="async" />}{c.bas && <span className="tag good">Prix le plus bas</span>}</span>
+      <small className="as-t">{c.titre}</small>
+      <span className="as-nm">{c.n}</span>
+      <span className="as-px"><b>{eur(c.p)}</b>{ecart > 0 && <em>−{ecart} %</em>}</span>
+      {c.pourquoi && <span className="as-why">{c.pourquoi.replace(/\.?$/, ".")}</span>}
     </a>
-    <a className="as-go" href={it.u} target="_blank" rel="sponsored nofollow noopener">Voir chez {it.m} ↗</a>
+    <a className="as-go" href={c.u} target="_blank" rel="sponsored nofollow noopener" data-m={c.m} data-z="assistant">Voir chez {c.m} ↗</a>
   </li>);
 }
 
-function Reponse({ rep, choisir }: { rep: Rep; choisir: (s: string) => void }) {
-  const { r, q, ia } = rep, e = lireEnvieT(q, r.faces, r.marques), x0 = choisirT(r.items, e, r.faces), vu = comprisT(e, r.faces, x0.lus);
-  // Choix de Claude quand il a répondu (modèles pris dans nos candidats, prix de nos relevés) ; sinon le calcul sans IA.
-  const parS = new Map(r.items.map((i) => [i.s, i])), viaIa = ia?.choix.flatMap((c) => { const it = parS.get(c.s); return it ? [{ titre: c.titre, it, pourquoi: c.pourquoi }] : []; }) ?? [];
-  const x = viaIa.length ? { ...x0, choix: viaIa } : x0;
+// Réponse de Claude : question de précision, réponse générale avec son guide, puis trois modèles.
+function ReponseIA({ x, dernier, repondre }: { x: ResIA; dernier: boolean; repondre: (r: string) => void }) {
+  if (x.etat === "precision" && x.precision) return (<div className="as-b">
+    <p className="bs-vu">Compris : <em>{x.compris}</em></p>
+    <p><b>{x.precision.question}</b></p>
+    {dernier && <div className="bs-ex as-pr">{x.precision.reponses.map((r) => <button key={r} type="button" onClick={() => repondre(r)}>{r}</button>)}</div>}
+  </div>);
+  const r = x.rayon;
   return (<div className="as-b">
-    <p>Vous cherchez dans le rayon <a href={`/meilleur-moment-pour-acheter/${r.s}/`}><b>{r.n}</b></a>.{rep.autres.length > 0 && <> Ou plutôt : {rep.autres.map((a) => <button key={a.s} type="button" className="as-l" onClick={() => choisir(a.s)}>{a.n}</button>)} ?</>}</p>
-    <p className={r.mois?.bon ? "as-ok" : "as-att"}><b>{r.mois ? r.mois.texte : "Pas de saison marquée pour ce rayon"}.</b> {r.why}</p>
-    <p>Aujourd’hui, {r.bas} des {r.total} modèles en stock chez nos partenaires sont à leur prix le plus bas relevé.</p>
-    {ia?.compris && viaIa.length > 0 ? <p className="bs-vu">Compris : <em>{ia.compris}</em></p> : vu.length > 0 && <p className="bs-vu">Compris : {vu.map((v) => <em key={v}>{v}</em>)}{x.assoupli.length > 0 && <span> Rien ne coche tout : on a laissé de côté {x.assoupli.join(", ")}.</span>}</p>}
-    {x.choix.length ? <ol className="as-r">{x.choix.map((c, j) => <Carte key={c.it.s} titre={c.titre} it={c.it as ItemA} k={j} pourquoi={c.pourquoi} />)}</ol> : <p>Aucun modèle en stock chez nos partenaires pour l’instant.</p>}
+    {x.reponse && <p>{x.reponse}</p>}
+    {x.guide && <p><a className="as-gd" href={`/guides/${x.guide.s}/`}>Lire le guide : {x.guide.t} →</a></p>}
+    {r && <p className={r.mois?.bon ? "as-ok" : "as-att"}><b>{r.mois ? r.mois.texte : "Pas de saison marquée pour ce rayon"}.</b> <a href={`/meilleur-moment-pour-acheter/${r.s}/`}>Tout le rayon {r.n} ({r.total} modèles)</a></p>}
+    {!x.reponse && x.compris && <p className="bs-vu">Compris : <em>{x.compris}</em>{(x.assoupli?.length ?? 0) > 0 && <span> Rien ne coche tout : on a laissé de côté {x.assoupli!.map((a) => LAISSE[a] ?? a).join(", ")}.</span>}</p>}
+    {x.choix.length > 0 ? <ol className="as-r">{x.choix.map((c, j) => <Carte key={c.s} c={c} k={j} />)}</ol> : r && <p>Aucun modèle ne correspond chez nos partenaires pour l’instant.</p>}
   </div>);
 }
 
-// Claude Haiku (functions/api/assistant-ia.js) : choisit parmi nos candidats et dit pourquoi. 9 s au plus ; sinon, calcul sans IA.
+// Secours sans IA : le calcul dans le navigateur.
+function Reponse({ rep, choisir }: { rep: Rep; choisir: (s: string) => void }) {
+  const { r, q } = rep, e = lireEnvieT(q, r.faces, r.marques), x = choisirT(r.items, e, r.faces), vu = comprisT(e, r.faces, x.lus);
+  return (<div className="as-b">
+    <p>Vous cherchez dans le rayon <a href={`/meilleur-moment-pour-acheter/${r.s}/`}><b>{r.n}</b></a>.{rep.autres.length > 0 && <> Ou plutôt : {rep.autres.map((a) => <button key={a.s} type="button" className="as-l" onClick={() => choisir(a.s)}>{a.n}</button>)} ?</>}</p>
+    <p className={r.mois?.bon ? "as-ok" : "as-att"}><b>{r.mois ? r.mois.texte : "Pas de saison marquée pour ce rayon"}.</b> {r.why}</p>
+    {vu.length > 0 && <p className="bs-vu">Compris : {vu.map((v) => <em key={v}>{v}</em>)}{x.assoupli.length > 0 && <span> Rien ne coche tout : on a laissé de côté {x.assoupli.join(", ")}.</span>}</p>}
+    {x.choix.length ? <ol className="as-r">{x.choix.map((c, j) => { const it = c.it as ItemA; return <Carte key={it.s} k={j} c={{ s: it.s, n: it.n, i: it.i, p: it.p, m: it.m, u: it.u, bas: it.bas, d: it.d, titre: c.titre, pourquoi: c.pourquoi }} />; })}</ol> : <p>Aucun modèle en stock chez nos partenaires pour l’instant.</p>}
+  </div>);
+}
+
 let iaFermee = false;
-async function demanderIa(r: RayonA, q: string): Promise<IA | null> {
+async function demanderIa(corps: { q: string; fiche: Fiche | null; reponse?: string }): Promise<ResIA | null> {
   if (iaFermee) return null;
-  const cands = choisirT(r.items, lireEnvieT(q, r.faces, r.marques), r.faces).cands.map(({ s, n, p, m, bas, d }) => ({ s, n, p, m, bas, d }));
-  if (cands.length < 2) return null;
   try {
-    const res = await fetch("/api/assistant-ia", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ q, rayon: r.n, candidats: cands }), signal: AbortSignal.timeout(9000) });
+    const res = await fetch("/api/assistant-ia", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corps), signal: AbortSignal.timeout(14000) });
     if (res.status === 503) iaFermee = true;
-    return res.ok ? await res.json() as IA : null;
+    return res.ok ? await res.json() as ResIA : null;
   } catch { return null; }
 }
 
 export default function Assistant() {
   const [t, setT] = useState(""), [msgs, setMsgs] = useState<Msg[]>([]), [cur, setCur] = useState<{ s: string; q: string } | null>(null), [occupe, setOccupe] = useState(false);
+  const [fiche, setFiche] = useState<Fiche | null>(null), [base, setBase] = useState("");
   const fin = useRef<HTMLDivElement>(null);
+  const bas = () => requestAnimationFrame(() => fin.current?.scrollIntoView({ behavior: "smooth", block: "end" }));
   const montrer = async (s: string, q: string, autres: { s: string; n: string }[]) => {
     const r = await charger(s);
     if (!r) return setMsgs((m) => [...m, { rien: "Ce rayon n’a pas assez de modèles en stock chez nos partenaires.", idees: autres }]);
-    const ia = q ? await demanderIa(r, q) : null;
-    setCur({ s, q }); setMsgs((m) => [...m, { rep: { r, autres, q, ia } }]);
+    setCur({ s, q }); setMsgs((m) => [...m, { rep: { r, autres, q } }]);
   };
-  const envoyer = async (q: string) => {
+  const ajouterIa = (x: ResIA, q: string) => {
+    setFiche(x.fiche); if (x.etat === "precision") setBase(q);
+    if (x.rayon) setCur({ s: x.rayon.s, q });
+    setMsgs((m) => [...m.map((y) => "ia" in y ? { ...y, dernier: false } : y), { ia: x, dernier: true }]);
+  };
+  const envoyer = async (q: string, reponse?: string) => {
     q = q.trim(); if (!q || occupe) return;
-    setT(""); setOccupe(true); setMsgs((m) => [...m, { moi: q }]);
+    setT(""); setOccupe(true); setMsgs((m) => [...m, { moi: reponse ?? q }]);
     const pause = new Promise((r) => setTimeout(r, 650 + Math.random() * 450));
     try {
+      const x = await demanderIa(reponse ? { q: base || q, fiche, reponse } : { q, fiche });
+      if (x) { await pause; ajouterIa(x, reponse ? base || q : q); setOccupe(false); bas(); return; }
+      // Secours sans IA.
       const l: Idx = await (idx ??= fetch("/api/assistant.json").then((r) => r.json())); await pause;
-      // Les boutons de suite précisent toujours la recherche en cours, jamais un autre rayon.
       const suite = cur ? SENS[q] : undefined;
-      if (suite && cur) { await montrer(cur.s, `${cur.q} ${suite}`, []); setOccupe(false); requestAnimationFrame(() => fin.current?.scrollIntoView({ behavior: "smooth", block: "end" })); return; }
-      const g = deviner(q, l), top = g[0];
-      // Une nouvelle sorte de produit (son nom est dans la phrase) : on change de rayon ; sinon la phrase précise la recherche en cours.
-      if (top && (!cur || top.r.s !== cur.s && top.n >= 6)) await montrer(top.r.s, q, g.slice(1, 3).filter((x) => x.n >= 6 && x.n >= top.n / 2).map((x) => ({ s: x.r.s, n: x.r.n })));
-      else if (cur) await montrer(cur.s, `${cur.q} ${q}`, []);
-      else setMsgs((m) => [...m, { rien: "Je n’ai pas reconnu le type de produit. Essayez avec son nom (télé, aspirateur, casque…) ou choisissez un rayon :", idees: l.slice(0, 8).map((r: Idx[number]) => ({ s: r.s, n: r.n })) }]);
+      if (suite && cur) await montrer(cur.s, `${cur.q} ${suite}`, []);
+      else {
+        const g = deviner(reponse ? `${base} ${reponse}` : q, l), top = g[0];
+        if (top && (!cur || top.r.s !== cur.s)) await montrer(top.r.s, q, g.slice(1, 3).filter((y) => y.n >= top.n / 2).map((y) => ({ s: y.r.s, n: y.r.n })));
+        else if (cur) await montrer(cur.s, `${cur.q} ${q}`, []);
+        else setMsgs((m) => [...m, { rien: "Je n’ai pas reconnu le type de produit. Essayez avec son nom (télé, aspirateur, casque…) ou choisissez un rayon :", idees: l.slice(0, 8).map((r: Idx[number]) => ({ s: r.s, n: r.n })) }]);
+      }
     } catch { setMsgs((m) => [...m, { rien: "Impossible de charger nos données pour l’instant. Réessayez dans un instant.", idees: [] }]); }
-    setOccupe(false); requestAnimationFrame(() => fin.current?.scrollIntoView({ behavior: "smooth", block: "end" }));
+    setOccupe(false); bas();
   };
   const choisir = async (s: string) => { setOccupe(true); await new Promise((r) => setTimeout(r, 500)); await montrer(s, "", []); setOccupe(false); };
+  const repondre = (r: string) => envoyer(r, r);
   return (<section className="bs as" aria-label="Assistant d’achat">
     <div className="as-fil" aria-live="polite">
-      {msgs.length === 0 && <div className="as-b"><p>Bonjour ! Dites-moi ce que vous cherchez, votre budget et à quoi il servira. Je vous dis si c’est le bon moment d’acheter et je vous propose trois modèles, d’après nos relevés de prix.</p></div>}
-      {msgs.map((m, k) => "moi" in m ? <p key={k} className="as-moi">{m.moi}</p> : "rep" in m ? <Reponse key={k} rep={m.rep} choisir={choisir} />
+      {msgs.length === 0 && <div className="as-b"><p>Bonjour ! Dites-moi ce que vous cherchez, votre budget et à quoi il servira, ou posez votre question. Je vous dis si c’est le bon moment d’acheter et je vous propose trois modèles, d’après nos relevés de prix.</p></div>}
+      {msgs.map((m, k) => "moi" in m ? <p key={k} className="as-moi">{m.moi}</p> : "ia" in m ? <ReponseIA key={k} x={m.ia} dernier={m.dernier} repondre={repondre} /> : "rep" in m ? <Reponse key={k} rep={m.rep} choisir={choisir} />
         : <div key={k} className="as-b"><p>{m.rien}</p>{m.idees.length > 0 && <div className="bs-ex">{m.idees.map((i) => <button key={i.s} type="button" onClick={() => choisir(i.s)}>{i.n}</button>)}</div>}</div>)}
       {occupe && <p className="as-b as-dots" role="status" aria-label="Je regarde nos relevés de prix"><i /><i /><i /><span>Je regarde nos relevés de prix…</span></p>}
       <div ref={fin} />
     </div>
-    <div className="bs-ex">{cur && <button type="button" className="as-new" onClick={() => { setMsgs([]); setCur(null); }}>↺ Nouvelle recherche</button>}{(cur ? SUITES : EXEMPLES).map((x) => <button key={x} type="button" onClick={() => envoyer(x)}>{x}</button>)}</div>
+    <div className="bs-ex">{cur && <button type="button" className="as-new" onClick={() => { setMsgs([]); setCur(null); setFiche(null); setBase(""); }}>↺ Nouvelle recherche</button>}{(cur ? SUITES : EXEMPLES).map((x) => <button key={x} type="button" onClick={() => envoyer(x)}>{x}</button>)}</div>
     <form className="bs-f" onSubmit={(ev) => { ev.preventDefault(); envoyer(t); }}>
       <input type="text" aria-label="Votre question" value={t} onChange={(ev) => setT(ev.target.value)} placeholder={cur ? "Précisez : budget, marque, taille…" : "Ex. : télé 55 pouces, moins de 800 €"} autoComplete="off" enterKeyHint="send" maxLength={200} />
       <button type="submit" className="btn" disabled={occupe}>Envoyer</button>

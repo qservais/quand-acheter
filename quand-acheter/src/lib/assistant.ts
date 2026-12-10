@@ -1,6 +1,6 @@
 // Assistant d'achat : les données d'un rayon pour le moteur sans IA (besoin-tout.ts), calculées à la publication.
 // Seulement des offres en stock chez un marchand partenaire (lien affilié), jamais Amazon ; les prix viennent de nos relevés.
-import { byCategory, category, inStock, navCategories, withVerdict } from "./data";
+import { byCategory, category, inStock, MONTHS, navCategories, withVerdict } from "./data";
 import { offers } from "./offers";
 import { chefs, groupe } from "./variantes";
 import { facing } from "./facings";
@@ -39,8 +39,12 @@ export function rayonsA() {
     const n = new Map<string, number>();
     for (const i of r.items) for (const w of new Set(sans(i.n).split(/[^a-z0-9]+/))) if (w.length >= 4 && !/^\d+$/.test(w)) n.set(w, (n.get(w) ?? 0) + 1);
     const freq = [...n].filter(([, k]) => k >= Math.max(2, r.items.length * 0.04)).sort((a, b) => b[1] - a[1]).slice(0, 30).map(([w]) => w);
-    const propres = [r.n, c1(r.s), ...r.faces.flatMap((f) => f.opts.map((o) => o.l))].flatMap((t) => sans(t).split(/[^a-z0-9]+/)).filter((w) => w.length >= 3);
-    return { s: r.s, n: r.n, nom: [...new Set(propres)], mots: freq, marques: r.marques.map(sans) };
+    // Seuls le nom du rayon et son nom au singulier désignent le rayon ; les libellés de filtres (« Prix stable », « Batterie »…) ne sont que des indices.
+    const mots = (ts: string[]) => ts.flatMap((t) => sans(t).split(/[^a-z0-9]+/)).filter((w) => w.length >= 3 && !VIDES.has(w));
+    const propres = mots([r.n, c1(r.s)]), indices = mots(r.faces.flatMap((f) => f.opts.map((o) => o.l)));
+    return { s: r.s, n: r.n, nb: r.total, mois: (category(r.s)?.bestMonths ?? []).map((m) => MONTHS[m - 1]), nom: [...new Set(propres)], mots: [...new Set([...freq, ...indices])], marques: r.marques.map(sans) };
   });
 }
 const c1 = (slug: string) => category(slug)?.one ?? "";
+// Mots qui ne désignent aucun rayon (« une batterie pour iPhone » ne doit pas mener aux tondeuses « une », « pour »).
+const VIDES = new Set(["une","des","les","pour","avec","sans","par","sur","prix","plus","moins","bas","stable","non","oui","tous","toutes","autre","autres","dessus","fournie","fourni","petit","grand","een","voor","met","zonder","prijs","meer","minder","laag","van","het","den","der"]);

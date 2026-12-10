@@ -54,6 +54,12 @@ const blocs = {
     return l.map((x) => ({ modele: x.modele, appareil: x.appareil === "t" ? "telephone" : "ordinateur", clics: x.n,
       premierEcran: pc(x.e1, x.n), deuxiemeEcran: pc(x.e2, x.n), ecrans3a4: pc(x.e3, x.n), auDela: pc(x.e4, x.n) }));
   },
+  // Entrées par pays (code Cloudflare), pour compter nous-mêmes les visites belges : 10 premiers pays sur la période, et entrées BE par site (période et jour seul).
+  pays: async () => {
+    const [top, be] = await Promise.all([sql(`SELECT pays, SUM(entrees) AS entrees FROM usage_pays WHERE ${P} GROUP BY 1 ORDER BY entrees DESC LIMIT 10`, per),
+      sql(`SELECT site, SUM(entrees) AS periode, SUM(CASE WHEN jour = ? THEN entrees ELSE 0 END) AS jour FROM usage_pays WHERE ${P} AND pays = 'BE' GROUP BY 1`, [jour, ...per])]);
+    return { top, entreesBE: Object.fromEntries(be.map((x) => [x.site, { periode: x.periode, jour: x.jour }])) };
+  },
   provenances: async () => sql(`SELECT site, source, SUM(entrees) AS entrees, SUM(engagees) AS engagees FROM usage_entrees WHERE ${P} GROUP BY 1, 2 ORDER BY entrees DESC`, per),
 };
 

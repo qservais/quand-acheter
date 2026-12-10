@@ -51,3 +51,6 @@
   .tc-gab b{font-size:14px}.tc-px{font-size:13px}.tc-gab .tc-px small{display:block}.tc-gab .tc-cm{display:none}
   .tc-gens{padding:18px 14px}.tc-frise b{font-size:13px}.tc-lignes>li:nth-child(n+5){display:none}
 }
+/* La bande noire du survol prend la place de la pastille des capacités : elle s’efface, pas de superposition. */
+.tc-puce{transition:opacity .15s}
+@media (hover:hover){.product:is(:hover,:focus-visible) .tc-puce{opacity:0}}

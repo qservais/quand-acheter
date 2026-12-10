@@ -59,7 +59,7 @@ export const PATCHS = [
   [FICHE, 'import { elsewhere, ldJson, set } from "@/lib/market";', 'import { ldJson, set } from "@/lib/market";\nimport { ailleurs, aucune, indexableFr, offresPays, promoPays } from "@/lib/fiche-pays";'],
   [FICHE, "b = offers(p)[0], n = offers(p).filter((o) => o.stock).length;", "b = offresPays(p)[0] ?? aucune(p, v.current), n = offresPays(p).filter((o) => o.stock).length;"],
   [FICHE, "const pr = promo(p), x", "const pr = promoPays(p), x"],
-  [FICHE, "`${brief(p.name, 44)} : indisponible. Plus bas relevé : ${rond(v.minAll)}. Historique des prix et bons mois pour acheter.`",
+  [FICHE, "`${brief(p.name, 44)} : indisponible. Prix le plus bas : ${rond(v.minAll)}. Historique des prix et bons mois pour acheter.`",
     "`${brief(p.name, 44)} : ${ailleurs(p).length ? `où l’acheter en France (${ailleurs(p).slice(0, 3).map((o) => o.name).join(\", \")}), ` : \"\"}historique des prix relevés en Belgique (plus bas : ${rond(v.minAll)}) et bons mois pour acheter.`"],
   [FICHE, "robots: { index: listed(p), follow: true }", "robots: { index: indexableFr(p), follow: true }"],
   [FICHE, "m = merchant(p.merchant), pr = promo(p0);", "m = merchant(p.merchant), pr = promoPays(p0);"],

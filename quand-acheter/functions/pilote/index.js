@@ -344,7 +344,9 @@ const page = (nonce) => `<!doctype html>
           <p class="aide">Seulement si la lecture automatique échoue. Les commandes déjà connues sont mises à jour (statut, validation), rien n'est compté deux fois. Les montants restent dans la base privée du site, jamais sur GitHub.</p></details>
         </div></div>
         <div class="carte"><div class="tete"><h2>Commandes bol · 90 jours</h2></div><div class="defile" id="ve-liste"></div></div>
-        <div class="carte"><div class="tete"><h2>Awin</h2></div><div class="corps" id="ve-awin"></div></div>
+        <div class="carte"><div class="tete"><h2>Tous les réseaux · 30 jours</h2></div><div class="corps" id="ve-total"></div></div>
+        <div class="carte"><div class="tete"><h2>Awin · 30 jours</h2><span class="plus faible" id="ve-awin-maj"></span></div><div class="corps" id="ve-awin"></div></div>
+        <div class="carte"><div class="tete"><h2>Amazon Partenaires</h2></div><div class="corps" id="ve-amazon"></div></div>
         <div class="carte"><div class="tete"><h2>Daisycon · 30 jours</h2><span class="plus faible" id="ve-daisycon-maj"></span></div><div class="corps" id="ve-daisycon"></div></div>
       </section>
 
@@ -665,9 +667,6 @@ async function chiffres() {
     $("#ch-jours").replaceChildren(tableau([["Jour"], ["Visites", "n"], ["Belgique", "n"], ["Clics", "n"], ["Rémunérés", "n"], ["Ventes bol", "n"]], s.jours.map((j) => [jj(j.jour), nb(j.visites), nb(j.belgique), nb(j.clics), nb(j.payes), j.ventesBol ? nb(j.ventesBol) : el("span", { classe: "faible", texte: "–" })])));
     macro(s.macro);
     retour(s.retour);
-    $("#ve-awin").replaceChildren(s.awin ? el("div", {},
-      el("p", {}, el("b", { texte: aw ? nb(aw.total) + " vente" + (aw.total > 1 ? "s" : "") + " sur 7 jours" : "Pas de vente relevée" }), aw?.parProgramme ? " · " + Object.entries(aw.parProgramme).map(([k, v]) => k + " : " + v).join(", ") : ""),
-      el("p", { classe: "aide", texte: "Programmes acceptés : " + (s.awin.rejoints.map((x) => x.nom).join(", ") || "aucun") + ". En attente de réponse : " + s.awin.enAttente + ". Les montants Awin sont dans votre espace Awin." })) : el("p", { classe: "aide", texte: "Relevé Awin pas encore disponible." }));
   } catch (e) { for (const id of ["#ap-kpis", "#ch-kpis", "#ap-graph", "#ch-marchands"]) erreur($(id), e); }
 }
 
@@ -896,6 +895,7 @@ async function ventes() {
     const d30 = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10);
     const ok = v.filter((x) => STATUT(x.statut)[0] !== "bad"), r30 = ok.filter((x) => x.jour >= d30);
     const somme = (l, f) => Math.round(l.reduce((t, x) => t + (f(x) ?? 0), 0) * 100) / 100;
+    TOTAL.bol = somme(r30, (x) => x.commission); total();
     $("#ve-kpis").replaceChildren(
       kpi("panier", "Ventes bol · 30 jours", nb(r30.reduce((t, x) => t + x.quantite, 0)), nb(r30.length) + " commande" + (r30.length > 1 ? "s" : "") + " · " + eur(somme(r30, (x) => x.prix_ttc)) + " TTC"),
       kpi("euro", "Commission · 30 jours", eur(somme(r30, (x) => x.commission)), "estimée, avant retours"),
@@ -906,6 +906,51 @@ async function ventes() {
       eur(x.prix_ttc), x.taux != null ? x.taux + " %" : "–", el("b", { texte: eur(x.commission) }), el("span", { classe: "pastille " + c, title: x.statut }, l)]; }),
       "Aucune commande bol sur 90 jours."));
   } catch (e) { erreur($("#ve-liste"), e); }
+}
+
+/* Awin en direct (/pilote/awin) : clics, ventes, commissions par annonceur sur 30 jours. */
+const TOTAL = {};
+async function awinDirect() {
+  const c = $("#ve-awin"); c.replaceChildren(...squelette(46, 2));
+  try {
+    const d = await local("/pilote/awin");
+    if (d.configure === false) return c.replaceChildren(el("p", { classe: "aide", texte: "Pas encore branché : secret AWIN_API_TOKEN absent du site (workflow « Secrets des Workers »)." }));
+    if (d.erreur) return c.replaceChildren(el("p", { classe: "erreur", texte: "Lecture Awin impossible : " + d.erreur }));
+    $("#ve-awin-maj").textContent = "relevé " + ilya(d.maj); TOTAL.awin = d; total();
+    c.replaceChildren(
+      el("p", {}, el("b", { texte: nb(d.clics) + " clics · " + nb(d.ventes) + " vente" + (d.ventes > 1 ? "s" : "") + " · " + eur(d.commission) }), " · en attente " + eur(d.enAttente) + " · acceptées " + eur(d.acceptees) + " · refusées " + eur(d.refusees)),
+      tableau([["Annonceur"], ["Clics", "n"], ["Ventes", "n"], ["Montant", "n"], ["Commission", "n"]], d.parAnnonceur.map((x) => [el("b", { texte: x.nom }), nb(x.clics), nb(x.ventes), eur(x.montant), eur(x.commission)]), "Aucun clic Awin sur 30 jours."));
+  } catch (e) { erreur(c, e); }
+}
+
+/* Amazon : pas d'API de ventes. Relevés saisis à la main depuis le rapport Partenaires, gardés dans la base privée. */
+async function amazon() {
+  const c = $("#ve-amazon");
+  try {
+    const { releves } = await local("/pilote/amazon");
+    const dernier = (m) => releves.find((x) => x.magasin === m);
+    TOTAL.amazon = ["BE", "FR"].map(dernier).filter(Boolean); total();
+    const champ = (n, t, type = "number", v = "") => el("label", { classe: "faible" }, t + " ", el("input", { name: n, type, value: v, step: n === "gains" ? "0.01" : "1", min: "0", required: true, style: "width:8em" }));
+    const d30 = new Date(Date.now() - 29 * 864e5).toISOString().slice(0, 10), auj = new Date().toISOString().slice(0, 10);
+    const f = el("form", { classe: "pile" },
+      el("label", { classe: "faible" }, "Magasin ", (() => { const s = el("select", { name: "magasin" }); s.append(el("option", { value: "BE" }, "Amazon.com.be"), el("option", { value: "FR" }, "Amazon.fr")); return s; })()),
+      champ("debut", "Du", "date", d30), champ("fin", "au", "date", auj), champ("clics", "Clics"), champ("articles", "Articles commandés"), champ("gains", "Gains (€)"),
+      el("button", { classe: "btn primaire", type: "submit" }, "Enregistrer"));
+    f.addEventListener("submit", async (ev) => { ev.preventDefault(); const o = Object.fromEntries(new FormData(f));
+      try { await local("/pilote/amazon", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(o) }); toast("Relevé Amazon enregistré"); amazon(); } catch (e) { toast("Enregistrement impossible : " + e.message, true); } });
+    c.replaceChildren(
+      el("p", { classe: "aide", texte: "Amazon ne donne pas d'API de ventes : recopiez ici les chiffres de « Rapports » (Partenaires), par exemple chaque lundi." }),
+      tableau([["Magasin"], ["Période"], ["Clics", "n"], ["Articles", "n"], ["Gains", "n"], ["Saisi"]], releves.map((x) => [el("b", { texte: x.magasin === "FR" ? "Amazon.fr" : "Amazon.com.be" }), jj(x.debut) + " → " + jj(x.fin), nb(x.clics), nb(x.articles), eur(x.gains), ilya(x.saisi)]), "Aucun relevé Amazon saisi."),
+      f);
+  } catch (e) { erreur(c, e); }
+}
+
+/* Total des commissions sur 30 jours : bol (si lu), Awin, Daisycon, Amazon (dernier relevé saisi). */
+function total() {
+  const l = [["bol", TOTAL.bol], ["Awin", TOTAL.awin?.commission], ["Daisycon", TOTAL.daisycon], ["Amazon", TOTAL.amazon?.length ? TOTAL.amazon.reduce((t, x) => t + x.gains, 0) : undefined]];
+  const t = Math.round(l.reduce((s, [, v]) => s + (v ?? 0), 0) * 100) / 100;
+  $("#ve-total").replaceChildren(el("p", {}, el("b", { texte: eur(t) + " de commissions" }), " · " + l.map(([k, v]) => k + " " + (v == null ? "–" : eur(v))).join(" · ")),
+    el("p", { classe: "aide", texte: "Commissions estimées, avant validation par les annonceurs. Amazon : dernier relevé saisi." }));
 }
 
 /* Daisycon en direct (/pilote/daisycon) : programmes et commissions des 30 derniers jours. */
@@ -919,6 +964,7 @@ async function daisycon() {
     if (!d.connecte) return c.replaceChildren(el("p", { classe: "aide", texte: "Autorisez une fois la lecture de votre compte Daisycon. Vous serez renvoyé ici ensuite." + (d.erreur ? " (" + d.erreur + ")" : "") }),
       el("a", { classe: "btn primaire", href: "/pilote/daisycon?connecter=1" }, "Connecter Daisycon"));
     if (d.erreur) return c.replaceChildren(el("p", { classe: "erreur", texte: "Lecture Daisycon impossible : " + d.erreur }));
+    TOTAL.daisycon = d.ventes.commission; total();
     const v = d.ventes, ligne = (x) => [el("b", { texte: x.nom }), nb(x.n), eur(x.enAttente.commission), eur(x.acceptees.commission), eur(x.refusees.commission)];
     c.replaceChildren(
       el("p", {}, el("b", { texte: (d.clics ? nb(d.clics.bruts) + " clic" + (d.clics.bruts > 1 ? "s" : "") + " · " : "") + nb(v.n) + " vente" + (v.n > 1 ? "s" : "") + " · " + eur(v.commission) }), " · en attente " + eur(v.enAttente.commission) + " · acceptées " + eur(v.acceptees.commission) + " · refusées " + eur(v.refusees.commission)),
@@ -999,7 +1045,7 @@ depot.addEventListener("drop", (e) => e.dataTransfer.files[0] && importer(e.data
 let charge = 0;
 async function tout() {
   const b = $("#actualiser"), i = b.querySelector("svg"); b.disabled = true; i.classList.add("tourne");
-  await Promise.allSettled([decisions().then(messages), journal(), chiffres(), ventes(), daisycon(), us.charge ? usage() : null, re.charge ? recherche(true) : null]);
+  await Promise.allSettled([decisions().then(messages), journal(), chiffres(), ventes(), daisycon(), awinDirect(), amazon(), us.charge ? usage() : null, re.charge ? recherche(true) : null]);
   charge = Date.now(); b.disabled = false; i.classList.remove("tourne");
 }
 $("#actualiser").addEventListener("click", tout);

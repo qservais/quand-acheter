@@ -18,7 +18,7 @@ export default function PasCherPage({ x }: { x: PasCher }) {
   const reponse = `${day ? `Au ${date(day)}, ` : ""}nous classons ${x.liste.length} ${c.name.toLowerCase()} à moins de ${euros(x.max)} €, le tiers le moins cher des ${x.total} modèles en stock du rayon.`
     + ` Notre n° 1 : ${n1.p.name}, à ${rond(price(n1.p))} chez ${n1.chez} (${n1.raisons[0]}).`
     + (bas && bas !== n1 ? ` Le moins cher du classement : ${bas.p.name}, à ${rond(price(bas.p))}.` : "");
-  const methode = "Nous ne testons pas les appareils ; le classement se fonde sur les prix relevés chaque jour chez les marchands belges : baisse sous le prix médian, plus bas prix connu et écart avec les autres magasins. Un produit au prix haut n’y figure pas, ni un produit suivi depuis trop peu de temps pour être situé.";
+  const methode = "Nous ne testons pas les appareils ; le classement se fonde sur les prix relevés chaque jour chez les marchands belges : baisse sous le prix habituel, plus bas prix connu et écart avec les autres magasins. Un produit au prix haut n’y figure pas, ni un produit suivi depuis trop peu de temps pour être situé.";
   const faq = [{ q: x.q, a: reponse },
     { q: "Qu’est-ce qui est « pas cher » ici ?", a: `Le tiers le moins cher des prix en stock du rayon : aujourd’hui, moins de ${euros(x.max)} €. Ce seuil est recalculé à chaque relevé.` },
     ...(rep.length ? [{ q: `Que trouve-t-on à moins de ${euros(x.max)} € ?`, a: rep.join(" ") }] : []),

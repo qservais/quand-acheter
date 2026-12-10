@@ -103,7 +103,7 @@ const month = (d: string) => new Date(d).toLocaleDateString("fr-BE", { month: "l
 // Avant 14 jours de relevés, l'historique archivé suffit parfois à trancher.
 function early(p: Product, v: Verdict): Verdict {
   const d = v.label === "Suivi récent" ? deal(p) : null; if (!d) return v.label === "Suivi récent" ? compare(p, v) : v;
-  if (v.current <= d.low && d.off >= 0.05) return { ...v, label: "Prix bas", tone: "good", reason: `${Math.round(d.off * 100)} % sous le prix médian des ${d.n} prix connus depuis ${month(d.since)}.` };
+  if (v.current <= d.low && d.off >= 0.05) return { ...v, label: "Prix bas", tone: "good", reason: `${Math.round(d.off * 100)} % sous le prix habituel des ${d.n} prix connus depuis ${month(d.since)}.` };
   if (v.current >= d.low * 1.1 && d.off <= -0.03) return { ...v, label: "Prix haut", tone: "wait", reason: `${Math.round((v.current / d.low - 1) * 100)} % au-dessus du plus bas connu (${eur(d.low)}).` };
   return compare(p, v);
 }

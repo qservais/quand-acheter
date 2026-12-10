@@ -54,8 +54,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const conseil = !b.stock || v.tone === "none" ? "" : `Acheter maintenant ou attendre ? ${v.tone === "good" ? "Bon moment pour acheter." : v.tone === "wait" ? "Mieux vaut attendre une baisse." : "Prix correct pour le moment."}`;
   return { ...share({
     title,
-    description: b.stock ? ref + `Où acheter ${brief(p.name, 44)} le moins cher ? ${rond(b.price)} chez ${b.name}${n > 1 ? `, le moins cher des ${n} magasins en stock` : ""}. ${conseil ? conseil + " " : ""}Plus bas relevé : ${rond(Math.min(v.minAll, b.price))}. Historique des prix.`
-      : `${brief(p.name, 44)} : indisponible. Plus bas relevé : ${rond(v.minAll)}. Historique des prix et bons mois pour acheter.`,
+    description: b.stock ? ref + `Où acheter ${brief(p.name, 44)} le moins cher ? ${rond(b.price)} chez ${b.name}${n > 1 ? `, le moins cher des ${n} magasins en stock` : ""}. ${conseil ? conseil + " " : ""}Prix le plus bas : ${rond(Math.min(v.minAll, b.price))}. Historique des prix.`
+      : `${brief(p.name, 44)} : indisponible. Prix le plus bas : ${rond(v.minAll)}. Historique des prix et bons mois pour acheter.`,
     path: `/produit/${p.slug}/`, img: listed(p) ? `produit-${p.slug}` : `rayon-${p.category}` }),
     title: { absolute: title },
     robots: { index: listed(p), follow: true }, // au moins 3 dates de prix réelles
@@ -92,7 +92,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const href = buyUrl(p), months = c.bestMonths.map((x) => MONTHS[x - 1]).join(", ");
   const sentence = v.label === "Suivi récent" ? `${v.reason.replace(/\.$/, "")}. ${c.bestMonths.includes(month) ? `${MONTHS[month - 1][0].toUpperCase() + MONTHS[month - 1].slice(1)} est souvent un bon mois.` : `Bons mois : ${months}.`}` : v.reason.split(/(?<=\.) /)[0];
   const mpn = (p as { mpn?: string | null }).mpn, ref = mpn ?? p.gtin ?? `${m.name} ${p.id.replace(`${p.merchant}-`, "")}`;
-  const facts = [["Marque", p.brand], ["Référence", ref], ["Catégorie", c.name], ["Disponibilité", latest.s && !stale(p) ? "En stock" : "Indisponible"], ["Dernier relevé", `${date(p.lastSeen)}${heure(p.seenAt)}`]].filter((f) => f[1]);
+  const facts = [["Marque", p.brand], ["Référence", ref], ["Catégorie", c.name], ["Disponibilité", latest.s && !stale(p) ? "En stock" : "Indisponible"], ["Prix vérifié le", `${date(p.lastSeen)}${heure(p.seenAt)}`]].filter((f) => f[1]);
   const ld = [
     { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Accueil", item: `${SITE_URL}/` }, { "@type": "ListItem", position: 2, name: c.name, item: `${SITE_URL}/meilleur-moment-pour-acheter/${c.slug}/` }, { "@type": "ListItem", position: 3, name: p.name }] },
     ...(stale(p) ? [] : [{ "@context": "https://schema.org", "@type": "Product", name: p.name, image: vues.length ? vues : undefined, gtin13: p.gtin || undefined, mpn: mpn || undefined, category: c.name, url: `${SITE_URL}/produit/${p.slug}/`, description: `${p.name} : ${inS.length ? `${eur(inS[0].price)} chez ${inS[0].name}.` : "indisponible."}${inS[0]?.own ? ` ${sentence}` : ""} Plus bas prix connu : ${eur(lo)}.`,
@@ -113,7 +113,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         {fc?.fiche?.(p)}
         <div className={`pp-call ${v.tone}`}>
           {(v.tone === "good" || v.tone === "wait") && <Icon id={v.tone === "good" ? "acheter" : "attendre"} />}<span>Notre avis</span><strong>{v.label}</strong><p>{sentence}</p>
-          {v.fakePromo && <p><b>Promo à relativiser :</b> le prix a été remonté ces 30 derniers jours avant de baisser. Plus bas sur 90 jours : {eur(v.min90)}.</p>}
+          {v.fakePromo && <p><b>Fausse promo ?</b> le prix a d’abord été remonté ce mois-ci. Plus bas sur 3 mois : {eur(v.min90)}.</p>}
         </div>
         {opts.length > 0 && <nav className="pp-opt" aria-label="Versions">{opts.map((o) => <div key={o.axe}><p id={`axe-${o.axe.replace(/ /g, "-")}`}>{o.axe}</p><ul aria-labelledby={`axe-${o.axe.replace(/ /g, "-")}`}>{o.list.map((x) => <li key={x.v}><a href={x.href} aria-current={x.on ? "true" : undefined} className={x.stock ? undefined : "nul"}><span>{x.v}</span>{kilo && o.axe === "Conditionnement" && x.stock ? <small>{!x.on && <>{rond(x.prix)} · </>}{parKg(x.v, x.prix)}</small> : !x.on && <small>{x.stock ? rond(x.prix) : "Indisponible"}</small>}</a></li>)}</ul></div>)}</nav>}
         {/* La jauge est très cliquée (carte de chaleur, décembre 2026) : elle mène à l’évolution du prix. */}

@@ -1,7 +1,7 @@
 // Verdict « acheter maintenant ? » calculé uniquement à partir de l'historique réellement relevé.
 type Point = { d: string; p: number; s: number };
 export type Verdict = {
-  label: "Bon moment" | "Prix correct" | "Attendre" | "Suivi récent" | "Prix bas" | "Prix haut" | "Meilleur prix" | "Moins cher ailleurs" | "Plus suivi" | "Indisponible";
+  label: "Bon moment" | "Prix normal" | "Attendre" | "Suivi récent" | "Prix bas" | "Prix haut" | "Meilleur prix" | "Moins cher ailleurs" | "Plus suivi" | "Indisponible";
   tone: "good" | "ok" | "wait" | "none";
   reason: string; current: number; min30: number; min90: number; minAll: number; max90: number; days: number;
   fakePromo: boolean;
@@ -29,9 +29,9 @@ export function verdict(h: Point[], cat?: { bestMonths: number[]; name: string }
   const pos = max90 === minAll ? 0 : (current - minAll) / (max90 - minAll);
   // Un prix qui n'a jamais bougé n'est pas une bonne affaire.
   const maxAll = Math.max(...ps(h));
-  if (maxAll <= minAll * 1.02) return { ...base, label: "Prix correct", tone: "ok", reason: `Prix stable depuis ${days} jours.` };
+  if (maxAll <= minAll * 1.02) return { ...base, label: "Prix normal", tone: "ok", reason: `Prix stable depuis ${days} jours.` };
   if (current <= minAll * 1.01) return { ...base, label: "Bon moment", tone: "good", reason: `Prix actuel au plus bas depuis ${days} jours de suivi.` };
-  if (pos <= 0.35) return { ...base, label: "Prix correct", tone: "ok", reason: `Proche du plus bas relevé (${Math.round((current / minAll - 1) * 100)} % au-dessus).` };
+  if (pos <= 0.35) return { ...base, label: "Prix normal", tone: "ok", reason: `Proche du plus bas relevé (${Math.round((current / minAll - 1) * 100)} % au-dessus).` };
   return { ...base, label: "Attendre", tone: "wait",
     reason: `Le prix est ${Math.round((current / minAll - 1) * 100)} % au-dessus du plus bas relevé.` +
       (nextMonth ? ` Pour les ${cat!.name.toLowerCase()}, la période la plus favorable est généralement ${["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"][nextMonth - 1]}.` : "") };

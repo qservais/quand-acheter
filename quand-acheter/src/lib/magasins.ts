@@ -1,4 +1,4 @@
-// Une page par magasin (/magasin/coolblue/…) : les produits qu'il a en stock, ceux où il est le moins cher et ses vraies baisses.
+// Une page par magasin (/magasin/coolblue/…) : les produits qu'il a en stock, ceux où il est le moins cher et ses vraies promos.
 // Tout vient des prix relevés chaque jour (fiches et offres) : un magasin sans prix chez nous n'a pas de page.
 import { MERCHANTS } from "../../config/merchants.mjs";
 import { live, withVerdict } from "./data";
@@ -24,7 +24,7 @@ export const magasins = (): Magasin[] => cache ??= (() => {
     const prix = (p: Item) => chez.get(p)!;
     // Le moins cher : son prix est le plus bas des offres en stock (à égalité, il compte aussi).
     const estMoins = (p: Item) => { const l = offers(p).filter((o) => o.stock); return l.length > 1 && prix(p).price <= l[0].price + 0.005; };
-    // Vraie baisse chez lui : le meilleur prix du produit est le sien et il est sous le prix médian connu.
+    // Vraie promo chez lui : le meilleur prix du produit est le sien et il est sous le prix habituel.
     const estBaisse = (p: Item) => g.ids.has(offers(p)[0]?.id ?? "") && off(p) >= 0.05;
     const tous = [...chez.keys()];
     const items = tous.toSorted((a, b) => Number(estBaisse(b)) - Number(estBaisse(a)) || Number(estMoins(b)) - Number(estMoins(a)) || order(a, b));

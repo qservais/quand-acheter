@@ -2188,8 +2188,8 @@ export const MORE: Guide[] = [
   "topic": "Maison et cuisine",
   "cat": "robots-patissiers",
   "updated": "2026-12-10",
-  "description": "Taille du bol, marque et moment d’achat : comparez Kenwood, KitchenAid, Bosch et Smeg au prix du jour.",
-  "answer": "Choisissez d’abord la taille du bol selon ce que vous préparez, puis comparez les gammes au prix du jour : l’écart de prix entre deux marques change souvent plus que leurs différences. Les meilleurs prix arrivent au Black Friday et en décembre.",
+  "description": "Taille du bol, marque et moment d’achat : comparez Kenwood, KitchenAid, Bosch et Smeg au prix d’aujourd’hui.",
+  "answer": "Choisissez d’abord la taille du bol selon ce que vous préparez, puis comparez les gammes au prix d’aujourd’hui : l’écart de prix entre deux marques change souvent plus que leurs différences. Les meilleurs prix arrivent au Black Friday et en décembre.",
   "familles": [
    "kenwood-chef",
    "kenwood-cooking-chef",

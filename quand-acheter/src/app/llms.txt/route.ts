@@ -19,7 +19,7 @@ Pour citer un prix, donner sa date de relevé et le lien de la fiche. Un prix ma
 
 ## Meilleurs prix du jour
 
-${deals.slice(0, 25).map(({ p, d }) => `- [${p.name}](${SITE_URL}/produit/${p.slug}/): ${rond(p.v.current)}, ${Math.round(d.off * 100)} % sous le prix médian connu`).join("\n")}
+${deals.slice(0, 25).map(({ p, d }) => `- [${p.name}](${SITE_URL}/produit/${p.slug}/): ${rond(p.v.current)}, ${Math.round(d.off * 100)} % sous le prix habituel`).join("\n")}
 
 ## Catégories
 

@@ -13,7 +13,7 @@ const AVANT = 90, iso = (d: string, n: number) => new Date(Date.parse(d) + n * 8
 export type Bilan = { an: number; bf: string; cm: string; n: number; moins: number; pareil: number; plus: number; baisse: number; apres: { n: number; plus: number; jusqua: string } | null; ok: boolean; quotidien: boolean };
 // L'édition dont on parle : celle dont le Cyber Monday n'est pas encore passé (le samedi après le Black Friday, on en parle encore).
 export const edition = (now = new Date()) => { const cm = nextCyber(now), an = Number(cm.slice(0, 4)); return { an, bf: blackFriday(an), cm, lundi: iso(blackFriday(an), -4) }; };
-// « Vraies baisses du moment » : à partir d'octobre de l'année du Black Friday.
+// « Vraies promos du moment » : à partir d'octobre de l'année du Black Friday.
 export const saison = (now = new Date()) => now.toISOString().slice(0, 10) >= `${edition(now).an}-10-01`;
 const med = (l: number[]) => { const a = l.toSorted((x, y) => x - y), k = a.length >> 1; return a.length ? (a.length % 2 ? a[k] : (a[k - 1] + a[k]) / 2) : 0; };
 const bas = (l: Point[]) => Math.min(...l.map((h) => h.p));
@@ -49,6 +49,6 @@ export const magasinBF = (slug: string) => magasinsBF().find((x) => x.m.slug ===
 export const guide = (slug: string) => `/guides/${slug}/`;
 export const pct = (k: number, n: number) => Math.round((k / n) * 100);
 // Une édition passée, en une phrase (seulement avec assez de produits mesurés).
-export const resume = (b: Bilan) => `${b.n} produits mesurés. Moins chers que leur plus bas des 3 mois précédents : ${b.moins} (${pct(b.moins, b.n)} %) ; au même prix : ${b.pareil} ; plus chers : ${b.plus}.${b.moins >= 5 ? ` Baisse médiane des produits moins chers : ${Math.round(b.baisse * 100)} %.` : ""}`;
+export const resume = (b: Bilan) => `${b.n} produits mesurés. Moins chers que leur plus bas des 3 mois précédents : ${b.moins} (${pct(b.moins, b.n)} %) ; au même prix : ${b.pareil} ; plus chers : ${b.plus}.${b.moins >= 5 ? ` Baisse habituelle des produits moins chers : ${Math.round(b.baisse * 100)} %.` : ""}`;
 // Premier jour de nos relevés quotidiens (avant : archives publiques du web).
 export const debut = () => allProducts().reduce((m, p) => { const d = p.history.find((h) => !h.a)?.d; return d && d < m ? d : m; }, "9999");

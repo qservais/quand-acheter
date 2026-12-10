@@ -29,7 +29,7 @@ export async function prix(slugs: readonly string[]): Promise<Map<string, Entree
   for (const s of slugs) { const e = tous[s]; if (entreeOk(e)) m.set(s, e); }
   return m;
 }
-// Baisse « non lue » : vraie baisse sous le prix de référence (prix au suivi ou dernier prix vu, le plus bas des deux).
+// Baisse « non lue » : vraie promo sous le prix de référence (prix au suivi ou dernier prix vu, le plus bas des deux).
 export const nouvelle = (x: Suivi, e: Entree | undefined) => aSignaler(reference(x), e);
 export const nouvelles = (l: readonly Suivi[], m: ReadonlyMap<string, Entree>) => l.filter((x) => nouvelle(x, m.get(x.s)));
 // Prix du jour seul (pour marquerVus).

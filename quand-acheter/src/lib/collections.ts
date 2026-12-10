@@ -8,7 +8,7 @@ export const slugify = (t: string) => t.normalize("NFD").replace(/[̀-ͯ]/g, "")
 const price = (p: Item) => best(p).price;
 const buyable = (p: Item) => best(p).stock;
 export const off = (p: Item) => { const d = deal(p, 2); return d && price(p) <= d.low * 1.005 ? d.off : 0; };
-// D'abord les vraies baisses, puis du moins cher au plus cher.
+// D'abord les vraies promos, puis du moins cher au plus cher.
 export const order = (a: Item, b: Item) => Number(buyable(b)) - Number(buyable(a)) || off(b) - off(a) || price(a) - price(b);
 // Une seule couleur par modèle et par prix.
 export const solo = (l: Item[]) => { l = chefs(l); const seen = new Set<string>(); return l.filter((p) => { const k = `${split(p.name).base}|${(p.name.match(/\d+\s?(?:Go|To|mm)/gi) ?? []).join()}`.toLowerCase(); return !seen.has(k) && !!seen.add(k); }); };

@@ -9,9 +9,9 @@ const ARRIVE = <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 
 export default function Bandeau() {
   const now = new Date(), t = now.toISOString().slice(0, 10), s = nextSales(now), jour = (d: string) => new Date(d).toLocaleDateString("fr-BE", { day: "numeric", month: "long", timeZone: "UTC" });
   const c = coffrets(), noel = now.getUTCMonth() === 11 && now.getUTCDate() <= 24;
-  const baisses: [string, string] = ["/baisses/", deals.length > 1 ? `${deals.length} vraies baisses aujourd’hui` : "Les vraies baisses du jour"];
-  const l: [string, string][] = noel ? [["/idees-cadeaux/", "Idées cadeaux de Noël par budget"], ...(c.ok ? [[c.path, "Coffrets cadeaux de Noël au prix du jour"] as [string, string]] : []), baisses]
-    : t >= s.from ? [["/soldes/", `${s.name} : seulement les vraies baisses`], ["/idees-cadeaux/", "Idées cadeaux par budget"]]
+  const baisses: [string, string] = ["/baisses/", "Les vraies promos du jour"];
+  const l: [string, string][] = noel ? [["/idees-cadeaux/", "Idées cadeaux de Noël par budget"], ...(c.ok ? [[c.path, "Coffrets cadeaux de Noël au prix d’aujourd’hui"] as [string, string]] : []), baisses]
+    : t >= s.from ? [["/soldes/", `${s.name} : seulement les vraies promos`], ["/idees-cadeaux/", "Idées cadeaux par budget"]]
     : Date.parse(s.from) - Date.parse(t) <= 10 * 864e5 ? [["/soldes/", `${s.name} le ${jour(s.from)} : les vrais prix à surveiller`], baisses]
     : [baisses, ["/idees-cadeaux/", "Idées cadeaux par budget"]];
   return (<div className={`bandeau n${l.length}`}>{l.map(([href, texte], i) => <a key={href} href={href} style={l.length > 1 ? { animationDelay: `${i * 5 - 0.3}s` } : undefined}><span>{texte}</span>{ARRIVE}</a>)}</div>);

@@ -13,7 +13,7 @@ export function lettre(n = 6) {
   const l = live().filter((p) => p.image && inStock(p)).flatMap((p) => {
     const h = p.history.filter((x) => !x.a), cur = h.at(-1)!, ilya = h.findLast((x) => Date.parse(x.d) <= debut);
     const semaine = h.filter((x) => Date.parse(x.d) > debut && x !== cur).map((x) => x.p), ref = Math.max(ilya?.p ?? 0, ...semaine);
-    // Plus de 70 % : presque toujours un prix de référence erroné chez le marchand, pas une vraie baisse.
+    // Plus de 70 % : presque toujours un prix de référence erroné chez le marchand, pas une vraie promo.
     if (!ilya || !(ref > 0) || cur.p > ref * 0.95 || ref - cur.p < 3 || cur.p < ref * 0.3) return [];
     return [{ p: withVerdict(p), avant: ref, prix: cur.p, baisse: 1 - cur.p / ref }];
   }).sort((a, b) => b.baisse - a.baisse);

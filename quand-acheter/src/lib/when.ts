@@ -28,10 +28,10 @@ export function periods(c: Category) {
     return { month: `${cap(MONTHS[m - 1])} ${yy}`, title, icon: /soldes/i.test(title) ? "soldes" : /black/i.test(title) ? "black-friday" : /f[êe]te|noël/i.test(title) ? "cadeaux" : /nouve|galaxy|iphone/i.test(title) ? "nouveautes" : /rentrée/i.test(title) ? "rentree" : /saison|creux|printemps/i.test(title) ? "saison" : "calendrier", text: s || m === 11 ? (OWN[c.slug]?.[m] ? `${text} ${m === 11 ? gen[11][1] : ""}`.trim() : text) : text, on };
   });
 }
-// Baisses déjà constatées : du plus haut prix connu au prix du jour, un modèle par ligne.
+// Baisses déjà constatées : du plus haut prix connu au prix d’aujourd’hui, un modèle par ligne.
 export function seen(ps: P[]) {
   const done = new Set<string>(), out: { p: P; hi: number; hd: string; now: number; off: number }[] = [];
-  // Même magasin, et un plus haut d'au moins un mois : une vraie baisse, pas un écart entre boutiques.
+  // Même magasin, et un plus haut d'au moins un mois : une vraie promo, pas un écart entre boutiques.
   for (const p of ps) { if (!inStock(p) || p.history.length < 3) continue; let h = p.history[0]; for (const x of p.history) if (x.p > h.p) h = x;
     const off = 1 - p.v.current / h.p; if (Date.now() - Date.parse(h.d) > 30 * 864e5 && off >= 0.12 && off < 0.75) out.push({ p, hi: h.p, hd: mois(h.d), now: p.v.current, off }); }
   return out.sort((a, b) => b.off - a.off).filter((x) => { const k = split(x.p.name).base; return !done.has(k) && !!done.add(k); }).slice(0, 6);

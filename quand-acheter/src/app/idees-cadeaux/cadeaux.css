@@ -34,7 +34,7 @@
 @media (hover:hover){.gt-g a:hover img{scale:1.07}.gt-c:hover,.gt-k a:hover{background:var(--ac);color:var(--paper)}.gt-c:hover::after{translate:4px 0}}
 .gt .gt-g a:focus-visible{outline-offset:-3px}
 
-/* Bandeau des vraies baisses */
+/* Bandeau des vraies promos */
 .gc-baisses{margin-top:88px;padding:56px var(--g) 48px;background:#fdeceb}
 .gc-bh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 24px;margin-bottom:24px}.gc-bh h2{margin:0}.gc-bh p{margin:0;color:var(--muted);font-size:14px}
 .gc-row{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none}

@@ -88,7 +88,7 @@ export default function Home() {
       {tabs.map((t, i) => <input key={t.id} className="sr" type="radio" name="rayon" id={`t-${t.id}`} defaultChecked={i === 0} />)}
       <div className="tab-head"><h2>Les prix du moment</h2><div tabIndex={0} role="group" aria-label="Choisir une catégorie">{tabs.map((t) => <label key={t.id} htmlFor={`t-${t.id}`}>{t.name}</label>)}</div><Arrows of=".panels .row" label="Faire défiler les produits" /></div>
       <div className="panels">{tabs.map((t) => <div key={t.id} className="row" tabIndex={0} role="group" aria-label={t.name}>{t.items.map((p) => <ProductCard key={p.id} p={p} modele={"modele" in t} />)}</div>)}</div>
-      <p className="all pad"><a className="btn" href="/baisses/">Les {deals.length} vraies baisses</a>{soon && <a className="btn ghost" href={soon.href}>{soon.name}</a>}</p>
+      <p className="all pad"><a className="btn" href="/baisses/">Voir toutes les promos du jour</a>{soon && <a className="btn ghost" href={soon.href}>{soon.name}</a>}</p>
     </section>
     <PourVous />
     <Banniere emplacement="accueil" />
@@ -102,14 +102,14 @@ export default function Home() {
     <section className="mois" aria-labelledby="mois"><h2 id="mois">Faut-il acheter en {MONTHS[m - 1]} ?</h2>
       <div className="mois-g">
         <div className="mois-c ok"><h3><b>{bons.length}</b> rayons au bon moment</h3><p>Les prix y sont habituellement au plus bas ce mois-ci.</p><div className="chips">{bons.map((c) => <a key={c.slug} href={`/meilleur-moment-pour-acheter/${c.slug}/`}>{c.name}</a>)}{bons.length > 8 && <a className="plus" href="/calendrier/">+ {bons.length - 8} autres rayons</a>}</div></div>
-        <div className="mois-c wait"><h3><b>{plusTard.length}</b> rayons où patienter</h3><p>Un meilleur mois arrive : nous indiquons lequel.</p><div className="chips">{plusTard.map(({ c, mois }) => <a key={c.slug} href={`/meilleur-moment-pour-acheter/${c.slug}/`}>{c.name} <small>{mois}</small></a>)}{plusTard.length > 8 && <a className="plus" href="/calendrier/">+ {plusTard.length - 8} autres rayons</a>}</div></div>
+        <div className="mois-c wait"><h3><b>{plusTard.length}</b> rayons où patienter</h3><p>Les prix baissent plus tard : on vous dit quand.</p><div className="chips">{plusTard.map(({ c, mois }) => <a key={c.slug} href={`/meilleur-moment-pour-acheter/${c.slug}/`}>{c.name} <small>{mois}</small></a>)}{plusTard.length > 8 && <a className="plus" href="/calendrier/">+ {plusTard.length - 8} autres rayons</a>}</div></div>
       </div>
       <p className="all"><a className="btn" href="/calendrier/">Le calendrier mois par mois</a></p></section>
     <section className="outils" aria-labelledby="outils"><h2 id="outils">Avant d’acheter</h2>
       <div className="outils-g">
         <div><h3><a href="/quand-acheter/">Quand acheter quoi ?</a></h3><p>Le bon mois pour chaque modèle suivi.</p><div className="chips">{families.slice(0, 22).map((x) => <a key={x.slug} href={`/quand-acheter/${x.slug}/`}>{x.name}</a>)}{families.length > 6 && <a className="plus" href="/quand-acheter/">+ {families.length - 6} autres modèles</a>}</div></div>
-        <div><h3><a href="/comparer/">Comparer deux modèles</a></h3><p>Prix du jour et différences, côte à côte.</p><div className="chips">{duels().filter((d) => /iphone|galaxy s|pixel|watch|ipad|macbook|airpods/i.test(d.a.full)).slice(0, 14).map((d) => <a key={d.slug} href={`/comparer/${d.slug}/`}>{d.a.full} ou {d.b.full}</a>)}<a className="plus" href="/comparer/">Toutes les comparaisons</a></div></div>
-        <div><h3><a href="/idees-cadeaux/">Idées cadeaux</a></h3><p>Par budget, au vrai prix du jour.</p><div className="chips">{kind("cadeau").map((c) => <a key={c.slug} href={c.path}>{c.short}</a>)}</div></div>
+        <div><h3><a href="/comparer/">Comparer deux modèles</a></h3><p>Les prix et les différences, côte à côte.</p><div className="chips">{duels().filter((d) => /iphone|galaxy s|pixel|watch|ipad|macbook|airpods/i.test(d.a.full)).slice(0, 14).map((d) => <a key={d.slug} href={`/comparer/${d.slug}/`}>{d.a.full} ou {d.b.full}</a>)}<a className="plus" href="/comparer/">Toutes les comparaisons</a></div></div>
+        <div><h3><a href="/idees-cadeaux/">Idées cadeaux</a></h3><p>Par budget, au prix d’aujourd’hui.</p><div className="chips">{kind("cadeau").map((c) => <a key={c.slug} href={c.path}>{c.short}</a>)}</div></div>
       </div></section>
     <section className="bien" aria-labelledby="bien"><h2 id="bien">Bien acheter</h2><div className="guides">{FEATURED.map((g) => <a key={g.slug} href={`/guides/${g.slug}/`}><h3>{g.title}</h3><p>{g.description}</p></a>)}</div><p className="all"><a className="btn" href="/guides/">Les {GUIDES.length} guides</a></p></section>
   </>);

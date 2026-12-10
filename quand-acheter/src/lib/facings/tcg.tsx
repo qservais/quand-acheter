@@ -42,7 +42,7 @@ export const tcg: Facing = {
   h1: (c) => `${c.name} : ${mots(c)}`,
   meta: (c) => {
     const st = byCategory(c.slug).filter(inStock).map(withVerdict); if (!st.length) return null;
-    return { title: `${c.name} : ${mots(c)} au prix du jour en Belgique`, description: `Boosters, displays, coffrets et decks ${nomCourt(c)} scellés : ${st.length} produits en stock en Belgique, dès ${rond(Math.min(...st.map((p) => p.v.current)))}. Prix du jour comparés à leur plus bas relevé, et quand acheter ${c.one}.` };
+    return { title: `${c.name} : ${mots(c)} au prix d’aujourd’hui en Belgique`, description: `Boosters, displays, coffrets et decks ${nomCourt(c)} scellés : ${st.length} produits en stock en Belgique, dès ${rond(Math.min(...st.map((p) => p.v.current)))}. Prix du jour comparés à leur plus bas relevé, et quand acheter ${c.one}.` };
   },
   lead: () => <>Boosters, displays, coffrets et decks scellés : le prix relevé chaque jour, comparé à son plus bas. Les cartes à l’unité, classeurs et lots au hasard sont écartés.</>,
   reperes: () => [{ id: "format", nom: "Format", opts: FORMATS.map(([v, l]) => ({ v, l, t: (name: string) => format(name)?.[0] === v })) }],

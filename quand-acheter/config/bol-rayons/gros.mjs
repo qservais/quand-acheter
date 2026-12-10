@@ -1,17 +1,17 @@
 // Rayons « Gros électroménager » alimentés par bol (format : voir config/bol.mjs).
 export default {
   // bol : « Machines à laver » (bol.com/be/fr/l/machines-a-laver/11064/) ; on écarte les mini-machines et les lave-linge séchants (rayon à part).
-  "lave-linge": { cats: ["11064"], max: 50, exclut: /\b(mini|portable|camping|semi-automatique)\b|s[ée]chant|essoreuse/i },
+  "lave-linge": { cats: ["11064"], max: 100, exclut: /\b(mini|portable|camping|semi-automatique)\b|s[ée]chant|essoreuse/i },
   // bol : « Sèche-linge » (bol.com/be/fr/l/seche-linge/11065/) ; on écarte les mini-sèche-linge de table et les séchoirs.
-  "seche-linge": { cats: ["11065"], max: 50, exclut: /\b(mini|portable|camping)\b|s[ée]choir|essoreuse|[ée]tendoir/i },
+  "seche-linge": { cats: ["11065"], max: 80, exclut: /\b(mini|portable|camping)\b|s[ée]choir|essoreuse|[ée]tendoir/i },
   // bol : « Lave-linges séchants » (bol.com/be/fr/l/lave-linges-sechants/11066/), catégorie propre ; rayon maigre, deux pages.
   "lave-linge-sechants": { cats: ["11066"], max: 100 },
   // bol : « Lave-vaisselle encastrables » (bol.com/be/fr/l/lave-vaisselle-encastrables/18294/)
   //   et « Lave-vaisselles sur pied » (bol.com/be/fr/l/lave-vaisselles-sur-pied/18293/) ; les mini-lave-vaisselle (32077) sont laissés de côté.
-  "lave-vaisselle": { cats: ["18294", "18293"], max: 30, exclut: /\bmini\b|comptoir|de table|r[ée]servoir d'eau/i },
+  "lave-vaisselle": { cats: ["18294", "18293"], max: 60, exclut: /\bmini\b|comptoir|de table|r[ée]servoir d'eau/i },
   // bol : « Frigos congélateurs » (bol.com/be/fr/l/frigos-congelateurs/11060/)
   //   et « Frigos américains » (bol.com/be/fr/l/frigos-americains/18282/) ; la catégorie « Frigos » (11059) mêle mini-frigos et frigos de voiture.
-  refrigerateurs: { cats: ["11060", "18282"], max: 40, exclut: /\b(mini|minibar|voiture|camping|12 ?v)\b|soins de la peau|maquillage/i },
+  refrigerateurs: { cats: ["11060", "18282"], max: 80, exclut: /\b(mini|minibar|voiture|camping|12 ?v)\b|soins de la peau|maquillage/i },
   // bol : « Congélateurs » (bol.com/be/fr/l/congelateurs/11061/) : armoires, coffres, encastrables et de table ; on écarte les mini-congélateurs.
   congelateurs: { cats: ["11061"], max: 50, exclut: /\b(mini|minibar|voiture|camping|12 ?v)\b|mini-cong/i },
   // bol : « Fours encastrables » (bol.com/be/fr/l/fours-encastrables/18306/) ; on écarte les fours combinés micro-ondes, déjà au rayon micro-ondes (catégorie 18302).

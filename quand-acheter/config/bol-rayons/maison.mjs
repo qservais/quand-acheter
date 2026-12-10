@@ -8,16 +8,16 @@ const DEHORS = "d'extérieur|foyer extérieur|chauffage extérieur|terrasse|outd
 
 export default {
   // bol : « Machines à expresso » (bol.com/be/fr/l/machines-a-expresso/10799/) et « Machines Nespresso » (bol.com/be/fr/l/machines-nespresso/63871/).
-  // « Machines NESCAFÉ Dolce Gusto » (63872) existe aussi, propre, mais une 3e page pour un rayon déjà fourni (151 fiches) pèse sur le budget.
-  "machines-a-cafe": { cats: ["10799", "63871"], max: 40, exclut: ex("détartr|cartouche filtrante|filtre à eau|capsules? réutilisables?|porte-capsules|réservoir d'eau pour|mousseur à lait seul") },
+  // et « Machines NESCAFÉ Dolce Gusto » (63872), très demandées en cadeau.
+  "machines-a-cafe": { cats: ["10799", "63871", "63872"], max: 80, exclut: ex("détartr|cartouche filtrante|filtre à eau|capsules? réutilisables?|porte-capsules|réservoir d'eau pour|mousseur à lait seul") },
   // bol : « Friteuses à air chaud » (bol.com/be/fr/l/friteuses-a-air-chaud/18336/).
   "friteuses-air": { cats: ["18336"], max: 100, exclut: ex("papier|moules?\\b|liners?|grille pour|panier de rechange|tapis de protection") },
   // bol : « Robots de cuisine » (bol.com/be/fr/l/robots-de-cuisine/10815/). Hachoirs et râpes vont aux mixeurs.
-  "robots-cuisine": { cats: ["10815"], max: 40, exclut: ex("\\bhachoir\\b|\\brâpe\\b|coupe-légumes|^(bol|fouet|crochet|batteur|housse|couvercle|lame|joint)\\b") },
+  "robots-cuisine": { cats: ["10815"], max: 80, exclut: ex("\\bhachoir\\b|\\brâpe\\b|coupe-légumes|^(bol|fouet|crochet|batteur|housse|couvercle|lame|joint)\\b") },
   // bol : « Blenders » (bol.com/be/fr/l/blenders/10813/), blenders, smoothie makers et blenders chauffants.
   blenders: { cats: ["10813"], max: 40, exclut: ex("^(gobelets?|bol|lames?|couvercle|joint|bouteille)\\b") },
   // bol : « Robots aspirateurs » (bol.com/be/fr/l/robots-aspirateurs/18253/).
-  "aspirateurs-robots": { cats: ["18253"], max: 50, exclut: ex("^(kit|set|lot|pack) (de|d')|^(filtres?|brosses?|sacs?|serpillières?|lingettes|mops?|tampons?)\\b") },
+  "aspirateurs-robots": { cats: ["18253"], max: 100, exclut: ex("^(kit|set|lot|pack) (de|d')|^(filtres?|brosses?|sacs?|serpillières?|lingettes|mops?|tampons?)\\b") },
   // bol : « Aspirateurs-balais » (bol.com/be/fr/l/aspirateurs-balais/18254/). Les balais laveurs vont aux nettoyeurs de sol.
   "aspirateurs-balais": { cats: ["18254"], max: 100, exclut: ex("nettoyeur de sol|aspirateur de sol|serpill|humide et sec|sec et humide|wet ?& ?dry|lave et|^(batterie|support|station|filtre|brosse)\\b") },
   // bol : « Aspirateurs traditionnels » (bol.com/be/fr/l/aspirateurs-traditionnels/28472/), avec et sans sac. Les eau et poussière vont à leur rayon.

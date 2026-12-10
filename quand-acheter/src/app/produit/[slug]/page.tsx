@@ -48,7 +48,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   // Vraie promo (plus bas des 30 jours précédents battu d'au moins 5 %) : « en promo », ou « en soldes » pendant les soldes légales.
   const pr = promo(p), x = pr ? Math.round(pr.off * 100) : 0, mag = merchant(p.merchant).name;
   const enPromo = !pr ? null : pr.mot === "soldes" ? [`${nom} en soldes : −${x} %, ${rond(pr.prix)} chez ${mag}`, `${nom} en soldes : −${x} %, ${rond(pr.prix)}`] : [`${nom} en promo : −${x} %, ${rond(pr.prix)} chez ${mag}`, `${nom} en promo : −${x} %, ${rond(pr.prix)}`];
-  const title = enPromo ? (enPromo[0].length <= 70 ? enPromo[0] : enPromo[1]) : b.stock ? (chez.length <= 70 ? chez : `${nom} moins cher : ${rond(b.price)}`) : `${nom} : historique des prix`;
+  // « soldes » comme sujet (recherches « soldes + produit », surtout en France), jamais comme promesse : « en soldes » reste réservé aux vraies baisses pendant les soldes légales.
+  const sujet = `${nom} : ${rond(b.price)} chez ${b.name}, soldes et historique`;
+  const title = enPromo ? (enPromo[0].length <= 70 ? enPromo[0] : enPromo[1]) : b.stock ? [sujet, chez, `${nom} moins cher : ${rond(b.price)}`].find((t) => t.length <= 70) ?? `${nom} moins cher : ${rond(b.price)}` : `${nom} : prix, soldes et historique`;
   // La référence de la remise, en tête de la description.
   const ref = !pr ? "" : pr.mot === "soldes" ? `En soldes chez ${mag} : ${rond(pr.prix)}, soit −${x} % par rapport au plus bas des 30 jours précédents (${rond(pr.bas)}). ` : `En promo chez ${mag} : ${rond(pr.prix)}, soit −${x} % par rapport au plus bas des 30 jours précédents (${rond(pr.bas)}). `;
   // « Acheter maintenant ou attendre ? » : la question que posent les recherches, et notre verdict.

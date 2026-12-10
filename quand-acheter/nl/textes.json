@@ -3542,5 +3542,8 @@
 "← Tous les univers": "← Alle werelden",
 "Tous les univers": "Alle werelden",
 "Voir tous les rayons": "Alle categorieën bekijken",
-"Dans un <details> : tous les liens restent dans la page (lus par Google), seul l’affichage est replié.": "Dans un <details> : tous les liens restent dans la page (lus par Google), seul l’affichage est replié."
+"Dans un <details> : tous les liens restent dans la page (lus par Google), seul l’affichage est replié.": "Dans un <details> : tous les liens restent dans la page (lus par Google), seul l’affichage est replié.",
+"{0} : {1} chez {2}, soldes et historique": "{0}: {1} bij {2}, solden en prijsverloop",
+"{0} : prix, soldes et historique": "{0}: prijs, solden en prijsverloop",
+"« soldes » comme sujet (recherches « soldes + produit », surtout en France), jamais comme promesse : « en soldes » reste réservé aux vraies baisses pendant les soldes légales.": "« soldes » comme sujet (recherches « soldes + produit », surtout en France), jamais comme promesse : « en soldes » reste réservé aux vraies baisses pendant les soldes légales."
 }

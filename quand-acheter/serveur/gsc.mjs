@@ -45,6 +45,11 @@ async function propriete(site) {
   const [tot, totAvant, jours, req, reqAvant, pages, pagesAvant, pays, appareils, reqPage] = await Promise.all([
     q([], debut, fin), q([], debutAvant, finAvant), q(["date"], debut, fin), q(["query"], debut, fin, 5000), q(["query"], debutAvant, finAvant, 5000),
     q(["page"], debut, fin, 2000), q(["page"], debutAvant, finAvant, 2000), q(["country"], debut, fin, 15), q(["device"], debut, fin), q(["query", "page"], debut, fin, 5000)]);
+  // Recherches venues de France et de Belgique, à part : ce que tapent les Français n'est pas ce que tapent les Belges.
+  const filtre = (dimension, operator, expression) => ({ dimensionFilterGroups: [{ filters: [{ dimension, operator, expression }] }] });
+  const qf = (dimensions, f, rowLimit) => api(`sites/${encodeURIComponent(site)}/searchAnalytics/query`, { startDate: debut, endDate: fin, dimensions, rowLimit, dataState: "all", ...f }).then((j) => j.rows ?? []);
+  const [reqFra, reqBel, pagesFr] = await Promise.all([qf(["query", "page"], filtre("country", "equals", "fra"), 2000), qf(["query", "page"], filtre("country", "equals", "bel"), 2000), qf(["page"], filtre("page", "contains", "/fr/"), 200)]);
+  const parImprQP = (rows) => [...rows].sort((a, b) => b.impressions - a.impressions).slice(0, 80).map((x) => ({ requete: x.keys[0], page: x.keys[1], ...ligne(x) }));
   const avant = new Map(reqAvant.map((x) => [x.keys[0], x])), pAvant = new Map(pagesAvant.map((x) => [x.keys[0], x]));
   // Page la mieux placée pour chaque requête (celle qui a le plus d'impressions).
   const meilleure = new Map(); for (const x of reqPage) { const [k, p] = x.keys, m = meilleure.get(k); if (!m || x.impressions > m.impressions) meilleure.set(k, { page: p, impressions: x.impressions }); }
@@ -58,6 +63,8 @@ async function propriete(site) {
     requetes: [...req].sort((a, b) => b.clicks - a.clicks || b.impressions - a.impressions).slice(0, 100).map(avecAvant),
     pages: pages.slice(0, 60).map((x) => { const a = pAvant.get(x.keys[0]); return { page: x.keys[0], ...ligne(x), avant: a ? { clics: a.clicks, impressions: a.impressions, position: r1(a.position) } : null }; }),
     pays: pays.map((x) => ({ pays: x.keys[0], ...ligne(x) })),
+    parPays: { fra: parImprQP(reqFra), bel: parImprQP(reqBel) },
+    pagesFr: pagesFr.slice(0, 60).map((x) => ({ page: x.keys[0], ...ligne(x) })),
     appareils: appareils.map((x) => ({ appareil: x.keys[0], ...ligne(x) })),
     pistes: {
       // Presque en première page : beaucoup d'impressions, position moyenne entre 4 et 20.

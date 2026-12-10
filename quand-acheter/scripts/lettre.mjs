@@ -72,6 +72,11 @@ for (const langue of ["fr", "nl"]) {
   if (!cfg.expediteur) { console.log(`[lettre] ${langue} : expéditeur manquant (config/lettre.mjs)`); continue; }
   // Attributs de contact de la lettre : créés au premier passage, ignorés ensuite.
   for (const a of ["RAYONS", "LANGUE"]) await brevo("POST", `/contacts/attributes/normal/${a}`, { type: "text" }).catch(() => {});
+  // Vrai envoi seulement : une liste sans inscrit ferait échouer la campagne (400). Lecture ratée → on continue comme avant.
+  if (!ESSAI) {
+    const l = await brevo("GET", `/contacts/lists/${cfg.liste}`).catch(() => null);
+    if (l && (l.totalSubscribers ?? l.uniqueSubscribers) === 0) { console.log(`[lettre] ${langue} : liste Brevo vide, pas d'envoi`); continue; }
+  }
   const c = await brevo("POST", "/emailCampaigns", { name: SOLDES ? `Lettre ${langue} soldes ${auj}` : `Lettre ${langue} ${semaine()}`, subject: sujet, previewText: apercu, sender: { name: T[langue].nom, email: cfg.expediteur }, htmlContent: html, recipients: { listIds: [cfg.liste] } });
   if (ESSAI) { await brevo("POST", `/emailCampaigns/${c.id}/sendTest`, { emailTo: [ESSAI] }); console.log(`[lettre] ${langue} : test envoyé (campagne ${c.id})`); continue; }
   await brevo("POST", `/emailCampaigns/${c.id}/sendNow`); console.log(`[lettre] ${langue} : campagne ${c.id} envoyée — « ${sujet} »`);

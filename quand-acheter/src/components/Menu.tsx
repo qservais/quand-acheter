@@ -24,7 +24,8 @@ const POP = ["ps5", "ipad", "samsung-galaxy", "switch-2", "iphone", "google-pixe
 const BR = ["apple", "samsung", "sony", "lg", "garmin", "bose", "jura", "hp"];
 // Rayons du pied de page : les six premiers de chaque grande famille, dans l'ordre du site.
 const ordre = (slug: string) => navCategories.findIndex((c) => c.slug === slug);
-export const PiedRayons = () => <nav className="foot-r" aria-label="Rayons, pied de page">{rayons().map((g) => <div key={g.name}><p>{g.name}</p>{g.subs.flatMap((s) => s.list).toSorted((a, b) => ordre(a.slug) - ordre(b.slug)).slice(0, 6).map((c) => <a key={c.slug} href={`/meilleur-moment-pour-acheter/${c.slug}/`}><Nom t={c.name} /></a>)}</div>)}<div><p>Tout le site</p><a href="/produits/">Tous les rayons</a><a href="/marque/">Toutes les marques</a><a href="/quand-acheter/">Tous les modèles</a></div></nav>;
+// Dans un <details> : tous les liens restent dans la page (lus par Google), seul l’affichage est replié.
+export const PiedRayons = () => <details className="foot-d"><summary>Voir tous les rayons</summary><nav className="foot-r" aria-label="Rayons, pied de page">{rayons().map((g) => <div key={g.name}><p>{g.name}</p>{g.subs.flatMap((s) => s.list).toSorted((a, b) => ordre(a.slug) - ordre(b.slug)).slice(0, 6).map((c) => <a key={c.slug} href={`/meilleur-moment-pour-acheter/${c.slug}/`}><Nom t={c.name} /></a>)}</div>)}<div><p>Tout le site</p><a href="/produits/">Tous les rayons</a><a href="/marque/">Toutes les marques</a><a href="/quand-acheter/">Tous les modèles</a></div></nav></details>;
 // Menu complet. S'ouvre et se ferme sans JavaScript (popover natif).
 export const Burger = () => <button type="button" className="burger" popoverTarget="menu" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16" /></svg><span>Menu</span></button>;
 export default function Menu() {
@@ -35,7 +36,7 @@ export default function Menu() {
     <form className="menu-q search" role="search" aria-label="Menu" action="/produits/"><label htmlFor="mq" className="sr">Rechercher un produit</label><input id="mq" name="q" type="search" enterKeyHint="search" autoComplete="off" placeholder="Rechercher un produit" /></form>
     <div className="menu-g">
       <nav aria-label="Tous les rayons" className="uv">
-        <div className="uv-r" role="radiogroup" aria-label="Rayons">{rayons().map((g, i) => <label key={g.name}><input type="radio" name="rayon" defaultChecked={i === 0} />{g.name}</label>)}</div>
+        <input type="radio" name="rayon" id="uv0" className="uv-0" defaultChecked aria-label="Tous les univers" /><div className="uv-r" role="radiogroup" aria-label="Rayons">{rayons().map((g) => <label key={g.name}><input type="radio" name="rayon" /><Icon id={g.subs[0]?.list[0]?.slug ?? "baisses"} /><span className="uv-n">{g.name}</span><small className="uv-c">{g.subs.reduce((n, s) => n + s.list.length, 0)} rayons</small></label>)}</div><label htmlFor="uv0" className="uv-back">← Tous les univers</label>
         <div className="uv-p">{rayons().map((g) => <section key={g.name} aria-label={g.name}><h2 className="uv-h">{g.name}</h2>{g.subs.map((s) => <div key={s.name} className="uv-s">{g.subs.length > 1 && <h3>{s.name}</h3>}<ul role="list">{s.list.map((c) => <li key={c.slug}><a href={`/meilleur-moment-pour-acheter/${c.slug}/`}><Icon id={c.slug} /><span><b><Nom t={c.name} /></b><small>Dès {c.from}{c.low > 0 && <em>, {c.low} prix bas</em>}</small></span></a>{c.fam.length > 0 && <p className="uv-f">{c.fam.map((f) => <a key={f.slug} href={`/quand-acheter/${f.slug}/`}>{f.name}</a>)}</p>}</li>)}</ul></div>)}</section>)}</div>
       </nav>
       <div className="menu-c">

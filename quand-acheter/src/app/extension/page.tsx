@@ -39,6 +39,10 @@ export default function Page() {
           <li>Elle ne change aucun lien et aucun code promo des magasins. Ses liens mènent à nos fiches, jamais directement chez un magasin.</li>
           <li>Pas de compte à rebours, pas de « plus que 2 en stock » : seulement un écart de prix, quand il existe.</li></ul>
         <p>Elle est gratuite. Si vous achetez en partant d’une de nos fiches, le magasin peut nous verser une commission, comme partout sur le site. Le prix reste le même pour vous.</p></section>
+      <section><h2>Sur votre téléphone</h2>
+        <p>Chrome et Safari n’acceptent pas d’extension sur téléphone. À la place :</p>
+        <ul><li><b>Android</b> : ouvrez quandacheter.com dans Chrome, menu ⋮ puis « Ajouter à l’écran d’accueil ». Ensuite, sur une fiche produit d’un magasin, touchez « Partager » puis « QuandAcheter » : son historique de prix et les autres magasins s’ouvrent.</li>
+          <li><b>iPhone</b> : dans l’app Raccourcis, créez un raccourci « QuandAcheter » affiché dans la feuille de partage, qui reçoit une URL et ouvre <code>https://quandacheter.com/partager/?url=</code> suivi de l’URL reçue. Depuis Safari, « Partager » puis « QuandAcheter ».</li></ul></section>
       <section><h2>Les magasins reconnus</h2>
         <p>{et(parAdresse)}.</p>
         {parEan.length > 0 && <p>Aussi {et(parEan)}, quand la page donne le code EAN du produit : nous n’y relevons pas les prix, la page donne le sien et nos relevés donnent ceux des autres magasins.</p>}</section>

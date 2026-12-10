@@ -1,6 +1,6 @@
 {
  "jour": "2026-12-09",
- "genere": "2026-12-10T05:50:48.109Z",
+ "genere": "2026-12-10T21:02:31.260Z",
  "periode": [
   "2026-12-03",
   "2026-12-09"
@@ -1474,6 +1474,10 @@
    "auDela": 27.3
   }
  ],
+ "pays": {
+  "top": [],
+  "entreesBE": {}
+ },
  "provenances": [
   {
    "site": "quandacheter.com",

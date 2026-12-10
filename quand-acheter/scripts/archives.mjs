@@ -18,8 +18,10 @@ const exact = new Map(), cleUrl = (u) => { try { const x = new URL(u); return x.
 // Une page qui porte plusieurs produits (variantes Zooplus) ne dit pas lequel est archivé : écartée.
 for (const [u, l] of propres) if (l.length === 1) exact.set(cleUrl(u), l[0]);
 for (const [i, l] of Object.entries((await json(path.join(DATA, "offers.json"), { offers: {} })).offers)) for (const [m, o] of Object.entries(l)) { const k = `${i}|${m}`; if (!o?.u || !(o.p > 0)) continue; P.set(k, { now: o.p }); if (!exact.has(cleUrl(o.u))) exact.set(cleUrl(o.u), k); }
+// Refus d’Internet Archive (429) : on cesse de lire Wayback jusqu’au passage suivant, on ne contourne pas.
+let refus = false;
 async function brut(u, o = {}, n = 4) {
-  for (let i = 0; i < n; i++) { try { const r = await fetch(u, { headers: { "User-Agent": UA, ...(o.range ? { Range: o.range } : {}) }, signal: AbortSignal.timeout(o.t ?? 90000) }); if (r.ok) return Buffer.from(await r.arrayBuffer()); if (r.status === 404 || r.status === 400) return null; } catch {} if (Date.now() > FIN) return null; await sleep(7000 * (i + 1)); }
+  for (let i = 0; i < n; i++) { try { const r = await fetch(u, { headers: { "User-Agent": UA, ...(o.range ? { Range: o.range } : {}) }, signal: AbortSignal.timeout(o.t ?? 90000) }); if (r.ok) return Buffer.from(await r.arrayBuffer()); if (r.status === 404 || r.status === 400) return null; if (r.status === 429 && u.includes("web.archive.org/web/")) { if (!refus) console.log("[wayback] 429 : Internet Archive refuse nos lectures (trafic jugé abusif) ; lectures Wayback arrêtées pour ce passage, sans insister"); refus = true; return null; } } catch {} if (Date.now() > FIN) return null; await sleep(7000 * (i + 1)); }
   return null;
 }
 // Produit de la page : celui dont l'adresse porte le bon numéro, ou le seul produit de la page.
@@ -65,7 +67,7 @@ async function liste(prefixe) {
 }
 async function wayback() {
   for (const [nom, pre] of [["bol-fr", "bol.com/be/fr/p/"], ["bol-nl", "bol.com/be/nl/p/"], ["nl", "coolblue.be/nl/product/"], ["fr", "coolblue.be/fr/produit/"], ["en", "coolblue.be/en/product/"], ["vdb", "vandenborre.be/fr/"], ["gomibo", "gomibo.be/fr/"], ["alternate", "fr.alternate.be/"], ["electrodepot", "electrodepot.be/fr/"], ["bricolage", "mr-bricolage.be/"], ["zooplus", "zooplus.be/shop/"], ["zooplus-nl", "zooplus.nl/shop/"], ["maxizoo", "maxizoo.be/"]]) {
-    if (Date.now() > FIN) return;
+    if (Date.now() > FIN || refus) return;
     const rd = ((etat.rend ||= {})[`wb:${nom}`] ||= [0, 0]); if (rd[0] >= 150 && !rd[1] && new Date().getUTCDate() !== 1) { console.log(`[wayback ${nom}] source stérile (${rd[0]} pages, 0 prix), réessai le 1er du mois`); continue; }
     const { out, fini } = await liste(pre); console.log(`[wayback ${nom}] ${out.length} captures de nos produits`);
     if (!fini) etat.manque = true; const l0 = lus, a0 = ajout, e0 = echecs; await lire(out); rd[0] += lus - l0; rd[1] += ajout - a0;
@@ -80,8 +82,8 @@ async function lire(out) {
   const files = [...par.values()].map((m) => [...m.values()].sort((a, b) => b[1].localeCompare(a[1])));
   for (let k = 0; files.some((l) => k < l.length); k++) for (const l of files) {
     const r = l[k]; if (!r) continue; const [i, t, u] = r;
-    if (Date.now() > FIN) return; if (!neuf(i, t)) continue;
-    const b = await brut(`https://web.archive.org/web/${t}id_/${u}`, { t: 60000 }, 2); await sleep(1500); if (!b) { echecs++; continue; } lus++; fait(i, t);
+    if (Date.now() > FIN || refus) return; if (!neuf(i, t)) continue;
+    const b = await brut(`https://web.archive.org/web/${t}id_/${u}`, { t: 60000 }, 2); await sleep(4000); if (!b) { echecs++; continue; } lus++; fait(i, t);
     if (noter(i, t, prix(b.toString("utf8"), seul(i)))) ajout++; await garder();
   }
 }
@@ -100,7 +102,7 @@ async function ikeaSeul() {
 }
 async function commoncrawl() {
   const c = JSON.parse((await brut("https://index.commoncrawl.org/collinfo.json"))?.toString() ?? "[]").filter((x) => x.id.slice(8, 12) >= SINCE);
-  for (const k of c) for (const pre of ["www.vandenborre.be/fr/*", "www.coolblue.be/nl/product/*", "www.coolblue.be/fr/produit/*", "www.coolblue.be/en/product/*", "www.gomibo.be/fr/*", "fr.alternate.be/*", "www.electrodepot.be/fr/*", "www.ikea.com/be/fr/p/*", "www.ikea.com/be/nl/p/*", "www.mr-bricolage.be/*", "www.zooplus.be/shop/*", "www.zooplus.nl/shop/*", "www.maxizoo.be/*"]) {
+  for (const k of c) for (const pre of ["www.vandenborre.be/fr/*", "www.coolblue.be/nl/product/*", "www.coolblue.be/fr/produit/*", "www.coolblue.be/en/product/*", "www.bol.com/be/fr/p/*", "www.bol.com/be/nl/p/*", "www.gomibo.be/fr/*", "fr.alternate.be/*", "www.electrodepot.be/fr/*", "www.ikea.com/be/fr/p/*", "www.ikea.com/be/nl/p/*", "www.mr-bricolage.be/*", "www.zooplus.be/shop/*", "www.zooplus.nl/shop/*", "www.maxizoo.be/*"]) {
     const cl = `${k.id}|${pre}`; if ((typeof etat.liste[cl] === "string" ? etat.liste[cl] >= RECENT : false) || Date.now() > FIN) continue;
     // Source stérile (150 pages lues sans un seul prix : pages archivées sans prix lisible) : réessayée seulement le 1er du mois.
     const rd = ((etat.rend ||= {})[pre] ||= [0, 0]); if (rd[0] >= 150 && !rd[1] && new Date().getUTCDate() !== 1) continue;
@@ -116,6 +118,6 @@ async function commoncrawl() {
   }
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === new URL(import.meta.url).pathname) {
-  if (ONLY === "ikea") await ikeaSeul(); else { if (ONLY !== "cc") { await wayback(); await ikeaSeul(); } if (ONLY !== "wayback") await commoncrawl(); } if (Date.now() < FIN && !ONLY && (!etat.manque || (etat.tours = (etat.tours ?? 0) + 1) >= 8)) etat.fini = new Date().toISOString().slice(0, 10); await garder(true);
+  if (ONLY === "ikea") await ikeaSeul(); else { if (ONLY !== "cc") { await wayback(); if (!refus) await ikeaSeul(); } if (ONLY !== "wayback") await commoncrawl(); } if (Date.now() < FIN && !ONLY && (!etat.manque || (etat.tours = (etat.tours ?? 0) + 1) >= 8)) etat.fini = new Date().toISOString().slice(0, 10); await garder(true);
   const v = Object.values(pts); console.log(`FIN ${lus} pages lues, ${echecs} échecs de lecture, ${ajout} prix ajoutés ; total ${v.reduce((a, l) => a + l.length, 0)} prix sur ${v.filter((l) => l.length).length} produits`);
 }

@@ -3,6 +3,7 @@
 // ACC : pièces et accessoires, commun à tous les rayons d'appareils. Les titres bol sont longs et citent souvent « accessoires inclus » :
 // on ne regarde que le début du titre (avant le premier tiret), là où un accessoire dit ce qu'il est.
 const ACC = String.raw`^(set |lot |kit |pack )?(d'|de \d+ )?(accessoires?|pièces?)\b|pièces? de rechange|^[^–|-]*\bde rechange\b|^[^–|-]*\b(compatibles?|adaptée?s?) (avec|pour|à|aux) (les )?(modèles?|appareils?|aspirateurs?|machines?|robots?|cafetières?|airfryers?|friteuses?|ninja|dyson|roborock|dreame|kärcher|miele|thermomix|kitchenaid|nespresso|dolce gusto|sodastream|brita)`;
+import { PATISSIER } from "../categories.mjs";
 const ex = (s) => new RegExp(s ? `${ACC}|${s}` : ACC, "i");
 const DEHORS = "d'extérieur|foyer extérieur|chauffage extérieur|terrasse|outdoor|plein air|jardin|camping|lounge|parasol|portable|^pelle";
 
@@ -13,7 +14,10 @@ export default {
   // bol : « Friteuses à air chaud » (bol.com/be/fr/l/friteuses-a-air-chaud/18336/).
   "friteuses-air": { cats: ["18336"], max: 100, exclut: ex("papier|moules?\\b|liners?|grille pour|panier de rechange|tapis de protection") },
   // bol : « Robots de cuisine » (bol.com/be/fr/l/robots-de-cuisine/10815/). Hachoirs et râpes vont aux mixeurs.
-  "robots-cuisine": { cats: ["10815"], max: 80, exclut: ex("\\bhachoir\\b|\\brâpe\\b|coupe-légumes|^(bol|fouet|crochet|batteur|housse|couvercle|lame|joint)\\b") },
+  // bol : « Robots culinaires pour mélanger » (bol.com/be/fr/l/robots-culinaires-pour-melanger/64561/) : robots pâtissiers sur socle.
+  "robots-patissiers": { cats: ["64561"], max: 100, exclut: ex("\\bhachoir\\b|laminoir|\\brâpe\\b|trancheuse|machine à pâtes|couvre-bol|\\b5ksm[a-z]|\\bmuz|\\bka[hx]\\d|\\bpour (les )?robots? p[âa]tissiers?\\b|^(set de \\d+ )?(bols?|fouet|crochet|batteur plat|housse|couvercle|lame|joint|kit|set d'accessoires)\\b|^[^–|-]*\\bpour (robots? )?(kitchenaid|kenwood|bosch|smeg)\\b") },
+  // « Robots de cuisine » (10815) sans les robots pâtissiers, qui ont leur rayon (PATISSIER, config/categories.mjs).
+  "robots-cuisine": { cats: ["10815"], max: 80, exclut: new RegExp(`${PATISSIER.source}|${ex("\\bhachoir\\b|\\brâpe\\b|coupe-légumes|^(bol|fouet|crochet|batteur|housse|couvercle|lame|joint)\\b").source}`, "i") },
   // bol : « Blenders » (bol.com/be/fr/l/blenders/10813/), blenders, smoothie makers et blenders chauffants.
   blenders: { cats: ["10813"], max: 40, exclut: ex("^(gobelets?|bol|lames?|couvercle|joint|bouteille)\\b") },
   // bol : « Robots aspirateurs » (bol.com/be/fr/l/robots-aspirateurs/18253/).

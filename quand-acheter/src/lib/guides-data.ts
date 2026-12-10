@@ -2180,5 +2180,72 @@ export const MORE: Guide[] = [
     "url": "https://www.nintendolife.com/news/2026/08/nintendo-details-switch-2-price-increase-for-the-uk"
    }
   ]
+ },
+ {
+  "slug": "choisir-robot-patissier",
+  "short": "Choisir un robot pâtissier",
+  "title": "Quel robot pâtissier choisir ?",
+  "topic": "Maison et cuisine",
+  "cat": "robots-patissiers",
+  "updated": "2026-12-10",
+  "description": "Taille du bol, marque et moment d’achat : comparez Kenwood, KitchenAid, Bosch et Smeg au prix du jour.",
+  "answer": "Choisissez d’abord la taille du bol selon ce que vous préparez, puis comparez les gammes au prix du jour : l’écart de prix entre deux marques change souvent plus que leurs différences. Les meilleurs prix arrivent au Black Friday et en décembre.",
+  "familles": [
+   "kenwood-chef",
+   "kenwood-cooking-chef",
+   "kenwood-kmix",
+   "kitchenaid-artisan",
+   "kitchenaid-classic",
+   "bosch-mum",
+   "smeg-robot",
+   "moulinex-bake-partner"
+  ],
+  "sections": [
+   {
+    "h": "Quelle taille de bol ?",
+    "p": [
+     "Les bols vont d’environ 4 litres à près de 7 litres. Le Bosch MUM 5 a un bol de 3,9 litres, le KitchenAid Artisan de 4,7 litres, le Smeg SMF03 de 4,8 litres et le Kenwood Chef XL de 6,7 litres.",
+     "Pour des gâteaux et des crèmes, un bol de 4 à 5 litres suffit. Pour du pain, de grosses fournées ou une famille nombreuse, un grand bol évite de pétrir en deux fois."
+    ]
+   },
+   {
+    "h": "Kenwood, KitchenAid, Bosch ou Smeg ?",
+    "p": [
+     "Les quatre marques pétrissent, fouettent et mélangent. Elles se distinguent surtout par la taille du bol, les accessoires fournis et le style.",
+     "Kenwood propose de grands bols et le Cooking Chef, qui chauffe le bol. KitchenAid et Smeg misent sur le design et les couleurs. Bosch est souvent le moins cher à taille de bol proche."
+    ]
+   },
+   {
+    "h": "Quand acheter ?",
+    "p": [
+     "Les robots pâtissiers baissent surtout au Black Friday et en décembre, souvent avec un accessoire offert. Le reste de l’année, comparez le prix du jour au plus bas relevé sur la page de la gamme.",
+     "Pour un même robot, le prix change d’une couleur à l’autre : regardez toutes les versions avant d’acheter."
+    ]
+   },
+   {
+    "h": "Les packs avec accessoires",
+    "p": [
+     "Un pack avec hachoir, blender ou machine à pâtes n’est intéressant que si vous comptez vous en servir. Retirez le prix de l’accessoire acheté seul pour connaître le vrai prix du robot."
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "name": "Bosch : MUM58720, bol de 3,9 L",
+    "url": "https://www.bosch-home.be/fr/product/robots-de-cuisine/robots-de-cuisine-mum/robots-de-cuisine-mum-5/MUM58720"
+   },
+   {
+    "name": "KitchenAid : Artisan 5KSM175, bol de 4,7 L",
+    "url": "https://www.kitchenaid.be/fr_BE/robots-patissiers/medium/859701501230/robot-patissier-a-tete-inclinable-47-l-artisan-avec-accessoires-5ksm175-pomme-damour"
+   },
+   {
+    "name": "Smeg : SMF03, bol de 4,8 L",
+    "url": "https://www.smeg.com/fr/produits/SMF03DGEU"
+   },
+   {
+    "name": "Kenwood : Chef XL KVL4100S, bol de 6,7 L",
+    "url": "https://www.kenwoodworld.com/en-my/p/chef-chef-xl-kvl4100s/KVL4100S.html?pid=0W20011228"
+   }
+  ]
  }
 ];

@@ -3,11 +3,14 @@ import BonASavoir from "@/components/BonASavoir";
 import Facts from "@/components/Facts";
 import { kind, slugify } from "@/lib/collections";
 import { duels } from "@/lib/versus";
+import { fromFamily } from "@/lib/models";
+import { FAMILIES } from "../../../../config/families.mjs";
+import type { Family } from "@/lib/families";
 import { page as share } from "@/lib/share";
 import { notFound } from "next/navigation";
 import { GUIDES } from "@/lib/guides";
 import ProductCard from "@/components/ProductCard";
-import { navCategories, byCategory, category, inStock, withVerdict, rond, meta } from "@/lib/data";
+import { navCategories, byCategory, category, inStock, withVerdict, rond, meta, eur } from "@/lib/data";
 import { crumbs, ldJson } from "@/lib/market";
 import { LANGUE } from "@/lib/langue";
 import { SITE_NAME, SITE_URL } from "../../../../config/site.mjs";
@@ -34,12 +37,15 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const seen = new Set<string>(), picks = here.filter((p) => { const k = p.name.split(" ").slice(0, 3).join(" "); return !seen.has(k) && !!seen.add(k); }).slice(0, 4);
   // Les suivants du même thème d'abord : chaque guide reçoit ainsi des liens.
   const at = GUIDES.indexOf(g), turn = [...GUIDES.slice(at + 1), ...GUIDES.slice(0, at)], peer = turn.filter((x) => x.topic === g.topic), kin = turn.filter((x) => g.cat && x.cat === g.cat);
+  // Les gammes du guide au prix du jour (robots pâtissiers…) : seules les gammes publiées (3 produits au moins) apparaissent.
+  const gammes = (g.familles ?? []).flatMap((s) => { const f = (FAMILIES as unknown as Family[]).find((x) => x.slug === s), m = f && fromFamily(f); return f && m ? [{ f, m }] : []; });
   const near = [...new Set([...kin.slice(0, 2), ...peer, ...kin, ...turn])].slice(0, 4);
   return (<article className="guide"><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson([crumbs(["Guides", "/guides/"], [g.title]), ld]) }} />
     <nav className="pp-crumb" aria-label="Fil d’Ariane"><a href="/">Accueil</a><span aria-hidden="true">/</span><a href="/guides/">Guides</a></nav><h1>{g.title}</h1><p className="muted">Mis à jour le <time dateTime={g.updated}>{new Date(g.updated).toLocaleDateString("fr-BE", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}</time>{prixDu && <>, prix vérifiés le <time dateTime={prixDu}>{new Date(prixDu).toLocaleDateString("fr-BE", { day: "numeric", month: "long", timeZone: "UTC" })}</time></>}</p><p className="lead">{g.answer}</p>
     <div className="g-sum"><h2>L’essentiel</h2><ul>{sum.map(([b, t]) => <li key={t}>{b && <><b>{b}</b>{DP}</>}{t}</li>)}</ul>{g.sections.length > 1 && <nav aria-label="Sommaire"><span>Dans ce guide</span>{g.sections.map((s) => <a key={s.h} href={`#${slugify(s.h)}`}>{s.h}</a>)}</nav>}</div>
     {g.sections.map((s, i) => <Fragment key={s.h}><section id={slugify(s.h)}><h2>{s.h}</h2>{s.p.map((t) => <p key={t}>{t}</p>)}</section>
       {i === Math.min(1, g.sections.length - 1) && <div className="bas-g"><BonASavoir page="guide" guide={g.slug} rayon={g.cat ?? undefined} /></div>}</Fragment>)}
+    {gammes.length > 1 && <><h2>Les gammes au prix du jour</h2><div className="qa-wrap" tabIndex={0} role="group" aria-label="Les gammes au prix du jour"><table className="qa-table"><thead><tr><th scope="col">Gamme</th><th scope="col">Dès aujourd’hui</th><th scope="col">Plus bas relevé</th></tr></thead><tbody>{gammes.map(({ f, m }) => <tr key={f.slug}><th scope="row"><a href={`/quand-acheter/${f.slug}/`}>{f.name}</a></th><td>{m.on ? <a href={`/produit/${m.list[0].slug}/`}>{eur(m.min)}</a> : "Indisponible"}</td><td>{eur(m.low)}</td></tr>)}</tbody></table></div></>}
     {g.sources.length > 0 && <section className="sources"><h2>Sources</h2><ul role="list">{g.sources.map((s) => <li key={s.url}><a href={s.url} rel="noopener">{s.name}</a></li>)}</ul></section>}
         {c && picks.length > 1 && <div className="g-buy"><h2>{c.name} : les prix du moment</h2><Facts items={[{ l: "En stock", v: here.length }, { l: "Prix", v: <>{rond(prices[0])} à {rond(prices.at(-1)!)}</> }, { l: "La moitié à moins de", v: rond(prices[Math.floor(prices.length / 2)]) }]} /><div className="products">{picks.map((p) => <ProductCard key={p.id} p={p} />)}</div><p className="all"><a className="btn" href={`/meilleur-moment-pour-acheter/${c.slug}/`}>Tous les produits : {c.name.toLowerCase()}</a></p></div>}
     {c && <><h2>Par budget et par modèle</h2><div className="chips">{kind("budget").filter((x) => x.cat === c.slug).map((x) => <a key={x.slug} href={x.path}>{x.h1}</a>)}{duels().filter((d) => d.a.cat === c.slug).slice(0, 6).map((d) => <a key={d.slug} href={`/comparer/${d.slug}/`}>{d.a.full} ou {d.b.full}</a>)}<a href={`/meilleur-moment-pour-acheter/${c.slug}/`}>Quand acheter {c.one}</a></div></>}

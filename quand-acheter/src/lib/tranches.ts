@@ -11,7 +11,7 @@ const BORNES: Record<string, number[]> = {
   "montres-connectees": [150, 300, 500, 800], ecrans: [100, 200, 400, 800], "aspirateurs-robots": [200, 400, 700, 1200], "aspirateurs-balais": [150, 300, 500, 800],
   "aspirateurs-traineaux": [100, 200, 300, 500], "friteuses-air": [50, 100, 150, 250], enceintes: [50, 100, 200, 400, 700], "barres-de-son": [100, 200, 400, 800],
   "appareils-photo": [200, 500, 1000, 2000], consoles: [200, 400, 600], "lave-linge": [300, 500, 800, 1200], "seche-linge": [400, 700, 1000, 1500],
-  "lave-vaisselle": [400, 600, 900, 1300], refrigerateurs: [400, 800, 1300, 2000], "robots-cuisine": [100, 300, 600, 1000], blenders: [50, 100, 200, 400],
+  "lave-vaisselle": [400, 600, 900, 1300], refrigerateurs: [400, 800, 1300, 2000], "robots-cuisine": [100, 300, 600, 1000], "robots-patissiers": [200, 400, 600, 900], blenders: [50, 100, 200, 400],
   imprimantes: [50, 100, 200, 400], projecteurs: [150, 300, 600, 1200], "casques-gaming": [40, 80, 150, 300], liseuses: [100, 150, 250, 400],
   "perceuses-visseuses": [50, 100, 200, 350], "tondeuses-gazon": [150, 300, 600, 1200], "nettoyeurs-haute-pression": [100, 200, 400], trottinettes: [250, 400, 700],
   "seche-cheveux": [30, 60, 150, 400], rasoirs: [40, 80, 150, 300], "brosses-a-dents": [40, 80, 150, 300], matelas: [100, 250, 500, 800], canapes: [300, 600, 1000, 2000],

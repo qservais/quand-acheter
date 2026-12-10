@@ -31,7 +31,7 @@ export const ENVIES = [
   { slug: "idees-cadeaux-collectionneurs", short: "Pour les collectionneurs", h1: "Idées cadeaux pour les collectionneurs de cartes", cats: ["cartes-pokemon", "cartes-lorcana", "cartes-magic", "cartes-yu-gi-oh", "cartes-dragon-ball", "cartes-one-piece", "cartes-star-wars"], ton: 4 },
   { slug: "idees-cadeaux-famille", short: "Pour jouer en famille", h1: "Idées cadeaux pour jouer en famille", cats: ["jeux-de-societe", "puzzles"], ton: 2 },
   { slug: "idees-cadeaux-melomanes", short: "Pour les mélomanes", h1: "Idées cadeaux pour les mélomanes", cats: ["ecouteurs-casques", "enceintes"], ton: 7 },
-  { slug: "idees-cadeaux-maison", short: "Pour la maison", h1: "Idées cadeaux pour la maison et la cuisine", cats: ["machines-a-cafe", "friteuses-air", "robots-cuisine"], ton: 6 },
+  { slug: "idees-cadeaux-maison", short: "Pour la maison", h1: "Idées cadeaux pour la maison et la cuisine", cats: ["machines-a-cafe", "friteuses-air", "robots-patissiers", "robots-cuisine"], ton: 6 },
   { slug: "idees-cadeaux-montres", short: "Au poignet", h1: "Idées cadeaux : montres et montres connectées", cats: ["montres-connectees", "montres"], ton: 3 },
   { slug: "idees-cadeaux-photographes", short: "Pour les photographes", h1: "Idées cadeaux pour les photographes", cats: ["appareils-photo", "appareils-instantanes", "drones"], ton: 0 },
   { slug: "idees-cadeaux-lecteurs", short: "Pour les lecteurs", h1: "Idées cadeaux pour les lecteurs", cats: ["liseuses", "tablettes"], ton: 2 },

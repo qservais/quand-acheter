@@ -1,6 +1,9 @@
 // Classement par mots-clés dans le nom/URL du produit (les marchands n'exposent pas toujours la catégorie).
 export const EXCLUDE = /(coque|cartouche|toner|brossette|ecran-de-projection|papier-photo|housse|etui|étui|support|socle|cable|câble|chargeur|adaptateur|protection|film|verre-trempe|sacoche|telecommande|télécommande|fixation|station-de-charge|manette-de-charge|skin|reconditionn|protege|protège|dragonne|joy-con|jeu-|-jeu|game-|carte-|abonnement|sac-|bracelet|embout|filtre|brosse|sacs|pied|meuble|barre-de-son|manette|shield|apple-tv|fire-tv|chromecast|google-tv-streamer|boitier|kit-|bras-|clamp|pastille|moule|pack-voiture|batterie|-case|-cover|detartrant|city-navigator|drivesmart|dezl|volant|sleeve|clavier|stylet|pencil|oreillette|thrustmaster|-ssd-|collector|bravia-theatre|marmitek|stadler|tv-speaker|triactive|performer|projector|projecteur|videoproj|tcl-[a-z]\d+-(24|27|32|34)[a-z]|tamron|objectif|macro-|p-a-g|cool-control|mousseur|sonos-port|house-of-marley|geforce|radeon|-gaming-wifi|-dock|rog-strix-gs-|aspire-(tc|xc|c\d)|tout-en-un|all-in-one|-lot-de-|kit$)/i;
 
+// Robot pâtissier (robot sur socle avec bol : Kenwood Chef, KitchenAid Artisan, Bosch MUM, Smeg SMF…), reconnu à son nom.
+// Sert au rayon robots-patissiers et à écarter ces robots du rayon robots-cuisine (qui garde robots chauffants à cuve et multifonctions).
+export const PATISSIER = /robot p[âa]tissier|\bp[ée]trin|plan[ée]taire|\bbol (m[ée]langeur|à m[ée]langer|inox)|\bkenwood\b.*\b(k[vwc][lc]\s?\d|kmx\s?\d|kzm\s?\d|chef|0w2001)|\bkitchenaid\b.*\b(5ksm|5k45|artisan|classic)|\bbosch\b.*\bmums?\s?\d|\bsmeg smf|\bmoulinex\b.*\b(qa\d{3}|bake)|\btefal\b.*\bqb\d{3}|\bdomo do9(241|293)|\bemerio km-|\bthomson thkm|\btristar mx-|\bkitchenbrothers?\b(?!.*cook-it)|spiraalmixer|spiral mixer/i;
 export const CATEGORIES = [
   { slug: "consoles", one: "une console", name: "Consoles", match: /(playstation-5|ps5|xbox-series|nintendo-switch|switch-2|switch-oled|steam-deck|rog-ally|xbox-ally|legion-go)/i,
     minPrice: 150, bestMonths: [11, 12], why: "Les packs console + jeu sont les plus avantageux autour du Black Friday et avant Noël." },
@@ -62,6 +65,8 @@ export const CATEGORIES = [
     minPrice: 100, bestMonths: [1, 7, 11], why: "Soldes de janvier et de juillet et Black Friday sont les trois grands moments de remise sur l’électroménager." },
   { slug: "robots-cuisine", one: "un robot de cuisine", name: "Robots de cuisine", match: /(?!)/, liste: true,
     minPrice: 70, bestMonths: [11, 12], why: "Black Friday et fin d’année concentrent les remises sur le petit électroménager." },
+  { slug: "robots-patissiers", one: "un robot pâtissier", name: "Robots pâtissiers", match: /(?!)/, liste: true,
+    minPrice: 100, bestMonths: [11, 12], why: "Black Friday et fin d’année concentrent les remises sur les robots pâtissiers, souvent avec des accessoires offerts." },
   { slug: "blenders", one: "un blender", name: "Blenders", match: /(?!)/, liste: true,
     minPrice: 40, bestMonths: [11, 12], why: "Black Friday et fin d’année concentrent les remises sur le petit électroménager." },
   { slug: "aspirateurs-traineaux", one: "un aspirateur traîneau", name: "Aspirateurs traîneaux", match: /(?!)/, liste: true,

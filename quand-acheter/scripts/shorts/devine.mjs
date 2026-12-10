@@ -144,7 +144,7 @@ finale("fin", T4, TOTAL);
 
   const court = `quandacheter.com/${p.sujet}`, qui = sujet?.nom ?? p.nom;
   return {
-    titre: `Devine le prix le plus bas ${le(p.one).replace(/^le /, "du ").replace(/^les /, "des ").replace(/^(la |l’)/, "de $1")} #Shorts`,
+    titre: `Devine le prix le plus bas ${le(p.one).replace(/^le /, "du ").replace(/^les /, "des ").replace(/^(la |l’)/, "de $1")}`,
     legende: [`Le plus bas de l’année pour ${ce(p.one)} ? (${p.nom})`, "", rep.map((v, k) => `${L[k]} : ${eur(v, false)}`).join("  ·  "), "", "Ta réponse : A, B ou C ?", "",
       `Prix du jour, historique et alerte gratuite : ${court}`, "", "#devineleprix #quandacheter #bonplan #belgique #prix #shopping"].join("\n"),
     choix: [{ slug: `devine:${p.slug}`, url: `${d.site ?? "https://quandacheter.com"}/produit/${p.slug}/` }],

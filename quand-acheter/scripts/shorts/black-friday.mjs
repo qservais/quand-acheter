@@ -112,7 +112,7 @@ finale("fin", T3, TOTAL);
   const k = Object.keys(deja ?? {}).filter((x) => x.startsWith(`bf:${b.an}-`)).length + 1;
   const phrase = `${part[0]}${part.slice(1).toLowerCase()} ${un ? "n’était pas moins cher" : "n’étaient pas moins chers"} au Black Friday ${b.an}.`;
   return {
-    titre: `Black Friday ${b.an} : ${phrase.replace(/ au Black Friday \d+\.$/, "")} #Shorts`,
+    titre: `Black Friday ${b.an} : ${phrase.replace(/ au Black Friday \d+\.$/, "")}`,
     legende: [phrase, "", `Sur ${b.n} produits dont nous relevons le prix en Belgique : ${b.moins} moins chers que leur plus bas des 3 mois précédents, ${b.pareil} au même prix, ${b.plus} plus chers.`,
       ...(a ? [`Depuis, ${a.plus} produits sur ${a.n} sont passés encore moins cher.`] : []), "", "Vérifie le tien : quandacheter.com/black-friday", "", "#blackfriday #quandacheter #bonplan #belgique #prix #shopping"].join("\n"),
     choix: [{ slug: `bf:${b.an}-${k}`, url: `${d.site ?? "https://quandacheter.com"}/black-friday/` }],

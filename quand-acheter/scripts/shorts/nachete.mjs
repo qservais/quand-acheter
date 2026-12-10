@@ -138,7 +138,7 @@ finale("fin", T3, TOTAL);
   const court = `quandacheter.com/${s.slug}`, mois = s.meilleurs.map((m) => MOIS[m - 1]).join(", ").replace(/, ([^,]+)$/, " et $1");
   const phrase = v.bon ? `C’est maintenant qu’il faut acheter ${ton(s.one)}.` : `N’achète pas ${ton(s.one)} en ${MOIS[m0 - 1]}.`;
   return {
-    titre: `Quand acheter ${s.one} ? Le bon mois en Belgique #Shorts`,
+    titre: `Quand acheter ${s.one} ? Le bon mois en Belgique`,
     legende: [phrase, "", `Les mois favorables pour ${s.one} : ${mois}.`, `Aujourd’hui : ${s.modele} à ${eur(s.prix)}${s.plusBas ? ` (plus bas des 12 derniers mois : ${eur(s.plusBas)})` : ""}.`, "",
       `Historique des prix et alerte gratuite : ${court}`, "", "#quandacheter #bonplan #belgique #prix #astuce #shopping"].join("\n"),
     choix: [{ slug: `qa:${s.slug}`, url: s.url }],

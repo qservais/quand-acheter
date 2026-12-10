@@ -2,6 +2,7 @@
 // Les pages statiques (out/) sont servies directement par Cloudflare ; ce script ne reçoit que les adresses
 // sans fichier : les fonctions de functions/ (mêmes fichiers que sous Pages) et, sinon, la page 404.
 import * as alerte from "../functions/api/alerte.js";
+import * as assistantIa from "../functions/api/assistant-ia.js";
 import * as clic from "../functions/api/clic.js";
 import * as bol from "../functions/api/bol.js";
 import * as demande from "../functions/api/demande.js";
@@ -20,7 +21,7 @@ import * as daisycon from "../functions/pilote/daisycon.js";
 import * as message from "../functions/pilote/message.js";
 import retires from "./retires.json";
 
-const ROUTES = { "/api/alerte": alerte, "/api/clic": clic, "/api/bol": bol, "/api/demande": demande, "/api/newsletter": newsletter, "/api/rappel": rappel, "/api/usage": usage, "/api/push": push, "/api/push/lot": pushLot, "/pilote": pilote, "/pilote/stats": stats, "/pilote/decision": decision, "/pilote/bol": ventesBol, "/pilote/usage": usagePilote, "/pilote/daisycon": daisycon, "/pilote/message": message };
+const ROUTES = { "/api/alerte": alerte, "/api/assistant-ia": assistantIa, "/api/clic": clic, "/api/bol": bol, "/api/demande": demande, "/api/newsletter": newsletter, "/api/rappel": rappel, "/api/usage": usage, "/api/push": push, "/api/push/lot": pushLot, "/pilote": pilote, "/pilote/stats": stats, "/pilote/decision": decision, "/pilote/bol": ventesBol, "/pilote/usage": usagePilote, "/pilote/daisycon": daisycon, "/pilote/message": message };
 // Comme Pages Functions : onRequestGet, onRequestPost… sinon onRequest ; HEAD se sert du GET.
 // Fiches retirées (worker/retires.json : les jeux PC Steam, qui ne rémunèrent pas les liens) et leur ancien rayon : redirection permanente
 // vers le rayon jeux vidéo, dans la langue et la variante du site. Seules les adresses sans fichier arrivent ici.

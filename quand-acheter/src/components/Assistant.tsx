@@ -7,7 +7,8 @@ import "./assistant.css";
 // Assistant d'achat : le visiteur écrit ce qu'il cherche, on devine le rayon, on dit si c'est le moment et on propose trois modèles.
 // Sans IA : tout est calculé dans le navigateur à partir de nos fichiers publiés (prix relevés, verdicts, meilleurs mois). Aucun prix inventé.
 type Idx = { s: string; n: string; nom: string[]; mots: string[]; marques: string[] }[];
-type Rep = { r: RayonA; autres: { s: string; n: string }[]; q: string };
+type IA = { compris: string; choix: { s: string; titre: string; pourquoi: string }[] };
+type Rep = { r: RayonA; autres: { s: string; n: string }[]; q: string; ia?: IA | null };
 type Msg = { moi: string } | { rep: Rep } | { rien: string; idees: { s: string; n: string }[] };
 const eur = (x: number) => x.toLocaleString("fr-BE", { style: "currency", currency: "EUR", minimumFractionDigits: x % 1 ? 2 : 0 });
 const sans = (t: string) => t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
@@ -42,14 +43,30 @@ function Carte({ titre, it, k, pourquoi }: { titre: string; it: ItemA; k: number
 }
 
 function Reponse({ rep, choisir }: { rep: Rep; choisir: (s: string) => void }) {
-  const { r, q } = rep, e = lireEnvieT(q, r.faces, r.marques), x = choisirT(r.items, e, r.faces), vu = comprisT(e, r.faces, x.lus);
+  const { r, q, ia } = rep, e = lireEnvieT(q, r.faces, r.marques), x0 = choisirT(r.items, e, r.faces), vu = comprisT(e, r.faces, x0.lus);
+  // Choix de Claude quand il a répondu (modèles pris dans nos candidats, prix de nos relevés) ; sinon le calcul sans IA.
+  const parS = new Map(r.items.map((i) => [i.s, i])), viaIa = ia?.choix.flatMap((c) => { const it = parS.get(c.s); return it ? [{ titre: c.titre, it, pourquoi: c.pourquoi }] : []; }) ?? [];
+  const x = viaIa.length ? { ...x0, choix: viaIa } : x0;
   return (<div className="as-b">
     <p>Vous cherchez dans le rayon <a href={`/meilleur-moment-pour-acheter/${r.s}/`}><b>{r.n}</b></a>.{rep.autres.length > 0 && <> Ou plutôt : {rep.autres.map((a) => <button key={a.s} type="button" className="as-l" onClick={() => choisir(a.s)}>{a.n}</button>)} ?</>}</p>
     <p className={r.mois?.bon ? "as-ok" : "as-att"}><b>{r.mois ? r.mois.texte : "Pas de saison marquée pour ce rayon"}.</b> {r.why}</p>
     <p>Aujourd’hui, {r.bas} des {r.total} modèles en stock chez nos partenaires sont à leur prix le plus bas relevé.</p>
-    {vu.length > 0 && <p className="bs-vu">Compris : {vu.map((v) => <em key={v}>{v}</em>)}{x.assoupli.length > 0 && <span> Rien ne coche tout : on a laissé de côté {x.assoupli.join(", ")}.</span>}</p>}
+    {ia?.compris && viaIa.length > 0 ? <p className="bs-vu">Compris : <em>{ia.compris}</em></p> : vu.length > 0 && <p className="bs-vu">Compris : {vu.map((v) => <em key={v}>{v}</em>)}{x.assoupli.length > 0 && <span> Rien ne coche tout : on a laissé de côté {x.assoupli.join(", ")}.</span>}</p>}
     {x.choix.length ? <ol className="as-r">{x.choix.map((c, j) => <Carte key={c.it.s} titre={c.titre} it={c.it as ItemA} k={j} pourquoi={c.pourquoi} />)}</ol> : <p>Aucun modèle en stock chez nos partenaires pour l’instant.</p>}
   </div>);
+}
+
+// Claude Haiku (functions/api/assistant-ia.js) : choisit parmi nos candidats et dit pourquoi. 9 s au plus ; sinon, calcul sans IA.
+let iaFermee = false;
+async function demanderIa(r: RayonA, q: string): Promise<IA | null> {
+  if (iaFermee) return null;
+  const cands = choisirT(r.items, lireEnvieT(q, r.faces, r.marques), r.faces).cands.map(({ s, n, p, m, bas, d }) => ({ s, n, p, m, bas, d }));
+  if (cands.length < 2) return null;
+  try {
+    const res = await fetch("/api/assistant-ia", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ q, rayon: r.n, candidats: cands }), signal: AbortSignal.timeout(9000) });
+    if (res.status === 503) iaFermee = true;
+    return res.ok ? await res.json() as IA : null;
+  } catch { return null; }
 }
 
 export default function Assistant() {
@@ -58,7 +75,8 @@ export default function Assistant() {
   const montrer = async (s: string, q: string, autres: { s: string; n: string }[]) => {
     const r = await charger(s);
     if (!r) return setMsgs((m) => [...m, { rien: "Ce rayon n’a pas assez de modèles en stock chez nos partenaires.", idees: autres }]);
-    setCur({ s, q }); setMsgs((m) => [...m, { rep: { r, autres, q } }]);
+    const ia = q ? await demanderIa(r, q) : null;
+    setCur({ s, q }); setMsgs((m) => [...m, { rep: { r, autres, q, ia } }]);
   };
   const envoyer = async (q: string) => {
     q = q.trim(); if (!q || occupe) return;

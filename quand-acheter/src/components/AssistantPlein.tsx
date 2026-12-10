@@ -13,7 +13,7 @@ export default function AssistantPlein() {
     setVu(true); x?.showModal();
   };
   return (<>
-    <button type="button" className="as-o" onClick={ouvrir} aria-haspopup="dialog">✦ Assistant d’achat</button>
+    <button type="button" className="as-o" onClick={ouvrir} aria-haspopup="dialog" aria-label="Assistant d’achat"><span aria-hidden="true">✦</span><span className="as-lb"> Assistant d’achat</span></button>
     <dialog ref={d} className="as-d" aria-label="Assistant d’achat" onClick={(e) => { if (e.target === d.current) d.current.close(); }}>
       <div className="as-h"><b>✦ Assistant d’achat</b><button type="button" className="as-x" onClick={() => d.current?.close()} aria-label="Fermer l’assistant">✕</button></div>
       <div className="as-in">{vu && <Assistant />}</div>

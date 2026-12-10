@@ -50,3 +50,4 @@
 @keyframes as-rond{from{clip-path:circle(24px at var(--ox,calc(100% - 60px)) var(--oy,calc(100% - 60px)))}to{clip-path:circle(150% at var(--ox,calc(100% - 60px)) var(--oy,calc(100% - 60px)))}}
 .as-d::backdrop{animation:as-fond .4s both}@keyframes as-fond{from{opacity:0}}
 @media (prefers-reduced-motion:reduce){.as-d[open],.as-d[open] .as-h,.as-d[open] .as-in,.as-d::backdrop{animation:none}}
+@media (max-width:760px){.as-o{width:52px;height:52px;min-height:0;padding:0;display:grid;place-items:center;font-size:20px;right:14px;bottom:calc(92px + env(safe-area-inset-bottom))}.as-lb{display:none}body:has(.buybar) .as-o{display:none}}

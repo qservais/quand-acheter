@@ -106,9 +106,9 @@ export default function Assistant() {
     </div>
     <div className="bs-ex">{cur && <button type="button" className="as-new" onClick={() => { setMsgs([]); setCur(null); }}>↺ Nouvelle recherche</button>}{(cur ? SUITES : EXEMPLES).map((x) => <button key={x} type="button" onClick={() => envoyer(x)}>{x}</button>)}</div>
     <form className="bs-f" onSubmit={(ev) => { ev.preventDefault(); envoyer(t); }}>
-      <input type="text" aria-label="Votre question" value={t} onChange={(ev) => setT(ev.target.value)} placeholder={cur ? "Précisez : budget, marque, taille…" : "Ex. : une télé de 55 pouces, moins de 800 €"} autoComplete="off" enterKeyHint="send" maxLength={200} />
+      <input type="text" aria-label="Votre question" value={t} onChange={(ev) => setT(ev.target.value)} placeholder={cur ? "Précisez : budget, marque, taille…" : "Ex. : télé 55 pouces, moins de 800 €"} autoComplete="off" enterKeyHint="send" maxLength={200} />
       <button type="submit" className="btn" disabled={occupe}>Envoyer</button>
     </form>
-    <p className="as-n">Réponses calculées sur nos relevés de prix, sans intelligence artificielle. Les liens « Voir chez » sont des liens partenaires : nous pouvons toucher une commission, sans surcoût pour vous.</p>
+    <p className="as-n">Les prix viennent de nos relevés ; le choix des modèles est expliqué par une intelligence artificielle. Les liens « Voir chez » sont des liens partenaires : nous pouvons toucher une commission, sans surcoût pour vous.</p>
   </section>);
 }

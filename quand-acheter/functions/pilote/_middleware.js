@@ -25,6 +25,14 @@ export async function onRequest({ request, env, next }) {
   await db.prepare("CREATE TABLE IF NOT EXISTS pilote_essais (jour TEXT PRIMARY KEY, n INTEGER NOT NULL)").run();
   const rates = (await db.prepare("SELECT n FROM pilote_essais WHERE jour = ?").bind(jour).first("n")) ?? 0;
   if (rates >= MAX_ESSAIS) return reponse(429, "Trop d'essais ratés aujourd'hui. La page rouvre demain.");
+  // Porte des robots : le jeton PILOTE_JETON (secret GitHub, jamais affiché) n'ouvre que l'enregistrement d'un relevé Amazon,
+  // envoyé par le workflow « Relevé Amazon ». Rien d'autre du pilote n'est lisible avec lui.
+  const jeton = (request.headers.get("Authorization") ?? "").match(/^Bearer (.+)$/)?.[1];
+  if (jeton && env.PILOTE_JETON?.length >= 32 && u.pathname.replace(/\/+$/, "") === "/pilote/amazon" && request.method === "POST") {
+    if (await egal(jeton, env.PILOTE_JETON)) return next();
+    await db.prepare("INSERT INTO pilote_essais (jour, n) VALUES (?, 1) ON CONFLICT(jour) DO UPDATE SET n = n + 1").bind(jour).run();
+    return reponse(401, "Jeton refusé.");
+  }
   const mdp = motDePasse(request);
   if (mdp === null || !(await egal(mdp, secret))) {
     if (mdp !== null) await db.prepare("INSERT INTO pilote_essais (jour, n) VALUES (?, 1) ON CONFLICT(jour) DO UPDATE SET n = n + 1").bind(jour).run();

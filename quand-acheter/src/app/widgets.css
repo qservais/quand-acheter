@@ -171,8 +171,8 @@ body:has(.fb) .rail{margin-bottom:0}
 /* Le menu se ferme là où il s'ouvre : en haut à gauche sur ordinateur (bouton « Menu »), en bas à droite sur téléphone
    (bouton ≡ de la barre du bas). Fiche avec barre d'achat (pas de barre du bas) : le menu s'ouvre en haut, il s'y ferme. */
 @media (max-width:760px){
-  .menu{padding-bottom:110px}
-  .menu-x{position:fixed;z-index:3;right:calc(max(12px,(100vw - 480px)/2) + 6px);bottom:calc(16px + env(safe-area-inset-bottom));min-height:50px;box-shadow:0 10px 30px #0000004d}
+  .menu{padding-bottom:32px}
+  .menu-x{grid-column:3;grid-row:1;justify-self:end;min-height:44px;padding:0 14px 0 12px}
   body:has(.buybar) .menu-x{position:static;min-height:44px;box-shadow:none}
 }
 /* Barre du haut, deux lignes (comme Coolblue) : Menu, logo, grand champ de recherche (ouvre le panneau de recherche) et Mes produits ;

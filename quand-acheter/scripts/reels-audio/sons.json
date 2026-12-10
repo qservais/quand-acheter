@@ -1,0 +1,42 @@
+{
+ "bpm": 120,
+ "musique": {
+  "fichier": "musique.mp3",
+  "debut": 16.03,
+  "volume": 0.56
+ },
+ "whoosh": [
+  {
+   "fichier": "whoosh-1.mp3",
+   "avance": 0.015,
+   "volume": 0.72
+  },
+  {
+   "fichier": "whoosh-2.mp3",
+   "avance": 0.005,
+   "volume": 0.78
+  }
+ ],
+ "whooshLong": {
+  "fichier": "whoosh-long.mp3",
+  "avance": 0.83,
+  "volume": 0.78
+ },
+ "pop": [
+  {
+   "fichier": "pop-1.mp3",
+   "avance": 0.03,
+   "volume": 0.72
+  },
+  {
+   "fichier": "pop-2.mp3",
+   "avance": 0.01,
+   "volume": 0.91
+  }
+ ],
+ "impact": {
+  "fichier": "impact.mp3",
+  "avance": 0.025,
+  "volume": 1.0
+ }
+}

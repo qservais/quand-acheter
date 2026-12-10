@@ -1,0 +1,70 @@
+name: Reels des baisses
+# Short YouTube du jour (scripts/reels.mjs) : lundi, mercredi, vendredi « N'achète pas maintenant » ; mardi, jeudi « Devine
+# le prix » ; « Black Friday » à la main (serie=black-friday). Composition HyperFrames (HTML + GSAP) rendue ici : Chrome sans
+# écran + FFmpeg. Fabrication seule : la vidéo est jointe au passage (artefact « reel ») ; youtube.yml la publie après un
+# passage réussi sur main.
+# Sur la branche reels, chaque push rend les trois séries (artefacts reel-<série>) pour les valider : un lancement manuel
+# n'est possible qu'une fois ce fichier sur la branche par défaut.
+on:
+  schedule: [{ cron: "30 6 * * 1-5" }]
+  push: { branches: [reels], paths: ["quand-acheter/scripts/reels.mjs", "quand-acheter/scripts/shorts/**", "quand-acheter/scripts/reels-audio/**", "quand-acheter/src/lib/shorts.ts", ".github/workflows/reels.yml"] }
+  workflow_dispatch:
+    inputs:
+      serie: { description: "Série forcée (vide : celle du jour)", type: choice, options: ["", nachete, devine, black-friday], default: "" }
+      horloge: { description: "Horaire remplacé (cron), rempli par l'horloge de secours", default: "" }
+permissions: { contents: read }
+concurrency: { group: "reels-${{ github.ref }}", cancel-in-progress: false }
+env:
+  HYPERFRAMES_NO_TELEMETRY: "1"
+  DO_NOT_TRACK: "1"
+  HYPERFRAMES_SKIP_SKILLS: "1"
+  HF: hyperframes@0.10.29
+jobs:
+  fabriquer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        serie: ${{ github.event_name == 'push' && fromJSON('["nachete", "devine", "black-friday"]') || fromJSON('[""]') }}
+    defaults: { run: { working-directory: quand-acheter } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22.x" } # HyperFrames demande Node >= 22.19 ; donnees.mjs, >= 22.18 (types TypeScript retirés par Node)
+      - name: Police du site (Hanken Grotesk)
+        run: |
+          mkdir -p ~/.fonts
+          curl -sSfL -o ~/.fonts/HankenGrotesk.ttf "https://raw.githubusercontent.com/google/fonts/main/ofl/hankengrotesk/HankenGrotesk%5Bwght%5D.ttf"
+          fc-cache -f >/dev/null && fc-list | grep -i hanken | head -1
+      - name: FFmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null && ffmpeg -version | head -1
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Chrome de HyperFrames
+        run: npx --yes "$HF" browser ensure && npx --yes "$HF" doctor
+      - name: Sujets déjà publiés (branche donnees-reels, écrite après chaque mise en ligne)
+        run: |
+          mkdir -p sortie-reels
+          if git fetch -q --depth=1 origin donnees-reels 2>/dev/null && git show FETCH_HEAD:deja.json > deja.json 2>/dev/null; then echo "deja.json : $(node -e 'console.log(Object.keys(JSON.parse(require("fs").readFileSync("deja.json","utf8"))).length)') entrées"; else echo '{}' > deja.json; echo "pas encore de deja.json"; fi
+      - name: Données des Shorts (site en ligne, sinon données du dépôt)
+        run: |
+          if curl -sSf --max-time 30 "https://quandacheter.com/api/shorts.json" -o shorts.json && node -e 'process.exit(JSON.parse(require("fs").readFileSync("shorts.json","utf8")).sujets?.length ? 0 : 1)'; then echo "shorts.json du site"; else node scripts/shorts/donnees.mjs shorts.json; fi
+      - name: Fabriquer le Short
+        run: node scripts/reels.mjs
+        env: { REELS_OUT: sortie-reels, DEJA: deja.json, SHORTS_JSON: shorts.json, SERIE: "${{ matrix.serie || inputs.serie }}" }
+      - name: Contrôle de la composition et planches d'images
+        if: always()
+        run: |
+          test -d sortie-reels/projet || exit 0
+          cd sortie-reels/projet
+          npx --yes "$HF" check 2>&1 | grep -v '^\[hyperframes\]' | tee ../check.txt
+          cd ..
+          test -f reel.mp4 || exit 0
+          d=$(ffprobe -v error -show_entries format=duration -of csv=p=0 reel.mp4)
+          i=0; for t in 0.5 $(node -e "console.log(($d/2).toFixed(2), ($d-0.4).toFixed(2))"); do ffmpeg -v error -y -ss "$t" -i reel.mp4 -frames:v 1 -vf scale=540:-1 "image-$i.png"; i=$((i+1)); done
+          ffmpeg -v error -y -i image-0.png -i image-1.png -i image-2.png -filter_complex hstack=3 planche.jpg && rm image-*.png
+          ffmpeg -v error -y -i reel.mp4 -vf "fps=2,scale=216:-1,tile=8x4" -frames:v 1 bande.jpg
+          npx --yes "$HF" audio reel.mp4 --json > audio.json 2>/dev/null || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "${{ matrix.serie && format('reel-{0}', matrix.serie) || 'reel' }}", path: "quand-acheter/sortie-reels/*", retention-days: 14 }

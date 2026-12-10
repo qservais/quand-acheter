@@ -24,6 +24,23 @@ Le bilan du lundi ajoute : les 5 chiffres sur 7 jours comparés à la semaine d'
 
 ---
 
+## 2026-12-10 — rodage
+
+**État** : ✅ tout tourne. Relevé fait (05:07 UTC, `lastRun` à jour), publication réussie (07:51), flux bol du jour (06:43), les deux sites en 200. L'« horloge de secours » fait repartir les horaires. ⚠️ Deux échecs côté e-mails : la Lettre du jeudi (FR envoyée, NL en erreur « no contacts » : liste NL vide, corrigé par #283) et Alertes de baisse à 07:50 (erreur 503 passagère chez Brevo ; le prochain passage prévu refera l'envoi, pas de relance).
+**Chiffres d'hier (09/12)** : 0 visite BE dans Web Analytics (32 visites en tout, dont 21 US) · 103 clics · 68,9 % payés (bol 43, Vanden Borre 18, Coolblue 16, DreamLand 8) · relevé ok · publication ok. Awin : 2 ventes en attente sur 7 jours (Coolblue, DreamLand). bol : 5 ventes ouvertes sur 7 jours, import automatique ce matin. Daisycon : Lotana accepté, déjà branché par son flux.
+**Contrôle des actions passées** :
+- #250 pages vues — attendu : `pagesVuesBE` > 0 — constaté : 0 (52 pages vues en tout). La mesure marche, mais Web Analytics ne voit aucun Belge alors que notre propre mesure compte 693 vues en 7 jours et qu'il y a 103 clics. Le compteur Cloudflare se charge bien (vérifié dans un navigateur : script 200, envoi 204). Conclusion : Web Analytics n'est pas fiable ici (bloqueurs de pub probables) → #284 (raté, remplacé).
+- #185 pages soldes — contrôle le 14/12 (pas encore). Recherche : `/soldes/` en position 9 à 10 sur « soldes hiver 2027 belgique » et voisines (≈ 230 impressions, 0 clic), page déjà retravaillée par #268 hier : comparer le 24/12.
+- #184 Mr Bricolage — contrôle le 15/12 (pas encore).
+**Fait aujourd'hui** :
+- #283 (fusionnée, correction) — la Lettre du jeudi saute une langue dont la liste Brevo est vide au lieu d'échouer. Pourquoi : exécution 48482595006 en échec (erreur 400 sur NL). Effet attendu : Lettre du 17/12 en vert. Contrôle : 17/12. La branche n'a pas pu être supprimée (le proxy refuse la suppression) : à effacer à la main.
+- #284 (proposition) — on compte nous-mêmes les entrées par pays (code pays seul + compteur, ni IP ni identifiant), lues chaque matin dans `usage.json` (`pays.entreesBE`). Pourquoi : chiffres n°1 et n°2 aveugles depuis le 08/12. Effet attendu : `entreesBE` > 0 dès le lendemain de la fusion, de l'ordre de 40 à 60 par jour. Contrôle : lendemain de la fusion.
+**En attente du propriétaire** : « ok #284 ». Supprimer la branche `pilote/lettre-liste-vide` (déjà fusionnée).
+**Réponses au propriétaire** : rien (aucun nouveau commentaire, aucune décision ni demande).
+**Usage** : sur téléphone, seuls 10 % des clics des fiches produit se font sur le premier écran, 53 % sur le deuxième (213 clics) ; sur ordinateur, 55 % dès le premier. Le bouton marchand est trop bas sur téléphone (priorité 4). #271 (fusionné hier) touche déjà la fiche : attendre une semaine de chiffres avant d'y retoucher.
+**Recherche** : `/soldes/` presque en première page (position 9,4 sur « soldes hiver 2027 belgique », 88 impressions, 0 clic).
+**Prochaine idée** : fiche produit sur téléphone, remonter le prix du jour et le bouton marchand dans le premier écran (après mesure de #271).
+
 ## 2026-12-09 — rodage
 
 **État** : ⚠️ deux points à surveiller, rien de cassé. 1) Visites belges à **0** le 08/12 dans Web Analytics (38 visites en tout, dont 32 US), alors que les clics marchands sont à 63 : chiffre douteux. Le compteur Cloudflare est bien chargé sur les pages (vérifié avec un navigateur). 2) L'historique de `main` a été remplacé ce matin par un seul commit (« Publication du 2026-12-09 06:32 ») ; depuis, aucun horaire GitHub ne s'est déclenché (veille muette de 20:33 hier à 16:41 aujourd'hui, relancée à la main par le pilote : ✅, seul Mr Bricolage reste signalé). La chaîne `relance.yml` fait bien tourner relevé, décisions et métriques. Relevé ok (02:54, 09:43, `lastRun` 03:11), publication réussie (13:00), flux bol du jour (14:44 UTC), les deux sites en 200.

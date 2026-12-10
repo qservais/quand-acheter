@@ -44,3 +44,9 @@
 .as-new{font-weight:600}
 @media (prefers-reduced-motion:reduce){.as-c,.as-b,.as-moi,.as-dots i{animation:none}}
 .as-why{margin:-2px 0 2px;font-size:14px;line-height:1.35;color:var(--ink);min-height:2.7em}
+/* Ouverture en cercle depuis le bouton, contenu qui suit. */
+.as-d[open]{animation:as-rond .6s cubic-bezier(.65,0,.25,1) both}
+.as-d[open] .as-h,.as-d[open] .as-in{animation:as-in .4s .35s cubic-bezier(.2,.8,.2,1) both}
+@keyframes as-rond{from{clip-path:circle(24px at var(--ox,calc(100% - 60px)) var(--oy,calc(100% - 60px)))}to{clip-path:circle(150% at var(--ox,calc(100% - 60px)) var(--oy,calc(100% - 60px)))}}
+.as-d::backdrop{animation:as-fond .4s both}@keyframes as-fond{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){.as-d[open],.as-d[open] .as-h,.as-d[open] .as-in,.as-d::backdrop{animation:none}}

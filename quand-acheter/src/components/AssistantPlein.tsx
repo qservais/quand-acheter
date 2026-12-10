@@ -1,12 +1,17 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent as RME } from "react";
 import Assistant from "./Assistant";
 import "./assistant.css";
 // Bouton « Assistant » sur tout le site : ouvre l'assistant d'achat en plein écran, fermé par la croix ou Échap.
 export default function AssistantPlein() {
   const d = useRef<HTMLDialogElement>(null), [vu, setVu] = useState(false);
   useEffect(() => { if (location.hash === "#assistant") { setVu(true); d.current?.showModal(); } }, []);
-  const ouvrir = () => { setVu(true); d.current?.showModal(); };
+  // Ouverture : un cercle part du bouton et remplit l'écran.
+  const ouvrir = (e: RME<HTMLButtonElement>) => {
+    const r = e.currentTarget.getBoundingClientRect(), x = d.current;
+    x?.style.setProperty("--ox", `${Math.round(r.left + r.width / 2)}px`); x?.style.setProperty("--oy", `${Math.round(r.top + r.height / 2)}px`);
+    setVu(true); x?.showModal();
+  };
   return (<>
     <button type="button" className="as-o" onClick={ouvrir} aria-haspopup="dialog">✦ Assistant d’achat</button>
     <dialog ref={d} className="as-d" aria-label="Assistant d’achat" onClick={(e) => { if (e.target === d.current) d.current.close(); }}>

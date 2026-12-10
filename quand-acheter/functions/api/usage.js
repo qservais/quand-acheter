@@ -8,6 +8,8 @@
 // lien d'un de nos messages (utm_source alerte, push, lettre ou brevo) ou de l'extension Chrome (utm_source extension), sinon mode application, sinon « directe » (sans site d'origine :
 // favori, adresse tapée, lien ouvert depuis une application). Les sources s'additionnent donc sans double compte. Les entrées venues
 // d'un autre site (moteur de recherche, lien) n'y sont pas. « engagees » : paquet g reçu avec la même source.
+// Pays des entrées (usage_pays) : toutes les entrées sur le site comptées par jour, site et code pays à 2 lettres donné par Cloudflare (« XX » sinon).
+// Seulement ce code et un compteur : ni adresse IP, ni ville, ni identifiant.
 // Événements d'interface (paquet { p, a, f } envoyé seul par src/lib/encart.ts) : affichages et fermetures de l'encart de la lettre,
 // comptés par jour et par site dans la table « fidelite » (la même que les alertes et les notifications), lue par le pilote.
 import { SEGMENTS } from "../../config/adresses-nl.mjs";
@@ -26,6 +28,8 @@ export const TABLES = [
   "CREATE TABLE IF NOT EXISTS usage_jour (jour TEXT PRIMARY KEY, n INTEGER NOT NULL)",
   `CREATE TABLE IF NOT EXISTS usage_entrees (jour TEXT NOT NULL, site TEXT NOT NULL, source TEXT NOT NULL, entrees INTEGER NOT NULL DEFAULT 0,
     engagees INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (jour, site, source))`,
+  `CREATE TABLE IF NOT EXISTS usage_pays (jour TEXT NOT NULL, site TEXT NOT NULL, pays TEXT NOT NULL, entrees INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY (jour, site, pays))`,
 ];
 export const INTERFACE = ["encart-vu", "encart-ferme"];
 const FIDELITE = "CREATE TABLE IF NOT EXISTS fidelite (jour TEXT NOT NULL, site TEXT NOT NULL, evenement TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (jour, site, evenement))";
@@ -78,7 +82,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
     const clics = (Array.isArray(b.c) ? b.c : []).slice(0, 60).filter((c) => Array.isArray(c) && ent(c[0], 49) !== null && ent(c[1], 399) !== null
       && typeof c[2] === "string" && CIBLE.test(c[2]) && ["c", "m", "r"].includes(c[3]) && ent(c[4], 50));
     const elements = [...new Set((Array.isArray(b.i) ? b.i : []).filter((c) => typeof c === "string" && CIBLE.test(c)))].slice(0, 50);
-    const src = entree || engagee ? provenance(b) : null;
+    const src = entree || engagee ? provenance(b) : null, pays = /^[A-Z0-9]{2}$/.test(request.cf?.country ?? "") ? request.cf.country : "XX";
     if (!vue && !engagee && !paliers && !sec && !clics.length && !elements.length) return fini();
     if (await tropDeDemandes(request)) return fini();
     await preparer(db);
@@ -98,12 +102,14 @@ export async function onRequestPost({ request, env, waitUntil }) {
         ON CONFLICT(jour, site, modele, cible) DO UPDATE SET n = n + 1`).bind(jour, site, mod, c)),
       ...(src ? [db.prepare(`INSERT INTO usage_entrees (jour, site, source, entrees, engagees) VALUES (?, ?, ?, ?, ?)
         ON CONFLICT(jour, site, source) DO UPDATE SET entrees = entrees + excluded.entrees, engagees = engagees + excluded.engagees`).bind(jour, site, src, entree, engagee)] : []),
+      ...(entree ? [db.prepare(`INSERT INTO usage_pays (jour, site, pays, entrees) VALUES (?, ?, ?, 1)
+        ON CONFLICT(jour, site, pays) DO UPDATE SET entrees = entrees + 1`).bind(jour, site, pays)] : []),
     ];
     await db.batch(q);
     // De temps en temps, on efface ce qui a plus de 90 jours.
     if (Math.random() < 0.01) {
       const limite = new Date(Date.now() - GARDE * 864e5).toISOString().slice(0, 10);
-      const purge = db.batch(["usage_pages", "usage_clics", "usage_elements", "usage_jour", "usage_entrees"].map((x) => db.prepare(`DELETE FROM ${x} WHERE jour < ?`).bind(limite)));
+      const purge = db.batch(["usage_pages", "usage_clics", "usage_elements", "usage_jour", "usage_entrees", "usage_pays"].map((x) => db.prepare(`DELETE FROM ${x} WHERE jour < ?`).bind(limite)));
       if (waitUntil) waitUntil(purge.catch(() => {})); else await purge;
     }
   } catch { /* une mesure perdue ne doit jamais gêner la visite */ }

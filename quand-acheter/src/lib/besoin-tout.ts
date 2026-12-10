@@ -83,7 +83,7 @@ export function lireEnvieT(t: string, faces: Face[], marques: string[]): EnvieT 
 // Un mot du visiteur trouvé dans un nom : mot entier, ou même début sur 5 lettres (pluriels, féminins).
 const trouve = (w: string, nom: string[]) => nom.some((n) => n === w || w.length >= 5 && n.length >= 5 && n.slice(0, 5) === w.slice(0, 5));
 
-export function choisirT(items: ItemT[], e: EnvieT, faces: Face[]): { choix: ChoixT[]; assoupli: string[]; lus: string[] } {
+export function choisirT(items: ItemT[], e: EnvieT, faces: Face[]): { choix: ChoixT[]; assoupli: string[]; lus: string[]; cands: ItemT[] } {
   const noms = new Map(items.map((i) => [i, mots(i.n)])), tl = new Map(items.map((i) => [i, tailles(i.n)]));
   // Les mots du visiteur qui disent quelque chose de ce rayon (présents dans au moins un nom).
   const lus = e.mots.filter((w) => items.some((i) => trouve(w, noms.get(i)!)));
@@ -99,7 +99,7 @@ export function choisirT(items: ItemT[], e: EnvieT, faces: Face[]): { choix: Cho
   ];
   let actives = regles, l: ItemT[] = []; const assoupli: string[] = [];
   for (;;) { l = items.filter((i) => actives.every(([, t]) => t(i))); if (l.length || !actives.length) break; assoupli.push(actives[0][0]); actives = actives.slice(1); }
-  if (!l.length) return { choix: [], assoupli, lus };
+  if (!l.length) return { choix: [], assoupli, lus, cands: [] };
   // Des mots du visiteur se retrouvent dans des noms : on ne propose que des produits qui en portent au moins la moitié.
   const part = (i: ItemT) => lus.length ? lus.filter((w) => trouve(w, noms.get(i)!)).length / lus.length : 1;
   if (lus.length && l.some((i) => part(i) >= 0.5)) l = l.filter((i) => part(i) >= 0.5);
@@ -122,7 +122,7 @@ export function choisirT(items: ItemT[], e: EnvieT, faces: Face[]): { choix: Cho
   const a = l.filter((i) => i.d <= -50 && !pris.has(i.g)).toSorted((x, y) => x.d - y.d || V(y) - V(x))[0];
   if (a) prend("La meilleure affaire", a, `La plus forte baisse : ${Math.round(-a.d / 10)} % sous son prix le plus haut relevé (${e2(Math.round(a.p / (1 + a.d / 1000)))})`);
   for (const i of top) if (choix.length < 3) prend("Autre bon choix", i, raison1(i) || "Bien placé pour votre recherche");
-  return { choix, assoupli, lus };
+  return { choix, assoupli, lus, cands: top.slice(0, 30) };
 }
 
 // Ce qu'on a compris, à montrer au visiteur.

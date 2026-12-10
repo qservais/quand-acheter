@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState } from "react";
+import { useRef, useState, type CSSProperties } from "react";
 import { choisirT, comprisT, lireEnvieT } from "@/lib/besoin-tout";
 import type { ItemA, RayonA } from "@/lib/assistant";
 import "./besoin.css";
@@ -24,15 +24,19 @@ function deviner(q: string, l: Idx) {
 }
 const EXEMPLES = ["Une télé OLED de 55 pouces, moins de 1000 €", "Un aspirateur robot pour les poils de chat", "Une console pour Noël", "Un airfryer pas cher", "Un casque à réduction de bruit"];
 const SUITES = ["Moins cher", "Haut de gamme", "La meilleure affaire"];
+const SENS: Record<string, string> = { "Moins cher": "le moins cher", "Haut de gamme": "haut de gamme", "La meilleure affaire": "en promo" };
 
-function Carte({ titre, it }: { titre: string; it: ItemA }) {
-  return (<li className="as-c">
+// Même carte que le reste du site : toute la carte mène à la fiche (historique des prix) ; le lien marchand est à part, sous la carte.
+function Carte({ titre, it, k }: { titre: string; it: ItemA; k: number }) {
+  const ecart = it.d < -30 ? `${Math.round(-it.d / 10)} % sous son prix le plus haut` : null;
+  return (<li className="as-c" style={{ "--k": k } as CSSProperties}>
     <small>{titre}</small>
-    <span className="bs-img">{it.i && <img src={it.i} alt="" width={120} height={120} loading="lazy" />}</span>
-    <b>{it.n}</b>
-    <span className="bs-p"><strong>{eur(it.p)}</strong> chez {it.m}{it.bas && <i>Prix bas</i>}</span>
-    <span className="as-v">Notre avis : {it.v}</span>
-    <span className="as-a"><a className="btn" href={it.u} target="_blank" rel="sponsored nofollow noopener">Voir chez {it.m}</a><a href={`/produit/${it.s}/`}>Historique des prix</a></span>
+    <a href={`/produit/${it.s}/`} className="product">
+      <span className="shot">{it.i && <img src={it.i} alt="" width={300} height={300} loading="lazy" decoding="async" />}{it.bas && <span className="tag good">Prix le plus bas</span>}</span>
+      <span className="line1"><span className="nm">{it.n}</span><b>{eur(it.p)}</b></span>
+      <span className="via">chez {it.m}{ecart ? ` · ${ecart}` : ""}</span>
+    </a>
+    <a className="as-go" href={it.u} target="_blank" rel="sponsored nofollow noopener">Voir chez {it.m} ↗</a>
   </li>);
 }
 
@@ -43,7 +47,7 @@ function Reponse({ rep, choisir }: { rep: Rep; choisir: (s: string) => void }) {
     <p className={r.mois?.bon ? "as-ok" : "as-att"}><b>{r.mois ? r.mois.texte : "Pas de saison marquée pour ce rayon"}.</b> {r.why}</p>
     <p>Aujourd’hui, {r.bas} des {r.total} modèles en stock chez nos partenaires sont à leur prix le plus bas relevé.</p>
     {vu.length > 0 && <p className="bs-vu">Compris : {vu.map((v) => <em key={v}>{v}</em>)}{x.assoupli.length > 0 && <span> Rien ne coche tout : on a laissé de côté {x.assoupli.join(", ")}.</span>}</p>}
-    {x.choix.length ? <ol className="as-r">{x.choix.map((c) => <Carte key={c.it.s} titre={c.titre} it={c.it as ItemA} />)}</ol> : <p>Aucun modèle en stock chez nos partenaires pour l’instant.</p>}
+    {x.choix.length ? <ol className="as-r">{x.choix.map((c, j) => <Carte key={c.it.s} titre={c.titre} it={c.it as ItemA} k={j} />)}</ol> : <p>Aucun modèle en stock chez nos partenaires pour l’instant.</p>}
   </div>);
 }
 
@@ -58,26 +62,30 @@ export default function Assistant() {
   const envoyer = async (q: string) => {
     q = q.trim(); if (!q || occupe) return;
     setT(""); setOccupe(true); setMsgs((m) => [...m, { moi: q }]);
+    const pause = new Promise((r) => setTimeout(r, 650 + Math.random() * 450));
     try {
-      const l: Idx = await (idx ??= fetch("/api/assistant.json").then((r) => r.json()));
+      const l: Idx = await (idx ??= fetch("/api/assistant.json").then((r) => r.json())); await pause;
+      // Les boutons de suite précisent toujours la recherche en cours, jamais un autre rayon.
+      const suite = cur ? SENS[q] : undefined;
+      if (suite && cur) { await montrer(cur.s, `${cur.q} ${suite}`, []); setOccupe(false); requestAnimationFrame(() => fin.current?.scrollIntoView({ behavior: "smooth", block: "end" })); return; }
       const g = deviner(q, l), top = g[0];
       // Une nouvelle sorte de produit (son nom est dans la phrase) : on change de rayon ; sinon la phrase précise la recherche en cours.
-      if (top && (!cur || top.r.s !== cur.s && top.n >= 6)) await montrer(top.r.s, q, g.slice(1, 3).filter((x) => x.n >= top.n / 2).map((x) => ({ s: x.r.s, n: x.r.n })));
+      if (top && (!cur || top.r.s !== cur.s && top.n >= 6)) await montrer(top.r.s, q, g.slice(1, 3).filter((x) => x.n >= 6 && x.n >= top.n / 2).map((x) => ({ s: x.r.s, n: x.r.n })));
       else if (cur) await montrer(cur.s, `${cur.q} ${q}`, []);
       else setMsgs((m) => [...m, { rien: "Je n’ai pas reconnu le type de produit. Essayez avec son nom (télé, aspirateur, casque…) ou choisissez un rayon :", idees: l.slice(0, 8).map((r: Idx[number]) => ({ s: r.s, n: r.n })) }]);
     } catch { setMsgs((m) => [...m, { rien: "Impossible de charger nos données pour l’instant. Réessayez dans un instant.", idees: [] }]); }
     setOccupe(false); requestAnimationFrame(() => fin.current?.scrollIntoView({ behavior: "smooth", block: "end" }));
   };
-  const choisir = async (s: string) => { setOccupe(true); await montrer(s, "", []); setOccupe(false); };
+  const choisir = async (s: string) => { setOccupe(true); await new Promise((r) => setTimeout(r, 500)); await montrer(s, "", []); setOccupe(false); };
   return (<section className="bs as" aria-label="Assistant d’achat">
     <div className="as-fil" aria-live="polite">
       {msgs.length === 0 && <div className="as-b"><p>Bonjour ! Dites-moi ce que vous cherchez, votre budget et à quoi il servira. Je vous dis si c’est le bon moment d’acheter et je vous propose trois modèles, d’après nos relevés de prix.</p></div>}
       {msgs.map((m, k) => "moi" in m ? <p key={k} className="as-moi">{m.moi}</p> : "rep" in m ? <Reponse key={k} rep={m.rep} choisir={choisir} />
         : <div key={k} className="as-b"><p>{m.rien}</p>{m.idees.length > 0 && <div className="bs-ex">{m.idees.map((i) => <button key={i.s} type="button" onClick={() => choisir(i.s)}>{i.n}</button>)}</div>}</div>)}
-      {occupe && <p className="as-b as-dots" aria-label="Recherche en cours">…</p>}
+      {occupe && <p className="as-b as-dots" role="status" aria-label="Je regarde nos relevés de prix"><i /><i /><i /><span>Je regarde nos relevés de prix…</span></p>}
       <div ref={fin} />
     </div>
-    <div className="bs-ex">{(cur ? SUITES : EXEMPLES).map((x) => <button key={x} type="button" onClick={() => envoyer(x)}>{x}</button>)}</div>
+    <div className="bs-ex">{cur && <button type="button" className="as-new" onClick={() => { setMsgs([]); setCur(null); }}>↺ Nouvelle recherche</button>}{(cur ? SUITES : EXEMPLES).map((x) => <button key={x} type="button" onClick={() => envoyer(x)}>{x}</button>)}</div>
     <form className="bs-f" onSubmit={(ev) => { ev.preventDefault(); envoyer(t); }}>
       <input type="text" aria-label="Votre question" value={t} onChange={(ev) => setT(ev.target.value)} placeholder={cur ? "Précisez : budget, marque, taille…" : "Ex. : une télé de 55 pouces, moins de 800 €"} autoComplete="off" enterKeyHint="send" maxLength={200} />
       <button type="submit" className="btn" disabled={occupe}>Envoyer</button>

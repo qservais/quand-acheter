@@ -46,5 +46,7 @@ export default function Menu() {
         <nav aria-label="Guides du menu"><h2>Guides</h2><ul role="list">{FEATURED.slice(0, 6).map((g) => <li key={g.slug}><a href={`/guides/${g.slug}/`}>{g.short}</a></li>)}<li><a href="/guides/" className="more-l">Tous les guides</a></li></ul></nav>
         {OUVERT && <p className="menu-l"><a data-langue="" suppressHydrationWarning href={`${AUTRE}/#langue`} hrefLang={LANGUE === "fr" ? "nl" : "fr"} lang={LANGUE === "fr" ? "nl" : "fr"}>Nederlands</a></p>}
       </div>
-    </div></div>);
+    </div>
+    {/* Téléphone : « Fermer » à la place exacte du bouton Menu de la barre du bas. */}
+    <button type="button" className="menu-x2" popoverTarget="menu" popoverTargetAction="hide" aria-label="Fermer le menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button></div>);
 }

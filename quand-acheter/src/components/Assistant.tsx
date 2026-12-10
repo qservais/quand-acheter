@@ -27,10 +27,11 @@ const SUITES = ["Moins cher", "Haut de gamme", "La meilleure affaire"];
 const SENS: Record<string, string> = { "Moins cher": "le moins cher", "Haut de gamme": "haut de gamme", "La meilleure affaire": "en promo" };
 
 // Même carte que le reste du site : toute la carte mène à la fiche (historique des prix) ; le lien marchand est à part, sous la carte.
-function Carte({ titre, it, k }: { titre: string; it: ItemA; k: number }) {
+function Carte({ titre, it, k, pourquoi }: { titre: string; it: ItemA; k: number; pourquoi: string }) {
   const ecart = it.d < -30 ? `${Math.round(-it.d / 10)} % sous son prix le plus haut` : null;
   return (<li className="as-c" style={{ "--k": k } as CSSProperties}>
     <small>{titre}</small>
+    <p className="as-why">{pourquoi}.</p>
     <a href={`/produit/${it.s}/`} className="product">
       <span className="shot">{it.i && <img src={it.i} alt="" width={300} height={300} loading="lazy" decoding="async" />}{it.bas && <span className="tag good">Prix le plus bas</span>}</span>
       <span className="line1"><span className="nm">{it.n}</span><b>{eur(it.p)}</b></span>
@@ -47,7 +48,7 @@ function Reponse({ rep, choisir }: { rep: Rep; choisir: (s: string) => void }) {
     <p className={r.mois?.bon ? "as-ok" : "as-att"}><b>{r.mois ? r.mois.texte : "Pas de saison marquée pour ce rayon"}.</b> {r.why}</p>
     <p>Aujourd’hui, {r.bas} des {r.total} modèles en stock chez nos partenaires sont à leur prix le plus bas relevé.</p>
     {vu.length > 0 && <p className="bs-vu">Compris : {vu.map((v) => <em key={v}>{v}</em>)}{x.assoupli.length > 0 && <span> Rien ne coche tout : on a laissé de côté {x.assoupli.join(", ")}.</span>}</p>}
-    {x.choix.length ? <ol className="as-r">{x.choix.map((c, j) => <Carte key={c.it.s} titre={c.titre} it={c.it as ItemA} k={j} />)}</ol> : <p>Aucun modèle en stock chez nos partenaires pour l’instant.</p>}
+    {x.choix.length ? <ol className="as-r">{x.choix.map((c, j) => <Carte key={c.it.s} titre={c.titre} it={c.it as ItemA} k={j} pourquoi={c.pourquoi} />)}</ol> : <p>Aucun modèle en stock chez nos partenaires pour l’instant.</p>}
   </div>);
 }
 

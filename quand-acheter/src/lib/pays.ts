@@ -25,7 +25,12 @@ type Boutique = (typeof MARCHANDS_FR)[number];
 export const boutiques = (cat: string, pays: Pays = PAYS): Boutique[] => sansBoutiques(cat) || (pays === "BE" && !AVEC_BOUTIQUES_FR) ? []
   : PAR_UNIVERS[universDe(cat)].map((id) => MARCHANDS_FR.find((m) => m.id === id)).filter((m): m is Boutique => !!m && m.livre.includes(pays));
 // Liens de recherche chez ces boutiques : le code-barres, sinon le nom. Affiliés quand le programme est actif.
+// Recherche envoyée aux magasins : le code-barres (EAN-13, ou UPC-12 complété d'un 0), sinon le nom nettoyé.
+// Les noms Coolblue sont longs (« PROLED 16 Pouces M5 Pro (CPU 18 Cœurs / GPU 20 Cœurs) 24 Go/1 To Argent QWERTY ») : les moteurs des magasins ne trouvent rien.
+export const ean = (gtin?: string | null) => gtin && /^\d{13}$/.test(gtin) ? gtin : gtin && /^\d{12}$/.test(gtin) ? `0${gtin}` : null;
+export const nomCourt = (name: string) => name.replace(/\([^)]*\)/g, " ").replace(/\bPROLED\b/gi, " ").replace(/\b(QWERTY|AZERTY|QWERTZ)\b/gi, " ")
+  .replace(/(\d+(?:[.,]\d+)?)\s*(?:pouces|inch|″|")/gi, "$1").replace(/\s*\/\s*/g, " ").replace(/\s+/g, " ").trim();
 export const liensBoutiques = (name: string, gtin: string | null | undefined, cat: string, pays: Pays = PAYS) => {
-  const q = gtin && /^\d{13}$/.test(gtin) ? gtin : name;
+  const q = ean(gtin) ?? nomCourt(name);
   return boutiques(cat, pays).map((m) => { const x = lienFr(m, q); return { name: m.nom, aff: x.rel.startsWith("sponsored"), url: x.url, livre: m.livre as string[] }; });
 };

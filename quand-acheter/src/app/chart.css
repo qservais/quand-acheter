@@ -80,3 +80,5 @@ a.pp-gauge{color:inherit;text-decoration:none}.pp-gv{align-self:end;font-size:14
 .pp-else a{min-height:44px;font-size:15px;background:none;box-shadow:inset 0 0 0 1px var(--line)}
 .pp-else a:hover{background:var(--sand)}
 }
+/* Deux colonnes : le nom seul tient sur une ligne (« Chercher chez » reste lu par les lecteurs d'écran via aria-label). */
+@media (min-width:761px){.pp-else .ce{display:none}.pp-else a>.lm+span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}

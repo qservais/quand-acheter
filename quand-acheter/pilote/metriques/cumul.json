@@ -1,13 +1,13 @@
 {
- "genere": "2026-12-09T17:30:29.092Z",
+ "genere": "2026-12-10T05:50:39.110Z",
  "debut": "2026-11-29",
- "fin": "2026-12-08",
+ "fin": "2026-12-09",
  "total": {
-  "jours": 10,
-  "visites": 894,
+  "jours": 11,
+  "visites": 926,
   "belgique": 347,
-  "clics": 207,
-  "payes": 128
+  "clics": 310,
+  "payes": 199
  },
  "mois": {
   "2026-11": {
@@ -18,11 +18,11 @@
    "payes": 0
   },
   "2026-12": {
-   "jours": 8,
-   "visites": 814,
+   "jours": 9,
+   "visites": 846,
    "belgique": 312,
-   "clics": 207,
-   "payes": 128
+   "clics": 310,
+   "payes": 199
   }
  },
  "sourcesBE": [

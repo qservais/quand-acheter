@@ -1,0 +1,323 @@
+{
+ "jour": "2026-12-09",
+ "genere": "2026-12-10T05:50:39.110Z",
+ "visites": {
+  "total": 32,
+  "belgique": 0,
+  "pagesVues": 52,
+  "pagesVuesBE": 0,
+  "parSite": {
+   "quandacheter.com": {
+    "total": 22,
+    "belgique": 0,
+    "pagesVues": 42,
+    "pagesVuesBE": 0
+   },
+   "wanneerkopen.pages.dev": {
+    "total": 2,
+    "belgique": 0,
+    "pagesVues": 2,
+    "pagesVuesBE": 0
+   },
+   "wanneerkopen.com": {
+    "total": 7,
+    "belgique": 0,
+    "pagesVues": 7,
+    "pagesVuesBE": 0
+   },
+   "quand-acheter.pages.dev": {
+    "total": 1,
+    "belgique": 0,
+    "pagesVues": 1,
+    "pagesVuesBE": 0
+   }
+  },
+  "parPays": {
+   "US": 21,
+   "FR": 2,
+   "MA": 2,
+   "IN": 1,
+   "TN": 1,
+   "AR": 1,
+   "CN": 1,
+   "KR": 1,
+   "CA": 1,
+   "YT": 1
+  },
+  "pagesBE": [],
+  "sourcesBE": [],
+  "appareilsBE": {}
+ },
+ "clics": {
+  "total": 103,
+  "payes": 71,
+  "parMarchand": {
+   "Bol": 43,
+   "Vanden Borre": 18,
+   "Coolblue": 16,
+   "DreamLand": 8,
+   "Zooplus": 4,
+   "Amazon.com.be": 3,
+   "MediaMarkt": 3,
+   "Alternate": 2,
+   "Electro Dépôt": 2,
+   "Amazon.fr": 1,
+   "Gomibo": 1,
+   "IKEA": 1,
+   "Steam": 1
+  },
+  "parZone": {
+   "autres": 9,
+   "barre": 22,
+   "liste": 72
+  },
+  "parSite": {
+   "quandacheter.com": 59,
+   "wanneerkopen.com": 44
+  },
+  "pages": [
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/lego-city-trains-60337-le-train-de-voyageurs-express-5702017162126/",
+    "n": 7
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/purina-pro-plan-sterilised-adult-delicate-digestion-10-kg-11915741/",
+    "n": 4
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/gopro-hero-13-black-953153/",
+    "n": 3
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/rowenta-x-pert-7-60-rh6a39-aspirateur-balai-sans-fil-ultraleger-1-2-kg-3221616122239/",
+    "n": 3
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/smeg-klf04bleu-9231309/",
+    "n": 3
+   },
+   {
+    "site": "wanneerkopen.com",
+    "page": "/product/apple-airpods-5-986177/",
+    "n": 3
+   },
+   {
+    "site": "wanneerkopen.com",
+    "page": "/product/kobo-libra-colour-black-5009473/",
+    "n": 3
+   },
+   {
+    "site": "wanneerkopen.com",
+    "page": "/product/philips-all-in-one-trimmer-7000-series-mg7941-15-9044950/",
+    "n": 3
+   },
+   {
+    "site": "wanneerkopen.com",
+    "page": "/product/sony-playstation-pulse-explore-midnight-black-9590231/",
+    "n": 3
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/apple-airpods-5-986177/",
+    "n": 2
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/de-longhi-nespresso-gran-lattissima-en640-w-blanc-924980/",
+    "n": 2
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/garmin-lily-2-active-or-955076/",
+    "n": 2
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/garmin-vivoactive-6-montre-de-sport-gps-zwart-0753759342807/",
+    "n": 2
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/oral-b-io-2-duo-brosse-a-dents-electrique-noir-nuit-vert-foret-8006530017015/",
+    "n": 2
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/shokz-openswim-pro-usb-c-gris-3486118/",
+    "n": 2
+   }
+  ],
+  "partPayee": 68.9
+ },
+ "sections": {
+  "tcg": {
+   "visites": 0,
+   "belgique": 0,
+   "pages": []
+  },
+  "coffrets": {
+   "visites": 0,
+   "belgique": 0,
+   "pages": []
+  }
+ },
+ "awin": {
+  "rejoints": [
+   {
+    "id": 16159,
+    "nom": "DreamLand BE"
+   },
+   {
+    "id": 85165,
+    "nom": "Coolblue BE"
+   }
+  ],
+  "enAttente": [
+   {
+    "id": 8396,
+    "nom": "Cofidis BE"
+   },
+   {
+    "id": 9226,
+    "nom": "Credafin BE"
+   },
+   {
+    "id": 12648,
+    "nom": "FNAC BE"
+   },
+   {
+    "id": 12878,
+    "nom": "Zooplus BE"
+   },
+   {
+    "id": 21992,
+    "nom": "Startselect BE"
+   },
+   {
+    "id": 22912,
+    "nom": "Kenwood BE"
+   },
+   {
+    "id": 22917,
+    "nom": "Delonghi BE"
+   },
+   {
+    "id": 25207,
+    "nom": "Back Market BE"
+   },
+   {
+    "id": 25798,
+    "nom": "KitchenAid BE"
+   },
+   {
+    "id": 26721,
+    "nom": "AEG BE"
+   },
+   {
+    "id": 26722,
+    "nom": "AEG Shop BE"
+   },
+   {
+    "id": 31173,
+    "nom": "Electro Depot BE"
+   },
+   {
+    "id": 67540,
+    "nom": "Sony BE"
+   },
+   {
+    "id": 68696,
+    "nom": "Maxi Zoo BE"
+   },
+   {
+    "id": 86417,
+    "nom": "tink BE"
+   },
+   {
+    "id": 125388,
+    "nom": "Pro Breeze (BE)"
+   }
+  ],
+  "ventes7j": {
+   "total": 2,
+   "parStatut": {
+    "pending": 2
+   },
+   "parProgramme": {
+    "DreamLand BE": 1,
+    "Coolblue BE": 1
+   }
+  }
+ },
+ "daisycon": {
+  "acceptes": [
+   "Lotana"
+  ],
+  "enAttente": 9,
+  "refuses": 1,
+  "ventes30j": {
+   "total": 0,
+   "enAttente": 0,
+   "acceptees": 0,
+   "refusees": 0,
+   "parProgramme": {}
+  }
+ },
+ "couverture": {
+  "bol": {
+   "fiches": 10158,
+   "avecOffrePayante": 0
+  },
+  "coolblue": {
+   "fiches": 2152,
+   "avecOffrePayante": 0
+  },
+  "dreamland": {
+   "fiches": 27,
+   "avecOffrePayante": 0
+  },
+  "ikea": {
+   "fiches": 1505,
+   "avecOffrePayante": 0
+  },
+  "maxizoo": {
+   "fiches": 168,
+   "avecOffrePayante": 7
+  },
+  "vandenborre": {
+   "fiches": 5767,
+   "avecOffrePayante": 3383
+  },
+  "zooplus": {
+   "fiches": 1285,
+   "avecOffrePayante": 298
+  },
+  "zooplusnl": {
+   "fiches": 1102,
+   "avecOffrePayante": 0
+  }
+ },
+ "manque": [],
+ "erreurs": [],
+ "bol": {
+  "periode": [
+   "2026-12-03",
+   "2026-12-09"
+  ],
+  "total": 5,
+  "parStatut": {
+   "Open": 5
+  },
+  "dernierImport": "2026-12-10T03:30:39.405Z",
+  "synchro": {
+   "quand": "2026-12-10T03:30:39.405Z",
+   "etat": "ok",
+   "lignes": 5
+  }
+ }
+}

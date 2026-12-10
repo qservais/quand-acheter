@@ -24,3 +24,6 @@
   Content-Type: text/calendar; charset=utf-8
 /baisses.xml
   Content-Type: application/rss+xml; charset=utf-8
+/md/*
+  X-Robots-Tag: noindex
+  Content-Type: text/markdown; charset=utf-8

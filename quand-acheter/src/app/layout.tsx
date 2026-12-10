@@ -72,13 +72,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <button type="button" className="hd-b hd-m" popoverTarget="menu" aria-haspopup="dialog" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16" /></svg></button>
           <a href="/" aria-label={`${SITE_NAME}, accueil`} className="brand"><Logo /></a>
           <div className="hd-q"><Search id="hq" /></div>
-          <nav aria-label="Outils" className="tools"><Suivis /></nav>
+          <nav aria-label="Outils" className="tools"><AssistantPlein /><Suivis /></nav>
           <button type="button" className="hd-b hd-s" popoverTarget="raccourcis" aria-haspopup="dialog" aria-label="Rechercher"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.5 15.5 21 21" /></svg></button>
           <Suivis className="sv sv-m" />
           <Bande />
         </header>
         <main id="contenu" tabIndex={-1}>{children}</main>
-        <AssistantPlein />
         <footer className="site-foot">
           <div className="foot">
             <div><p className="foot-title">Acheter au bon moment</p><a className="btn" href="/produits/">Tous les produits</a></div>

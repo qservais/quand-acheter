@@ -29,3 +29,6 @@
 .as-d .as{display:flex;flex-direction:column;min-height:100%}
 .as-d .as-fil{flex:1}
 @media print{.as-o{display:none}}
+/* Ordinateur : le bouton vit dans l'en-tête, en haut à droite, à côté de « Mes produits ». Téléphone : il reste flottant en bas. */
+@media (min-width:761px){.tools{display:flex;align-items:center;gap:8px}.as-o{position:static;min-height:40px;padding:0 16px;box-shadow:none;font-size:15px;white-space:nowrap}}
+@media (max-width:760px){.tools{display:contents}.tools>:not(.as-o,.as-d){display:none}}

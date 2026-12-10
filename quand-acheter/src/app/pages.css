@@ -137,3 +137,7 @@ h1.pp-name{font-size:clamp(24px,2vw,31px)!important;line-height:1.18;letter-spac
 .sd-n b{font-size:52px;letter-spacing:-.04em}.sd-n span{max-width:10ch;font-size:13px;font-weight:500}
 .sd-c .sd-ok{color:var(--good);font-weight:600}.sd-c .sd-mt{color:var(--up);font-weight:600}
 @media (max-width:760px){.sd-top{flex-direction:column;align-items:flex-start}.sd-n{width:104px}.sd-n b{font-size:40px}}
+/* Rayon : au-delà des 240 cartes, tous les autres modèles en liste compacte par marque (chaque fiche reçoit au moins un lien du rayon). */
+.az{margin:32px 0}.az summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}.az>div{break-inside:avoid;margin-bottom:16px}.az h3{margin:0 0 6px;font-size:15px}
+.az ul{list-style:none;margin:0;padding:0;font-size:14px;line-height:1.7}.az a{color:var(--muted);text-decoration:none}.az a:hover{color:var(--ink);text-decoration:underline}
+@media (min-width:761px){.az[open]{columns:3;column-gap:32px}.az[open] summary{column-span:all}}

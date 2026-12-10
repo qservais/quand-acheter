@@ -82,3 +82,5 @@ a.pp-gauge{color:inherit;text-decoration:none}.pp-gv{align-self:end;font-size:14
 }
 /* Deux colonnes : le nom seul tient sur une ligne (« Chercher chez » reste lu par les lecteurs d'écran via aria-label). */
 @media (min-width:761px){.pp-else .ce{display:none}.pp-else a>.lm+span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+/* Fiche : les guides du rayon, en liens simples sous « Bon à savoir ». */
+.pp-gd{margin-top:20px}.pp-gd p{margin:0 0 6px;font-size:14px;color:var(--muted)}.pp-gd ul{list-style:none;margin:0;padding:0}.pp-gd li{margin:2px 0}.pp-gd a{display:inline-flex;min-height:36px;align-items:center;text-underline-offset:3px}

@@ -3,7 +3,7 @@ export const EXCLUDE = /(coque|cartouche|toner|brossette|ecran-de-projection|pap
 
 // Robot pâtissier (robot sur socle avec bol : Kenwood Chef, KitchenAid Artisan, Bosch MUM, Smeg SMF…), reconnu à son nom.
 // Sert au rayon robots-patissiers et à écarter ces robots du rayon robots-cuisine (qui garde robots chauffants à cuve et multifonctions).
-export const PATISSIER = /robot p[âa]tissier|\bp[ée]trin|plan[ée]taire|\bbol (m[ée]langeur|à m[ée]langer|inox)|\bkenwood\b.*\b(k[vwc][lc]\s?\d|kmx\s?\d|kzm\s?\d|chef|0w2001)|\bkitchenaid\b.*\b(5ksm|5k45|artisan|classic)|\bbosch\b.*\bmums?\s?\d|\bsmeg smf|\bmoulinex\b.*\b(qa\d{3}|bake)|\btefal\b.*\bqb\d{3}|\bdomo do9(241|293)|\bemerio km-|\bthomson thkm|\btristar mx-|\bkitchenbrothers?\b(?!.*cook-it)|spiraalmixer|spiral mixer/i;
+export const PATISSIER = /^(?!.*\b(5kfp|5kcf|5ksb|cook processor|food ?processor|cuiseur|companion|thermomix|multifonction)).*(robot p[âa]tissier|\bp[ée]trin|plan[ée]taire|\bbol (m[ée]langeur|à m[ée]langer)|\bkenwood\b.*\b(k[vwc][lc]\s?\d|kmx\s?\d|kzm\s?\d|chef|0w2001)|\bkitchenaid\b.*\b(5ksm|5k45|artisan|classic)|\bbosch\b.*\bmums?\s?\d|\bsmeg smf|\bmoulinex\b.*\b(qa\d{3}|bake)|\btefal\b.*\bqb\d{3}|\bdomo do9(241|293)|\bemerio km-|\bthomson thkm|\btristar mx-|\bkitchenbrothers?\b(?!.*cook-it)|spiraalmixer|spiral mixer)/i;
 export const CATEGORIES = [
   { slug: "consoles", one: "une console", name: "Consoles", match: /(playstation-5|ps5|xbox-series|nintendo-switch|switch-2|switch-oled|steam-deck|rog-ally|xbox-ally|legion-go)/i,
     minPrice: 150, bestMonths: [11, 12], why: "Les packs console + jeu sont les plus avantageux autour du Black Friday et avant Noël." },

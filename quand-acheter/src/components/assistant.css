@@ -24,7 +24,7 @@
 @media print{.as-o{display:none}}
 /* Ordinateur : le bouton vit dans l'en-tête, en haut à droite, à côté de « Mes produits ». Téléphone : il reste flottant en bas. */
 @media (min-width:761px){.tools{display:flex;align-items:center;gap:8px}.as-o{position:static;min-height:40px;padding:0 16px;box-shadow:none;font-size:15px;white-space:nowrap}}
-@media (max-width:760px){.tools{display:contents}.tools>:not(.as-o,.as-d){display:none}}
+@media (max-width:760px){.site-head nav.tools{display:contents}.tools>:not(.as-o,.as-d){display:none}}
 /* Cartes : celles du site (.product), avec l'étiquette du choix au-dessus et le lien marchand dessous. */
 .as-c{display:flex;flex-direction:column;gap:8px;min-width:0;animation:as-in .45s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--k,0) * 90ms + 120ms)}
 .as-c>small{font-size:13px;font-weight:700;color:var(--red);letter-spacing:.01em}

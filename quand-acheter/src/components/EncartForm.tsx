@@ -3,9 +3,9 @@ import { useEffect, useRef, useState } from "react";
 import { fermer, inscrire, mesure, prendre, rendre } from "@/lib/encart";
 import "./encart.css";
 type Msg = { t: string; p?: string };
-const TITRE = "Restez au courant des vraies promos et des tendances";
+const TITRE = "Recevoir les plus grosses baisses de prix de la semaine";
 // Sur téléphone, la bande pliée garde un titre court pour tenir sur une ou deux lignes.
-const COURT = "Les vraies promos, chaque jeudi";
+const COURT = "Les baisses de la semaine par e-mail";
 // Encart de la lettre du jeudi : non bloquant, en bas de l'écran. Partout une bande pliée (titre, « S’inscrire », fermer) qui ne s'ouvre qu'au clic ;
 // sur ordinateur elle se pose en bas à gauche, sous la photo de la fiche, loin des offres et des prix.
 export default function EncartForm({ rayons, annoncer }: { rayons: string[]; annoncer: (t: string) => void }) {

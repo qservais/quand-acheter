@@ -16,7 +16,6 @@ export const MARCHANDS_FR = [
   { id: "backmarket", site: "https://www.backmarket.fr/fr-fr", nom: "Back Market", recherche: (q) => `https://www.backmarket.fr/fr-fr/search?q=${q}`, awin: 25197, actif: false, livre: ["FR"] },
   { id: "electrodepotfr", site: "https://www.electrodepot.fr/", nom: "Electro Dépôt", recherche: (q) => `https://www.electrodepot.fr/catalogsearch/result/?q=${q}`, actif: false, livre: ["FR"] },
   { id: "decathlon", site: "https://www.decathlon.fr/", nom: "Decathlon", recherche: (q) => `https://www.decathlon.fr/search?Ntt=${q}`, actif: false, livre: ["FR"] },
-  { id: "cultura", site: "https://www.cultura.com/", nom: "Cultura", recherche: (q) => `https://www.cultura.com/search/results?search_query=${q}`, actif: false, livre: ["FR", "BE"] },
   { id: "rueducommerce", site: "https://www.rueducommerce.fr/", nom: "Rue du Commerce", recherche: (q) => `https://www.rueducommerce.fr/recherche/${q}/`, actif: false, livre: ["FR"] },
   { id: "ubaldi", site: "https://www.ubaldi.com/", nom: "Ubaldi", recherche: (q) => `https://www.ubaldi.com/recherche/?q=${q}`, actif: false, livre: ["FR"] },
   { id: "leroymerlin", site: "https://www.leroymerlin.fr/", nom: "Leroy Merlin", recherche: (q) => `https://www.leroymerlin.fr/resultats/?q=${q}`, actif: false, livre: ["FR"] },
@@ -27,7 +26,7 @@ const TECH = ["amazonfr", "fnac", "darty", "boulanger", "cdiscount", "ldlc", "ru
 export const PAR_UNIVERS = {
   tech: TECH, info: ["amazonfr", "ldlc", "fnac", "boulanger", "cdiscount", "rueducommerce"], mobile: ["amazonfr", "fnac", "boulanger", "backmarket", "cdiscount", "ldlc"],
   maison: ["amazonfr", "darty", "boulanger", "cdiscount", "fnac", "electrodepotfr", "ubaldi", "conforama"], brico: ["amazonfr", "manomano", "leroymerlin", "cdiscount"],
-  meubles: ["amazonfr", "conforama", "cdiscount"], sport: ["amazonfr", "decathlon", "cdiscount"], jeux: ["amazonfr", "cultura", "fnac", "cdiscount"],
+  meubles: ["amazonfr", "conforama", "cdiscount"], sport: ["amazonfr", "decathlon", "cdiscount"], jeux: ["amazonfr", "fnac", "cdiscount"],
   animaux: ["amazonfr", "cdiscount"], autre: ["amazonfr", "cdiscount", "fnac"],
 };
 // Lien de sortie : affilié si le programme est actif, sinon la recherche telle quelle.

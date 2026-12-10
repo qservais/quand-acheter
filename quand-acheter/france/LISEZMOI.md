@@ -52,20 +52,19 @@ Principe : un acheteur veut le moins cher qu'il peut **se faire livrer**. Chaque
 | Back Market | FR | https://www.backmarket.fr/fr-fr/help |
 | Electro Dépôt (France) | FR | https://www.electrodepot.fr/livraison |
 | Decathlon | FR | https://www.decathlon.fr/landing/livraison/_/R-a-livraison |
-| Cultura | FR, BE | https://www.cultura.com/aide (à revérifier : des sites de réexpédition affirment que Cultura ne livre pas la Belgique) |
 | Rue du Commerce | FR | https://www.rueducommerce.fr/aide/livraison |
 | Ubaldi | FR | https://www.ubaldi.com/livraison |
 | Leroy Merlin | FR | https://www.leroymerlin.fr/aide/livraison |
 | Conforama | FR | https://www.conforama.fr/aide/livraison |
 
-Adresses de recherche de Decathlon, Cultura, Ubaldi, Leroy Merlin et Conforama : non vérifiables par robot (réponse 403, aucun contournement) ; à contrôler à la main une fois.
+Adresses de recherche de Decathlon, Ubaldi, Leroy Merlin et Conforama : non vérifiables par robot (réponse 403, aucun contournement) ; à contrôler à la main une fois.
 
 ### Ce que montre chaque fiche
 
 - **Fiche France** `/fr/produit/<slug>/` : d'abord les offres chiffrées des magasins suivis qui livrent la France (aujourd'hui Gomibo, Lotana, Steam), classées par prix ; puis les boutiques françaises du rayon (`PAR_UNIVERS`), en liens de recherche (code-barres, sinon nom), affiliés quand le programme est actif. L'historique des prix et l'avis viennent de nos relevés et sont marqués « relevés en Belgique ». Sans offre livrable : aucun prix de magasin belge (ni Bol, ni Vanden Borre, ni Coolblue…) dans la barre d'achat, « Autres versions », « Modèle précédent » ou « Dans le même budget » (« Voir les boutiques » à la place), et le bouton mène à la première boutique française. Pas de données structurées `Product` sans offre livrable.
 - **Cartes produit** (listes, rayons, recherche par filtre) dans la variante : prix de la meilleure offre livrable en France ; sans elle, « Voir les boutiques » et pas de prix (`ProductCard`, correctifs de `france/patchs.mjs`).
 - **Lien Gomibo** : les prix Gomibo sont relevés sur gomibo.be (plan du site `Sitemap_be.xml`, pages `/fr/`, `config/sellers.mjs`). Le lien reste donc gomibo.be, qui livre la France : le prix affiché est celui de la page ouverte.
-- **Fiche belge** : inchangée, sauf le `hreflang` fr-FR et, dans « Comparer aussi », les boutiques françaises qui livrent la Belgique (Amazon.fr, Cdiscount, LDLC pour le high-tech, Cultura pour les jeux et liseuses). Le site néerlandais n'en montre pas (`AVEC_BOUTIQUES_FR`, `nl/patchs.mjs`).
+- **Fiche belge** : inchangée, sauf le `hreflang` fr-FR et, dans « Comparer aussi », les boutiques françaises qui livrent la Belgique (Amazon.fr, Cdiscount, LDLC pour le high-tech). Le site néerlandais n'en montre pas (`AVEC_BOUTIQUES_FR`, `nl/patchs.mjs`).
 
 ## Référencement
 
@@ -141,6 +140,10 @@ Awin, espace publicitaire « https://quandacheter.com/fr/ » (promo 3658973), é
 | Back Market FR | 25197 | `backmarket` |
 | alternate FR | 11424 | pas encore de marchand |
 | Sony FR | 55801 | pas encore de marchand |
+
+Envoyées le 9 décembre 2026 : Samsung FR, Zooplus FR, LIDL - FR, reBuy FR.
+
+Refusée le 10 décembre 2026 : Cultura FR (113876), « l'annonceur ne travaille pas avec ce type d'éditeurs ». Cultura est retiré des liens.
 
 Une fois accepté : `actif: true` sur la ligne du marchand.
 

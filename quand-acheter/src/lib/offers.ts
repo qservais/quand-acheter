@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { SELLERS } from "../../config/sellers.mjs";
 import { MERCHANTS } from "../../config/merchants.mjs";
-import { anciens, buyUrl, indexable, inStock, merchant, partenaire, stale, withVerdict, type Product } from "./data";
+import { allProducts, anciens, buyUrl, indexable, inStock, merchant, partenaire, stale, withVerdict, type Product } from "./data";
 export type Pt = [string, number, 1?]; // 1 : ancien prix
 export type Offer = { id: string; name: string; url: string; price: number; stock: boolean; store?: boolean; date: string; at?: string; own: boolean; aff: boolean; pts?: Pt[] };
 type Raw = { u: string; p: number; s: number; d: string; h?: [string, number][] };
@@ -28,4 +28,13 @@ export const listed = (p: Product) => indexable(p) || (!stale(p) && offers(p).fi
 let bh: Record<string, { h: [string, number][] }> | null = null;
 export const bolPts = (p: Product) => { bh ??= (() => { try { return JSON.parse(fs.readFileSync(path.join(process.cwd(), "data", "bol.json"), "utf8")); } catch { return {}; } })(); return bh![p.id]?.h; };
 // Courbe de chaque autre magasin affiché dans « Où l'acheter ».
-export const shops = (p: Product) => offers(p).filter((o) => !o.own && o.pts).map((o) => ({ id: o.id, name: o.name, pts: o.pts!, d: o.date, stock: o.stock, store: o.store }));
+export const shops = (p: Product) => { const l = offers(p).filter((o) => !o.own && o.pts).map((o) => ({ id: o.id, name: o.name, pts: o.pts!, d: o.date, stock: o.stock, store: o.store })); return [...l, ...memeCode(p, new Set([p.merchant, ...l.map((x) => x.id)]))]; };
+// Prix du marché : les fiches d'autres magasins qui portent le même code-barres (EAN). Courbes à part, au nom de leur magasin : jamais mêlées aux prix du marchand de la fiche.
+let parCode: Map<string, Product[]> | null = null;
+const code = (g: string | null) => (g && /^\d{8,14}$/.test(g) ? g.padStart(14, "0") : null);
+export function memeCode(p: Product, deja = new Set([p.merchant])) {
+  const g = code(p.gtin); if (!g) return [];
+  parCode ??= (() => { const m = new Map<string, Product[]>(); for (const x of allProducts()) { const k = code(x.gtin); if (k) (m.get(k) ?? m.set(k, []).get(k)!).push(x); } return m; })();
+  const vus = new Set(deja);
+  return (parCode.get(g) ?? []).filter((x) => x.id !== p.id && !vus.has(x.merchant) && vus.add(x.merchant)).map((x) => ({ id: x.merchant, name: merchant(x.merchant).name, pts: x.history.filter((h, i, t) => i === 0 || h.p !== t[i - 1].p || i === t.length - 1).map((h): Pt => (h.a ? [h.d, h.p, 1] : [h.d, h.p])), d: x.lastSeen, stock: inStock(x) && !stale(x) }));
+}

@@ -54,8 +54,8 @@ function composer(langue, d) {
 ${SOLDES ? `<tr><td style="padding:12px 6px 4px"><a href="${esc(site + T[langue].soldes.page + utm)}" style="display:inline-block;padding:14px 24px;border-radius:99px;background:#e8190c;color:#ffffff;font-size:16px;font-weight:700;text-decoration:none">${esc(t.bouton)} →</a></td></tr>` : ""}
 <tr><td style="padding:20px 6px 4px;font-size:22px;font-weight:700">${esc(t.une)}</td></tr>
 <tr><td>${grille(une, t, utm)}</td></tr>
-${blocs.map((u) => `{% if "|${u.slug}|" in contact.RAYONS %}<tr><td style="padding:28px 6px 4px;font-size:22px;font-weight:700">${esc(u.nom)}</td></tr><tr><td>${grille(u.items, t, utm)}</td></tr>{% endif %}`).join("\n")}
-{% if not (${aucun}) %}<tr><td style="padding:24px 6px 0;font-size:15px;line-height:1.5;color:#5c5c63">${esc(t.vide)}</td></tr>{% endif %}
+${blocs.map((u) => `<tr style="display:none"><td>{% if "|${u.slug}|" in contact.RAYONS %}</td></tr><tr><td style="padding:28px 6px 4px;font-size:22px;font-weight:700">${esc(u.nom)}</td></tr><tr><td>${grille(u.items, t, utm)}</td></tr><tr style="display:none"><td>{% endif %}</td></tr>`).join("\n")}
+<tr style="display:none"><td>{% if not (${aucun}) %}</td></tr><tr><td style="padding:24px 6px 0;font-size:15px;line-height:1.5;color:#5c5c63">${esc(t.vide)}</td></tr><tr style="display:none"><td>{% endif %}</td></tr>
 <tr><td style="padding:36px 6px 8px;font-size:13px;line-height:1.6;color:#5c5c63;border-top:1px solid #e4e4e7">${esc(t.pied)} <a href="${esc(site)}" style="color:#5c5c63">${esc(site.replace(/^https:\/\//, ""))}</a>.<br>
 <a href="${esc(site + t.page)}" style="color:#0d0d0d">${esc(t.rayons)}</a> · <a href="{{ unsubscribe }}" style="color:#0d0d0d">${esc(t.desinscrire)}</a></td></tr>
 </table></td></tr></table></body></html>`;
@@ -77,7 +77,8 @@ for (const langue of ["fr", "nl"]) {
     const l = await brevo("GET", `/contacts/lists/${cfg.liste}`).catch(() => null);
     if (l && (l.totalSubscribers ?? l.uniqueSubscribers) === 0) { console.log(`[lettre] ${langue} : liste Brevo vide, pas d'envoi`); continue; }
   }
-  const c = await brevo("POST", "/emailCampaigns", { name: SOLDES ? `Lettre ${langue} soldes ${auj}` : `Lettre ${langue} ${semaine()}`, subject: sujet, previewText: apercu, sender: { name: T[langue].nom, email: cfg.expediteur }, htmlContent: html, recipients: { listIds: [cfg.liste] } });
+  const c = await brevo("POST", "/emailCampaigns", { name: SOLDES ? `Lettre ${langue} soldes ${auj}` : `Lettre ${langue} ${semaine()}`, subject: sujet, previewText: apercu, sender: { name: T[langue].nom, email: cfg.expediteur }, htmlContent: html, recipients: { listIds: [cfg.liste] } }).catch((e) => { if (/no contacts associated/.test(String(e))) return null; throw e; });
+  if (!c) { console.log(`[lettre] ${langue} : aucun abonné dans la liste, pas d'envoi`); continue; }
   if (ESSAI) { await brevo("POST", `/emailCampaigns/${c.id}/sendTest`, { emailTo: [ESSAI] }); console.log(`[lettre] ${langue} : test envoyé (campagne ${c.id})`); continue; }
   await brevo("POST", `/emailCampaigns/${c.id}/sendNow`); console.log(`[lettre] ${langue} : campagne ${c.id} envoyée — « ${sujet} »`);
 }

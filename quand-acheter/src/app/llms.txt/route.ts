@@ -47,7 +47,7 @@ ${kind("marque").map((c) => `- [${c.h1}](${SITE_URL}${c.path}): ${c.items.length
 
 ## Guides
 
-${GUIDES.map((g) => `- [${g.title}](${SITE_URL}/guides/${g.slug}/): ${g.answer}`).join("\n")}
+${GUIDES.map((g) => `- [${g.title}](${SITE_URL}/guides/${g.slug}/): ${g.answer} (texte : ${SITE_URL}/md/guides/${g.slug}.md)`).join("\n")}
 - [Calendrier des achats](${SITE_URL}/calendrier/): mois favorables par catégorie
 
 ## Données

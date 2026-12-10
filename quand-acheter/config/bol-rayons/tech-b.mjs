@@ -4,12 +4,12 @@
 // les produits qui les citent (« AirPods - étui de charge », « avec télécommande »).
 export default {
   // bol : « Télévisions » (bol.com/be/fr/l/televisions/7291/)
-  televiseurs: { cats: ["7291"], max: 50,
+  televiseurs: { cats: ["7291"], max: 150,
     exclut: /^(support|meuble|télécommande|câble|housse|antenne|pied)|\b(support mural pour|support tv pour|meuble tv|protection d'écran)\b|protège-écran/i },
 
   // bol : « Écouteurs » (bol.com/be/fr/l/ecouteurs/8440/) et « Casques » (bol.com/be/fr/l/casques/33078/).
   // « Casques » mêle des casques gaming : ils vont au rayon casques-gaming.
-  "ecouteurs-casques": { cats: ["8440", "33078"], max: 40,
+  "ecouteurs-casques": { cats: ["8440", "33078"], max: 100,
     exclut: /^(étui|housse|coque|câble|chargeur|adaptateur|support|stand|embouts?|coussinets?|oreillettes|protection)|\b(gaming|gamer|de jeu|GXT|quantum|arctis|pulse explore|playstation|PS5|xbox|coussinets de rechange|embouts de rechange|pour airpods|pour galaxy buds)\b/i },
 
   // bol : « Barres de son » (bol.com/be/fr/l/barres-de-son/10730/)
@@ -17,7 +17,7 @@ export default {
     exclut: /^(support|fixation|câble|télécommande|housse)|\b(support mural pour|câble optique|télécommande de remplacement)\b/i },
 
   // bol : « Enceintes » (bol.com/be/fr/l/enceintes/34856/). Mêle quelques Nest Hub et chaînes compactes.
-  enceintes: { cats: ["34856"], max: 50,
+  enceintes: { cats: ["34856"], max: 100,
     exclut: /^(housse|étui|coque|support|câble|chargeur|sacoche|sac|batterie|pied)|\b(nest hub|echo show|micro-chaîne|chaîne stéréo|chaîne hi-fi|barre de son|housse pour|support mural pour)\b/i },
 
   // bol : « Vidéoprojecteurs » (bol.com/be/fr/l/videoprojecteurs/18115/). Beaucoup de mini-projecteurs sans marque ; le minPrice (150 €) en écarte une partie.
@@ -48,16 +48,16 @@ export default {
   // bol : « Consoles PS5 » (bol.com/be/fr/l/consoles-ps5/74743/), « Consoles Nintendo Switch 2 » (bol.com/be/fr/l/consoles-nintendo-switch-2/74793/),
   // « Consoles Nintendo Switch » (bol.com/be/fr/l/consoles-nintendo-switch/74818/), et les consoles Xbox Series X et S (74907, 74908).
   // Consoles seules ou en pack, pas les jeux ni les manettes. Cinq catégories : la limite de trois n'est qu'une habitude, l'API ne l'impose pas.
-  consoles: { cats: ["74743", "74793", "74818", "74907", "74908"], max: 30,
+  consoles: { cats: ["74743", "74793", "74818", "74907", "74908"], max: 60,
     exclut: /^(manette|housse|étui|coque|protection|station|support|câble|skin|sacoche|chargeur|carte|jeu)|\b(housse|protège-écran|verre trempé|skin|sticker|carte cadeau|station de charge|compatible avec)\b/i },
 
   // bol : « Casques de jeu » (bol.com/be/fr/l/casques-de-jeu/18210/)
-  "casques-gaming": { cats: ["18210"], max: 50,
+  "casques-gaming": { cats: ["18210"], max: 100,
     exclut: /^(support|stand|coussinets?|housse|étui|câble|adaptateur|new bee)|\b(headset stand|headset houder|houder|coussinets de rechange|oreillettes de rechange|support pour casque)\b/i },
 
   // bol : « Appareils photo hybrides » (bol.com/be/fr/l/appareils-photo-hybrides/8382/), « Appareils photo reflex » (bol.com/be/fr/l/appareils-photo-reflex/4074/),
   // « Appareils photo compacts » (bol.com/be/fr/l/appareils-photo-compacts/4071/). Pas la catégorie parente « Appareils photo » (4070), qui mêle instantanés, jetables et porte-clés.
-  "appareils-photo": { cats: ["8382", "4074", "4071"], max: 40,
+  "appareils-photo": { cats: ["8382", "4074", "4071"], max: 60,
     exclut: /^(batterie|chargeur|sac|sacoche|housse|étui|coque|trépied|courroie|carte|objectif|bouchon|protection|grip|câble|flash|bouchon)|\b(protège-écran|verre trempé|enfants?|kidizoom|jouet|jetable)\b/i },
 
   // bol : « Objectifs » (bol.com/be/fr/l/objectifs-de-camera/21080/). Mêle pare-soleil, lentilles de smartphone et étuis Instax.

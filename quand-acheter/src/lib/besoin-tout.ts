@@ -9,7 +9,7 @@ export type Face = { id: string; nom: string; opts: Opt[] };
 export type ItemT = { s: string; n: string; i: string; p: number; m: string; bas: boolean; b: string; f: string[]; d: number; r: number; g: number };
 type Unite = { u: string; v: number; max: boolean; texte: string };
 export type EnvieT = { eco: boolean; promo: boolean; haut: boolean; max: number; marques: string[]; opts: string[]; unites: Unite[]; mots: string[] };
-export type ChoixT = { titre: string; it: ItemT };
+export type ChoixT = { titre: string; it: ItemT; pourquoi: string };
 
 const sans = (t: string) => t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[’']/g, " ");
 const mots = (t: string) => sans(t).split(/[^a-z0-9+]+/).filter(Boolean);
@@ -109,14 +109,19 @@ export function choisirT(items: ItemT[], e: EnvieT, faces: Face[]): { choix: Cho
   const N = new Map(l.map((i) => [i, note(i)])), V = (i: ItemT) => N.get(i)!;
   const top = l.toSorted((a, b) => V(b) - V(a) || a.p - b.p), pris = new Set<number>(), choix: ChoixT[] = [];
   // Deux versions d'un même modèle (couleur, taille) ne prennent qu'une place.
-  const prend = (titre: string, it?: ItemT) => { if (it && !pris.has(it.g)) { pris.add(it.g); choix.push({ titre, it }); } };
-  prend("Le meilleur choix", top[0]);
+  const prend = (titre: string, it?: ItemT, pourquoi = "") => { if (it && !pris.has(it.g)) { pris.add(it.g); choix.push({ titre, it, pourquoi }); } };
+  // Pourquoi ce modèle : seulement des faits tirés de nos relevés et de la demande du visiteur.
+  const e2 = (x: number) => x.toLocaleString("fr-BE", { style: "currency", currency: "EUR", maximumFractionDigits: x % 1 ? 2 : 0 });
+  const demande = [...(e.max ? [`moins de ${e2(e.max)}`] : []), ...(e.marques.length ? ["la marque voulue"] : []), ...(groupes.length || e.unites.length ? ["vos critères"] : [])];
+  const raison1 = (i: ItemT) => [demande.length && !assoupli.length ? `Respecte ${demande.join(", ")}` : "", i.bas ? "à son prix le plus bas relevé" : i.d <= -50 ? `${Math.round(-i.d / 10)} % sous son prix le plus haut` : ""].filter(Boolean).join(", ");
+  prend("Le meilleur choix", top[0], raison1(top[0]) || "Le mieux placé pour votre recherche");
   const base = V(top[0]), seuil = base - Math.max(0.15, Math.abs(base) * 0.2);
   // Moins cher que le premier choix, sinon rien : l'étiquette doit rester vraie. Pas proposé à qui veut le haut de gamme.
-  if (!e.haut) prend("Moins cher, presque aussi bien", l.filter((i) => V(i) >= seuil && i.p < top[0].p * 0.9 && !pris.has(i.g)).toSorted((a, b) => a.p - b.p)[0]);
+  if (!e.haut) { const m = l.filter((i) => V(i) >= seuil && i.p < top[0].p * 0.9 && !pris.has(i.g)).toSorted((a, b) => a.p - b.p)[0]; if (m) prend("Moins cher, presque aussi bien", m, `${e2(top[0].p - m.p)} de moins que le meilleur choix${m.bas ? ", à son prix le plus bas relevé" : ""}`); }
   // La plus forte baisse par rapport au prix le plus haut déjà vu, si elle vaut la peine (5 % ou plus).
-  prend("La meilleure affaire", l.filter((i) => i.d <= -50 && !pris.has(i.g)).toSorted((a, b) => a.d - b.d || V(b) - V(a))[0]);
-  for (const i of top) if (choix.length < 3) prend("Autre bon choix", i);
+  const a = l.filter((i) => i.d <= -50 && !pris.has(i.g)).toSorted((x, y) => x.d - y.d || V(y) - V(x))[0];
+  if (a) prend("La meilleure affaire", a, `La plus forte baisse : ${Math.round(-a.d / 10)} % sous son prix le plus haut relevé (${e2(Math.round(a.p / (1 + a.d / 1000)))})`);
+  for (const i of top) if (choix.length < 3) prend("Autre bon choix", i, raison1(i) || "Bien placé pour votre recherche");
   return { choix, assoupli, lus };
 }
 

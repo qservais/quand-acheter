@@ -9,6 +9,9 @@ import Banniere from "@/components/Banniere";
 import PourVous from "@/components/PourVous";
 import "./accueil.css";
 import Search from "@/components/Search";
+import Hero from "@/components/Hero";
+import { Fragment } from "react";
+import "./hero.css";
 import { live, inStock, navCategories, withVerdict, eur, MONTHS, byCategory, groups, univers, partenaire, partenairesDabord, meta } from "@/lib/data";
 import { split } from "@/lib/title";
 import Gaps from "@/components/Gaps";
@@ -35,6 +38,9 @@ export default function Home() {
   const photo = stock.filter((p) => p.image), drop = (p: (typeof ps)[number]) => p.v.current / p.history.find((h) => Date.now() - Date.parse(h.d) < 548 * 864e5)!.p - 1;
   const WANTED = /oled evo 55|nintendo switch 2 \(|iphone 17 pro max|dyson v15|airpods pro|ipad|fenix 8|macbook|surface laptop|alpha|saros|odyssey|sonos move|airfryer/i;
   const picks = [...partenairesDabord(photo.filter((p) => drop(p) < -0.05).sort((x, y) => drop(x) - drop(y))), ...partenairesDabord(photo.filter((p) => WANTED.test(p.name)).sort((x, y) => y.v.current - x.v.current)), ...partenairesDabord(photo)];
+  // Scènes du hero (ancien héro, préféré par le propriétaire le 10/12/2026) : une par rayon, plus fortes baisses d'abord.
+  const scenes = navCategories.map((c) => picks.find((p) => p.category === c.slug)).filter((p) => !!p).slice(0, 9).sort((x, y) => drop(x) - drop(y))
+    .map((p) => ({ slug: p.slug, name: p.name, base: split(p.name).base, specs: split(p.name).specs.join(", "), image: p.image!, tone: p.v.tone, category: navCategories.find((c) => c.slug === p.category)!.name, points: p.history.map(({ d, p: x }) => ({ d, p: x })) }));
   // Le rendez-vous du moment, seulement quand il approche.
   const near = (d: string, before: number, after: number) => { const x = (Date.parse(d) - Date.now()) / 864e5; return x <= before && x >= -after; }, y = new Date().getUTCFullYear(), sale = nextSales();
   const soon = near(cyberMonday(y), 6, 1.2) ? { href: "/cyber-monday/", name: `Cyber Monday ${y}` } : near(sale.from, 31, 28) ? { href: "/soldes/", name: sale.name } : new Date().getUTCMonth() === 11 && new Date().getUTCDate() < 25 ? { href: "/idees-cadeaux/", name: "Idées cadeaux" } : null;
@@ -59,10 +65,12 @@ export default function Home() {
   const vus = new Set<string>(), img = (l: { id: string; image?: string | null }[], n: number) => l.filter((p) => p.image && !vus.has(p.id) && !!vus.add(p.id)).slice(0, n);
   const fortes = img(partenairesDabord(uniques(drops)), 5), campImg = img(good, 3), ecart = gapTop.find((g) => g.p.image), top = fortes[0] as (typeof ps)[number] | undefined, tq = top && quote(top);
   return (<>
-    <section className="acc-t" aria-label="Recherche">
-      <h1>J’achète ou j’attends ? <span>Prix high-tech en Belgique</span></h1>
+    <Hero scenes={scenes}>
+      <h1><span className="sr">J’achète ou j’attends ? Prix high-tech en Belgique</span>
+        {["J’achète", "ou j’attends ?"].map((l, n) => <span key={l} className="big" aria-hidden="true">{[...l].map((x, i) => <Fragment key={i}>{x === " " ? "\u00a0" : <span style={{ "--i": n * 6 + i } as React.CSSProperties}>{x}</span>}</Fragment>)}</span>)}
+      </h1>
       <Search />
-    </section>
+    </Hero>
     <section className="vt" aria-label="À la une">
       <div className={`vt-g${camp.href === "/calendrier/" ? " vt-n" : ""}`}><span className="vt-e">{camp.e}</span><a className="vt-t" href={camp.href}>{camp.t}</a>{camp.s && <p>{camp.s}</p>}
         {camp.l.length > 0 && <div className="vt-l">{camp.l.map(([h, t]) => <a key={h} href={h}>{t}</a>)}</div>}

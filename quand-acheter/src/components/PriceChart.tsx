@@ -48,7 +48,7 @@ export default function PriceChart({ bol, ...p }: Props) {
   const [live, setLive] = useState<{ prix: number; nom: string } | null>(null);
   useEffect(() => { const on = (e: Event) => setLive((e as CustomEvent).detail); addEventListener("qa-bol", on); return () => removeEventListener("qa-bol", on); }, []);
   const props = useMemo(() => { if (!live) return p; const d = new Date().toISOString().slice(0, 10), pts: [string, number][] = [...(bol ?? []).filter((x) => x[0] < d), [d, live.prix]];
-    return { ...p, shops: [...p.shops, { id: "bol", name: live.nom, pts, d, stock: true }] }; }, [live, bol, p.history, p.shops, p.merchant, p.id]); // eslint-disable-line react-hooks/exhaustive-deps
+    return { ...p, shops: [...p.shops.filter((s) => s.id !== "bol"), { id: "bol", name: live.nom, pts, d, stock: true }] }; }, [live, bol, p.history, p.shops, p.merchant, p.id]); // eslint-disable-line react-hooks/exhaustive-deps
   return props.history.length < 2 && !props.shops.length ? <First h={props.history[0]} merchant={props.merchant} /> : <Chart {...props} />;
 }
 

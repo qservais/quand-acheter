@@ -3,7 +3,7 @@ import { page as share } from "@/lib/share";
 import { MONTHS, rond } from "@/lib/data";
 import { moisDuCalendrier, rayonsParUnivers, UNIVERS, type Mois, type Phare } from "@/lib/calendrier";
 import "./calendrier.css";
-export const metadata = share({ title: "Calendrier : quel mois acheter quoi ?", description: "Le calendrier des meilleurs moments pour acheter TV, smartphones, ordinateurs, consoles et électroménager en Belgique.", path: "/calendrier/", img: "calendrier" });
+export const metadata = share({ title: "Quel est le meilleur moment pour acheter ? Calendrier mois par mois", description: "Le calendrier des meilleurs moments pour acheter TV, smartphones, ordinateurs, consoles et électroménager en Belgique.", path: "/calendrier/", img: "calendrier" });
 
 const Maj = (s: string) => s[0].toUpperCase() + s.slice(1);
 const u = (nom: string) => `u-${Math.max(0, UNIVERS.indexOf(nom))}`;

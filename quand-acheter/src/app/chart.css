@@ -71,3 +71,12 @@
 a.pp-gauge{color:inherit;text-decoration:none}.pp-gv{align-self:end;font-size:14px;font-weight:600;color:var(--muted);transition:color .2s}
 .pp-m{cursor:zoom-in}.po-best a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;transition:text-decoration-color .2s}
 @media (hover:hover){a.pp-gauge:hover .pp-gv{color:var(--ink)}.po-best a:hover{text-decoration-color:var(--red)}}
+/* Ordinateur : « Suivre ce prix » et « Me le rappeler » côte à côte ; « Chercher chez » en deux colonnes, plus discret (pas de prix connu), affiliés d'abord. */
+@media (min-width:761px){
+.pp-act{display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px 12px;margin-top:16px}
+.pp-act>.fol{display:contents}.pp-act .fol>*{order:2}.pp-act .fol>.remind{order:0}
+.pp .pp-act>.remind{order:1;display:inline-flex;margin:0}.pp-act>.rap{order:3;flex-basis:100%;margin-top:0}
+.pp-else{grid-template-columns:1fr 1fr}
+.pp-else a{min-height:44px;font-size:15px;background:none;box-shadow:inset 0 0 0 1px var(--line)}
+.pp-else a:hover{background:var(--sand)}
+}

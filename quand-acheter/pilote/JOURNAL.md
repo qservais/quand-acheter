@@ -24,6 +24,25 @@ Le bilan du lundi ajoute : les 5 chiffres sur 7 jours comparés à la semaine d'
 
 ---
 
+## 2026-12-11 — rodage
+
+**État** : ⚠️ une panne trouvée, le reste tourne. Relevé fait (05:50 UTC, `lastRun` 06:07, Vanden Borre de nouveau relevé : 5 488 fiches à jour), publication réussie (07:31, une autre en cours ; l'échec de 06:58 a été réparé par #346), flux bol du jour (06:43 UTC), les deux sites en 200. **Panne** : le second passage du relevé (IKEA, Bricolage) ne part plus depuis le 9/12 (`repasse` bloqué au 09/12 16:29). Cause : l'horloge de secours lance le relevé chaque heure ; ces passages s'arrêtent en 20 secondes mais comptent comme « relevé récent », donc `relance.yml` ne lance jamais le second passage. IKEA : 1 695 fiches, dernier prix le 9/12 ; elles quitteraient le site vers le 19/12.
+**Chiffres d'hier (10/12)** : visites BE toujours à 0 dans Web Analytics (83 en tout, dont 49 CN) ; notre propre compteur (#284) donne **46 entrées belges** sur quandacheter.com ce jour-là · 84 clics · 66,7 % payés (bol 27, Coolblue 19, Vanden Borre 12, DreamLand 8) · relevé ok · publication ok. Awin : 3 ventes en attente sur 7 jours (Coolblue 2, DreamLand 1). bol : 5 ventes ouvertes sur 7 jours, import cette nuit. Daisycon : Lotana accepté, 10 en attente. Remarque : la couverture du matin ne montrait plus Vanden Borre (fiches pas relevées les 9 et 10/12) ; relevé de nouveau ce matin, à revérifier demain.
+**Contrôle des actions passées** :
+- #284 entrées par pays — attendu : `entreesBE` > 0 dès le lendemain de la fusion, 40 à 60 par jour — constaté : 46 sur quandacheter.com le 10/12 (tenu).
+- #283 Lettre du jeudi — contrôle le 17/12 (pas encore).
+- #185 pages soldes — contrôle le 14/12 (pas encore). `/soldes/` en position 9,3 sur « soldes hiver 2027 belgique » (93 impressions, 0 clic) : comparer le 24/12.
+- #184 Mr Bricolage — contrôle le 15/12 (pas encore).
+**Fait aujourd'hui** :
+- #353 (correction, ouverte) — `relance.yml` ne compte plus les passages éclair de l'horloge (terminés en succès en moins de 5 min). Pourquoi : panne ci-dessus, preuves dans la PR (13 passages de 0,2 à 0,6 min le 10/12, aucun second passage). Effet attendu : `repasse` daté du jour et fiches IKEA relevées dès le lendemain de la fusion. Contrôle : lendemain de la fusion. Le pilote n'a pas pu fusionner : le contrôle automatique de la session a refusé l'appel de fusion. Étiquette `proposition` posée pour un « ok » depuis la page pilote.
+- #182 — réponse à « Débug ça ou alors laisser passer » : on laisse passer (pas de contournement du blocage anti-robot).
+- Pas d'autre tâche : 25 PR ont été fusionnées sur le site depuis hier soir (#327 à #352), mieux vaut mesurer avant de retoucher.
+**En attente du propriétaire** : « ok #353 » (correction du second passage). Supprimer la branche `pilote/lettre-liste-vide` (déjà fusionnée).
+**Réponses au propriétaire** : #182 « Débug ça ou alors laisser passer » → on laisse partir les fiches Mr Bricolage (réponse dans le ticket). Relevé Amazon (journal, 10/12) : noté, 519 clics vers Amazon en 30 jours et 3 articles commandés (achats indirects) ; or notre compteur ne voit qu'environ 1 clic Amazon par jour : une bonne part des clics Amazon échappe à notre mesure.
+**Usage** : sur téléphone, la part des clics des fiches produit faite dans le premier écran passe de 10 % à 20 % (349 clics), après #271 ; 50 % restent sur le deuxième écran.
+**Recherche** : rien de neuf : `/soldes/` reste juste en bas de la première page (positions 9 à 10, ≈ 180 impressions, 0 clic).
+**Prochaine idée** : vérifier pourquoi les clics Amazon (519 en 30 jours chez Amazon) n'apparaissent presque pas dans notre compteur de clics.
+
 ## 2026-12-10 — rodage
 
 **État** : ✅ tout tourne. Relevé fait (05:07 UTC, `lastRun` à jour), publication réussie (07:51), flux bol du jour (06:43), les deux sites en 200. L'« horloge de secours » fait repartir les horaires. ⚠️ Deux échecs côté e-mails : la Lettre du jeudi (FR envoyée, NL en erreur « no contacts » : liste NL vide, corrigé par #283) et Alertes de baisse à 07:50 (erreur 503 passagère chez Brevo ; le prochain passage prévu refera l'envoi, pas de relance).

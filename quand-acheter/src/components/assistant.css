@@ -1,116 +1,109 @@
-/* Assistant d'achat : fil de discussion, réponses et cartes produits. */
-.as-fil{display:flex;flex-direction:column;gap:14px;margin:0 0 16px}
-.as-b{max-width:900px;padding:16px 20px;border-radius:20px 20px 20px 6px;background:var(--paper)}
-.as-b>p{margin:0 0 10px}.as-b>p:last-child{margin:0}
-.as-moi{align-self:flex-end;max-width:70%;margin:0;padding:12px 18px;border-radius:20px 20px 6px 20px;background:var(--ink);color:var(--paper)}
-.as-ok b{color:var(--good)}.as-att b{color:var(--red)}
-.as-l{margin:0 4px;padding:2px 10px;border:0;border-radius:var(--pill);background:var(--sand);font:inherit;font-size:14px;cursor:pointer}
-.as-r{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 0;padding:0;list-style:none}
-.as-dots{width:fit-content;animation:as-p 1s infinite alternate}@keyframes as-p{from{opacity:.4}}
-.as-n{margin:14px 0 0;font-size:13px;color:var(--muted)}
-.as .bs-ex{margin:0 0 10px}
-@media (max-width:760px){.as-r{grid-template-columns:1fr}.as-moi{max-width:90%}}
-/* Plein écran : bouton flottant et fenêtre. */
-.as-o{position:fixed;right:18px;bottom:calc(96px + env(safe-area-inset-bottom));z-index:50;min-height:48px;padding:0 20px;border:0;border-radius:var(--pill);background:var(--ink);color:var(--paper);font:inherit;font-weight:600;cursor:pointer;box-shadow:0 8px 24px rgb(0 0 0/.18)}
-.as-d{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--sand);color:var(--ink)}
-.as-d::backdrop{background:rgb(0 0 0/.4)}
-.as-d[open]{display:flex;flex-direction:column}
-.as-h{display:flex;align-items:center;justify-content:space-between;padding:12px clamp(16px,3vw,32px);border-bottom:1px solid var(--line);background:var(--paper)}
-.as-x{width:44px;height:44px;border:0;border-radius:50%;background:var(--sand);font-size:18px;cursor:pointer}
-.as-in{flex:1;overflow-y:auto;padding:clamp(12px,3vw,32px)}
-.as-in .as{max-width:1100px;margin:0 auto}
-.as-d .as{display:flex;flex-direction:column;min-height:100%}
-.as-d .as-fil{flex:1}
-@media print{.as-o{display:none}}
-/* Ordinateur : le bouton vit dans l'en-tête, en haut à droite, à côté de « Mes produits ». Téléphone : il reste flottant en bas. */
-@media (min-width:761px){.tools{display:flex;align-items:center;gap:8px}.as-o{position:static;min-height:40px;padding:0 16px;box-shadow:none;font-size:15px;white-space:nowrap}}
+/* Assistant d'achat (plein écran depuis le bouton ✦, et page /assistant).
+   Une seule feuille, écrite d'un bloc : fil de discussion au style du site (papier blanc, encre, rouge),
+   réponses sans cadre à côté d'un petit ✦, cartes produits du site, composeur collé en bas. */
+
+/* ---------- Bouton d'ouverture ---------- */
+.as-o{position:fixed;right:14px;bottom:calc(92px + env(safe-area-inset-bottom));z-index:50;display:grid;place-items:center;width:52px;height:52px;padding:0;border:0;border-radius:50%;background:var(--ink);color:var(--paper);font:inherit;font-size:20px;cursor:pointer;box-shadow:0 8px 24px rgb(0 0 0/.18);transition:transform .2s var(--ease)}
+.as-o:active{transform:scale(.94)}
+.as-lb{display:none}
+body:has(.buybar) .as-o{display:none}
+@media (min-width:761px){
+  .tools{display:flex;align-items:center;gap:8px}
+  .as-o{position:static;display:inline-flex;gap:6px;width:auto;height:auto;min-height:40px;padding:0 16px;border-radius:var(--pill);box-shadow:none;font-size:15px;font-weight:600;white-space:nowrap}
+  .as-lb{display:inline}
+}
 @media (max-width:760px){.site-head nav.tools{display:contents}.tools>:not(.as-o,.as-d){display:none}}
-/* Cartes : celles du site (.product), avec l'étiquette du choix au-dessus et le lien marchand dessous. */
-.as-c{display:flex;flex-direction:column;gap:8px;min-width:0;animation:as-in .45s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--k,0) * 90ms + 120ms)}
-.as-c>small{font-size:13px;font-weight:700;color:var(--red);letter-spacing:.01em}
-.as-c .product{flex:1;max-width:none;width:100%}
-.as-c .product .nm{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.as-go{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:var(--pill);background:var(--ink);color:var(--paper);font-weight:600;font-size:15px;text-decoration:none;transition:transform .15s,background .15s}
-.as-go:hover{background:var(--red)}.as-go:active{transform:scale(.97)}
-/* Bulles qui arrivent, réflexion animée. */
-.as-b,.as-moi{animation:as-in .35s cubic-bezier(.2,.8,.2,1) both}
-.as-moi{transform-origin:right bottom}
-@keyframes as-in{from{opacity:0;transform:translateY(10px) scale(.98)}}
-.as-dots{display:flex;align-items:center;gap:5px;width:fit-content;color:var(--muted);font-size:14px}
+@media print{.as-o{display:none}}
+
+/* ---------- Fenêtre plein écran ---------- */
+.as-d{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--paper);color:var(--ink)}
+.as-d[open]{display:flex;flex-direction:column}
+.as-d::backdrop{background:rgb(0 0 0/.4)}
+.as-h{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding:8px clamp(16px,3vw,32px);border-bottom:1px solid var(--line);background:var(--paper)}
+.as-h b{font-size:16px;font-weight:700;letter-spacing:-.01em}
+.as-x{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:var(--sand);color:var(--ink);font-size:17px;cursor:pointer}
+.as-x:hover{background:var(--fog)}
+.as-in{flex:1;overflow-y:auto;overscroll-behavior:contain}
+/* Ouverture en cercle depuis le bouton, contenu qui suit. */
+.as-d[open]{animation:as-rond .6s cubic-bezier(.65,0,.25,1) both}
+.as-d[open] .as-h,.as-d[open] .as-in{animation:as-in .4s .35s cubic-bezier(.2,.8,.2,1) both}
+@keyframes as-rond{from{clip-path:circle(24px at var(--ox,calc(100% - 40px)) var(--oy,calc(100% - 118px)))}to{clip-path:circle(150% at var(--ox,calc(100% - 40px)) var(--oy,calc(100% - 118px)))}}
+.as-d::backdrop{animation:as-fond .4s both}@keyframes as-fond{from{opacity:0}}
+
+/* ---------- Le fil ---------- */
+/* .as reprend la classe .bs (besoin.css) pour le formulaire : on en retire le cadre sable. */
+.as.bs{display:flex;flex-direction:column;min-height:100%;max-width:760px;margin:0 auto;padding:20px clamp(16px,3vw,32px) 0;border-radius:0;background:none}
+.as-fil{display:flex;flex:1;flex-direction:column;gap:22px;padding-bottom:8px}
+.as-moi{align-self:flex-end;max-width:82%;margin:0;padding:11px 16px;border-radius:22px 22px 6px 22px;background:var(--ink);color:var(--paper);font-size:16px;line-height:1.4;font-weight:400}
+/* Réponse : sans bulle, un petit ✦ en tête. */
+.as-b{position:relative;margin:0;padding:0 0 0 38px;font-size:16px;line-height:1.5;font-weight:300}
+.as-b::before{content:"✦";position:absolute;left:0;top:0;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--paper);font-size:12px;line-height:1}
+.as-b>p{margin:0 0 12px}.as-b>p:last-child{margin-bottom:0}
+.as-b a{color:var(--ink)}
+.as-q{font-size:14px;color:var(--muted)}
+.as-ques{font-size:18px;font-weight:700;letter-spacing:-.01em}
+.as-v{margin:0 0 6px}
+.as-v+.as-q{margin-bottom:14px}
+.as-v span{display:inline-flex;align-items:center;gap:8px;min-height:32px;padding:0 14px;border-radius:var(--pill);font-size:15px;font-weight:600}
+.as-v span::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.as-v.ok span{background:#e3f3ea;color:var(--good)}
+.as-v.att span{background:#fdeae8;color:var(--up)}
+.as-gd{display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.as-l{min-height:36px;margin:4px 0 0 6px;padding:0 12px;border:0;border-radius:var(--pill);background:var(--sand);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+/* Réflexion : trois points. */
+.as-dots{display:flex;align-items:center;gap:5px;min-height:26px;color:var(--muted);font-size:14px}
 .as-dots i{width:7px;height:7px;border-radius:50%;background:var(--ink);animation:as-bond 1s infinite ease-in-out}
 .as-dots i:nth-child(2){animation-delay:.15s}.as-dots i:nth-child(3){animation-delay:.3s}
 .as-dots span{margin-left:8px}
 @keyframes as-bond{0%,80%,100%{transform:translateY(0);opacity:.35}40%{transform:translateY(-5px);opacity:1}}
-.as-new{font-weight:600}
-@media (prefers-reduced-motion:reduce){.as-c,.as-b,.as-moi,.as-dots i{animation:none}}
-.as-why{margin:-2px 0 2px;font-size:14px;line-height:1.35;color:var(--ink);min-height:2.7em}
-/* Ouverture en cercle depuis le bouton, contenu qui suit. */
-.as-d[open]{animation:as-rond .6s cubic-bezier(.65,0,.25,1) both}
-.as-d[open] .as-h,.as-d[open] .as-in{animation:as-in .4s .35s cubic-bezier(.2,.8,.2,1) both}
-@keyframes as-rond{from{clip-path:circle(24px at var(--ox,calc(100% - 60px)) var(--oy,calc(100% - 60px)))}to{clip-path:circle(150% at var(--ox,calc(100% - 60px)) var(--oy,calc(100% - 60px)))}}
-.as-d::backdrop{animation:as-fond .4s both}@keyframes as-fond{from{opacity:0}}
-@media (prefers-reduced-motion:reduce){.as-d[open],.as-d[open] .as-h,.as-d[open] .as-in,.as-d::backdrop{animation:none}}
-@media (max-width:760px){.as-o{width:52px;height:52px;min-height:0;padding:0;display:grid;place-items:center;font-size:20px;right:14px;bottom:calc(92px + env(safe-area-inset-bottom))}.as-lb{display:none}body:has(.buybar) .as-o{display:none}}
-/* v2 : cartes au style du site, alignées (3 colonnes égales sur ordinateur, défilement horizontal sur téléphone). */
-.as .as-r{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
-.as .as-c{gap:10px}
+.as-b,.as-moi{animation:as-in .35s cubic-bezier(.2,.8,.2,1) both}
+.as-moi{transform-origin:right bottom}
+@keyframes as-in{from{opacity:0;transform:translateY(10px) scale(.98)}}
+
+/* ---------- Cartes produits ---------- */
+.as-r{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin:4px 0 12px;padding:0;list-style:none}
+.as-c{position:relative;display:flex;flex-direction:column;gap:10px;min-width:0;padding:12px;border-radius:22px;background:var(--paper);box-shadow:0 0 0 1px var(--line);animation:as-in .45s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--k,0) * 90ms + 120ms)}
 .as-k{display:flex;flex:1;flex-direction:column;gap:6px;min-width:0;color:inherit;text-decoration:none}
-.as-img{position:relative;display:grid;place-items:center;aspect-ratio:1;border-radius:20px;background:var(--sand);overflow:hidden}
-.as-img img{width:78%;height:78%;object-fit:contain;mix-blend-mode:multiply;transition:scale .25s}
+.as-img{position:relative;display:grid;place-items:center;aspect-ratio:1;border-radius:16px;background:var(--sand);overflow:hidden}
+.as-img img{width:80%;height:80%;object-fit:contain;mix-blend-mode:multiply;transition:scale .25s var(--ease)}
 .as-k:hover .as-img img{scale:1.04}
-.as-img .tag{position:absolute;top:10px;left:10px}
-.as-t{font-size:13px;font-weight:700;color:var(--red)}
-.as-nm{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em;font-size:15px;line-height:1.3}
-.as-k:hover .as-nm{text-decoration:underline}
-.as-px{display:flex;align-items:baseline;gap:8px}.as-px b{font-size:18px}.as-px em{font-style:normal;font-weight:600;font-size:14px;color:var(--good)}
-.as .as-why{margin:0;min-height:0;font-size:14px;line-height:1.35;color:var(--muted)}
-.as-pr button{font-weight:600}
-.as-gd{font-weight:600}
-@media (max-width:760px){.as .as-r{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:72%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;overscroll-behavior-x:contain}.as .as-c{scroll-snap-align:start}}
-@media (prefers-reduced-motion:reduce){.as-img img{transition:none}}
-/* v3 : un vrai fil de discussion au style du site. Réponses sans cadre, à côté d'un petit ✦ ; verdict en pastille ;
-   critères en gris ; cartes compactes (photo à gauche) au téléphone ; composeur collé en bas. */
-.as-d{background:var(--paper)}
-.as-h{border-bottom:1px solid var(--line)}
-.as-h :is(h2,strong,b,span){font-weight:700;letter-spacing:-.01em}
-.as-x{color:var(--ink)}
-.as-fil{gap:22px}
-.as-b{position:relative;max-width:760px;padding:0 0 0 40px;border-radius:0;background:none;font-size:16px;line-height:1.5}
-.as-b::before{content:"✦";position:absolute;left:0;top:-2px;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--paper);font-size:13px}
-.as-b>p{margin:0 0 12px}
-.as-moi{max-width:80%;padding:10px 16px;border-radius:22px 22px 6px 22px;font-size:16px;line-height:1.4}
-.as button{color:var(--ink);font:inherit}
-.as a{color:inherit}
-.as-q{font-size:14px;color:var(--muted)}
-.as-ques{font-size:18px;font-weight:700;letter-spacing:-.01em}
-.as-v span{display:inline-flex;align-items:center;gap:8px;min-height:34px;padding:0 14px;border-radius:var(--pill);font-size:15px;font-weight:700}
-.as-v span::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
-.as-v.ok span{background:#e3f3ea;color:var(--good)}
-.as-v.att span{background:#fdeae8;color:var(--red)}
-.as-gd{display:inline-flex;align-items:center;min-height:40px;font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
-.as-l{margin:0 0 0 6px;min-height:32px;padding:0 12px;background:var(--sand)}
-.as .as-r{margin:4px 0 14px}
-.as-c{padding:12px;border-radius:22px;background:var(--paper);box-shadow:0 0 0 1px var(--line),0 6px 18px rgb(0 0 0/.05)}
-.as-t{display:inline-block;width:fit-content;padding:3px 10px;border-radius:var(--pill);background:var(--sand);color:var(--ink);font-size:12px}
-.as-px b{font-size:20px;letter-spacing:-.02em}
-.as-go{min-height:46px;font-size:15px}
-.as-dots{padding-left:40px}
-.as>.bs-ex{flex-wrap:nowrap;overflow-x:auto;margin:0 calc(clamp(12px,3vw,32px)*-1) 10px;padding:2px clamp(12px,3vw,32px);scrollbar-width:none}
-.as>.bs-ex::-webkit-scrollbar{display:none}
-.as>.bs-ex button{flex:none;background:var(--sand);box-shadow:none}
-.as-d .bs-f{position:sticky;bottom:0;max-width:none;margin:0 calc(clamp(12px,3vw,32px)*-1);padding:8px clamp(12px,3vw,32px) calc(8px + env(safe-area-inset-bottom));border-radius:0;background:var(--paper);box-shadow:0 -1px 0 var(--line)}
-.as-d .bs-f input{border-radius:var(--pill);background:var(--sand)}
-.as-d .bs-f .btn{min-width:48px;padding:0 18px}
+.as-img .tag{top:8px;left:8px;font-size:11px}
+.as-t{align-self:flex-start;justify-self:start;padding:3px 10px;border-radius:var(--pill);background:#fdeae8;color:var(--up);font-size:12px;font-weight:600;line-height:1.4}
+.as-nm{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:15px;font-weight:500;line-height:1.3;white-space:normal;overflow-wrap:anywhere}
+.as-k:hover .as-nm{text-decoration:underline;text-underline-offset:3px}
+.as-px{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px}
+.as-px b{font-size:20px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.as-px em{font-style:normal;font-weight:600;font-size:13px;color:var(--good)}
+.as-why{font-size:13px;line-height:1.4;color:var(--muted);overflow-wrap:anywhere}
+.as-c .as-go{display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:0 16px;border-radius:var(--pill);background:var(--ink);color:var(--paper);font-size:15px;font-weight:600;text-decoration:none;transition:background-color .15s,transform .15s}
+.as-c .as-go:hover{background:var(--red)}.as-c .as-go:active{transform:scale(.97)}
+.as-c .as-go:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+/* Téléphone : photo à gauche, texte à droite, bouton magasin sur toute la largeur. */
 @media (max-width:760px){
-  .as-b{padding-left:0;padding-top:36px}
-  .as-b::before{top:0}
-  .as .as-r{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:1fr;overflow:visible;gap:12px}
-  .as-c{display:grid;grid-template-columns:96px minmax(0,1fr);gap:4px 12px;padding:10px}
-  .as-k{display:contents}
-  .as-img{grid-row:1/6;width:96px;height:96px;aspect-ratio:auto;border-radius:16px}
+  .as-r{grid-template-columns:1fr;gap:12px}
+  .as-c{padding:10px}
+  .as-k{display:grid;grid-template-columns:104px minmax(0,1fr);grid-auto-rows:min-content;column-gap:12px;row-gap:4px;align-items:start}
+  .as-img{grid-column:1;grid-row:1/span 5;width:104px;height:104px;aspect-ratio:auto}
   .as-img .tag{display:none}
-  .as-nm{min-height:0;font-size:15px}
-  .as .as-why{font-size:13px}
-  .as-go{grid-column:1/-1;margin-top:6px}
-  .as-n{font-size:12px}
+  .as-k>:not(.as-img){grid-column:2}
+  .as-nm{font-size:15px}
+  .as-px b{font-size:19px}
 }
+
+/* ---------- Suggestions et composeur (collés en bas) ---------- */
+.as-pied{position:sticky;bottom:0;z-index:2;margin:0 calc(clamp(16px,3vw,32px)*-1);padding:10px clamp(16px,3vw,32px) calc(10px + env(safe-area-inset-bottom));background:var(--paper);box-shadow:0 -1px 0 var(--line)}
+.as .bs-ex{flex-wrap:nowrap;gap:8px;margin:0 calc(clamp(16px,3vw,32px)*-1) 10px;padding:0 clamp(16px,3vw,32px);overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
+.as .bs-ex::-webkit-scrollbar{display:none}
+.as .bs-ex button{flex:none;min-height:40px;padding:0 14px;border:0;border-radius:var(--pill);background:var(--sand);box-shadow:none;color:var(--ink);font:inherit;font-size:14px;white-space:nowrap;cursor:pointer}
+.as .bs-ex button:hover{background:var(--fog)}
+.as .as-new{font-weight:600}
+.as-b .bs-ex{margin:8px 0 0;padding:0;flex-wrap:wrap}
+.as-pr button{font-weight:600}
+.as .bs-f{flex-direction:row;max-width:none;margin:0;padding:4px;border-radius:var(--pill);background:var(--sand);box-shadow:none}
+.as .bs-f:focus-within{box-shadow:0 0 0 2px var(--ink)}
+.as .bs-f input{min-height:46px;padding:0 16px;font-size:16px}
+.as .bs-f .btn{min-height:46px;padding:0 20px;border-radius:var(--pill);background:var(--ink);color:var(--paper);font-size:15px;font-weight:600}
+.as .bs-f .btn:disabled{opacity:.5;cursor:default}
+.as-n{margin:10px 0 0;font-size:12px;line-height:1.4;color:var(--muted)}
+
+@media (prefers-reduced-motion:reduce){.as-c,.as-b,.as-moi,.as-dots i,.as-d[open],.as-d[open] .as-h,.as-d[open] .as-in,.as-d::backdrop,.as-img img{animation:none;transition:none}}

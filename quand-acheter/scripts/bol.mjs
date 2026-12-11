@@ -11,7 +11,7 @@ import { DATA, json, ouvrir, sleep, today } from "./garder.mjs";
 const BASE = process.env.BOL_URL || "https://quandacheter.com/api/bol", NL = path.join(DATA, "nl.json"), ETAT = path.join(DATA, "bol-rayons.json");
 // BOL_RAYONS=dessertes,lego : seulement ces rayons (passage manuel, workflow bol-rayons.yml), lus même s'ils l'ont déjà été aujourd'hui.
 const SEULS = new Set((process.env.BOL_RAYONS || "").split(",").map((x) => x.trim()).filter(Boolean));
-const BUDGET = Number(process.env.BOL_PAGES || 80), min = Object.fromEntries(CATEGORIES.map((c) => [c.slug, c.minPrice]));
+const BUDGET = Number(process.env.BOL_PAGES || 160), min = Object.fromEntries(CATEGORIES.map((c) => [c.slug, c.minPrice]));
 const chemin = (u) => u?.replace(/^https:\/\/www\.bol\.com\//, "");
 async function main() {
   const { P, garder, fermer, n } = await ouvrir(["bol"]), db = await json(NL, { rayons: {}, p: {} }), etat = await json(ETAT, {}); db.p ??= {};

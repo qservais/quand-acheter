@@ -1,8 +1,8 @@
 import "../../chart.css";
 import { notFound } from "next/navigation";
-import { category, eur } from "@/lib/data";
+import { category, eur, rond } from "@/lib/data";
 import { best } from "@/lib/offers";
-import { advice, duels, verdict } from "@/lib/versus";
+import { advice, duels, ready, verdict } from "@/lib/versus";
 import type { Model } from "@/lib/models";
 import { date, ldJson, set } from "@/lib/market";
 import DuelCard from "@/components/DuelCard";
@@ -14,7 +14,9 @@ export const dynamicParams = false;
 export const generateStaticParams = () => duels().map((d) => ({ slug: d.slug }));
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const d = get((await params).slug); if (!d) return {};
-  return share({ title: `${d.a.full} ou ${d.b.full} : lequel acheter ?`, description: verdict(d), path: `/comparer/${d.slug}/`, img: `duel-${d.slug}` });
+  // Les deux en vente : l'écart de prix du jour dans le titre (« prijsverschil … », « différence de prix … »). Sinon, la question.
+  const g = ready(d) ? Math.round(Math.abs(d.a.min - d.b.min)) : 0;
+  return share({ title: g >= 1 ? `${d.a.full} ou ${d.b.full} : ${rond(g)} d’écart de prix` : `${d.a.full} ou ${d.b.full} : lequel acheter ?`, description: verdict(d), path: `/comparer/${d.slug}/`, img: `duel-${d.slug}` });
 }
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const d = get((await params).slug); if (!d) notFound();

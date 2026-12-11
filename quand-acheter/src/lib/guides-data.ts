@@ -2127,7 +2127,8 @@ export const MORE: Guide[] = [
  {
   "slug": "ps5-ou-attendre-ps6",
   "short": "PS5 ou PS6",
-  "title": "PS5 en 2026 : acheter maintenant ou attendre la PS6 ?",
+  "title": "PS5 en {an} : acheter maintenant ou attendre la PS6 ?",
+  "annuel": true,
   "topic": "Jeux",
   "cat": "consoles",
   "updated": "2026-12-03",

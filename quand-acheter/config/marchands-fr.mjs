@@ -17,6 +17,8 @@ export const MARCHANDS_FR = [
   { id: "electrodepotfr", site: "https://www.electrodepot.fr/", nom: "Electro Dépôt", recherche: (q) => `https://www.electrodepot.fr/catalogsearch/result/?q=${q}`, actif: false, livre: ["FR"] },
   { id: "decathlon", site: "https://www.decathlon.fr/", nom: "Decathlon", recherche: (q) => `https://www.decathlon.fr/search?Ntt=${q}`, actif: false, livre: ["FR"] },
   { id: "rueducommerce", site: "https://www.rueducommerce.fr/", nom: "Rue du Commerce", recherche: (q) => `https://www.rueducommerce.fr/recherche/${q}/`, actif: false, livre: ["FR"] },
+  // Effinity (programme « Costway - Standard & Network », accepté le 11/12/2026) : effi = id_compteur du lien de suivi.
+  { id: "costway", site: "https://www.costway.fr/", nom: "Costway", recherche: (q) => `https://www.costway.fr/search/result/?q=${q}`, effi: 23355711, actif: true, livre: ["FR"] },
   { id: "ubaldi", site: "https://www.ubaldi.com/", nom: "Ubaldi", recherche: (q) => `https://www.ubaldi.com/recherche/?q=${q}`, actif: false, livre: ["FR"] },
   { id: "leroymerlin", site: "https://www.leroymerlin.fr/", nom: "Leroy Merlin", recherche: (q) => `https://www.leroymerlin.fr/resultats/?q=${q}`, actif: false, livre: ["FR"] },
   { id: "conforama", site: "https://www.conforama.fr/", nom: "Conforama", recherche: (q) => `https://www.conforama.fr/recherche-conforama/${q}`, actif: false, livre: ["FR"] },
@@ -25,9 +27,9 @@ export const MARCHANDS_FR = [
 const TECH = ["amazonfr", "fnac", "darty", "boulanger", "cdiscount", "ldlc", "rueducommerce"];
 export const PAR_UNIVERS = {
   tech: TECH, info: ["amazonfr", "ldlc", "fnac", "boulanger", "cdiscount", "rueducommerce"], mobile: ["amazonfr", "fnac", "boulanger", "backmarket", "cdiscount", "ldlc"],
-  maison: ["amazonfr", "darty", "boulanger", "cdiscount", "fnac", "electrodepotfr", "ubaldi", "conforama"], brico: ["amazonfr", "manomano", "leroymerlin", "cdiscount"],
-  meubles: ["amazonfr", "conforama", "cdiscount"], sport: ["amazonfr", "decathlon", "cdiscount"], jeux: ["amazonfr", "fnac", "cdiscount"],
-  animaux: ["amazonfr", "cdiscount"], autre: ["amazonfr", "cdiscount", "fnac"],
+  maison: ["amazonfr", "darty", "boulanger", "cdiscount", "fnac", "electrodepotfr", "ubaldi", "conforama"], brico: ["amazonfr", "manomano", "leroymerlin", "costway", "cdiscount"],
+  meubles: ["amazonfr", "conforama", "costway", "cdiscount"], sport: ["amazonfr", "decathlon", "costway", "cdiscount"], jeux: ["amazonfr", "fnac", "cdiscount"],
+  animaux: ["amazonfr", "costway", "cdiscount"], autre: ["amazonfr", "cdiscount", "fnac"],
 };
 // Lien de sortie : affilié si le programme est actif, sinon la recherche telle quelle.
 // Sans requête : la page d'accueil du marchand.
@@ -35,6 +37,7 @@ export function lienFr(m, requete) {
   const u = requete ? m.recherche(encodeURIComponent(requete).replace(/%20/g, "+")) : m.site;
   if (!m.actif) return { url: u, rel: "nofollow noopener" };
   if (m.tag) return { url: `${u}${u.includes("?") ? "&" : "?"}tag=${m.tag}`, rel: "sponsored nofollow noopener" };
+  if (m.effi) return { url: `https://track.effiliation.com/servlet/effi.redir?id_compteur=${m.effi}&url=${encodeURIComponent(u)}`, rel: "sponsored nofollow noopener" };
   if (m.awin) return { url: `https://www.awin1.com/cread.php?awinmid=${m.awin}&awinaffid=${AWIN_EDITEUR}&ued=${encodeURIComponent(u)}`, rel: "sponsored nofollow noopener" };
   return { url: u, rel: "nofollow noopener" };
 }

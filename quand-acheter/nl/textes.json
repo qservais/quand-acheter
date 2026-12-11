@@ -3558,5 +3558,11 @@
 "Chercher « {0} »": "Zoeken naar ‘{0}’",
 "Depuis une fiche produit dans le navigateur de votre téléphone, touchez « Partager », puis « QuandAcheter » : vous arrivez sur son historique de prix et les autres magasins.": "Tik op een productpagina in de browser van je smartphone op ‘Delen’ en dan op ‘WanneerKopen’: je komt bij de prijsgeschiedenis en de andere winkels.",
 "Magasins reconnus : {0}.": "Herkende winkels: {0}.",
-"Cible « Partager » du téléphone (manifest.ts, share_target) : une fiche magasin partagée vers QuandAcheter ouvre notre fiche.": "Cible « Partager » du téléphone (manifest.ts, share_target) : une fiche magasin partagée vers QuandAcheter ouvre notre fiche."
+"Cible « Partager » du téléphone (manifest.ts, share_target) : une fiche magasin partagée vers QuandAcheter ouvre notre fiche.": "Cible « Partager » du téléphone (manifest.ts, share_target) : une fiche magasin partagée vers QuandAcheter ouvre notre fiche.",
+"as-v {0}": "as-v {0}",
+"Rien ne coche tout : on a laissé de côté {0}.": "Niets voldoet aan alles: we hebben {0} losgelaten.",
+"Voir les {0} modèles du rayon {1} →": "Alle {0} modellen in {1} bekijken →",
+"Voir tout le rayon {0} →": "Alles in {0} bekijken →",
+" · Autre rayon : {0}": " · Andere categorie: {0}",
+"Besoin maintenant ? Voici nos meilleurs choix aujourd’hui.": "Nu nodig? Dit zijn vandaag onze beste keuzes."
 }

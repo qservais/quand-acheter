@@ -109,7 +109,7 @@ export async function onRequestGet({ env }) {
     clics: { auj: { total: somme("auj"), payes: payes("auj") }, j7: { total: somme("j7"), payes: payes("j7") }, j30: { total: somme("j30"), payes: payes("j30") },
       marchands: marchands.results.map((x) => ({ ...x, paye: paye(x.marchand) })), pages: pages.results, sites: sites.results },
     jours: Array.from({ length: 14 }, (_, i) => jourMoins(i)).map((j) => { const x = m.find((y) => y.jour === j);
-      return { jour: j, clics: jours[j]?.clics ?? 0, payes: jours[j]?.payes ?? 0, ventesBol: bol.parJour[j] ?? 0, visites: x?.visites?.total ?? null, belgique: x?.visites?.belgique ?? null }; }),
+      return { jour: j, clics: jours[j]?.clics ?? 0, payes: jours[j]?.payes ?? 0, ventesBol: bol.parJour[j] ?? 0, visites: x?.visites?.total ?? null, belgique: x?.visites?.belgique ?? null, versions: x?.versions ?? null }; }),
     hier: m[0] ? { jour: m[0].jour, sources: m[0].visites?.sourcesBE ?? [], pages: m[0].visites?.pagesBE ?? [], appareils: m[0].visites?.appareilsBE ?? {}, parSite: m[0].visites?.parSite ?? {} } : null,
     sections,
     bol: { j7: bol.j7, j30: bol.j30, dernierImport: bol.dernierImport },

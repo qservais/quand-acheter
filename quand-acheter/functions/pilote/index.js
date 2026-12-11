@@ -264,6 +264,10 @@ const page = (nonce) => `<!doctype html>
           <div class="carte"><div class="tete"><h2>Visites par jour</h2></div><div class="corps" id="ch-visites"></div></div>
           <div class="carte"><div class="tete"><h2>Clics par jour</h2></div><div class="corps" id="ch-clics"></div></div>
         </div>
+        <div class="deux">
+          <div class="carte"><div class="tete"><h2>Visites par site · 14 jours</h2></div><div class="corps" id="ch-sites"></div></div>
+          <div class="carte"><div class="tete"><h2>Abonnés</h2><span class="plus faible" id="ch-abo-maj"></span></div><div class="corps" id="ch-abo"></div></div>
+        </div>
         <div class="carte"><div class="tete"><h2>Clics par marchand</h2><span class="plus faible" id="ch-maj"></span></div><div class="defile" id="ch-marchands"></div></div>
         <div class="deux">
           <div class="carte"><div class="tete"><h2>Pages qui font cliquer · 7 jours</h2></div><div class="defile" id="ch-pages"></div></div>
@@ -651,6 +655,12 @@ async function chiffres() {
       kpi("oeil", "Visites de Belgique", v1 ? nb(v1.belgique) : "–", v1 ? "le " + jj(v1.jour) + " sur " + nb(v1.visites) + " visites" : "pas encore relevées"));
     graphe("#ch-visites", (l) => barres(jours.filter((j) => j.visites != null), [{ nom: "Belgique", couleur: "var(--chart-1)", cle: (j) => j.belgique }, { nom: "Ailleurs (souvent des robots)", couleur: "var(--chart-2)", cle: (j) => (j.visites ?? 0) - (j.belgique ?? 0) }], { largeur: l }));
     graphe("#ch-clics", (l) => barres(jours, clicsJ, { largeur: l }));
+    // Visites par version du site (métriques du matin, depuis le 11 décembre 2026).
+    const jv = jours.filter((j) => j.versions);
+    if (jv.length) { graphe("#ch-sites", (l) => barres(jv, [{ nom: "Belgique (FR)", couleur: "var(--chart-1)", cle: (j) => j.versions.be?.visites ?? 0 }, { nom: "France (/fr/)", couleur: "var(--chart-2)", cle: (j) => j.versions.fr?.visites ?? 0 }, { nom: "Néerlandais (wanneerkopen)", couleur: "var(--chart-3)", cle: (j) => j.versions.nl?.visites ?? 0 }], { largeur: l }));
+      const v0 = jv[0].versions; $("#ch-sites").append(tableau([["Le " + jj(jv[0].jour)], ["Visites", "n"], ["De Belgique", "n"], ["De France", "n"], ["Des Pays-Bas", "n"]],
+        [["Belgique (FR)", "be"], ["France (/fr/)", "fr"], ["Néerlandais", "nl"]].map(([t, k]) => [el("b", { texte: t }), nb(v0[k]?.visites ?? 0), nb(v0[k]?.belgique ?? 0), nb(v0[k]?.france ?? 0), nb(v0[k]?.paysBas ?? 0)]), ""));
+    } else $("#ch-sites").replaceChildren(el("p", { classe: "aide", texte: "Le détail par site arrive avec le relevé de demain matin." }));
     const max = Math.max(1, ...c.marchands.map((m) => m.j30));
     $("#ch-maj").textContent = "en direct · " + new Date(s.genere).toLocaleTimeString("fr-BE", { hour: "2-digit", minute: "2-digit" });
     $("#ch-marchands").replaceChildren(tableau([["Marchand"], ["Rémunéré"], ["Aujourd'hui", "n"], ["7 jours", "n"], ["30 jours"]], c.marchands.map((m) => [
@@ -908,6 +918,19 @@ async function ventes() {
   } catch (e) { erreur($("#ve-liste"), e); }
 }
 
+/* Abonnés Brevo (/pilote/abonnes) : lettre, rappels, alertes, par langue. */
+async function abonnes() {
+  const c = $("#ch-abo"); c.replaceChildren(...squelette(46, 2));
+  try {
+    const d = await local("/pilote/abonnes");
+    if (d.configure === false) return c.replaceChildren(el("p", { classe: "aide", texte: "Pas encore branché : secret BREVO_API_KEY absent du site." }));
+    if (d.erreur) return c.replaceChildren(el("p", { classe: "erreur", texte: "Lecture Brevo impossible : " + d.erreur }));
+    $("#ch-abo-maj").textContent = "relevé " + ilya(d.maj);
+    c.replaceChildren(el("p", {}, el("b", { texte: nb((d.fr?.lettre ?? 0) + (d.nl?.lettre ?? 0)) + " inscrits à la lettre" })),
+      tableau([["Liste"], ["Français", "n"], ["Néerlandais", "n"]], [["Lettre", "lettre"], ["Rappels", "rappels"], ["Alertes de prix", "alertes"]].map(([t, k]) => [el("b", { texte: t }), nb(d.fr?.[k] ?? 0), nb(d.nl?.[k] ?? 0)]), ""));
+  } catch (e) { erreur(c, e); }
+}
+
 /* Awin en direct (/pilote/awin) : clics, ventes, commissions par annonceur sur 30 jours. */
 const TOTAL = {};
 async function awinDirect() {
@@ -1045,7 +1068,7 @@ depot.addEventListener("drop", (e) => e.dataTransfer.files[0] && importer(e.data
 let charge = 0;
 async function tout() {
   const b = $("#actualiser"), i = b.querySelector("svg"); b.disabled = true; i.classList.add("tourne");
-  await Promise.allSettled([decisions().then(messages), journal(), chiffres(), ventes(), daisycon(), awinDirect(), amazon(), us.charge ? usage() : null, re.charge ? recherche(true) : null]);
+  await Promise.allSettled([decisions().then(messages), journal(), chiffres(), ventes(), daisycon(), awinDirect(), abonnes(), amazon(), us.charge ? usage() : null, re.charge ? recherche(true) : null]);
   charge = Date.now(); b.disabled = false; i.classList.remove("tourne");
 }
 $("#actualiser").addEventListener("click", tout);

@@ -5,12 +5,15 @@ import { merchant, type Product } from "./data";
 import { photos } from "./photos";
 import { brief } from "./title";
 import { bilans } from "./black-friday";
+import { gapList } from "./collections";
 const JOUR = 864e5;
 // prixMin : le moins cher du sujet en stock. modele, prix, plusBas : le modèle montré dans la vidéo (celui dont le plus bas de
 // l'année est le plus net sous son prix du jour, sinon le moins cher), image : sa photo.
 export type Sujet = { slug: string; nom: string; one: string; meilleurs: number[]; prixMin: number; modele: string; prix: number; plusBas: number | null; plusBasLe: string | null; image: string; images: string[]; url: string };
 export type ProduitShort = { slug: string; nom: string; sujet: string; one: string; image: string; prix: number; chez: string; plusBas: number; plusBasLe: string; histo: [string, number][] };
-export type Shorts = { sujets: Sujet[]; produits: ProduitShort[]; blackFriday: { an: number; n: number; moins: number; pareil: number; plus: number; apres: { n: number; plus: number; jusqua: string } | null } | null };
+// Short de l'extension : même produit, deux magasins (jamais Amazon, que l'extension ne couvre pas).
+export type Ecart = { slug: string; nom: string; image: string; cher: { m: string; p: number }; bas: { m: string; p: number }; gap: number };
+export type Shorts = { ecarts: Ecart[]; sujets: Sujet[]; produits: ProduitShort[]; blackFriday: { an: number; n: number; moins: number; pareil: number; plus: number; apres: { n: number; plus: number; jusqua: string } | null } | null };
 // Au plus n points, le plus bas toujours gardé (la courbe doit toucher la bonne réponse).
 const reduire = (h: [string, number][], n = 60): [string, number][] => {
   if (h.length <= n) return h;
@@ -45,5 +48,10 @@ export function shorts(site: string): Shorts {
     return [{ slug: p.slug, nom: brief(p.name, 60), sujet: f.slug, one: f.one, image: photos(p)[0], prix: p.v.current, chez: merchant(p.merchant).name, plusBas: b.lo, plusBasLe: b.le, histo: reduire(b.h.map((y): [string, number] => [y.d, y.p])) }];
   }).slice(0, 3));
   const b = bilans().find((x) => x.ok);
-  return { sujets, produits, blackFriday: b ? { an: b.an, n: b.n, moins: b.moins, pareil: b.pareil, plus: b.plus, apres: b.apres } : null };
+  // Un écart montré en vidéo doit être vrai aujourd'hui : les deux prix relevés depuis moins de 36 heures,
+  // et un écart plausible pour le même produit neuf (au plus +60 %, sinon variante ou vendeur tiers).
+  const frais = (d?: string) => !!d && Date.now() - Date.parse(d) < 36 * 3600e3;
+  const ecarts = gapList(80).filter((g) => !/amazon/i.test(g.from.name + g.to.name) && photos(g.p)[0] && frais(g.from.date) && frais(g.to.date) && g.to.price <= g.from.price * 1.6).slice(0, 10)
+    .map((g): Ecart => ({ slug: g.p.slug, nom: brief(g.p.name, 50), image: photos(g.p)[0], cher: { m: g.to.name, p: g.to.price }, bas: { m: g.from.name, p: g.from.price }, gap: g.gap }));
+  return { ecarts, sujets, produits, blackFriday: b ? { an: b.an, n: b.n, moins: b.moins, pareil: b.pareil, plus: b.plus, apres: b.apres } : null };
 }

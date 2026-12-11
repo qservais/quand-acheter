@@ -1,5 +1,5 @@
 // Choix de la série du jour, du sujet et des réponses de « Devine le prix ». Pur et déterministe : la date sert de graine.
-export const SERIES = ["nachete", "devine", "black-friday"];
+export const SERIES = ["nachete", "devine", "black-friday", "extension"];
 const JOUR = 864e5;
 
 // Générateur pseudo-aléatoire à graine (mulberry32) : le même jour donne toujours le même tirage.

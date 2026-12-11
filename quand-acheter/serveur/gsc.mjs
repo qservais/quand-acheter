@@ -66,6 +66,8 @@ async function propriete(site) {
     parPays: { fra: parImprQP(reqFra), bel: parImprQP(reqBel) },
     pagesFr: pagesFr.slice(0, 60).map((x) => ({ page: x.keys[0], ...ligne(x) })),
     appareils: appareils.map((x) => ({ appareil: x.keys[0], ...ligne(x) })),
+    // Recherches longues (4 mots ou plus) : des questions précises, à couvrir par une réponse en première ligne sur la page qui ressort.
+    longues: parImpr.filter((x) => x.keys[0].trim().split(/\s+/).length >= 4).slice(0, 150).map(avecAvant),
     pistes: {
       // Presque en première page : beaucoup d'impressions, position moyenne entre 4 et 20.
       presque: parImpr.filter((x) => x.position >= 4 && x.position <= 20 && x.impressions >= 20).slice(0, 30).map(avecAvant),

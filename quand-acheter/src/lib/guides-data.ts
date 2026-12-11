@@ -30,6 +30,7 @@ export const MORE: Guide[] = [
     ]
    }
   ],
+  "questions": [{"q": "Quelles tailles de télévision existent ?", "r": "Les tailles courantes sont 32, 43, 50, 55, 65, 75 et 85 pouces. Un 55 pouces mesure 140 cm de diagonale, un 65 pouces 165 cm et un 75 pouces 190 cm."}],
   "sources": []
  },
  {
@@ -85,6 +86,7 @@ export const MORE: Guide[] = [
     ]
    }
   ],
+  "questions": [{"q": "Qu’est-ce qui est le mieux : OLED, QLED ou Mini-LED ?", "r": "Cela dépend de la pièce : OLED pour une pièce sombre et les films, Mini-LED pour un salon lumineux, QLED pour un petit budget."}, {"q": "QLED ou Mini-LED ?", "r": "Mini-LED, si le budget le permet : l’écran est éclairé par zones, donc plus lumineux et plus contrasté. Un QLED simple garde un rétroéclairage simple et coûte nettement moins cher."}],
   "sources": []
  },
  {
@@ -364,6 +366,7 @@ export const MORE: Guide[] = [
     ]
    }
   ],
+  "questions": [{"q": "128 Go, est-ce suffisant ?", "r": "Oui, si vous gardez vos photos en ligne. Si votre téléphone actuel utilise plus de 50 Go, prenez 256 Go : doubler l’espace utilisé dépasse alors 100 Go."}, {"q": "De combien de stockage ai-je besoin ?", "r": "Regardez l’espace utilisé sur votre téléphone actuel et doublez-le : c’est la capacité à viser."}],
   "sources": []
  },
  {
@@ -560,6 +563,7 @@ export const MORE: Guide[] = [
     ]
    }
   ],
+  "questions": [{"q": "Qu’est-ce qu’une montre de sport ?", "r": "Une montre GPS faite pour l’entraînement : elle suit vos sorties et votre fréquence cardiaque, et tient souvent une semaine ou plus sans recharge."}],
   "sources": []
  },
  {
@@ -2094,6 +2098,7 @@ export const MORE: Guide[] = [
     ]
    }
   ],
+  "questions": [{"q": "Quand la PS5 devient-elle moins chère ?", "r": "Autour du Black Friday et des fêtes de fin d’année : c’est là que se concentrent les promotions. Le prix conseillé, lui, a augmenté le 2 avril 2026."}],
   "sources": [
    {
     "name": "PlayStation Blog",

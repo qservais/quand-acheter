@@ -1,5 +1,6 @@
 // Compte les clics vers les marchands (voir functions/api/clic.js). Sans ce fichier, les liens marchent pareil.
-["click", "auxclick"].forEach(function (t) {
+// Comme usage.js : rien n'est compté sous automatisation (navigator.webdriver : Playwright, robots d'audit) ni dans un cadre.
+if (!navigator.webdriver && window.top === window) ["click", "auxclick"].forEach(function (t) {
   addEventListener(t, function (e) {
     var a = e.target.closest && e.target.closest("a[data-m]");
     if (!a || !navigator.sendBeacon) return;

@@ -13,8 +13,8 @@
 .cg-d{color:#c9c9ce;font-size:15px}
 .cg-go{margin-top:26px;padding:14px 22px;border-radius:var(--pill);background:#fff;color:#0d0d0d;font-size:15px;font-weight:600;transition:background-color .2s,color .2s}
 .cg-o .cg-go{background:#e8190c;color:#fff}
-.cg-a:is(:hover,:focus-visible) .cg-go{background:#e8190c;color:#fff}
-.cg-o:is(:hover,:focus-visible) .cg-go{background:#fff;color:#0d0d0d}
+.cg-a:focus-visible .cg-go{background:#e8190c;color:#fff}@media (hover:hover){.cg-a:hover .cg-go{background:#e8190c;color:#fff}}
+.cg-o:focus-visible .cg-go{background:#fff;color:#0d0d0d}@media (hover:hover){.cg-o:hover .cg-go{background:#fff;color:#0d0d0d}}
 .cg-a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .cg-img{align-self:stretch;display:grid;place-items:center;min-height:220px;border-radius:20px;background:#fff;overflow:hidden}
 .cg-img img{width:80%;height:80%;max-height:300px;object-fit:contain}

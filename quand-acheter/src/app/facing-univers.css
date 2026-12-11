@@ -1,7 +1,7 @@
 /* Habillage par univers : un décor de bandeau et des cartes propres à chaque famille de rayons.
    Comme pour les jouets, le décor reste sur la droite (en bas sur téléphone) : le texte est toujours posé sur un fond uni. */
 .u-tete{position:relative;isolation:isolate;margin-bottom:48px;padding:8px var(--g) 40px;overflow:hidden}
-.u-tete::before{content:"";position:absolute;inset:0;z-index:-1;-webkit-mask-image:linear-gradient(90deg,#0000 52%,#000 76%);mask-image:linear-gradient(90deg,#0000 52%,#000 76%)}
+.u-tete::before{content:"";position:absolute;inset:0;z-index:var(--z-fond);-webkit-mask-image:linear-gradient(90deg,#0000 52%,#000 76%);mask-image:linear-gradient(90deg,#0000 52%,#000 76%)}
 .u-tete h1{font-weight:800}
 .u-tete .lead{max-width:60ch;font-weight:500}
 .u-haut{margin-top:30px}
@@ -134,4 +134,4 @@ body:has(.u-tech-tete) .site-head::before{background:#0b1324;box-shadow:none}bod
 }
 
 /* Un seul effet au survol : le rayon a déjà le sien sur la vignette, pas de zoom de l’image en plus. */
-.rayon-w:is(.u-tech,.u-jv,.u-gros,.u-cuisine,.u-meubles,.u-soin,.u-brico,.u-animaux,.u-bebe,.u-mode,.u-sport) .product:is(:hover,:focus-visible) .shot img{transform:none}
+.rayon-w:is(.u-tech,.u-jv,.u-gros,.u-cuisine,.u-meubles,.u-soin,.u-brico,.u-animaux,.u-bebe,.u-mode,.u-sport) .product:focus-visible .shot img{transform:none}@media (hover:hover){.rayon-w:is(.u-tech,.u-jv,.u-gros,.u-cuisine,.u-meubles,.u-soin,.u-brico,.u-animaux,.u-bebe,.u-mode,.u-sport) .product:hover .shot img{transform:none}}

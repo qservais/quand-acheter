@@ -91,7 +91,7 @@ const OCCASION = /refurb|reconditionn|occasion|seconde? ?(main|chance)|deuxi[eè
 if (!process.argv.includes("--liste") && flux.length && flux.every((f) => !f.titre)) { console.log("[flux awin] colonne « Feed Name » absente de la liste : flux d'occasion impossibles à écarter, rien n'est écrit"); process.exit(1); }
 const ecartes = flux.filter((f) => OCCASION.test(f.titre));
 // Les flux en français d'abord : à prix égal, le lien gardé pour un produit est celui de la page en français.
-const actifs = flux.filter((f) => /^(active|joined)$/i.test(f.statut) && f.fid && f.produits > 0 && !OCCASION.test(f.titre)).sort((a, b) => Number(b.langue.startsWith("fr")) - Number(a.langue.startsWith("fr")));
+const actifs = flux.filter((f) => /^(active|joined)$/i.test(f.statut) && f.fid && f.produits > 0 && !OCCASION.test(f.titre) && !/\*OLD\*/i.test(f.titre)).sort((a, b) => Number(b.langue.startsWith("fr")) - Number(a.langue.startsWith("fr")));
 for (const f of ecartes) console.log(`[flux awin] écarté (occasion) : ${f.nom}, ${f.titre} (${f.fid})`);
 console.log(`[flux awin] ${flux.length} flux listés, ${actifs.length} chez des annonceurs qui nous ont acceptés`);
 

@@ -16,7 +16,7 @@
 .when li:nth-child(2) .ic{animation-delay:.4s,.5s}.when li:nth-child(3) .ic{animation-delay:.55s,.65s}.when li:nth-child(n+4) .ic{animation-delay:.7s,.8s}
 :is(.menu,.dock):popover-open .ic{animation:ic-t .9s cubic-bezier(.3,.7,.2,1) calc(.12s + var(--i,0)*35ms) backwards,ic-b .8s ease-in-out calc(.18s + var(--i,0)*35ms)}
 @supports (animation-timeline:view()){.cat-g .ic{animation:ic-t linear both;animation-timeline:view();animation-range:entry 20% entry 120%}}
-a:is(:hover,:focus-visible)>.ic,.uv-s a:active>.ic,.dock a:active>.ic,.h-ic:hover>.ic,.when li:hover>.ic,.pp-call:hover>.ic{animation:ic-t2 .8s cubic-bezier(.3,.7,.2,1),ic-b2 .7s ease-in-out!important;animation-timeline:auto!important}
+a:focus-visible>.ic,.uv-s a:active>.ic,.dock a:active>.ic{animation:ic-t2 .8s cubic-bezier(.3,.7,.2,1),ic-b2 .7s ease-in-out!important;animation-timeline:auto!important}@media (hover:hover){a:hover>.ic,.h-ic:hover>.ic,.when li:hover>.ic,.pp-call:hover>.ic{animation:ic-t2 .8s cubic-bezier(.3,.7,.2,1),ic-b2 .7s ease-in-out!important;animation-timeline:auto!important}}
 .uv-s li:nth-child(2){--i:1}.uv-s li:nth-child(3){--i:2}.uv-s li:nth-child(4){--i:3}.uv-s li:nth-child(5){--i:4}.uv-s li:nth-child(n+6){--i:5}
 .dock nav a:nth-child(2){--i:1}.dock nav a:nth-child(3){--i:2}.dock nav a:nth-child(4){--i:3}.dock nav a:nth-child(5){--i:4}.dock nav a:nth-child(6){--i:5}
 /* Barre du bas : l'onglet courant se dessine, un appui rebondit. */

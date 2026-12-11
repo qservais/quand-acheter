@@ -144,7 +144,7 @@ jobs:
           kill $VEILLE; echo "Mémoire utilisée au plus fort : $(sort -n /tmp/memoire.log | tail -1) Mo sur $(free -m | awk '/Mem/{print $2}') Mo"
           N=$(find .nl/out -type f | wc -l); echo "$N fichiers, $(du -sh .nl/out | cut -f1)"
           if [ "$N" -le 3000 ] || [ ! -f .nl/out/index.html ] || [ ! -d .nl/worker ]; then echo "Construction incomplète."; exit 1; fi
-        env: { NODE_OPTIONS: "--max-old-space-size=6144", NEXT_CPUS: "4", PARTAGE_CACHE: "${{ runner.temp }}/partage" }
+        env: { NODE_OPTIONS: "--max-old-space-size=6144", NEXT_CPUS: "4", PARTAGE_CACHE: "${{ runner.temp }}/partage", FRANCE_EN_LIGNE: "${{ needs.neuf.outputs.france }}" }
       - name: Déposer sur Cloudflare Workers (en arrière-plan)
         env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_DEPLOY_TOKEN }}", CLOUDFLARE_ACCOUNT_ID: "${{ secrets.CLOUDFLARE_ACCOUNT_ID }}", WRANGLER_SEND_METRICS: "false" }
         run: |

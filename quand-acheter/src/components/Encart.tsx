@@ -15,7 +15,8 @@ export default function Encart({ rayons }: { rayons: string[] }) {
     try { if (ecarte()) return; if (compte.current !== p) { compte.current = p; n.current = pageVue(); } } catch { return; }
     const stop: (() => void)[] = [], fin = () => stop.forEach((f) => f());
     // Rien par-dessus un menu, une recherche, une feuille ou une boîte de dialogue ouverts, ni pendant une saisie, ni sur un écran trop bas (téléphone couché) : on réessaie plus tard.
-    const occupe = () => { try { return innerHeight < 520 || !!document.querySelector(":popover-open,dialog[open],[aria-modal=true]") || document.activeElement?.matches("input,textarea,select") === true; } catch { return false; } };
+    // Une boîte modale fermée ne compte pas : un popover qui garderait aria-modal une fois fermé bloquait l'encart pour toujours (le menu le portait en permanence).
+    const occupe = () => { try { return innerHeight < 520 || !!document.querySelector(":popover-open,dialog[open],[aria-modal=true]:not([popover]:not(:popover-open))") || document.activeElement?.matches("input,textarea,select") === true; } catch { return false; } };
     let attend = false; const go = () => {
       if (fait.current || attend) return; if (document.hidden || occupe()) { attend = true; const t = setTimeout(() => { attend = false; go(); }, 2500); stop.push(() => clearTimeout(t)); return; }
       try { if (ecarte()) return fin(); } catch { return fin(); }

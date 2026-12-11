@@ -4,7 +4,7 @@ import { elsewhere } from "./market";
 import { listed, offers, type Offer } from "./offers";
 import { promo } from "./soldes";
 import { livre, liensBoutiques, PAYS, type Pays } from "./pays";
-import { SEULS_FR } from "../../config/merchants.mjs";
+import { PAS_EN_FRANCE, SEULS_FR } from "../../config/merchants.mjs";
 export const offresPays = (p: Product, pays: Pays = PAYS): Offer[] => offers(p).filter((o) => livre(o.id, pays));
 // « Comparer aussi » : liens des magasins belges et des boutiques françaises qui livrent le pays.
 export const ailleurs = (p: Product, pays: Pays = PAYS) => pays === "BE" ? elsewhere(p.name, p.gtin, p.category)
@@ -13,7 +13,8 @@ export const ailleurs = (p: Product, pays: Pays = PAYS) => pays === "BE" ? elsew
 export const promoPays = (p: Product, pays: Pays = PAYS) => livre(p.merchant, pays) ? promo(p) : null;
 // Fiche France indexable : déjà utile en Belgique (listed) et au moins une offre chiffrée livrable en France (en stock ou en magasin).
 // Une boutique française affiliée ne suffit pas : un lien de recherche sans prix ne fait pas une page utile (le reste : noindex,follow, hors sitemap, sans hreflang fr-FR).
-export const indexableFr = (p: Product) => listed(p) && offresPays(p, "FR").some((o) => o.stock || o.store);
+// Les fiches bol (PAS_EN_FRANCE) ne sont pas construites sous /fr/ : jamais indexables là-bas (sinon hreflang fr-FR vers une page absente).
+export const indexableFr = (p: Product) => !PAS_EN_FRANCE.has(p.merchant) && listed(p) && offresPays(p, "FR").some((o) => o.stock || o.store);
 // Aucune offre livrable : une offre vide au prix de référence, pour que la page se construise (rien n'est montré comme achetable).
 export const aucune = (p: Product, prix: number): Offer => ({ id: "", name: "", url: "", price: prix, stock: false, date: p.lastSeen, own: false, aff: false });
 // Fiche France seulement (magasin qui ne livre pas la Belgique, Costway) : historique et avis viennent de prix relevés en France, pas en Belgique.

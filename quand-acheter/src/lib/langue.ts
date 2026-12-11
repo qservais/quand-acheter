@@ -1,14 +1,18 @@
 // Lien entre quandacheter.com et wanneerkopen.com : même page, autre langue.
 import fs from "node:fs";
 import path from "node:path";
-import { autrePage, enNeerlandais, MARCHANDS_NL, nomDe, OUVERT, SEULS_NL, SITE_FR, SITE_NL, slugDe } from "../../config/langues.mjs";
+import { autrePage, enNeerlandais, MARCHANDS_NL, nomDe, OU, OUVERT, paireNlFr, SEULS_NL, SITE_FR, SITE_NL, slugDe } from "../../config/langues.mjs";
 import { allProducts, byCategory, live, product, stale, withVerdict } from "./data";
 import { classement } from "./pas-cher";
 import { fourchettes } from "./tranches";
-import { versBe, versFr } from "./france";
+import { jumelleFrOuverte, versBe, versFr } from "./france";
+import { duels, GEN, type Duel } from "./versus";
+import type { Model } from "./models";
+import { split } from "./title";
+import { magasinBF } from "./black-friday";
 import { suivis } from "./soldes";
 import { extension, formatTcg, PAGE, pageTcg } from "./tcg-pages";
-import { solo } from "./collections";
+import { slugify, solo } from "./collections";
 import { propre } from "../../config/noms-nl.mjs";
 export const LANGUE: "fr" | "nl" = "fr";
 const nl = () => (LANGUE as string) === "nl";
@@ -36,14 +40,37 @@ const trancheOk = (slug: string) => {
     : live().filter((p) => enNeerlandais(p, noms())).map((p) => withVerdict({ ...p, name: nomDe(p, noms()) }));
     return new Set([...classement(ps), ...fourchettes(ps)].filter((x) => x.ok).map((x) => x.slug)); })();
   return ouvertes.has(slug); };
-export const autre = (chemin: string): string | null => OUVERT ? autrePage(chemin, !nl(), { rayonOk, fiche, soldesOk, tcgOk, trancheOk }) : null;
+// Comparatif : l'autre site a le même duel s'il a les deux modèles, c'est-à-dire si l'une de ses fiches porte, dans sa langue, le même nom de
+// modèle (même clé que lib/models : rayon, marque, nom sans les specs ni l'année). Les duels sont formés sur ces noms (lib/versus), donc le
+// même couple y donne le même comparatif. Les duels entre gammes de marques (« TV Samsung ou TV Sony ») ont des noms traduits : pas de lien.
+const surAutre = (p: ReturnType<typeof allProducts>[number]) => nl() ? !SEULS_NL.has(p.merchant) : enNeerlandais(p, noms());
+const nomAutre = (p: ReturnType<typeof allProducts>[number]) => nl() ? propre((p as typeof p & { nomFr?: string }).nomFr ?? p.name) : nomDe(p, noms());
+const cle = (cat: string, marque: string | null | undefined, base: string) => `${cat}|${(marque ?? "").toLowerCase()}|${base.replace(/\s*\(20\d\d[^)]*\)/g, "").toLowerCase()}`;
+let modelesAutre: Set<string> | null = null;
+const memeModele = (m: Model) => (modelesAutre ??= new Set(live().filter(surAutre).map((p) => cle(p.category, p.brand, split(nomAutre(p), p.brand).base)))).has(cle(m.cat, m.list[0]?.brand, m.base));
+// Duel entre générations : lib/versus associe un modèle à la génération la plus proche qui existe (n − 1, sinon n − 2). Si l'autre site a
+// une génération intermédiaire que ce site n'a pas, il forme un autre duel : on refait ce choix sur ses modèles.
+const memeGeneration = (d: Duel) => { const base = d.a.base.toLowerCase(), pre = `${d.a.cat}|${(d.a.list[0]?.brand ?? "").toLowerCase()}|`, b = cle(d.b.cat, d.b.list[0]?.brand, d.b.base);
+  for (const m of base.matchAll(GEN)) { const n = Number(m[1]); for (const e of [1, 2]) { if (n - e < 1) break; const k = `${pre}${base.slice(0, m.index)}${n - e}${base.slice(m.index! + m[1].length)}`; if (modelesAutre!.has(k)) { if (k === b) return true; break; } } }
+  return false; };
+const duel = (slug: string) => { const d = duels().find((x) => x.slug === slug); return d && d.kind !== "marques" && memeModele(d.a) && memeModele(d.b) && (d.kind !== "generation" || memeGeneration(d)) ? `${slugify(d.a.full)}${nl() ? OU.fr : OU.nl}${slugify(d.b.full)}` : null; };
+// Black Friday d'un magasin : lien entre les deux sites si l'une de leurs fiches communes, publiées en néerlandais (même test des deux côtés,
+// data/nl.json), a ce magasin en stock. Le site néerlandais publie aussi des fiches bol sans nom néerlandais : elles ne comptent pas, le site
+// français ne les voit pas comme jumelles.
+const bfOk = (slug: string) => { const x = magasinBF(slug); return !!x && x.m.items.some((p) => !SEULS_NL.has(p.merchant) && enNeerlandais(p, noms())); };
+export const autre = (chemin: string): string | null => OUVERT ? autrePage(chemin, !nl(), { rayonOk, fiche, soldesOk, tcgOk, trancheOk, duel, bfOk }) : null;
 // Section France (quandacheter.com/fr/) : fr-FR à côté de fr-BE, dans les deux sens, et nl-BE quand la page belge a sa jumelle néerlandaise (même jeu de langues que sur la page belge).
-// Le site néerlandais ne charge pas les fiches françaises : il ne cite /fr/ que pour les pages fixes (accueil, soldes, calendrier, Black Friday), toujours construites sous /fr/.
+// Le site néerlandais cite /fr/ quand la page belge le fait (même règle que versFr, lib/france : jumelleFrOuverte, vue depuis l'adresse néerlandaise)
+// et que la page /fr/ le cite en retour (paireNlFr), pour que chaque paire hreflang ait son lien retour.
 // x-default : la page belge en français, la même sur les trois sites.
-const FIXES_FR = new Set(["/", "/soldes/", "/calendrier/", "/black-friday/"]);
+// Paire néerlandais ↔ France : seulement pour l'accueil, les pages d'un seul segment et les fiches, où les deux sites font le même calcul.
+// Ailleurs (rayons, soldes, sélections, comparatifs, Black Friday d'un magasin), la page /fr/ jugerait sa jumelle néerlandaise sur les seules
+// fiches livrées en France et le site néerlandais sur les siennes : les deux calculs divergent, et un lien sans retour est une erreur hreflang.
+// La page belge garde ses trois langues : chaque paire avec elle est réciproque.
+// (paireNlFr est dans config/langues.mjs : scripts/nl.mjs traduirait ici « /produit/ », alors qu'elle lit toujours l'adresse belge.)
 export function langues(chemin: string): Record<string, string> | undefined {
-  if (!nl() && chemin.startsWith("/fr/")) { const be = versBe(chemin); if (!be) return undefined; const a = autre(be); return { "fr-FR": SITE_FR + chemin, "fr-BE": SITE_FR + be, ...(a ? { "nl-BE": SITE_NL + a } : {}), "x-default": SITE_FR + be }; }
+  if (!nl() && chemin.startsWith("/fr/")) { const be = versBe(chemin); if (!be) return undefined; const a = paireNlFr(be) ? autre(be) : null; return { "fr-FR": SITE_FR + chemin, "fr-BE": SITE_FR + be, ...(a ? { "nl-BE": SITE_NL + a } : {}), "x-default": SITE_FR + be }; }
   const a = autre(chemin), f = nl() ? null : versFr(chemin); if (!a && !f) return undefined;
-  if (nl()) return { "nl-BE": SITE_NL + chemin, "fr-BE": SITE_FR + a, ...(a && FIXES_FR.has(a) ? { "fr-FR": SITE_FR + "/fr" + a } : {}), "x-default": SITE_FR + a };
+  if (nl()) return { "nl-BE": SITE_NL + chemin, "fr-BE": SITE_FR + a, ...(a && paireNlFr(a) && jumelleFrOuverte(chemin) ? { "fr-FR": SITE_FR + "/fr" + a } : {}), "x-default": SITE_FR + a };
   return { "fr-BE": SITE_FR + chemin, ...(a ? { "nl-BE": SITE_NL + a } : {}), ...(f ? { "fr-FR": SITE_FR + f } : {}), "x-default": SITE_FR + chemin };
 }

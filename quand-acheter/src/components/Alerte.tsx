@@ -18,6 +18,9 @@ export default function Alerte({ id, produits, titre, bouton = "Me prévenir", d
   const [email, setEmail] = useState(""), [busy, setBusy] = useState(false), [m, setM] = useState<Msg | null>(depart ?? null), champ = useRef<HTMLInputElement>(null), trap = useRef<HTMLInputElement>(null);
   // Focus sur le champ seulement s'il vient d'être ouvert par un clic.
   useEffect(() => { if (auto && !depart) champ.current?.focus(); }, [auto, depart]);
+  // Message d'erreur ou d'attente : amené à l'écran au-dessus de la barre d'achat (scroll-padding de la page) ; à la souris, le focus retourne au champ fautif.
+  const msg = useRef<HTMLDivElement>(null);
+  useEffect(() => { if (!m || m.tone === "good" || m === depart) return; msg.current?.scrollIntoView({ block: "nearest" }); if (m.tone === "bad" && matchMedia("(pointer:fine)").matches) champ.current?.focus(); }, [m, depart]);
   const go = async (e: React.FormEvent) => {
     e.preventDefault(); if (busy) return;
     if (!/^\S+@\S+\.\S+$/.test(email.trim())) { setM({ tone: "bad", t: "Cette adresse e-mail n’est pas valide." }); return; }
@@ -32,13 +35,13 @@ export default function Alerte({ id, produits, titre, bouton = "Me prévenir", d
     } catch { setM({ tone: "bad", t: "La connexion a échoué.", p: "Réessayez dans un instant." }); }
     finally { setBusy(false); }
   };
-  const fini = m?.tone === "good";
+  const fini = m?.tone === "good", faux = m?.tone === "bad";
   return (<div className="ask rap alr">
     {!fini && <form onSubmit={go} className="ask-f" noValidate>
       <label htmlFor={id}>{MAIL}{titre}</label>
-      <div><input ref={champ} id={id} type="email" inputMode="email" autoComplete="email" maxLength={254} placeholder="Votre adresse e-mail" value={email} onChange={(e) => setEmail(e.target.value)} aria-describedby={`${id}-h`} /><button className="btn" disabled={busy}>{busy ? "Envoi…" : bouton}</button></div>
+      <div><input ref={champ} id={id} type="email" inputMode="email" autoComplete="email" maxLength={254} placeholder="Votre adresse e-mail" value={email} onChange={(e) => setEmail(e.target.value)} aria-invalid={faux || undefined} aria-describedby={m && !fini ? `${id}-e ${id}-h` : `${id}-h`} /><button className="btn" disabled={busy}>{busy ? "Envoi…" : bouton}</button></div>
       <p id={`${id}-h`} className="muted">Un e-mail seulement quand le prix atteint le plus bas que nous ayons relevé. Désinscription en un clic.</p>
       <span className="sr" aria-hidden="true"><label>Ne pas remplir<input ref={trap} name="site" tabIndex={-1} autoComplete="off" /></label></span></form>}
-    <div aria-live="polite">{m && <div className={`ask-m ${m.tone}`}><b>{m.t}</b>{m.p && <p>{m.p}</p>}</div>}</div>
+    <div aria-live="polite">{m && <div ref={msg} id={`${id}-e`} className={`ask-m ${m.tone}`}><b>{m.t}</b>{m.p && <p>{m.p}</p>}</div>}</div>
   </div>);
 }

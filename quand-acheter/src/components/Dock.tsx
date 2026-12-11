@@ -12,7 +12,8 @@ export default function Dock() {
   useEffect(() => { const d = ref.current; if (!d) return;
     const v = window.visualViewport, fit = () => { if (!v || !tel()) { d.style.removeProperty("--vh"); d.style.removeProperty("--vt"); return; } d.style.setProperty("--vh", `${Math.round(v.height)}px`); d.style.setProperty("--vt", `${Math.round(v.offsetTop)}px`); };
     const on = (e: Event) => { const open = (e as ToggleEvent).newState === "open";
-      if (open) { fit(); v?.addEventListener("resize", fit); v?.addEventListener("scroll", fit); }
+      // Ordinateur : le focus entre dans le panneau (premier raccourci), sinon il reste sur le bouton derrière (WCAG 2.4.3).
+      if (open) { fit(); v?.addEventListener("resize", fit); v?.addEventListener("scroll", fit); if (!tel() && !d.contains(document.activeElement)) d.querySelector<HTMLElement>(".dock-in a")?.focus(); }
       else { v?.removeEventListener("resize", fit); v?.removeEventListener("scroll", fit); } };
     // Le panneau naît du bouton qui l'ouvre (loupe flottante, loupe de l'en-tête, onglet, champ de l'accueil) : centre du déclencheur en variables CSS (ux-espace.css).
     let src: Element | null = null, t = 0; const vise = (e: Event) => { src = e.target as Element; t = Date.now(); };

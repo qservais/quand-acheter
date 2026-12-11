@@ -22,6 +22,7 @@ import { deals } from "@/lib/deals";
 import { families } from "@/lib/families";
 import { featuredAccueil, GUIDES } from "@/lib/guides";
 import { date, quote, set } from "@/lib/market";
+import { fine } from "@/lib/typo";
 
 export const metadata = share({ path: "/", absolute: true, title: "J’achète ou j’attends ? Prix high-tech en Belgique | QuandAcheter", description: "Historique des prix et verdict « acheter maintenant ou attendre » pour les produits high-tech en Belgique." });
 // Une seule couleur par modèle dans les carrousels.
@@ -69,7 +70,7 @@ export default function Home() {
     return [...un, ...phares].filter((d, i, l) => l.indexOf(d) === i).slice(0, 14); };
   return (<>
     <Hero scenes={scenes}>
-      <h1><span className="sr">J’achète ou j’attends ? Prix high-tech en Belgique</span>
+      <h1><span className="sr">{fine("J’achète ou j’attends ? Prix high-tech en Belgique")}</span>
         {["J’achète", "ou j’attends ?"].map((l, n) => <span key={l} className="big" aria-hidden="true">{[...l].map((x, i) => <Fragment key={i}>{x === " " ? "\u00a0" : <span style={{ "--i": n * 6 + i } as React.CSSProperties}>{x}</span>}</Fragment>)}</span>)}
       </h1>
       <Search />
@@ -81,12 +82,12 @@ export default function Home() {
         <span className="vt-go" aria-hidden="true">{camp.go} →</span>
         <div className="vt-i" aria-hidden="true">{campImg.map((p) => <img key={p.id} src={p.image!.replace("/500x500/", "/300x300/")} alt="" width={300} height={300} loading="lazy" fetchPriority="low" decoding="async" />)}</div></div>
       {/* Des produits, pas des compteurs : la plus forte baisse et le plus gros écart entre magasins, en photo avec le prix barré. */}
-      {top && tq && <a className="vt-c" href={`/produit/${top.slug}/`}><span className="vt-e">Plus forte baisse</span><span className="vt-p">{Math.round(tq.changePct)} %</span>
+      {top && tq && <a className="vt-c" href={`/produit/${top.slug}/`}><span className="vt-e">Plus forte baisse</span><span className="vt-p">{Math.round(tq.changePct) < 0 ? "−" : "+"}{Math.abs(Math.round(tq.changePct))} %</span>
         <img src={top.image!} srcSet={set(top.image!)} sizes="(max-width:760px) 120px, 200px" alt="" width={300} height={300} loading="lazy" fetchPriority="low" decoding="async" /><span className="vt-n">{split(tq.name).base}</span><span className="vt-x"><b>{eur(tq.price)}</b><s>{eur(tq.price - tq.change)}</s></span></a>}
       {ecart && <a className="vt-c vt-c2" href={`/produit/${ecart.p.slug}/`}><span className="vt-e">Moins cher chez {ecart.from.name}</span><span className="vt-p">−{eur(ecart.gap)}</span>
-        <img src={ecart.p.image!} srcSet={set(ecart.p.image!)} sizes="(max-width:760px) 120px, 200px" alt="" width={300} height={300} loading="lazy" fetchPriority="low" decoding="async" /><span className="vt-n">{split(ecart.p.name).base}</span><span className="vt-x"><b>{eur(ecart.from.price)}</b><s>{eur(ecart.to.price)} chez {ecart.to.name}</s></span></a>}
+        <img src={ecart.p.image!} srcSet={set(ecart.p.image!)} sizes="(max-width:760px) 120px, 200px" alt="" width={300} height={300} loading="lazy" fetchPriority="low" decoding="async" /><span className="vt-n">{split(ecart.p.name).base}</span><span className="vt-x"><b>{eur(ecart.from.price)}</b><span className="vt-s"><s>{eur(ecart.to.price)}</s> chez {ecart.to.name}</span></span></a>}
     </section>
-    {fortes.length === 5 && <section className="vt-d" aria-labelledby="baisses-j"><div className="vt-h"><h2 id="baisses-j">Baisses du jour</h2><a href="/baisses/">Tout voir →</a></div>{fortes.slice(1).map((p) => { const q = quote(p as (typeof ps)[number]); return <a key={p.id} href={`/produit/${(p as (typeof ps)[number]).slug}/`}><span className="vt-p">{Math.round(q.changePct)} %</span><img src={p.image!} alt="" width={200} height={200} loading="lazy" decoding="async" /><span className="vt-n">{split(q.name).base}</span><b>{eur(q.price)}</b></a>; })}</section>}
+    {fortes.length === 5 && <section className="vt-d" aria-labelledby="baisses-j"><div className="vt-h"><h2 id="baisses-j">Baisses du jour</h2><a href="/baisses/">Tout voir →</a></div>{fortes.slice(1).map((p) => { const q = quote(p as (typeof ps)[number]); return <a key={p.id} href={`/produit/${(p as (typeof ps)[number]).slug}/`}><span className="vt-p">{Math.round(q.changePct) < 0 ? "−" : "+"}{Math.abs(Math.round(q.changePct))} %</span><img src={p.image!} alt="" width={200} height={200} loading="lazy" decoding="async" /><span className="vt-n">{split(q.name).base}</span><b>{eur(q.price)}</b></a>; })}</section>}
     {covers.length >= 6 && <section className="vt-r" aria-labelledby="parcourir"><h2 id="parcourir">Parcourez les rayons</h2><nav aria-label="Rayons les plus cherchés">{covers.map(({ c, f, min }) => <a key={c.slug} href={`/meilleur-moment-pour-acheter/${c.slug}/`}><img src={f!.image!} srcSet={set(f!.image!)} sizes="160px" alt={split(f!.name).base} width={300} height={300} loading="lazy" decoding="async" /><b>{c.name}</b><small>dès {eur(min)}</small></a>)}</nav></section>}
     <section className="tabs full" aria-label="Produits par catégorie">
       {tabs.map((t, i) => <input key={t.id} className="sr" type="radio" name="rayon" id={`t-${t.id}`} defaultChecked={i === 0} />)}
@@ -106,17 +107,17 @@ export default function Home() {
     <section className="mois" aria-labelledby="mois"><h2 id="mois">Faut-il acheter en {MONTHS[m - 1]} ?</h2>
       <div className="mois-g">
         <div className="mois-c ok"><h3><b>{bons.length}</b> rayons au bon moment</h3><p>Les prix y sont habituellement au plus bas ce mois-ci.</p><div className="chips">{bons.map((c) => <a key={c.slug} href={`/meilleur-moment-pour-acheter/${c.slug}/`}>{c.name}</a>)}{bons.length > 8 && <a className="plus" href="/calendrier/">+ {bons.length - 8} autres rayons</a>}</div></div>
-        <div className="mois-c wait"><h3><b>{plusTard.length}</b> rayons où patienter</h3><p>Les prix baissent plus tard : on vous dit quand.</p><div className="chips">{plusTard.map(({ c, mois }) => <a key={c.slug} href={`/meilleur-moment-pour-acheter/${c.slug}/`}>{c.name} <small>{mois}</small></a>)}{plusTard.length > 8 && <a className="plus" href="/calendrier/">+ {plusTard.length - 8} autres rayons</a>}</div></div>
+        <div className="mois-c wait"><h3><b>{plusTard.length}</b> rayons où patienter</h3><p>{fine("Les prix baissent plus tard : on vous dit quand.")}</p><div className="chips">{plusTard.map(({ c, mois }) => <a key={c.slug} href={`/meilleur-moment-pour-acheter/${c.slug}/`}>{c.name} <small>{mois}</small></a>)}{plusTard.length > 8 && <a className="plus" href="/calendrier/">+ {plusTard.length - 8} autres rayons</a>}</div></div>
       </div>
       <p className="all"><a className="btn" href="/calendrier/">Le calendrier mois par mois</a></p></section>
     <section className="outils" aria-labelledby="outils"><h2 id="outils">Avant d’acheter</h2>
       <div className="outils-g">
-        <div><h3><a href="/quand-acheter/">Quand acheter quoi ?</a></h3><p>Le bon mois pour chaque modèle suivi.</p><div className="chips">{families.slice(0, 22).map((x) => <a key={x.slug} href={`/quand-acheter/${x.slug}/`}>{x.name}</a>)}{families.length > 6 && <a className="plus" href="/quand-acheter/">+ {families.length - 6} autres modèles</a>}</div></div>
+        <div><h3><a href="/quand-acheter/">{fine("Quand acheter quoi ?")}</a></h3><p>Le bon mois pour chaque modèle suivi.</p><div className="chips">{families.slice(0, 22).map((x) => <a key={x.slug} href={`/quand-acheter/${x.slug}/`}>{x.name}</a>)}{families.length > 6 && <a className="plus" href="/quand-acheter/">+ {families.length - 6} autres modèles</a>}</div></div>
         <div><h3><a href="/comparer/">Comparer deux modèles</a></h3><p>Les prix et les différences, côte à côte.</p><div className="chips">{melangeDuels().map((d) => <a key={d.slug} href={`/comparer/${d.slug}/`}>{d.a.full} ou {d.b.full}</a>)}<a className="plus" href="/comparer/">Toutes les comparaisons</a></div></div>
         {/* Soldes par rayon, toute l’année : les pages /soldes/<rayon>/ ne sont sinon liées depuis l’accueil qu’en période de soldes. */}
         {rayonsSoldes().length > 0 && <div><h3><a href="/soldes/">Soldes par rayon</a></h3><p>Les vraies remises, rayon par rayon.</p><div className="chips">{rayonsSoldes().slice(0, 10).map((c) => <a key={c.slug} href={`/soldes/${c.slug}/`}>{c.name}</a>)}{rayonsSoldes().length > 10 && <a className="plus" href="/soldes/">+ {rayonsSoldes().length - 10} autres rayons</a>}</div></div>}
         <div><h3><a href="/idees-cadeaux/">Idées cadeaux</a></h3><p>Par budget, au prix d’aujourd’hui.</p><div className="chips">{kind("cadeau").map((c) => <a key={c.slug} href={c.path}>{c.short}</a>)}</div></div>
       </div></section>
-    <section className="bien" aria-labelledby="bien"><h2 id="bien">Bien acheter</h2><div className="guides">{featuredAccueil(m).map((g) => <a key={g.slug} href={`/guides/${g.slug}/`}><h3>{g.title}</h3><p>{g.description}</p></a>)}</div><p className="all"><a className="btn" href="/guides/">Les {GUIDES.length} guides</a></p></section>
+    <section className="bien" aria-labelledby="bien"><h2 id="bien">Bien acheter</h2><div className="guides">{featuredAccueil(m).map((g) => <a key={g.slug} href={`/guides/${g.slug}/`}><h3>{fine(g.title)}</h3><p>{fine(g.description)}</p></a>)}</div><p className="all"><a className="btn" href="/guides/">Les {GUIDES.length} guides</a></p></section>
   </>);
 }

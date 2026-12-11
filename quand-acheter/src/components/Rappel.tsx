@@ -8,6 +8,9 @@ export default function Rappel({ id, quand, mois, fichier }: { id: string; quand
   const ics = `/rappel/${id}.ics`, cle = `rappel-${id}`;
   useEffect(() => { const q = new URLSearchParams(location.search); if (q.get("rappel") === "confirme") { setOpen(true); setM({ tone: "good", t: "Rappel confirmé.", p: `Vous recevrez un e-mail début ${quand}.` }); q.delete("rappel"); history.replaceState(null, "", location.pathname + (q.size ? `?${q}` : "") + location.hash); } }, [quand]);
   useEffect(() => { if (open && !m) champ.current?.focus(); }, [open, m]);
+  // Message d'erreur ou d'attente : amené à l'écran (au-dessus de la barre d'achat) ; à la souris, le focus retourne au champ fautif.
+  const msg = useRef<HTMLDivElement>(null);
+  useEffect(() => { if (!m || m.tone === "good") return; msg.current?.scrollIntoView({ block: "nearest" }); if (m.tone === "bad" && matchMedia("(pointer:fine)").matches) champ.current?.focus(); }, [m]);
   // Fermer (bouton ou Échap) replie le formulaire et rend le focus au lien.
   const lien = useRef<HTMLAnchorElement>(null), revenir = useRef(false);
   useEffect(() => { if (!open && revenir.current) { revenir.current = false; lien.current?.focus(); } }, [open]);
@@ -27,14 +30,14 @@ export default function Rappel({ id, quand, mois, fichier }: { id: string; quand
     } catch { setM({ tone: "bad", t: "La connexion a échoué.", p: "Réessayez dans un instant." }); }
     finally { setBusy(false); }
   };
-  const fini = m?.tone === "good";
+  const fini = m?.tone === "good", faux = m?.tone === "bad";
   return (<div className="ask rap" onKeyDown={(e) => { if (e.key === "Escape") { e.preventDefault(); fermer(); } }}>
     <button type="button" className="rap-x" onClick={fermer} aria-label="Fermer le rappel">✕</button>
     {!fini && <form onSubmit={go} className="ask-f" noValidate>
       <label htmlFor={cle}>{CAL}Recevoir un e-mail début {quand}</label>
-      <div><input ref={champ} id={cle} type="email" inputMode="email" autoComplete="email" maxLength={254} placeholder="Votre adresse e-mail" value={email} onChange={(e) => setEmail(e.target.value)} aria-describedby={`${cle}-h`} /><button className="btn" disabled={busy}>{busy ? "Envoi…" : "Me prévenir"}</button></div>
+      <div><input ref={champ} id={cle} type="email" inputMode="email" autoComplete="email" maxLength={254} placeholder="Votre adresse e-mail" value={email} onChange={(e) => setEmail(e.target.value)} aria-invalid={faux || undefined} aria-describedby={m && !fini ? `${cle}-e ${cle}-h` : `${cle}-h`} /><button className="btn" disabled={busy}>{busy ? "Envoi…" : "Me prévenir"}</button></div>
       <p id={`${cle}-h`} className="muted">Un seul e-mail, au bon mois, rien d’autre. <a href={ics} download={fichier}>Ou l’ajouter à mon agenda</a></p>
       <span className="sr" aria-hidden="true"><label>Ne pas remplir<input ref={trap} name="site" tabIndex={-1} autoComplete="off" /></label></span></form>}
-    <div aria-live="polite">{m && <div className={`ask-m ${m.tone}`}><b>{m.t}</b>{m.p && <p>{m.p}</p>}</div>}</div>
+    <div aria-live="polite">{m && <div ref={msg} id={`${cle}-e`} className={`ask-m ${m.tone}`}><b>{m.t}</b>{m.p && <p>{m.p}</p>}</div>}</div>
   </div>);
 }

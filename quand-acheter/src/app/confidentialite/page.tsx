@@ -2,7 +2,7 @@ import { page as share } from "@/lib/share";
 import { CONTACT_EMAIL, SITE_NAME } from "../../../config/site.mjs";
 import Doc from "@/components/Doc";
 import { MAGASINS } from "../../../extension/src/commun.mjs";
-export const metadata = share({ title: "Politique de confidentialité", path: "/confidentialite/", img: "accueil" });
+export const metadata = share({ title: "Politique de confidentialité", description: `Ce que ${SITE_NAME} garde, et ce qu’il ne garde pas : ni compte ni cookie, audience mesurée sans identifiant, produits suivis gardés sur votre appareil.`, path: "/confidentialite/", img: "accueil" });
 export default function Page() {
   const n = MAGASINS.map((m) => m.nom), magasins = `${n.slice(0, -1).join(", ")} et ${n.at(-1)}`;
   return (<Doc title="Politique de confidentialité" note={<>Mise à jour le <time dateTime="2026-12-09">9 décembre 2026</time></>}>

@@ -4,7 +4,7 @@
 const FICHE = "src/app/produit/[slug]/page.tsx";
 export const PATCHS = [
   // Sélections à petit prix : pas de « en Belgique » dans le titre français.
-  ["src/lib/collections.ts", "`${c.name} à moins de ${max} € : prix du jour en Belgique`", "`${c.name} à moins de ${max} € : prix du jour`"],
+  ["src/lib/collections.ts", "`${c.name} à moins de ${mx} € : prix du jour en Belgique`", "`${c.name} à moins de ${mx} € : prix du jour`"],
   // Assistant d'achat masqué en France pour l'instant : il répond avec les dates de soldes et les marchands belges (conception assistant v2).
   ["src/app/layout.tsx", '<nav aria-label="Outils" className="tools"><AssistantPlein /><Suivis /></nav>', '<nav aria-label="Outils" className="tools"><Suivis /></nav>'],
   // Pays des pages : offres des magasins qui livrent la France, boutiques françaises, fiches France seulement (src/lib/pays-site.ts, src/lib/data.ts, src/lib/fiche-pays.ts).
@@ -82,16 +82,15 @@ export const PATCHS = [
     "...(!inS.length && autres.length && !releveFr(p) ? [{ q: `Où acheter ${p.name} en France ?`, a: `Nous ne relevons pas encore de prix chez une boutique qui livre la France. Comparez chez ${autres.map((o) => o.name).join(\", \")}. Le prix relevé en Belgique (${eur(v.current)}) donne un repère.` }] : []),\n    { q: `Quel est le prix le plus bas de ${p.name} ?`, a: `Le plus bas prix relevé${releveFr(p) ? \"\" : \" en Belgique,\"} chez ${m.name}${releveFr(p) ? \"\" : \",\"} est"],
   [FICHE, "<span>Notre avis</span>", "<span>Notre avis{releveFr(p) ? \"\" : \", d’après les prix relevés en Belgique\"}</span>"],
   [FICHE, "<Offres slug={p.slug}", "{list.length > 0 && <Offres slug={p.slug}"],
-  [FICHE, "aff: o.aff }))} />", "aff: o.aff }))} />}"],
+  [FICHE, "list={lignes} />", "list={lignes} />}"],
   [FICHE, '<ul className="pp-else" aria-label="Comparer aussi">',
     '{!list.length && <p className="po-best">{autres.length ? <>Pas encore de prix relevé chez une boutique qui livre la France. Cherchez ce modèle chez :</> : <>Ce modèle n’est vendu que par un magasin belge qui ne livre pas la France.</>}</p>}<ul className="pp-else" aria-label="Boutiques qui livrent la France">'],
   [FICHE, '<h2 id="prix">Évolution du prix</h2>', '<h2 id="prix">Évolution du prix{releveFr(p) ? "" : " en Belgique"}</h2>'],
-  [FICHE, '<p className="pp-lead">{p.name} {stale(p)', '<p className="pp-lead">{!releveFr(p) && "Relevés faits en Belgique : un repère de tendance pour la France. "}{p.name} {stale(p)'],
-  [FICHE, "chez {m.name} au {date(p.lastSeen)}.", "chez {m.name}{releveFr(p) ? \"\" : \" (Belgique)\"} au {date(p.lastSeen)}."],
+  [FICHE, '<p className="pp-lead"><LeadVif', '<p className="pp-lead">{!releveFr(p) && "Relevés faits en Belgique : un repère de tendance pour la France. "}<LeadVif'],
+  [FICHE, "chez {lead.nom} au {lead.jour}.", "chez {lead.nom}{releveFr(p) ? \"\" : \" (Belgique)\"} au {lead.jour}."],
   // Barre d'achat : sans offre livrable, pas de prix (jamais un prix de magasin belge) et la première boutique française.
-  [FICHE, '<div className="buybar">', '{list.length > 0 ? <div className="buybar">'],
-  [FICHE, "<Share title={p.name} /></div>",
-    '<Share title={p.name} /></div> : <div className="buybar"><div><b>Pas de prix en France</b><small>Boutiques françaises</small></div>{autres[0] && <a className="pp-buy" href={autres[0].url} rel={`${autres[0].aff ? "sponsored " : ""}nofollow noopener`} target="_blank" data-m={autres[0].name} data-z="barre">Chercher chez {autres[0].name} <span aria-hidden="true">↗</span></a>}<Share title={p.name} /></div>}'],
+  [FICHE, "<Barre list={lignes}><Share title={p.name} /></Barre>",
+    '{list.length > 0 ? <Barre list={lignes}><Share title={p.name} /></Barre> : <div className="buybar"><div><b>Pas de prix en France</b><small>Boutiques françaises</small></div>{autres[0] && <a className="pp-buy" href={autres[0].url} rel={`${autres[0].aff ? "sponsored " : ""}nofollow noopener`} target="_blank" data-m={autres[0].name} data-z="barre">Chercher chez {autres[0].name} <span aria-hidden="true">↗</span></a>}<Share title={p.name} /></div>}'],
   // Autres versions, modèle précédent, même budget, produit suivi : prix des seules offres livrables en France ; sinon pas de prix.
   [FICHE, "<small>{eur(offers(x)[0].price)}</small>", "{offresPays(x)[0]?.stock && <small>{eur(offresPays(x)[0].price)}</small>}"],
   [FICHE, '{vers.map((x) => { const o = offers(x)[0]; return', '{vers.map((x) => { const o = offresPays(x)[0]; return'],

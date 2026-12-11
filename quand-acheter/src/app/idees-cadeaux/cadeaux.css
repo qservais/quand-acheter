@@ -8,17 +8,17 @@
 .gc-lead{max-width:56ch;margin:0 0 26px;font-size:clamp(16px,1.3vw,19px);color:var(--muted)}
 .gc-chips{display:flex;flex-wrap:wrap;gap:8px}
 .gc-chips a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:var(--pill);background:var(--paper);text-decoration:none;font-size:14px;font-weight:500;font-variant-numeric:tabular-nums;transition:background .25s,color .25s}
-.gc-chips a:hover{background:var(--ink);color:var(--paper)}.gc-chips a:last-child{background:var(--red);color:var(--paper)}.gc-chips a:last-child:hover{background:var(--ink)}
+@media (hover:hover){.gc-chips a:hover{background:var(--ink);color:var(--paper)}}.gc-chips a:last-child{background:var(--red);color:var(--paper)}@media (hover:hover){.gc-chips a:last-child:hover{background:var(--ink)}}
 .gc-deco{position:relative;height:clamp(220px,24vw,340px)}
 .gc-deco span{position:absolute;width:52%;aspect-ratio:1;padding:5%;border-radius:var(--r);background:var(--paper);box-shadow:0 18px 40px #0d0d0d14}
 .gc-deco img{display:block;width:100%;height:100%;object-fit:contain}
-.gc-deco span:nth-child(1){left:0;top:14%;rotate:-7deg;z-index:1}.gc-deco span:nth-child(2){left:24%;top:0;rotate:3deg;z-index:2}.gc-deco span:nth-child(3){right:0;top:22%;rotate:9deg;z-index:3}
+.gc-deco span:nth-child(1){left:0;top:14%;rotate:-7deg;z-index:var(--z-1)}.gc-deco span:nth-child(2){left:24%;top:0;rotate:3deg;z-index:var(--z-2)}.gc-deco span:nth-child(3){right:0;top:22%;rotate:9deg;z-index:var(--z-3)}
 
 /* Tuiles */
 .gt-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .gt{display:flex;flex-direction:column;padding:22px 22px 20px;border-radius:var(--r);background:var(--bg)}
 .gt h3{margin:0;font-size:clamp(20px,1.6vw,25px);font-weight:700;line-height:1.15;letter-spacing:-.02em}
-.gt h3 a{text-decoration:none}.gt h3 a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.gt h3 a{text-decoration:none}@media (hover:hover){.gt h3 a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}}
 .gt-s{margin:4px 0 16px;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
 .gt-g{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 16px;padding:0;list-style:none}
 .gt.w{grid-column:span 2}.gt.w .gt-g{grid-template-columns:repeat(4,minmax(0,1fr))}

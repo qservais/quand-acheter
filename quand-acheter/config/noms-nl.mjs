@@ -15,7 +15,16 @@ const EXACT = new Set(["de", "du", "le", "la", "les", "to", "go", "l", "or", "ro
 // Mots aussi utilisés comme noms de modèles : traduits seulement quand ils sont écrits à la française, en fin de nom ou entre parenthèses.
 const PRUDENTS = new Set(["or", "rose", "orange", "menthe", "bronze", "chrome", "graphite", "granite", "clair", "portable", "machine", "perle", "de", "du", "le", "la", "les", "l", "ambiance", "naturel", "platine", "azur", "to", "go", "rechargeable"]);
 // Ponctuation d'un nom, toutes langues : « De'Longhi, , Volautomatische » (référence retirée), « Flex , Bluetooth », « dect ,senioren », « ponçage :, 12 500/min », virgule ou deux-points en fin de nom.
-export const propre = (t) => String(t ?? "").replace(/[\u200b-\u200d\ufeff]/g, "").replace(/[^\S\u00a0\u202f]+/g, " ").replace(/\s*:\s*,/g, ",").replace(/\s+(?=,)/g, "").replace(/,(?:\s*,)+/g, ",").replace(/,(?=\p{L})/gu, ", ").replace(/^[\s,;:]+|[\s,;:–—-]+$/g, "");
+// Un nom qui commence par de la ponctuation (« - bosch, B1EMC812S8 », titres de vendeurs bol) : la ponctuation part, le premier mot prend sa majuscule.
+const tete = (t) => { const x = t.replace(/^(?:[\s,;:.]|[–—-](?=\s|$))+/, ""); return x === t ? t : x.replace(/^\p{Ll}+(?=[\s,]|$)/u, (m) => m[0].toUpperCase() + m.slice(1)); };
+export const propre = (t) => tete(String(t ?? "").replace(/[\u200b-\u200d\ufeff]/g, "").replace(/[^\S\u00a0\u202f]+/g, " ").replace(/\s*:\s*,/g, ",").replace(/\s+(?=,)/g, "").replace(/,(?:\s*,)+/g, ",").replace(/,(?=\p{L})/gu, ", ")).replace(/[\s,;:–—-]+$/g, "");
+// Titres des vendeurs bol découpés par des virgules, la marque d'abord (« Bosch, B1EMC812S8 », « Aurzen, Boom Air, … ») : la virgule qui suit
+// un premier mot seul part (« Bosch B1EMC812S8 »). Les autres virgules, souvent descriptives, restent. Ponctuation de tête tolérée (retirée ensuite par propre).
+export const virguleTete = (t) => String(t ?? "").replace(/^([\s,;:.–—-]*[\p{L}\d][\p{L}\d&.'’+-]*),\s+/u, "$1 ");
+// Couleurs restées en néerlandais dans les titres français des vendeurs bol (« Sac de transport, Taille S, Zwart ») : en français sur quandacheter.com.
+// Mot entier seulement, et jamais sur wanneerkopen.com (nl/patchs.mjs remplace l'appel dans src/lib/data.ts).
+const COULEURS_NL = { zwart: "noir", wit: "blanc", grijs: "gris", zilver: "argent", blauw: "bleu", rood: "rouge", groen: "vert", roze: "rose", goud: "or", paars: "violet", geel: "jaune", bruin: "marron", oranje: "orange", antraciet: "anthracite", donkerblauw: "bleu foncé", lichtblauw: "bleu clair", donkergrijs: "gris foncé", lichtgrijs: "gris clair" };
+export const couleursFr = (t) => String(t ?? "").replace(/(?<![\p{L}\d-])(zwart|wit|grijs|zilver|blauw|rood|groen|roze|goud|paars|geel|bruin|oranje|antraciet|donkerblauw|lichtblauw|donkergrijs|lichtgrijs)(?![\p{L}\d-])/giu, (m, k) => { const v = COULEURS_NL[k.toLowerCase()]; return m[0] === m[0].toUpperCase() ? v[0].toUpperCase() + v.slice(1) : v; });
 export function nomNl(nom, marchand = "coolblue") {
   let t = nom.replace(/\s+/g, " ").trim(); if (marchand === "steam") return t;
   for (const [a, b] of PH) t = t.replace(a, b);

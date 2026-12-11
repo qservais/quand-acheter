@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Select, { type Opt } from "./Select";
+import { rangs } from "@/lib/tri";
 // Nombre de fiches montrées d'abord, puis à chaque « Voir plus ».
 const PAS = 24;
 const TRI: Opt[] = [{ v: "", l: "Conseillés" }, { v: "prix", l: "Prix croissant" }, { v: "cher", l: "Prix décroissant" }, { v: "baisse", l: "Plus fortes baisses" }];
@@ -12,15 +13,26 @@ function Pick({ name, label, value, options, onChange }: { name: string; label: 
 // Repères propres à un rayon (format, âge, besoin…) : chaque fiche porte les siens dans data-f.
 export type Repere = { id: string; nom: string; opts: Opt[] };
 // Tri et filtres d'un rayon. Sans JavaScript, la liste complète reste dans son ordre d'origine.
+// Les choix vivent dans l'adresse (?tri=prix&marque=Samsung&stock=1&max=300, plus un paramètre par repère) : un rayon filtré se partage,
+// se recharge et se retrouve tel quel au retour arrière depuis une fiche. replaceState : pas d'entrée d'historique en plus.
 export default function Sort({ brands, id, tri: premier, reperes = [] }: { brands: string[]; id: string; tri?: string; reperes?: Repere[] }) {
   const [rep, setRep] = useState<Record<string, string>>({}), tri = premier ? [{ v: "", l: premier }, ...TRI.slice(1)] : TRI;
   const [ready, setReady] = useState(false), [by, setBy] = useState(""), [brand, setBrand] = useState(""), [stock, setStock] = useState(false), [max, setMax] = useState(0), [n, setN] = useState(0), [top, setTop] = useState(0), [lim, setLim] = useState(PAS), [plus, setPlus] = useState<HTMLElement | null>(null);
-  useEffect(() => { setReady(true); setPlus(document.getElementById(`${id}-plus`)); const ps = [...document.querySelectorAll<HTMLElement>(`#${id} .product`)].map((e) => Number(e.dataset.p)); setTop(Math.ceil(Math.max(...ps) / 50) * 50); }, [id]);
+  useEffect(() => { const q = new URLSearchParams(location.search), t = q.get("tri") ?? "", m = q.get("marque") ?? "", x = Number(q.get("max")) || 0, r: Record<string, string> = {};
+    for (const p of reperes) { const v = q.get(p.id); if (v && p.opts.some((o) => o.v === v)) r[p.id] = v; }
+    if (TRI.some((o) => o.v === t)) setBy(t); if (brands.includes(m)) setBrand(m); if (x > 0) setMax(x); setStock(q.get("stock") === "1"); setRep(r);
+    setReady(true); setPlus(document.getElementById(`${id}-plus`)); const ps = [...document.querySelectorAll<HTMLElement>(`#${id} .product`)].map((e) => Number(e.dataset.p)); setTop(Math.ceil(Math.max(...ps) / 50) * 50); }, [id]);
   useEffect(() => { setLim(PAS); }, [by, brand, stock, max, rep]);
   useEffect(() => { if (!ready) return;
-    const els = [...document.querySelectorAll<HTMLElement>(`#${id} .product`)], keep: { e: HTMLElement; o: number }[] = [];
-    els.forEach((e, i) => { const p = Number(e.dataset.p), f = (e.dataset.f ?? "").split(" "), ok = (!brand || e.dataset.b === brand) && (!stock || e.dataset.s === "1") && (!max || p <= max) && Object.entries(rep).every(([k, v]) => !v || f.includes(`${k}:${v}`)), o = by === "prix" ? p : by === "cher" ? -p : by === "baisse" ? Number(e.dataset.d) : i; e.style.order = by ? String(Math.round(o)) : ""; if (ok) keep.push({ e, o }); else e.hidden = true; });
-    keep.sort((a, b) => a.o - b.o).forEach(({ e }, i) => { e.hidden = i >= lim; });
+    const u = new URL(location.href), pose = (k: string, v: string) => { if (v) u.searchParams.set(k, v); else u.searchParams.delete(k); };
+    pose("tri", by); pose("marque", brand); pose("stock", stock ? "1" : ""); pose("max", max ? String(max) : ""); for (const p of reperes) pose(p.id, rep[p.id] ?? "");
+    const a = u.pathname + u.search + u.hash; if (a !== location.pathname + location.search + location.hash) history.replaceState(history.state, "", a);
+  }, [ready, by, brand, stock, max, rep, reperes]);
+  useEffect(() => { if (!ready) return;
+    const els = [...document.querySelectorAll<HTMLElement>(`#${id} .product`)], keep: { e: HTMLElement; i: number }[] = [], vals: number[] = [];
+    els.forEach((e, i) => { const p = Number(e.dataset.p), f = (e.dataset.f ?? "").split(" "), ok = (!brand || e.dataset.b === brand) && (!stock || e.dataset.s === "1") && (!max || p <= max) && Object.entries(rep).every(([k, v]) => !v || f.includes(`${k}:${v}`)), o = by === "prix" ? p : by === "cher" ? -p : by === "baisse" ? Number(e.dataset.d) : i; if (ok) keep.push({ e, i }); else e.hidden = true; vals.push(o); });
+    const rg = rangs(vals); els.forEach((e, i) => { e.style.order = by ? String(rg[i]) : ""; });
+    keep.sort((a, b) => rg[a.i] - rg[b.i]).forEach(({ e }, i) => { e.hidden = i >= lim; });
     setN(keep.length); }, [ready, by, brand, stock, max, id, lim, rep]);
   const pan = useRef<HTMLDivElement>(null);
   // Le panneau lui-même prend le focus à l'ouverture : pas d'anneau sur « Fermer ».

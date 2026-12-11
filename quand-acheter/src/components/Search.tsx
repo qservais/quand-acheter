@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type MouseEve
 import { query, score, search, words } from "@/lib/search";
 import { ouvrir, tel } from "@/lib/ouvrir";
 import { long, photo, type Compact } from "@/lib/index-recherche";
+import { fine } from "@/lib/typo";
 export type Item = { slug: string; name: string; price: string; cat: string; stock: boolean; img: string; via: string; p: number; b: string; d: number; g?: string; gb?: string };
 export type Page = { href: string; label: string; keys: string };
 export type Db = { items: Item[]; pages: Page[] };
@@ -51,7 +52,7 @@ export default function Search({ id = "q" }: { id?: string }) {
     if (!champ || !champ.offsetParent) return; if ((e.key === "k" && (e.metaKey || e.ctrlKey)) || (e.key === "/" && !t.closest("input,textarea,select,[contenteditable]"))) { e.preventDefault(); champ.focus(); champ.select(); } };
     addEventListener("keydown", k); return () => removeEventListener("keydown", k); }, [tete, id]);
   return (<form id={`f-${id}`} className="search" role="search" aria-label={id === "q" ? "Accueil" : tete ? "En-tête" : "Raccourcis"} action="/produits/" onKeyDown={(e) => clavier(e, q, () => setQ(""))} onSubmit={() => { if (q.trim()) noter(`/produits/?q=${encodeURIComponent(q.trim())}`, q.trim()); }}>
-    <label htmlFor={id}>Quel produit voulez-vous acheter ?</label>
+    <label htmlFor={id}>{fine("Quel produit voulez-vous acheter ?")}</label>
     <input id={id} name="q" type="search" enterKeyHint="search" autoCorrect="off" spellCheck={false} value={q} onMouseDown={(e) => { if (!pop && tel() && "showPopover" in e.currentTarget) e.preventDefault(); }} onClick={(e) => { if (!pop && tel() && !ouvrir()) e.currentTarget.focus(); }} onPointerEnter={attendre} onPointerLeave={quitter} onTouchStart={start} onFocus={() => { start(); setRec(lire()); }} onChange={(e) => { start(); setQ(e.target.value); }} placeholder={pop ? "Rechercher un produit" : tete ? "Rechercher un produit, une marque…" : "Quel produit voulez-vous acheter ?"} autoComplete="off" />
     {link && <ul role="list"><li className="pg"><a href={`/ajouter/?u=${encodeURIComponent(q.trim())}`}><span>Analyser ce lien</span></a></li></ul>}
     {pop && q && <button type="button" className="s-c" aria-label="Effacer la recherche" onClick={(e) => { setQ(""); (e.currentTarget.form?.elements.namedItem("q") as HTMLInputElement)?.focus(); }}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button>}

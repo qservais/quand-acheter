@@ -8,6 +8,7 @@ import Icon from "./Icon";
 import { AUTRE, LANGUE } from "@/lib/langue";
 import { OUVERT } from "../../config/langues.mjs";
 import { motFr } from "@/app/fr/partage";
+import { MODAL } from "@/lib/menu-modal";
 // Nom de rayon : sur les pages /fr/, fr.css montre le mot de France (« Plaques de cuisson ») au lieu du mot belge.
 const Nom = ({ t }: { t: string }) => { const f = motFr(t); return f === t ? t : <><span className="mot-be">{t}</span><span className="mot-fr">{f}</span></>; };
 // Calculé une fois pour toutes les pages, dans l'ordre des sous-catégories.
@@ -25,17 +26,18 @@ const BR = ["apple", "samsung", "sony", "lg", "garmin", "bose", "jura", "hp"];
 const ordre = (slug: string) => navCategories.findIndex((c) => c.slug === slug);
 // Dans un <details> : tous les liens restent dans la page (lus par Google), seul l’affichage est replié.
 export const PiedRayons = () => <details className="foot-d"><summary>Voir tous les rayons</summary><nav className="foot-r" aria-label="Rayons, pied de page">{rayons().map((g) => <div key={g.name}><p>{g.name}</p>{g.subs.flatMap((s) => s.list).toSorted((a, b) => ordre(a.slug) - ordre(b.slug)).slice(0, 6).map((c) => <a key={c.slug} href={`/meilleur-moment-pour-acheter/${c.slug}/`}><Nom t={c.name} /></a>)}</div>)}<div><p>Tout le site</p><a href="/produits/">Tous les rayons</a><a href="/marque/">Toutes les marques</a><a href="/quand-acheter/">Tous les modèles</a></div></nav></details>;
+// Menu modal : voir lib/menu-modal (inerte autour, aria-modal seulement pendant l'ouverture, focus rendu à l'ouvreur).
 // Menu complet. S'ouvre et se ferme sans JavaScript (popover natif).
 export const Burger = () => <button type="button" className="burger" popoverTarget="menu" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16" /></svg><span>Menu</span></button>;
 export default function Menu() {
   const pop = POP.map((s) => families.find((f) => f.slug === s)).filter((f) => !!f).slice(0, 8), br = BR.map((s) => kind("marque").find((x) => x.slug === s)).filter((x) => !!x);
   const L = [["/comparer/", "Comparer deux modèles", 0, "comparer"], ["/baisses/", "Promos du jour", 0, "baisses"], ["/quand-acheter/", "Quand acheter", 0, "quand"], ["/mes-produits/", "Mes produits", 0, "suivis"], ["/soldes/", "Soldes", 0, "soldes"], ["/moins-cher/", "Moins cher ailleurs", 0, "moins-cher"], ["/idees-cadeaux/", "Idées cadeaux", 0, "cadeaux"], ["/calendrier/", "Calendrier des achats", 0, "calendrier"], ["/barometre/", "Baromètre des prix", 0, "barometre"], ["/ajouter/", "Faire suivre un produit", 0, "ajouter"]] as const;
-  return (<div id="menu" popover="auto" role="dialog" aria-label="Menu" className="menu" tabIndex={-1} autoFocus>
+  return (<><div id="menu" popover="auto" role="dialog" aria-label="Menu" className="menu" tabIndex={-1} autoFocus>
     <div className="menu-top"><button type="button" className="menu-x" popoverTarget="menu" popoverTargetAction="hide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg><span>Fermer</span></button><a href="/" aria-label="Accueil"><Logo /></a></div>
     <form className="menu-q search" role="search" aria-label="Menu" action="/produits/"><label htmlFor="mq" className="sr">Rechercher un produit</label><input id="mq" name="q" type="search" enterKeyHint="search" autoComplete="off" placeholder="Rechercher un produit" /></form>
     <div className="menu-g">
       <nav aria-label="Tous les rayons" className="uv">
-        <input type="radio" name="rayon" id="uv0" className="uv-0" defaultChecked aria-label="Tous les univers" /><div className="uv-r" role="radiogroup" aria-label="Rayons">{rayons().map((g) => <label key={g.name}><input type="radio" name="rayon" /><Icon id={g.subs[0]?.list[0]?.slug ?? "baisses"} /><span className="uv-n">{g.name}</span><small className="uv-c">{g.subs.reduce((n, s) => n + s.list.length, 0)} rayons</small></label>)}</div><label htmlFor="uv0" className="uv-back">← Tous les univers</label>
+        <input type="radio" name="rayon" id="uv0" className="uv-0" defaultChecked aria-label="Tous les univers" /><div className="uv-r" role="radiogroup" aria-label="Rayons">{rayons().map((g) => <label key={g.name}><input type="radio" name="rayon" /><Icon id={g.subs[0]?.list[0]?.slug ?? "baisses"} /><span className="uv-n">{g.name}</span><small className="uv-c">{g.subs.reduce((n, s) => n + s.list.length, 0)} rayons</small></label>)}</div><label htmlFor="uv0" className="uv-back" role="button" tabIndex={0}>← Tous les univers</label>
         <div className="uv-p">{rayons().map((g) => <section key={g.name} aria-label={g.name}><h2 className="uv-h">{g.name}</h2>{g.subs.map((s) => <div key={s.name} className="uv-s">{g.subs.length > 1 && <h3>{s.name}</h3>}<ul role="list">{s.list.map((c) => <li key={c.slug}><a href={`/meilleur-moment-pour-acheter/${c.slug}/`}><Icon id={c.slug} /><span><b><Nom t={c.name} /></b></span></a>{c.fam.length > 0 && <p className="uv-f">{c.fam.map((f) => <a key={f.slug} href={`/quand-acheter/${f.slug}/`}>{f.name}</a>)}</p>}</li>)}</ul></div>)}</section>)}</div>
       </nav>
       <div className="menu-c">
@@ -47,5 +49,6 @@ export default function Menu() {
       </div>
     </div>
     {/* Téléphone : « Fermer » à la place exacte du bouton Menu de la barre du bas. */}
-    <button type="button" className="menu-x2" popoverTarget="menu" popoverTargetAction="hide" aria-label="Fermer le menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button></div>);
+    <button type="button" className="menu-x2" popoverTarget="menu" popoverTargetAction="hide" aria-label="Fermer le menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button></div>
+    <script dangerouslySetInnerHTML={{ __html: MODAL }} /></>);
 }

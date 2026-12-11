@@ -1,17 +1,19 @@
 "use client";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { query, score, search, words } from "@/lib/search";
 import { split } from "@/lib/title";
 import Facets, { VIDE, ecrire, garde, lire, range, type F } from "./Facets";
-import { index, parModele, type Db } from "./Search";
+import { index, parModele, SOUVENT, type Db } from "./Search";
 // Cherche dans tout le catalogue ; sans JavaScript, les rayons restent visibles.
-export default function Filter({ total }: { total: number }) {
-  const [q, setQ] = useState(""), [db, setDb] = useState<Db | null>(null), [cat, setCat] = useState(""), [more, setMore] = useState(60), [f, setF] = useState<F>(VIDE);
-  useEffect(() => { const sp = new URLSearchParams(location.search), x = sp.get("q") ?? ""; if (x) { setQ(x); setCat(sp.get("rayon") ?? ""); setF(lire(sp)); }
+// vide : pistes montrées quand rien ne correspond (rayons, produits populaires, rendus par la page), à la place du catalogue entier.
+export default function Filter({ total, vide }: { total: number; vide?: ReactNode }) {
+  const [q, setQ] = useState(""), [db, setDb] = useState<Db | null>(null), [cat, setCat] = useState(""), [more, setMore] = useState(60), [f, setF] = useState<F>(VIDE), [lu, setLu] = useState(false);
+  useEffect(() => { const sp = new URLSearchParams(location.search), x = sp.get("q") ?? ""; if (x) { setQ(x); setCat(sp.get("rayon") ?? ""); setF(lire(sp)); } setLu(true);
     const focus = () => { if (location.hash === "#f") document.getElementById("f")?.focus(); };
     focus(); addEventListener("hashchange", focus); return () => removeEventListener("hashchange", focus); }, []);
   const w = useMemo(() => query(q), [q]), on = w.length > 0;
-  useEffect(() => { if (on && !db) index().then(setDb, () => {}); }, [on, db]);
+  // Index introuvable : on montre au moins le pied de page (le catalogue reste masqué derrière la recherche).
+  useEffect(() => { if (on && !db) index().then(setDb, () => document.documentElement.removeAttribute("data-q")); }, [on, db]);
   const idx = useMemo(() => db ? { it: new Map(db.items.map((i) => [i.slug, words(`${i.name} ${i.cat}`)])), pg: new Map(db.pages.map((p) => [p.href, words(p.keys)])) } : null, [db]);
   const r = useMemo(() => on && db && idx ? search(q, db.items, (i) => idx.it.get(i.slug)!, (i) => i.stock ? 3 : 0) : null, [on, db, idx, q]);
   const pg = useMemo(() => r?.exact && db && idx ? db.pages.map((p) => ({ p, s: score(w, idx.pg.get(p.href)!, true), n: idx.pg.get(p.href)!.length })).filter((x) => x.s > 0).sort((a, b) => b.s - a.s || a.n - b.n).slice(0, 3).map((x) => x.p) : [], [r, db, idx, w]);
@@ -19,15 +21,21 @@ export default function Filter({ total }: { total: number }) {
   const cats = useMemo(() => { const m = new Map<string, number>(); parModele(r?.list ?? []).forEach((i) => { if (i.cat) m.set(i.cat, (m.get(i.cat) ?? 0) + 1); }); return [...m].sort((a, b) => b[1] - a[1]); }, [r]);
   const pick = cats.some(([c]) => c === cat) ? cat : "", base = useMemo(() => r ? (pick ? r.list.filter((i) => i.cat === pick) : r.list) : [], [r, pick]), shown = useMemo(() => parModele(range(f, base.filter((i) => garde(f, i))), f.tri === "cher" || f.tri === "baisse"), [base, f]), modeles = useMemo(() => parModele(base).length, [base]);
   const change = (g: F) => { setF(g); setMore(60); }, rayon = (c: string) => { setCat(c); change({ ...f, min: 0, max: 0, marques: [] }); };
-  // L’adresse garde la recherche et le rayon : on peut la partager ou revenir en arrière.
-  useEffect(() => { if (!r && on) return; const u = new URL(location.href), before = u.search; if (on) u.searchParams.set("q", q); else u.searchParams.delete("q"); if (on && pick) u.searchParams.set("rayon", pick); else u.searchParams.delete("rayon"); ecrire(u.searchParams, on ? f : VIDE); if (u.search !== before && (on || before)) history.replaceState(history.state, "", u); }, [r, on, q, pick, f]);
+  // L’adresse garde la recherche et le rayon : on peut la partager ou revenir en arrière. Rien n'est écrit avant la lecture de l'adresse (lu) :
+  // au premier rendu q vaut encore "", et l'effet effaçait ?q=… jusqu'à l'arrivée de l'index.
+  useEffect(() => { if (!lu || (!r && on)) return; const u = new URL(location.href), before = u.search; if (on) u.searchParams.set("q", q); else u.searchParams.delete("q"); if (on && pick) u.searchParams.set("rayon", pick); else u.searchParams.delete("rayon"); ecrire(u.searchParams, on ? f : VIDE); if (u.search !== before && (on || before)) history.replaceState(history.state, "", u); }, [lu, r, on, q, pick, f]);
   const n = r ? modeles : null, k = shown.length;
-  const hide = on && n !== 0;
-  useEffect(() => { document.getElementById("liste")?.toggleAttribute("hidden", hide); document.querySelector(".jump")?.toggleAttribute("hidden", hide); }, [hide]);
+  const hide = on;
+  useEffect(() => { document.getElementById("liste")?.toggleAttribute("hidden", hide); document.querySelector(".jump-bar")?.toggleAttribute("hidden", hide); }, [hide]);
+  // html[data-q] (posé avant le premier affichage par app/produits/page.tsx) masque le catalogue et le pied : retiré une fois l'adresse lue,
+  // dès que les résultats sont là (ou qu'il n'y a pas de vraie recherche). Le pied arrive alors sous les résultats, sans rien déplacer.
+  useEffect(() => { if (lu && (!on || r)) document.documentElement.removeAttribute("data-q"); }, [lu, on, r]);
+  useEffect(() => () => document.documentElement.removeAttribute("data-q"), []);
   return (<><form className="search wide-search" role="search" action="/produits/" onSubmit={(e) => { e.preventDefault(); (document.activeElement as HTMLElement)?.blur(); }}><label htmlFor="f">Rechercher un produit</label>
     <input id="f" name="q" type="search" placeholder="Ex. : iPhone 17, Dyson, PS5…" enterKeyHint="search" autoComplete="off" autoCorrect="off" spellCheck={false} value={q} onFocus={() => { if (!db) index().then(setDb, () => {}); }} onChange={(e) => { setQ(e.target.value); change({ ...f, min: 0, max: 0, marques: [] }); }} /><p aria-live="polite" className="muted">{!on ? `${total} produits` : n === null ? "" : !n ? "Aucun produit. Essayez une marque ou un modèle." : r!.exact ? `${k} produit${k > 1 ? "s" : ""}` : `Pas de résultat exact. ${n} produit${n > 1 ? "s" : ""} proche${n > 1 ? "s" : ""}.`}</p>
     {n === 0 && <p className="all"><a className="btn" href={/^https?:\/\//i.test(q.trim()) ? `/ajouter/?u=${encodeURIComponent(q.trim())}` : "/ajouter/"}>Faire suivre un produit</a></p>}
     {pg.length > 0 && <div className="chips">{pg.map((p) => <a key={p.href} href={p.href}>{p.label}</a>)}</div>}</form>
+    {n === 0 && <><section className="lot lot-full" aria-labelledby="vide-s"><h2 id="vide-s">Souvent cherchés</h2><div className="chips">{SOUVENT.map(([s, l]) => <a key={s} href={`/quand-acheter/${s}/`}>{l}</a>)}</div></section>{vide}</>}
     {r && cats.length > 1 && <div className="chips rayons" role="group" aria-label="Filtrer par catégorie"><button type="button" aria-pressed={!pick} onClick={() => rayon("")}>Tout <small>{parModele(r.list).length}</small></button>{cats.map(([c, k]) => <button key={c} type="button" aria-pressed={pick === c} onClick={() => rayon(pick === c ? "" : c)}>{c} <small>{k}</small></button>)}</div>}
     {r && n! > 0 && <Facets all={base} n={k} f={f} set={change}><div className="products edge full found">{shown.slice(0, more).map((i) => { const s = split(i.n > 1 ? i.gb! : i.name); if (i.n > 1) s.specs.push(`${i.n} versions`); return <a key={i.slug} href={`/produit/${i.slug}/`} className="product"><span className="shot">{i.img && <img src={i.img} alt="" width={300} height={300} loading="lazy" decoding="async" />}{!i.stock && <span className="tag none">Indisponible</span>}</span><span className="line1"><span className="nm"><span className="nm-b">{s.base}</span>{s.specs.length > 0 && <>{" "}<small>{s.specs.join(", ")}</small></>}</span><b>{i.n > 1 && (!f.tri || f.tri === "prix") && <small className="des">dès </small>}{i.price}</b></span>{i.via && <span className="via">chez {i.via}</span>}</a>; })}</div>
     {shown.length > more && <p className="all"><button type="button" className="btn" onClick={() => setMore(more + 60)}>Voir plus <small>{more} sur {k}</small></button></p>}</Facets>}</>);

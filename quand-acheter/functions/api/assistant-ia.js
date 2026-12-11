@@ -63,9 +63,12 @@ Choisis TROIS modèles DIFFÉRENTS parmi les candidats dès que trois conviennen
 1. titre « Le meilleur choix » : celui qui répond le mieux à la demande ;
 2. titre « Moins cher, presque aussi bien » : nettement moins cher que le premier et encore adapté ;
 3. titre « La meilleure affaire » : la plus forte baisse réelle (champ baisse) parmi ceux qui conviennent ; s'il n'y a aucune baisse, titre « Une autre marque » : un modèle adapté d'une autre marque que les deux premiers.
-« pourquoi » : une phrase courte (moins de 16 mots), en français simple, qui dit ce que la carte ne montre pas. Le prix et le budget sont déjà affichés : ne les répète jamais. Dis ce qui distingue ce modèle des deux autres, d'après son nom (taille, génération, gamme, année) ou nos chiffres (baisse, prix le plus bas relevé, écart en euros avec le meilleur choix). N'invente aucune caractéristique absente du nom.
+Le champ correspond dit si le candidat respecte tous les critères de la demande (taille, budget, marque, mots) : prends d'abord ceux à true ; un candidat à false seulement s'il en manque, et dis alors dans « pourquoi » ce qui diffère (par exemple la taille).
+« pourquoi » : une phrase courte (moins de 16 mots), en français simple, qui dit ce que la carte ne montre pas. Le prix et le budget sont déjà affichés : ne les répète jamais. Dis ce qui distingue ce modèle des deux autres, d'après son nom (taille, génération, gamme, année) ou nos chiffres (baisse, prix le plus bas relevé, écart en euros avec le meilleur choix). N'invente aucune caractéristique absente du nom. N'écris jamais qu'un modèle est le seul ou l'unique : les autres cartes peuvent avoir la même taille, la même gamme ou le même prix.
 Si aucun candidat ne correspond vraiment à la demande, renvoie une liste vide.`,
     entete: { rayons: "Rayons (slug | nom | modèles en stock | meilleurs mois)", guides: "Guides (slug | titre | rayon | réponse)", dates: "Dates", demande: "Demande du visiteur", avant: "Ta fiche précédente", rayon: "Rayon", cands: "Candidats (JSON)" },
+    titres: { meilleur: "Le meilleur choix", moins: "Moins cher, presque aussi bien", affaire: "La meilleure affaire", marque: "Une autre marque", autre: "Aussi adapté", proche: "Proche de votre demande" },
+    seul: /\b(seule?s?|unique|uniquement)\b/i,
   },
   nl: {
     comprendre: (jourJ) => `Je bent de koopassistent van WanneerKopen, een Belgische site die elke dag prijzen meet bij Belgische winkels. Vandaag: ${jourJ}.
@@ -84,24 +87,49 @@ Kies DRIE VERSCHILLENDE modellen zodra er drie geschikt zijn (anders minder), al
 1. titel « De beste keuze »: past het best bij de vraag;
 2. titel « Goedkoper, bijna even goed »: duidelijk goedkoper dan de eerste en nog geschikt;
 3. titel « De beste deal »: de grootste echte prijsdaling (veld daling) onder de geschikte; is er geen daling, titel « Een ander merk »: een geschikt model van een ander merk dan de eerste twee.
-« pourquoi »: één korte zin (minder dan 16 woorden), in eenvoudig Nederlands, die zegt wat de kaart niet toont. Prijs en budget staan al op de kaart: herhaal ze nooit. Zeg wat dit model onderscheidt van de andere twee, op basis van de naam (formaat, generatie, reeks, jaar) of onze cijfers (daling, laagste gemeten prijs, verschil in euro met de beste keuze). Verzin geen kenmerken die niet in de naam staan.
+Het veld correspond zegt of de kandidaat aan alle criteria van de vraag voldoet (formaat, budget, merk, woorden): neem eerst die met true; een kandidaat met false alleen als er te weinig zijn, en zeg dan in « pourquoi » wat verschilt (bijvoorbeeld het formaat).
+« pourquoi »: één korte zin (minder dan 16 woorden), in eenvoudig Nederlands, die zegt wat de kaart niet toont. Prijs en budget staan al op de kaart: herhaal ze nooit. Zeg wat dit model onderscheidt van de andere twee, op basis van de naam (formaat, generatie, reeks, jaar) of onze cijfers (daling, laagste gemeten prijs, verschil in euro met de beste keuze). Verzin geen kenmerken die niet in de naam staan. Schrijf nooit dat een model het enige is: de andere kaarten kunnen hetzelfde formaat, dezelfde reeks of dezelfde prijs hebben.
 Past geen enkele kandidaat echt bij de vraag, geef dan een lege lijst.`,
     entete: { rayons: "Categorieën (slug | naam | modellen op voorraad | beste maanden)", guides: "Gidsen (slug | titel | categorie | antwoord)", dates: "Datums", demande: "Vraag van de bezoeker", avant: "Je vorige fiche", rayon: "Categorie", cands: "Kandidaten (JSON)" },
+    titres: { meilleur: "De beste keuze", moins: "Goedkoper, bijna even goed", affaire: "De beste deal", marque: "Een ander merk", autre: "Ook geschikt", proche: "Dicht bij je vraag" },
+    seul: /\b(enige|enkel|uniek)\b/i,
   },
 };
 
 // Filtre nos relevés selon la fiche ; si moins de 3 modèles restent, on relâche dans l'ordre : mots, marques, budget.
-function filtrer(items, f) {
-  const mots = (f.mots ?? []).map(sans).filter((m) => m.length >= 2), marques = (f.marques ?? []).map(sans), b = Number(f.budget_max) || 0;
-  const tests = [["mots", (x) => !mots.length || mots.some((m) => sans(x.n).includes(m))], ["marques", (x) => !marques.length || marques.some((m) => sans(x.b ?? "").includes(m) || sans(x.n).includes(m))], ["budget", (x) => !b || x.p <= b]];
+// Les mots sont des synonymes (un seul suffit), sauf les nombres (« 55 » pour une taille) : exigés en plus, comme mot entier,
+// sinon « OLED 55 pouces » acceptait une OLED 48 pouces. Chaque modèle garde « correspond » : vrai s'il passe tous les critères.
+export function filtrer(items, f) {
+  const tous = (f.mots ?? []).map(sans).filter((m) => m.length >= 2), nombres = tous.filter((m) => /^\d+([.,]\d+)?$/.test(m)), mots = tous.filter((m) => !nombres.includes(m));
+  const marques = (f.marques ?? []).map(sans), b = Number(f.budget_max) || 0;
+  const aNombre = (x, m) => new RegExp(`(^|[^\\d.,])${m.replace(/[.,]/, "[.,]")}($|[^\\d])`).test(sans(x.n));
+  const tests = [["mots", (x) => (!mots.length || mots.some((m) => sans(x.n).includes(m))) && (!nombres.length || nombres.some((m) => aNombre(x, m)))], ["marques", (x) => !marques.length || marques.some((m) => sans(x.b ?? "").includes(m) || sans(x.n).includes(m))], ["budget", (x) => !b || x.p <= b]];
+  const ok = (x) => tests.every(([, t]) => t(x));
   const assoupli = [];
   let actifs = tests;
   for (;;) {
     const r = items.filter((x) => actifs.every(([, t]) => t(x)));
-    if (r.length >= 3 || !actifs.length) return { items: r.length ? r : items, assoupli };
+    if (r.length >= 3 || !actifs.length) return { items: (r.length ? r : items).map((x) => ({ ...x, ok: ok(x) })), assoupli };
     const [nom] = actifs[0]; actifs = actifs.slice(1);
     if ((nom === "mots" && mots.length) || (nom === "marques" && marques.length) || (nom === "budget" && b)) assoupli.push(nom);
   }
+}
+
+// Les titres disent des faits de prix : on les calcule sur nos relevés au lieu de recopier ceux du modèle, qui pouvait écrire
+// « Moins cher, presque aussi bien » au même prix que le premier choix. Ceux qui respectent la demande passent d'abord.
+// Une justification qui prétend qu'un modèle est « le seul » est retirée : les autres cartes la contredisaient.
+export function titrer(choix, T) {
+  const l = [...choix.filter((c) => c.ok), ...choix.filter((c) => !c.ok)], pris = new Set(), marque = (c) => sans(c.b || String(c.n).split(/\s+/)[0]);
+  const plusForte = Math.min(0, ...l.slice(1).filter((c) => c.ok).map((c) => c.d || 0));
+  return l.map((c, i) => {
+    const premier = l[0], prends = (k) => (pris.add(k), T.titres[k]);
+    const titre = !c.ok ? T.titres.proche : i === 0 ? prends("meilleur")
+      : !pris.has("moins") && c.p <= premier.p * 0.95 && premier.p - c.p >= 5 ? prends("moins")
+      : !pris.has("affaire") && (c.d || 0) < 0 && c.d === plusForte ? prends("affaire")
+      : l.slice(0, i).every((x) => marque(x) !== marque(c)) && !pris.has("marque") ? prends("marque") : T.titres.autre;
+    const { ok, b, ...reste } = c;
+    return { ...reste, titre, pourquoi: T.seul.test(c.pourquoi) ? "" : c.pourquoi };
+  });
 }
 
 export async function onRequestPost({ request, env }) {
@@ -159,7 +187,7 @@ export async function onRequestPost({ request, env }) {
     const { items, assoupli } = filtrer(r.items, fiche), vusG = new Set();
     const vusN = new Set(), nomC = (x) => String(x.n).toLowerCase().replace(/[^a-z0-9]+/g, " ").trim().slice(0, 60);
     const uniques = items.filter((x) => (x.g == null || !vusG.has(x.g)) && !vusN.has(nomC(x)) && vusG.add(x.g) && vusN.add(nomC(x))).slice(0, MAX_CANDIDATS);
-    const cands = uniques.map((x) => ({ slug: x.s, nom: x.n, prix: x.p, magasin: x.m, prix_le_plus_bas_releve: !!x.bas, baisse: x.d ? `${Math.round(-x.d / 10)} %` : "0 %" }));
+    const cands = uniques.map((x) => ({ slug: x.s, nom: x.n, prix: x.p, magasin: x.m, correspond: x.ok, prix_le_plus_bas_releve: !!x.bas, baisse: x.d ? `${Math.round(-x.d / 10)} %` : "0 %" }));
     const demande = `${q}${choisie ? ` (${choisie})` : ""}`;
     const r2 = await client.messages.parse({
       model: "claude-haiku-5-5", max_tokens: 2000,
@@ -168,8 +196,8 @@ export async function onRequestPost({ request, env }) {
       messages: [{ role: "user", content: `${T.entete.rayon} : ${r.n}\n${T.entete.demande} : ${demande}\n\n${T.entete.cands} :\n${JSON.stringify(cands)}` }],
     });
     const parS = new Map(uniques.map((x) => [x.s, x])), vus = new Set();
-    const choix = (r2.parsed_output?.choix ?? []).filter((c) => parS.has(c.slug) && !vus.has(c.slug) && vus.add(c.slug)).slice(0, 3)
-      .map((c) => { const x = parS.get(c.slug); return { s: x.s, n: x.n, i: x.i, p: x.p, m: x.m, u: x.u, bas: x.bas, d: x.d, titre: c.titre.slice(0, 60), pourquoi: c.pourquoi.slice(0, 200) }; });
+    const choix = titrer((r2.parsed_output?.choix ?? []).filter((c) => parS.has(c.slug) && !vus.has(c.slug) && vus.add(c.slug)).slice(0, 3)
+      .map((c) => { const x = parS.get(c.slug); return { s: x.s, n: x.n, i: x.i, p: x.p, m: x.m, u: x.u, bas: x.bas, d: x.d, b: x.b, ok: x.ok, pourquoi: c.pourquoi.slice(0, 200) }; }), T);
     return rep(200, { ...sortie, etat: "ok", rayon: { s: r.s, n: r.n, mois: r.mois, why: r.why, bas: r.bas, total: r.total }, choix, assoupli });
   } catch (e) {
     if (e instanceof Anthropic.RateLimitError) return rep(429, { etat: "occupe" });

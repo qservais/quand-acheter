@@ -1,14 +1,14 @@
 /* Facings jouets : jeux de société en plateau de jeu, puzzles en pièces, coffrets de jeu en salle de jeux.
    Le décor du bandeau est sur la droite (en bas sur téléphone), derrière un fond uni : le texte reste lisible. */
 :is(.fc-societe-tete,.fc-puzzles-tete,.fc-coffrets-tete){position:relative;isolation:isolate;margin-bottom:48px;padding:8px var(--g) 40px;overflow:hidden}
-:is(.fc-societe-tete,.fc-puzzles-tete,.fc-coffrets-tete)::before{content:"";position:absolute;inset:0;z-index:-1;-webkit-mask-image:linear-gradient(90deg,#0000 52%,#000 76%);mask-image:linear-gradient(90deg,#0000 52%,#000 76%)}
+:is(.fc-societe-tete,.fc-puzzles-tete,.fc-coffrets-tete)::before{content:"";position:absolute;inset:0;z-index:var(--z-fond);-webkit-mask-image:linear-gradient(90deg,#0000 52%,#000 76%);mask-image:linear-gradient(90deg,#0000 52%,#000 76%)}
 :is(.fc-societe-tete,.fc-puzzles-tete,.fc-coffrets-tete) h1{font-weight:800}
 :is(.fc-societe-tete,.fc-puzzles-tete,.fc-coffrets-tete) .lead{max-width:60ch;font-weight:500}
 .jt-haut{margin-top:30px}
 .jt-k{display:flex;flex-wrap:wrap;gap:14px;margin:0}
 .jt-k div{position:relative;display:flex;flex-direction:column-reverse;gap:2px;min-width:132px;padding:14px 18px 16px;background:#fff}
 .jt-k dt{font-size:14px;opacity:.8}.jt-k dd{margin:0;font-size:30px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.jt-p{position:absolute;right:10px;top:10px;z-index:2;padding:3px 10px 4px;font-size:12px;font-weight:700;line-height:1.4;pointer-events:none}
+.jt-p{position:absolute;right:10px;top:10px;z-index:var(--z-2);padding:3px 10px 4px;font-size:12px;font-weight:700;line-height:1.4;pointer-events:none}
 
 /* Jeux de société : carton de plateau, damier sur la droite, chemin de cases en bas ; repères en cartes à jouer, boîtes de jeu. */
 .fc-societe-tete{color:#2a2117;background:#f3ead7}
@@ -35,7 +35,7 @@
 .fc-puzzles-tete .jt-k div::after{content:"";position:absolute;right:-11px;top:calc(50% - 11px);width:22px;height:22px;border-radius:50%;background:#fff}
 .fc-puzzles-tete .jt-k div::before{content:"";position:absolute;left:-11px;top:calc(50% - 11px);width:22px;height:22px;border-radius:50%;background:#e4f1f4}
 .fc-puzzles .product{transition:transform .25s cubic-bezier(.3,1.5,.5,1)}
-.fc-puzzles .product::before{content:"";position:absolute;z-index:1;left:calc(50% - 13px);top:-11px;width:26px;height:26px;border-radius:50%;background:#eaf4f6}
+.fc-puzzles .product::before{content:"";position:absolute;z-index:var(--z-1);left:calc(50% - 13px);top:-11px;width:26px;height:26px;border-radius:50%;background:#eaf4f6}
 .fc-puzzles .product .shot{border-radius:10px;background:#eaf4f6}
 @media (hover:hover){.fc-puzzles .product:hover{transform:rotate(1.2deg) translateY(-3px)}}
 .jt-p.jt-pz{border-radius:var(--pill);background:#14343c;color:#fff}
@@ -60,4 +60,4 @@
 }
 
 /* Un seul effet au survol : celui du rayon, sans le zoom de l’image. */
-:is(.fc-societe,.fc-puzzles,.fc-coffrets) .product:is(:hover,:focus-visible) .shot img{transform:none}
+:is(.fc-societe,.fc-puzzles,.fc-coffrets) .product:focus-visible .shot img{transform:none}@media (hover:hover){:is(.fc-societe,.fc-puzzles,.fc-coffrets) .product:hover .shot img{transform:none}}

@@ -11,12 +11,13 @@ export function split(name: string, brand?: string | null): { base: string; spec
   t = t.replace(/(?<=\S+ )\b(?=[A-Z0-9/.-]*\d[A-Z0-9/.-]*\d[A-Z0-9/.-]*\d)(?=[A-Z0-9/.-]*[A-Z])[A-Z0-9][A-Z0-9/.-]{7,}\b/g, (m) => { specs.push(m); return ""; }).replace(/\s+/g, " ").trim();
   const ex = t.search(/(?<=\s)(?:Casque\b|Écouteurs\b|Enceintes?\b|Lecteur\b|Incurvé\b|avec\s|Édition\s|Réduction de Bruit|Multicuiseur)/i);
   if (ex > 3) { specs.push(t.slice(ex).trim().replace(/^./, (x) => x.toUpperCase())); t = t.slice(0, ex).trim(); }
-  const at = t.search(/(?<=\s)(?:\d+\s?(?:Go|To|GB|TB)\b|\d{2}\s?mm\b|AZERTY\b|QWERTY\b|[45]G\b|Wifi\b|Cellular\b|\+ )/i);
+  // « 448 Go/s » est un débit, pas une capacité : jamais coupé en « 448 Go » et « /s ».
+  const at = t.search(/(?<=\s)(?:\d+\s?(?:Go|To|GB|TB)\b(?!\/s)|\d{2}\s?mm\b|AZERTY\b|QWERTY\b|[45]G\b|Wifi\b|Cellular\b|\+ )/i);
   let base = at > 0 ? t.slice(0, at).trim() : t, rest = at > 0 ? t.slice(at).trim() : "";
   // Couleur en fin de nom.
   const w = base.split(" "); let k = w.length; while (k > 1 && (COLOR.test(w[k - 1].replace(/[,/].*/, "")) || (/^(clair|foncé|sombre|stellaire|rose|de|\/)$/i.test(w[k - 1]) && COLOR.test(w[k - 2] ?? "")))) k--;
   if (k < w.length) { rest = `${w.slice(k).join(" ")} ${rest}`.trim(); base = w.slice(0, k).join(" "); }
-  if (rest) { const parts = rest.match(/\d+\s?(?:Go|To|GB|TB)(?:\s?\/\s?\d+\s?(?:Go|To|GB|TB))?|\d{2}\s?mm|AZERTY|QWERTY|[45]G\b|Wifi(?:\s\+\s5G)?|Cellular|\+ .+$|[^\s].*?(?=\s(?:\d+\s?(?:Go|To|GB|TB|mm)|AZERTY|QWERTY|[45]G\b|Wifi|Cellular|\+ )|$)/gi) ?? [rest]; specs.push(...parts.map((x) => x.trim().replace(/^\+ /, "avec ")).filter(Boolean)); }
+  if (rest) { const parts = rest.match(/\d+\s?(?:Go|To|GB|TB)(?:\s?\/\s?\d+\s?(?:Go|To|GB|TB))?(?!\/s)|\d{2}\s?mm|AZERTY|QWERTY|[45]G\b|Wifi(?:\s\+\s5G)?|Cellular|\+ .+$|[^\s].*?(?=\s(?:\d+\s?(?:Go|To|GB|TB|mm)|AZERTY|QWERTY|[45]G\b|Wifi|Cellular|\+ )|$)/gi) ?? [rest]; specs.push(...parts.map((x) => x.trim().replace(/^\+ /, "avec ")).filter(Boolean)); }
   // La marque seule ne suffit pas : « Bosch » devient « Bosch WGG244Z0FG ».
   if (!/\s/.test(base.trim()) && specs.length && base.trim() === name.trim().split(" ")[0]) base = `${base.trim()} ${specs.shift()}`;
   // Ponctuation laissée par ce qu'on a retiré : « De'Longhi, ECAM220.22.GB, Volautomatische » ne devient pas « De'Longhi, , Volautomatische ».
@@ -26,5 +27,6 @@ export function split(name: string, brand?: string | null): { base: string; spec
 // Nom court pour les résultats de recherche : sans détails entre parenthèses, coupé à un mot.
 export function brief(name: string, max: number) {
   const t = name.replace(/\s+/g, " ").replace(/\s*\((?!\d{4}\)|\d(?:e|er|ère)? ?gén)[^)]*\)/gi, "").replace(/(\d) ?pouces/gi, '$1"').replace(/ Réduction de Bruit| Casque (?:Sans Fil|de Bureau|Gamer).*$/i, "").trim();
-  if (t.length <= max) return t; const c = t.slice(0, max + 1); return c.slice(0, Math.max(c.lastIndexOf(" "), max - 14)).replace(/[\s,/+–-]+$/, "");
+  // Un nombre isolé après une virgule perd son unité à la coupe (« GDDR6, 448 » pour « 448 Go/s ») : retiré avec elle.
+  if (t.length <= max) return t; const c = t.slice(0, max + 1); return c.slice(0, Math.max(c.lastIndexOf(" "), max - 14)).replace(/,\s*\d+$/, "").replace(/[\s,/+–-]+$/, "");
 }

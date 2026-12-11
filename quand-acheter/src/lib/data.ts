@@ -4,8 +4,8 @@ import { CATEGORIES } from "../../config/categories.mjs";
 import { MERCHANTS, PAS_EN_FRANCE, SEULS_FR } from "../../config/merchants.mjs";
 import { SELLERS } from "../../config/sellers.mjs";
 import { SEULS_NL } from "../../config/langues.mjs";
-import { propre } from "../../config/noms-nl.mjs";
-import { verdict, type Verdict } from "./score";
+import { couleursFr, propre, virguleTete } from "../../config/noms-nl.mjs";
+import { verdict, type Ailleurs, type Verdict } from "./score";
 import { PAYS } from "./pays-site";
 
 export type Point = { d: string; p: number; s: number; a?: 1 }; // a: prix archivé
@@ -42,6 +42,16 @@ function calme(p: Product): Product {
 // À l’inverse, les fiches bol (PAS_EN_FRANCE) ne sont que sur quandacheter.com et wanneerkopen.com.
 const IMAGES_BLOQUEES = /^https:\/\/www\.costway\.fr\//;
 export const surCeSite = (marchand: string) => PAYS === "FR" ? !PAS_EN_FRANCE.has(marchand) : !SEULS_FR.has(marchand);
+// Titres français des vendeurs bol : couleurs restées en néerlandais traduites (config/noms-nl.mjs), et « Pack » devant un lot que seul le titre
+// néerlandais de bol annonce (« PlayStation 5 Slim … » vendu « Bundel met 2 Dualsense » à 1 149,99 €) : sans ce mot, le lot passait pour la console seule
+// et rejoignait ses versions (même nom de modèle). Titres néerlandais : data/nl.json, lu une fois.
+let titresNl: Record<string, [string | null, string]> | null = null;
+const LOT = /\b(?:bundel|bundle)\b/i, DIT_LOT = /\b(?:pack|lot|bundle|bundel|coffret|ensemble|avec|kit)\b|\+/i;
+function nomBol(p: Product): string {
+  titresNl ??= (() => { try { return JSON.parse(fs.readFileSync(path.join(process.cwd(), "data", "nl.json"), "utf8")).p ?? {}; } catch { return {}; } })();
+  const n = virguleTete(couleursFr(p.name)), nl = titresNl![p.id]?.[0];
+  return nl && LOT.test(nl) && !DIT_LOT.test(n) ? `Pack ${n}` : n;
+}
 export function allProducts(): Product[] {
   if (cache) return cache;
   const files = fs.existsSync(DIR) ? fs.readdirSync(DIR).filter((f) => f.endsWith(".json")) : [];
@@ -52,7 +62,7 @@ export function allProducts(): Product[] {
     .map(avecAnciens)
     // Costway interdit l'affichage de ses photos hors de son site (Cross-Origin-Resource-Policy: same-origin) : fiche traitée comme sans photo plutôt qu'une image cassée.
     .map((p) => (p.image && IMAGES_BLOQUEES.test(p.image) ? { ...p, image: null } : p))
-    .filter((p) => !SEULS_NL.has(p.merchant)).map((p) => calme(pending({ ...p, name: propre(p.name.replace(/\s+/g, " ")) })))
+    .filter((p) => !SEULS_NL.has(p.merchant)).map((p) => calme(pending({ ...p, name: propre(p.merchant === "bol" ? nomBol(p) : p.name.replace(/\s+/g, " ")) })))
     .filter((p) => p.history?.length)
     .sort((a, b) => a.name.localeCompare(b.name, "fr"));
   return cache;
@@ -118,18 +128,32 @@ function early(p: Product, v: Verdict): Verdict {
 }
 // Prix du jour des autres magasins (en ligne, en stock, relevé depuis moins de 3 jours ; bol : son propre prix, pas celui d'un vendeur tiers).
 type Brut = { p: number; s: number; d: string };
-let autres: { o: Record<string, Record<string, Brut>>; b: Record<string, { v?: string; h?: [string, number][] }> } | null = null;
+type Bruts = { o: Record<string, Record<string, Brut>>; b: Record<string, { v?: string; h?: [string, number][] }> };
+let autres: Bruts | null = null;
 const lire = (f: string) => { try { return JSON.parse(fs.readFileSync(path.join(process.cwd(), "data", f), "utf8")); } catch { return {}; } };
 const frais = (d?: string) => !!d && Date.now() - Date.parse(d) < 3 * 864e5;
+const bruts = (): Bruts => autres ??= { o: lire("offers.json").offers ?? {}, b: lire("bol.json") };
+const nomMagasin = (id: string) => (SELLERS as { id: string; name: string }[]).find((s) => s.id === id)?.name ?? MERCHANTS.find((m) => m.id === id)?.name ?? id;
+// Magasin dont l'offre compte sur les pages de ce site : sur la variante France, seulement s'il livre la France (même règle que src/lib/fiche-pays.ts).
+// (src/lib/pays.ts lit data.ts : sa règle « livre » est reprise ici plutôt qu'importée.)
+const livreFr = (id: string) => !!([...MERCHANTS, ...SELLERS] as { id: string; livre?: string[] }[]).find((m) => m.id === id && m.livre)?.livre?.includes("FR");
+const vendIci = (id: string) => surCeSite(id) && (PAYS !== "FR" || livreFr(id));
 function moinsCher(p: Product): { price: number; name: string } | null {
-  autres ??= { o: lire("offers.json").offers ?? {}, b: lire("bol.json") };
-  const l = Object.entries(autres.o[p.id] ?? {}).filter(([id, o]) => o.s === 1 && o.p > 0 && frais(o.d) && surCeSite(id)).map(([id, o]) => ({ price: o.p, name: (SELLERS as { id: string; name: string }[]).find((s) => s.id === id)?.name ?? MERCHANTS.find((m) => m.id === id)?.name ?? id }));
-  const b = autres.b[p.id], bp = b?.h?.at(-1)?.[1]; if (bp && frais(b?.v)) l.push({ price: bp, name: "Bol" });
+  const a = bruts(), l = Object.entries(a.o[p.id] ?? {}).filter(([id, o]) => o.s === 1 && o.p > 0 && frais(o.d) && vendIci(id)).map(([id, o]) => ({ price: o.p, name: nomMagasin(id) }));
+  const b = a.b[p.id], bp = b?.h?.at(-1)?.[1]; if (bp && frais(b?.v) && vendIci("bol")) l.push({ price: bp, name: "Bol" });
   return l.sort((a, b) => a.price - b.price)[0] ?? null;
+}
+// Offre en stock la moins chère des autres magasins, avec les règles de la liste « Où l'acheter » de la fiche (src/lib/offers.ts : relevée depuis moins de 8 jours).
+// C'est elle que la fiche montre en premier quand le magasin de la fiche est plus cher ou en rupture : l'avis la juge, pour ne pas contredire la page.
+function enStockAilleurs(p: Product): { price: number; name: string } | null {
+  const l = Object.entries(bruts().o[p.id] ?? {}).filter(([id, o]) => id !== p.merchant && o.s === 1 && o.p > 0 && Date.now() - Date.parse(o.d) < 8 * 864e5 && vendIci(id)).sort((x, y) => x[1].p - y[1].p);
+  return l.length ? { price: l[0][1].p, name: nomMagasin(l[0][0]) } : null;
 }
 // Moins de 14 jours de relevés : les prix du jour des autres magasins suffisent à situer celui-ci.
 function compare(p: Product, v: Verdict): Verdict {
   const o = moinsCher(p); if (!o) return v;
+  // Magasin de la fiche en rupture (ou qui ne livre pas ici) : jamais « Meilleur prix » pour lui.
+  if (!(inStock(p) && vendIci(p.merchant))) return o.price <= v.current * 0.95 ? { ...v, label: "Moins cher ailleurs", tone: "ok", reason: `${eur(o.price)} chez ${o.name}, soit ${Math.round((1 - o.price / v.current) * 100)} % de moins.` } : v;
   if (o.price <= v.current * 0.95) return { ...v, label: "Moins cher ailleurs", tone: "ok", reason: `${eur(o.price)} chez ${o.name}, soit ${Math.round((1 - o.price / v.current) * 100)} % de moins.` };
   if (v.current <= o.price * 0.97) return { ...v, label: "Meilleur prix", tone: "good", reason: `${Math.round((1 - v.current / o.price) * 100)} % de moins que chez ${o.name} (${eur(o.price)}).` };
   return v;
@@ -137,9 +161,17 @@ function compare(p: Product, v: Verdict): Verdict {
 // Un avis par produit, calculé une seule fois.
 const avis = new WeakMap<Product, Product & { v: Verdict }>();
 export function withVerdict(p: Product): Product & { v: Verdict } { let x = avis.get(p); if (!x) { x = juger(p); avis.set(p, x); avis.set(x, x); } return x; }
-const juger = (p: Product): Product & { v: Verdict } => ({ ...p, v: stale(p) ? { ...verdict(own(p), category(p.category)), label: "Plus suivi", tone: "none", reason: "Prix plus disponible chez le marchand.", fakePromo: false }
-  : !inStock(p) ? { ...verdict(own(p), category(p.category)), label: "Indisponible", tone: "none", reason: "Le marchand n’en a plus en stock.", fakePromo: false } : early(p, verdict(own(p), category(p.category))) });
-const own = (p: Product) => { const h = p.history.filter((x) => !x.a); return h.length ? h : p.history; };
+// Avis sur le prix qu'on peut payer aujourd'hui sur ce site : celui du magasin de la fiche, ou l'offre en stock moins chère d'un autre magasin
+// (celle que la fiche affiche « Le moins cher »). Historique complet, archives comprises, comme la jauge et la courbe de la fiche.
+// « Indisponible » seulement quand aucun magasin ne l'a en stock.
+function juger(p: Product): Product & { v: Verdict } {
+  const cat = category(p.category);
+  if (stale(p)) return { ...p, v: { ...verdict(p.history, cat), label: "Plus suivi", tone: "none", reason: "Prix plus disponible chez le marchand.", fakePromo: false } };
+  const ici = inStock(p) && vendIci(p.merchant), o = enStockAilleurs(p), last = p.history.filter((h) => !h.a).at(-1) ?? p.history.at(-1)!;
+  const autre: Ailleurs | undefined = o && (!ici || o.price < last.p) ? { ...o, mag: merchant(p.merchant).name } : undefined;
+  if (!inStock(p) && !autre) return { ...p, v: { ...verdict(p.history, cat), label: "Indisponible", tone: "none", reason: "Le marchand n’en a plus en stock.", fakePromo: false } };
+  return { ...p, v: early(p, verdict(p.history, cat, autre)) };
+}
 let m0: { lastRun?: string } | null = null;
 export const meta = (): { lastRun?: string } => m0 ??= (() => { try { return JSON.parse(fs.readFileSync(path.join(process.cwd(), "data", "meta.json"), "utf8")); } catch { return {}; } })();
 export const indexable = (p: Product) => !stale(p) && new Set(p.history.map((h) => h.d)).size >= 3;

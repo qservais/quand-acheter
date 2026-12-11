@@ -2,7 +2,7 @@
    La case active porte .on, celle qui part .out ; les entrées (chiffre, prix barré, photo) rejouent à chaque arrivée. */
 .bn{position:relative;height:200px;margin:56px 0;border-radius:var(--r);overflow:hidden;background:#0d0d0d;color:#fff;isolation:isolate}
 .bn-promo{background:var(--soft)}.bn-promo a,.bn-promo img{display:block;width:100%;height:100%;object-fit:cover}
-.bn-fond{position:absolute;inset:0;z-index:-1}
+.bn-fond{position:absolute;inset:0;z-index:var(--z-fond)}
 .bn-fond i{position:absolute;border-radius:50%;filter:blur(40px);opacity:.55;animation:bn-flotte 14s ease-in-out infinite alternate}
 .bn-fond i:nth-child(1){width:340px;height:340px;left:-80px;top:-120px;background:#e8190c}
 .bn-fond i:nth-child(2){width:280px;height:280px;right:18%;bottom:-170px;background:#b3140a;animation-duration:18s}
@@ -37,16 +37,16 @@
 /* Offre partenaire : illustration sur le fond sombre, sans carte blanche. */
 .bn-o .bn-img{background:none}.bn-o .bn-img img{width:100%;height:100%}
 .bn-go{padding:14px 22px;border-radius:var(--pill);background:#fff;color:#0d0d0d;font-weight:600;font-size:15px;white-space:nowrap;transition:background-color .2s,color .2s}
-.bn-s:hover .bn-go,.bn-s:focus-visible .bn-go{background:#e8190c;color:#fff}
+.bn-s:focus-visible .bn-go{background:#e8190c;color:#fff}@media (hover:hover){.bn-s:hover .bn-go{background:#e8190c;color:#fff}}
 .bn-s:focus-visible{outline:2px solid #fff;outline-offset:-6px;border-radius:var(--r)}
 /* Jauges : une par case, cliquables (zone de 28 × 24 px). */
-.bn-dots{position:absolute;left:32px;bottom:6px;display:flex;z-index:1}
+.bn-dots{position:absolute;left:32px;bottom:6px;display:flex;z-index:var(--z-1)}
 .bn-dots button{position:relative;width:28px;height:24px;padding:0;border:0;background:none;cursor:pointer}
 .bn-dots button::before,.bn-dots button::after{content:"";position:absolute;left:3px;right:3px;top:50%;height:3px;margin-top:-1.5px;border-radius:2px;background:#ffffff40}
 .bn-dots button::after{background:#fff;transform:scaleX(0);transform-origin:left}
 .bn-dots button.on::after{animation:bn-fil 5s linear forwards}
 .bn[data-pause] .bn-dots button.on::after{animation-play-state:paused}
-.bn-dots button:hover::before{background:#ffffff80}
+@media (hover:hover){.bn-dots button:hover::before{background:#ffffff80}}
 .bn-dots button:focus-visible{outline:2px solid #fff;outline-offset:-2px;border-radius:4px}
 @keyframes bn-fil{to{transform:scaleX(1)}}
 @media (max-width:1100px){.bn-s{grid-template-columns:150px minmax(0,1fr) 180px;gap:24px}.bn-go{display:none}.bn-pct b{font-size:48px}.bn-img{width:180px}}

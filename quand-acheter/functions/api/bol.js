@@ -19,7 +19,7 @@ let pauseFin = 0, koFin = 0;
 async function garde(env) {
   const now = Date.now(), kv = env.DEMANDES;
   if (koFin > now) throw arret("auth"); if (pauseFin > now) throw arret("bol429"); if (!kv) return;
-  const [ko, p] = await Promise.all([kv.get("bol:jeton-ko"), kv.get("bol:pause")]);
+  const [ko, p] = await Promise.all([kv.get("bol:jeton-ko"), kv.get("bol:pause")]).catch((e) => { console.error("bol kv", String(e)); return []; });
   if (Number(ko) > now) throw arret("auth"); if (Number(p) > now) throw arret("bol429");
 }
 // Jeton : en mémoire, sinon dans le KV (bol:jeton, partagé entre centres de données), sinon demandé à bol puis rangé.
@@ -28,24 +28,25 @@ export async function token(env, q = {}) {
   if (jeton && jeton.fin > Date.now()) return jeton.t;
   // Un seul appel à la fois : bol bannit les demandes de jeton répétées.
   prises ??= (async () => {
-    const kv = env.DEMANDES, k = kv ? await kv.get("bol:jeton", "json") : null;
+    const kv = env.DEMANDES, k = kv ? await kv.get("bol:jeton", "json").catch(() => null) : null;
     if (k?.t && k.fin > Date.now()) { jeton = k; return k.t; }
-    await garde(env); await compter(env, q);
+    await garde(env); await compter(env, { ...q, visiteur: true });
     const r = await fetch("https://login.bol.com/token?grant_type=client_credentials", { method: "POST", headers: { Authorization: `Basic ${btoa(`${env.BOL_CLIENT_ID}:${env.BOL_CLIENT_SECRET}`)}`, Accept: "application/json", "Content-Length": "0" } });
-    if (!r.ok) {
-      // Refusé : plus de demande pendant 15 min, 1 h si les identifiants sont en cause.
+    let b = null; try { b = await r.json(); } catch { /* page de maintenance */ }
+    if (!r.ok || typeof b?.access_token !== "string") {
+      // Refusé (ou réponse sans jeton) : plus de demande pendant 15 min, 1 h si les identifiants sont en cause.
       const s = [401, 403, 404].includes(r.status) ? 3600 : 900; console.error("bol jeton", r.status);
       koFin = Date.now() + s * 1000; await kv?.put("bol:jeton-ko", String(koFin), { expirationTtl: s }).catch(() => {});
       throw arret("auth");
     }
-    const b = await r.json(), s = Number(b.expires_in) || 300; jeton = { t: b.access_token, fin: Date.now() + (s - 30) * 1000 };
+    const s = Math.max(90, Number(b.expires_in) || 300); jeton = { t: b.access_token, fin: Date.now() + (s - 30) * 1000 };
     await kv?.put("bol:jeton", JSON.stringify(jeton), { expirationTtl: Math.max(60, s - 60) }).catch(() => console.error("bol jeton : écriture KV impossible"));
     return jeton.t;
   })().finally(() => { prises = null; });
   return prises;
 }
 // bol coupe l'accès au-delà de 1 200 appels par heure : un seul compteur pour tout le réseau (base D1 CLICS), jetons compris.
-// 1 000 appels au plus par heure UTC, dont les 150 derniers gardés aux visiteurs (?fiche=) : les scripts (?media=, ?rayon=) s'arrêtent à 850.
+// 1 000 appels au plus par heure UTC, dont les 150 derniers gardés aux visiteurs (?fiche=) : les scripts (?media=, ?rayon=, ?fiche=…&lot=1) s’arrêtent à 850.
 const PLAFOND = 1000, RESERVE = 150, MAX_HEURE = 500;
 let table = null;
 async function compter(env, q) {
@@ -66,9 +67,11 @@ async function compter(env, q) {
 }
 // 429 de bol : pause partagée jusqu'à la fin indiquée (Retry-After ou x-ratelimit-reset, en secondes), entre 1 min et 1 h.
 async function pause(env, r) {
-  let s = Number(r.headers.get("Retry-After") || r.headers.get("x-ratelimit-reset"));
-  if (s > 1e9) s -= Date.now() / 1000; // instant Unix plutôt qu'un délai
-  s = Math.min(3600, Math.max(60, Math.ceil(s) || 300));
+  const h = r.headers.get("Retry-After") ?? r.headers.get("x-ratelimit-reset");
+  let s = h === null || h === "" ? 300 : Number(h);
+  if (Number.isNaN(s)) s = Number.isNaN(Date.parse(h)) ? 300 : (Date.parse(h) - Date.now()) / 1000; // date HTTP
+  else if (s > 1e9) s -= Date.now() / 1000; // instant Unix plutôt qu'un délai
+  s = Math.min(3600, Math.max(60, Math.ceil(s)));
   pauseFin = Date.now() + s * 1000; await env.DEMANDES?.put("bol:pause", String(pauseFin), { expirationTtl: s }).catch(() => {});
 }
 // Un appel au catalogue : pause et jeton vérifiés, appel compté.
@@ -77,6 +80,12 @@ async function appel(env, path, q, lang) {
   const t = await token(env, q); await compter(env, q);
   const r = await fetch(API + path, { headers: { Authorization: `Bearer ${t}`, Accept: "application/json", "Accept-Language": lang } });
   if (!r.ok) console.error("bol", r.status, r.headers.get("x-ratelimit-remaining"));
+  // 401 : jeton oublié partout et plus d'appel pendant 15 min (sinon un nouveau jeton par visite si la clé est en cause).
+  if (r.status === 401) {
+    jeton = null; koFin = Date.now() + 900_000;
+    await Promise.resolve().then(() => Promise.all([env.DEMANDES?.delete("bol:jeton"), env.DEMANDES?.put("bol:jeton-ko", String(koFin), { expirationTtl: 900 })])).catch(() => {});
+    throw arret("auth");
+  }
   if (r.status === 429) { await pause(env, r); throw arret("bol429"); }
   return r;
 }
@@ -139,7 +148,7 @@ export async function onRequestGet({ request, env }) {
   try {
     const c = caches.default, kr = new Request(`${url.origin}/api/bol?fiche=${slug}`), hit = await c.match(kr); if (hit) return hit;
     const fin = async (r) => { await c.put(kr, r.clone()); return r; };
-    const q = { origin: url.origin, visiteur: true }, km = new Request(`${url.origin}/api/bol-ean4/${slug}`), known = await c.match(km); let l = known ? (await known.json()).l : null;
+    const q = { origin: url.origin, visiteur: url.searchParams.get("lot") === null }, km = new Request(`${url.origin}/api/bol-ean4/${slug}`), known = await c.match(km); let l = known ? (await known.json()).l : null;
     if (!l) {
       const f = (await (await env.ASSETS.fetch(new URL(`/api/fiches/${paquet(slug)}.json`, url))).json()); if (!Object.hasOwn(f, slug)) return rep(404, { erreur: "inconnu" });
       const [name, price, gtin] = f[slug], p = { name, price };

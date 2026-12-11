@@ -8,17 +8,18 @@
 let jeton = null;
 async function token(env) {
   if (jeton && jeton.fin > Date.now()) return jeton.t;
-  const kv = env.DEMANDES, [k, ko] = kv ? await Promise.all([kv.get("bol:jeton-rapports", "json"), kv.get("bol:jeton-rapports-ko")]) : [];
+  const kv = env.DEMANDES, [k, ko] = kv ? await Promise.all([kv.get("bol:jeton-rapports", "json"), kv.get("bol:jeton-rapports-ko")]).catch(() => []) : [];
   if (k?.t && k.fin > Date.now()) { jeton = k; return k.t; }
   if (Number(ko) > Date.now()) throw new Error("jeton bol refusé, nouvel essai plus tard");
   const r = await fetch("https://login.bol.com/token?grant_type=client_credentials", { method: "POST",
     headers: { Authorization: `Basic ${btoa(`${env.BOL_RAPPORT_ID}:${env.BOL_RAPPORT_SECRET}`)}`, Accept: "application/json", "Content-Length": "0" } });
-  if (!r.ok) {
+  let b = null; try { b = await r.json(); } catch { /* réponse illisible */ }
+  if (!r.ok || typeof b?.access_token !== "string") {
     const s = [401, 403, 404].includes(r.status) ? 3600 : 900; console.error("bol jeton rapports", r.status);
     await kv?.put("bol:jeton-rapports-ko", String(Date.now() + s * 1000), { expirationTtl: s }).catch(() => {});
     throw new Error(`jeton bol ${r.status}`);
   }
-  const b = await r.json(), s = Number(b.expires_in) || 300; jeton = { t: b.access_token, fin: Date.now() + (s - 30) * 1000 };
+  const s = Math.max(90, Number(b.expires_in) || 300); jeton = { t: b.access_token, fin: Date.now() + (s - 30) * 1000 };
   await kv?.put("bol:jeton-rapports", JSON.stringify(jeton), { expirationTtl: Math.max(60, s - 60) }).catch(() => console.error("bol jeton rapports : écriture KV impossible"));
   return jeton.t;
 }

@@ -139,7 +139,8 @@ const juger = (p: Product): Product & { v: Verdict } => ({ ...p, v: stale(p) ? {
 const own = (p: Product) => { const h = p.history.filter((x) => !x.a); return h.length ? h : p.history; };
 let m0: { lastRun?: string } | null = null;
 export const meta = (): { lastRun?: string } => m0 ??= (() => { try { return JSON.parse(fs.readFileSync(path.join(process.cwd(), "data", "meta.json"), "utf8")); } catch { return {}; } })();
-export const indexable = (p: Product) => !stale(p) && new Set(p.history.map((h) => h.d)).size >= 3;
+// Indexable par l'historique : au moins 7 dates de relevé et un vrai changement de prix (deux prix différents). Sinon la page reste en ligne, en noindex.
+export const indexable = (p: Product) => !stale(p) && new Set(p.history.map((h) => h.d)).size >= 7 && new Set(p.history.map((h) => h.p)).size >= 2;
 // Formateurs créés une seule fois : toLocaleString en recrée un à chaque appel (lent sur des dizaines de milliers de pages).
 const EUR = new Intl.NumberFormat("fr-BE", { style: "currency", currency: "EUR" }), EUR0 = new Intl.NumberFormat("fr-BE", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
 export const eur = (n: number) => EUR.format(n);

@@ -881,7 +881,7 @@ export const MORE: Guide[] = [
   "title": "Switch OLED ou Switch 2 : laquelle acheter ?",
   "topic": "Jeux",
   "cat": "consoles",
-  "updated": "2026-12-08",
+  "updated": "2026-12-11",
   "description": "La Switch 2 pour les nouveaux jeux et une image plus fine, la Switch OLED seulement si elle est nettement moins chère. Écran, jeux, manettes, prix.",
   "answer": "Prenez la Switch 2 : elle lit la plupart des jeux Switch, reçoit toutes les nouveautés et affiche une image plus fine et plus fluide. La Switch OLED ne vaut la peine que nettement moins chère, par exemple pour un enfant qui jouera surtout aux jeux déjà sortis.",
   "resume": [
@@ -924,6 +924,11 @@ export const MORE: Guide[] = [
      "À sa sortie en juin 2025, la Switch 2 était annoncée à 469,99 € en Europe, ou 509,99 € avec Mario Kart World. Une Switch OLED n’a d’intérêt que si l’écart reste important, par exemple en seconde main ou en promotion."
     ]
    }
+  ],
+  "questions": [
+   {"q": "Switch OLED ou Switch 2 : laquelle choisir ?", "r": "La Switch 2 dans la plupart des cas : elle lit la plupart des jeux Switch et reçoit toutes les nouveautés. La Switch OLED ne se justifie que nettement moins chère, pour jouer surtout aux jeux déjà sortis."},
+   {"q": "Les jeux Switch 2 marchent-ils sur la Switch OLED ?", "r": "Non. Les jeux Switch 2 ne fonctionnent que sur la Switch 2. Dans l’autre sens, la Switch 2 lit la plupart des jeux Switch."},
+   {"q": "Les Joy-Con de la Switch OLED vont-ils sur la Switch 2 ?", "r": "Oui, sans fil : les anciens Joy-Con et la manette Pro fonctionnent sur la Switch 2, mais ils ne s’attachent pas à la console. Les Joy-Con de la Switch 2 ne se fixent pas sur la Switch OLED."}
   ],
   "sources": []
  },

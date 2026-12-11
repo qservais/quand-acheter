@@ -9,6 +9,7 @@ import { versBe, versFr } from "./france";
 import { suivis } from "./soldes";
 import { extension, formatTcg, PAGE, pageTcg } from "./tcg-pages";
 import { solo } from "./collections";
+import { propre } from "../../config/noms-nl.mjs";
 export const LANGUE: "fr" | "nl" = "fr";
 const nl = () => (LANGUE as string) === "nl";
 export const AUTRE = nl() ? SITE_FR : SITE_NL;
@@ -24,11 +25,16 @@ const tcgOk = (slug: string) => { const x = pageTcg(slug); if (!x) return false;
   const l = nl() ? x.items.map((p) => ({ ...p, name: (p as typeof p & { nomFr?: string }).nomFr ?? p.name }))
     : x.items.filter((p) => MARCHANDS_NL.has(p.merchant) && (p.merchant !== "maxizoo" || !!noms().p[p.id])).map((p) => ({ ...p, name: nomDe(p, noms()) }));
   return solo(l.filter((p) => x.fmt ? formatTcg(p) === x.fmt : extension(p)?.slug === x.ext?.slug)).length >= PAGE; };
-// Pages « meilleur » (pas cher, fourchettes de prix) : l'autre site n'est lié que s'il a la page et l'ouvre aux moteurs (même calcul que lib/pas-cher et lib/tranches, sur ses fiches).
-// Depuis wanneerkopen.com, les fiches du site français ne sont pas chargées : le lien reste (le site français suit plus de magasins, donc les mêmes rayons et davantage).
+// Pages « meilleur » (pas cher, fourchettes de prix) : l'autre site n'est lié que s'il a la page et l'ouvre aux moteurs (même calcul que lib/pas-cher et lib/tranches,
+// sur ses fiches, sous leur nom dans l'autre langue pour dédoublonner comme là-bas).
+// Depuis quandacheter.com : les fiches publiées en néerlandais, renommées (les fiches Zooplus.nl, propres au site néerlandais, ne sont pas chargées ici : compte un peu bas, lien omis plutôt que faux).
+// Depuis wanneerkopen.com : ses fiches sans Zooplus.nl, sous leur nom français ; le site français suit tous ces magasins et d'autres, donc une page ouverte ici l'est aussi là-bas.
 let ouvertes: Set<string> | null = null;
-const trancheOk = (slug: string) => { if (nl()) return true;
-  ouvertes ??= (() => { const ps = live().filter((p) => enNeerlandais(p, noms())).map(withVerdict); return new Set([...classement(ps), ...fourchettes(ps)].filter((x) => x.ok).map((x) => x.slug)); })();
+const trancheOk = (slug: string) => {
+  ouvertes ??= (() => { const ps = nl()
+    ? live().filter((p) => !SEULS_NL.has(p.merchant)).map((p) => withVerdict({ ...p, name: propre((p as typeof p & { nomFr?: string }).nomFr ?? p.name) }))
+    : live().filter((p) => enNeerlandais(p, noms())).map((p) => withVerdict({ ...p, name: nomDe(p, noms()) }));
+    return new Set([...classement(ps), ...fourchettes(ps)].filter((x) => x.ok).map((x) => x.slug)); })();
   return ouvertes.has(slug); };
 export const autre = (chemin: string): string | null => OUVERT ? autrePage(chemin, !nl(), { rayonOk, fiche, soldesOk, tcgOk, trancheOk }) : null;
 // Section France (quandacheter.com/fr/) : fr-FR à côté de fr-BE, dans les deux sens, et nl-BE quand la page belge a sa jumelle néerlandaise (même jeu de langues que sur la page belge).

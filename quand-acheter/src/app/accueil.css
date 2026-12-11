@@ -77,7 +77,7 @@
 .vt-c .vt-e{color:var(--muted);opacity:1}.vt-c .vt-p{position:absolute;top:20px;right:20px;padding:4px 12px;font-size:15px}.vt-c2 .vt-p{background:var(--good)}
 .vt-c img{align-self:center;width:100%;max-width:200px;height:auto;aspect-ratio:1;margin:8px 0 4px;object-fit:contain;mix-blend-mode:multiply}
 .vt-c .vt-n{margin-top:auto;font-size:16px;font-weight:600}.vt-x{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}.vt-x b{font-size:26px;letter-spacing:-.02em}.vt-x s{font-size:14px;color:var(--muted)}
-.vt-h{grid-column:1/-1;display:flex;align-items:baseline;justify-content:space-between;margin-top:24px}.vt-h h2{margin:0;font-size:22px!important}.vt-h a{font-weight:600;color:var(--ink);text-decoration:none}
+.vt-h{grid-column:1/-1;display:flex;align-items:baseline;justify-content:space-between;margin-top:24px}.vt-h h2{margin:0;font-size:22px!important}.vt-h a{display:inline-flex;align-items:center;min-height:44px;padding-inline:8px;margin-block:-10px;margin-inline-end:-8px;font-weight:600;color:var(--ink);text-decoration:none}
 .vt-d{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:16px}
 .vt-d>a{display:grid;grid-template-columns:96px minmax(0,1fr);grid-template-rows:auto 1fr auto;column-gap:16px;align-items:start;padding:16px;border:1px solid var(--line);border-radius:var(--r-s);color:var(--ink);text-decoration:none;transition:border-color .2s}
 .vt-d img{grid-row:1/-1;width:96px;height:96px;object-fit:contain}
@@ -101,3 +101,5 @@
 @keyframes vt-in{from{opacity:0;translate:0 36px;rotate:0deg;scale:.82}}
 @keyframes vt-flotte{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-8px) rotate(var(--pivot,1deg))}}
 }
+/* Audit UX : cibles tactiles d'au moins 44 px sur mobile (pastilles de prix, rayons, index). */
+@media (max-width:760px){body .vt-l a,body .pp-gd a,body .ec-ix a{min-height:44px}}

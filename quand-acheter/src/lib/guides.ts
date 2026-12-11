@@ -25,6 +25,7 @@ const FIRST: Guide[] = [
 const annee = (g: Guide): Guide => !g.annuel ? g : { ...g, title: g.title.replaceAll("{an}", String(anAchat())), description: g.description.replaceAll("{an}", String(anAchat())) };
 export const GUIDES: Guide[] = [...FIRST, ...MORE].map(annee);
 // Contrôle à la publication : un guide annuel dont le titre affiche une année passée bloque ; les autres sont seulement signalés.
+// On juge la plus petite année du titre : un titre qui cite aussi une année future (« PS6 en 2028 ») est jugé sur l'autre.
 for (const g of GUIDES) { const y = Math.min(...(g.title.match(/\b20\d\d\b/g) ?? []).map(Number)); if (y >= anAchat()) continue;
   if (g.annuel) throw new Error(`Guide annuel « ${g.slug} » : année ${y} dans le titre, l'année d'achat est ${anAchat()}.`);
   if (process.env.QA_GUIDES) console.warn(`Guide « ${g.slug} » : année ${y} dans le titre, à revoir.`); }

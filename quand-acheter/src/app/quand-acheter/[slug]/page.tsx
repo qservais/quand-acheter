@@ -24,8 +24,11 @@ const get = (s: string) => families.find((f) => f.slug === s);
 // Prix d'accroche : en stock, en neuf, et pas plus de 1,5 fois le plus bas connu de la famille.
 // Une offre de marketplace ou un pack hors de prix ne doit pas servir de « dès … » dans le titre.
 const USAGE = /traces d.utilisation|refurb|reconditionn|occasion|seconde? ?(main|chance)/i;
-const accroche = (all: ReturnType<typeof rows>) => { const lo = Math.min(...all.filter((x) => x.known).map((x) => x.lo));
-  return all.filter((x) => x.stock && !USAGE.test(x.p.name) && (!Number.isFinite(lo) || x.p.v.current <= lo * 1.5)); };
+// Le plancher ne compte que les offres neuves : un reconditionné moins cher ne doit pas écarter tous les prix neufs.
+const accroche = (all: ReturnType<typeof rows>) => { const neuf = all.filter((x) => x.stock && !USAGE.test(x.p.name)), lo = Math.min(...all.filter((x) => x.known && !USAGE.test(x.p.name)).map((x) => x.lo));
+  return neuf.filter((x) => !Number.isFinite(lo) || x.p.v.current <= lo * 1.5); };
+// Pour « le moins cher en stock » : si le plafond écarte tout, on garde toutes les offres neuves en stock.
+const neufs = (all: ReturnType<typeof rows>) => { const r = accroche(all); return r.length ? r : all.filter((x) => x.stock && !USAGE.test(x.p.name)); };
 const nb = (t: string) => t.replace(/ ([?!:;])/g, "\u00a0$1");
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const f = get((await params).slug); if (!f) return {};
@@ -46,7 +49,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const day = all.map((x) => x.p.lastSeen).sort().at(-1)!, date = (d: string) => new Date(d).toLocaleDateString("fr-BE", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
   const cheap = [...here].sort((a, b) => a.p.v.current - b.p.v.current)[0], floor = all.filter((x) => x.known).sort((a, b) => a.lo - b.lo)[0];
   // Le moins cher en neuf : un article d'occasion ou de seconde chance ne répond pas à la question.
-  const moins = accroche(all).map((x) => ({ p: x.p, o: best(x.p) })).filter((y) => y.o.stock).sort((a, b) => a.o.price - b.o.price)[0];
+  const moins = neufs(all).map((x) => ({ p: x.p, o: best(x.p) })).filter((y) => y.o.stock).sort((a, b) => a.o.price - b.o.price)[0];
   const atLow = here.filter((x) => x.known && x.gap < 0.01), next = f.months.toSorted((a, b) => a - b).find((x) => x >= m) ?? Math.min(...f.months);
   const faq = [
     { q: `Quel est le meilleur moment pour acheter ${f.one} ?`, a: f.answer },

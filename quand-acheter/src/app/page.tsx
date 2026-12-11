@@ -71,16 +71,17 @@ export default function Home() {
       </h1>
       <Search />
     </Hero>
+    {/* « À la une » est sous la ligne de flottaison : images chargées tard, à la taille affichée (100 px dans .vt-i, 200 px au plus dans .vt-c), pour laisser la bande passante au hero. */}
     <section className="vt" aria-label="À la une">
       <div className={`vt-g${camp.href === "/calendrier/" ? " vt-n" : ""}`}><span className="vt-e">{camp.e}</span><a className="vt-t" href={camp.href}>{camp.t}</a>{camp.s && <p>{camp.s}</p>}
         {camp.l.length > 0 && <div className="vt-l">{camp.l.map(([h, t]) => <a key={h} href={h}>{t}</a>)}</div>}
         <span className="vt-go" aria-hidden="true">{camp.go} →</span>
-        <div className="vt-i" aria-hidden="true">{campImg.map((p) => <img key={p.id} src={p.image!} alt="" width={300} height={300} decoding="async" />)}</div></div>
+        <div className="vt-i" aria-hidden="true">{campImg.map((p) => <img key={p.id} src={p.image!.replace("/500x500/", "/300x300/")} alt="" width={300} height={300} loading="lazy" fetchPriority="low" decoding="async" />)}</div></div>
       {/* Des produits, pas des compteurs : la plus forte baisse et le plus gros écart entre magasins, en photo avec le prix barré. */}
       {top && tq && <a className="vt-c" href={`/produit/${top.slug}/`}><span className="vt-e">Plus forte baisse</span><span className="vt-p">{Math.round(tq.changePct)} %</span>
-        <img src={top.image!} alt="" width={300} height={300} decoding="async" /><span className="vt-n">{split(tq.name).base}</span><span className="vt-x"><b>{eur(tq.price)}</b><s>{eur(tq.price - tq.change)}</s></span></a>}
+        <img src={top.image!} srcSet={set(top.image!)} sizes="(max-width:760px) 120px, 200px" alt="" width={300} height={300} loading="lazy" fetchPriority="low" decoding="async" /><span className="vt-n">{split(tq.name).base}</span><span className="vt-x"><b>{eur(tq.price)}</b><s>{eur(tq.price - tq.change)}</s></span></a>}
       {ecart && <a className="vt-c vt-c2" href={`/produit/${ecart.p.slug}/`}><span className="vt-e">Moins cher chez {ecart.from.name}</span><span className="vt-p">−{eur(ecart.gap)}</span>
-        <img src={ecart.p.image!} alt="" width={300} height={300} loading="lazy" decoding="async" /><span className="vt-n">{split(ecart.p.name).base}</span><span className="vt-x"><b>{eur(ecart.from.price)}</b><s>{eur(ecart.to.price)} chez {ecart.to.name}</s></span></a>}
+        <img src={ecart.p.image!} srcSet={set(ecart.p.image!)} sizes="(max-width:760px) 120px, 200px" alt="" width={300} height={300} loading="lazy" fetchPriority="low" decoding="async" /><span className="vt-n">{split(ecart.p.name).base}</span><span className="vt-x"><b>{eur(ecart.from.price)}</b><s>{eur(ecart.to.price)} chez {ecart.to.name}</s></span></a>}
     </section>
     {fortes.length === 5 && <section className="vt-d" aria-labelledby="baisses-j"><div className="vt-h"><h2 id="baisses-j">Baisses du jour</h2><a href="/baisses/">Tout voir →</a></div>{fortes.slice(1).map((p) => { const q = quote(p as (typeof ps)[number]); return <a key={p.id} href={`/produit/${(p as (typeof ps)[number]).slug}/`}><span className="vt-p">{Math.round(q.changePct)} %</span><img src={p.image!} alt="" width={200} height={200} loading="lazy" decoding="async" /><span className="vt-n">{split(q.name).base}</span><b>{eur(q.price)}</b></a>; })}</section>}
     {covers.length >= 6 && <section className="vt-r" aria-labelledby="parcourir"><h2 id="parcourir">Parcourez les rayons</h2><nav aria-label="Rayons les plus cherchés">{covers.map(({ c, f, min }) => <a key={c.slug} href={`/meilleur-moment-pour-acheter/${c.slug}/`}><img src={f!.image!} srcSet={set(f!.image!)} sizes="160px" alt="" width={300} height={300} loading="lazy" decoding="async" /><b>{c.name}</b><small>dès {eur(min)}</small></a>)}</nav></section>}

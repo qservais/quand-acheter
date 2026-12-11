@@ -1,13 +1,13 @@
 {
- "genere": "2026-12-11T17:18:21.434Z",
+ "genere": "2026-12-11T18:52:48.446Z",
  "debut": "2026-11-29",
- "fin": "2026-12-10",
+ "fin": "2026-12-11",
  "total": {
-  "jours": 12,
-  "visites": 1009,
-  "belgique": 347,
-  "clics": 394,
-  "payes": 255
+  "jours": 13,
+  "visites": 2306,
+  "belgique": 486,
+  "clics": 458,
+  "payes": 300
  },
  "mois": {
   "2026-11": {
@@ -18,33 +18,33 @@
    "payes": 0
   },
   "2026-12": {
-   "jours": 10,
-   "visites": 929,
-   "belgique": 312,
-   "clics": 394,
-   "payes": 255
+   "jours": 11,
+   "visites": 2226,
+   "belgique": 451,
+   "clics": 458,
+   "payes": 300
   }
  },
  "sourcesBE": [
   {
    "source": "(direct)",
-   "visites": 195
+   "visites": 320
   },
   {
    "source": "www.google.com",
    "visites": 26
   },
   {
+   "source": "wanneerkopen.com",
+   "visites": 20
+  },
+  {
    "source": "quandacheter.com",
    "visites": 15
   },
   {
-   "source": "wanneerkopen.com",
-   "visites": 7
-  },
-  {
    "source": "chatgpt.com",
-   "visites": 7
+   "visites": 8
   },
   {
    "source": "search.google.com",

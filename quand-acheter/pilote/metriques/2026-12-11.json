@@ -1,0 +1,443 @@
+{
+ "jour": "2026-12-11",
+ "genere": "2026-12-11T18:52:48.446Z",
+ "visites": {
+  "total": 1297,
+  "belgique": 139,
+  "pagesVues": 1359,
+  "pagesVuesBE": 169,
+  "parSite": {
+   "quandacheter.com": {
+    "total": 204,
+    "belgique": 120,
+    "pagesVues": 238,
+    "pagesVuesBE": 148
+   },
+   "wanneerkopen.com": {
+    "total": 52,
+    "belgique": 19,
+    "pagesVues": 54,
+    "pagesVuesBE": 21
+   },
+   "jecuisinequoi.com": {
+    "total": 1041,
+    "belgique": 0,
+    "pagesVues": 1067,
+    "pagesVuesBE": 0
+   }
+  },
+  "parPays": {
+   "US": 1078,
+   "BE": 139,
+   "FR": 40,
+   "CN": 28,
+   "NL": 5,
+   "CA": 3,
+   "GB": 2,
+   "CH": 1,
+   "DZ": 1
+  },
+  "pagesBE": [
+   {
+    "site": "quandacheter.com",
+    "page": "/",
+    "visites": 60
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/fr/",
+    "visites": 19
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/sony-playstation-5-pro-0711719595472/",
+    "visites": 15
+   },
+   {
+    "site": "wanneerkopen.com",
+    "page": "/",
+    "visites": 11
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/sonos-ace-noir-948054/",
+    "visites": 7
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/fr/meilleur-moment-pour-acheter/machines-a-cafe/",
+    "visites": 4
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/pilote",
+    "visites": 3
+   },
+   {
+    "site": "wanneerkopen.com",
+    "page": "/product/playstation-5-pro-0711719595472/",
+    "visites": 3
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/baisses/",
+    "visites": 2
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/meilleur-moment-pour-acheter/consoles/",
+    "visites": 2
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/fr/produit/machine-a-cafe-a-expresso-20-bars-avec-buse-vapeur-ecran-tactile-reservoir-d-eau-es10583desl/",
+    "visites": 1
+   },
+   {
+    "site": "wanneerkopen.com",
+    "page": "/product/whiskas-1-adult-maaltijdzakjes-48-x-85-g-kattenvoer-klassieke-selectie-in-saus-r-15817825/",
+    "visites": 1
+   },
+   {
+    "site": "wanneerkopen.com",
+    "page": "/product/dyson-v12-detect-slim-absolute-934200/",
+    "visites": 1
+   },
+   {
+    "site": "wanneerkopen.com",
+    "page": "/product/jbl-tune-beam-2-black-0016479/",
+    "visites": 1
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produits/",
+    "visites": 1
+   }
+  ],
+  "sourcesBE": [
+   {
+    "source": "(direct)",
+    "visites": 125
+   },
+   {
+    "source": "wanneerkopen.com",
+    "visites": 13
+   },
+   {
+    "source": "chatgpt.com",
+    "visites": 1
+   },
+   {
+    "source": "quandacheter.com",
+    "visites": 0
+   }
+  ],
+  "appareilsBE": {
+   "desktop": 132,
+   "mobile": 7
+  }
+ },
+ "clics": {
+  "total": 64,
+  "payes": 45,
+  "parMarchand": {
+   "Bol": 24,
+   "Coolblue": 8,
+   "Vanden Borre": 8,
+   "Amazon.com.be": 7,
+   "Zooplus": 5,
+   "Amazon.fr": 4,
+   "Cdiscount": 2,
+   "DreamLand": 2,
+   "MediaMarkt": 2,
+   "Mr Bricolage": 2
+  },
+  "parZone": {
+   "autres": 15,
+   "barre": 13,
+   "liste": 36
+  },
+  "parSite": {
+   "quandacheter.com": 50,
+   "wanneerkopen.com": 14
+  },
+  "pages": [
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/dyson-v16-piston-animal-968612/",
+    "n": 5
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/petlibro-distributeur-automatique-de-nourriture-avec-wifi-plaf103-blanc-984004/",
+    "n": 4
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/purina-pro-plan-kitten-healthy-start-riche-en-poulet-10-kg-14857312/",
+    "n": 3
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/samsung-nq5b4553fbk-u1-4348415/",
+    "n": 3
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/aoc-agon-ag276qzd2-26-7-qd-oled-qhd-280hz-0-03ms-hdr-400-adaptive-sync-4038986182478/",
+    "n": 2
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/garmin-fenix-8-noir-51-mm-950405/",
+    "n": 2
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/hill-s-prescription-diet-derm-complete-mini-6-kg-10828170/",
+    "n": 2
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/kobo-libra-colour-blanc-5009480/",
+    "n": 2
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/marshall-acton-iii-bt-cream-5384971/",
+    "n": 2
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/playstation-5-slim-digital-edition-941836/",
+    "n": 2
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/taille-haie-linea-sur-batterie-one-ry18ht55a-0-18-v-55-cm-ryobi-4892210189349/",
+    "n": 2
+   },
+   {
+    "site": "wanneerkopen.com",
+    "page": "/product/dji-osmo-action-6-adventure-combo-971932/",
+    "n": 2
+   },
+   {
+    "site": "wanneerkopen.com",
+    "page": "/product/samsung-galaxy-tab-a11-plus-128gb-gray-8806097855040/",
+    "n": 2
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/apple-airpods-5-986177/",
+    "n": 1
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/apple-iphone-17-pro-max-256-go-orange-968966/",
+    "n": 1
+   }
+  ],
+  "partPayee": 70.3,
+  "tauxClicBE": 46
+ },
+ "sections": {
+  "tcg": {
+   "visites": 2,
+   "belgique": 0,
+   "pages": [
+    {
+     "page": "quandacheter.com/prochaines-sorties/cartes-dragon-ball/",
+     "visites": 2
+    }
+   ]
+  },
+  "coffrets": {
+   "visites": 0,
+   "belgique": 0,
+   "pages": []
+  }
+ },
+ "awin": {
+  "rejoints": [
+   {
+    "id": 16159,
+    "nom": "DreamLand BE"
+   },
+   {
+    "id": 85165,
+    "nom": "Coolblue BE"
+   }
+  ],
+  "enAttente": [
+   {
+    "id": 8396,
+    "nom": "Cofidis BE"
+   },
+   {
+    "id": 9226,
+    "nom": "Credafin BE"
+   },
+   {
+    "id": 12648,
+    "nom": "FNAC BE"
+   },
+   {
+    "id": 12878,
+    "nom": "Zooplus BE"
+   },
+   {
+    "id": 21992,
+    "nom": "Startselect BE"
+   },
+   {
+    "id": 22912,
+    "nom": "Kenwood BE"
+   },
+   {
+    "id": 22917,
+    "nom": "Delonghi BE"
+   },
+   {
+    "id": 25207,
+    "nom": "Back Market BE"
+   },
+   {
+    "id": 25798,
+    "nom": "KitchenAid BE"
+   },
+   {
+    "id": 26721,
+    "nom": "AEG BE"
+   },
+   {
+    "id": 26722,
+    "nom": "AEG Shop BE"
+   },
+   {
+    "id": 31173,
+    "nom": "Electro Depot BE"
+   },
+   {
+    "id": 67540,
+    "nom": "Sony BE"
+   },
+   {
+    "id": 68696,
+    "nom": "Maxi Zoo BE"
+   },
+   {
+    "id": 86417,
+    "nom": "tink BE"
+   },
+   {
+    "id": 125388,
+    "nom": "Pro Breeze (BE)"
+   }
+  ],
+  "ventes7j": {
+   "total": 3,
+   "parStatut": {
+    "pending": 3
+   },
+   "parProgramme": {
+    "Coolblue BE": 2,
+    "DreamLand BE": 1
+   }
+  }
+ },
+ "daisycon": {
+  "acceptes": [
+   "Lotana"
+  ],
+  "enAttente": 10,
+  "refuses": 1,
+  "ventes30j": {
+   "total": 0,
+   "enAttente": 0,
+   "acceptees": 0,
+   "refusees": 0,
+   "parProgramme": {}
+  }
+ },
+ "couverture": {
+  "bol": {
+   "fiches": 16198,
+   "avecOffrePayante": 0
+  },
+  "coolblue": {
+   "fiches": 2552,
+   "avecOffrePayante": 0
+  },
+  "costway": {
+   "fiches": 296,
+   "avecOffrePayante": 0
+  },
+  "dreamland": {
+   "fiches": 27,
+   "avecOffrePayante": 1
+  },
+  "ikea": {
+   "fiches": 1093,
+   "avecOffrePayante": 0
+  },
+  "maxizoo": {
+   "fiches": 167,
+   "avecOffrePayante": 7
+  },
+  "mrbricolage": {
+   "fiches": 875,
+   "avecOffrePayante": 374
+  },
+  "vandenborre": {
+   "fiches": 5488,
+   "avecOffrePayante": 3202
+  },
+  "zooplus": {
+   "fiches": 1280,
+   "avecOffrePayante": 304
+  },
+  "zooplusnl": {
+   "fiches": 1111,
+   "avecOffrePayante": 0
+  }
+ },
+ "manque": [],
+ "erreurs": [],
+ "versions": {
+  "be": {
+   "visites": 1217,
+   "belgique": 94,
+   "france": 40,
+   "paysBas": 0
+  },
+  "nl": {
+   "visites": 52,
+   "belgique": 19,
+   "france": 0,
+   "paysBas": 5
+  },
+  "fr": {
+   "visites": 28,
+   "belgique": 26,
+   "france": 0,
+   "paysBas": 0
+  }
+ },
+ "bol": {
+  "periode": [
+   "2026-12-05",
+   "2026-12-11"
+  ],
+  "total": 5,
+  "parStatut": {
+   "Open": 5
+  },
+  "dernierImport": "2026-12-11T18:04:00.025Z",
+  "synchro": {
+   "quand": "2026-12-11T18:04:00.025Z",
+   "etat": "ok",
+   "lignes": 5
+  }
+ }
+}

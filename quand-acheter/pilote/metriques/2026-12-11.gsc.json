@@ -1,0 +1,6124 @@
+{
+ "genere": "2026-12-11T06:05:03.130Z",
+ "proprietes": {
+  "quandacheter.com": {
+   "propriete": "sc-domain:quandacheter.com",
+   "periode": [
+    "2026-11-11",
+    "2026-12-08"
+   ],
+   "periodeAvant": [
+    "2026-10-14",
+    "2026-11-10"
+   ],
+   "total": {
+    "clics": 94,
+    "impressions": 6605,
+    "ctr": 0.014,
+    "position": 15.8
+   },
+   "totalAvant": {
+    "clics": 0,
+    "impressions": 0,
+    "ctr": 0,
+    "position": null
+   },
+   "jours": [
+    {
+     "jour": "2026-11-28",
+     "clics": 0,
+     "impressions": 0,
+     "position": 0
+    },
+    {
+     "jour": "2026-11-29",
+     "clics": 1,
+     "impressions": 8,
+     "position": 24.6
+    },
+    {
+     "jour": "2026-11-30",
+     "clics": 6,
+     "impressions": 239,
+     "position": 12.1
+    },
+    {
+     "jour": "2026-12-01",
+     "clics": 6,
+     "impressions": 535,
+     "position": 17.5
+    },
+    {
+     "jour": "2026-12-02",
+     "clics": 2,
+     "impressions": 601,
+     "position": 18.3
+    },
+    {
+     "jour": "2026-12-03",
+     "clics": 8,
+     "impressions": 560,
+     "position": 17.2
+    },
+    {
+     "jour": "2026-12-04",
+     "clics": 6,
+     "impressions": 661,
+     "position": 16.5
+    },
+    {
+     "jour": "2026-12-05",
+     "clics": 4,
+     "impressions": 743,
+     "position": 16.8
+    },
+    {
+     "jour": "2026-12-06",
+     "clics": 15,
+     "impressions": 943,
+     "position": 14.6
+    },
+    {
+     "jour": "2026-12-07",
+     "clics": 18,
+     "impressions": 1168,
+     "position": 16
+    },
+    {
+     "jour": "2026-12-08",
+     "clics": 28,
+     "impressions": 1147,
+     "position": 13.7
+    }
+   ],
+   "requetes": [
+    {
+     "requete": "quand acheter une ps5",
+     "clics": 3,
+     "impressions": 17,
+     "ctr": 0.176,
+     "position": 5.4,
+     "page": "https://quandacheter.com/quand-acheter/ps5/",
+     "avant": null
+    },
+    {
+     "requete": "ps5",
+     "clics": 2,
+     "impressions": 25,
+     "ctr": 0.08,
+     "position": 2.9,
+     "page": "https://quandacheter.com/quand-acheter/ps5/",
+     "avant": null
+    },
+    {
+     "requete": "ps5 black friday",
+     "clics": 2,
+     "impressions": 13,
+     "ctr": 0.154,
+     "position": 3.2,
+     "page": "https://quandacheter.com/meilleur-moment-pour-acheter/consoles/",
+     "avant": null
+    },
+    {
+     "requete": "quand acheter la ps5",
+     "clics": 1,
+     "impressions": 12,
+     "ctr": 0.083,
+     "position": 7.3,
+     "page": "https://quandacheter.com/quand-acheter/ps5/",
+     "avant": null
+    },
+    {
+     "requete": "pax beige",
+     "clics": 1,
+     "impressions": 6,
+     "ctr": 0.167,
+     "position": 9.5,
+     "page": "https://quandacheter.com/produit/pax-caisson-d-armoire-gris-beige-75x58x201-cm-00458230/",
+     "avant": null
+    },
+    {
+     "requete": "quand acheter la switch 2",
+     "clics": 1,
+     "impressions": 4,
+     "ctr": 0.25,
+     "position": 3,
+     "page": "https://quandacheter.com/quand-acheter/switch-2/",
+     "avant": null
+    },
+    {
+     "requete": "quand acheter ps5",
+     "clics": 1,
+     "impressions": 4,
+     "ctr": 0.25,
+     "position": 4.5,
+     "page": "https://quandacheter.com/quand-acheter/ps5/",
+     "avant": null
+    },
+    {
+     "requete": "quand acheter switch 2",
+     "clics": 1,
+     "impressions": 4,
+     "ctr": 0.25,
+     "position": 2.5,
+     "page": "https://quandacheter.com/guides/switch-2-acheter-maintenant-ou-attendre/",
+     "avant": null
+    },
+    {
+     "requete": "quand acheter une tv",
+     "clics": 1,
+     "impressions": 2,
+     "ctr": 0.5,
+     "position": 6,
+     "page": "https://quandacheter.com/meilleur-moment-pour-acheter/televiseurs/",
+     "avant": null
+    },
+    {
+     "requete": "samsung tv 2027",
+     "clics": 1,
+     "impressions": 2,
+     "ctr": 0.5,
+     "position": 9,
+     "page": "https://quandacheter.com/quand-acheter/tv-samsung/",
+     "avant": null
+    },
+    {
+     "requete": "acheter ps5",
+     "clics": 1,
+     "impressions": 1,
+     "ctr": 1,
+     "position": 3,
+     "page": "https://quandacheter.com/quand-acheter/ps5/",
+     "avant": null
+    },
+    {
+     "requete": "lg tv 2027",
+     "clics": 1,
+     "impressions": 1,
+     "ctr": 1,
+     "position": 7,
+     "page": "https://quandacheter.com/quand-acheter/tv-lg/",
+     "avant": null
+    },
+    {
+     "requete": "pax 50x60x236",
+     "clics": 1,
+     "impressions": 1,
+     "ctr": 1,
+     "position": 2,
+     "page": "https://quandacheter.com/produit/pax-aheim-combinaison-armoire-blanc-miroir-50x60x236-cm-s89502319/",
+     "avant": null
+    },
+    {
+     "requete": "promo samsung smartphone",
+     "clics": 1,
+     "impressions": 1,
+     "ctr": 1,
+     "position": 3,
+     "page": "https://quandacheter.com/quand-acheter/samsung-galaxy/",
+     "avant": null
+    },
+    {
+     "requete": "sony playstation 5 pro",
+     "clics": 1,
+     "impressions": 1,
+     "ctr": 1,
+     "position": 3,
+     "page": "https://quandacheter.com/meilleur-moment-pour-acheter/consoles/",
+     "avant": null
+    },
+    {
+     "requete": "soldes hiver 2027 belgique",
+     "clics": 0,
+     "impressions": 100,
+     "ctr": 0,
+     "position": 9.2,
+     "page": "https://quandacheter.com/soldes/",
+     "avant": null
+    },
+    {
+     "requete": "soldes hiver belgique 2027",
+     "clics": 0,
+     "impressions": 51,
+     "ctr": 0,
+     "position": 9.3,
+     "page": "https://quandacheter.com/soldes/",
+     "avant": null
+    },
+    {
+     "requete": "soldes belgique 2027",
+     "clics": 0,
+     "impressions": 49,
+     "ctr": 0,
+     "position": 9.4,
+     "page": "https://quandacheter.com/soldes/",
+     "avant": null
+    },
+    {
+     "requete": "solde janvier 2027 belgique",
+     "clics": 0,
+     "impressions": 47,
+     "ctr": 0,
+     "position": 10.1,
+     "page": "https://quandacheter.com/soldes/",
+     "avant": null
+    },
+    {
+     "requete": "solde belgique 2027",
+     "clics": 0,
+     "impressions": 42,
+     "ctr": 0,
+     "position": 9.2,
+     "page": "https://quandacheter.com/soldes/",
+     "avant": null
+    },
+    {
+     "requete": "switch oled ou switch 2",
+     "clics": 0,
+     "impressions": 30,
+     "ctr": 0,
+     "position": 9.3,
+     "page": "https://quandacheter.com/guides/switch-oled-ou-switch-2/?langue=1",
+     "avant": null
+    },
+    {
+     "requete": "cyber monday 2025",
+     "clics": 0,
+     "impressions": 27,
+     "ctr": 0,
+     "position": 73.7,
+     "page": "https://quandacheter.com/guides/singles-day-cyber-monday/",
+     "avant": null
+    },
+    {
+     "requete": "prix conseillé",
+     "clics": 0,
+     "impressions": 27,
+     "ctr": 0,
+     "position": 54.3,
+     "page": "https://quandacheter.com/guides/prix-conseille-barre/",
+     "avant": null
+    },
+    {
+     "requete": "soldes odyssey g8",
+     "clics": 0,
+     "impressions": 25,
+     "ctr": 0,
+     "position": 38.5,
+     "page": "https://quandacheter.com/produit/samsung-odyssey-g8-g85sd-ls34dg850suxen-oled-incurve-955945/",
+     "avant": null
+    },
+    {
+     "requete": "soldes odyssey oled g8",
+     "clics": 0,
+     "impressions": 25,
+     "ctr": 0,
+     "position": 40.4,
+     "page": "https://quandacheter.com/produit/samsung-odyssey-g8-g85sd-ls34dg850suxen-oled-incurve-955945/",
+     "avant": null
+    },
+    {
+     "requete": "soldes janvier 2027 belgique",
+     "clics": 0,
+     "impressions": 22,
+     "ctr": 0,
+     "position": 9.9,
+     "page": "https://quandacheter.com/soldes/",
+     "avant": null
+    },
+    {
+     "requete": "galaxy s25 bleu",
+     "clics": 0,
+     "impressions": 19,
+     "ctr": 0,
+     "position": 37.5,
+     "page": "https://quandacheter.com/produit/samsung-galaxy-s25-128-go-bleu-clair-5g-958944/",
+     "avant": null
+    },
+    {
+     "requete": "solde hiver 2027 belgique",
+     "clics": 0,
+     "impressions": 19,
+     "ctr": 0,
+     "position": 9.6,
+     "page": "https://quandacheter.com/soldes/",
+     "avant": null
+    },
+    {
+     "requete": "panasonic",
+     "clics": 0,
+     "impressions": 18,
+     "ctr": 0,
+     "position": 38.9,
+     "page": "https://quandacheter.com/marque/panasonic/",
+     "avant": null
+    },
+    {
+     "requete": "samsung s25 bleu",
+     "clics": 0,
+     "impressions": 17,
+     "ctr": 0,
+     "position": 36.8,
+     "page": "https://quandacheter.com/produit/samsung-galaxy-s25-128-go-bleu-clair-5g-958944/",
+     "avant": null
+    },
+    {
+     "requete": "soldes odyssey oled g6",
+     "clics": 0,
+     "impressions": 17,
+     "ctr": 0,
+     "position": 37.2,
+     "page": "https://quandacheter.com/produit/samsung-odyssey-g6-g61sd-ls27dg612suxen-oled-959502/",
+     "avant": null
+    },
+    {
+     "requete": "solde 2027 belgique",
+     "clics": 0,
+     "impressions": 16,
+     "ctr": 0,
+     "position": 9.7,
+     "page": "https://quandacheter.com/soldes/",
+     "avant": null
+    },
+    {
+     "requete": "solde hiver belgique 2027",
+     "clics": 0,
+     "impressions": 16,
+     "ctr": 0,
+     "position": 8.9,
+     "page": "https://quandacheter.com/soldes/",
+     "avant": null
+    },
+    {
+     "requete": "qled ou mini led",
+     "clics": 0,
+     "impressions": 15,
+     "ctr": 0,
+     "position": 10.9,
+     "page": "https://quandacheter.com/guides/oled-qled-mini-led/",
+     "avant": null
+    },
+    {
+     "requete": "date des soldes en belgique",
+     "clics": 0,
+     "impressions": 14,
+     "ctr": 0,
+     "position": 13.4,
+     "page": "https://quandacheter.com/guides/soldes-belgique/",
+     "avant": null
+    },
+    {
+     "requete": "kenwood",
+     "clics": 0,
+     "impressions": 14,
+     "ctr": 0,
+     "position": 24.4,
+     "page": "https://quandacheter.com/marque/kenwood/",
+     "avant": null
+    },
+    {
+     "requete": "ps5 en stock",
+     "clics": 0,
+     "impressions": 14,
+     "ctr": 0,
+     "position": 3.4,
+     "page": "https://quandacheter.com/meilleur-moment-pour-acheter/consoles/",
+     "avant": null
+    },
+    {
+     "requete": "soldes 2027 belgique",
+     "clics": 0,
+     "impressions": 14,
+     "ctr": 0,
+     "position": 9.1,
+     "page": "https://quandacheter.com/soldes/",
+     "avant": null
+    },
+    {
+     "requete": "soldes belgique",
+     "clics": 0,
+     "impressions": 14,
+     "ctr": 0,
+     "position": 22,
+     "page": "https://quandacheter.com/guides/soldes-belgique/",
+     "avant": null
+    },
+    {
+     "requete": "soldes odyssey g6",
+     "clics": 0,
+     "impressions": 14,
+     "ctr": 0,
+     "position": 36.1,
+     "page": "https://quandacheter.com/produit/samsung-odyssey-g6-g61sd-ls27dg612suxen-oled-959502/",
+     "avant": null
+    },
+    {
+     "requete": "soldes odyssey g9",
+     "clics": 0,
+     "impressions": 14,
+     "ctr": 0,
+     "position": 43.1,
+     "page": "https://quandacheter.com/produit/samsung-odyssey-g9-g91sd-ls49dg912suxen-oled-incurve-955947/",
+     "avant": null
+    },
+    {
+     "requete": "soldes sonos move",
+     "clics": 0,
+     "impressions": 14,
+     "ctr": 0,
+     "position": 35.6,
+     "page": "https://quandacheter.com/produit/sonos-move-2-blanc-934929/",
+     "avant": null
+    },
+    {
+     "requete": "ancien iphone",
+     "clics": 0,
+     "impressions": 13,
+     "ctr": 0,
+     "position": 21.2,
+     "page": "https://quandacheter.com/guides/iphone-ancien-ou-nouveau/",
+     "avant": null
+    },
+    {
+     "requete": "aspirateur balai promo",
+     "clics": 0,
+     "impressions": 13,
+     "ctr": 0,
+     "position": 47.8,
+     "page": "https://quandacheter.com/selection/aspirateurs-balais-moins-de-300-euros/",
+     "avant": null
+    },
+    {
+     "requete": "cyber monday",
+     "clics": 0,
+     "impressions": 13,
+     "ctr": 0,
+     "position": 31.6,
+     "page": "https://quandacheter.com/guides/singles-day-cyber-monday/",
+     "avant": null
+    },
+    {
+     "requete": "le vrai promo",
+     "clics": 0,
+     "impressions": 13,
+     "ctr": 0,
+     "position": 7.8,
+     "page": "https://quandacheter.com/guides/vraie-promo/",
+     "avant": null
+    },
+    {
+     "requete": "meilleur moment pour acheter un ordinateur portable",
+     "clics": 0,
+     "impressions": 13,
+     "ctr": 0,
+     "position": 8.6,
+     "page": "https://quandacheter.com/meilleur-moment-pour-acheter/ordinateurs-portables/",
+     "avant": null
+    },
+    {
+     "requete": "temium",
+     "clics": 0,
+     "impressions": 13,
+     "ctr": 0,
+     "position": 12.5,
+     "page": "https://quandacheter.com/marque/temium/",
+     "avant": null
+    },
+    {
+     "requete": "barre de son ou enceinte",
+     "clics": 0,
+     "impressions": 12,
+     "ctr": 0,
+     "position": 30.3,
+     "page": "https://quandacheter.com/guides/barre-de-son-ou-enceintes/",
+     "avant": null
+    },
+    {
+     "requete": "oled ou qled ou mini led",
+     "clics": 0,
+     "impressions": 12,
+     "ctr": 0,
+     "position": 13.6,
+     "page": "https://quandacheter.com/guides/oled-qled-mini-led/",
+     "avant": null
+    },
+    {
+     "requete": "oled qled",
+     "clics": 0,
+     "impressions": 12,
+     "ctr": 0,
+     "position": 36,
+     "page": "https://quandacheter.com/guides/oled-qled-mini-led/",
+     "avant": null
+    },
+    {
+     "requete": "quand acheter un telephone",
+     "clics": 0,
+     "impressions": 12,
+     "ctr": 0,
+     "position": 4.8,
+     "page": "https://quandacheter.com/meilleur-moment-pour-acheter/smartphones/",
+     "avant": null
+    },
+    {
+     "requete": "solde belgique",
+     "clics": 0,
+     "impressions": 12,
+     "ctr": 0,
+     "position": 11,
+     "page": "https://quandacheter.com/guides/soldes-belgique/",
+     "avant": null
+    },
+    {
+     "requete": "soldes odyssey oled g9",
+     "clics": 0,
+     "impressions": 12,
+     "ctr": 0,
+     "position": 42.3,
+     "page": "https://quandacheter.com/produit/samsung-odyssey-g9-g91sd-ls49dg912suxen-oled-incurve-955947/",
+     "avant": null
+    },
+    {
+     "requete": "ikea",
+     "clics": 0,
+     "impressions": 11,
+     "ctr": 0,
+     "position": 11.3,
+     "page": "https://quandacheter.com/marque/ikea/",
+     "avant": null
+    },
+    {
+     "requete": "iphone 17 pro max bleu",
+     "clics": 0,
+     "impressions": 11,
+     "ctr": 0,
+     "position": 45.2,
+     "page": "https://quandacheter.com/produit/apple-iphone-17-pro-max-2-to-bleu-969460/",
+     "avant": null
+    },
+    {
+     "requete": "iphone 18 pro argent",
+     "clics": 0,
+     "impressions": 11,
+     "ctr": 0,
+     "position": 47.2,
+     "page": "https://quandacheter.com/produit/apple-iphone-18-pro-2-to-argent-986143/",
+     "avant": null
+    },
+    {
+     "requete": "prix air fryer",
+     "clics": 0,
+     "impressions": 11,
+     "ctr": 0,
+     "position": 34.9,
+     "page": "https://quandacheter.com/selection/friteuses-air-moins-de-150-euros/",
+     "avant": null
+    },
+    {
+     "requete": "robot aspirateur soldes",
+     "clics": 0,
+     "impressions": 11,
+     "ctr": 0,
+     "position": 49.5,
+     "page": "https://quandacheter.com/selection/aspirateurs-robots-moins-de-300-euros/",
+     "avant": null
+    },
+    {
+     "requete": "quand commence les soldes",
+     "clics": 0,
+     "impressions": 10,
+     "ctr": 0,
+     "position": 8,
+     "page": "https://quandacheter.com/guides/soldes-belgique/",
+     "avant": null
+    },
+    {
+     "requete": "quand commencent les soldes",
+     "clics": 0,
+     "impressions": 10,
+     "ctr": 0,
+     "position": 7,
+     "page": "https://quandacheter.com/guides/soldes-belgique/",
+     "avant": null
+    },
+    {
+     "requete": "quel est le meilleur moment pour acheter un smartphone",
+     "clics": 0,
+     "impressions": 10,
+     "ctr": 0,
+     "position": 13.1,
+     "page": "https://quandacheter.com/meilleur-moment-pour-acheter/smartphones",
+     "avant": null
+    },
+    {
+     "requete": "soldes aspirateur balai",
+     "clics": 0,
+     "impressions": 10,
+     "ctr": 0,
+     "position": 36.7,
+     "page": "https://quandacheter.com/selection/aspirateurs-balais-moins-de-300-euros/",
+     "avant": null
+    },
+    {
+     "requete": "c'est quand les soldes",
+     "clics": 0,
+     "impressions": 9,
+     "ctr": 0,
+     "position": 8.2,
+     "page": "https://quandacheter.com/guides/soldes-belgique/",
+     "avant": null
+    },
+    {
+     "requete": "hotte atag black friday",
+     "clics": 0,
+     "impressions": 9,
+     "ctr": 0,
+     "position": 33.2,
+     "page": "https://quandacheter.com/meilleur-moment-pour-acheter/hottes/",
+     "avant": null
+    },
+    {
+     "requete": "ikea belgique",
+     "clics": 0,
+     "impressions": 9,
+     "ctr": 0,
+     "position": 9.2,
+     "page": "https://quandacheter.com/marque/ikea/",
+     "avant": null
+    },
+    {
+     "requete": "les soldes en belgique",
+     "clics": 0,
+     "impressions": 9,
+     "ctr": 0,
+     "position": 11.9,
+     "page": "https://quandacheter.com/guides/soldes-belgique/",
+     "avant": null
+    },
+    {
+     "requete": "solde d'hiver 2027 belgique",
+     "clics": 0,
+     "impressions": 9,
+     "ctr": 0,
+     "position": 10,
+     "page": "https://quandacheter.com/soldes/",
+     "avant": null
+    },
+    {
+     "requete": "caisson pax ikea 100x58x201",
+     "clics": 0,
+     "impressions": 8,
+     "ctr": 0,
+     "position": 11.8,
+     "page": "https://quandacheter.com/produit/pax-caisson-d-armoire-gris-fonce-100x58x201-cm-10458201/",
+     "avant": null
+    },
+    {
+     "requete": "cest quand les soldes",
+     "clics": 0,
+     "impressions": 8,
+     "ctr": 0,
+     "position": 8.5,
+     "page": "https://quandacheter.com/guides/soldes-belgique/",
+     "avant": null
+    },
+    {
+     "requete": "cyber monday belgique",
+     "clics": 0,
+     "impressions": 8,
+     "ctr": 0,
+     "position": 13.9,
+     "page": "https://quandacheter.com/cyber-monday/",
+     "avant": null
+    },
+    {
+     "requete": "four encastrable boretti soldes",
+     "clics": 0,
+     "impressions": 8,
+     "ctr": 0,
+     "position": 35,
+     "page": "https://quandacheter.com/meilleur-moment-pour-acheter/fours/",
+     "avant": null
+    },
+    {
+     "requete": "hotte inventum soldes",
+     "clics": 0,
+     "impressions": 8,
+     "ctr": 0,
+     "position": 36.4,
+     "page": "https://quandacheter.com/meilleur-moment-pour-acheter/hottes/",
+     "avant": null
+    },
+    {
+     "requete": "oled qled mini led que choisir",
+     "clics": 0,
+     "impressions": 8,
+     "ctr": 0,
+     "position": 8.5,
+     "page": "https://quandacheter.com/guides/oled-qled-mini-led/",
+     "avant": null
+    },
+    {
+     "requete": "playstation 5",
+     "clics": 0,
+     "impressions": 8,
+     "ctr": 0,
+     "position": 4.5,
+     "page": "https://quandacheter.com/meilleur-moment-pour-acheter/consoles/",
+     "avant": null
+    },
+    {
+     "requete": "promo aspirateur balai",
+     "clics": 0,
+     "impressions": 8,
+     "ctr": 0,
+     "position": 38.1,
+     "page": "https://quandacheter.com/selection/aspirateurs-balais-moins-de-300-euros/",
+     "avant": null
+    },
+    {
+     "requete": "quand acheter un ordinateur portable",
+     "clics": 0,
+     "impressions": 8,
+     "ctr": 0,
+     "position": 9.5,
+     "page": "https://quandacheter.com/meilleur-moment-pour-acheter/ordinateurs-portables/",
+     "avant": null
+    },
+    {
+     "requete": "solde en belgique 2027",
+     "clics": 0,
+     "impressions": 8,
+     "ctr": 0,
+     "position": 10.5,
+     "page": "https://quandacheter.com/soldes/",
+     "avant": null
+    },
+    {
+     "requete": "soldes d'hiver 2027 belgique",
+     "clics": 0,
+     "impressions": 8,
+     "ctr": 0,
+     "position": 9.4,
+     "page": "https://quandacheter.com/soldes/",
+     "avant": null
+    },
+    {
+     "requete": "soldes en belgique",
+     "clics": 0,
+     "impressions": 8,
+     "ctr": 0,
+     "position": 13,
+     "page": "https://quandacheter.com/guides/soldes-belgique/",
+     "avant": null
+    },
+    {
+     "requete": "aspirateur balai aerian soldes",
+     "clics": 0,
+     "impressions": 7,
+     "ctr": 0,
+     "position": 39.1,
+     "page": "https://quandacheter.com/selection/aspirateurs-balais-moins-de-300-euros/",
+     "avant": null
+    },
+    {
+     "requete": "aspirateur balai prix",
+     "clics": 0,
+     "impressions": 7,
+     "ctr": 0,
+     "position": 38.9,
+     "page": "https://quandacheter.com/selection/aspirateurs-balais-moins-de-300-euros/",
+     "avant": null
+    },
+    {
+     "requete": "date soldes belgique 2027",
+     "clics": 0,
+     "impressions": 7,
+     "ctr": 0,
+     "position": 8.7,
+     "page": "https://quandacheter.com/soldes/",
+     "avant": null
+    },
+    {
+     "requete": "frigo inventum soldes",
+     "clics": 0,
+     "impressions": 7,
+     "ctr": 0,
+     "position": 29.9,
+     "page": "https://quandacheter.com/produit/inventum-ikv0822d-6162059/?langue=1",
+     "avant": null
+    },
+    {
+     "requete": "karcher prix",
+     "clics": 0,
+     "impressions": 7,
+     "ctr": 0,
+     "position": 41.4,
+     "page": "https://quandacheter.com/marque/karcher/",
+     "avant": null
+    },
+    {
+     "requete": "meilleur moment pour acheter un smartphone",
+     "clics": 0,
+     "impressions": 7,
+     "ctr": 0,
+     "position": 9.7,
+     "page": "https://quandacheter.com/meilleur-moment-pour-acheter/smartphones/",
+     "avant": null
+    },
+    {
+     "requete": "meilleur moment pour acheter un telephone",
+     "clics": 0,
+     "impressions": 7,
+     "ctr": 0,
+     "position": 5.7,
+     "page": "https://quandacheter.com/meilleur-moment-pour-acheter/smartphones/",
+     "avant": null
+    },
+    {
+     "requete": "micro ondes atag black friday",
+     "clics": 0,
+     "impressions": 7,
+     "ctr": 0,
+     "position": 23.6,
+     "page": "https://quandacheter.com/meilleur-moment-pour-acheter/micro-ondes/",
+     "avant": null
+    },
+    {
+     "requete": "micro ondes atag soldes",
+     "clics": 0,
+     "impressions": 7,
+     "ctr": 0,
+     "position": 38.4,
+     "page": "https://quandacheter.com/meilleur-moment-pour-acheter/micro-ondes/",
+     "avant": null
+    },
+    {
+     "requete": "micro ondes proline soldes",
+     "clics": 0,
+     "impressions": 7,
+     "ctr": 0,
+     "position": 35.4,
+     "page": "https://quandacheter.com/marque/proline/",
+     "avant": null
+    },
+    {
+     "requete": "pax caisson d'armoire, blanc, 50x58x236 cm",
+     "clics": 0,
+     "impressions": 7,
+     "ctr": 0,
+     "position": 6.1,
+     "page": "https://quandacheter.com/produit/pax-caisson-d-armoire-blanc-50x58x236-cm-90458221/",
+     "avant": null
+    },
+    {
+     "requete": "pax caisson d'armoire, blanc, 75x58x236 cm",
+     "clics": 0,
+     "impressions": 7,
+     "ctr": 0,
+     "position": 6,
+     "page": "https://quandacheter.com/produit/pax-caisson-d-armoire-blanc-75x58x236-cm-90458235/",
+     "avant": null
+    },
+    {
+     "requete": "ps6 quand",
+     "clics": 0,
+     "impressions": 7,
+     "ctr": 0,
+     "position": 8.6,
+     "page": "https://quandacheter.com/guides/ps5-ou-attendre-ps6/",
+     "avant": null
+    },
+    {
+     "requete": "quand commence les soldes en belgique",
+     "clics": 0,
+     "impressions": 7,
+     "ctr": 0,
+     "position": 11,
+     "page": "https://quandacheter.com/guides/soldes-belgique/",
+     "avant": null
+    },
+    {
+     "requete": "quand commencent les soldes ?",
+     "clics": 0,
+     "impressions": 7,
+     "ctr": 0,
+     "position": 7.3,
+     "page": "https://quandacheter.com/guides/soldes-belgique/",
+     "avant": null
+    },
+    {
+     "requete": "samsung galaxy s25 bleu",
+     "clics": 0,
+     "impressions": 7,
+     "ctr": 0,
+     "position": 34.1,
+     "page": "https://quandacheter.com/produit/samsung-galaxy-s25-128-go-bleu-clair-5g-958944/",
+     "avant": null
+    },
+    {
+     "requete": "solde aspirateur robot",
+     "clics": 0,
+     "impressions": 7,
+     "ctr": 0,
+     "position": 41,
+     "page": "https://quandacheter.com/selection/aspirateurs-robots-moins-de-300-euros/",
+     "avant": null
+    },
+    {
+     "requete": "soldes belgique janvier 2027",
+     "clics": 0,
+     "impressions": 7,
+     "ctr": 0,
+     "position": 9.4,
+     "page": "https://quandacheter.com/soldes/",
+     "avant": null
+    },
+    {
+     "requete": "tv proline soldes",
+     "clics": 0,
+     "impressions": 7,
+     "ctr": 0,
+     "position": 28.6,
+     "page": "https://quandacheter.com/produit/proline-plc267wh-3774479/",
+     "avant": null
+    },
+    {
+     "requete": "visthus ikea",
+     "clics": 0,
+     "impressions": 7,
+     "ctr": 0,
+     "position": 10.4,
+     "page": "https://quandacheter.com/produit/visthus-armoire-penderie-gris-blanc-122x59x216-cm-90493446/",
+     "avant": null
+    }
+   ],
+   "pages": [
+    {
+     "page": "https://quandacheter.com/quand-acheter/ps5/",
+     "clics": 12,
+     "impressions": 236,
+     "ctr": 0.051,
+     "position": 6.3,
+     "avant": null
+    },
+    {
+     "page": "https://quandacheter.com/meilleur-moment-pour-acheter/consoles/",
+     "clics": 6,
+     "impressions": 121,
+     "ctr": 0.05,
+     "position": 6.2,
+     "avant": null
+    },
+    {
+     "page": "https://quandacheter.com/",
+     "clics": 5,
+     "impressions": 20,
+     "ctr": 0.25,
+     "position": 8.8,
+     "avant": null
+    },
+    {
+     "page": "https://quandacheter.com/quand-acheter/ipad/",
+     "clics": 5,
+     "impressions": 45,
+     "ctr": 0.111,
+     "position": 5.1,
+     "avant": null
+    },
+    {
+     "page": "https://quandacheter.com/quand-acheter/samsung-galaxy-s25/",
+     "clics": 5,
+     "impressions": 54,
+     "ctr": 0.093,
+     "position": 6.4,
+     "avant": null
+    },
+    {
+     "page": "https://quandacheter.com/quand-acheter/tv-samsung/",
+     "clics": 4,
+     "impressions": 33,
+     "ctr": 0.121,
+     "position": 12.9,
+     "avant": null
+    },
+    {
+     "page": "https://quandacheter.com/soldes/",
+     "clics": 4,
+     "impressions": 573,
+     "ctr": 0.007,
+     "position": 9.9,
+     "avant": null
+    },
+    {
+     "page": "https://quandacheter.com/meilleur-moment-pour-acheter/refrigerateurs/",
+     "clics": 3,
+     "impressions": 57,
+     "ctr": 0.053,
+     "position": 6.4,
+     "avant": null
+    },
+    {
+     "page": "https://quandacheter.com/quand-acheter/galaxy-tab/",
+     "clics": 3,
+     "impressions": 32,
+     "ctr": 0.094,
+     "position": 4.8,
+     "avant": null
+    },
+    {
+     "page": "https://quandacheter.com/quand-acheter/samsung-galaxy/",
+     "clics": 3,
+     "impressions": 56,
+     "ctr": 0.054,
+     "position": 5.4,
+     "avant": null
+    },
+    {
+     "page": "https://quandacheter.com/quand-acheter/switch-2/",
+     "clics": 3,
+     "impressions": 140,
+     "ctr": 0.021,
+     "position": 5.2,
+     "avant": null
+    },
+    {
+     "page": "https://quandacheter.com/guides/galaxy-s26-ou-attendre-s27/",
+     "clics": 2,
+     "impressions": 64,
+     "ctr": 0.031,
+     "position": 5.6,
+     "avant": null
+    },
+    {
+     "page": "https://quandacheter.com/meilleur-moment-pour-acheter/fours/",
+     "clics": 2,
+     "impressions": 38,
+     "ctr": 0.053,
+     "position": 20.2,
+     "avant": null
+    },
+    {
+     "page": "https://quandacheter.com/meilleur-moment-pour-acheter/lave-linge/",
+     "clics": 2,
+     "impressions": 75,
+     "ctr": 0.027,
+     "position": 5.8,
+     "avant": null
+    },
+    {
+     "page": "https://quandacheter.com/meilleur-moment-pour-acheter/smartphones/",
+     "clics": 2,
+     "impressions": 199,
+     "ctr": 0.01,
+     "position": 8.3,
+     "avant": null
+    },
+    {
+     "page": "https://quandacheter.com/meilleur-moment-pour-acheter/tablettes/",
+     "clics": 2,
+     "impressions": 64,
+     "ctr": 0.031,
+     "position": 13,
+     "avant": null
+    },
+    {
+     "page": "https://quandacheter.com/meilleur-moment-pour-acheter/televiseurs/",
+     "clics": 2,
+     "impressions": 149,
+     "ctr": 0.013,
+     "position": 7.7,
+     "avant": null
+    },
+    {
+     "page": "https://quandacheter.com/quand-acheter/tv-lg/",
+     "clics": 2,
+     "impressions": 21,
+     "ctr": 0.095,
+     "position": 8.6,
+     "avant": null
+    },
+    {
+     "page": "https://quandacheter.com/calendrier/",
+     "clics": 1,
+     "impressions": 26,
+     "ctr": 0.038,
+     "position": 8.4,
+     "avant": null
+    },
+    {
+     "page": "https://quandacheter.com/comparer/lenovo-idea-tab-plus-ou-lenovo-idea-tab/",
+     "clics": 1,
+     "impressions": 3,
+     "ctr": 0.333,
+     "position": 6,
+     "avant": null
+    },
+    {
+     "page": "https://quandacheter.com/comparer/pixel-11-pro-ou-pixel-10-pro/",
+     "clics": 1,
+     "impressions": 4,
+     "ctr": 0.25,
+     "position": 17.8,
+     "avant": null
+    },
+    {
+     "page": "https://quandacheter.com/comparer/sony-ult-tower-7-ou-sony-ult-tower-5/",
+     "clics": 1,
+     "impressions": 5,
+     "ctr": 0.2,
+     "position": 14.6,
+     "avant": null
+    },
+    {
+     "page": "https://quandacheter.com/guides/appareil-photo-kit-ou-nu/",
+     "clics": 1,
+     "impressions": 20,
+     "ctr": 0.05,
+     "position": 12.5,
+     "avant": null
+    },
+    {
+     "page": "https://quandacheter.com/guides/iphone-17-ou-attendre-iphone-18/",
+     "clics": 1,
+     "impressions": 58,
+     "ctr": 0.017,
+     "position": 7.1,
+     "avant": null
+    },
+    {
+     "page": "https://quandacheter.com/guides/ps5-ou-attendre-ps6/",
+     "clics": 1,
+     "impressions": 102,
+     "ctr": 0.01,
+     "position": 6.7,
+     "avant": null
+    },
+    {
+     "page": "https://quandacheter.com/guides/smartphone-stockage/",
+     "clics": 1,
+     "impressions": 22,
+     "ctr": 0.045,
+     "position": 34.5,
+     "avant": null
+    },
+    {
+     "page": "https://quandacheter.com/guides/switch-2-acheter-maintenant-ou-attendre/",
+     "clics": 1,
+     "impressions": 23,
+     "ctr": 0.043,
+     "position": 6,
+     "avant": null
+    },
+    {
+     "page": "https://quandacheter.com/meilleur-moment-pour-acheter/ecouteurs-casques/",
+     "clics": 1,
+     "impressions": 16,
+     "ctr": 0.063,
+     "position": 4.9,
+     "avant": null
+    },
+    {
+     "page": "https://quandacheter.com/meilleur-moment-pour-acheter/friteuses-air/",
+     "clics": 1,
+     "impressions": 19,
+     "ctr": 0.053,
+     "position": 4.1,
+     "avant": null
+    },
+    {
+     "page": "https://quandacheter.com/meilleur-moment-pour-acheter/machines-a-cafe/",
+     "clics": 1,
+     "impressions": 28,
+     "ctr": 0.036,
+     "position": 4.6,
+     "avant": null
+    },
+    {
+     "page": "https://quandacheter.com/meilleur-moment-pour-acheter/montres-connectees/",
+     "clics": 1,
+     "impressions": 4,
+     "ctr": 0.25,
+     "position": 3.8,
+     "avant": null
+    },
+    {
+     "page": "https://quandacheter.com/meilleur-moment-pour-acheter/ordinateurs-portables/",
+     "clics": 1,
+     "impressions": 127,
+     "ctr": 0.008,
+     "position": 11,
+     "avant": null
+    },
+    {
+     "page": "https://quandacheter.com/meilleur-moment-pour-acheter/pianos-numeriques/",
+     "clics": 1,
+     "impressions": 1,
+     "ctr": 1,
+     "position": 1,
+     "avant": null
+    },
+    {
+     "page": "https://quandacheter.com/meilleur/enceintes-entre-400-et-700-euros/",
+     "clics": 1,
+     "impressions": 1,
+     "ctr": 1,
+     "position": 6,
+     "avant": null
+    },
+    {
+     "page": "https://quandacheter.com/meilleur/seche-linge-entre-400-et-700-euros/",
+     "clics": 1,
+     "impressions": 4,
+     "ctr": 0.25,
+     "position": 32.8,
+     "avant": null
+    },
+    {
+     "page": "https://quandacheter.com/moins-cher/",
+     "clics": 1,
+     "impressions": 15,
+     "ctr": 0.067,
+     "position": 33.5,
+     "avant": null
+    },
+    {
+     "page": "https://quandacheter.com/produit/canape-wellness-divan-antique-env-l-110-x-l-70-x-h-32-cm-3644333/",
+     "clics": 1,
+     "impressions": 6,
+     "ctr": 0.167,
+     "position": 7.8,
+     "avant": null
+    },
+    {
+     "page": "https://quandacheter.com/produit/krups-dolce-gusto-genio-s-touch-silver-yy4507fd-2445015/",
+     "clics": 1,
+     "impressions": 4,
+     "ctr": 0.25,
+     "position": 7.5,
+     "avant": null
+    },
+    {
+     "page": "https://quandacheter.com/produit/pax-aheim-combinaison-armoire-blanc-miroir-50x60x236-cm-s89502319/",
+     "clics": 1,
+     "impressions": 6,
+     "ctr": 0.167,
+     "position": 5.5,
+     "avant": null
+    },
+    {
+     "page": "https://quandacheter.com/produit/pax-caisson-d-armoire-gris-beige-100x58x236-cm-00458206/",
+     "clics": 1,
+     "impressions": 20,
+     "ctr": 0.05,
+     "position": 9,
+     "avant": null
+    },
+    {
+     "page": "https://quandacheter.com/produit/samsung-galaxy-watch-8-argent-40-mm-966441/",
+     "clics": 1,
+     "impressions": 3,
+     "ctr": 0.333,
+     "position": 4.7,
+     "avant": null
+    },
+    {
+     "page": "https://quandacheter.com/produit/samsung-nq5b4513gbs-u1-4301090/",
+     "clics": 1,
+     "impressions": 2,
+     "ctr": 0.5,
+     "position": 11.5,
+     "avant": null
+    },
+    {
+     "page": "https://quandacheter.com/quand-acheter/garmin/?langue=1",
+     "clics": 1,
+     "impressions": 19,
+     "ctr": 0.053,
+     "position": 6.8,
+     "avant": null
+    },
+    {
+     "page": "https://quandacheter.com/quand-acheter/iphone-16/?langue=1",
+     "clics": 1,
+     "impressions": 3,
+     "ctr": 0.333,
+     "position": 9.3,
+     "avant": null
+    },
+    {
+     "page": "https://quandacheter.com/quand-acheter/roborock/",
+     "clics": 1,
+     "impressions": 6,
+     "ctr": 0.167,
+     "position": 15.8,
+     "avant": null
+    },
+    {
+     "page": "https://quandacheter.com/ajouter/",
+     "clics": 0,
+     "impressions": 3,
+     "ctr": 0,
+     "position": 4.3,
+     "avant": null
+    },
+    {
+     "page": "https://quandacheter.com/baisses/",
+     "clics": 0,
+     "impressions": 5,
+     "ctr": 0,
+     "position": 2.8,
+     "avant": null
+    },
+    {
+     "page": "https://quandacheter.com/barometre/",
+     "clics": 0,
+     "impressions": 8,
+     "ctr": 0,
+     "position": 12,
+     "avant": null
+    },
+    {
+     "page": "https://quandacheter.com/comparer/apple-ipad-air-13-inch-ou-apple-ipad-air-11-inch/",
+     "clics": 0,
+     "impressions": 5,
+     "ctr": 0,
+     "position": 9.6,
+     "avant": null
+    },
+    {
+     "page": "https://quandacheter.com/comparer/asus-vivobook-s16-oled-copilot-pc-ou-asus-vivobook-s14-oled-copilot-pc/",
+     "clics": 0,
+     "impressions": 1,
+     "ctr": 0,
+     "position": 30,
+     "avant": null
+    },
+    {
+     "page": "https://quandacheter.com/comparer/galaxy-a18-ou-galaxy-a17/",
+     "clics": 0,
+     "impressions": 25,
+     "ctr": 0,
+     "position": 9.8,
+     "avant": null
+    },
+    {
+     "page": "https://quandacheter.com/comparer/galaxy-a27-ou-galaxy-a26/",
+     "clics": 0,
+     "impressions": 3,
+     "ctr": 0,
+     "position": 12,
+     "avant": null
+    },
+    {
+     "page": "https://quandacheter.com/comparer/galaxy-a37-ou-galaxy-a36/",
+     "clics": 0,
+     "impressions": 2,
+     "ctr": 0,
+     "position": 10,
+     "avant": null
+    },
+    {
+     "page": "https://quandacheter.com/comparer/galaxy-a57-ou-galaxy-a56/",
+     "clics": 0,
+     "impressions": 2,
+     "ctr": 0,
+     "position": 13.5,
+     "avant": null
+    },
+    {
+     "page": "https://quandacheter.com/comparer/galaxy-s26-fe-ou-galaxy-s25-fe/",
+     "clics": 0,
+     "impressions": 29,
+     "ctr": 0,
+     "position": 11.5,
+     "avant": null
+    },
+    {
+     "page": "https://quandacheter.com/comparer/galaxy-s26-ou-galaxy-s25/",
+     "clics": 0,
+     "impressions": 11,
+     "ctr": 0,
+     "position": 29.1,
+     "avant": null
+    },
+    {
+     "page": "https://quandacheter.com/comparer/galaxy-s26-ou-galaxy-s26-fe/",
+     "clics": 0,
+     "impressions": 19,
+     "ctr": 0,
+     "position": 10.1,
+     "avant": null
+    },
+    {
+     "page": "https://quandacheter.com/comparer/galaxy-s26-ultra-ou-galaxy-s26/",
+     "clics": 0,
+     "impressions": 18,
+     "ctr": 0,
+     "position": 15.7,
+     "avant": null
+    },
+    {
+     "page": "https://quandacheter.com/comparer/iphone-16-pro-ou-iphone-16/",
+     "clics": 0,
+     "impressions": 4,
+     "ctr": 0,
+     "position": 56.8,
+     "avant": null
+    },
+    {
+     "page": "https://quandacheter.com/comparer/jbl-boombox-4-ou-jbl-boombox-3/",
+     "clics": 0,
+     "impressions": 1,
+     "ctr": 0,
+     "position": 8,
+     "avant": null
+    }
+   ],
+   "pays": [
+    {
+     "pays": "fra",
+     "clics": 60,
+     "impressions": 3874,
+     "ctr": 0.015,
+     "position": 15.6
+    },
+    {
+     "pays": "bel",
+     "clics": 24,
+     "impressions": 1607,
+     "ctr": 0.015,
+     "position": 14
+    },
+    {
+     "pays": "can",
+     "clics": 5,
+     "impressions": 228,
+     "ctr": 0.022,
+     "position": 9.8
+    },
+    {
+     "pays": "che",
+     "clics": 2,
+     "impressions": 108,
+     "ctr": 0.019,
+     "position": 10.1
+    },
+    {
+     "pays": "deu",
+     "clics": 1,
+     "impressions": 41,
+     "ctr": 0.024,
+     "position": 22
+    },
+    {
+     "pays": "ltu",
+     "clics": 1,
+     "impressions": 1,
+     "ctr": 1,
+     "position": 9
+    },
+    {
+     "pays": "lux",
+     "clics": 1,
+     "impressions": 23,
+     "ctr": 0.043,
+     "position": 5.8
+    },
+    {
+     "pays": "alb",
+     "clics": 0,
+     "impressions": 4,
+     "ctr": 0,
+     "position": 23.5
+    },
+    {
+     "pays": "arg",
+     "clics": 0,
+     "impressions": 16,
+     "ctr": 0,
+     "position": 31.4
+    },
+    {
+     "pays": "arm",
+     "clics": 0,
+     "impressions": 1,
+     "ctr": 0,
+     "position": 43
+    },
+    {
+     "pays": "aus",
+     "clics": 0,
+     "impressions": 4,
+     "ctr": 0,
+     "position": 28
+    },
+    {
+     "pays": "aut",
+     "clics": 0,
+     "impressions": 8,
+     "ctr": 0,
+     "position": 22.8
+    },
+    {
+     "pays": "aze",
+     "clics": 0,
+     "impressions": 6,
+     "ctr": 0,
+     "position": 33.2
+    },
+    {
+     "pays": "ben",
+     "clics": 0,
+     "impressions": 6,
+     "ctr": 0,
+     "position": 21.8
+    },
+    {
+     "pays": "bfa",
+     "clics": 0,
+     "impressions": 5,
+     "ctr": 0,
+     "position": 7.8
+    }
+   ],
+   "parPays": {
+    "fra": [
+     {
+      "requete": "prix conseillé",
+      "page": "https://quandacheter.com/guides/prix-conseille-barre/",
+      "clics": 0,
+      "impressions": 27,
+      "ctr": 0,
+      "position": 54.3
+     },
+     {
+      "requete": "cyber monday 2025",
+      "page": "https://quandacheter.com/guides/singles-day-cyber-monday/",
+      "clics": 0,
+      "impressions": 26,
+      "ctr": 0,
+      "position": 75.7
+     },
+     {
+      "requete": "switch oled ou switch 2",
+      "page": "https://quandacheter.com/guides/switch-oled-ou-switch-2/?langue=1",
+      "clics": 0,
+      "impressions": 23,
+      "ctr": 0,
+      "position": 9.2
+     },
+     {
+      "requete": "ps5",
+      "page": "https://quandacheter.com/quand-acheter/ps5/",
+      "clics": 1,
+      "impressions": 18,
+      "ctr": 0.056,
+      "position": 2.7
+     },
+     {
+      "requete": "ancien iphone",
+      "page": "https://quandacheter.com/guides/iphone-ancien-ou-nouveau/",
+      "clics": 0,
+      "impressions": 13,
+      "ctr": 0,
+      "position": 21.2
+     },
+     {
+      "requete": "soldes belgique 2027",
+      "page": "https://quandacheter.com/soldes/",
+      "clics": 0,
+      "impressions": 13,
+      "ctr": 0,
+      "position": 9.2
+     },
+     {
+      "requete": "soldes hiver 2027 belgique",
+      "page": "https://quandacheter.com/soldes/",
+      "clics": 0,
+      "impressions": 13,
+      "ctr": 0,
+      "position": 7.8
+     },
+     {
+      "requete": "quand acheter la ps5",
+      "page": "https://quandacheter.com/quand-acheter/ps5/",
+      "clics": 1,
+      "impressions": 12,
+      "ctr": 0.083,
+      "position": 7.3
+     },
+     {
+      "requete": "meilleur moment pour acheter un ordinateur portable",
+      "page": "https://quandacheter.com/meilleur-moment-pour-acheter/ordinateurs-portables/",
+      "clics": 0,
+      "impressions": 11,
+      "ctr": 0,
+      "position": 9.2
+     },
+     {
+      "requete": "ps5 en stock",
+      "page": "https://quandacheter.com/meilleur-moment-pour-acheter/consoles/",
+      "clics": 0,
+      "impressions": 11,
+      "ctr": 0,
+      "position": 3.5
+     },
+     {
+      "requete": "solde belgique 2027",
+      "page": "https://quandacheter.com/soldes/",
+      "clics": 0,
+      "impressions": 11,
+      "ctr": 0,
+      "position": 7.7
+     },
+     {
+      "requete": "ps5 black friday",
+      "page": "https://quandacheter.com/meilleur-moment-pour-acheter/consoles/",
+      "clics": 2,
+      "impressions": 10,
+      "ctr": 0.2,
+      "position": 3.3
+     },
+     {
+      "requete": "quand acheter une ps5",
+      "page": "https://quandacheter.com/quand-acheter/ps5/",
+      "clics": 2,
+      "impressions": 10,
+      "ctr": 0.2,
+      "position": 5.4
+     },
+     {
+      "requete": "barre de son ou enceinte",
+      "page": "https://quandacheter.com/guides/barre-de-son-ou-enceintes/",
+      "clics": 0,
+      "impressions": 10,
+      "ctr": 0,
+      "position": 33
+     },
+     {
+      "requete": "oled ou qled ou mini led",
+      "page": "https://quandacheter.com/guides/oled-qled-mini-led/",
+      "clics": 0,
+      "impressions": 10,
+      "ctr": 0,
+      "position": 14.4
+     },
+     {
+      "requete": "samsung s25 bleu",
+      "page": "https://quandacheter.com/produit/samsung-galaxy-s25-128-go-bleu-clair-5g-958944/",
+      "clics": 0,
+      "impressions": 10,
+      "ctr": 0,
+      "position": 37.2
+     },
+     {
+      "requete": "soldes hiver belgique 2027",
+      "page": "https://quandacheter.com/soldes/",
+      "clics": 0,
+      "impressions": 10,
+      "ctr": 0,
+      "position": 7.9
+     },
+     {
+      "requete": "soldes odyssey oled g6",
+      "page": "https://quandacheter.com/produit/samsung-odyssey-g6-g61sd-ls27dg612suxen-oled-959502/",
+      "clics": 0,
+      "impressions": 10,
+      "ctr": 0,
+      "position": 34.3
+     },
+     {
+      "requete": "galaxy s25 bleu",
+      "page": "https://quandacheter.com/produit/samsung-galaxy-s25-128-go-bleu-clair-5g-958944/",
+      "clics": 0,
+      "impressions": 9,
+      "ctr": 0,
+      "position": 35.1
+     },
+     {
+      "requete": "qled ou mini led",
+      "page": "https://quandacheter.com/guides/oled-qled-mini-led/",
+      "clics": 0,
+      "impressions": 9,
+      "ctr": 0,
+      "position": 10.3
+     },
+     {
+      "requete": "cyber monday",
+      "page": "https://quandacheter.com/guides/singles-day-cyber-monday/",
+      "clics": 0,
+      "impressions": 8,
+      "ctr": 0,
+      "position": 32.5
+     },
+     {
+      "requete": "quand acheter un telephone",
+      "page": "https://quandacheter.com/meilleur-moment-pour-acheter/smartphones/",
+      "clics": 0,
+      "impressions": 8,
+      "ctr": 0,
+      "position": 4.6
+     },
+     {
+      "requete": "soldes odyssey g8",
+      "page": "https://quandacheter.com/produit/samsung-odyssey-g8-g85sd-ls34dg850suxen-oled-incurve-955945/",
+      "clics": 0,
+      "impressions": 8,
+      "ctr": 0,
+      "position": 40.8
+     },
+     {
+      "requete": "soldes odyssey oled g8",
+      "page": "https://quandacheter.com/produit/samsung-odyssey-g8-g85sd-ls34dg850suxen-oled-incurve-955945/",
+      "clics": 0,
+      "impressions": 8,
+      "ctr": 0,
+      "position": 36.6
+     },
+     {
+      "requete": "soldes odyssey oled g9",
+      "page": "https://quandacheter.com/produit/samsung-odyssey-g9-g91sd-ls49dg912suxen-oled-incurve-955947/",
+      "clics": 0,
+      "impressions": 8,
+      "ctr": 0,
+      "position": 42.4
+     },
+     {
+      "requete": "ps5",
+      "page": "https://quandacheter.com/meilleur-moment-pour-acheter/consoles/",
+      "clics": 1,
+      "impressions": 7,
+      "ctr": 0.143,
+      "position": 3.4
+     },
+     {
+      "requete": "iphone 18 pro argent",
+      "page": "https://quandacheter.com/produit/apple-iphone-18-pro-2-to-argent-986143/",
+      "clics": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 49.1
+     },
+     {
+      "requete": "oled qled mini led que choisir",
+      "page": "https://quandacheter.com/guides/oled-qled-mini-led/",
+      "clics": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 8.9
+     },
+     {
+      "requete": "visthus ikea",
+      "page": "https://quandacheter.com/produit/visthus-armoire-penderie-gris-blanc-122x59x216-cm-90493446/",
+      "clics": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 10.4
+     },
+     {
+      "requete": "meilleur moment pour acheter un smartphone",
+      "page": "https://quandacheter.com/meilleur-moment-pour-acheter/smartphones/",
+      "clics": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 9.7
+     },
+     {
+      "requete": "oled qled",
+      "page": "https://quandacheter.com/guides/oled-qled-mini-led/",
+      "clics": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 34.8
+     },
+     {
+      "requete": "plein format",
+      "page": "https://quandacheter.com/guides/capteur-plein-format/",
+      "clics": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 78.2
+     },
+     {
+      "requete": "quand acheter la ps5 au meilleur prix",
+      "page": "https://quandacheter.com/quand-acheter/ps5/",
+      "clics": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 7.3
+     },
+     {
+      "requete": "quand acheter un ordinateur portable",
+      "page": "https://quandacheter.com/meilleur-moment-pour-acheter/ordinateurs-portables/",
+      "clics": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 9.7
+     },
+     {
+      "requete": "soldes odyssey g6",
+      "page": "https://quandacheter.com/produit/samsung-odyssey-g6-g61sd-ls27dg612suxen-oled-959502/",
+      "clics": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 32.7
+     },
+     {
+      "requete": "soldes odyssey g9",
+      "page": "https://quandacheter.com/produit/samsung-odyssey-g9-g91sd-ls49dg912suxen-oled-incurve-955947/",
+      "clics": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 42.3
+     },
+     {
+      "requete": "soldes sonos move",
+      "page": "https://quandacheter.com/produit/sonos-move-2-blanc-934929/",
+      "clics": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 35
+     },
+     {
+      "requete": "vendeur tiers",
+      "page": "https://quandacheter.com/guides/vendeur-tiers-marketplace/",
+      "clics": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 8.2
+     },
+     {
+      "requete": "vérifier l'état de livraison sms",
+      "page": "https://quandacheter.com/guides/faux-sms-colis/",
+      "clics": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 88.7
+     },
+     {
+      "requete": "conditions de retour d'un article acheté en soldes",
+      "page": "https://quandacheter.com/guides/droit-de-retractation/",
+      "clics": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 7.4
+     },
+     {
+      "requete": "date des soldes en belgique",
+      "page": "https://quandacheter.com/guides/soldes-belgique/",
+      "clics": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 10.4
+     },
+     {
+      "requete": "fausse boutique en ligne",
+      "page": "https://quandacheter.com/guides/eviter-faux-sites/",
+      "clics": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 37.8
+     },
+     {
+      "requete": "iphone 17 pro max bleu",
+      "page": "https://quandacheter.com/produit/apple-iphone-17-pro-max-2-to-bleu-969460/",
+      "clics": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 43.2
+     },
+     {
+      "requete": "lave vaisselle inventum soldes",
+      "page": "https://quandacheter.com/marque/inventum/",
+      "clics": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 15.6
+     },
+     {
+      "requete": "pax 100x58x236",
+      "page": "https://quandacheter.com/produit/pax-caisson-d-armoire-gris-beige-100x58x236-cm-00458206/",
+      "clics": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 6
+     },
+     {
+      "requete": "pax 50x58x236",
+      "page": "https://quandacheter.com/produit/pax-caisson-d-armoire-blanc-50x58x236-cm-90458221/",
+      "clics": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 5.6
+     },
+     {
+      "requete": "pax caisson d'armoire, blanc, 50x58x236 cm",
+      "page": "https://quandacheter.com/produit/pax-caisson-d-armoire-blanc-50x58x236-cm-90458221/",
+      "clics": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 7
+     },
+     {
+      "requete": "playstation 5",
+      "page": "https://quandacheter.com/meilleur-moment-pour-acheter/consoles/",
+      "clics": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 4.2
+     },
+     {
+      "requete": "quel est le meilleur moment pour acheter un smartphone",
+      "page": "https://quandacheter.com/meilleur-moment-pour-acheter/smartphones",
+      "clics": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 9.6
+     },
+     {
+      "requete": "solde belgique",
+      "page": "https://quandacheter.com/guides/soldes-belgique/",
+      "clics": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 9.8
+     },
+     {
+      "requete": "solde en belgique 2027",
+      "page": "https://quandacheter.com/soldes/",
+      "clics": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 10.4
+     },
+     {
+      "requete": "solde hiver 2027 belgique",
+      "page": "https://quandacheter.com/soldes/",
+      "clics": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 8.4
+     },
+     {
+      "requete": "soldes odyssey g8",
+      "page": "https://quandacheter.com/produit/samsung-odyssey-g8-g85sd-ls34dg850suxen-oled-incurve-955945",
+      "clics": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 39.6
+     },
+     {
+      "requete": "soldes odyssey oled g8",
+      "page": "https://quandacheter.com/quand-acheter/ecran-samsung-odyssey/?langue=1",
+      "clics": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 43.4
+     },
+     {
+      "requete": "temium",
+      "page": "https://quandacheter.com/marque/temium/",
+      "clics": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 12.8
+     },
+     {
+      "requete": "quand acheter la switch 2",
+      "page": "https://quandacheter.com/quand-acheter/switch-2/",
+      "clics": 1,
+      "impressions": 4,
+      "ctr": 0.25,
+      "position": 3
+     },
+     {
+      "requete": "air fryer consommation",
+      "page": "https://quandacheter.com/guides/airfryer-ou-four/",
+      "clics": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 84.8
+     },
+     {
+      "requete": "arbre a chat sarah",
+      "page": "https://quandacheter.com/produit/anione-arbre-a-chat-sarah-pour-foyers-comptant-plusieurs-chats-1377932/",
+      "clics": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 6.5
+     },
+     {
+      "requete": "cyber monday belgique",
+      "page": "https://quandacheter.com/cyber-monday/",
+      "clics": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 12.8
+     },
+     {
+      "requete": "date des soldes belgique",
+      "page": "https://quandacheter.com/guides/soldes-belgique/",
+      "clics": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 17
+     },
+     {
+      "requete": "faut-il attendre les promos pour acheter nintendo switch 2",
+      "page": "https://quandacheter.com/quand-acheter/switch-2/",
+      "clics": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 7.8
+     },
+     {
+      "requete": "micro ondes atag soldes",
+      "page": "https://quandacheter.com/meilleur-moment-pour-acheter/micro-ondes/",
+      "clics": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 34.8
+     },
+     {
+      "requete": "mini led ou qled ou oled",
+      "page": "https://quandacheter.com/guides/oled-qled-mini-led/",
+      "clics": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 9.8
+     },
+     {
+      "requete": "pax 50x58x236",
+      "page": "https://quandacheter.com/produit/pax-caisson-d-armoire-gris-beige-50x58x236-cm-10458220/",
+      "clics": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 10.8
+     },
+     {
+      "requete": "pax beige",
+      "page": "https://quandacheter.com/produit/pax-caisson-d-armoire-gris-beige-75x58x201-cm-00458230/",
+      "clics": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 9.3
+     },
+     {
+      "requete": "pax bergsbo",
+      "page": "https://quandacheter.com/produit/pax-bergsbo-armoire-penderie-blanc-effet-chene-blanchi-200x60x236-cm-s19502544/",
+      "clics": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 8.3
+     },
+     {
+      "requete": "pax caisson d'armoire, blanc, 75x58x236 cm",
+      "page": "https://quandacheter.com/produit/pax-caisson-d-armoire-blanc-75x58x236-cm-90458235/",
+      "clics": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 6.5
+     },
+     {
+      "requete": "ps6 quand",
+      "page": "https://quandacheter.com/guides/ps5-ou-attendre-ps6/",
+      "clics": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 7.3
+     },
+     {
+      "requete": "quand acheter un pc portable",
+      "page": "https://quandacheter.com/meilleur-moment-pour-acheter/ordinateurs-portables/",
+      "clics": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 9.8
+     },
+     {
+      "requete": "quand acheter un telephone",
+      "page": "https://quandacheter.com/meilleur-moment-pour-acheter/smartphones",
+      "clics": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 5.3
+     },
+     {
+      "requete": "quand acheter une ps5",
+      "page": "https://quandacheter.com/guides/ps5-ou-attendre-ps6/",
+      "clics": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 8.5
+     },
+     {
+      "requete": "quand ps6",
+      "page": "https://quandacheter.com/guides/ps5-ou-attendre-ps6/",
+      "clics": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 9.5
+     },
+     {
+      "requete": "quel est le meilleur moment pour acheter une switch 2",
+      "page": "https://quandacheter.com/quand-acheter/switch-2/",
+      "clics": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 4
+     },
+     {
+      "requete": "quelle est la meilleure période pour acheter un ordinateur portable",
+      "page": "https://quandacheter.com/meilleur-moment-pour-acheter/ordinateurs-portables/",
+      "clics": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 11
+     },
+     {
+      "requete": "retractation achat internet",
+      "page": "https://quandacheter.com/guides/droit-de-retractation/",
+      "clics": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 57.3
+     },
+     {
+      "requete": "s26 2027",
+      "page": "https://quandacheter.com/guides/galaxy-s26-ou-attendre-s27/",
+      "clics": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 7.8
+     },
+     {
+      "requete": "samsung oled s95f",
+      "page": "https://quandacheter.com/produit/samsung-55-oled-s95f-4k-2025-963454/",
+      "clics": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 45.5
+     },
+     {
+      "requete": "taille écran tv",
+      "page": "https://quandacheter.com/guides/taille-televiseur/",
+      "clics": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 66
+     },
+     {
+      "requete": "vestmarka",
+      "page": "https://quandacheter.com/produit/vestmarka-matelas-a-ressorts-ferme-bleu-clair-90x200-cm-20451303/",
+      "clics": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 8.5
+     },
+     {
+      "requete": "quand acheter switch 2",
+      "page": "https://quandacheter.com/guides/switch-2-acheter-maintenant-ou-attendre/",
+      "clics": 1,
+      "impressions": 3,
+      "ctr": 0.333,
+      "position": 2.7
+     }
+    ],
+    "bel": [
+     {
+      "requete": "soldes hiver 2027 belgique",
+      "page": "https://quandacheter.com/soldes/",
+      "clics": 0,
+      "impressions": 87,
+      "ctr": 0,
+      "position": 9.4
+     },
+     {
+      "requete": "solde janvier 2027 belgique",
+      "page": "https://quandacheter.com/soldes/",
+      "clics": 0,
+      "impressions": 45,
+      "ctr": 0,
+      "position": 10
+     },
+     {
+      "requete": "soldes hiver belgique 2027",
+      "page": "https://quandacheter.com/soldes/",
+      "clics": 0,
+      "impressions": 40,
+      "ctr": 0,
+      "position": 9.6
+     },
+     {
+      "requete": "soldes belgique 2027",
+      "page": "https://quandacheter.com/soldes/",
+      "clics": 0,
+      "impressions": 36,
+      "ctr": 0,
+      "position": 9.4
+     },
+     {
+      "requete": "solde belgique 2027",
+      "page": "https://quandacheter.com/soldes/",
+      "clics": 0,
+      "impressions": 31,
+      "ctr": 0,
+      "position": 9.7
+     },
+     {
+      "requete": "soldes janvier 2027 belgique",
+      "page": "https://quandacheter.com/soldes/",
+      "clics": 0,
+      "impressions": 21,
+      "ctr": 0,
+      "position": 9.9
+     },
+     {
+      "requete": "solde 2027 belgique",
+      "page": "https://quandacheter.com/soldes/",
+      "clics": 0,
+      "impressions": 16,
+      "ctr": 0,
+      "position": 9.7
+     },
+     {
+      "requete": "solde hiver 2027 belgique",
+      "page": "https://quandacheter.com/soldes/",
+      "clics": 0,
+      "impressions": 14,
+      "ctr": 0,
+      "position": 10
+     },
+     {
+      "requete": "aspirateur balai promo",
+      "page": "https://quandacheter.com/selection/aspirateurs-balais-moins-de-300-euros/",
+      "clics": 0,
+      "impressions": 13,
+      "ctr": 0,
+      "position": 47.8
+     },
+     {
+      "requete": "panasonic",
+      "page": "https://quandacheter.com/marque/panasonic/",
+      "clics": 0,
+      "impressions": 13,
+      "ctr": 0,
+      "position": 38.6
+     },
+     {
+      "requete": "solde hiver belgique 2027",
+      "page": "https://quandacheter.com/soldes/",
+      "clics": 0,
+      "impressions": 13,
+      "ctr": 0,
+      "position": 9.1
+     },
+     {
+      "requete": "soldes 2027 belgique",
+      "page": "https://quandacheter.com/soldes/",
+      "clics": 0,
+      "impressions": 12,
+      "ctr": 0,
+      "position": 9.1
+     },
+     {
+      "requete": "ikea",
+      "page": "https://quandacheter.com/marque/ikea/",
+      "clics": 0,
+      "impressions": 11,
+      "ctr": 0,
+      "position": 11.3
+     },
+     {
+      "requete": "prix air fryer",
+      "page": "https://quandacheter.com/selection/friteuses-air-moins-de-150-euros/",
+      "clics": 0,
+      "impressions": 10,
+      "ctr": 0,
+      "position": 35.5
+     },
+     {
+      "requete": "quand commence les soldes",
+      "page": "https://quandacheter.com/guides/soldes-belgique/",
+      "clics": 0,
+      "impressions": 10,
+      "ctr": 0,
+      "position": 8
+     },
+     {
+      "requete": "quand commencent les soldes",
+      "page": "https://quandacheter.com/guides/soldes-belgique/",
+      "clics": 0,
+      "impressions": 10,
+      "ctr": 0,
+      "position": 7
+     },
+     {
+      "requete": "robot aspirateur soldes",
+      "page": "https://quandacheter.com/selection/aspirateurs-robots-moins-de-300-euros/",
+      "clics": 0,
+      "impressions": 10,
+      "ctr": 0,
+      "position": 50.2
+     },
+     {
+      "requete": "soldes aspirateur balai",
+      "page": "https://quandacheter.com/selection/aspirateurs-balais-moins-de-300-euros/",
+      "clics": 0,
+      "impressions": 10,
+      "ctr": 0,
+      "position": 36.7
+     },
+     {
+      "requete": "c'est quand les soldes",
+      "page": "https://quandacheter.com/guides/soldes-belgique/",
+      "clics": 0,
+      "impressions": 9,
+      "ctr": 0,
+      "position": 8.2
+     },
+     {
+      "requete": "kenwood",
+      "page": "https://quandacheter.com/marque/kenwood/",
+      "clics": 0,
+      "impressions": 9,
+      "ctr": 0,
+      "position": 17
+     },
+     {
+      "requete": "les soldes en belgique",
+      "page": "https://quandacheter.com/guides/soldes-belgique/",
+      "clics": 0,
+      "impressions": 9,
+      "ctr": 0,
+      "position": 11.9
+     },
+     {
+      "requete": "solde d'hiver 2027 belgique",
+      "page": "https://quandacheter.com/soldes/",
+      "clics": 0,
+      "impressions": 9,
+      "ctr": 0,
+      "position": 10
+     },
+     {
+      "requete": "cest quand les soldes",
+      "page": "https://quandacheter.com/guides/soldes-belgique/",
+      "clics": 0,
+      "impressions": 8,
+      "ctr": 0,
+      "position": 8.5
+     },
+     {
+      "requete": "promo aspirateur balai",
+      "page": "https://quandacheter.com/selection/aspirateurs-balais-moins-de-300-euros/",
+      "clics": 0,
+      "impressions": 8,
+      "ctr": 0,
+      "position": 38.1
+     },
+     {
+      "requete": "aspirateur balai prix",
+      "page": "https://quandacheter.com/selection/aspirateurs-balais-moins-de-300-euros/",
+      "clics": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 38.9
+     },
+     {
+      "requete": "date des soldes en belgique",
+      "page": "https://quandacheter.com/guides/soldes-belgique/",
+      "clics": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 16.4
+     },
+     {
+      "requete": "date soldes belgique 2027",
+      "page": "https://quandacheter.com/soldes/",
+      "clics": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 8.7
+     },
+     {
+      "requete": "ikea belgique",
+      "page": "https://quandacheter.com/marque/ikea/",
+      "clics": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 7.3
+     },
+     {
+      "requete": "karcher prix",
+      "page": "https://quandacheter.com/marque/karcher/",
+      "clics": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 41.4
+     },
+     {
+      "requete": "quand commence les soldes en belgique",
+      "page": "https://quandacheter.com/guides/soldes-belgique/",
+      "clics": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 11
+     },
+     {
+      "requete": "quand commencent les soldes ?",
+      "page": "https://quandacheter.com/guides/soldes-belgique/",
+      "clics": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 7.3
+     },
+     {
+      "requete": "solde aspirateur robot",
+      "page": "https://quandacheter.com/selection/aspirateurs-robots-moins-de-300-euros/",
+      "clics": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 41
+     },
+     {
+      "requete": "solde belgique",
+      "page": "https://quandacheter.com/guides/soldes-belgique/",
+      "clics": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 11.9
+     },
+     {
+      "requete": "soldes belgique",
+      "page": "https://quandacheter.com/guides/soldes-belgique/",
+      "clics": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 14.4
+     },
+     {
+      "requete": "soldes belgique janvier 2027",
+      "page": "https://quandacheter.com/soldes/",
+      "clics": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 9.4
+     },
+     {
+      "requete": "soldes d'hiver 2027 belgique",
+      "page": "https://quandacheter.com/soldes/",
+      "clics": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 9.7
+     },
+     {
+      "requete": "soldes en belgique",
+      "page": "https://quandacheter.com/guides/soldes-belgique/",
+      "clics": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 13.3
+     },
+     {
+      "requete": "c'est quand les soldes en belgique",
+      "page": "https://quandacheter.com/guides/soldes-belgique/",
+      "clics": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 10.5
+     },
+     {
+      "requete": "greenworks belgique",
+      "page": "https://quandacheter.com/marque/greenworks/",
+      "clics": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 10.7
+     },
+     {
+      "requete": "quand sont les soldes",
+      "page": "https://quandacheter.com/guides/soldes-belgique/",
+      "clics": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 7.8
+     },
+     {
+      "requete": "acheter air fryer",
+      "page": "https://quandacheter.com/selection/friteuses-air-moins-de-150-euros/",
+      "clics": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 41.6
+     },
+     {
+      "requete": "cyber monday deals",
+      "page": "https://quandacheter.com/cyber-monday/",
+      "clics": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 18.4
+     },
+     {
+      "requete": "date solde belgique",
+      "page": "https://quandacheter.com/guides/soldes-belgique/",
+      "clics": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 10.8
+     },
+     {
+      "requete": "magimix",
+      "page": "https://quandacheter.com/marque/magimix/",
+      "clics": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 17.4
+     },
+     {
+      "requete": "prix aspirateur balai",
+      "page": "https://quandacheter.com/selection/aspirateurs-balais-moins-de-300-euros/",
+      "clics": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 43.2
+     },
+     {
+      "requete": "soldes",
+      "page": "https://quandacheter.com/guides/soldes-belgique/",
+      "clics": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 34
+     },
+     {
+      "requete": "soldes belgique",
+      "page": "https://quandacheter.com/soldes/",
+      "clics": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 37.4
+     },
+     {
+      "requete": "soldes janvier 2027",
+      "page": "https://quandacheter.com/soldes/",
+      "clics": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 9
+     },
+     {
+      "requete": "switch oled ou switch 2",
+      "page": "https://quandacheter.com/guides/switch-oled-ou-switch-2/?langue=1",
+      "clics": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 10.4
+     },
+     {
+      "requete": "aspirateur balai pas cher et puissant",
+      "page": "https://quandacheter.com/selection/aspirateurs-balais-moins-de-300-euros/",
+      "clics": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 45.8
+     },
+     {
+      "requete": "c quand les soldes",
+      "page": "https://quandacheter.com/guides/soldes-belgique/",
+      "clics": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 8.3
+     },
+     {
+      "requete": "cyber monday belgie",
+      "page": "https://quandacheter.com/cyber-monday/",
+      "clics": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 51.3
+     },
+     {
+      "requete": "date des soldes",
+      "page": "https://quandacheter.com/guides/soldes-belgique/",
+      "clics": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 17.8
+     },
+     {
+      "requete": "dates soldes belgique 2027",
+      "page": "https://quandacheter.com/soldes/",
+      "clics": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 20.3
+     },
+     {
+      "requete": "les soldes",
+      "page": "https://quandacheter.com/guides/soldes-belgique/",
+      "clics": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 11
+     },
+     {
+      "requete": "montre connectée pas cher",
+      "page": "https://quandacheter.com/selection/montres-connectees-moins-de-500-euros/",
+      "clics": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 62.8
+     },
+     {
+      "requete": "qled ou mini led",
+      "page": "https://quandacheter.com/guides/oled-qled-mini-led/",
+      "clics": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 9
+     },
+     {
+      "requete": "quand commence les solde",
+      "page": "https://quandacheter.com/guides/soldes-belgique/",
+      "clics": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 8.5
+     },
+     {
+      "requete": "solde en belgique",
+      "page": "https://quandacheter.com/guides/soldes-belgique/",
+      "clics": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 10.5
+     },
+     {
+      "requete": "quand acheter une ps5",
+      "page": "https://quandacheter.com/quand-acheter/ps5/",
+      "clics": 1,
+      "impressions": 3,
+      "ctr": 0.333,
+      "position": 2.7
+     },
+     {
+      "requete": "acheter aspirateur robot",
+      "page": "https://quandacheter.com/selection/aspirateurs-robots-moins-de-300-euros/",
+      "clics": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 22.7
+     },
+     {
+      "requete": "acheter un airfryer",
+      "page": "https://quandacheter.com/selection/friteuses-air-moins-de-150-euros/",
+      "clics": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 36.3
+     },
+     {
+      "requete": "aspirateur balai soldes",
+      "page": "https://quandacheter.com/selection/aspirateurs-balais-moins-de-300-euros/",
+      "clics": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 47.3
+     },
+     {
+      "requete": "cyber monday",
+      "page": "https://quandacheter.com/cyber-monday/",
+      "clics": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 22
+     },
+     {
+      "requete": "cyber monday belgique",
+      "page": "https://quandacheter.com/cyber-monday/",
+      "clics": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 16
+     },
+     {
+      "requete": "debut des soldes",
+      "page": "https://quandacheter.com/guides/soldes-belgique/",
+      "clics": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 9.7
+     },
+     {
+      "requete": "friteuse à air chaud pas cher",
+      "page": "https://quandacheter.com/selection/friteuses-air-moins-de-150-euros/",
+      "clics": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 7.7
+     },
+     {
+      "requete": "hisense",
+      "page": "https://quandacheter.com/marque/hisense/",
+      "clics": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 23
+     },
+     {
+      "requete": "intex belgique",
+      "page": "https://quandacheter.com/marque/intex/",
+      "clics": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 22
+     },
+     {
+      "requete": "karcher belgique",
+      "page": "https://quandacheter.com/marque/karcher/",
+      "clics": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 35
+     },
+     {
+      "requete": "prochaine solde belgique",
+      "page": "https://quandacheter.com/guides/soldes-belgique/",
+      "clics": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 12.7
+     },
+     {
+      "requete": "promo aspirateur robot",
+      "page": "https://quandacheter.com/selection/aspirateurs-robots-moins-de-300-euros/",
+      "clics": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 48
+     },
+     {
+      "requete": "solde date",
+      "page": "https://quandacheter.com/guides/soldes-belgique/",
+      "clics": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 8.7
+     },
+     {
+      "requete": "solde en belgique 2027",
+      "page": "https://quandacheter.com/soldes/",
+      "clics": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 10.7
+     },
+     {
+      "requete": "solde janvier 2027",
+      "page": "https://quandacheter.com/soldes/",
+      "clics": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 9
+     },
+     {
+      "requete": "soldes montre connectée",
+      "page": "https://quandacheter.com/selection/montres-connectees-moins-de-200-euros/",
+      "clics": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 62
+     },
+     {
+      "requete": "soldes montre connectée",
+      "page": "https://quandacheter.com/selection/montres-connectees-moins-de-500-euros/",
+      "clics": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 59
+     },
+     {
+      "requete": "soldes tablette",
+      "page": "https://quandacheter.com/selection/tablettes-moins-de-500-euros/",
+      "clics": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 50.7
+     },
+     {
+      "requete": "quand acheter ps5",
+      "page": "https://quandacheter.com/quand-acheter/ps5/",
+      "clics": 1,
+      "impressions": 2,
+      "ctr": 0.5,
+      "position": 2
+     },
+     {
+      "requete": "air fryer prix",
+      "page": "https://quandacheter.com/selection/friteuses-air-moins-de-150-euros/",
+      "clics": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 45.5
+     }
+    ]
+   },
+   "pagesFr": [
+    {
+     "page": "https://quandacheter.com/fr/meilleur-moment-pour-acheter/arbres-chat/",
+     "clics": 0,
+     "impressions": 1,
+     "ctr": 0,
+     "position": 7
+    },
+    {
+     "page": "https://quandacheter.com/fr/meilleur-moment-pour-acheter/canapes/",
+     "clics": 0,
+     "impressions": 1,
+     "ctr": 0,
+     "position": 10
+    },
+    {
+     "page": "https://quandacheter.com/fr/meilleur-moment-pour-acheter/casques-gaming/",
+     "clics": 0,
+     "impressions": 1,
+     "ctr": 0,
+     "position": 3
+    },
+    {
+     "page": "https://quandacheter.com/fr/meilleur-moment-pour-acheter/congelateurs/",
+     "clics": 0,
+     "impressions": 1,
+     "ctr": 0,
+     "position": 2
+    },
+    {
+     "page": "https://quandacheter.com/fr/meilleur-moment-pour-acheter/consoles/",
+     "clics": 0,
+     "impressions": 1,
+     "ctr": 0,
+     "position": 20
+    },
+    {
+     "page": "https://quandacheter.com/fr/meilleur-moment-pour-acheter/enceintes/",
+     "clics": 0,
+     "impressions": 1,
+     "ctr": 0,
+     "position": 11
+    },
+    {
+     "page": "https://quandacheter.com/fr/meilleur-moment-pour-acheter/lave-linge/",
+     "clics": 0,
+     "impressions": 1,
+     "ctr": 0,
+     "position": 3
+    },
+    {
+     "page": "https://quandacheter.com/fr/meilleur-moment-pour-acheter/lego/",
+     "clics": 0,
+     "impressions": 1,
+     "ctr": 0,
+     "position": 5
+    },
+    {
+     "page": "https://quandacheter.com/fr/meilleur-moment-pour-acheter/machines-a-cafe/",
+     "clics": 0,
+     "impressions": 1,
+     "ctr": 0,
+     "position": 7
+    },
+    {
+     "page": "https://quandacheter.com/fr/meilleur-moment-pour-acheter/matelas/",
+     "clics": 0,
+     "impressions": 2,
+     "ctr": 0,
+     "position": 3
+    },
+    {
+     "page": "https://quandacheter.com/fr/meilleur-moment-pour-acheter/ordinateurs-portables/",
+     "clics": 0,
+     "impressions": 2,
+     "ctr": 0,
+     "position": 8.5
+    },
+    {
+     "page": "https://quandacheter.com/fr/meilleur-moment-pour-acheter/parfums/",
+     "clics": 0,
+     "impressions": 1,
+     "ctr": 0,
+     "position": 2
+    },
+    {
+     "page": "https://quandacheter.com/fr/meilleur-moment-pour-acheter/tablettes/",
+     "clics": 0,
+     "impressions": 1,
+     "ctr": 0,
+     "position": 5
+    },
+    {
+     "page": "https://quandacheter.com/fr/soldes/",
+     "clics": 0,
+     "impressions": 4,
+     "ctr": 0,
+     "position": 9
+    }
+   ],
+   "appareils": [
+    {
+     "appareil": "MOBILE",
+     "clics": 58,
+     "impressions": 4358,
+     "ctr": 0.013,
+     "position": 14.4
+    },
+    {
+     "appareil": "DESKTOP",
+     "clics": 33,
+     "impressions": 2143,
+     "ctr": 0.015,
+     "position": 19.1
+    },
+    {
+     "appareil": "TABLET",
+     "clics": 3,
+     "impressions": 104,
+     "ctr": 0.029,
+     "position": 7.2
+    }
+   ],
+   "pistes": {
+    "presque": [
+     {
+      "requete": "soldes hiver 2027 belgique",
+      "clics": 0,
+      "impressions": 100,
+      "ctr": 0,
+      "position": 9.2,
+      "page": "https://quandacheter.com/soldes/",
+      "avant": null
+     },
+     {
+      "requete": "soldes hiver belgique 2027",
+      "clics": 0,
+      "impressions": 51,
+      "ctr": 0,
+      "position": 9.3,
+      "page": "https://quandacheter.com/soldes/",
+      "avant": null
+     },
+     {
+      "requete": "soldes belgique 2027",
+      "clics": 0,
+      "impressions": 49,
+      "ctr": 0,
+      "position": 9.4,
+      "page": "https://quandacheter.com/soldes/",
+      "avant": null
+     },
+     {
+      "requete": "solde janvier 2027 belgique",
+      "clics": 0,
+      "impressions": 47,
+      "ctr": 0,
+      "position": 10.1,
+      "page": "https://quandacheter.com/soldes/",
+      "avant": null
+     },
+     {
+      "requete": "solde belgique 2027",
+      "clics": 0,
+      "impressions": 42,
+      "ctr": 0,
+      "position": 9.2,
+      "page": "https://quandacheter.com/soldes/",
+      "avant": null
+     },
+     {
+      "requete": "switch oled ou switch 2",
+      "clics": 0,
+      "impressions": 30,
+      "ctr": 0,
+      "position": 9.3,
+      "page": "https://quandacheter.com/guides/switch-oled-ou-switch-2/?langue=1",
+      "avant": null
+     },
+     {
+      "requete": "soldes janvier 2027 belgique",
+      "clics": 0,
+      "impressions": 22,
+      "ctr": 0,
+      "position": 9.9,
+      "page": "https://quandacheter.com/soldes/",
+      "avant": null
+     }
+    ],
+    "peuCliquees": [],
+    "nouvelles": [
+     {
+      "requete": "soldes hiver 2027 belgique",
+      "clics": 0,
+      "impressions": 100,
+      "ctr": 0,
+      "position": 9.2,
+      "page": "https://quandacheter.com/soldes/",
+      "avant": null
+     },
+     {
+      "requete": "soldes hiver belgique 2027",
+      "clics": 0,
+      "impressions": 51,
+      "ctr": 0,
+      "position": 9.3,
+      "page": "https://quandacheter.com/soldes/",
+      "avant": null
+     },
+     {
+      "requete": "soldes belgique 2027",
+      "clics": 0,
+      "impressions": 49,
+      "ctr": 0,
+      "position": 9.4,
+      "page": "https://quandacheter.com/soldes/",
+      "avant": null
+     },
+     {
+      "requete": "solde janvier 2027 belgique",
+      "clics": 0,
+      "impressions": 47,
+      "ctr": 0,
+      "position": 10.1,
+      "page": "https://quandacheter.com/soldes/",
+      "avant": null
+     },
+     {
+      "requete": "solde belgique 2027",
+      "clics": 0,
+      "impressions": 42,
+      "ctr": 0,
+      "position": 9.2,
+      "page": "https://quandacheter.com/soldes/",
+      "avant": null
+     },
+     {
+      "requete": "switch oled ou switch 2",
+      "clics": 0,
+      "impressions": 30,
+      "ctr": 0,
+      "position": 9.3,
+      "page": "https://quandacheter.com/guides/switch-oled-ou-switch-2/?langue=1",
+      "avant": null
+     },
+     {
+      "requete": "cyber monday 2025",
+      "clics": 0,
+      "impressions": 27,
+      "ctr": 0,
+      "position": 73.7,
+      "page": "https://quandacheter.com/guides/singles-day-cyber-monday/",
+      "avant": null
+     },
+     {
+      "requete": "prix conseillé",
+      "clics": 0,
+      "impressions": 27,
+      "ctr": 0,
+      "position": 54.3,
+      "page": "https://quandacheter.com/guides/prix-conseille-barre/",
+      "avant": null
+     },
+     {
+      "requete": "ps5",
+      "clics": 2,
+      "impressions": 25,
+      "ctr": 0.08,
+      "position": 2.9,
+      "page": "https://quandacheter.com/quand-acheter/ps5/",
+      "avant": null
+     },
+     {
+      "requete": "soldes odyssey g8",
+      "clics": 0,
+      "impressions": 25,
+      "ctr": 0,
+      "position": 38.5,
+      "page": "https://quandacheter.com/produit/samsung-odyssey-g8-g85sd-ls34dg850suxen-oled-incurve-955945/",
+      "avant": null
+     },
+     {
+      "requete": "soldes odyssey oled g8",
+      "clics": 0,
+      "impressions": 25,
+      "ctr": 0,
+      "position": 40.4,
+      "page": "https://quandacheter.com/produit/samsung-odyssey-g8-g85sd-ls34dg850suxen-oled-incurve-955945/",
+      "avant": null
+     },
+     {
+      "requete": "soldes janvier 2027 belgique",
+      "clics": 0,
+      "impressions": 22,
+      "ctr": 0,
+      "position": 9.9,
+      "page": "https://quandacheter.com/soldes/",
+      "avant": null
+     },
+     {
+      "requete": "galaxy s25 bleu",
+      "clics": 0,
+      "impressions": 19,
+      "ctr": 0,
+      "position": 37.5,
+      "page": "https://quandacheter.com/produit/samsung-galaxy-s25-128-go-bleu-clair-5g-958944/",
+      "avant": null
+     },
+     {
+      "requete": "solde hiver 2027 belgique",
+      "clics": 0,
+      "impressions": 19,
+      "ctr": 0,
+      "position": 9.6,
+      "page": "https://quandacheter.com/soldes/",
+      "avant": null
+     },
+     {
+      "requete": "panasonic",
+      "clics": 0,
+      "impressions": 18,
+      "ctr": 0,
+      "position": 38.9,
+      "page": "https://quandacheter.com/marque/panasonic/",
+      "avant": null
+     },
+     {
+      "requete": "quand acheter une ps5",
+      "clics": 3,
+      "impressions": 17,
+      "ctr": 0.176,
+      "position": 5.4,
+      "page": "https://quandacheter.com/quand-acheter/ps5/",
+      "avant": null
+     },
+     {
+      "requete": "samsung s25 bleu",
+      "clics": 0,
+      "impressions": 17,
+      "ctr": 0,
+      "position": 36.8,
+      "page": "https://quandacheter.com/produit/samsung-galaxy-s25-128-go-bleu-clair-5g-958944/",
+      "avant": null
+     },
+     {
+      "requete": "soldes odyssey oled g6",
+      "clics": 0,
+      "impressions": 17,
+      "ctr": 0,
+      "position": 37.2,
+      "page": "https://quandacheter.com/produit/samsung-odyssey-g6-g61sd-ls27dg612suxen-oled-959502/",
+      "avant": null
+     },
+     {
+      "requete": "solde 2027 belgique",
+      "clics": 0,
+      "impressions": 16,
+      "ctr": 0,
+      "position": 9.7,
+      "page": "https://quandacheter.com/soldes/",
+      "avant": null
+     },
+     {
+      "requete": "solde hiver belgique 2027",
+      "clics": 0,
+      "impressions": 16,
+      "ctr": 0,
+      "position": 8.9,
+      "page": "https://quandacheter.com/soldes/",
+      "avant": null
+     },
+     {
+      "requete": "qled ou mini led",
+      "clics": 0,
+      "impressions": 15,
+      "ctr": 0,
+      "position": 10.9,
+      "page": "https://quandacheter.com/guides/oled-qled-mini-led/",
+      "avant": null
+     },
+     {
+      "requete": "date des soldes en belgique",
+      "clics": 0,
+      "impressions": 14,
+      "ctr": 0,
+      "position": 13.4,
+      "page": "https://quandacheter.com/guides/soldes-belgique/",
+      "avant": null
+     },
+     {
+      "requete": "kenwood",
+      "clics": 0,
+      "impressions": 14,
+      "ctr": 0,
+      "position": 24.4,
+      "page": "https://quandacheter.com/marque/kenwood/",
+      "avant": null
+     },
+     {
+      "requete": "ps5 en stock",
+      "clics": 0,
+      "impressions": 14,
+      "ctr": 0,
+      "position": 3.4,
+      "page": "https://quandacheter.com/meilleur-moment-pour-acheter/consoles/",
+      "avant": null
+     },
+     {
+      "requete": "soldes 2027 belgique",
+      "clics": 0,
+      "impressions": 14,
+      "ctr": 0,
+      "position": 9.1,
+      "page": "https://quandacheter.com/soldes/",
+      "avant": null
+     }
+    ],
+    "pagesEnBaisse": []
+   }
+  },
+  "wanneerkopen.com": {
+   "propriete": "sc-domain:wanneerkopen.com",
+   "periode": [
+    "2026-11-11",
+    "2026-12-08"
+   ],
+   "periodeAvant": [
+    "2026-10-14",
+    "2026-11-10"
+   ],
+   "total": {
+    "clics": 52,
+    "impressions": 3114,
+    "ctr": 0.017,
+    "position": 18.6
+   },
+   "totalAvant": {
+    "clics": 0,
+    "impressions": 0,
+    "ctr": 0,
+    "position": null
+   },
+   "jours": [
+    {
+     "jour": "2026-11-30",
+     "clics": 0,
+     "impressions": 0,
+     "position": 0
+    },
+    {
+     "jour": "2026-12-01",
+     "clics": 0,
+     "impressions": 1,
+     "position": 2
+    },
+    {
+     "jour": "2026-12-02",
+     "clics": 2,
+     "impressions": 150,
+     "position": 23.1
+    },
+    {
+     "jour": "2026-12-03",
+     "clics": 7,
+     "impressions": 363,
+     "position": 20.8
+    },
+    {
+     "jour": "2026-12-04",
+     "clics": 8,
+     "impressions": 433,
+     "position": 21
+    },
+    {
+     "jour": "2026-12-05",
+     "clics": 7,
+     "impressions": 451,
+     "position": 18.2
+    },
+    {
+     "jour": "2026-12-06",
+     "clics": 10,
+     "impressions": 577,
+     "position": 16.3
+    },
+    {
+     "jour": "2026-12-07",
+     "clics": 13,
+     "impressions": 599,
+     "position": 17.3
+    },
+    {
+     "jour": "2026-12-08",
+     "clics": 5,
+     "impressions": 540,
+     "position": 18.4
+    }
+   ],
+   "requetes": [
+    {
+     "requete": "ipad 2027 prijs",
+     "clics": 1,
+     "impressions": 3,
+     "ctr": 0.333,
+     "position": 3.7,
+     "page": "https://wanneerkopen.com/wanneer-kopen/ipad/",
+     "avant": null
+    },
+    {
+     "requete": "liberty 5 vs liberty 5 pro",
+     "clics": 1,
+     "impressions": 1,
+     "ctr": 1,
+     "position": 10,
+     "page": "https://wanneerkopen.com/vergelijken/soundcore-liberty-5-pro-of-soundcore-liberty-5/",
+     "avant": null
+    },
+    {
+     "requete": "multi cat carbon control",
+     "clics": 1,
+     "impressions": 1,
+     "ctr": 1,
+     "position": 8,
+     "page": "https://wanneerkopen.com/product/premiere-carbon-control-multi-cat-xl-klontvormende-kattenbakvulling-10-l-1499732/",
+     "avant": null
+    },
+    {
+     "requete": "wanneer ps5 kopen",
+     "clics": 1,
+     "impressions": 1,
+     "ctr": 1,
+     "position": 6,
+     "page": "https://wanneerkopen.com/gidsen/ps5-of-wachten-op-ps6/",
+     "avant": null
+    },
+    {
+     "requete": "cyber monday",
+     "clics": 0,
+     "impressions": 30,
+     "ctr": 0,
+     "position": 19.2,
+     "page": "https://wanneerkopen.com/cyber-monday/",
+     "avant": null
+    },
+    {
+     "requete": "goedkope airfryer",
+     "clics": 0,
+     "impressions": 12,
+     "ctr": 0,
+     "position": 37.7,
+     "page": "https://wanneerkopen.com/selectie/airfryers-minder-dan-100-euro/",
+     "avant": null
+    },
+    {
+     "requete": "hp laptop 15-fd1952nd",
+     "clics": 0,
+     "impressions": 11,
+     "ctr": 0,
+     "position": 11.4,
+     "page": "https://wanneerkopen.com/product/hp-laptop-15-fd1952nd-973370/",
+     "avant": null
+    },
+    {
+     "requete": "wanneer wordt de ps5 goedkoper",
+     "clics": 0,
+     "impressions": 10,
+     "ctr": 0,
+     "position": 10,
+     "page": "https://wanneerkopen.com/gidsen/ps5-of-wachten-op-ps6/",
+     "avant": null
+    },
+    {
+     "requete": "laptop deals",
+     "clics": 0,
+     "impressions": 9,
+     "ctr": 0,
+     "position": 5.7,
+     "page": "https://wanneerkopen.com/selectie/laptops-minder-dan-500-euro/",
+     "avant": null
+    },
+    {
+     "requete": "prijs airfryer",
+     "clics": 0,
+     "impressions": 9,
+     "ctr": 0,
+     "position": 26.6,
+     "page": "https://wanneerkopen.com/selectie/airfryers-minder-dan-100-euro/",
+     "avant": null
+    },
+    {
+     "requete": "segway",
+     "clics": 0,
+     "impressions": 9,
+     "ctr": 0,
+     "position": 41.1,
+     "page": "https://wanneerkopen.com/merk/segway/",
+     "avant": null
+    },
+    {
+     "requete": "aanbieding steelstofzuiger",
+     "clics": 0,
+     "impressions": 8,
+     "ctr": 0,
+     "position": 29.3,
+     "page": "https://wanneerkopen.com/selectie/steelstofzuigers-minder-dan-300-euro/",
+     "avant": null
+    },
+    {
+     "requete": "robotstofzuiger met station",
+     "clics": 0,
+     "impressions": 8,
+     "ctr": 0,
+     "position": 11.6,
+     "page": "https://wanneerkopen.com/gidsen/robot-met-station/",
+     "avant": null
+    },
+    {
+     "requete": "wanneer wordt ps5 goedkoper",
+     "clics": 0,
+     "impressions": 8,
+     "ctr": 0,
+     "position": 9,
+     "page": "https://wanneerkopen.com/gidsen/ps5-of-wachten-op-ps6/",
+     "avant": null
+    },
+    {
+     "requete": "ecovacs",
+     "clics": 0,
+     "impressions": 7,
+     "ctr": 0,
+     "position": 33.7,
+     "page": "https://wanneerkopen.com/merk/ecovacs/",
+     "avant": null
+    },
+    {
+     "requete": "hp laptop 14-ep1956nb azerty",
+     "clics": 0,
+     "impressions": 7,
+     "ctr": 0,
+     "position": 6.7,
+     "page": "https://wanneerkopen.com/product/hp-laptop-14-ep1956nb-azerty-973246/",
+     "avant": null
+    },
+    {
+     "requete": "philips",
+     "clics": 0,
+     "impressions": 7,
+     "ctr": 0,
+     "position": 37.1,
+     "page": "https://wanneerkopen.com/merk/philips/",
+     "avant": null
+    },
+    {
+     "requete": "samsung odyssey",
+     "clics": 0,
+     "impressions": 7,
+     "ctr": 0,
+     "position": 24.4,
+     "page": "https://wanneerkopen.com/wanneer-kopen/monitor-samsung-odyssey/",
+     "avant": null
+    },
+    {
+     "requete": "smartwatch 4g",
+     "clics": 0,
+     "impressions": 7,
+     "ctr": 0,
+     "position": 27,
+     "page": "https://wanneerkopen.com/gidsen/4g-horloge/",
+     "avant": null
+    },
+    {
+     "requete": "hoeveel opslag heb ik nodig?",
+     "clics": 0,
+     "impressions": 6,
+     "ctr": 0,
+     "position": 93.2,
+     "page": "https://wanneerkopen.com/gidsen/opslag-van-een-smartphone/",
+     "avant": null
+    },
+    {
+     "requete": "hp laptop 15-fd1952nb azerty",
+     "clics": 0,
+     "impressions": 6,
+     "ctr": 0,
+     "position": 11.5,
+     "page": "https://wanneerkopen.com/product/hp-laptop-15-fd1952nb-azerty-973373/",
+     "avant": null
+    },
+    {
+     "requete": "mini led vs qled",
+     "clics": 0,
+     "impressions": 6,
+     "ctr": 0,
+     "position": 38.7,
+     "page": "https://wanneerkopen.com/gidsen/oled-qled-of-mini-led/",
+     "avant": null
+    },
+    {
+     "requete": "monday cyber monday",
+     "clics": 0,
+     "impressions": 6,
+     "ctr": 0,
+     "position": 21.8,
+     "page": "https://wanneerkopen.com/cyber-monday/",
+     "avant": null
+    },
+    {
+     "requete": "pax bergsbo",
+     "clics": 0,
+     "impressions": 6,
+     "ctr": 0,
+     "position": 8.3,
+     "page": "https://wanneerkopen.com/product/pax-bergsbo-kledingkast-wit-wit-100x60x201-cm-s09503011/",
+     "avant": null
+    },
+    {
+     "requete": "prijsverschil iphone 17 pro en 18 pro",
+     "clics": 0,
+     "impressions": 6,
+     "ctr": 0,
+     "position": 10,
+     "page": "https://wanneerkopen.com/vergelijken/iphone-18-pro-of-iphone-17-pro/",
+     "avant": null
+    },
+    {
+     "requete": "steelstofzuiger aanbiedingen",
+     "clics": 0,
+     "impressions": 6,
+     "ctr": 0,
+     "position": 6.5,
+     "page": "https://wanneerkopen.com/selectie/steelstofzuigers-minder-dan-300-euro/",
+     "avant": null
+    },
+    {
+     "requete": "verschil garmin fenix 9 en 9 pro",
+     "clics": 0,
+     "impressions": 6,
+     "ctr": 0,
+     "position": 7.7,
+     "page": "https://wanneerkopen.com/vergelijken/garmin-fenix-9-pro-of-garmin-fenix-9/",
+     "avant": null
+    },
+    {
+     "requete": "wat is beter oled of qled of mini led",
+     "clics": 0,
+     "impressions": 6,
+     "ctr": 0,
+     "position": 56.3,
+     "page": "https://wanneerkopen.com/gidsen/oled-qled-of-mini-led/",
+     "avant": null
+    },
+    {
+     "requete": "wordt de iphone 17 goedkoper als de 18 uitkomt",
+     "clics": 0,
+     "impressions": 6,
+     "ctr": 0,
+     "position": 9.5,
+     "page": "https://wanneerkopen.com/gidsen/iphone-17-of-wachten-op-iphone-18/",
+     "avant": null
+    },
+    {
+     "requete": "air fryer",
+     "clics": 0,
+     "impressions": 5,
+     "ctr": 0,
+     "position": 34.2,
+     "page": "https://wanneerkopen.com/selectie/airfryers-minder-dan-100-euro/",
+     "avant": null
+    },
+    {
+     "requete": "airfryer aanbieding",
+     "clics": 0,
+     "impressions": 5,
+     "ctr": 0,
+     "position": 41,
+     "page": "https://wanneerkopen.com/selectie/airfryers-minder-dan-100-euro/",
+     "avant": null
+    },
+    {
+     "requete": "ciro microgolfoven solden",
+     "clics": 0,
+     "impressions": 5,
+     "ctr": 0,
+     "position": 33,
+     "page": "https://wanneerkopen.com/beste-moment-om-te-kopen/microgolfovens/?langue=1",
+     "avant": null
+    },
+    {
+     "requete": "climadiff",
+     "clics": 0,
+     "impressions": 5,
+     "ctr": 0,
+     "position": 45.8,
+     "page": "https://wanneerkopen.com/merk/climadiff/",
+     "avant": null
+    },
+    {
+     "requete": "cyber monday aanbiedingen",
+     "clics": 0,
+     "impressions": 5,
+     "ctr": 0,
+     "position": 76.6,
+     "page": "https://wanneerkopen.com/cyber-monday/",
+     "avant": null
+    },
+    {
+     "requete": "cybermonday",
+     "clics": 0,
+     "impressions": 5,
+     "ctr": 0,
+     "position": 10.8,
+     "page": "https://wanneerkopen.com/cyber-monday/",
+     "avant": null
+    },
+    {
+     "requete": "garmin s2 black friday",
+     "clics": 0,
+     "impressions": 5,
+     "ctr": 0,
+     "position": 2,
+     "page": "https://wanneerkopen.com/product/garmin-index-s2-smart-black-9367053/",
+     "avant": null
+    },
+    {
+     "requete": "russell hobbs",
+     "clics": 0,
+     "impressions": 5,
+     "ctr": 0,
+     "position": 42,
+     "page": "https://wanneerkopen.com/merk/russell-hobbs/",
+     "avant": null
+    },
+    {
+     "requete": "thomson keukenrobot solden",
+     "clics": 0,
+     "impressions": 5,
+     "ctr": 0,
+     "position": 43,
+     "page": "https://wanneerkopen.com/beste-moment-om-te-kopen/keukenrobots/",
+     "avant": null
+    },
+    {
+     "requete": "tv afmetingen",
+     "clics": 0,
+     "impressions": 5,
+     "ctr": 0,
+     "position": 64.6,
+     "page": "https://wanneerkopen.com/gidsen/tv-formaat/",
+     "avant": null
+    },
+    {
+     "requete": "tv maten inch",
+     "clics": 0,
+     "impressions": 5,
+     "ctr": 0,
+     "position": 49.8,
+     "page": "https://wanneerkopen.com/gidsen/tv-formaat/",
+     "avant": null
+    },
+    {
+     "requete": "wanneer te koop 18 pro max",
+     "clics": 0,
+     "impressions": 5,
+     "ctr": 0,
+     "position": 28.2,
+     "page": "https://wanneerkopen.com/wanneer-kopen/iphone/",
+     "avant": null
+    },
+    {
+     "requete": "wanneer wordt de playstation 5 goedkoper",
+     "clics": 0,
+     "impressions": 5,
+     "ctr": 0,
+     "position": 9.8,
+     "page": "https://wanneerkopen.com/wanneer-kopen/ps5/",
+     "avant": null
+    },
+    {
+     "requete": "welke inch tv zijn er",
+     "clics": 0,
+     "impressions": 5,
+     "ctr": 0,
+     "position": 81.8,
+     "page": "https://wanneerkopen.com/gidsen/tv-formaat/",
+     "avant": null
+    },
+    {
+     "requete": "bialetti",
+     "clics": 0,
+     "impressions": 4,
+     "ctr": 0,
+     "position": 55.3,
+     "page": "https://wanneerkopen.com/merk/bialetti/",
+     "avant": null
+    },
+    {
+     "requete": "broodbakmachine black friday",
+     "clics": 0,
+     "impressions": 4,
+     "ctr": 0,
+     "position": 13.5,
+     "page": "https://wanneerkopen.com/beste-moment-om-te-kopen/broodbakmachines/",
+     "avant": null
+    },
+    {
+     "requete": "cybermonday 2024",
+     "clics": 0,
+     "impressions": 4,
+     "ctr": 0,
+     "position": 81,
+     "page": "https://wanneerkopen.com/cyber-monday/",
+     "avant": null
+    },
+    {
+     "requete": "fenix 9 vs fenix 9 pro",
+     "clics": 0,
+     "impressions": 4,
+     "ctr": 0,
+     "position": 9.8,
+     "page": "https://wanneerkopen.com/vergelijken/garmin-fenix-9-pro-of-garmin-fenix-9/",
+     "avant": null
+    },
+    {
+     "requete": "fresh'n'rebel draadloze speaker solden",
+     "clics": 0,
+     "impressions": 4,
+     "ctr": 0,
+     "position": 43.5,
+     "page": "https://wanneerkopen.com/merk/fresh-n-rebel/",
+     "avant": null
+    },
+    {
+     "requete": "goedkope telefoon",
+     "clics": 0,
+     "impressions": 4,
+     "ctr": 0,
+     "position": 59.3,
+     "page": "https://wanneerkopen.com/selectie/smartphones-minder-dan-300-euro/",
+     "avant": null
+    },
+    {
+     "requete": "haier",
+     "clics": 0,
+     "impressions": 4,
+     "ctr": 0,
+     "position": 54,
+     "page": "https://wanneerkopen.com/merk/haier/",
+     "avant": null
+    },
+    {
+     "requete": "handheld",
+     "clics": 0,
+     "impressions": 4,
+     "ctr": 0,
+     "position": 24.8,
+     "page": "https://wanneerkopen.com/gidsen/handheld-pc/",
+     "avant": null
+    },
+    {
+     "requete": "handheld pc",
+     "clics": 0,
+     "impressions": 4,
+     "ctr": 0,
+     "position": 31.8,
+     "page": "https://wanneerkopen.com/gidsen/handheld-pc/",
+     "avant": null
+    },
+    {
+     "requete": "hp laptop 14-em0957nb azerty",
+     "clics": 0,
+     "impressions": 4,
+     "ctr": 0,
+     "position": 8.5,
+     "page": "https://wanneerkopen.com/product/hp-laptop-14-em0957nb-azerty-962795/",
+     "avant": null
+    },
+    {
+     "requete": "iphone 18e prijs",
+     "clics": 0,
+     "impressions": 4,
+     "ctr": 0,
+     "position": 7.3,
+     "page": "https://wanneerkopen.com/gidsen/iphone-17-of-wachten-op-iphone-18/",
+     "avant": null
+    },
+    {
+     "requete": "moulinex airfryer solden",
+     "clics": 0,
+     "impressions": 4,
+     "ctr": 0,
+     "position": 31.3,
+     "page": "https://wanneerkopen.com/product/moulinex-airfryer-easy-fry-grill-2-en-1-938402/",
+     "avant": null
+    },
+    {
+     "requete": "portable gaming devices",
+     "clics": 0,
+     "impressions": 4,
+     "ctr": 0,
+     "position": 61.5,
+     "page": "https://wanneerkopen.com/gidsen/handheld-pc/",
+     "avant": null
+    },
+    {
+     "requete": "proline droogkast solden",
+     "clics": 0,
+     "impressions": 4,
+     "ctr": 0,
+     "position": 41,
+     "page": "https://wanneerkopen.com/beste-moment-om-te-kopen/droogkasten/?langue=1",
+     "avant": null
+    },
+    {
+     "requete": "proline tafelkoelkast solden",
+     "clics": 0,
+     "impressions": 4,
+     "ctr": 0,
+     "position": 43.3,
+     "page": "https://wanneerkopen.com/product/proline-dd209sl-3748043/",
+     "avant": null
+    },
+    {
+     "requete": "proline wasmachine solden",
+     "clics": 0,
+     "impressions": 4,
+     "ctr": 0,
+     "position": 39.5,
+     "page": "https://wanneerkopen.com/beste-moment-om-te-kopen/wasmachines/",
+     "avant": null
+    },
+    {
+     "requete": "siemens solden",
+     "clics": 0,
+     "impressions": 4,
+     "ctr": 0,
+     "position": 43,
+     "page": "https://wanneerkopen.com/product/siemens-sn23ei22cf-3970799/",
+     "avant": null
+    },
+    {
+     "requete": "thomson vaatwasser solden",
+     "clics": 0,
+     "impressions": 4,
+     "ctr": 0,
+     "position": 31.8,
+     "page": "https://wanneerkopen.com/beste/vaatwassers-tussen-400-en-600-euro/",
+     "avant": null
+    },
+    {
+     "requete": "tiaki knuffelmand",
+     "clics": 0,
+     "impressions": 4,
+     "ctr": 0,
+     "position": 8,
+     "page": "https://wanneerkopen.com/product/tiaki-knuffelmand-no-stress-beige-95-x-h-28-cm-19121290/",
+     "avant": null
+    },
+    {
+     "requete": "verschil airpods 4 en 5",
+     "clics": 0,
+     "impressions": 4,
+     "ctr": 0,
+     "position": 10.3,
+     "page": "https://wanneerkopen.com/vergelijken/airpods-5-of-airpods-4/",
+     "avant": null
+    },
+    {
+     "requete": "wanneer ps5 goedkoper",
+     "clics": 0,
+     "impressions": 4,
+     "ctr": 0,
+     "position": 7.8,
+     "page": "https://wanneerkopen.com/gidsen/ps5-of-wachten-op-ps6/",
+     "avant": null
+    },
+    {
+     "requete": "was droogcombinatie solden",
+     "clics": 0,
+     "impressions": 4,
+     "ctr": 0,
+     "position": 36.5,
+     "page": "https://wanneerkopen.com/beste-moment-om-te-kopen/was-droogcombinaties/",
+     "avant": null
+    },
+    {
+     "requete": "wat is een sporthorloge",
+     "clics": 0,
+     "impressions": 4,
+     "ctr": 0,
+     "position": 67.3,
+     "page": "https://wanneerkopen.com/gidsen/sporthorloge-of-smartwatch/",
+     "avant": null
+    },
+    {
+     "requete": "welke afmetingen tv zijn er",
+     "clics": 0,
+     "impressions": 4,
+     "ctr": 0,
+     "position": 88.3,
+     "page": "https://wanneerkopen.com/gidsen/tv-formaat/",
+     "avant": null
+    },
+    {
+     "requete": "xgimi",
+     "clics": 0,
+     "impressions": 4,
+     "ctr": 0,
+     "position": 29.5,
+     "page": "https://wanneerkopen.com/merk/xgimi/",
+     "avant": null
+    },
+    {
+     "requete": "15-fd1952nd",
+     "clics": 0,
+     "impressions": 3,
+     "ctr": 0,
+     "position": 65.7,
+     "page": "https://wanneerkopen.com/product/hp-laptop-14-em0973nd-971745/",
+     "avant": null
+    },
+    {
+     "requete": "acer chromebook solden",
+     "clics": 0,
+     "impressions": 3,
+     "ctr": 0,
+     "position": 37.3,
+     "page": "https://wanneerkopen.com/merk/acer/",
+     "avant": null
+    },
+    {
+     "requete": "aerofit pro vs aerofit 2",
+     "clics": 0,
+     "impressions": 3,
+     "ctr": 0,
+     "position": 11,
+     "page": "https://wanneerkopen.com/vergelijken/soundcore-aerofit-2-pro-of-soundcore-aerofit-2/",
+     "avant": null
+    },
+    {
+     "requete": "airfryer",
+     "clics": 0,
+     "impressions": 3,
+     "ctr": 0,
+     "position": 26,
+     "page": "https://wanneerkopen.com/selectie/airfryers-minder-dan-100-euro/",
+     "avant": null
+    },
+    {
+     "requete": "beste airfryer onder 100 euro",
+     "clics": 0,
+     "impressions": 3,
+     "ctr": 0,
+     "position": 15.3,
+     "page": "https://wanneerkopen.com/selectie/airfryers-minder-dan-100-euro/",
+     "avant": null
+    },
+    {
+     "requete": "betaalmiddele",
+     "clics": 0,
+     "impressions": 3,
+     "ctr": 0,
+     "position": 35.3,
+     "page": "https://wanneerkopen.com/gidsen/online-betalen/",
+     "avant": null
+    },
+    {
+     "requete": "betalingsmogelijkheden",
+     "clics": 0,
+     "impressions": 3,
+     "ctr": 0,
+     "position": 6.7,
+     "page": "https://wanneerkopen.com/gidsen/online-betalen/",
+     "avant": null
+    },
+    {
+     "requete": "bissell stoomreiniger solden",
+     "clics": 0,
+     "impressions": 3,
+     "ctr": 0,
+     "position": 47.3,
+     "page": "https://wanneerkopen.com/merk/bissell/",
+     "avant": null
+    },
+    {
+     "requete": "black and decker",
+     "clics": 0,
+     "impressions": 3,
+     "ctr": 0,
+     "position": 32.3,
+     "page": "https://wanneerkopen.com/merk/black-decker/",
+     "avant": null
+    },
+    {
+     "requete": "bose oortjes solden",
+     "clics": 0,
+     "impressions": 3,
+     "ctr": 0,
+     "position": 33,
+     "page": "https://wanneerkopen.com/merk/bose/",
+     "avant": null
+    },
+    {
+     "requete": "bose wifispeaker solden",
+     "clics": 0,
+     "impressions": 3,
+     "ctr": 0,
+     "position": 42.7,
+     "page": "https://wanneerkopen.com/merk/bose/",
+     "avant": null
+    },
+    {
+     "requete": "braun stoomgenerator solden",
+     "clics": 0,
+     "impressions": 3,
+     "ctr": 0,
+     "position": 28,
+     "page": "https://wanneerkopen.com/beste-moment-om-te-kopen/strijkijzers-en-stoomgeneratoren/",
+     "avant": null
+    },
+    {
+     "requete": "concept for life weight control cat",
+     "clics": 0,
+     "impressions": 3,
+     "ctr": 0,
+     "position": 10.7,
+     "page": "https://wanneerkopen.com/product/concept-for-life-veterinary-diet-weight-control-kattenvoer-6-x-200-g-7441693/",
+     "avant": null
+    },
+    {
+     "requete": "cyber monday belgie",
+     "clics": 0,
+     "impressions": 3,
+     "ctr": 0,
+     "position": 30.3,
+     "page": "https://wanneerkopen.com/cyber-monday/",
+     "avant": null
+    },
+    {
+     "requete": "felix",
+     "clics": 0,
+     "impressions": 3,
+     "ctr": 0,
+     "position": 52.7,
+     "page": "https://wanneerkopen.com/merk/felix/",
+     "avant": null
+    },
+    {
+     "requete": "garmin fenix 9 vs pro",
+     "clics": 0,
+     "impressions": 3,
+     "ctr": 0,
+     "position": 9,
+     "page": "https://wanneerkopen.com/vergelijken/garmin-fenix-9-pro-of-garmin-fenix-9/",
+     "avant": null
+    },
+    {
+     "requete": "goedkope geschenken",
+     "clics": 0,
+     "impressions": 3,
+     "ctr": 0,
+     "position": 11.3,
+     "page": "https://wanneerkopen.com/selectie/cadeau-ideeen-minder-dan-50-euro/",
+     "avant": null
+    },
+    {
+     "requete": "goedkope monitor",
+     "clics": 0,
+     "impressions": 3,
+     "ctr": 0,
+     "position": 30,
+     "page": "https://wanneerkopen.com/selectie/monitors-minder-dan-300-euro/",
+     "avant": null
+    },
+    {
+     "requete": "goedkope smartwatch",
+     "clics": 0,
+     "impressions": 3,
+     "ctr": 0,
+     "position": 37.3,
+     "page": "https://wanneerkopen.com/selectie/smartwatches-minder-dan-300-euro/",
+     "avant": null
+    },
+    {
+     "requete": "goedkope tablet",
+     "clics": 0,
+     "impressions": 3,
+     "ctr": 0,
+     "position": 52.7,
+     "page": "https://wanneerkopen.com/selectie/tablets-minder-dan-500-euro/",
+     "avant": null
+    },
+    {
+     "requete": "google pixel 10 vs 10 pro",
+     "clics": 0,
+     "impressions": 3,
+     "ctr": 0,
+     "position": 28.3,
+     "page": "https://wanneerkopen.com/vergelijken/pixel-10-pro-of-pixel-10/",
+     "avant": null
+    },
+    {
+     "requete": "hoeveel opslagruimte heb ik nodig?",
+     "clics": 0,
+     "impressions": 3,
+     "ctr": 0,
+     "position": 99,
+     "page": "https://wanneerkopen.com/gidsen/opslag-van-een-smartphone/",
+     "avant": null
+    },
+    {
+     "requete": "hp laptop 15 fd1952nd",
+     "clics": 0,
+     "impressions": 3,
+     "ctr": 0,
+     "position": 10.3,
+     "page": "https://wanneerkopen.com/product/hp-laptop-15-fd1952nd-973370/",
+     "avant": null
+    },
+    {
+     "requete": "iams",
+     "clics": 0,
+     "impressions": 3,
+     "ctr": 0,
+     "position": 9.3,
+     "page": "https://wanneerkopen.com/merk/iams/",
+     "avant": null
+    },
+    {
+     "requete": "iphone 16e of 17e kopen",
+     "clics": 0,
+     "impressions": 3,
+     "ctr": 0,
+     "position": 10,
+     "page": "https://wanneerkopen.com/vergelijken/iphone-17e-of-iphone-16e/",
+     "avant": null
+    },
+    {
+     "requete": "iphone 18 pro max vergelijken",
+     "clics": 0,
+     "impressions": 3,
+     "ctr": 0,
+     "position": 68,
+     "page": "https://wanneerkopen.com/vergelijken/iphone-18-pro-max-of-iphone-18-pro/",
+     "avant": null
+    },
+    {
+     "requete": "iphone 18 pro of iphone 17 pro",
+     "clics": 0,
+     "impressions": 3,
+     "ctr": 0,
+     "position": 48.3,
+     "page": "https://wanneerkopen.com/vergelijken/iphone-18-pro-of-iphone-17-pro/",
+     "avant": null
+    },
+    {
+     "requete": "is 128 gb genoeg",
+     "clics": 0,
+     "impressions": 3,
+     "ctr": 0,
+     "position": 44,
+     "page": "https://wanneerkopen.com/gidsen/opslag-van-een-smartphone/",
+     "avant": null
+    },
+    {
+     "requete": "kenwood",
+     "clics": 0,
+     "impressions": 3,
+     "ctr": 0,
+     "position": 40,
+     "page": "https://wanneerkopen.com/merk/kenwood/",
+     "avant": null
+    },
+    {
+     "requete": "laptop ips",
+     "clics": 0,
+     "impressions": 3,
+     "ctr": 0,
+     "position": 14.3,
+     "page": "https://wanneerkopen.com/gidsen/scherm-van-een-laptop/",
+     "avant": null
+    },
+    {
+     "requete": "mini led of oled",
+     "clics": 0,
+     "impressions": 3,
+     "ctr": 0,
+     "position": 9,
+     "page": "https://wanneerkopen.com/gidsen/oled-qled-of-mini-led/",
+     "avant": null
+    },
+    {
+     "requete": "monday cyber",
+     "clics": 0,
+     "impressions": 3,
+     "ctr": 0,
+     "position": 40,
+     "page": "https://wanneerkopen.com/cyber-monday/",
+     "avant": null
+    }
+   ],
+   "pages": [
+    {
+     "page": "https://wanneerkopen.com/beste-moment-om-te-kopen/wasmachines/",
+     "clics": 4,
+     "impressions": 30,
+     "ctr": 0.133,
+     "position": 14.8,
+     "avant": null
+    },
+    {
+     "page": "https://wanneerkopen.com/wanneer-kopen/macbook/",
+     "clics": 3,
+     "impressions": 24,
+     "ctr": 0.125,
+     "position": 7.4,
+     "avant": null
+    },
+    {
+     "page": "https://wanneerkopen.com/beste-moment-om-te-kopen/gaming-headsets/",
+     "clics": 2,
+     "impressions": 7,
+     "ctr": 0.286,
+     "position": 5.1,
+     "avant": null
+    },
+    {
+     "page": "https://wanneerkopen.com/beste-moment-om-te-kopen/koelkasten/",
+     "clics": 2,
+     "impressions": 18,
+     "ctr": 0.111,
+     "position": 23.7,
+     "avant": null
+    },
+    {
+     "page": "https://wanneerkopen.com/beste-moment-om-te-kopen/laptops/",
+     "clics": 2,
+     "impressions": 68,
+     "ctr": 0.029,
+     "position": 10.5,
+     "avant": null
+    },
+    {
+     "page": "https://wanneerkopen.com/beste-moment-om-te-kopen/tablets/",
+     "clics": 2,
+     "impressions": 23,
+     "ctr": 0.087,
+     "position": 7.8,
+     "avant": null
+    },
+    {
+     "page": "https://wanneerkopen.com/gidsen/ps5-of-wachten-op-ps6/",
+     "clics": 2,
+     "impressions": 133,
+     "ctr": 0.015,
+     "position": 8.8,
+     "avant": null
+    },
+    {
+     "page": "https://wanneerkopen.com/vergelijken/oneplus-nord-6-of-oneplus-nord-5/",
+     "clics": 2,
+     "impressions": 8,
+     "ctr": 0.25,
+     "position": 6.4,
+     "avant": null
+    },
+    {
+     "page": "https://wanneerkopen.com/wanneer-kopen/ipad/",
+     "clics": 2,
+     "impressions": 19,
+     "ctr": 0.105,
+     "position": 9.4,
+     "avant": null
+    },
+    {
+     "page": "https://wanneerkopen.com/wanneer-kopen/ps5/",
+     "clics": 2,
+     "impressions": 65,
+     "ctr": 0.031,
+     "position": 10.6,
+     "avant": null
+    },
+    {
+     "page": "https://wanneerkopen.com/beste-moment-om-te-kopen/airfryers/",
+     "clics": 1,
+     "impressions": 11,
+     "ctr": 0.091,
+     "position": 27.9,
+     "avant": null
+    },
+    {
+     "page": "https://wanneerkopen.com/beste-moment-om-te-kopen/cameras/",
+     "clics": 1,
+     "impressions": 9,
+     "ctr": 0.111,
+     "position": 6.7,
+     "avant": null
+    },
+    {
+     "page": "https://wanneerkopen.com/beste-moment-om-te-kopen/consoles/",
+     "clics": 1,
+     "impressions": 18,
+     "ctr": 0.056,
+     "position": 8.2,
+     "avant": null
+    },
+    {
+     "page": "https://wanneerkopen.com/beste-moment-om-te-kopen/diepvriezers/",
+     "clics": 1,
+     "impressions": 8,
+     "ctr": 0.125,
+     "position": 15.8,
+     "avant": null
+    },
+    {
+     "page": "https://wanneerkopen.com/beste-moment-om-te-kopen/droogkasten/",
+     "clics": 1,
+     "impressions": 4,
+     "ctr": 0.25,
+     "position": 12.5,
+     "avant": null
+    },
+    {
+     "page": "https://wanneerkopen.com/beste-moment-om-te-kopen/harde-schijven-en-ssds/",
+     "clics": 1,
+     "impressions": 5,
+     "ctr": 0.2,
+     "position": 10.6,
+     "avant": null
+    },
+    {
+     "page": "https://wanneerkopen.com/beste-moment-om-te-kopen/mixers-en-hakmolens/",
+     "clics": 1,
+     "impressions": 1,
+     "ctr": 1,
+     "position": 1,
+     "avant": null
+    },
+    {
+     "page": "https://wanneerkopen.com/beste-moment-om-te-kopen/printers/",
+     "clics": 1,
+     "impressions": 11,
+     "ctr": 0.091,
+     "position": 27.1,
+     "avant": null
+    },
+    {
+     "page": "https://wanneerkopen.com/beste-moment-om-te-kopen/routers-en-wifi/",
+     "clics": 1,
+     "impressions": 3,
+     "ctr": 0.333,
+     "position": 25.7,
+     "avant": null
+    },
+    {
+     "page": "https://wanneerkopen.com/beste-moment-om-te-kopen/smartwatches/",
+     "clics": 1,
+     "impressions": 15,
+     "ctr": 0.067,
+     "position": 6.5,
+     "avant": null
+    },
+    {
+     "page": "https://wanneerkopen.com/beste-moment-om-te-kopen/steelstofzuigers/",
+     "clics": 1,
+     "impressions": 3,
+     "ctr": 0.333,
+     "position": 8.3,
+     "avant": null
+    },
+    {
+     "page": "https://wanneerkopen.com/beste-moment-om-te-kopen/vaatwassers/",
+     "clics": 1,
+     "impressions": 29,
+     "ctr": 0.034,
+     "position": 13.8,
+     "avant": null
+    },
+    {
+     "page": "https://wanneerkopen.com/gidsen/iphone-17-of-wachten-op-iphone-18/",
+     "clics": 1,
+     "impressions": 94,
+     "ctr": 0.011,
+     "position": 9.3,
+     "avant": null
+    },
+    {
+     "page": "https://wanneerkopen.com/gidsen/switch-oled-of-switch-2/",
+     "clics": 1,
+     "impressions": 22,
+     "ctr": 0.045,
+     "position": 18.6,
+     "avant": null
+    },
+    {
+     "page": "https://wanneerkopen.com/product/google-pixel-11-512gb-zwart-5g-984736/",
+     "clics": 1,
+     "impressions": 1,
+     "ctr": 1,
+     "position": 32,
+     "avant": null
+    },
+    {
+     "page": "https://wanneerkopen.com/product/nomad-tales-blush-hondenbed-boot-2-in-1-maat-l-l-95-x-b-67-x-h-32-cm-21541550/",
+     "clics": 1,
+     "impressions": 3,
+     "ctr": 0.333,
+     "position": 10.3,
+     "avant": null
+    },
+    {
+     "page": "https://wanneerkopen.com/product/premiere-carbon-control-multi-cat-xl-klontvormende-kattenbakvulling-10-l-1499732/",
+     "clics": 1,
+     "impressions": 3,
+     "ctr": 0.333,
+     "position": 12.3,
+     "avant": null
+    },
+    {
+     "page": "https://wanneerkopen.com/selectie/parfums-minder-dan-50-euro/",
+     "clics": 1,
+     "impressions": 2,
+     "ctr": 0.5,
+     "position": 51,
+     "avant": null
+    },
+    {
+     "page": "https://wanneerkopen.com/selectie/smartwatches-minder-dan-200-euro/",
+     "clics": 1,
+     "impressions": 3,
+     "ctr": 0.333,
+     "position": 19,
+     "avant": null
+    },
+    {
+     "page": "https://wanneerkopen.com/vergelijken/soundcore-liberty-5-pro-of-soundcore-liberty-5/",
+     "clics": 1,
+     "impressions": 2,
+     "ctr": 0.5,
+     "position": 6,
+     "avant": null
+    },
+    {
+     "page": "https://wanneerkopen.com/wanneer-kopen/airfryer-philips/",
+     "clics": 1,
+     "impressions": 7,
+     "ctr": 0.143,
+     "position": 5,
+     "avant": null
+    },
+    {
+     "page": "https://wanneerkopen.com/wanneer-kopen/galaxy-watch/",
+     "clics": 1,
+     "impressions": 10,
+     "ctr": 0.1,
+     "position": 13.2,
+     "avant": null
+    },
+    {
+     "page": "https://wanneerkopen.com/wanneer-kopen/garmin/",
+     "clics": 1,
+     "impressions": 15,
+     "ctr": 0.067,
+     "position": 9.8,
+     "avant": null
+    },
+    {
+     "page": "https://wanneerkopen.com/wanneer-kopen/google-pixel/",
+     "clics": 1,
+     "impressions": 12,
+     "ctr": 0.083,
+     "position": 5.8,
+     "avant": null
+    },
+    {
+     "page": "https://wanneerkopen.com/wanneer-kopen/iphone/",
+     "clics": 1,
+     "impressions": 140,
+     "ctr": 0.007,
+     "position": 17.9,
+     "avant": null
+    },
+    {
+     "page": "https://wanneerkopen.com/wanneer-kopen/nintendo-switch/",
+     "clics": 1,
+     "impressions": 15,
+     "ctr": 0.067,
+     "position": 8.7,
+     "avant": null
+    },
+    {
+     "page": "https://wanneerkopen.com/wanneer-kopen/samsung-galaxy-s25/",
+     "clics": 1,
+     "impressions": 27,
+     "ctr": 0.037,
+     "position": 10,
+     "avant": null
+    },
+    {
+     "page": "https://wanneerkopen.com/wanneer-kopen/tv-samsung/",
+     "clics": 1,
+     "impressions": 14,
+     "ctr": 0.071,
+     "position": 8.1,
+     "avant": null
+    },
+    {
+     "page": "https://wanneerkopen.com/wanneer-kopen/tv-sony/?langue=1",
+     "clics": 1,
+     "impressions": 7,
+     "ctr": 0.143,
+     "position": 9,
+     "avant": null
+    },
+    {
+     "page": "https://wanneerkopen.com/beste-moment-om-te-kopen/barbecues/",
+     "clics": 0,
+     "impressions": 3,
+     "ctr": 0,
+     "position": 3,
+     "avant": null
+    },
+    {
+     "page": "https://wanneerkopen.com/beste-moment-om-te-kopen/beamers/",
+     "clics": 0,
+     "impressions": 1,
+     "ctr": 0,
+     "position": 10,
+     "avant": null
+    },
+    {
+     "page": "https://wanneerkopen.com/beste-moment-om-te-kopen/bedden/",
+     "clics": 0,
+     "impressions": 4,
+     "ctr": 0,
+     "position": 9.3,
+     "avant": null
+    },
+    {
+     "page": "https://wanneerkopen.com/beste-moment-om-te-kopen/blenders/",
+     "clics": 0,
+     "impressions": 1,
+     "ctr": 0,
+     "position": 8,
+     "avant": null
+    },
+    {
+     "page": "https://wanneerkopen.com/beste-moment-om-te-kopen/broodbakmachines/",
+     "clics": 0,
+     "impressions": 4,
+     "ctr": 0,
+     "position": 13.5,
+     "avant": null
+    },
+    {
+     "page": "https://wanneerkopen.com/beste-moment-om-te-kopen/broodroosters/",
+     "clics": 0,
+     "impressions": 6,
+     "ctr": 0,
+     "position": 29.2,
+     "avant": null
+    },
+    {
+     "page": "https://wanneerkopen.com/beste-moment-om-te-kopen/dampkappen/",
+     "clics": 0,
+     "impressions": 4,
+     "ctr": 0,
+     "position": 6.3,
+     "avant": null
+    },
+    {
+     "page": "https://wanneerkopen.com/beste-moment-om-te-kopen/desktops/",
+     "clics": 0,
+     "impressions": 13,
+     "ctr": 0,
+     "position": 14.3,
+     "avant": null
+    },
+    {
+     "page": "https://wanneerkopen.com/beste-moment-om-te-kopen/drones/",
+     "clics": 0,
+     "impressions": 5,
+     "ctr": 0,
+     "position": 33.4,
+     "avant": null
+    },
+    {
+     "page": "https://wanneerkopen.com/beste-moment-om-te-kopen/droogkasten/?langue=1",
+     "clics": 0,
+     "impressions": 5,
+     "ctr": 0,
+     "position": 29.2,
+     "avant": null
+    },
+    {
+     "page": "https://wanneerkopen.com/beste-moment-om-te-kopen/e-readers/",
+     "clics": 0,
+     "impressions": 6,
+     "ctr": 0,
+     "position": 12.5,
+     "avant": null
+    },
+    {
+     "page": "https://wanneerkopen.com/beste-moment-om-te-kopen/elektrische-dekens/",
+     "clics": 0,
+     "impressions": 3,
+     "ctr": 0,
+     "position": 43.7,
+     "avant": null
+    },
+    {
+     "page": "https://wanneerkopen.com/beste-moment-om-te-kopen/elektrische-tandenborstels/",
+     "clics": 0,
+     "impressions": 2,
+     "ctr": 0,
+     "position": 6.5,
+     "avant": null
+    },
+    {
+     "page": "https://wanneerkopen.com/beste-moment-om-te-kopen/epilators/",
+     "clics": 0,
+     "impressions": 3,
+     "ctr": 0,
+     "position": 26.3,
+     "avant": null
+    },
+    {
+     "page": "https://wanneerkopen.com/beste-moment-om-te-kopen/fornuizen/",
+     "clics": 0,
+     "impressions": 7,
+     "ctr": 0,
+     "position": 22.6,
+     "avant": null
+    },
+    {
+     "page": "https://wanneerkopen.com/beste-moment-om-te-kopen/geheugenkaarten-en-usb-sticks/",
+     "clics": 0,
+     "impressions": 3,
+     "ctr": 0,
+     "position": 44.7,
+     "avant": null
+    },
+    {
+     "page": "https://wanneerkopen.com/beste-moment-om-te-kopen/haardrogers-en-haarstyling/",
+     "clics": 0,
+     "impressions": 1,
+     "ctr": 0,
+     "position": 5,
+     "avant": null
+    },
+    {
+     "page": "https://wanneerkopen.com/beste-moment-om-te-kopen/horloges/",
+     "clics": 0,
+     "impressions": 1,
+     "ctr": 0,
+     "position": 7,
+     "avant": null
+    },
+    {
+     "page": "https://wanneerkopen.com/beste-moment-om-te-kopen/ijsmachines/",
+     "clics": 0,
+     "impressions": 3,
+     "ctr": 0,
+     "position": 45,
+     "avant": null
+    },
+    {
+     "page": "https://wanneerkopen.com/beste-moment-om-te-kopen/kattenbakken/",
+     "clics": 0,
+     "impressions": 2,
+     "ctr": 0,
+     "position": 5,
+     "avant": null
+    },
+    {
+     "page": "https://wanneerkopen.com/beste-moment-om-te-kopen/keukenrobots/",
+     "clics": 0,
+     "impressions": 8,
+     "ctr": 0,
+     "position": 25.5,
+     "avant": null
+    }
+   ],
+   "pays": [
+    {
+     "pays": "nld",
+     "clics": 31,
+     "impressions": 1726,
+     "ctr": 0.018,
+     "position": 16
+    },
+    {
+     "pays": "bel",
+     "clics": 21,
+     "impressions": 1040,
+     "ctr": 0.02,
+     "position": 18
+    },
+    {
+     "pays": "abw",
+     "clics": 0,
+     "impressions": 1,
+     "ctr": 0,
+     "position": 8
+    },
+    {
+     "pays": "alb",
+     "clics": 0,
+     "impressions": 1,
+     "ctr": 0,
+     "position": 8
+    },
+    {
+     "pays": "arg",
+     "clics": 0,
+     "impressions": 8,
+     "ctr": 0,
+     "position": 58.4
+    },
+    {
+     "pays": "aus",
+     "clics": 0,
+     "impressions": 2,
+     "ctr": 0,
+     "position": 7
+    },
+    {
+     "pays": "aut",
+     "clics": 0,
+     "impressions": 46,
+     "ctr": 0,
+     "position": 43.3
+    },
+    {
+     "pays": "bgd",
+     "clics": 0,
+     "impressions": 5,
+     "ctr": 0,
+     "position": 32
+    },
+    {
+     "pays": "bgr",
+     "clics": 0,
+     "impressions": 1,
+     "ctr": 0,
+     "position": 32
+    },
+    {
+     "pays": "bhr",
+     "clics": 0,
+     "impressions": 2,
+     "ctr": 0,
+     "position": 81.5
+    },
+    {
+     "pays": "blr",
+     "clics": 0,
+     "impressions": 3,
+     "ctr": 0,
+     "position": 58.3
+    },
+    {
+     "pays": "bol",
+     "clics": 0,
+     "impressions": 1,
+     "ctr": 0,
+     "position": 16
+    },
+    {
+     "pays": "bra",
+     "clics": 0,
+     "impressions": 14,
+     "ctr": 0,
+     "position": 45.6
+    },
+    {
+     "pays": "can",
+     "clics": 0,
+     "impressions": 12,
+     "ctr": 0,
+     "position": 33.9
+    },
+    {
+     "pays": "che",
+     "clics": 0,
+     "impressions": 10,
+     "ctr": 0,
+     "position": 30.2
+    }
+   ],
+   "parPays": {
+    "fra": [
+     {
+      "requete": "russell hobbs",
+      "page": "https://wanneerkopen.com/merk/russell-hobbs/",
+      "clics": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 43
+     },
+     {
+      "requete": "xgimi",
+      "page": "https://wanneerkopen.com/merk/xgimi/",
+      "clics": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 30.7
+     },
+     {
+      "requete": "acer chromebook solden",
+      "page": "https://wanneerkopen.com/merk/acer/",
+      "clics": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 36
+     },
+     {
+      "requete": "braun stoomgenerator solden",
+      "page": "https://wanneerkopen.com/beste-moment-om-te-kopen/strijkijzers-en-stoomgeneratoren/",
+      "clics": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 30.5
+     },
+     {
+      "requete": "broodbakmachine black friday",
+      "page": "https://wanneerkopen.com/beste-moment-om-te-kopen/broodbakmachines/",
+      "clics": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 15
+     },
+     {
+      "requete": "ecovacs",
+      "page": "https://wanneerkopen.com/merk/ecovacs/",
+      "clics": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 33.5
+     },
+     {
+      "requete": "epilator black friday",
+      "page": "https://wanneerkopen.com/beste-moment-om-te-kopen/epilators/",
+      "clics": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 16.5
+     },
+     {
+      "requete": "fresh'n'rebel draadloze speaker solden",
+      "page": "https://wanneerkopen.com/merk/fresh-n-rebel/",
+      "clics": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 43.5
+     },
+     {
+      "requete": "nilfisk select white wcl13p08a1",
+      "page": "https://wanneerkopen.com/product/nilfisk-select-white-wcl13p08a1-2189427/",
+      "clics": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 32
+     },
+     {
+      "requete": "proline ijsmachine solden",
+      "page": "https://wanneerkopen.com/beste-moment-om-te-kopen/ijsmachines/",
+      "clics": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 47.5
+     },
+     {
+      "requete": "proline wasmachine solden",
+      "page": "https://wanneerkopen.com/beste-moment-om-te-kopen/wasmachines/",
+      "clics": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 45.5
+     },
+     {
+      "requete": "telestar",
+      "page": "https://wanneerkopen.com/merk/telestar/",
+      "clics": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 38.5
+     },
+     {
+      "requete": "thomson keukenrobot solden",
+      "page": "https://wanneerkopen.com/beste-moment-om-te-kopen/keukenrobots/",
+      "clics": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 43.5
+     },
+     {
+      "requete": "65 inch tv afmetingen",
+      "page": "https://wanneerkopen.com/gidsen/tv-formaat/",
+      "clics": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 48
+     },
+     {
+      "requete": "airfryer pas cher",
+      "page": "https://wanneerkopen.com/selectie/airfryers-minder-dan-100-euro/",
+      "clics": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 39
+     },
+     {
+      "requete": "asko",
+      "page": "https://wanneerkopen.com/merk/asko/",
+      "clics": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 33
+     },
+     {
+      "requete": "beko elektrische kookplaat solden",
+      "page": "https://wanneerkopen.com/product/siemens-ex-875-lec1e-3692271/",
+      "clics": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 38
+     },
+     {
+      "requete": "bialetti koffiemachine",
+      "page": "https://wanneerkopen.com/merk/bialetti/",
+      "clics": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 45
+     },
+     {
+      "requete": "bissell stoomreiniger solden",
+      "page": "https://wanneerkopen.com/merk/bissell/",
+      "clics": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 46
+     },
+     {
+      "requete": "bosch solden",
+      "page": "https://wanneerkopen.com/merk/bosch/",
+      "clics": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 33
+     },
+     {
+      "requete": "bose",
+      "page": "https://wanneerkopen.com/merk/bose/",
+      "clics": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 50
+     },
+     {
+      "requete": "bose wifispeaker solden",
+      "page": "https://wanneerkopen.com/merk/bose/",
+      "clics": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 44
+     },
+     {
+      "requete": "canon solden",
+      "page": "https://wanneerkopen.com/merk/canon/",
+      "clics": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 21
+     },
+     {
+      "requete": "capsulemachine solden",
+      "page": "https://wanneerkopen.com/gidsen/bonen-of-capsules/",
+      "clics": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 44
+     },
+     {
+      "requete": "caso design microgolfoven solden",
+      "page": "https://wanneerkopen.com/beste-moment-om-te-kopen/microgolfovens/?langue=1",
+      "clics": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 48
+     },
+     {
+      "requete": "ciro microgolfoven solden",
+      "page": "https://wanneerkopen.com/beste-moment-om-te-kopen/microgolfovens/",
+      "clics": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 37
+     },
+     {
+      "requete": "corsair",
+      "page": "https://wanneerkopen.com/merk/corsair/",
+      "clics": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 46
+     },
+     {
+      "requete": "corsair gaming",
+      "page": "https://wanneerkopen.com/merk/corsair/",
+      "clics": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 48
+     },
+     {
+      "requete": "cyber monday",
+      "page": "https://wanneerkopen.com/cyber-monday/",
+      "clics": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 46
+     },
+     {
+      "requete": "delonghi capsulemachine solden",
+      "page": "https://wanneerkopen.com/selectie/koffiemachines-minder-dan-300-euro/",
+      "clics": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 38
+     },
+     {
+      "requete": "delonghi gaskookplaat solden",
+      "page": "https://wanneerkopen.com/merk/de-longhi/",
+      "clics": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 24
+     },
+     {
+      "requete": "dreame ruitenreiniger solden",
+      "page": "https://wanneerkopen.com/beste-moment-om-te-kopen/ruitenreinigers/",
+      "clics": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 50
+     },
+     {
+      "requete": "e-reader black friday",
+      "page": "https://wanneerkopen.com/beste-moment-om-te-kopen/e-readers/",
+      "clics": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 13
+     },
+     {
+      "requete": "e-reader solden",
+      "page": "https://wanneerkopen.com/beste-moment-om-te-kopen/e-readers/",
+      "clics": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 27
+     },
+     {
+      "requete": "elica",
+      "page": "https://wanneerkopen.com/merk/elica/",
+      "clics": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 34
+     },
+     {
+      "requete": "goedkope smartwatch",
+      "page": "https://wanneerkopen.com/selectie/smartwatches-minder-dan-200-euro/",
+      "clics": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 44
+     },
+     {
+      "requete": "goedkope smartwatch",
+      "page": "https://wanneerkopen.com/selectie/smartwatches-minder-dan-500-euro/",
+      "clics": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 47
+     },
+     {
+      "requete": "haier",
+      "page": "https://wanneerkopen.com/merk/haier/",
+      "clics": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 50
+     },
+     {
+      "requete": "haier droogkast",
+      "page": "https://wanneerkopen.com/merk/haier/",
+      "clics": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 50
+     },
+     {
+      "requete": "haier droogkast solden",
+      "page": "https://wanneerkopen.com/merk/haier/",
+      "clics": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 40
+     },
+     {
+      "requete": "haier elektrische kookplaat solden",
+      "page": "https://wanneerkopen.com/merk/haier/",
+      "clics": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 24
+     },
+     {
+      "requete": "haier koelkast solden",
+      "page": "https://wanneerkopen.com/merk/haier/",
+      "clics": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 50
+     },
+     {
+      "requete": "hp laserprinter solden",
+      "page": "https://wanneerkopen.com/product/hp-color-laserjet-3302sdw-948624/",
+      "clics": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 46
+     },
+     {
+      "requete": "insta360",
+      "page": "https://wanneerkopen.com/merk/insta360/",
+      "clics": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 36
+     },
+     {
+      "requete": "kenwood",
+      "page": "https://wanneerkopen.com/merk/kenwood/",
+      "clics": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 47
+     },
+     {
+      "requete": "magimix capsulemachine solden",
+      "page": "https://wanneerkopen.com/merk/magimix/",
+      "clics": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 18
+     },
+     {
+      "requete": "medisana trimmer",
+      "page": "https://wanneerkopen.com/merk/medisana/",
+      "clics": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 37
+     },
+     {
+      "requete": "moulinex airfryer solden",
+      "page": "https://wanneerkopen.com/selectie/airfryers-minder-dan-100-euro/",
+      "clics": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 46
+     },
+     {
+      "requete": "moulinex slowcooker solden",
+      "page": "https://wanneerkopen.com/beste-moment-om-te-kopen/multicookers-en-stoomkokers/",
+      "clics": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 48
+     },
+     {
+      "requete": "nespresso vertuo koffiemachine solden",
+      "page": "https://wanneerkopen.com/product/de-longhi-nespresso-vertuo-pop-env90-y-geel-9024649/",
+      "clics": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 33
+     },
+     {
+      "requete": "netgear",
+      "page": "https://wanneerkopen.com/merk/netgear/",
+      "clics": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 45
+     },
+     {
+      "requete": "nilfisk sledestofzuiger solden",
+      "page": "https://wanneerkopen.com/merk/nilfisk/",
+      "clics": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 42
+     },
+     {
+      "requete": "nilfisk stofzuiger solden​",
+      "page": "https://wanneerkopen.com/merk/nilfisk/",
+      "clics": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 47
+     },
+     {
+      "requete": "ninja friteuse solden",
+      "page": "https://wanneerkopen.com/selectie/airfryers-minder-dan-150-euro/",
+      "clics": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 48
+     },
+     {
+      "requete": "philips black friday",
+      "page": "https://wanneerkopen.com/merk/philips/",
+      "clics": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 43
+     },
+     {
+      "requete": "proline kastdiepvriezer solden",
+      "page": "https://wanneerkopen.com/merk/aeg/",
+      "clics": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 50
+     },
+     {
+      "requete": "proline keukenrobot solden",
+      "page": "https://wanneerkopen.com/beste-moment-om-te-kopen/fornuizen/",
+      "clics": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 50
+     },
+     {
+      "requete": "proline keukenrobot solden",
+      "page": "https://wanneerkopen.com/product/proline-pmd80ix-3761561/",
+      "clics": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 37
+     },
+     {
+      "requete": "proline microgolfoven solden",
+      "page": "https://wanneerkopen.com/beste-moment-om-te-kopen/microgolfovens/",
+      "clics": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 38
+     },
+     {
+      "requete": "proline vrijstaande koelkast solden",
+      "page": "https://wanneerkopen.com/beste-moment-om-te-kopen/koelkasten/",
+      "clics": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 42
+     },
+     {
+      "requete": "proline wasmachine solden",
+      "page": "https://wanneerkopen.com/beste/wasmachines-tussen-300-en-500-euro/",
+      "clics": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 27
+     },
+     {
+      "requete": "severin",
+      "page": "https://wanneerkopen.com/merk/severin/",
+      "clics": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 49
+     },
+     {
+      "requete": "siemens solden",
+      "page": "https://wanneerkopen.com/product/siemens-sn23ei22cf-3970799/",
+      "clics": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 49
+     },
+     {
+      "requete": "when to buy a ps5",
+      "page": "https://wanneerkopen.com/wanneer-kopen/ps5/",
+      "clics": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 11
+     },
+     {
+      "requete": "whirpool was droogcombinatie solden",
+      "page": "https://wanneerkopen.com/beste-moment-om-te-kopen/was-droogcombinaties/",
+      "clics": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 42
+     },
+     {
+      "requete": "wifirouter solden",
+      "page": "https://wanneerkopen.com/beste-moment-om-te-kopen/routers-en-wifi/",
+      "clics": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 40
+     },
+     {
+      "requete": "wmf",
+      "page": "https://wanneerkopen.com/merk/wmf/",
+      "clics": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 32
+     }
+    ],
+    "bel": [
+     {
+      "requete": "cyber monday",
+      "page": "https://wanneerkopen.com/cyber-monday/",
+      "clics": 0,
+      "impressions": 26,
+      "ctr": 0,
+      "position": 14.3
+     },
+     {
+      "requete": "laptop deals",
+      "page": "https://wanneerkopen.com/selectie/laptops-minder-dan-500-euro/",
+      "clics": 0,
+      "impressions": 9,
+      "ctr": 0,
+      "position": 5.7
+     },
+     {
+      "requete": "segway",
+      "page": "https://wanneerkopen.com/merk/segway/",
+      "clics": 0,
+      "impressions": 8,
+      "ctr": 0,
+      "position": 40.3
+     },
+     {
+      "requete": "philips",
+      "page": "https://wanneerkopen.com/merk/philips/",
+      "clics": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 37.1
+     },
+     {
+      "requete": "prijs airfryer",
+      "page": "https://wanneerkopen.com/selectie/airfryers-minder-dan-100-euro/",
+      "clics": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 27.7
+     },
+     {
+      "requete": "aanbieding steelstofzuiger",
+      "page": "https://wanneerkopen.com/selectie/steelstofzuigers-minder-dan-300-euro/",
+      "clics": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 35.8
+     },
+     {
+      "requete": "goedkope airfryer",
+      "page": "https://wanneerkopen.com/selectie/airfryers-minder-dan-100-euro/",
+      "clics": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 41.2
+     },
+     {
+      "requete": "monday cyber monday",
+      "page": "https://wanneerkopen.com/cyber-monday/",
+      "clics": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 21.8
+     },
+     {
+      "requete": "steelstofzuiger aanbiedingen",
+      "page": "https://wanneerkopen.com/selectie/steelstofzuigers-minder-dan-300-euro/",
+      "clics": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 6.8
+     },
+     {
+      "requete": "air fryer",
+      "page": "https://wanneerkopen.com/selectie/airfryers-minder-dan-100-euro/",
+      "clics": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 34.2
+     },
+     {
+      "requete": "airfryer aanbieding",
+      "page": "https://wanneerkopen.com/selectie/airfryers-minder-dan-100-euro/",
+      "clics": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 41
+     },
+     {
+      "requete": "cyber monday aanbiedingen",
+      "page": "https://wanneerkopen.com/cyber-monday/",
+      "clics": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 76.6
+     },
+     {
+      "requete": "cybermonday",
+      "page": "https://wanneerkopen.com/cyber-monday/",
+      "clics": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 10.8
+     },
+     {
+      "requete": "hp laptop 15-fd1952nb azerty",
+      "page": "https://wanneerkopen.com/product/hp-laptop-15-fd1952nb-azerty-973373/",
+      "clics": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 10
+     },
+     {
+      "requete": "bialetti",
+      "page": "https://wanneerkopen.com/merk/bialetti/",
+      "clics": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 55.3
+     },
+     {
+      "requete": "cybermonday 2024",
+      "page": "https://wanneerkopen.com/cyber-monday/",
+      "clics": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 81
+     },
+     {
+      "requete": "hp laptop 14-em0957nb azerty",
+      "page": "https://wanneerkopen.com/product/hp-laptop-14-em0957nb-azerty-962795/",
+      "clics": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 8.5
+     },
+     {
+      "requete": "aerofit pro vs aerofit 2",
+      "page": "https://wanneerkopen.com/vergelijken/soundcore-aerofit-2-pro-of-soundcore-aerofit-2/",
+      "clics": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 11
+     },
+     {
+      "requete": "airfryer",
+      "page": "https://wanneerkopen.com/selectie/airfryers-minder-dan-100-euro/",
+      "clics": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 26
+     },
+     {
+      "requete": "black and decker",
+      "page": "https://wanneerkopen.com/merk/black-decker/",
+      "clics": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 32.3
+     },
+     {
+      "requete": "cyber monday belgie",
+      "page": "https://wanneerkopen.com/cyber-monday/",
+      "clics": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 30.3
+     },
+     {
+      "requete": "felix",
+      "page": "https://wanneerkopen.com/merk/felix/",
+      "clics": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 52.7
+     },
+     {
+      "requete": "goedkope geschenken",
+      "page": "https://wanneerkopen.com/selectie/cadeau-ideeen-minder-dan-50-euro/",
+      "clics": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 11.3
+     },
+     {
+      "requete": "goedkope telefoon",
+      "page": "https://wanneerkopen.com/selectie/smartphones-minder-dan-300-euro/",
+      "clics": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 71.3
+     },
+     {
+      "requete": "haier",
+      "page": "https://wanneerkopen.com/merk/haier/",
+      "clics": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 55.3
+     },
+     {
+      "requete": "iams",
+      "page": "https://wanneerkopen.com/merk/iams/",
+      "clics": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 9.3
+     },
+     {
+      "requete": "monday cyber",
+      "page": "https://wanneerkopen.com/cyber-monday/",
+      "clics": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 40
+     },
+     {
+      "requete": "monitor aanbiedingen",
+      "page": "https://wanneerkopen.com/selectie/monitors-minder-dan-300-euro/",
+      "clics": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 33.7
+     },
+     {
+      "requete": "philips black friday 2026",
+      "page": "https://wanneerkopen.com/merk/philips/",
+      "clics": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 28.3
+     },
+     {
+      "requete": "robotstofzuiger met station",
+      "page": "https://wanneerkopen.com/gidsen/robot-met-station/",
+      "clics": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 11.3
+     },
+     {
+      "requete": "verschil fenix 9 en fenix 9 pro",
+      "page": "https://wanneerkopen.com/vergelijken/garmin-fenix-9-pro-of-garmin-fenix-9/",
+      "clics": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 9
+     },
+     {
+      "requete": "aanbieding steelstofzuiger",
+      "page": "https://wanneerkopen.com/selectie/steelstofzuigers-minder-dan-500-euro/",
+      "clics": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 9.5
+     },
+     {
+      "requete": "airfryer black friday",
+      "page": "https://wanneerkopen.com/selectie/airfryers-minder-dan-100-euro/",
+      "clics": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 58
+     },
+     {
+      "requete": "atag",
+      "page": "https://wanneerkopen.com/merk/atag/",
+      "clics": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 49
+     },
+     {
+      "requete": "beste airfryer onder 100 euro",
+      "page": "https://wanneerkopen.com/selectie/airfryers-minder-dan-100-euro/",
+      "clics": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 12
+     },
+     {
+      "requete": "beste microgolfoven",
+      "page": "https://wanneerkopen.com/beste/microgolfovens-tussen-200-en-400-euro/",
+      "clics": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 30
+     },
+     {
+      "requete": "canon",
+      "page": "https://wanneerkopen.com/merk/canon/",
+      "clics": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 21
+     },
+     {
+      "requete": "cyber monday 2026",
+      "page": "https://wanneerkopen.com/cyber-monday/",
+      "clics": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 69
+     },
+     {
+      "requete": "cyber monday 2027",
+      "page": "https://wanneerkopen.com/cyber-monday/",
+      "clics": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 5.5
+     },
+     {
+      "requete": "cyber monday deal",
+      "page": "https://wanneerkopen.com/cyber-monday/",
+      "clics": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 87
+     },
+     {
+      "requete": "cyber monday korting",
+      "page": "https://wanneerkopen.com/cyber-monday/",
+      "clics": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 79
+     },
+     {
+      "requete": "cyber monday week",
+      "page": "https://wanneerkopen.com/cyber-monday/",
+      "clics": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 79.5
+     },
+     {
+      "requete": "drone 2023",
+      "page": "https://wanneerkopen.com/beste-moment-om-te-kopen/drones/",
+      "clics": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 71
+     },
+     {
+      "requete": "e-reader",
+      "page": "https://wanneerkopen.com/beste/e-readers-tussen-250-en-400-euro/",
+      "clics": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 76.5
+     },
+     {
+      "requete": "ecocheque airfryer",
+      "page": "https://wanneerkopen.com/selectie/airfryers-minder-dan-100-euro/",
+      "clics": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 32
+     },
+     {
+      "requete": "garmin smartwatch heren aanbieding",
+      "page": "https://wanneerkopen.com/merk/garmin/",
+      "clics": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 42.5
+     },
+     {
+      "requete": "goedkope airfryer",
+      "page": "https://wanneerkopen.com/beste/airfryers-tussen-150-en-250-euro/",
+      "clics": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 41
+     },
+     {
+      "requete": "goedkope airfryer",
+      "page": "https://wanneerkopen.com/beste/airfryers-tussen-50-en-100-euro/",
+      "clics": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 27
+     },
+     {
+      "requete": "goedkope laptop",
+      "page": "https://wanneerkopen.com/selectie/laptops-minder-dan-500-euro/",
+      "clics": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 58
+     },
+     {
+      "requete": "handheld",
+      "page": "https://wanneerkopen.com/gidsen/handheld-pc/",
+      "clics": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 9.5
+     },
+     {
+      "requete": "hoe lang gaat een vaatwasser mee",
+      "page": "https://wanneerkopen.com/beste-moment-om-te-kopen/vaatwassers/",
+      "clics": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 69
+     },
+     {
+      "requete": "hp laptop 14-ep1956nb azerty",
+      "page": "https://wanneerkopen.com/product/hp-laptop-14-ep1956nb-azerty-973246/",
+      "clics": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 10
+     },
+     {
+      "requete": "iphone 16e of 17e kopen",
+      "page": "https://wanneerkopen.com/vergelijken/iphone-17e-of-iphone-16e/",
+      "clics": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 8.5
+     },
+     {
+      "requete": "mini led of qled",
+      "page": "https://wanneerkopen.com/gidsen/oled-qled-of-mini-led/",
+      "clics": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 9.5
+     },
+     {
+      "requete": "mini led vs qled",
+      "page": "https://wanneerkopen.com/gidsen/oled-qled-of-mini-led/",
+      "clics": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 40.5
+     },
+     {
+      "requete": "monitor 200 euro",
+      "page": "https://wanneerkopen.com/selectie/monitors-minder-dan-200-euro/",
+      "clics": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 10.5
+     },
+     {
+      "requete": "philips black friday",
+      "page": "https://wanneerkopen.com/merk/philips/",
+      "clics": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 6
+     },
+     {
+      "requete": "prijsverschil iphone 17 pro en 18 pro",
+      "page": "https://wanneerkopen.com/vergelijken/iphone-18-pro-of-iphone-17-pro/",
+      "clics": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 10
+     },
+     {
+      "requete": "prime day",
+      "page": "https://wanneerkopen.com/gidsen/prime-day/",
+      "clics": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 16.5
+     },
+     {
+      "requete": "russell hobbs",
+      "page": "https://wanneerkopen.com/merk/russell-hobbs/",
+      "clics": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 40.5
+     },
+     {
+      "requete": "sanicat",
+      "page": "https://wanneerkopen.com/merk/sanicat/",
+      "clics": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 17
+     },
+     {
+      "requete": "soundcore liberty 4 or 5",
+      "page": "https://wanneerkopen.com/vergelijken/soundcore-liberty-5-pro-of-soundcore-liberty-4-pro/",
+      "clics": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 11
+     },
+     {
+      "requete": "stofzuigers aanbiedingen",
+      "page": "https://wanneerkopen.com/selectie/steelstofzuigers-minder-dan-300-euro/",
+      "clics": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 65.5
+     },
+     {
+      "requete": "switch 2 oled",
+      "page": "https://wanneerkopen.com/gidsen/switch-oled-of-switch-2/",
+      "clics": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 10.5
+     },
+     {
+      "requete": "tablet kopen",
+      "page": "https://wanneerkopen.com/beste/tablets-tussen-300-en-500-euro/",
+      "clics": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 43
+     },
+     {
+      "requete": "tiaki hondenmand",
+      "page": "https://wanneerkopen.com/product/tiaki-hondenmand-cord-lincoln-l-65-x-b-55-x-h-15-cm-19824390/",
+      "clics": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 10
+     },
+     {
+      "requete": "tiaki hondenmand",
+      "page": "https://wanneerkopen.com/product/tiaki-hondenmand-cord-lincoln-l-77-x-b-66-x-h-15-cm-19824391/",
+      "clics": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 11
+     },
+     {
+      "requete": "toetsenbord belgisch",
+      "page": "https://wanneerkopen.com/gidsen/azerty-of-qwerty/",
+      "clics": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 60.5
+     },
+     {
+      "requete": "tv ps5",
+      "page": "https://wanneerkopen.com/gidsen/tv-voor-je-console/",
+      "clics": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 32
+     },
+     {
+      "requete": "verschil airpods 4 en 5",
+      "page": "https://wanneerkopen.com/vergelijken/airpods-5-of-airpods-4/",
+      "clics": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 9.5
+     },
+     {
+      "requete": "verschil buds 4 en buds 4 pro",
+      "page": "https://wanneerkopen.com/vergelijken/galaxy-buds-4-pro-of-galaxy-buds-4/",
+      "clics": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 7
+     },
+     {
+      "requete": "verschil garmin fenix 9 en 9 pro",
+      "page": "https://wanneerkopen.com/vergelijken/garmin-fenix-9-pro-of-garmin-fenix-9/",
+      "clics": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 6.5
+     },
+     {
+      "requete": "wat is de beste tablet onder €500?",
+      "page": "https://wanneerkopen.com/selectie/tablets-minder-dan-500-euro/",
+      "clics": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 5
+     },
+     {
+      "requete": "wat kost een airfryer",
+      "page": "https://wanneerkopen.com/selectie/airfryers-minder-dan-100-euro/",
+      "clics": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 27.5
+     },
+     {
+      "requete": "when is cyber monday",
+      "page": "https://wanneerkopen.com/cyber-monday/",
+      "clics": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 9
+     },
+     {
+      "requete": "2025 black friday",
+      "page": "https://wanneerkopen.com/gidsen/black-friday-voorbereiden/",
+      "clics": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 19
+     },
+     {
+      "requete": "30 €",
+      "page": "https://wanneerkopen.com/selectie/cadeau-ideeen-minder-dan-300-euro/",
+      "clics": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 73
+     },
+     {
+      "requete": "3700342433982",
+      "page": "https://wanneerkopen.com/product/krups-mini-me-2-yy5999fd-bundel-6-dozen-2433982/",
+      "clics": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 17
+     },
+     {
+      "requete": "acer",
+      "page": "https://wanneerkopen.com/merk/acer/",
+      "clics": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 27
+     },
+     {
+      "requete": "afmetingen tv",
+      "page": "https://wanneerkopen.com/gidsen/tv-formaat/",
+      "clics": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 72
+     }
+    ]
+   },
+   "pagesFr": [],
+   "appareils": [
+    {
+     "appareil": "MOBILE",
+     "clics": 41,
+     "impressions": 1960,
+     "ctr": 0.021,
+     "position": 16.9
+    },
+    {
+     "appareil": "DESKTOP",
+     "clics": 10,
+     "impressions": 1101,
+     "ctr": 0.009,
+     "position": 22.2
+    },
+    {
+     "appareil": "TABLET",
+     "clics": 1,
+     "impressions": 53,
+     "ctr": 0.019,
+     "position": 7.2
+    }
+   ],
+   "pistes": {
+    "presque": [
+     {
+      "requete": "cyber monday",
+      "clics": 0,
+      "impressions": 30,
+      "ctr": 0,
+      "position": 19.2,
+      "page": "https://wanneerkopen.com/cyber-monday/",
+      "avant": null
+     }
+    ],
+    "peuCliquees": [],
+    "nouvelles": [
+     {
+      "requete": "cyber monday",
+      "clics": 0,
+      "impressions": 30,
+      "ctr": 0,
+      "position": 19.2,
+      "page": "https://wanneerkopen.com/cyber-monday/",
+      "avant": null
+     },
+     {
+      "requete": "goedkope airfryer",
+      "clics": 0,
+      "impressions": 12,
+      "ctr": 0,
+      "position": 37.7,
+      "page": "https://wanneerkopen.com/selectie/airfryers-minder-dan-100-euro/",
+      "avant": null
+     },
+     {
+      "requete": "hp laptop 15-fd1952nd",
+      "clics": 0,
+      "impressions": 11,
+      "ctr": 0,
+      "position": 11.4,
+      "page": "https://wanneerkopen.com/product/hp-laptop-15-fd1952nd-973370/",
+      "avant": null
+     },
+     {
+      "requete": "wanneer wordt de ps5 goedkoper",
+      "clics": 0,
+      "impressions": 10,
+      "ctr": 0,
+      "position": 10,
+      "page": "https://wanneerkopen.com/gidsen/ps5-of-wachten-op-ps6/",
+      "avant": null
+     }
+    ],
+    "pagesEnBaisse": []
+   }
+  }
+ },
+ "manque": [],
+ "erreurs": [],
+ "compte": "francky-search-console@quandacheter-search-console.iam.gserviceaccount.com"
+}

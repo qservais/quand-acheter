@@ -6,7 +6,8 @@
 // pour retrouver un produit sans code EAN. Les magasins sans « cle » ne sont reconnus que par le code EAN de la page.
 export const MAGASINS = [
   { id: "coolblue", nom: "Coolblue", hotes: ["www.coolblue.be"], cle: (p) => p.match(/\/(?:produit|product)\/(\d+)/)?.[1] },
-  { id: "bol", nom: "bol", hotes: ["www.bol.com"], cle: (p) => p.match(/^\/be\/(?:fr|nl)\/p\/[^/]+\/(\d{6,})/)?.[1] },
+  // Pas de bol.com (comme Amazon) : les conditions d’affiliation bol (art. 3.8 u) interdisent un logiciel côté navigateur
+  // qui pourrait s’attribuer des clics, or notre fiche porte des liens partenaires bol. bol reste comparé depuis les autres magasins.
   { id: "vandenborre", nom: "Vanden Borre", hotes: ["www.vandenborre.be"], cle: (p) => p.match(/^\/(?:fr|nl)\/[^/]+\/([^/]+)\/?$/)?.[1] },
   { id: "dreamland", nom: "DreamLand", hotes: ["www.dreamland.be"], cle: (p) => p.match(/\/(?:produits|producten)\/[^/]+\/(\d{6,})/)?.[1] },
   { id: "gomibo", nom: "Gomibo", hotes: ["www.gomibo.be"], cle: (p) => p.match(/^\/(?:fr|nl)\/([^/]+(?:\/[^/]+)?)\/?$/)?.[1] },

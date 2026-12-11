@@ -88,3 +88,6 @@ export const MERCHANTS = [
 // Fiches France seulement : celles des magasins qui ne livrent pas la Belgique (Costway). Elles ne vont que sur la variante France (/fr/) :
 // ni sur quandacheter.com ni sur wanneerkopen.com (src/lib/data.ts, src/lib/offers.ts), jamais reliées par code-barres aux fiches belges (scripts/garder.mjs).
 export const SEULS_FR = new Set(MERCHANTS.filter((m) => m.livre && !m.livre.includes("BE")).map((m) => m.id));
+// Fiches jamais montrées sur la variante France (quandacheter.com/fr/) : les conditions d’affiliation bol (art. 3.16) réservent
+// ses contenus (titres, photos, prix) au marché belge et néerlandais.
+export const PAS_EN_FRANCE = new Set(["bol"]);

@@ -6,7 +6,7 @@ import { brief } from "@/lib/title";
 import { AGE_MAX_JOURS, ECART_MIN_EUR, ECART_MIN_PART, MAGASINS, euros } from "../../../extension/src/commun.mjs";
 import { STORE } from "../../../config/extension.mjs";
 // Présentation de l'extension Chrome (extension/). Tant qu'elle n'est pas publiée (STORE vide) : noindex, hors sitemap, liée de nulle part.
-export const metadata = { ...share({ title: "L’extension Chrome : un prix plus bas ailleurs, signalé sur la page du magasin", description: "Gratuite. Sur la page d’un produit chez Coolblue, bol, Vanden Borre et d’autres magasins belges, elle signale si un autre magasin le vend moins cher. Sans compte, sans cookie, sans suivi.", path: "/extension/", img: "moins-cher" }), robots: { index: !!STORE, follow: true } };
+export const metadata = { ...share({ title: "L’extension Chrome : un prix plus bas ailleurs, signalé sur la page du magasin", description: "Gratuite. Sur la page d’un produit chez Coolblue, Vanden Borre et d’autres magasins belges, elle signale si un autre magasin le vend moins cher. Sans compte, sans cookie, sans suivi.", path: "/extension/", img: "moins-cher" }), robots: { index: !!STORE, follow: true } };
 const jours = (a: string, b: string) => (Date.parse(b.slice(0, 10)) - Date.parse(a.slice(0, 10))) / 864e5;
 export default function Page() {
   const ids = new Set(MAGASINS.map((m) => m.id)), jour = meta().lastRun?.slice(0, 10) ?? new Date().toISOString().slice(0, 10);

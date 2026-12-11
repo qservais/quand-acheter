@@ -16,9 +16,9 @@ function traits(d: Dessin, w: number, h: number, r = 20): ReactNode {
     case "ll": return <>{caisse}<line {...T} x1={0} y1={12} x2={w} y2={12} /><circle {...T} cx={w - 10} cy={6} r={3} /><circle {...T} cx={w / 2} cy={12 + (h - 12) * 0.48} r={r} /><circle {...T} cx={w / 2} cy={12 + (h - 12) * 0.48} r={r * 0.72} className="elg-f" /></>;
     case "tl": return <>{caisse}<line {...T} x1={0} y1={12} x2={w} y2={12} /><circle {...T} cx={w - 9} cy={6} r={3} /><line {...T} x1={w * 0.2} y1={20} x2={w * 0.8} y2={20} className="elg-p" /></>;
     case "four": return <>{caisse}<line {...T} x1={0} y1={10} x2={w} y2={10} /><line {...T} x1={10} y1={15} x2={w - 10} y2={15} className="elg-p" /><rect {...T} x={8} y={20} width={w - 16} height={h - 28} rx={2} className="elg-f" /></>;
-    case "taque": {
+    case "taque": { // centres arrondis au dixième : pas de 16.200000000000003 répété dans chaque carte
       const n = w >= 86 ? 5 : w >= 77 ? 5 : 4, z = n === 5 ? [[w * 0.2, 15, 9], [w * 0.2, 37, 9], [w / 2, 26, 12], [w * 0.8, 15, 9], [w * 0.8, 37, 9]] : [[w * 0.27, 15, 9], [w * 0.27, 37, 10], [w * 0.73, 15, 10], [w * 0.73, 37, 9]];
-      return <>{caisse}{z.map(([cx, cy, rr], i) => <circle key={i} {...T} cx={cx} cy={cy} r={rr} className="elg-f" />)}</>;
+      return <>{caisse}{z.map(([cx, cy, rr], i) => <circle key={i} {...T} cx={Math.round(cx * 10) / 10} cy={cy} r={rr} className="elg-f" />)}</>;
     }
     case "hotte": { const c = Math.min(26, w * 0.4); return <><rect {...T} x={(w - c) / 2} y={0} width={c} height={h - 16} /><path {...T} d={`M${w * 0.12} ${h - 16}H${w * 0.88}L${w} ${h - 3}V${h}H0V${h - 3}Z`} /></>; }
     case "cuisiniere": {

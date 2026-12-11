@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { CATEGORIES } from "../../config/categories.mjs";
-import { MERCHANTS, SEULS_FR } from "../../config/merchants.mjs";
+import { MERCHANTS, PAS_EN_FRANCE, SEULS_FR } from "../../config/merchants.mjs";
 import { SELLERS } from "../../config/sellers.mjs";
 import { SEULS_NL } from "../../config/langues.mjs";
 import { propre } from "../../config/noms-nl.mjs";
@@ -39,7 +39,8 @@ function calme(p: Product): Product {
 // Fiches France seulement (magasin qui ne livre pas la Belgique, config/merchants.mjs) : seulement dans la variante France (PAYS "FR").
 // Ni fiche, ni rayon, ni plan du site, ni recherche, ni bonnes affaires, ni données de l'assistant ou de l'extension sur quandacheter.com et wanneerkopen.com.
 // Vaut aussi pour leurs prix posés sur la fiche d'un autre magasin (src/lib/offers.ts).
-export const surCeSite = (marchand: string) => PAYS === "FR" || !SEULS_FR.has(marchand);
+// À l’inverse, les fiches bol (PAS_EN_FRANCE) ne sont que sur quandacheter.com et wanneerkopen.com.
+export const surCeSite = (marchand: string) => PAYS === "FR" ? !PAS_EN_FRANCE.has(marchand) : !SEULS_FR.has(marchand);
 export function allProducts(): Product[] {
   if (cache) return cache;
   const files = fs.existsSync(DIR) ? fs.readdirSync(DIR).filter((f) => f.endsWith(".json")) : [];

@@ -8,7 +8,7 @@ import { execFileSync } from "node:child_process";
 import sharp from "sharp";
 import { MAGASINS } from "./src/commun.mjs";
 
-export const VERSION = "1.0.0";
+export const VERSION = "1.1.0";
 const ICI = path.dirname(new URL(import.meta.url).pathname), SRC = path.join(ICI, "src");
 const arg = (n, d) => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : d; };
 const BASE = arg("--base", "https://quandacheter.com"), DIST = path.resolve(arg("--sortie", path.join(ICI, "dist")));

@@ -10,7 +10,6 @@ const page = (nom) => {
   return { adresse, blocs, lu: lireProduit({ blocs, adresse }), cle: cleAdresse(adresse) };
 };
 const ATTENDU = {
-  bol: { ean: "0195951379036", prix: 139, cle: "bol:9300000386682752" },
   vandenborre: { ean: "0195951379036", prix: 149, cle: "vandenborre:airpods-5" },
   alternate: { ean: "0195951379036", prix: 139.9, cle: "alternate:100221015" },
   gomibo: { ean: "0195949821967", prix: 849, cle: "gomibo:apple-iphone-16-eu/128go-noir" },

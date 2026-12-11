@@ -35,7 +35,7 @@ export default function ExtensionEncart() {
   return (<aside className="ext-e" aria-labelledby="ext-e-t">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7a2 2 0 0 1 2-2h3a2 2 0 1 1 4 0h3a2 2 0 0 1 2 2v3a2 2 0 1 1 0 4v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" /></svg>
     <div><b id="ext-e-t">Comparez sans y penser : notre extension Chrome</b>
-      <p>Sur la page d’un produit chez Coolblue, bol, Vanden Borre et d’autres magasins, elle vous signale un prix plus bas ailleurs. Gratuite, sans compte.</p>
+      <p>Sur la page d’un produit chez Coolblue, Vanden Borre et d’autres magasins, elle vous signale un prix plus bas ailleurs. Gratuite, sans compte.</p>
       <a href="/extension/">Voir l’extension</a></div>
     <button type="button" className="ext-e-x" onClick={fermer} aria-label="Fermer cette suggestion" title="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
   </aside>);

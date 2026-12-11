@@ -9,14 +9,14 @@ test("codes EAN", () => {
 });
 test("adresses : même produit quelle que soit la langue ou le lien d'affiliation", () => {
   assert.equal(cleAdresse("https://www.coolblue.be/nl/product/986177/apple-airpods-5.html"), "coolblue:986177");
-  assert.equal(cleAdresse("https://www.bol.com/be/nl/p/apple-airpods-5/9300000386682752/?bltgh=x"), "bol:9300000386682752");
-  assert.equal(cleAdresse("https://partner.bol.com/click/click?p=2&t=url&s=1&f=TXL&url=" + encodeURIComponent("https://www.bol.com/be/fr/p/x/9300000386682752/")), "bol:9300000386682752");
+  assert.equal(cleAdresse("https://www.bol.com/be/nl/p/apple-airpods-5/9300000386682752/?bltgh=x"), null, "bol.com : l’extension ne s’y active plus (conditions bol)");
+  assert.equal(cleAdresse("https://partner.bol.com/click/click?p=2&t=url&s=1&f=TXL&url=" + encodeURIComponent("https://www.bol.com/be/fr/p/x/9300000386682752/")), null);
   assert.equal(cleAdresse("https://www.awin1.com/cread.php?awinmid=1&awinaffid=2&ued=" + encodeURIComponent("https://www.coolblue.be/fr/produit/986177/x.html")), "coolblue:986177");
   assert.equal(cleAdresse("https://www.bol.com/nl/nl/p/x/9300000386682752/"), null, "bol.com Pays-Bas : autres prix");
   assert.equal(cleAdresse("https://www.coolblue.be/fr/ecouteurs"), null);
   assert.equal(cleAdresse("https://www.krefel.be/fr/p/123"), null, "Krëfel : seulement par EAN");
   assert.equal(cleAdresse("https://exemple.com/produit/1"), null);
-  assert.equal(magasinDe("www.bol.com").id, "bol"); assert.equal(magasinDe("evil.com"), null);
+  assert.equal(magasinDe("www.bol.com"), null); assert.equal(magasinDe("evil.com"), null);
 });
 test("fichiers partagés : 256 de chaque sorte, sans l'adresse ni le code en clair", () => {
   assert.match(fichierEan("0195951379036"), /^\/api\/ext\/e\/[0-9a-f]{2}\.json$/);

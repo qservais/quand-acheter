@@ -113,7 +113,9 @@ export async function onRequestPost({ request, env }) {
     const avant = d.fiche && typeof d.fiche === "object" ? Fiche.safeParse(d.fiche) : null;
     if (!q) return rep(400, { etat: "vide" });
     const kv = env.DEMANDES, ip = request.headers.get("CF-Connecting-IP") ?? "0.0.0.0";
-    if (!(await compter(kv, `iajour:${jour()}`, MAX_JOUR)) || !(await compter(kv, `${await empreinte(kv, ip)}:${jour()}`, MAX_IP))) return rep(429, { etat: "limite" });
+    // Plafond par visiteur d'abord : avant, le compteur du jour montait aussi pour une IP déjà bloquée, si bien qu'un seul
+    // robot qui insistait épuisait les 3 000 questions du jour et tout nouveau visiteur recevait 429.
+    if (!(await compter(kv, `${await empreinte(kv, ip)}:${jour()}`, MAX_IP)) || !(await compter(kv, `iajour:${jour()}`, MAX_JOUR))) return rep(429, { etat: "limite" });
 
     const nl = env.LANGUE === "nl", T = TEXTES[nl ? "nl" : "fr"], base = request.url;
     const [rayons, sav] = await Promise.all([lire(env, base, "/api/assistant.json"), lire(env, base, "/api/assistant-guides.json")]);

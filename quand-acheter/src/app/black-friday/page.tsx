@@ -5,6 +5,7 @@ import { eur, meta } from "@/lib/data";
 import { joursJusqua, sales } from "@/lib/events";
 import { crumbs, date, ldJson } from "@/lib/market";
 import { page as share } from "@/lib/share";
+import { fine } from "@/lib/typo";
 import { bilans, debut, edition, guide, magasinsBF, MIN, resume, saison } from "@/lib/black-friday";
 const e = edition(), an = e.an, dernier = bilans().find((b) => b.ok);
 const jour = (d: string) => new Date(d).toLocaleDateString("fr-BE", { weekday: "long", timeZone: "UTC" });
@@ -25,18 +26,18 @@ export default function Page() { const run = meta().lastRun?.slice(0, 10) ?? "",
     <section><h2>Ce que nos relevés ont montré</h2>
       <p>Pour chaque produit, nous comparons le plus bas prix relevé en stock pendant la semaine du Black Friday (du lundi au Cyber Monday) au plus bas relevé dans les 3 mois précédents. C’est plus exigeant que la règle des 30 jours. Nos relevés quotidiens ont commencé le {date(debut())} ; avant, les prix viennent d’archives publiques du web, plus espacées.</p>
       {parAn.length ? parAn.map(({ b, l }) => <div key={b.an}><h3>Black Friday {b.an}</h3>
-        <p>{b.ok ? resume(b) : `Trop peu de produits mesurés (${b.n}) pour en tirer un pourcentage.`}</p>
-        {b.ok && b.apres && <p>Après le Cyber Monday, jusqu’au {date(b.apres.jusqua)}, produits repassés sous leur prix du Black Friday : {b.apres.plus} sur {b.apres.n}.</p>}
-        {l.length > 0 && <ul>{l.map(({ x, y }) => <li key={x.m.slug}><a href={x.path}><b>{x.m.name}</b></a>{" "}: {resume(y)}</li>)}</ul>}
+        <p>{b.ok ? fine(resume(b)) : `Trop peu de produits mesurés (${b.n}) pour en tirer un pourcentage.`}</p>
+        {b.ok && b.apres && <p>{fine(`Après le Cyber Monday, jusqu’au ${date(b.apres.jusqua)}, produits repassés sous leur prix du Black Friday : ${b.apres.plus} sur ${b.apres.n}.`)}</p>}
+        {l.length > 0 && <ul>{l.map(({ x, y }) => <li key={x.m.slug}><a href={x.path}><b>{x.m.name}</b></a>{" "}: {fine(resume(y))}</li>)}</ul>}
         {l.length > 0 && l.length < liste.length && <p className="stat">Les autres magasins comptent moins de {MIN} produits mesurés cette année-là.</p>}
       </div>) : <p>Nos relevés ne couvrent pas encore assez de produits pour les Black Friday précédents.</p>}
     </section>
     <section><h2>Comment repérer une vraie promo</h2><ul>
-      <li>Le prix barré doit être le plus bas pratiqué par le magasin pendant les 30 jours qui précèdent la réduction. Un « prix conseillé » ne compte pas.</li>
-      <li>Regardez la courbe du produit : une vraie promo passe sous les prix déjà pratiqués les mois précédents.</li>
-      <li>Comparez le même modèle dans plusieurs magasins : le prix du jour varie souvent de l’un à l’autre.</li>
+      <li>{fine("Le prix barré doit être le plus bas pratiqué par le magasin pendant les 30 jours qui précèdent la réduction. Un « prix conseillé » ne compte pas.")}</li>
+      <li>{fine("Regardez la courbe du produit : une vraie promo passe sous les prix déjà pratiqués les mois précédents.")}</li>
+      <li>{fine("Comparez le même modèle dans plusieurs magasins : le prix du jour varie souvent de l’un à l’autre.")}</li>
       <li>Faites votre liste dès octobre et notez le prix de chaque produit. Le jour venu, achetez seulement ce qui passe sous ce prix.</li></ul>
       <div className="chips"><a href={guide("preparer-black-friday")}>Préparer le Black Friday</a><a href={guide("prix-conseille-barre")}>Prix conseillé et prix barré</a></div></section>
     <section><h2>Black Friday par magasin</h2><div className="chips">{liste.map((x) => <a key={x.m.slug} href={x.path}>{x.m.name}</a>)}</div></section>
-    <section className="pp-faq qa-faq"><h2>Questions fréquentes</h2>{faq.map((x, i) => <details key={x.q} className="acc" open={i === 0}><summary>{x.q.replace(/ \?/g, " ?")}</summary><p>{x.a}</p></details>)}</section>
+    <section className="pp-faq qa-faq"><h2>Questions fréquentes</h2>{faq.map((x, i) => <details key={x.q} className="acc" open={i === 0}><summary>{fine(x.q)}</summary><p>{fine(x.a)}</p></details>)}</section>
     <h2>À voir aussi</h2><div className="chips"><a href="/cyber-monday/">Cyber Monday</a><a href="/baisses/">Les vraies promos du jour</a><a href="/calendrier/">Calendrier des achats</a><a href="/soldes/">Soldes</a></div></>); }

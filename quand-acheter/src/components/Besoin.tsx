@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { fine } from "@/lib/typo";
 import { BESOINS, choisir, compris, lireEnvie, type Item } from "@/lib/besoin";
 import "./besoin.css";
 // Champ « Décrivez votre besoin » d'un rayon : la phrase du visiteur devient trois choix, calculés dans le navigateur.
@@ -13,7 +14,7 @@ export default function Besoin({ cat, items }: { cat: string; items: Item[] }) {
   return (
     <section className="bs" aria-labelledby="bs-t">
       <h2 id="bs-t">{b.titre}</h2>
-      <p className="bs-l">Écrivez ce qu’il vous faut avec vos mots : on choisit trois modèles en stock, au prix d’aujourd’hui.</p>
+      <p className="bs-l">{fine("Écrivez ce qu’il vous faut avec vos mots : on choisit trois modèles en stock, au prix d’aujourd’hui.")}</p>
       <form className="bs-f" role="search" onSubmit={(ev) => { ev.preventDefault(); setQ(t); }}>
         <input id="bs-q" type="search" aria-label={b.titre} value={t} onChange={(ev) => setT(ev.target.value)} placeholder={b.ph} autoComplete="off" enterKeyHint="search" maxLength={200} />
         <button type="submit" className="btn">Trouver</button>

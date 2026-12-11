@@ -48,7 +48,7 @@ export default {
   // bol : « Consoles PS5 » (bol.com/be/fr/l/consoles-ps5/74743/), « Consoles Nintendo Switch 2 » (bol.com/be/fr/l/consoles-nintendo-switch-2/74793/),
   // « Consoles Nintendo Switch » (bol.com/be/fr/l/consoles-nintendo-switch/74818/), et les consoles Xbox Series X et S (74907, 74908).
   // Consoles seules ou en pack, pas les jeux ni les manettes. Cinq catégories : la limite de trois n'est qu'une habitude, l'API ne l'impose pas.
-  consoles: { cats: ["74743", "74793", "74818", "74907", "74908"], max: 60,
+  consoles: { cats: ["74743", "74793", "74818", "74907", "74908"], max: 120,
     exclut: /^(manette|housse|étui|coque|protection|station|support|câble|skin|sacoche|chargeur|carte|jeu)|\b(housse|protège-écran|verre trempé|skin|sticker|carte cadeau|station de charge|compatible avec)\b/i },
 
   // bol : « Casques de jeu » (bol.com/be/fr/l/casques-de-jeu/18210/)

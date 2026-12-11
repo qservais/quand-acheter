@@ -23,7 +23,7 @@ export default {
   // bol : « Robots aspirateurs » (bol.com/be/fr/l/robots-aspirateurs/18253/).
   "aspirateurs-robots": { cats: ["18253"], max: 100, exclut: ex("^(kit|set|lot|pack) (de|d')|^(filtres?|brosses?|sacs?|serpillières?|lingettes|mops?|tampons?)\\b") },
   // bol : « Aspirateurs-balais » (bol.com/be/fr/l/aspirateurs-balais/18254/). Les balais laveurs vont aux nettoyeurs de sol.
-  "aspirateurs-balais": { cats: ["18254"], max: 100, exclut: ex("nettoyeur de sol|aspirateur de sol|serpill|humide et sec|sec et humide|wet ?& ?dry|lave et|^(batterie|support|station|filtre|brosse)\\b") },
+  "aspirateurs-balais": { cats: ["18254"], max: 200, exclut: ex("nettoyeur de sol|aspirateur de sol|serpill|humide et sec|sec et humide|wet ?& ?dry|lave et|^(batterie|support|station|filtre|brosse)\\b") },
   // bol : « Aspirateurs traditionnels » (bol.com/be/fr/l/aspirateurs-traditionnels/28472/), avec et sans sac. Les eau et poussière vont à leur rayon.
   "aspirateurs-traineaux": { cats: ["28472"], max: 50, exclut: ex("eau et poussière|sec ?[&/-]? ?humide|humide ?[&/-]? ?sec|\\bwd ?\\d|chantier|^(sacs?|filtres?|brosses?|tuyau|buse)\\b") },
   // bol : « Nettoyeur de sol » (bol.com/be/fr/l/nettoyeur-de-sol/36088/), balais laveurs aspirants et serpillières électriques.

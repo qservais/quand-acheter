@@ -15,7 +15,7 @@ export default {
   // bol : « Ordinateurs portables » (bol.com/be/fr/l/ordinateurs-portables/4770/)
   "ordinateurs-portables": { cats: ["4770"], max: 150 },
   // bol : « Moniteurs » (bol.com/be/fr/l/moniteurs/10460/)
-  ecrans: { cats: ["10460"], max: 100 },
+  ecrans: { cats: ["10460"], max: 250 },
   // bol : « Ordinateurs de bureau » (bol.com/be/fr/l/ordinateurs-de-bureau/16347/)
   "pc-bureau": { cats: ["16347"], max: 80 },
   // bol : « Imprimantes » (bol.com/be/fr/l/imprimantes/16351/)

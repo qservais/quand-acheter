@@ -43,7 +43,7 @@ function Carte({ c, k }: { c: Pick; k: number }) {
       <small className="as-t">{c.titre}</small>
       <span className="as-nm">{c.n}</span>
       <span className="as-px"><b>{eur(c.p)}</b>{ecart > 0 && <em>−{ecart} %</em>}</span>
-      {c.pourquoi && <span className="as-why">{c.pourquoi.replace(/\.?$/, ".")}</span>}
+      {c.pourquoi && <span className="as-why">{c.pourquoi.replace(/[\s.]*$/, ".")}</span>}
     </a>
     <a className="as-go" href={c.u} target="_blank" rel="sponsored nofollow noopener" data-m={c.m} data-z="assistant">Voir chez {c.m} ↗</a>
   </li>);
@@ -52,17 +52,21 @@ function Carte({ c, k }: { c: Pick; k: number }) {
 // Réponse de Claude : question de précision, réponse générale avec son guide, puis trois modèles.
 function ReponseIA({ x, dernier, repondre }: { x: ResIA; dernier: boolean; repondre: (r: string) => void }) {
   if (x.etat === "precision" && x.precision) return (<div className="as-b">
-    <p className="bs-vu">Compris : <em>{x.compris}</em></p>
-    <p><b>{x.precision.question}</b></p>
+    <p className="as-q">{x.compris}</p>
+    <p className="as-ques">{x.precision.question}</p>
     {dernier && <div className="bs-ex as-pr">{x.precision.reponses.map((r) => <button key={r} type="button" onClick={() => repondre(r)}>{r}</button>)}</div>}
   </div>);
   const r = x.rayon;
   return (<div className="as-b">
     {x.reponse && <p>{x.reponse}</p>}
     {x.guide && <p><a className="as-gd" href={`/guides/${x.guide.s}/`}>Lire le guide : {x.guide.t} →</a></p>}
-    {r && <p className={r.mois?.bon ? "as-ok" : "as-att"}><b>{r.mois ? r.mois.texte : "Pas de saison marquée pour ce rayon"}.</b> <a href={`/meilleur-moment-pour-acheter/${r.s}/`}>Tout le rayon {r.n} ({r.total} modèles)</a></p>}
-    {!x.reponse && x.compris && <p className="bs-vu">Compris : <em>{x.compris}</em>{(x.assoupli?.length ?? 0) > 0 && <span> Rien ne coche tout : on a laissé de côté {x.assoupli!.map((a) => LAISSE[a] ?? a).join(", ")}.</span>}</p>}
+    {!x.reponse && x.compris && <p className="as-q">{x.compris}</p>}
+    {r && <p className={`as-v ${r.mois?.bon ? "ok" : "att"}`}><span>{r.mois ? r.mois.texte : "Pas de saison marquée pour ce rayon"}</span></p>}
+    {r?.why && <p className="as-q">{r.why}</p>}
+    {r?.mois && !r.mois.bon && x.choix.length > 0 && <p className="as-q">Besoin maintenant ? Voici nos meilleurs choix aujourd’hui.</p>}
+    {!x.reponse && (x.assoupli?.length ?? 0) > 0 && <p className="as-q">Rien ne coche tout : on a laissé de côté {x.assoupli!.map((a) => LAISSE[a] ?? a).join(", ")}.</p>}
     {x.choix.length > 0 ? <ol className="as-r">{x.choix.map((c, j) => <Carte key={c.s} c={c} k={j} />)}</ol> : r && <p>Aucun modèle ne correspond chez nos partenaires pour l’instant.</p>}
+    {r && <p><a className="as-gd" href={`/meilleur-moment-pour-acheter/${r.s}/`}>Voir les {r.total} modèles du rayon {r.n} →</a></p>}
   </div>);
 }
 
@@ -70,10 +74,12 @@ function ReponseIA({ x, dernier, repondre }: { x: ResIA; dernier: boolean; repon
 function Reponse({ rep, choisir }: { rep: Rep; choisir: (s: string) => void }) {
   const { r, q } = rep, e = lireEnvieT(q, r.faces, r.marques), x = choisirT(r.items, e, r.faces), vu = comprisT(e, r.faces, x.lus);
   return (<div className="as-b">
-    <p>Vous cherchez dans le rayon <a href={`/meilleur-moment-pour-acheter/${r.s}/`}><b>{r.n}</b></a>.{rep.autres.length > 0 && <> Ou plutôt : {rep.autres.map((a) => <button key={a.s} type="button" className="as-l" onClick={() => choisir(a.s)}>{a.n}</button>)} ?</>}</p>
-    <p className={r.mois?.bon ? "as-ok" : "as-att"}><b>{r.mois ? r.mois.texte : "Pas de saison marquée pour ce rayon"}.</b> {r.why}</p>
-    {vu.length > 0 && <p className="bs-vu">Compris : {vu.map((v) => <em key={v}>{v}</em>)}{x.assoupli.length > 0 && <span> Rien ne coche tout : on a laissé de côté {x.assoupli.join(", ")}.</span>}</p>}
+    {vu.length > 0 && <p className="as-q">{vu.join(" · ")}</p>}
+    <p className={`as-v ${r.mois?.bon ? "ok" : "att"}`}><span>{r.mois ? r.mois.texte : "Pas de saison marquée pour ce rayon"}</span></p>
+    <p className="as-q">{r.why}</p>
+    {x.assoupli.length > 0 && <p className="as-q">Rien ne coche tout : on a laissé de côté {x.assoupli.join(", ")}.</p>}
     {x.choix.length ? <ol className="as-r">{x.choix.map((c, j) => { const it = c.it as ItemA; return <Carte key={it.s} k={j} c={{ s: it.s, n: it.n, i: it.i, p: it.p, m: it.m, u: it.u, bas: it.bas, d: it.d, titre: c.titre, pourquoi: c.pourquoi }} />; })}</ol> : <p>Aucun modèle en stock chez nos partenaires pour l’instant.</p>}
+    <p><a className="as-gd" href={`/meilleur-moment-pour-acheter/${r.s}/`}>Voir tout le rayon {r.n} →</a>{rep.autres.length > 0 && <> · Autre rayon : {rep.autres.map((a) => <button key={a.s} type="button" className="as-l" onClick={() => choisir(a.s)}>{a.n}</button>)}</>}</p>
   </div>);
 }
 
@@ -132,11 +138,13 @@ export default function Assistant() {
       {occupe && <p className="as-b as-dots" role="status" aria-label="Je regarde nos relevés de prix"><i /><i /><i /><span>Je regarde nos relevés de prix…</span></p>}
       <div ref={fin} />
     </div>
+    <div className="as-pied">
     <div className="bs-ex">{cur && <button type="button" className="as-new" onClick={() => { setMsgs([]); setCur(null); setFiche(null); setBase(""); }}>↺ Nouvelle recherche</button>}{(cur ? SUITES : EXEMPLES).map((x) => <button key={x} type="button" onClick={() => envoyer(x)}>{x}</button>)}</div>
     <form className="bs-f" onSubmit={(ev) => { ev.preventDefault(); envoyer(t); }}>
       <input type="text" aria-label="Votre question" value={t} onChange={(ev) => setT(ev.target.value)} placeholder={cur ? "Précisez : budget, marque, taille…" : "Ex. : télé 55 pouces, moins de 800 €"} autoComplete="off" enterKeyHint="send" maxLength={200} />
       <button type="submit" className="btn" disabled={occupe}>Envoyer</button>
     </form>
+    </div>
     <p className="as-n">Les prix viennent de nos relevés ; le choix des modèles est expliqué par une intelligence artificielle. Les liens « Voir chez » sont des liens partenaires : nous pouvons toucher une commission, sans surcoût pour vous.</p>
   </section>);
 }

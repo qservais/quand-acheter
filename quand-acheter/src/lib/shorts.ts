@@ -48,7 +48,10 @@ export function shorts(site: string): Shorts {
     return [{ slug: p.slug, nom: brief(p.name, 60), sujet: f.slug, one: f.one, image: photos(p)[0], prix: p.v.current, chez: merchant(p.merchant).name, plusBas: b.lo, plusBasLe: b.le, histo: reduire(b.h.map((y): [string, number] => [y.d, y.p])) }];
   }).slice(0, 3));
   const b = bilans().find((x) => x.ok);
-  const ecarts = gapList(40).filter((g) => !/amazon/i.test(g.from.name + g.to.name) && photos(g.p)[0]).slice(0, 10)
+  // Un écart montré en vidéo doit être vrai aujourd'hui : les deux prix relevés depuis moins de 36 heures,
+  // et un écart plausible pour le même produit neuf (au plus +60 %, sinon variante ou vendeur tiers).
+  const frais = (d?: string) => !!d && Date.now() - Date.parse(d) < 36 * 3600e3;
+  const ecarts = gapList(80).filter((g) => !/amazon/i.test(g.from.name + g.to.name) && photos(g.p)[0] && frais(g.from.date) && frais(g.to.date) && g.to.price <= g.from.price * 1.6).slice(0, 10)
     .map((g): Ecart => ({ slug: g.p.slug, nom: brief(g.p.name, 50), image: photos(g.p)[0], cher: { m: g.to.name, p: g.to.price }, bas: { m: g.from.name, p: g.from.price }, gap: g.gap }));
   return { ecarts, sujets, produits, blackFriday: b ? { an: b.an, n: b.n, moins: b.moins, pareil: b.pareil, plus: b.plus, apres: b.apres } : null };
 }

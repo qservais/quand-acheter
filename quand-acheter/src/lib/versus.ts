@@ -5,7 +5,7 @@ import type { Family } from "./families";
 import { slugify } from "./collections";
 export type Duel = { slug: string; a: Model; b: Model; kind: "generation" | "gamme" | "marques" };
 // Duels entre gammes de marques différentes (slugs de config/families.mjs). Une gamme non publiée fait sauter le duel.
-export const ENTRE_GAMMES: [string, string][] = [["kenwood-chef", "kitchenaid-artisan"], ["kenwood-chef", "bosch-mum"], ["kitchenaid-artisan", "smeg-robot"], ["kenwood-cooking-chef", "kitchenaid-artisan"], ["kenwood-kmix", "smeg-robot"]];
+export const ENTRE_GAMMES: [string, string][] = [["kenwood-chef", "kitchenaid-artisan"], ["kenwood-chef", "bosch-mum"], ["kitchenaid-artisan", "smeg-robot"], ["kenwood-cooking-chef", "kitchenaid-artisan"], ["kenwood-kmix", "smeg-robot"], ["iphone", "samsung-galaxy"], ["iphone", "google-pixel"], ["samsung-galaxy", "google-pixel"], ["ps5", "xbox-series"], ["ps5", "switch-2"], ["switch-2", "xbox-series"], ["casque-sony", "bose"], ["airpods", "bose"], ["ipad", "galaxy-tab"], ["apple-watch", "galaxy-watch"], ["apple-watch", "garmin"], ["galaxy-watch", "garmin"], ["tv-lg", "tv-samsung"], ["tv-samsung", "tv-sony"], ["tv-lg", "tv-sony"], ["tv-samsung", "tv-tcl"], ["roborock", "roomba"], ["roborock", "dreame"], ["dreame", "roomba"], ["sonos", "bose"], ["sonos", "jbl"], ["nespresso", "delonghi"], ["delonghi", "jura"], ["canon", "nikon"], ["macbook", "chromebook"], ["ecran-samsung-odyssey", "ecran-lg-ultragear"]];
 let cache: Duel[] | null = null;
 const GEN = /(?<![\d"])(?<=[a-z\s-])(\d{1,2})(?=[a-z]?\b)(?!\s?(?:"|pouces|mm|go|to|,\d))/g;
 // a : le plus récent ou le plus haut de gamme. L’adresse reste stable même en rupture.

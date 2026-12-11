@@ -14,6 +14,7 @@ import { DATA, DIR, json, ouvrir, today } from "./garder.mjs";
 import { CATEGORIES, categorize } from "../config/categories.mjs";
 import { SEULS_NL } from "../config/langues.mjs";
 import { MERCHANTS } from "../config/merchants.mjs";
+import { CATEGORIES_FLUX, LOT_FLUX } from "../config/categories-flux.mjs";
 const DOSSIER = process.argv[2];
 if (!DOSSIER) { console.error("usage : node scripts/bol-flux-appliquer.mjs <copie de la branche donnees-bol>"); process.exit(1); }
 // Un point par jour : le dernier prix lu remplace celui du même jour.
@@ -67,13 +68,18 @@ if (ageA < 26 && awin.v >= 2) {
   await fs.writeFile(OF, JSON.stringify(db));
   console.log(`[flux awin] relevé de ${awin.genere} : ${fiches} fiches, ${offres} prix sur d'autres fiches`);
 } else console.log(awin ? `[flux awin] relevé ${ageA < 26 ? "lu avant le tri des flux d'occasion" : "trop ancien"} (${awin.genere}), ignoré` : "[flux awin] pas encore de relevé du serveur");
+// Nom sans type de produit (« AEG OSK5O10ES ») : la catégorie du marchand range la fiche (config/categories-flux.mjs),
+// au prix minimum du rayon, sauf accessoire évident.
+const MIN = Object.fromEntries(CATEGORIES.map((c) => [c.slug, c.minPrice ?? 0]));
+const ACCESSOIRE = /(accessoire|extension|recharge|coque|housse|etui|étui|support|socle|cable|câble|chargeur|adaptateur|protection|film|verre-trempe|protege|protège|bracelet|dragonne|skin|sleeve|reconditionn)/i;
+const parFlux = (mid, catFlux, nom, p) => { const k = CATEGORIES_FLUX[mid]?.[catFlux]; return k && !ACCESSOIRE.test(nom) && p >= (MIN[k] ?? 0) ? k : null; };
 // Catalogue des flux belges. Une fiche créée ici n'entre pas dans tracked.json : seul le flux la relève (toutes les deux heures).
 // Elle reçoit tout de suite son nom néerlandais (flux en néerlandais) : son adresse sur wanneerkopen.com ne changera plus.
 // Les fiches existantes gardent le leur, pour ne pas déplacer des pages déjà publiées.
 const cat = await json(path.join(DOSSIER, "catalogue.json"), null), ageC = cat ? (Date.now() - Date.parse(cat.genere)) / 36e5 : Infinity;
 if (ageC < 26) {
   const { P: TOUT, garder, fermer, n } = await ouvrir([]), LOT = / \+ |\bset\b|omnidesk|\bomen \d+l\b|desktop|mini ?pc|\bpc de bureau|objectif|\d+ ?mm f\//i;
-  const NB = Number(process.env.FLUX_NOUVELLES ?? 150), MAX = Object.fromEntries(CATEGORIES.map((c) => [c.slug, 2 * (c.max ?? 40)]));
+  const NB = Number(process.env.FLUX_NOUVELLES ?? 400), MAX = Object.fromEntries(CATEGORIES.map((c) => [c.slug, 2 * (c.max ?? 40)]));
   const pris = new Set([...TOUT.values()].map((r) => code(r.gtin)).filter(Boolean)), parRayon = {}, rejet = new Set(await json(path.join(DATA, "rejected.json"), []));
   for (const r of TOUT.values()) parRayon[`${r.merchant}/${r.category}`] = (parRayon[`${r.merchant}/${r.category}`] ?? 0) + 1;
   const NLF = path.join(DATA, "nl.json"), nl = await json(NLF, { rayons: {}, p: {} }), crees = {};
@@ -83,7 +89,7 @@ if (ageC < 26) {
   for (const [mid, lignes] of Object.entries(cat.c)) {
     const m = MERCHANTS.find((x) => x.id === PAR_MID[mid]); if (!m || m.requestOnly || m.sansCreation && !m.creerDans || !m.productUrl) continue;
     const attente = {};
-    for (const [ean, nom, marque, p, url, image, , stock] of lignes) {
+    for (const [ean, nom, marque, p, url, image, catFlux, stock] of lignes) {
       if (!m.productUrl.test(url) || !(p > 0)) continue;
       const id = idOf(m, url), rec = TOUT.get(id);
       if (rec) {
@@ -96,7 +102,8 @@ if (ageC < 26) {
       // Nouvelle fiche : produit en stock, pas un accessoire, pas un lot (« + Pack d'accessoires », « + jeu ») ni un PC de bureau,
       // pas déjà vendu sur une autre fiche (son prix y est déjà comparé).
       if (!stock || !nom || !image || rejet.has(url) || (ean && pris.has(code(ean))) || LOT.test(nom)) continue;
-      const k = categorize(`${slugify(nom)} ${url}`, p); if (!k || m.creerDans && !m.creerDans.test(k)) continue;
+      if (LOT_FLUX.test(nom)) continue;
+      const k = categorize(`${slugify(nom)} ${url}`, p) ?? parFlux(m.id, catFlux, nom, p); if (!k || m.creerDans && !m.creerDans.test(k)) continue;
       (attente[k] ||= []).push({ id, name: nom, brand: marque || null, image: image.replace(/\/max\/\d+x\d+\//, "/500x500/"), gtin: ean || null, url, price: p, inStock: true, nl: ean ? cat.nl?.[ean] : null });
     }
     // Un produit par rayon à tour de rôle : les créations du jour ne vont pas toutes au même rayon.

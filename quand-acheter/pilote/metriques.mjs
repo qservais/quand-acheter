@@ -52,6 +52,7 @@ async function visites() {
 }
 
 // Sections suivies à part (cartes à collectionner, coffrets cadeaux) : visites du jour par page, tous pays et Belgique, regroupées d'après l'adresse.
+const versions = {};
 async function sections() {
   const q = `query($acc: String!, $d: Date!) { viewer { accounts(filter: { accountTag: $acc }) {
     pages: rumPageloadEventsAdaptiveGroups(limit: 5000, filter: { date: $d }) { sum { visits } dimensions { requestHost requestPath countryName } }
@@ -60,6 +61,10 @@ async function sections() {
   if (j.errors?.length) throw new Error(JSON.stringify(j.errors).slice(0, 300));
   const s = Object.fromEntries(SECTIONS.map((x) => [x.id, { visites: 0, belgique: 0, pages: {} }]));
   for (const g of j.data.viewer.accounts[0]?.pages ?? []) {
+    // Version du site : Belgique en français, France (/fr/), néerlandais (wanneerkopen.com).
+    const ver = /wanneerkopen/.test(g.dimensions.requestHost) ? "nl" : /^\/fr(\/|$)/.test(g.dimensions.requestPath) ? "fr" : "be";
+    const vv = (versions[ver] ??= { visites: 0, belgique: 0, france: 0, paysBas: 0 }); vv.visites += g.sum.visits;
+    if (g.dimensions.countryName === "BE") vv.belgique += g.sum.visits; if (g.dimensions.countryName === "FR") vv.france += g.sum.visits; if (g.dimensions.countryName === "NL") vv.paysBas += g.sum.visits;
     const id = sectionDe(g.dimensions.requestPath); if (!id) continue;
     const x = s[id], n = g.sum.visits, k = g.dimensions.requestHost.replace(/^www\./, "") + g.dimensions.requestPath;
     x.visites += n; if (g.dimensions.countryName === "BE") x.belgique += n; x.pages[k] = (x.pages[k] ?? 0) + n;
@@ -159,6 +164,7 @@ else {
   sortie.visites = await essai("visites", visites);
   sortie.clics = await essai("clics", clics);
   sortie.sections = await essai("sections", sections);
+  if (sortie.sections) sortie.versions = versions;
   sortie.bol = await essai("bol", async () => { try { return await ventesBol(); } catch (e) { if (/no such table/i.test(e.message)) return null; throw e; } });
   if (sortie.visites?.belgique && sortie.clics) sortie.clics.tauxClicBE = Math.round((sortie.clics.total / sortie.visites.belgique) * 1000) / 10;
 }

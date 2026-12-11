@@ -5,7 +5,7 @@
 // Le serveur OVH en lit aussi 150 par heure (serveur/photos.sh, PHOTOS_VDB=0 : Vanden Borre refuse ce serveur).
 import fs from "node:fs/promises";
 import path from "node:path";
-import { DATA, json } from "./garder.mjs";
+import { DATA, json, sleep } from "./garder.mjs";
 const FICHIER = path.join(DATA, "photos.json"), BASE = process.env.BOL_URL || "https://quandacheter.com/api/bol";
 const BUDGET = Number(process.env.BOL_PHOTOS ?? 300), FIN = Date.now() + 10 * 60e3;
 const db = await json(FICHIER, {}), produits = [];
@@ -22,15 +22,17 @@ for (let i = 0; i < vdb.length && Date.now() < FIN; i += 12) {
 }
 console.log(`[photos] Vanden Borre : ${vus} vérifiées, ${Object.entries(db).filter(([k, v]) => k.startsWith("vandenborre-") && v === 0).length} sans grande image au total`);
 
-// bol : par paquets de 10 codes-barres.
+// bol : par paquets de 10 codes-barres, une pause de 1,5 s entre deux paquets (appels comptés par bol).
 const bol = produits.filter((p) => p.merchant === "bol" && /^\d{13}$/.test(p.gtin ?? "") && !(p.id in db)).slice(0, BUDGET);
 let lus = 0;
 for (let i = 0; i < bol.length && Date.now() < FIN; i += 10) {
   const l = bol.slice(i, i + 10);
   let r; try { r = await fetch(`${BASE}?media=${l.map((p) => p.gtin).join(",")}`, { signal: AbortSignal.timeout(60000) }); } catch (e) { console.log(`[photos] bol : ${e}`); break; }
-  if (r.status !== 200) { console.log(`[photos] bol : ${r.status}, arrêt`); break; }
+  // 503 : sa raison (limite d'appels, bol429, auth, indisponible), puis arrêt.
+  if (r.status !== 200) { console.log(`[photos] bol : ${r.status}${r.status === 503 ? ` (${(await r.json().catch(() => null))?.erreur ?? "?"})` : ""}, arrêt`); break; }
   const b = await r.json();
   for (const p of l) if (Array.isArray(b[p.gtin])) { db[p.id] = b[p.gtin].filter((u) => /^https:\/\/media\.s-bol\.com\//.test(u)); lus++; }
+  await sleep(1500);
 }
 console.log(`[photos] bol : ${lus} fiches lues, ${produits.filter((p) => p.merchant === "bol" && !(p.id in db)).length} restantes`);
 await ecrire();

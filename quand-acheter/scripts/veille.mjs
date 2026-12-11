@@ -22,9 +22,13 @@ const pb = [], notes = [];
 const bol = await lire("bol-flux.json"), awin = await lire("awin-flux.json"), etat = await lire("etat.json");
 const n = (x) => Object.keys(x?.p ?? {}).length;
 if (!bol) pb.push("Serveur : pas de relevé du flux bol dans la branche donnees-bol.");
-else if (heures(bol.genere) > 14) pb.push(`Serveur : le flux bol n'a pas été relu depuis ${Math.round(heures(bol.genere))} h (relevé du ${bol.genere}).`);
+else if (heures(bol.genere) > 5) pb.push(`Serveur : le flux bol n'a pas été relu depuis ${Math.round(heures(bol.genere))} h (relevé du ${bol.genere}, un passage toutes les deux heures).`);
 else if (n(bol) < 2500) pb.push(`Serveur : le flux bol n'a trouvé que ${n(bol)} produits suivis (environ 5 900 d'habitude).`);
 else notes.push(`flux bol : ${n(bol)} produits, il y a ${Math.round(heures(bol.genere))} h`);
+// Groupe du flux bol en échec (null), chute de plus de 20 % depuis le passage précédent (avant, écrit par bol-flux.mjs ; absent : pas de contrôle).
+const echecs = Object.entries(bol?.groupes ?? {}).filter(([, v]) => v === null).map(([g]) => g);
+if (echecs.length) pb.push(`Serveur : flux bol, ${echecs.length > 1 ? "groupes" : "groupe"} en échec au dernier passage : ${echecs.join(", ")} (journal : /home/bolflux/bol-flux.log).`);
+if (bol?.avant > 0 && n(bol) < 0.8 * bol.avant) pb.push(`Serveur : le flux bol n'a trouvé que ${n(bol)} produits suivis, contre ${bol.avant} au passage précédent.`);
 if (!awin) pb.push("Serveur : pas de relevé des flux Awin dans la branche donnees-bol.");
 else if (heures(awin.genere) > 14) pb.push(`Serveur : les flux Awin n'ont pas été relus depuis ${Math.round(heures(awin.genere))} h.`);
 else if (!(awin.v >= 2)) pb.push("Serveur : le lecteur Awin est une ancienne version (flux d'occasion non écartés) : ses prix sont ignorés.");

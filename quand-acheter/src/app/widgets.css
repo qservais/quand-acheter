@@ -263,9 +263,15 @@ html .site-head .bande a.bd-s{flex:none;min-height:30px;margin-inline:0 2px;padd
 /* Téléphone : le menu s'ouvre en cercle depuis le bouton Menu de la barre du bas, et se ferme au même endroit. */
 .menu-x2{display:none}
 @media (max-width:760px){
-  .menu{--mx:calc(max(12px, (100vw - 480px) / 2) + 6px + (min(100vw - 24px, 480px) - 20px) / 10);--my:calc(16px + env(safe-area-inset-bottom) + 25px);padding-bottom:calc(96px + env(safe-area-inset-bottom))}
-  .menu .menu-x{display:none}
-  .menu-x2{position:fixed;z-index:2;right:calc(max(12px, (100vw - 480px) / 2) + 6px);bottom:calc(16px + env(safe-area-inset-bottom));display:grid;place-items:center;width:calc((min(100vw - 24px, 480px) - 20px) / 5);height:50px;border:0;border-radius:var(--pill);background:var(--ink);color:var(--paper);box-shadow:0 0 0 6px #1c1c1ed9,0 12px 32px #0000004d;cursor:pointer}
+  /* Le menu s'arrête au-dessus de la barre d'onglets : elle reste visible, la croix prend la place de l'onglet Menu (plus de vide en bas). */
+  .menu{--mx:calc(max(12px, (100vw - 480px) / 2) + 6px + (min(100vw - 24px, 480px) - 20px) / 10);--my:-31px;bottom:calc(72px + env(safe-area-inset-bottom));padding-bottom:20px}
+  .menu .menu-x,.menu-x2{display:none}
+  /* Barre d'onglets gardée sous le menu : son bouton Menu devient la croix, et le reste de la page est masqué autour d'elle. */
+  html:has(.menu:popover-open) .tabbar{box-shadow:0 0 0 100vmax var(--paper)}
+  .tabbar .tb-x,html:has(.menu:popover-open) .tabbar .tb-m{display:none}
+  html:has(.menu:popover-open) .tabbar .tb-x{display:inline}
+  html:has(.menu:popover-open) .tabbar button{background:#ffffff2e;color:#fff}
+  .menu-x2{position:fixed;z-index:2;right:calc(max(12px, (100vw - 480px) / 2) + 6px);bottom:calc(16px + env(safe-area-inset-bottom));display:none;place-items:center;width:calc((min(100vw - 24px, 480px) - 20px) / 5);height:50px;border:0;border-radius:var(--pill);background:var(--ink);color:var(--paper);box-shadow:0 0 0 6px #1c1c1ed9,0 12px 32px #0000004d;cursor:pointer}
   .menu-x2 svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
   .menu-x2:active svg{scale:.82}
 }

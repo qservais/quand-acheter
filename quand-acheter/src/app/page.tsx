@@ -20,7 +20,7 @@ import { cyberMonday, nextSales } from "@/lib/events";
 import { duels } from "@/lib/versus";
 import { deals } from "@/lib/deals";
 import { families } from "@/lib/families";
-import { FEATURED, GUIDES } from "@/lib/guides";
+import { featuredAccueil, GUIDES } from "@/lib/guides";
 import { date, quote, set } from "@/lib/market";
 
 export const metadata = share({ path: "/", absolute: true, title: "J’achète ou j’attends ? Prix high-tech en Belgique | QuandAcheter", description: "Historique des prix et verdict « acheter maintenant ou attendre » pour les produits high-tech en Belgique." });
@@ -84,7 +84,7 @@ export default function Home() {
         <img src={ecart.p.image!} srcSet={set(ecart.p.image!)} sizes="(max-width:760px) 120px, 200px" alt="" width={300} height={300} loading="lazy" fetchPriority="low" decoding="async" /><span className="vt-n">{split(ecart.p.name).base}</span><span className="vt-x"><b>{eur(ecart.from.price)}</b><s>{eur(ecart.to.price)} chez {ecart.to.name}</s></span></a>}
     </section>
     {fortes.length === 5 && <section className="vt-d" aria-labelledby="baisses-j"><div className="vt-h"><h2 id="baisses-j">Baisses du jour</h2><a href="/baisses/">Tout voir →</a></div>{fortes.slice(1).map((p) => { const q = quote(p as (typeof ps)[number]); return <a key={p.id} href={`/produit/${(p as (typeof ps)[number]).slug}/`}><span className="vt-p">{Math.round(q.changePct)} %</span><img src={p.image!} alt="" width={200} height={200} loading="lazy" decoding="async" /><span className="vt-n">{split(q.name).base}</span><b>{eur(q.price)}</b></a>; })}</section>}
-    {covers.length >= 6 && <section className="vt-r" aria-labelledby="parcourir"><h2 id="parcourir">Parcourez les rayons</h2><nav aria-label="Rayons les plus cherchés">{covers.map(({ c, f, min }) => <a key={c.slug} href={`/meilleur-moment-pour-acheter/${c.slug}/`}><img src={f!.image!} srcSet={set(f!.image!)} sizes="160px" alt="" width={300} height={300} loading="lazy" decoding="async" /><b>{c.name}</b><small>dès {eur(min)}</small></a>)}</nav></section>}
+    {covers.length >= 6 && <section className="vt-r" aria-labelledby="parcourir"><h2 id="parcourir">Parcourez les rayons</h2><nav aria-label="Rayons les plus cherchés">{covers.map(({ c, f, min }) => <a key={c.slug} href={`/meilleur-moment-pour-acheter/${c.slug}/`}><img src={f!.image!} srcSet={set(f!.image!)} sizes="160px" alt={split(f!.name).base} width={300} height={300} loading="lazy" decoding="async" /><b>{c.name}</b><small>dès {eur(min)}</small></a>)}</nav></section>}
     <section className="tabs full" aria-label="Produits par catégorie">
       {tabs.map((t, i) => <input key={t.id} className="sr" type="radio" name="rayon" id={`t-${t.id}`} defaultChecked={i === 0} />)}
       <div className="tab-head"><h2>Les prix du moment</h2><div tabIndex={0} role="group" aria-label="Choisir une catégorie">{tabs.map((t) => <label key={t.id} htmlFor={`t-${t.id}`}>{t.name}</label>)}</div><Arrows of=".panels .row" label="Faire défiler les produits" /></div>
@@ -112,6 +112,6 @@ export default function Home() {
         <div><h3><a href="/comparer/">Comparer deux modèles</a></h3><p>Les prix et les différences, côte à côte.</p><div className="chips">{duels().filter((d) => /iphone|galaxy s|pixel|watch|ipad|macbook|airpods/i.test(d.a.full)).slice(0, 14).map((d) => <a key={d.slug} href={`/comparer/${d.slug}/`}>{d.a.full} ou {d.b.full}</a>)}<a className="plus" href="/comparer/">Toutes les comparaisons</a></div></div>
         <div><h3><a href="/idees-cadeaux/">Idées cadeaux</a></h3><p>Par budget, au prix d’aujourd’hui.</p><div className="chips">{kind("cadeau").map((c) => <a key={c.slug} href={c.path}>{c.short}</a>)}</div></div>
       </div></section>
-    <section className="bien" aria-labelledby="bien"><h2 id="bien">Bien acheter</h2><div className="guides">{FEATURED.map((g) => <a key={g.slug} href={`/guides/${g.slug}/`}><h3>{g.title}</h3><p>{g.description}</p></a>)}</div><p className="all"><a className="btn" href="/guides/">Les {GUIDES.length} guides</a></p></section>
+    <section className="bien" aria-labelledby="bien"><h2 id="bien">Bien acheter</h2><div className="guides">{featuredAccueil(m).map((g) => <a key={g.slug} href={`/guides/${g.slug}/`}><h3>{g.title}</h3><p>{g.description}</p></a>)}</div><p className="all"><a className="btn" href="/guides/">Les {GUIDES.length} guides</a></p></section>
   </>);
 }

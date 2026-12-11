@@ -63,7 +63,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* Invitation d'installation (Chrome, Edge) : gardée pour « Mes produits » au lieu de s'afficher toute seule (lib/installer). */}
         <script dangerouslySetInnerHTML={{ __html: 'document.documentElement.dataset.scrolled=scrollY>60?"1":"0";addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.qaInstall=e})' }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@graph": [
-          { "@type": "Organization", "@id": `${SITE_URL}/#org`, name: SITE_NAME, url: `${SITE_URL}/`, logo: `${SITE_URL}/apple-icon`, description: "Prix high-tech relevés chaque jour en Belgique et historique des prix.", areaServed: "BE" },
+          { "@type": "Organization", "@id": `${SITE_URL}/#org`, name: SITE_NAME, url: `${SITE_URL}/`, logo: `${SITE_URL}/apple-icon`, description: "Prix high-tech relevés chaque jour en Belgique et historique des prix.", areaServed: "BE", publishingPrinciples: `${SITE_URL}/a-propos/`, contactPoint: { "@type": "ContactPoint", contactType: "customer support", url: `${SITE_URL}/contact/` } },
           { "@type": "WebSite", "@id": `${SITE_URL}/#site`, name: SITE_NAME, url: `${SITE_URL}/`, inLanguage: "fr-BE", potentialAction: { "@type": "SearchAction", target: `${SITE_URL}/produits/?q={search_term_string}`, "query-input": "required name=search_term_string" }, publisher: { "@id": `${SITE_URL}/#org` } }] }) }} />
         <Bandeau />
         <header className="site-head">

@@ -30,4 +30,10 @@ for (const g of GUIDES) { const y = Math.min(...(g.title.match(/\b20\d\d\b/g) ??
   if (g.annuel) throw new Error(`Guide annuel « ${g.slug} » : année ${y} dans le titre, l'année d'achat est ${anAchat()}.`);
   if (process.env.QA_GUIDES) console.warn(`Guide « ${g.slug} » : année ${y} dans le titre, à revoir.`); }
 export const TOPICS = [...new Set(GUIDES.map((g) => g.topic))];
-export const FEATURED = ["vraie-promo", "ps5-ou-attendre-ps6", "eviter-faux-sites", "garantie-legale", "taille-televiseur", "reconditionne-ou-neuf"].map((s) => GUIDES.find((g) => g.slug === s)!);
+// Un slug absent (autre site, guide retiré) est ignoré au lieu de casser la page.
+const trouver = (l: string[]) => l.map((s) => GUIDES.find((g) => g.slug === s)).filter((g): g is Guide => !!g);
+export const FEATURED = trouver(["vraie-promo", "ps5-ou-attendre-ps6", "eviter-faux-sites", "garantie-legale", "taille-televiseur", "reconditionne-ou-neuf"]);
+// Accueil : en plus, les guides « acheter ou attendre » des téléphones phares du moment, et un guide de saison selon le mois de publication.
+const PHARES = ["galaxy-s26-ou-attendre-s27", "iphone-17-ou-attendre-iphone-18"];
+const SAISON: Record<number, string[]> = { 11: ["quand-acheter-lego"], 12: ["quand-acheter-lego"] };
+export const featuredAccueil = (mois: number) => [...FEATURED, ...trouver([...PHARES, ...(SAISON[mois] ?? [])].filter((s) => !FEATURED.some((g) => g.slug === s)))];

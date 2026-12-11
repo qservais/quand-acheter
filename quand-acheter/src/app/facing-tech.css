@@ -19,7 +19,7 @@
 .tc-gab ol li{container-type:inline-size}.tc-sil i{--pied:7cqi}
 .tc-gab.tab .tc-sil i{border-radius:12% / 8%;border-width:3px}
 .tc-gab.pc .tc-sil i{border-radius:4px 4px 0 0;border-bottom-width:5px}
-.tc-gab a:hover .tc-sil i,.tc-gab a:focus-visible .tc-sil i{background:var(--fog)}
+.tc-gab a:focus-visible .tc-sil i{background:var(--fog)}@media (hover:hover){.tc-gab a:hover .tc-sil i{background:var(--fog)}}
 .tc-gab b{font-size:17px;font-weight:600;line-height:1.2}.tc-gab small{font-size:12px;color:var(--muted)}
 .tc-px{font-size:14px;font-weight:500;white-space:nowrap}.tc-px small{font-weight:300}
 .tc-gab .tc-px{margin-top:6px}
@@ -34,7 +34,7 @@
 .tc-frise i{position:relative;width:14px;height:14px;margin-bottom:8px;border:2px solid var(--ink);border-radius:50%;background:var(--paper)}
 .tc-frise .neuf i{background:var(--ink)}
 .tc-frise b{font-size:14px;font-weight:500;line-height:1.3}
-.tc-frise a:hover b,.tc-frise a:focus-visible b{text-decoration:underline;text-underline-offset:3px}
+.tc-frise a:focus-visible b{text-decoration:underline;text-underline-offset:3px}@media (hover:hover){.tc-frise a:hover b{text-decoration:underline;text-underline-offset:3px}}
 .tc-tag{align-self:flex-start;margin-top:4px;padding:1px 8px;border-radius:var(--pill);font-size:12px;color:var(--muted);box-shadow:inset 0 0 0 1px var(--line);background:var(--paper)}
 .tc-tag.moins{color:var(--paper);background:var(--good);box-shadow:none}.tc-tag.plus{color:var(--up)}
 .tc-v{margin:0;font-size:12px;color:var(--muted)}

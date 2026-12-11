@@ -19,7 +19,7 @@
 .arrows button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:var(--sand);color:var(--ink);cursor:pointer;transition:background .2s,color .2s,opacity .2s}.arrows svg{width:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .arrows button:hover{background:var(--ink);color:var(--paper)}.arrows button[aria-disabled=true]{opacity:.35;background:var(--sand);color:var(--ink);cursor:default}}
 /* Bande de catégories : le fond reste plein, seul le contenu s'estompe. */
-.jump-bar{position:sticky;top:var(--hh);z-index:5;display:flex;align-items:center;gap:12px;margin-inline:calc(var(--g)*-1);padding-right:var(--g);background:var(--paper)}.jump-bar:has(.jump[hidden]){display:none}
+.jump-bar{position:sticky;top:var(--hh);z-index:var(--z-collant);display:flex;align-items:center;gap:12px;margin-inline:calc(var(--g)*-1);padding-right:var(--g);background:var(--paper)}.jump-bar:has(.jump[hidden]){display:none}
 .jump-bar .jump{position:static;flex:1;min-width:0;margin:0;background:none;scroll-padding-inline:56px}
 @media (hover:none),(max-width:760px){.jump-bar{padding-right:0}}@media (max-height:480px) and (orientation:landscape){.jump-bar{top:0}}
 @media (min-width:761px) and (max-width:1700px){.tab-head h2{flex-basis:100%}.tab-head>div:not(.arrows){flex:1;min-width:0}.tab-head>.arrows{align-self:flex-end}}

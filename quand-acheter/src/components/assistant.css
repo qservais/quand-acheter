@@ -3,7 +3,7 @@
    réponses sans cadre à côté d'un petit ✦, cartes produits du site, composeur collé en bas. */
 
 /* ---------- Bouton d'ouverture ---------- */
-.as-o{position:fixed;right:14px;bottom:calc(92px + env(safe-area-inset-bottom));z-index:50;display:grid;place-items:center;width:52px;height:52px;padding:0;border:0;border-radius:50%;background:var(--ink);color:var(--paper);font:inherit;font-size:20px;cursor:pointer;box-shadow:0 8px 24px rgb(0 0 0/.18);transition:transform .2s var(--ease)}
+.as-o{position:fixed;right:14px;bottom:calc(92px + env(safe-area-inset-bottom));z-index:var(--z-flottant);display:grid;place-items:center;width:52px;height:52px;padding:0;border:0;border-radius:50%;background:var(--ink);color:var(--paper);font:inherit;font-size:20px;cursor:pointer;box-shadow:0 8px 24px rgb(0 0 0/.18);transition:transform .2s var(--ease)}
 .as-o:active{transform:scale(.94)}
 .as-lb{display:none}
 body:has(.buybar) .as-o{display:none}
@@ -13,6 +13,17 @@ body:has(.buybar) .as-o{display:none}
   .as-lb{display:inline}
 }
 @media (max-width:760px){.site-head nav.tools{display:contents}.tools>:not(.as-o,.as-d){display:none}}
+/* Téléphone : le bouton se range à droite de la barre d'onglets, dans la bande déjà réservée en bas de page (body padding-bottom),
+   au lieu de flotter au-dessus : il ne recouvre plus le bouton pause du carrousel, une carte ou « Ne plus suivre ». */
+@media (max-width:760px){
+  :root{--tb-l:max(12px,calc((100vw - 480px) / 2));--as:62px;--as-e:8px}
+  body:has(.as-o) .tabbar{left:var(--tb-l);right:calc(var(--tb-l) + var(--as) + var(--as-e));max-width:none;margin:0}
+  .as-o{right:var(--tb-l);bottom:calc(10px + (62px - var(--as)) / 2 + env(safe-area-inset-bottom));width:var(--as);height:var(--as);background:#1c1c1ed9;-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);box-shadow:inset 0 0 0 1px #ffffff1f,0 12px 32px -10px #0008;color:#fff;font-size:22px}
+  .as-o:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+  body:has(input[type=search]:focus) .as-o,body:has(.enc input:focus) .as-o,html:has(.menu:popover-open) .as-o{display:none}
+}
+/* Moins de 340 px : bouton plus petit, pour garder des onglets d'au moins 44 px de large. */
+@media (max-width:339px){:root{--as:48px;--as-e:6px}}
 @media print{.as-o{display:none}}
 
 /* ---------- Fenêtre plein écran ---------- */
@@ -22,7 +33,7 @@ body:has(.buybar) .as-o{display:none}
 .as-h{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding:8px clamp(16px,3vw,32px);border-bottom:1px solid var(--line);background:var(--paper)}
 .as-h b{font-size:16px;font-weight:700;letter-spacing:-.01em}
 .as-x{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:var(--sand);color:var(--ink);font-size:17px;cursor:pointer}
-.as-x:hover{background:var(--fog)}
+@media (hover:hover){.as-x:hover{background:var(--fog)}}
 .as-in{flex:1;overflow-y:auto;overscroll-behavior:contain}
 /* Ouverture en cercle depuis le bouton, contenu qui suit. */
 .as-d[open]{animation:as-rond .6s cubic-bezier(.65,0,.25,1) both}
@@ -34,6 +45,7 @@ body:has(.buybar) .as-o{display:none}
 /* .as reprend la classe .bs (besoin.css) pour le formulaire : on en retire le cadre sable. */
 .as.bs{display:flex;flex-direction:column;min-height:100%;max-width:760px;margin:0 auto;padding:20px clamp(16px,3vw,32px) 0;border-radius:0;background:none}
 .as-fil{display:flex;flex:1;flex-direction:column;gap:22px;padding-bottom:8px}
+.as-fil>*{scroll-margin-top:12px}
 .as-moi{align-self:flex-end;max-width:82%;margin:0;padding:11px 16px;border-radius:22px 22px 6px 22px;background:var(--ink);color:var(--paper);font-size:16px;line-height:1.4;font-weight:400}
 /* Réponse : sans bulle, un petit ✦ en tête. */
 .as-b{position:relative;margin:0;padding:0 0 0 38px;font-size:16px;line-height:1.5;font-weight:300}
@@ -66,17 +78,17 @@ body:has(.buybar) .as-o{display:none}
 .as-k{display:flex;flex:1;flex-direction:column;gap:6px;min-width:0;color:inherit;text-decoration:none}
 .as-img{position:relative;display:grid;place-items:center;aspect-ratio:1;border-radius:16px;background:var(--sand);overflow:hidden}
 .as-img img{width:80%;height:80%;object-fit:contain;mix-blend-mode:multiply;transition:scale .25s var(--ease)}
-.as-k:hover .as-img img{scale:1.04}
+@media (hover:hover){.as-k:hover .as-img img{scale:1.04}}
 .as-img .tag{top:8px;left:8px;font-size:11px}
 .as-t{align-self:flex-start;justify-self:start;padding:3px 10px;border-radius:var(--pill);background:#fdeae8;color:var(--up);font-size:12px;font-weight:600;line-height:1.4}
 .as-nm{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:15px;font-weight:500;line-height:1.3;white-space:normal;overflow-wrap:anywhere}
-.as-k:hover .as-nm{text-decoration:underline;text-underline-offset:3px}
+@media (hover:hover){.as-k:hover .as-nm{text-decoration:underline;text-underline-offset:3px}}
 .as-px{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px}
 .as-px b{font-size:20px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .as-px em{font-style:normal;font-weight:600;font-size:13px;color:var(--good)}
 .as-why{font-size:13px;line-height:1.4;color:var(--muted);overflow-wrap:anywhere}
 .as-c .as-go{display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:0 16px;border-radius:var(--pill);background:var(--ink);color:var(--paper);font-size:15px;font-weight:600;text-decoration:none;transition:background-color .15s,transform .15s}
-.as-c .as-go:hover{background:var(--red)}.as-c .as-go:active{transform:scale(.97)}
+@media (hover:hover){.as-c .as-go:hover{background:var(--red)}}.as-c .as-go:active{transform:scale(.97)}
 .as-c .as-go:focus-visible{outline:2px solid var(--red);outline-offset:3px}
 /* Téléphone : photo à gauche, texte à droite, bouton magasin sur toute la largeur. */
 @media (max-width:760px){
@@ -91,11 +103,11 @@ body:has(.buybar) .as-o{display:none}
 }
 
 /* ---------- Suggestions et composeur (collés en bas) ---------- */
-.as-pied{position:sticky;bottom:0;z-index:2;margin:0 calc(clamp(16px,3vw,32px)*-1);padding:10px clamp(16px,3vw,32px) calc(10px + env(safe-area-inset-bottom));background:var(--paper);box-shadow:0 -1px 0 var(--line)}
+.as-pied{position:sticky;bottom:0;z-index:var(--z-2);margin:0 calc(clamp(16px,3vw,32px)*-1);padding:10px clamp(16px,3vw,32px) calc(10px + env(safe-area-inset-bottom));background:var(--paper);box-shadow:0 -1px 0 var(--line)}
 .as .bs-ex{flex-wrap:nowrap;gap:8px;margin:0 calc(clamp(16px,3vw,32px)*-1) 10px;padding:0 clamp(16px,3vw,32px);overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
 .as .bs-ex::-webkit-scrollbar{display:none}
 .as .bs-ex button{flex:none;min-height:40px;padding:0 14px;border:0;border-radius:var(--pill);background:var(--sand);box-shadow:none;color:var(--ink);font:inherit;font-size:14px;white-space:nowrap;cursor:pointer}
-.as .bs-ex button:hover{background:var(--fog)}
+@media (hover:hover){.as .bs-ex button:hover{background:var(--fog)}}
 .as .as-new{font-weight:600}
 .as-b .bs-ex{margin:8px 0 0;padding:0;flex-wrap:wrap}
 .as-pr button{font-weight:600}

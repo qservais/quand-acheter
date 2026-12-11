@@ -1,5 +1,4 @@
-import { byCategory, univers, inStock, rond, withVerdict, navCategories } from "@/lib/data";
-import { best } from "@/lib/offers";
+import { byCategory, univers, inStock, navCategories } from "@/lib/data";
 import { deals } from "@/lib/deals";
 import { gaps, kind } from "@/lib/collections";
 import { families } from "@/lib/families";
@@ -12,13 +11,13 @@ import { motFr } from "@/app/fr/partage";
 // Nom de rayon : sur les pages /fr/, fr.css montre le mot de France (« Plaques de cuisson ») au lieu du mot belge.
 const Nom = ({ t }: { t: string }) => { const f = motFr(t); return f === t ? t : <><span className="mot-be">{t}</span><span className="mot-fr">{f}</span></>; };
 // Calculé une fois pour toutes les pages, dans l'ordre des sous-catégories.
-type R = { slug: string; name: string; n: number; low: number; from: string; fam: { slug: string; name: string }[] };
+type R = { slug: string; name: string; n: number; fam: { slug: string; name: string }[] };
 type U = { name: string; subs: { name: string; list: R[] }[] };
 let memo: U[] | null = null;
 const maj = (t: string) => /^\p{Ll}{2}/u.test(t) ? t.charAt(0).toUpperCase() + t.slice(1) : t;
 // Familles d'un rayon, sans les déclinaisons (« iPhone 17 » quand « iPhone » existe).
 const fams = (cat: string) => { const fs = families.filter((f) => f.cat === cat); return fs.filter((f) => !fs.some((o) => o !== f && f.slug.startsWith(`${o.slug}-`))).slice(0, 4).map((f) => ({ slug: f.slug, name: maj(f.name) })); };
-export const rayons = () => memo ??= univers.map((g) => ({ name: g.name, subs: g.subs.map((s) => ({ name: s.name, list: s.list.map((c): R => { const ps = byCategory(c.slug).filter(inStock), pr = ps.map((p) => best(p).price); return { slug: c.slug, name: c.name, n: ps.length, low: ps.filter((p) => withVerdict(p).v.tone === "good").length, from: pr.length ? rond(Math.min(...pr)) : "", fam: fams(c.slug) }; }).filter((x) => x.n > 0) })).filter((s) => s.list.length) })).filter((g) => g.subs.length);
+export const rayons = () => memo ??= univers.map((g) => ({ name: g.name, subs: g.subs.map((s) => ({ name: s.name, list: s.list.map((c): R => { return { slug: c.slug, name: c.name, n: byCategory(c.slug).filter(inStock).length, fam: fams(c.slug) }; }).filter((x) => x.n > 0) })).filter((s) => s.list.length) })).filter((g) => g.subs.length);
 // Ordre des listes du menu : pages les plus vues d'abord (mesure d'usage, 30 jours au 9 décembre 2026 ; pilote/usage-lecture.mjs). Mêmes liens qu'avant, seul l'ordre change.
 const POP = ["ps5", "ipad", "samsung-galaxy", "switch-2", "iphone", "google-pixel", "macbook", "airpods", "apple-watch", "dyson"];
 const BR = ["apple", "samsung", "sony", "lg", "garmin", "bose", "jura", "hp"];
@@ -37,7 +36,7 @@ export default function Menu() {
     <div className="menu-g">
       <nav aria-label="Tous les rayons" className="uv">
         <input type="radio" name="rayon" id="uv0" className="uv-0" defaultChecked aria-label="Tous les univers" /><div className="uv-r" role="radiogroup" aria-label="Rayons">{rayons().map((g) => <label key={g.name}><input type="radio" name="rayon" /><Icon id={g.subs[0]?.list[0]?.slug ?? "baisses"} /><span className="uv-n">{g.name}</span><small className="uv-c">{g.subs.reduce((n, s) => n + s.list.length, 0)} rayons</small></label>)}</div><label htmlFor="uv0" className="uv-back">← Tous les univers</label>
-        <div className="uv-p">{rayons().map((g) => <section key={g.name} aria-label={g.name}><h2 className="uv-h">{g.name}</h2>{g.subs.map((s) => <div key={s.name} className="uv-s">{g.subs.length > 1 && <h3>{s.name}</h3>}<ul role="list">{s.list.map((c) => <li key={c.slug}><a href={`/meilleur-moment-pour-acheter/${c.slug}/`}><Icon id={c.slug} /><span><b><Nom t={c.name} /></b><small>Dès {c.from}{c.low > 0 && <em>, {c.low} prix bas</em>}</small></span></a>{c.fam.length > 0 && <p className="uv-f">{c.fam.map((f) => <a key={f.slug} href={`/quand-acheter/${f.slug}/`}>{f.name}</a>)}</p>}</li>)}</ul></div>)}</section>)}</div>
+        <div className="uv-p">{rayons().map((g) => <section key={g.name} aria-label={g.name}><h2 className="uv-h">{g.name}</h2>{g.subs.map((s) => <div key={s.name} className="uv-s">{g.subs.length > 1 && <h3>{s.name}</h3>}<ul role="list">{s.list.map((c) => <li key={c.slug}><a href={`/meilleur-moment-pour-acheter/${c.slug}/`}><Icon id={c.slug} /><span><b><Nom t={c.name} /></b></span></a>{c.fam.length > 0 && <p className="uv-f">{c.fam.map((f) => <a key={f.slug} href={`/quand-acheter/${f.slug}/`}>{f.name}</a>)}</p>}</li>)}</ul></div>)}</section>)}</div>
       </nav>
       <div className="menu-c">
         <nav aria-label="Payer moins cher"><h2>Payer moins cher</h2><ul role="list">{L.map(([h, l, n, ic]) => <li key={h}><a href={h}><Icon id={ic} /><span>{l}</span>{n > 0 && <small>{n}</small>}</a></li>)}</ul></nav>

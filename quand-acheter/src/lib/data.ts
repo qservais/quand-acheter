@@ -46,10 +46,14 @@ export const surCeSite = (marchand: string) => PAYS === "FR" ? !PAS_EN_FRANCE.ha
 // néerlandais de bol annonce (« PlayStation 5 Slim … » vendu « Bundel met 2 Dualsense » à 1 149,99 €) : sans ce mot, le lot passait pour la console seule
 // et rejoignait ses versions (même nom de modèle). Titres néerlandais : data/nl.json, lu une fois.
 let titresNl: Record<string, [string | null, string]> | null = null;
+// Noms que bol ne donne qu'en néerlandais, traduits à la main : { id: [nom affiché sans traduction, nom français] }. Si bol change le nom, la traduction ne s'applique plus.
+// Pour trouver les nouveaux : node scripts/noms-neerlandais.mjs
+let nomsFr: Record<string, [string, string]> | null = null;
 const LOT = /\b(?:bundel|bundle)\b/i, DIT_LOT = /\b(?:pack|lot|bundle|bundel|coffret|ensemble|avec|kit)\b|\+/i;
 function nomBol(p: Product): string {
   titresNl ??= (() => { try { return JSON.parse(fs.readFileSync(path.join(process.cwd(), "data", "nl.json"), "utf8")).p ?? {}; } catch { return {}; } })();
-  const n = virguleTete(couleursFr(p.name)), nl = titresNl![p.id]?.[0];
+  nomsFr ??= (() => { try { return JSON.parse(fs.readFileSync(path.join(process.cwd(), "config", "noms-fr.json"), "utf8")); } catch { return {}; } })();
+  const brut = virguleTete(couleursFr(p.name)), tr = nomsFr![p.id], n = tr && tr[0] === propre(brut) ? tr[1] : brut, nl = titresNl![p.id]?.[0];
   return nl && LOT.test(nl) && !DIT_LOT.test(n) ? `Pack ${n}` : n;
 }
 export function allProducts(): Product[] {

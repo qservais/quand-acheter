@@ -1,6 +1,7 @@
 // Flux produits bol (programme partenaire) : lu sur notre serveur OVH, seule adresse autorisée par bol (serveur/LISEZMOI.md).
 // Télécharge chaque groupe de produits (CSV compressé, FTP sur TLS), garde les codes-barres suivis par le site (eans.txt)
-// et écrit bol-flux.json : { genere, groupes: {groupe: [lignes, gardées]}, p: { ean: [prix BE, "B" bol | "P" partenaire, url] } }.
+// et écrit bol-flux.json : { genere, groupes: {groupe: [lignes, gardées] | null si échec}, p: { ean: [prix BE, "B" bol | "P" partenaire, url] },
+// avant: produits suivis trouvés au passage précédent (lu par la veille, scripts/veille.mjs) }.
 // Un produit absent du flux n'est pas livrable chez bol (bol retire ces produits du flux).
 // Identifiants : BOL_FEED_USER et BOL_FEED_PASS (fichier .env du serveur), passés à curl par son entrée, jamais en argument.
 // node bol-flux.mjs              → eans.txt → bol-flux.json (dossier courant)
@@ -11,8 +12,10 @@ import { spawn } from "node:child_process";
 import fs from "node:fs/promises";
 import zlib from "node:zlib";
 const HOTE = "ftp://apm-feed.unftp.bol.com:21/";
-// Livres, liseuses et cartes cadeaux : aucun rayon du site.
-const GROUPES = (process.env.BOL_GROUPES || "baby,computer,daily-care,diy,entertainment,fashion-accessories,fashion-footwear,garden-lighting,health,home-interior,kitchen-household,mda,mobile,outdoor-mobility,perfumery,pet,sda,sound-vision,sports,supermarket,toys").split(",");
+// Livres et cartes cadeaux : aucun rayon du site. digital-reading : les liseuses (rayon liseuses, absentes des autres groupes), avec les livres
+// numériques (7,4 millions de lignes, 7 minutes sur un cœur, essai sur le serveur du 11 décembre 2026).
+// fashion-footwear (chaussures) : 5,2 millions de lignes, aucun produit suivi, plus lu.
+const GROUPES = (process.env.BOL_GROUPES || "baby,computer,daily-care,digital-reading,diy,entertainment,fashion-accessories,garden-lighting,health,home-interior,kitchen-household,mda,mobile,outdoor-mobility,perfumery,pet,sda,sound-vision,sports,supermarket,toys").split(",");
 const { BOL_FEED_USER: U, BOL_FEED_PASS: M } = process.env;
 if (!U || !M) { console.error("BOL_FEED_USER et BOL_FEED_PASS manquent (fichier .env)."); process.exit(1); }
 const cle = (e) => String(e).replace(/\D/g, "").replace(/^0+/, "");
@@ -101,5 +104,7 @@ await Promise.all(Array.from({ length: Math.min(N, file.length) }, async () => {
 }));
 const lus = Object.values(groupes).filter(Boolean).length;
 if (!lus) { console.error("[flux bol] aucun groupe lu, bol-flux.json inchangé."); process.exit(1); }
-await fs.writeFile("bol-flux.json", JSON.stringify({ genere: new Date().toISOString(), groupes, p }));
+// Nombre de produits du passage précédent (fichier encore en place) : la veille signale une chute.
+let avant; try { avant = Object.keys(JSON.parse(await fs.readFile("bol-flux.json", "utf8")).p ?? {}).length || undefined; } catch { /* premier passage */ }
+await fs.writeFile("bol-flux.json", JSON.stringify({ genere: new Date().toISOString(), groupes, p, avant }));
 console.log(`[flux bol] ${lus}/${GROUPES.length} groupes, ${Object.keys(p).length}/${eans.size} codes-barres suivis trouvés, ${Math.round((Date.now() - debut) / 1000)} s`);

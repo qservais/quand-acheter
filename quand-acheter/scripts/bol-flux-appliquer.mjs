@@ -2,7 +2,8 @@
 // flux bol (scripts/bol-flux.mjs, bol-flux.json) et flux Awin (scripts/awin-flux.mjs, awin-flux.json).
 // node scripts/bol-flux-appliquer.mjs <copie de la branche>
 //  1. Si bol-flux.json a moins de 26 heures : prix du jour des fiches bol, prix bol des fiches des autres marchands
-//     (« Où l'acheter ») et courbe des prix de bol lui-même (data/bol.json). bol.mjs et bolhist.mjs sautent ensuite ces produits.
+//     (« Où l'acheter ») et courbe des prix de bol lui-même (data/bol.json). bol.mjs et bolhist.mjs sautent ensuite ces produits
+//     (bolhist par la liste data/bol-flux-eans.json).
 //  2. Si awin-flux.json a moins de 26 heures : prix du jour des fiches des marchands Awin (Coolblue…) et leur prix sur les autres fiches.
 //  3. Si catalogue.json a moins de 26 heures (flux belges en français, tous produits) : les fiches du marchand y sont reliées par leur lien
 //     (prix du jour, code-barres manquant ajouté) et de nouvelles fiches sont créées, quelques-unes par jour et par rayon (FLUX_NOUVELLES).
@@ -44,6 +45,10 @@ if (age < 26) {
     if (vendeur === "B") { const c = (bol[r.id] ||= { h: [] }); c.v = today; c.h = point(c.h, prix, 200); courbes++; }
   }
   await fs.writeFile(OF, JSON.stringify(db)); await fs.writeFile(BJ, JSON.stringify(bol));
+  // Codes-barres trouvés dans le flux, pour bolhist.mjs (il saute ces produits) : écrits une fois par jour, au premier passage.
+  // bolhist passe une fois par jour, et une liste changée seule ne doit pas relancer de publication (flux-journee.yml).
+  const FE = path.join(DATA, "bol-flux-eans.json");
+  if ((await json(FE, null))?.d !== today) await fs.writeFile(FE, JSON.stringify({ genere: flux.genere, d: today, e: Object.keys(flux.p).sort() }).replace(/","/g, '",\n"') + "\n");
   console.log(`[flux bol] relevé de ${flux.genere} : ${fiches} fiches bol, ${offres} prix bol sur d'autres fiches, ${courbes} courbes`);
 } else console.log(flux ? `[flux bol] relevé trop ancien (${flux.genere}), ignoré` : "[flux bol] pas encore de relevé du serveur");
 // Flux Awin : un annonceur par marchand du site (champ awin de config/merchants.mjs).

@@ -1,5 +1,6 @@
-// bol : rayons alimentés par le catalogue bol (config/bol.mjs). Les catégories bol les moins récemment lues d'abord, dans la limite
-// d'un budget de pages par passage (BOL_PAGES), lues par notre /api/bol?rayon=… (identifiants bol côté Cloudflare, appels comptés).
+// bol : rayons alimentés par le catalogue bol (config/bol.mjs). Les modèles prioritaires d'abord (un quart du budget au plus), puis
+// les catégories bol les moins récemment lues, dans la limite d'un budget de pages par passage (BOL_PAGES), lues par notre /api/bol?rayon=…
+// (identifiants bol côté Cloudflare, appels comptés).
 // Un produit déjà suivi chez un autre marchand n'est pas recréé : bol s'ajoute à sa fiche (code-barres, sinon historique bol).
 // Le nom néerlandais publié par bol sert à wanneerkopen.com.
 import fs from "node:fs/promises";
@@ -14,6 +15,8 @@ const BASE = process.env.BOL_URL || "https://quandacheter.com/api/bol", NL = pat
 const SEULS = new Set((process.env.BOL_RAYONS || "").split(",").map((x) => x.trim()).filter(Boolean));
 const BUDGET = Number(process.env.BOL_PAGES || 160), min = Object.fromEntries(CATEGORIES.map((c) => [c.slug, c.minPrice]));
 const chemin = (u) => u?.replace(/^https:\/\/www\.bol\.com\//, "");
+// 503 de /api/bol : sa raison (limite d'appels, bol429, auth, indisponible), puis arrêt du passage.
+const erreur = async (r) => (r.status === 503 ? ` (${(await r.json().catch(() => null))?.erreur ?? "?"})` : "");
 async function main() {
   const { P, garder, fermer, n } = await ouvrir(["bol"]), db = await json(NL, { rayons: {}, p: {} }), etat = await json(ETAT, {}); db.p ??= {};
   // Noms des fiches des autres marchands, par rayon.
@@ -22,12 +25,36 @@ async function main() {
   let pages = 0, noms = 0, lus = 0, doublons = 0, ecartes = 0, stop = false;
   // Console du jeu d'après la catégorie bol, quand le titre ne la donne pas (config plateformes).
   const avecPlateforme = (n, pl) => (n && pl && !/\b(ps5|playstation ?5|switch)\b/i.test(n) ? `${n}, ${pl}` : n);
+  // Modèles prioritaires : cherchés par leur nom, une page par recherche, une fois par jour, avant les catégories, avec leur part du budget
+  // (un quart au plus) ; la recherche la moins récemment faite d'abord.
+  const mots = (q) => q.toLowerCase().split(/\s+/).filter(Boolean), tous = (t, q) => { const l = t.toLowerCase(); return mots(q).every((w) => l.includes(w)); };
+  const PART = Math.min(PRIORITAIRES.length, Math.floor(BUDGET / 4)), Q = PRIORITAIRES.toSorted((a, b) => (etat[`${a.rayon}|q:${a.q}`] ?? "").localeCompare(etat[`${b.rayon}|q:${b.q}`] ?? ""));
+  for (const { rayon: cat, q, max = 10 } of Q) {
+    const cle = `${cat}|q:${q}`; if (stop || pages >= PART) break; if (SEULS.size && !SEULS.has(cat)) continue; if (!SEULS.size && etat[cle] === today) continue;
+    const { exclut, min: plancher } = RAYONS_BOL[cat] ?? {}; let b = null; pages++;
+    try { const r = await fetch(`${BASE}?rayon=${cat}&q=${encodeURIComponent(q)}&page=1`, { signal: AbortSignal.timeout(60000) }); if (r.status === 200) b = await r.json(); else { console.log(`[bol] ${cat} « ${q} » : ${r.status}${await erreur(r)}`); if (r.status === 503 || r.status === 204) { stop = true; break; } } } catch (e) { console.log(`[bol] ${cat} « ${q} » : ${e.message}`); }
+    let gardes = 0;
+    for (const x of b?.l ?? []) {
+      if (gardes >= max) break;
+      if (!tous(x.titre, q) || x.prix < (plancher ?? min[cat] ?? 0) || pasNeuf(x.titre, cat) || exclut?.test(x.titre)) { ecartes++; continue; }
+      const id = `bol-${x.ean}`, name = nomBol(x.titre); if (!name) continue;
+      if (!P.has(id) && ailleurs.get(cat)?.some((a) => sameBol(a, x.titre))) { doublons++; continue; }
+      if (P.get(id)?.merchant === "bol" && P.get(id).category !== cat) { doublons++; continue; }
+      gardes++; lus++;
+      await garder({ id, name, brand: null, gtin: x.ean, image: x.image, url: x.url, price: x.prix, inStock: true }, "bol", cat);
+      const c = chemin(x.urlNl), nn = x.titreNl && nomBol(x.titreNl);
+      if (c && nn && P.get(id)?.merchant === "bol" && !db.p[id]) { db.p[id] = [nn, c]; noms++; }
+    }
+    console.log(`[bol] prioritaire ${cat} « ${q} » : ${gardes} gardés`);
+    if (b) etat[cle] = today; await sleep(1500);
+  }
+  // Catégories : le reste du budget.
   for (const [cat, bcat, { max, exclut, min: plancher, plateformes }] of L) {
     if (stop || pages >= BUDGET) break;
     let gardes = 0, complet = false;
     for (let page = 1; page <= 10 && gardes < max && pages < BUDGET; page++) {
       let b = null; pages++;
-      try { const r = await fetch(`${BASE}?rayon=${cat}&cat=${bcat}&page=${page}`, { signal: AbortSignal.timeout(60000) }); if (r.status === 200) b = await r.json(); else { console.log(`[bol] ${cat} ${bcat} page ${page} : ${r.status}`); if (r.status === 503 || r.status === 204) stop = true; } } catch (e) { console.log(`[bol] ${cat} ${bcat} page ${page} : ${e}`); }
+      try { const r = await fetch(`${BASE}?rayon=${cat}&cat=${bcat}&page=${page}`, { signal: AbortSignal.timeout(60000) }); if (r.status === 200) b = await r.json(); else { console.log(`[bol] ${cat} ${bcat} page ${page} : ${r.status}${await erreur(r)}`); if (r.status === 503 || r.status === 204) stop = true; } } catch (e) { console.log(`[bol] ${cat} ${bcat} page ${page} : ${e}`); }
       if (!b?.l) break;
       for (const x of b.l) {
         if (gardes >= max) break;
@@ -46,27 +73,6 @@ async function main() {
       if (page >= b.pages) { complet = true; break; } await sleep(1500);
     }
     if (gardes >= max || complet) etat[`${cat}|${bcat}`] = today;
-  }
-  // Modèles prioritaires : cherchés par leur nom, une page par recherche, une fois par jour, après les catégories.
-  const mots = (q) => q.toLowerCase().split(/\s+/).filter(Boolean), tous = (t, q) => { const l = t.toLowerCase(); return mots(q).every((w) => l.includes(w)); };
-  for (const { rayon: cat, q, max = 10 } of PRIORITAIRES) {
-    const cle = `${cat}|q:${q}`; if (stop || pages >= BUDGET) break; if (SEULS.size && !SEULS.has(cat)) continue; if (!SEULS.size && etat[cle] === today) continue;
-    const { exclut, min: plancher } = RAYONS_BOL[cat] ?? {}; let b = null; pages++;
-    try { const r = await fetch(`${BASE}?rayon=${cat}&q=${encodeURIComponent(q)}&page=1`, { signal: AbortSignal.timeout(60000) }); if (r.status === 200) b = await r.json(); else console.log(`[bol] ${cat} « ${q} » : ${r.status}`); } catch (e) { console.log(`[bol] ${cat} « ${q} » : ${e.message}`); }
-    let gardes = 0;
-    for (const x of b?.l ?? []) {
-      if (gardes >= max) break;
-      if (!tous(x.titre, q) || x.prix < (plancher ?? min[cat] ?? 0) || pasNeuf(x.titre, cat) || exclut?.test(x.titre)) { ecartes++; continue; }
-      const id = `bol-${x.ean}`, name = nomBol(x.titre); if (!name) continue;
-      if (!P.has(id) && ailleurs.get(cat)?.some((a) => sameBol(a, x.titre))) { doublons++; continue; }
-      if (P.get(id)?.merchant === "bol" && P.get(id).category !== cat) { doublons++; continue; }
-      gardes++; lus++;
-      await garder({ id, name, brand: null, gtin: x.ean, image: x.image, url: x.url, price: x.prix, inStock: true }, "bol", cat);
-      const c = chemin(x.urlNl), nn = x.titreNl && nomBol(x.titreNl);
-      if (c && nn && P.get(id)?.merchant === "bol" && !db.p[id]) { db.p[id] = [nn, c]; noms++; }
-    }
-    console.log(`[bol] prioritaire ${cat} « ${q} » : ${gardes} gardés`);
-    if (b) etat[cle] = today; await sleep(1500);
   }
   await fermer(); await fs.writeFile(ETAT, JSON.stringify(Object.fromEntries(Object.entries(etat).sort()), null, 0).replace(/,"/g, ',\n"') + "\n");
   if (noms) await fs.writeFile(NL, JSON.stringify({ rayons: db.rayons, p: Object.fromEntries(Object.entries(db.p).sort(([a], [b]) => a.localeCompare(b))) }, null, 0).replace(/(\],|\{)"(?=[a-z]+-)/g, '$1\n"') + "\n");

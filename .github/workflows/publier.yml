@@ -16,8 +16,10 @@ on:
     inputs:
       horloge: { description: "Horaire remplacé (cron), rempli par l'horloge de secours : passage traité comme programmé", default: "" }
 permissions: { contents: write, actions: write }
-# Une publication à la fois ; la dernière demandée attend son tour.
-concurrency: { group: publier, cancel-in-progress: false }
+# Une publication à la fois. Une fusion de code (push) arrête la publication en cours, déjà dépassée, au lieu d'attendre sa fin
+# (jusqu'à 27 minutes gagnées) : chaque publication construit main tel qu'il est. Les passages programmés ou après un flux
+# n'arrêtent rien : ils attendent leur tour.
+concurrency: { group: publier, cancel-in-progress: "${{ github.event_name == 'push' }}" }
 env: { GH_TOKEN: "${{ github.token }}", R: "${{ github.repository }}" }
 jobs:
   # Rien de changé depuis la dernière publication (hors page pilote) : la publication programmée est sautée.

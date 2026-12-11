@@ -20,8 +20,8 @@ function Vide() {
 }
 // Recherche dans l'adresse (?q=…) : le catalogue complet ne doit pas s'afficher puis disparaître (décalage de mise en page de 0,8 à 1440 px).
 // Ce script, lu avant le catalogue, le masque dès le premier affichage (html[data-q], pages.css) ; Filter retire l'attribut quand les résultats sont là.
-// Sans JavaScript, rien n'est masqué.
-const ATTENTE = '(function(){try{var q=new URLSearchParams(location.search).get("q");if(q&&q.trim())document.documentElement.setAttribute("data-q","")}catch(e){}})()';
+// Sans JavaScript, rien n'est masqué ; si l'appli ne démarre pas, tout réapparaît au bout de 8 s.
+const ATTENTE = '(function(){try{var q=new URLSearchParams(location.search).get("q");if(q&&q.trim()){var d=document.documentElement;d.setAttribute("data-q","");setTimeout(function(){d.removeAttribute("data-q")},8000)}}catch(e){}})()';
 export default function Page() {
   return (<><h1>Tous les produits</h1><script dangerouslySetInnerHTML={{ __html: ATTENTE }} /><Filter total={live().length} vide={<Vide />} /><div className="jump-bar"><nav className="jump" aria-label="Aller à une catégorie">{categories.map((c) => <a key={c.slug} href={`#${c.slug}`}>{c.name}</a>)}</nav><Arrows of=".jump" label="Faire défiler les catégories" /></div>
     <div id="liste">{categories.map((c) => <section key={c.slug} id={c.slug} className="lot lot-full"><h2>{c.name}</h2><div className="products edge full">{pick(c.slug).map((p) => <ProductCard key={p.id} p={p} modele />)}</div><a className="more" href={`/meilleur-moment-pour-acheter/${c.slug}/`}>Voir les {byCategory(c.slug).length} produits</a></section>)}</div></>);

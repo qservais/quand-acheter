@@ -3597,5 +3597,6 @@
 "Depuis le {0}, les prix relevés chez {1} vont de {2} à {3}.": "Sinds {0} gaan de prijzen bij {1} van {2} tot {3}.",
 " (indisponible)": " (niet op voorraad)",
 "{0}, du {1} au {2} : {3} prix, entre {4} et {5}, moyenne {6}. Prix actuel {7}{8}.{9}": "{0}, van {1} tot {2}: {3} prijzen, tussen {4} en {5}, gemiddeld {6}. Huidige prijs {7}{8}.{9}",
+"{0} coûte {1} chez {2} au {3}. {4}": "{0} kost {1} bij {2} op {3}. {4}",
 "Invalid Date": "Invalid Date"
 }

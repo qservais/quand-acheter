@@ -28,7 +28,7 @@ import PriceChart from "@/components/PriceChart";
 import Icon from "@/components/Icon";
 import Follow from "@/components/Follow";
 import Offres, { Barre, type Ligne } from "@/components/Offres";
-import { Avis, Jauge } from "@/components/Avis";
+import { Avis, Jauge, LeadVif } from "@/components/Avis";
 import { prixActuel } from "@/lib/prix-actuel";
 import { phrase } from "@/lib/score";
 import { populaire } from "@/lib/populaires";
@@ -131,6 +131,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const href = buyUrl(p), months = c.bestMonths.map((x) => MONTHS[x - 1]).join(", ");
   const suite = c.bestMonths.includes(month) ? `${MONTHS[month - 1][0].toUpperCase() + MONTHS[month - 1].slice(1)} est souvent un bon mois.` : `Bons mois : ${months}.`, sentence = phrase(v, suite);
   // Phrase d'introduction de l'évolution du prix : le prix actuel et son magasin ; sans stock nulle part, le dernier prix du magasin de la fiche.
+  const relevesChez = p.history.length < 2 ? "" : `Depuis le ${date(first.d)}, les prix relevés chez ${m.name} vont de ${eur(lo)} à ${eur(hi)}.`;
   const enStock = act.stock, lead = enStock ? { verbe: "coûte", prix: act.p, nom: act.name, jour: date(act.date) } : { verbe: stale(p) ? "coûtait" : "était à", prix: latest.p, nom: m.name, jour: date(p.lastSeen) };
   const mpn = (p as { mpn?: string | null }).mpn, ref = mpn ?? p.gtin ?? `${m.name} ${p.id.replace(`${p.merchant}-`, "")}`;
   // Résumé propre à ce produit, tiré de ses relevés : fourchette sur 30 et 90 jours, dernière baisse, magasins, place dans le rayon.
@@ -179,7 +180,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     </div>
     {vers.length > 0 && <section className="pp-sec" aria-labelledby="versions"><h2 id="versions">Autres versions</h2><div className="vers">{vers.map((x) => { const o = offers(x)[0]; return <a key={x.id} href={`/produit/${x.slug}/`}><span>{split(x.name, x.brand).specs.join(", ") || x.name}</span><b>{o.stock ? eur(o.price) : "Indisponible"}</b></a>; })}</div></section>}
     <section className="pp-sec" aria-labelledby="prix"><h2 id="prix">Évolution du prix</h2>
-      <p className="pp-lead">{p.name} {lead.verbe} {eur(lead.prix)} chez {lead.nom} au {lead.jour}. {p.history.length < 2 ? "" : lead.nom === m.name ? `Depuis le ${date(first.d)}, les prix vont de ${eur(lo)} à ${eur(hi)}.` : `Depuis le ${date(first.d)}, les prix relevés chez ${m.name} vont de ${eur(lo)} à ${eur(hi)}.`}</p>
+      <p className="pp-lead"><LeadVif actuel={act} nom={p.name} suite={relevesChez}>{p.name} {lead.verbe} {eur(lead.prix)} chez {lead.nom} au {lead.jour}. {p.history.length < 2 ? "" : lead.nom === m.name ? `Depuis le ${date(first.d)}, les prix vont de ${eur(lo)} à ${eur(hi)}.` : relevesChez}</LeadVif></p>
       <PriceChart key={p.slug} history={p.history} merchant={m.name} id={p.merchant} shops={shops(p)} bol={bolPts(p)} actuel={enStock && !act.own ? { p: act.p, name: act.name, d: act.date } : undefined} />{(() => { const e = memeCode(p, new Set([p.merchant, ...offers(p).map((o) => o.id)])); return e.length > 0 && <p className="pp-note"><small>Prix du marché, même code-barres : {e.map((x) => x.name).join(", ")}. Ces courbes sont les prix des autres magasins, pas ceux de {m.name}.</small></p>; })()}</section>
     {old && <section className="pp-sec old" aria-labelledby="ancien"><h2 id="ancien">Et la génération précédente ?</h2>
       <div className="old-g">{[{ x: p, l: "Ce modèle" }, { x: old.p, l: "Modèle précédent" }].map(({ x, l }, i) => { const s0 = split(x.name, x.brand), bo = offers(x)[0]; return <a key={x.id} href={i ? `/produit/${x.slug}/` : undefined} className={i ? "" : "me"}><small>{l}</small>{x.image && <img src={x.image} srcSet={set(x.image)} sizes="160px" alt="" width={160} height={160} loading="lazy" />}<b>{s0.base}</b><span>{s0.specs.join(", ")}</span><strong>{bo.stock ? eur(bo.price) : "Indisponible"}</strong><dl><div><dt>Plus bas connu</dt><dd>{eur(Math.min(...x.history.map((h) => h.p)))}</dd></div><div><dt>Suivi depuis</dt><dd>{date(x.history[0].d)}</dd></div></dl></a>; })}</div>

@@ -31,3 +31,9 @@ export function Jauge({ actuel: a0, ici, bas, haut }: { actuel: Actuel; ici: str
     <div className="bar"><i style={{ left: `clamp(9px, ${Math.min(100, Math.max(0, ((a.p - lo) / (hi - lo)) * 100))}%, calc(100% - 9px))` }} /></div>
     <span>Plus bas <b>{eur(gBas.p)}</b><small>{gBas.l}</small></span><span className="pp-gv" aria-hidden="true">Évolution du prix ↓</span><span>Plus haut <b>{eur(gHaut.p)}</b><small>{gHaut.l}</small></span></a>);
 }
+// Phrase d'introduction de l'évolution du prix (children : la phrase de la publication). Quand le prix bol en direct devient le prix actuel,
+// elle le cite à son tour, comme la jauge et l'en-tête du graphique ; suite : la fourchette des prix relevés chez le magasin de la fiche.
+export function LeadVif({ actuel, nom, suite, children }: { actuel: Actuel; nom: string; suite: string; children: ReactNode }) {
+  const bol = useBol(), a = useMemo(() => avecBol(actuel, bol, jour()), [actuel, bol]);
+  return a === actuel ? <>{children}</> : <>{nom} coûte {eur(a.p)} chez {a.name} au {DATE.format(new Date(a.date))}. {suite}</>;
+}

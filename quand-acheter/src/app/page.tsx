@@ -64,6 +64,9 @@ export default function Home() {
     : { href: "/calendrier/", e: "Ce mois-ci", t: `Faut-il acheter en ${MONTHS[m - 1]} ?`, s: `${bons.length} rayons sont au bon moment.`, go: "Le calendrier des achats", l: bons.slice(0, 6).map((c) => [`/meilleur-moment-pour-acheter/${c.slug}/`, c.name] as const) };
   const vus = new Set<string>(), img = (l: { id: string; image?: string | null }[], n: number) => l.filter((p) => p.image && !vus.has(p.id) && !!vus.add(p.id)).slice(0, n);
   const fortes = img(partenairesDabord(uniques(drops)), 5), campImg = img(good, 3), ecart = gapTop.find((g) => g.p.image), top = fortes[0] as (typeof ps)[number] | undefined, tq = top && quote(top);
+  // Duels de l’accueil : un par rayon d’abord (pas seulement Apple), puis les modèles phares, 14 au plus.
+  const melangeDuels = () => { const all = duels(), un = all.filter((d, i) => all.findIndex((x) => x.a.cat === d.a.cat) === i), phares = all.filter((d) => /iphone|galaxy s|pixel|watch|ipad|macbook|airpods/i.test(d.a.full));
+    return [...un, ...phares].filter((d, i, l) => l.indexOf(d) === i).slice(0, 14); };
   return (<>
     <Hero scenes={scenes}>
       <h1><span className="sr">J’achète ou j’attends ? Prix high-tech en Belgique</span>
@@ -109,7 +112,9 @@ export default function Home() {
     <section className="outils" aria-labelledby="outils"><h2 id="outils">Avant d’acheter</h2>
       <div className="outils-g">
         <div><h3><a href="/quand-acheter/">Quand acheter quoi ?</a></h3><p>Le bon mois pour chaque modèle suivi.</p><div className="chips">{families.slice(0, 22).map((x) => <a key={x.slug} href={`/quand-acheter/${x.slug}/`}>{x.name}</a>)}{families.length > 6 && <a className="plus" href="/quand-acheter/">+ {families.length - 6} autres modèles</a>}</div></div>
-        <div><h3><a href="/comparer/">Comparer deux modèles</a></h3><p>Les prix et les différences, côte à côte.</p><div className="chips">{duels().filter((d) => /iphone|galaxy s|pixel|watch|ipad|macbook|airpods/i.test(d.a.full)).slice(0, 14).map((d) => <a key={d.slug} href={`/comparer/${d.slug}/`}>{d.a.full} ou {d.b.full}</a>)}<a className="plus" href="/comparer/">Toutes les comparaisons</a></div></div>
+        <div><h3><a href="/comparer/">Comparer deux modèles</a></h3><p>Les prix et les différences, côte à côte.</p><div className="chips">{melangeDuels().map((d) => <a key={d.slug} href={`/comparer/${d.slug}/`}>{d.a.full} ou {d.b.full}</a>)}<a className="plus" href="/comparer/">Toutes les comparaisons</a></div></div>
+        {/* Soldes par rayon, toute l’année : les pages /soldes/<rayon>/ ne sont sinon liées depuis l’accueil qu’en période de soldes. */}
+        {rayonsSoldes().length > 0 && <div><h3><a href="/soldes/">Soldes par rayon</a></h3><p>Les vraies remises, rayon par rayon.</p><div className="chips">{rayonsSoldes().slice(0, 10).map((c) => <a key={c.slug} href={`/soldes/${c.slug}/`}>{c.name}</a>)}{rayonsSoldes().length > 10 && <a className="plus" href="/soldes/">+ {rayonsSoldes().length - 10} autres rayons</a>}</div></div>}
         <div><h3><a href="/idees-cadeaux/">Idées cadeaux</a></h3><p>Par budget, au prix d’aujourd’hui.</p><div className="chips">{kind("cadeau").map((c) => <a key={c.slug} href={c.path}>{c.short}</a>)}</div></div>
       </div></section>
     <section className="bien" aria-labelledby="bien"><h2 id="bien">Bien acheter</h2><div className="guides">{featuredAccueil(m).map((g) => <a key={g.slug} href={`/guides/${g.slug}/`}><h3>{g.title}</h3><p>{g.description}</p></a>)}</div><p className="all"><a className="btn" href="/guides/">Les {GUIDES.length} guides</a></p></section>

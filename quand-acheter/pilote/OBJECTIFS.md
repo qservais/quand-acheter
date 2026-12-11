@@ -38,11 +38,11 @@ Commissions Amazon BE : 14 % mode, montres, bagagerie ; 10 % maison, jouets, ani
 ## 3. Priorités (dans l'ordre)
 
 > **Objectif fixé par le propriétaire le 11 décembre 2026 : que le site rapporte trois fois plus.**
-> Base, relevée le 10 décembre : 84 clics vers les marchands dont 56 payés ; 8 ventes sur 7 jours (Awin 3, bol 5) ; environ 28 clics par jour depuis Google sur quandacheter.com, 13 sur wanneerkopen.com.
+> Base, relevée le 10 décembre : 84 clics vers les marchands dont 56 payés ; 8 ventes sur 7 jours (Awin 3, bol 5) ; depuis Google, 28 clics le 8 décembre sur quandacheter.com et 5 à 13 par jour sur wanneerkopen.com (Search Console).
 > Cible : **170 clics payés par jour** et **24 ventes par semaine** (Awin + bol + Amazon), tenus 7 jours de suite. Les montants restent dans Awin et bol.
 > Chaque lundi, le bilan dit où on en est par rapport à cette base (×1, ×2, ×3) et quel terme de l'équation a le plus bougé.
 > Leviers, du plus proche au plus lointain :
-> 1. les recherches « soldes + rayon / marque / produit » avant le 2 janvier (#371 : titres « Soldes <rayon> 2027 » ; contrôle des positions le 24 décembre, 2ᵉ contrôle le 8 janvier) ;
+> 1. les recherches « soldes + rayon / marque / produit » avant le 2 janvier (#371 : titres « Soldes <rayon> 2027 » et « <Marque> : prix, promos et soldes » ; #373 : prix à battre aux soldes sur chaque fiche et lien vers les soldes du rayon ; contrôle des positions le 24 décembre, 2ᵉ contrôle le 8 janvier, sur les recherches contenant « soldes » ou « solden » : 723 affichages et 0 clic côté français, 57 côté néerlandais au 8 décembre) ;
 > 2. brancher chaque programme accepté le jour même, avec son flux de prix (France d'abord : la moitié des clics Google viennent de France et presque aucun n'est payé) ;
 > 3. wanneerkopen.com : toutes les ventes Awin en viennent, lui donner le même soin qu'au site français ;
 > 4. le trafic durable (priorité 6), qui monte seul avec l'âge du domaine : ne rien casser.

@@ -38,10 +38,12 @@ const trancheOk = (slug: string) => {
   return ouvertes.has(slug); };
 export const autre = (chemin: string): string | null => OUVERT ? autrePage(chemin, !nl(), { rayonOk, fiche, soldesOk, tcgOk, trancheOk }) : null;
 // Section France (quandacheter.com/fr/) : fr-FR à côté de fr-BE, dans les deux sens, et nl-BE quand la page belge a sa jumelle néerlandaise (même jeu de langues que sur la page belge).
-// Le site néerlandais ne cite pas /fr/ : il ne charge pas les fiches françaises et ne peut pas savoir quelles jumelles /fr/ existent.
+// Le site néerlandais ne charge pas les fiches françaises : il ne cite /fr/ que pour les pages fixes (accueil, soldes, calendrier, Black Friday), toujours construites sous /fr/.
+// x-default : la page belge en français, la même sur les trois sites.
+const FIXES_FR = new Set(["/", "/soldes/", "/calendrier/", "/black-friday/"]);
 export function langues(chemin: string): Record<string, string> | undefined {
-  if (!nl() && chemin.startsWith("/fr/")) { const be = versBe(chemin); if (!be) return undefined; const a = autre(be); return { "fr-FR": SITE_FR + chemin, "fr-BE": SITE_FR + be, ...(a ? { "nl-BE": SITE_NL + a } : {}) }; }
+  if (!nl() && chemin.startsWith("/fr/")) { const be = versBe(chemin); if (!be) return undefined; const a = autre(be); return { "fr-FR": SITE_FR + chemin, "fr-BE": SITE_FR + be, ...(a ? { "nl-BE": SITE_NL + a } : {}), "x-default": SITE_FR + be }; }
   const a = autre(chemin), f = nl() ? null : versFr(chemin); if (!a && !f) return undefined;
-  if (nl()) return { "nl-BE": SITE_NL + chemin, "fr-BE": SITE_FR + a };
-  return { "fr-BE": SITE_FR + chemin, ...(a ? { "nl-BE": SITE_NL + a } : {}), ...(f ? { "fr-FR": SITE_FR + f } : {}) };
+  if (nl()) return { "nl-BE": SITE_NL + chemin, "fr-BE": SITE_FR + a, ...(a && FIXES_FR.has(a) ? { "fr-FR": SITE_FR + "/fr" + a } : {}), "x-default": SITE_FR + a };
+  return { "fr-BE": SITE_FR + chemin, ...(a ? { "nl-BE": SITE_NL + a } : {}), ...(f ? { "fr-FR": SITE_FR + f } : {}), "x-default": SITE_FR + chemin };
 }

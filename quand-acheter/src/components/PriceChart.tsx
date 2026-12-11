@@ -49,17 +49,20 @@ function First({ h, merchant }: { h: Point; merchant: string }) {
 }
 
 // sans : une série qui n'est pas un magasin (prix officiel…) : « le plus bas » au lieu de « le moins cher chez ».
-type Props = { history: Point[]; merchant: string; id: string; shops: Shop[]; bol?: [string, number][]; sans?: boolean };
-// Prix bol reçu en direct (Offres) : la série n'apparaît qu'avec un prix à jour.
+// actuel : prix actuel de la fiche quand il vient d'un autre magasin que celui de la fiche (lib/prix-actuel, le même que la jauge) : l'en-tête et la légende le citent.
+type Actuel = { p: number; name: string; d: string };
+type Props = { history: Point[]; merchant: string; id: string; shops: Shop[]; bol?: [string, number][]; sans?: boolean; actuel?: Actuel };
+// Prix bol reçu en direct (Offres) : la série n'apparaît qu'avec un prix à jour ; moins cher que le prix actuel (ou seul en stock), il le devient, comme dans la jauge.
 export default function PriceChart({ bol, ...p }: Props) {
   const [live, setLive] = useState<{ prix: number; nom: string } | null>(null);
   useEffect(() => { const on = (e: Event) => setLive((e as CustomEvent).detail); addEventListener("qa-bol", on); return () => removeEventListener("qa-bol", on); }, []);
   const props = useMemo(() => { if (!live) return p; const d = new Date().toISOString().slice(0, 10), pts: [string, number][] = [...(bol ?? []).filter((x) => x[0] < d), [d, live.prix]];
-    return { ...p, shops: [...p.shops.filter((s) => s.id !== "bol"), { id: "bol", name: live.nom, pts, d, stock: true }] }; }, [live, bol, p.history, p.shops, p.merchant, p.id]); // eslint-disable-line react-hooks/exhaustive-deps
+    const base = p.actuel?.p ?? (p.history.at(-1)?.s ? p.history.at(-1)!.p : Infinity), actuel = live.prix < base ? { p: live.prix, name: live.nom, d } : p.actuel;
+    return { ...p, actuel, shops: [...p.shops.filter((s) => s.id !== "bol"), { id: "bol", name: live.nom, pts, d, stock: true }] }; }, [live, bol, p.history, p.shops, p.merchant, p.id, p.actuel]); // eslint-disable-line react-hooks/exhaustive-deps
   return props.history.length < 2 && !props.shops.length ? <First h={props.history[0]} merchant={props.merchant} /> : <Chart {...props} />;
 }
 
-function Chart({ history, merchant, id, shops, sans }: Props) {
+function Chart({ history, merchant, id, shops, sans, actuel }: Props) {
   const box = useRef<HTMLDivElement>(null), [w, setW] = useState(720);
   const [range, setRange] = useState<number>(ALL), [at, setAt] = useState<number | null>(null);
   // Au doigt, le navigateur envoie « pointerleave » puis le focus juste après le toucher : on garde le point touché
@@ -158,13 +161,19 @@ function Chart({ history, merchant, id, shops, sans }: Props) {
     if (e.key === "Escape") setAt(null);
     if (to !== undefined) { e.preventDefault(); setAt(Math.max(0, Math.min(m - 1, to))); }
   };
+  // Prix actuel venu d'un autre magasin (le même que la jauge) : l'en-tête le montre, avec la variation de ce magasin quand sa courbe la donne.
+  const ailleurs = actuel && actuel.name !== merchant ? actuel : undefined, aPts = ailleurs ? lines.find((x) => x.name === ailleurs.name)?.pts : undefined;
+  const aPrev = aPts && aPts.length > 1 && aPts.at(-1)![1] === ailleurs!.p ? aPts.at(-2) : undefined;
   const prev = history[n - 2], tipW = multi ? (w < 520 ? 190 : 230) : w < 520 ? 132 : 200, tipH = multi ? 54 + 24 * row.length : 112;
   const table = [...history.map((h) => ({ d: h.d, p: h.p, name: merchant, k: h.a ? "Ancien prix" : "Relevé" })), ...shops.flatMap((x) => x.pts.map(([d, p, a]) => ({ d, p, name: x.name, k: a ? "Ancien prix" : "Relevé" })))].sort((a, b) => b.d.localeCompare(a.d) || a.p - b.p);
   return (<figure className="qc">
     <div className="qc-head">
-      <div><span className="qc-sub">{merchant} · {day(now.d)}</span><strong className="qc-price">{eur(now.p)}</strong>
+      <div>{ailleurs ? <><span className="qc-sub">{ailleurs.name} · {day(ailleurs.d)}</span><strong className="qc-price">{eur(ailleurs.p)}</strong>
+        <div className="qc-changes">{aPrev ? <Change from={aPrev[1]} to={ailleurs.p} label={`depuis le ${day(aPrev[0])}${aPrev[2] ? " (ancien prix)" : ""}`} /> : <span>Le moins cher en stock</span>}
+          <span>{merchant} : {eur(now.p)}{now.s ? "" : " (indisponible)"}</span></div></>
+      : <><span className="qc-sub">{merchant} · {day(now.d)}</span><strong className="qc-price">{eur(now.p)}</strong>
         <div className="qc-changes">{prev ? <Change from={prev.p} to={now.p} label={`depuis le ${day(prev.d)}${prev.a ? " (ancien prix)" : ""}`} /> : <span>Premier relevé</span>}
-          {view.length > 2 && <Change from={view[0].p} to={now.p} label={`sur la période, depuis le ${day(view[0].d)}`} />}</div>
+          {view.length > 2 && <Change from={view[0].p} to={now.p} label={`sur la période, depuis le ${day(view[0].d)}`} />}</div></>}
         {best && <p className="qc-best">{sans ? (now.p === low ? <><b>Prix le plus bas</b> de la période</> : <>Le plus bas de la période : <b>{eur(low)}</b>, le {day(best.t)}</>) : best.name === merchant && now.p === low ? <><b>Prix le plus bas</b> de la période, chez {merchant}</> : <>Le moins cher : <b>{eur(low)}</b> chez {best.name}, le {day(best.t)}</>}</p>}</div>
       {usable.length > 1 && <div className="qc-ranges" role="group" aria-label="Période">{usable.map(([l, d]) =>
         <button key={l} type="button" aria-pressed={range === d} onClick={() => { setRange(d); setAt(null); }}>{l}</button>)}</div>}
@@ -201,7 +210,7 @@ function Chart({ history, merchant, id, shops, sans }: Props) {
       {best && <li><i className="low" />{sans ? "Le plus bas" : "Le moins cher"}</li>}
       {band && <li><i className="band" />Zone bon prix : jusqu’à {short(third)}</li>}
     </ul>
-    <figcaption className="sr">{merchant}, du {day(view[0].d)} au {day(now.d)} : {view.length} prix, entre {eur(lo)} et {eur(hi)}, moyenne {eur(avg)}. Prix actuel {eur(now.p)}.{lines.map((x) => ` ${x.name} : ${eur(x.now)} le ${day(x.d)}.`).join("")}</figcaption>
+    <figcaption className="sr">{merchant}, du {day(view[0].d)} au {day(now.d)} : {view.length} prix, entre {eur(lo)} et {eur(hi)}, moyenne {eur(avg)}. Prix actuel {eur((ailleurs ?? now).p)}{ailleurs ? ` chez ${ailleurs.name}` : ""}.{lines.map((x) => ` ${x.name} : ${eur(x.now)} le ${day(x.d)}.`).join("")}</figcaption>
     <details className="acc"><summary>Voir tous les prix</summary><div className="qc-table" tabIndex={0} role="group" aria-label="Tous les prix"><table><thead><tr><th scope="col">Date</th><th scope="col">Prix</th>{multi && <th scope="col">Magasin</th>}<th scope="col">Type</th></tr></thead>
       <tbody>{table.map((h, k) => <tr key={k}><td>{day(h.d)}</td><td>{eur(h.p)}</td>{multi && <td>{h.name}</td>}<td>{h.k}</td></tr>)}</tbody></table></div></details>
   </figure>);

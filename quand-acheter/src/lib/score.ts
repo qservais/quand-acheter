@@ -52,3 +52,22 @@ export function verdict(h: Point[], cat?: { bestMonths: number[]; name: string }
     reason: (a ? `${eur(x)} chez ${a.name}, ${ecart} % au-dessus du plus bas relevé.` : `Le prix est ${ecart} % au-dessus du plus bas relevé.`) +
       (nextMonth ? ` Pour les ${cat!.name.toLowerCase()}, la période la plus favorable est généralement ${MOIS[nextMonth - 1]}.` : "") };
 }
+// Données de l'avis calculé à la publication (lib/data, juger), pour le refaire dans le navigateur avec le prix bol en direct.
+// actuel : prix actuel de la fiche (lib/prix-actuel) ; bol ne compte que s'il le remplace (même règle qu'avecBol : en stock et moins cher, ou seul en stock).
+export type Juge = { v: Verdict; h: Point[]; cat?: { bestMonths: number[]; name: string }; mag: string; actuel: { p: number; stock: boolean } };
+// Avis refait avec le prix bol en direct, mêmes règles qu'à la publication (lib/data : juger, early, compare) :
+// - 14 jours de relevés ou plus : le verdict de lib/score, avec bol comme offre jugée (« X € chez Bol, … ») ;
+// - moins de 14 jours : « Moins cher ailleurs » si bol est au moins 5 % sous le dernier prix du magasin de la fiche ; sinon l'avis attend
+//   (« Avis dans N jours ») quand il disait « Meilleur prix » ou « Indisponible », que bol contredit ; les autres avis restent.
+// Un produit plus suivi (« Plus suivi ») ou un prix bol qui ne change pas le prix actuel ne changent rien.
+export function rejuger(j: Juge, bol: { prix: number; nom: string } | null | undefined): Verdict {
+  const { v } = j;
+  if (!bol || !(bol.prix > 0) || v.label === "Plus suivi" || (j.actuel.stock && bol.prix >= j.actuel.p)) return v;
+  if (v.days >= 14) return verdict(j.h, j.cat, { price: bol.prix, name: bol.nom, mag: j.mag });
+  if (bol.prix <= v.current * 0.95) return { ...v, label: "Moins cher ailleurs", tone: "ok", reason: `${eur(bol.prix)} chez ${bol.nom}, soit ${Math.round((1 - bol.prix / v.current) * 100)} % de moins.`, fakePromo: false };
+  const reste = 14 - v.days;
+  if (v.label === "Meilleur prix" || v.label === "Indisponible") return { ...v, label: "Suivi récent", tone: "none", reason: `Avis dans ${reste} jour${reste > 1 ? "s" : ""}.`, fakePromo: false };
+  return v;
+}
+// Phrase de l'avis sous le libellé : la première phrase de la raison ; pendant le suivi récent, la raison et les bons mois du rayon (suite).
+export const phrase = (v: Pick<Verdict, "label" | "reason">, suite: string) => v.label === "Suivi récent" ? `${v.reason.replace(/\.$/, "")}. ${suite}` : v.reason.split(/(?<=\.) /)[0];

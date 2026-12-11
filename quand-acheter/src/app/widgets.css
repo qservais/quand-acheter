@@ -260,3 +260,19 @@ html .site-head .bande a.bd-s{flex:none;min-height:30px;margin-inline:0 2px;padd
 .foot-d>summary::-webkit-details-marker{display:none}
 .foot-d>summary::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;rotate:45deg;translate:0 -2px;transition:rotate .2s}
 .foot-d[open]>summary::after{rotate:225deg;translate:0 2px}
+/* Téléphone : le menu s'ouvre en cercle depuis le bouton Menu de la barre du bas, et se ferme au même endroit. */
+.menu-x2{display:none}
+@media (max-width:760px){
+  .menu{--mx:calc(max(12px, (100vw - 480px) / 2) + 6px + (min(100vw - 24px, 480px) - 20px) / 10);--my:calc(16px + env(safe-area-inset-bottom) + 25px);padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+  .menu .menu-x{display:none}
+  .menu-x2{position:fixed;z-index:2;right:calc(max(12px, (100vw - 480px) / 2) + 6px);bottom:calc(16px + env(safe-area-inset-bottom));display:grid;place-items:center;width:calc((min(100vw - 24px, 480px) - 20px) / 5);height:50px;border:0;border-radius:var(--pill);background:var(--ink);color:var(--paper);box-shadow:0 0 0 6px #1c1c1ed9,0 12px 32px #0000004d;cursor:pointer}
+  .menu-x2 svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+  .menu-x2:active svg{scale:.82}
+}
+@media (max-width:760px) and (prefers-reduced-motion:no-preference){
+  .menu{transition:clip-path .42s cubic-bezier(.3,.7,.2,1),display .42s allow-discrete,overlay .42s allow-discrete;opacity:1;translate:none;clip-path:circle(150% at calc(100% - var(--mx)) calc(100% - var(--my)))}
+  .menu:not(:popover-open){clip-path:circle(24px at calc(100% - var(--mx)) calc(100% - var(--my)));transition-timing-function:cubic-bezier(.5,0,.8,.4);transition-duration:.3s}
+  @starting-style{.menu:popover-open{clip-path:circle(24px at calc(100% - var(--mx)) calc(100% - var(--my)))}}
+  .menu-x2 svg{animation:mx-t .42s cubic-bezier(.3,1.6,.5,1) backwards .12s}
+}
+@keyframes mx-t{from{rotate:-90deg;scale:.4;opacity:0}}

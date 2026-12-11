@@ -141,3 +141,9 @@ h1.pp-name{font-size:clamp(24px,2vw,31px)!important;line-height:1.18;letter-spac
 .az{margin:32px 0}.az summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}.az>div{break-inside:avoid;margin-bottom:16px}.az h3{margin:0 0 6px;font-size:15px}
 .az ul{list-style:none;margin:0;padding:0;font-size:14px;line-height:1.7}.az a{color:var(--muted);text-decoration:none}.az a:hover{color:var(--ink);text-decoration:underline}
 @media (min-width:761px){.az[open]{columns:3;column-gap:32px}.az[open] summary{column-span:all}}
+
+/* Guides : 3 vraies baisses au milieu du texte, discrètes. */
+.g-mid{margin:40px 0;padding:20px 0;border-block:1px solid var(--line)}
+.g-mid h2{margin:0 0 14px;font-size:19px}
+.g-mid .products{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){.g-mid .products{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:72%;overflow-x:auto;scroll-snap-type:x mandatory}.g-mid .deal{scroll-snap-align:start}}

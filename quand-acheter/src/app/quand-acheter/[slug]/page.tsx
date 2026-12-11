@@ -6,7 +6,7 @@ import { notFound } from "next/navigation";
 import Name from "@/components/Name";
 import Plus from "@/components/Plus";
 import { finition, split } from "@/lib/title";
-import { best, others } from "@/lib/offers";
+import { best, offers, others } from "@/lib/offers";
 import Remind from "@/components/Remind";
 import ProductCard from "@/components/ProductCard";
 import { families, members, rows } from "@/lib/families";
@@ -49,13 +49,19 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const day = all.map((x) => x.p.lastSeen).sort().at(-1)!, date = (d: string) => new Date(d).toLocaleDateString("fr-BE", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
   const cheap = [...dispo].sort((a, b) => a.o.price - b.o.price)[0], floor = all.filter((x) => x.known).sort((a, b) => a.lo - b.lo)[0];
   // Le moins cher en neuf : un article d'occasion ou de seconde chance ne répond pas à la question.
-  const moins = dispo.filter((y) => !USAGE.test(y.x.p.name)).map((y) => ({ p: y.x.p, o: y.o })).sort((a, b) => a.o.price - b.o.price)[0];
+  // D'abord les modèles que deux magasins au moins proposent (c'est là qu'on compare vraiment), du moins cher au plus cher.
+  // Une annonce isolée d'un vendeur tiers de bol (un iPad de 2014 « neuf » à 130 €) ne passe plus devant ; elle complète la liste s'il manque des modèles.
+  const suivisDabord = dispo.filter((y) => !USAGE.test(y.x.p.name)).map((y) => ({ p: y.x.p, o: y.o, n: offers(y.x.p).length > 1 ? 0 : 1 })).sort((a, b) => a.n - b.n || a.o.price - b.o.price);
+  const moins = suivisDabord[0];
+  // Une annonce isolée moins chère existe : on le dit (FAQ et sous le bloc), sans la mettre en avant.
+  const isolee = moins && moins.n === 0 ? suivisDabord.filter((y) => y.n === 1 && y.o.price < moins.o.price).sort((a, b) => a.o.price - b.o.price)[0] : undefined;
+  const noteIsolee = isolee ? ` Une annonce isolée, chez un seul magasin, démarre à ${eur(isolee.o.price)} chez ${isolee.o.name} : vérifiez le modèle avant d’acheter.` : "";
   const atLow = all.filter((x) => x.stock && x.known && x.gap < 0.01), next = f.months.toSorted((a, b) => a - b).find((x) => x >= m) ?? Math.min(...f.months);
   const faq = [
     { q: `Quel est le meilleur moment pour acheter ${f.one} ?`, a: f.answer },
     { q: `Faut-il acheter ${f.one} en ${MONTHS[m - 1]} ?`, a: f.months.includes(m) ? `${MONTHS[m - 1][0].toUpperCase() + MONTHS[m - 1].slice(1)} fait partie des mois favorables. Vérifiez la courbe du modèle avant d’acheter.` : `Ce n’est pas une période particulièrement favorable. La prochaine est en général ${MONTHS[next - 1]}.` },
     // « Où acheter X le moins cher ? » : le modèle et le magasin les moins chers du jour, tous marchands confondus.
-    ...(moins ? [{ q: `Où acheter ${f.one} le moins cher ?`, a: `Au ${date(moins.o.date)}, le moins cher en stock est ${moins.p.name}, à ${eur(moins.o.price)} chez ${moins.o.name}.${floor ? ` Le plus bas prix connu de la famille est ${eur(floor.lo)} (${floor.p.name}, le ${date(floor.low.d)}).` : ""}` }]
+    ...(moins ? [{ q: `Où acheter ${f.one} le moins cher ?`, a: `Au ${date(moins.o.date)}, le moins cher en stock est ${moins.p.name}, à ${eur(moins.o.price)} chez ${moins.o.name}.${noteIsolee + (floor ? ` Le plus bas prix connu de la famille est ${eur(floor.lo)} (${floor.p.name}, le ${date(floor.low.d)}).` : "")}` }]
       : cheap ? [{ q: `Quel est le prix le plus bas aujourd’hui ?`, a: `${cheap.x.p.name} à ${eur(cheap.o.price)}, au ${date(cheap.o.date)}.${floor ? ` Le plus bas prix connu de la famille est ${eur(floor.lo)} (${floor.p.name}, le ${date(floor.low.d)}).` : ""}` }] : []),
     ...f.points.map(([q, a]) => ({ q, a })),
   ];
@@ -75,7 +81,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         .sort((a, b) => Number(!a.x.stock) - Number(!b.x.stock) || best(a.x.p).price - best(b.x.p).price) }; }); })();
   // Haut de page : le verdict du mois (mois favorables du modèle) et les trois modèles en stock les moins chers aujourd'hui, un par modèle, en neuf.
   const v = verdictMois(f.months);
-  const trois = (() => { const vus = new Set<string>(); return dispo.filter((y) => y.x.p.image && !USAGE.test(y.x.p.name)).map((y) => ({ p: y.x.p, o: y.o })).sort((a, b) => a.o.price - b.o.price)
+  const trois = (() => { const vus = new Set<string>(); return suivisDabord.filter((y) => y.p.image)
     .filter((y) => { const k = split(y.p.name, y.p.brand).base.toLowerCase(); return !vus.has(k) && !!vus.add(k); }).slice(0, 3); })();
   const sib = families.filter((x) => x.cat === f.cat && x.slug !== f.slug), guides = GUIDES.filter((g) => g.cat === f.cat).slice(0, 4);
   const ld = [{ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Accueil", item: `${SITE_URL}/` }, { "@type": "ListItem", position: 2, name: "Quand acheter", item: `${SITE_URL}/quand-acheter/` }, { "@type": "ListItem", position: 3, name: f.name }] },
@@ -97,6 +103,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       {/* Accès direct au magasin le moins cher (data-z="quand" : clics comptés dans le pilote) ; la carte mène toujours à la fiche et à son historique. */}
       <ol role="list">{trois.map(({ p, o }) => <li key={p.id}><a href={`/produit/${p.slug}/`}><img src={p.image!} srcSet={set(p.image!)} sizes="80px" alt="" width={80} height={80} /><span><b>{brief(p.name, 64)}</b><small><strong>{eur(o.price)}</strong> chez {o.name}</small></span></a><a className="qa-go" href={o.url} rel={`${o.aff ? "sponsored " : ""}nofollow noopener`} target="_blank" data-m={o.name} data-z="quand" aria-label={`Voir chez ${o.name}`}>Voir ↗</a></li>)}</ol>
       <p className="muted">Prix du <time dateTime={day}>{date(day)}</time>, en neuf.</p>
+      {isolee && <p className="muted">D’abord les modèles vendus par plusieurs magasins.</p>}
       {trois.some((x) => x.o.aff) && <p className="muted">Liens rémunérés : certains magasins nous versent une commission, sans changer votre prix.</p>}</aside>}
     </div>
     <h2>Les mois favorables</h2>

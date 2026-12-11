@@ -67,10 +67,12 @@ jobs:
       - name: Construire quandacheter.com
         run: |
           mkdir -p "$PARTAGE_CACHE"; ls "$PARTAGE_CACHE" | sort > /tmp/partage-avant
+          ( while sleep 20; do free -m | awk '/Mem/{print $3}'; done > /tmp/memoire.log ) & VEILLE=$!
           npm run construire
+          kill $VEILLE; echo "Mémoire utilisée au plus fort : $(sort -n /tmp/memoire.log | tail -1) Mo sur $(free -m | awk '/Mem/{print $2}') Mo"
           N=$(find out -type f | wc -l); echo "$N fichiers, $(du -sh out | cut -f1)"
           if [ "$N" -lt 3000 ] || [ ! -f out/index.html ]; then echo "Construction incomplète."; exit 1; fi
-        env: { SITE_URL: "https://quandacheter.com", NODE_OPTIONS: "--max-old-space-size=6144", PARTAGE_CACHE: "${{ runner.temp }}/partage", FRANCE_EN_LIGNE: "${{ needs.neuf.outputs.france }}" }
+        env: { SITE_URL: "https://quandacheter.com", NODE_OPTIONS: "--max-old-space-size=6144", NEXT_CPUS: "4", PARTAGE_CACHE: "${{ runner.temp }}/partage", FRANCE_EN_LIGNE: "${{ needs.neuf.outputs.france }}" }
       # L'envoi à Cloudflare Workers (réseau) et l'archive de secours (calcul) se font en même temps.
       - name: Déposer sur Cloudflare Workers (en arrière-plan)
         env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_DEPLOY_TOKEN }}", CLOUDFLARE_ACCOUNT_ID: "${{ secrets.CLOUDFLARE_ACCOUNT_ID }}", WRANGLER_SEND_METRICS: "false" }
@@ -125,10 +127,12 @@ jobs:
       - name: Construire wanneerkopen.com
         run: |
           mkdir -p "$PARTAGE_CACHE"; ls "$PARTAGE_CACHE" | sort > /tmp/partage-avant
+          ( while sleep 20; do free -m | awk '/Mem/{print $3}'; done > /tmp/memoire.log ) & VEILLE=$!
           npm run construire:nl
+          kill $VEILLE; echo "Mémoire utilisée au plus fort : $(sort -n /tmp/memoire.log | tail -1) Mo sur $(free -m | awk '/Mem/{print $2}') Mo"
           N=$(find .nl/out -type f | wc -l); echo "$N fichiers, $(du -sh .nl/out | cut -f1)"
           if [ "$N" -le 3000 ] || [ ! -f .nl/out/index.html ] || [ ! -d .nl/worker ]; then echo "Construction incomplète."; exit 1; fi
-        env: { NODE_OPTIONS: "--max-old-space-size=6144", PARTAGE_CACHE: "${{ runner.temp }}/partage" }
+        env: { NODE_OPTIONS: "--max-old-space-size=6144", NEXT_CPUS: "4", PARTAGE_CACHE: "${{ runner.temp }}/partage" }
       - name: Déposer sur Cloudflare Workers (en arrière-plan)
         env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_DEPLOY_TOKEN }}", CLOUDFLARE_ACCOUNT_ID: "${{ secrets.CLOUDFLARE_ACCOUNT_ID }}", WRANGLER_SEND_METRICS: "false" }
         run: |
@@ -176,10 +180,12 @@ jobs:
         env: { AWIN_API_TOKEN: "${{ secrets.AWIN_API_TOKEN }}" }
       - name: Construire quandacheter.com/fr/
         run: |
+          ( while sleep 20; do free -m | awk '/Mem/{print $3}'; done > /tmp/memoire.log ) & VEILLE=$!
           npm run construire:france
+          kill $VEILLE; echo "Mémoire utilisée au plus fort : $(sort -n /tmp/memoire.log | tail -1) Mo sur $(free -m | awk '/Mem/{print $2}') Mo"
           N=$(find .france/out/fr -type f | wc -l); echo "$N fichiers, $(du -sh .france/out | cut -f1)"
           if [ "$N" -le 3000 ] || [ ! -f .france/out/fr/index.html ] || [ ! -d .france/out/fr/_next ] || [ ! -f .france/out/fr/sitemap.xml ] || [ ! -d .france/worker ]; then echo "Construction incomplète."; exit 1; fi
-        env: { SITE_URL: "https://quandacheter.com", NODE_OPTIONS: "--max-old-space-size=6144" }
+        env: { SITE_URL: "https://quandacheter.com", NODE_OPTIONS: "--max-old-space-size=6144", NEXT_CPUS: "4" }
       - name: Déposer sur Cloudflare Workers
         env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_DEPLOY_TOKEN }}", CLOUDFLARE_ACCOUNT_ID: "${{ secrets.CLOUDFLARE_ACCOUNT_ID }}", WRANGLER_SEND_METRICS: "false" }
         run: |

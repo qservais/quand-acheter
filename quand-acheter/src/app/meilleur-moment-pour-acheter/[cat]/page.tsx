@@ -21,6 +21,7 @@ import { families } from "@/lib/families";
 import { GUIDES } from "@/lib/guides";
 import { periods, questions, seen } from "@/lib/when";
 import { crumbs, date, ldJson, set } from "@/lib/market";
+import { RACINE, RAYONS_CUISINE } from "@/lib/cuisine";
 import { inStock, categories, navCategories, category, byCategory, withVerdict, MONTHS, rond, groups, meta } from "@/lib/data";
 import Ariane from "@/components/Ariane";
 import Besoin from "@/components/Besoin";
@@ -57,6 +58,8 @@ export default async function Page({ params }: { params: Promise<{ cat: string }
   // Filtres du rayon : seulement ceux qui trient vraiment (au moins trois modèles).
   const faces = (f?.reperes?.(c.slug) ?? []).map((r) => ({ id: r.id, nom: r.nom, opts: r.opts.filter((o) => cartes.filter((p) => o.t(p.name, p)).length >= 3).map(({ v, l }) => ({ v, l })) })).filter((r) => r.opts.length > 1);
   // Habillage : celui du rayon s'il en a un (TCG, LEGO, jouets), sinon celui de son univers.
+  // Les rayons de cuisine remontent vers leur univers.
+  const fil: [string, string][] = [["Produits", "/produits/"], ...(RAYONS_CUISINE.has(c.slug) ? [["Cuisine", RACINE]] as [string, string][] : [])];
   const hab = f?.habille && f.Haut ? null : univers(c.slug);
   const when = periods(c), drops = seen(ps), faq = day ? questions(c, ps, day) : [];
   // Un mois avant les soldes et pendant : lien vers les soldes du rayon (ou la page soldes), recalculé à chaque publication.
@@ -90,15 +93,15 @@ export default async function Page({ params }: { params: Promise<{ cat: string }
   const tuiles = pourGrille(c.slug); // cases grand format après la 12e et la 36e carte
   return (<>
     {(f?.habille && f.Haut || hab) && ps.length ? <div className={hab ? `fc-tete u-tete u-${hab}-tete rz full` : `fc-tete fc-${f!.id}-tete rz full`}>
-      <Ariane l={[["Produits", "/produits/"]]} /><h1 className="h-ic"><Icon id={c.slug} className="ic-xl" /><span>{f?.h1 ? fine(f.h1(c)) : <>Quand acheter {c.one} ?</>}</span></h1>
+      <Ariane l={fil} /><h1 className="h-ic"><Icon id={c.slug} className="ic-xl" /><span>{f?.h1 ? fine(f.h1(c)) : <>Quand acheter {c.one} ?</>}</span></h1>
       {ligne}
       {hab ? <UniversHaut ps={ps} /> : f?.Haut && <f.Haut c={c} ps={ps} cartes={cartes} />}
     </div> : <>
-    <Ariane l={[["Produits", "/produits/"]]} /><h1 className="h-ic"><Icon id={c.slug} className="ic-xl" /><span>{f?.h1 ? fine(f.h1(c)) : <>Quand acheter {c.one} ?</>}</span></h1>
+    <Ariane l={fil} /><h1 className="h-ic"><Icon id={c.slug} className="ic-xl" /><span>{f?.h1 ? fine(f.h1(c)) : <>Quand acheter {c.one} ?</>}</span></h1>
     {ligne}
     </>}
     {!ps.length && suite}
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson([crumbs(["Produits", "/produits/"], [c.name]), { "@context": "https://schema.org", "@type": "FAQPage", dateModified: day, mainEntity: faq.map((x) => ({ "@type": "Question", name: x.q, acceptedAnswer: { "@type": "Answer", text: x.a } })) }, { "@context": "https://schema.org", "@type": "ItemList", name: c.name, numberOfItems: Math.min(240, cartes.length), itemListElement: cartes.slice(0, 240).map((p, i) => ({ "@type": "ListItem", position: i + 1, name: p.name, url: `${SITE_URL}/produit/${p.slug}/` })) }]) }} />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson([crumbs(...fil, [c.name]), { "@context": "https://schema.org", "@type": "FAQPage", dateModified: day, mainEntity: faq.map((x) => ({ "@type": "Question", name: x.q, acceptedAnswer: { "@type": "Answer", text: x.a } })) }, { "@context": "https://schema.org", "@type": "ItemList", name: c.name, numberOfItems: Math.min(240, cartes.length), itemListElement: cartes.slice(0, 240).map((p, i) => ({ "@type": "ListItem", position: i + 1, name: p.name, url: `${SITE_URL}/produit/${p.slug}/` })) }]) }} />
     {ps.length ? <div className={`rayon-w${f ? ` fc-${f.id}` : ""}${hab ? ` u-${hab}` : ""}`}><Sort id="rayon" tri={typeof f?.tri === "function" ? f.tri(c.slug) : f?.tri} reperes={faces} brands={[...new Set(ps.map((p) => p.brand ?? "").filter(Boolean))].sort((a, b) => a.localeCompare(b, "fr"))} /><div id="rayon" className="products edge full">{premiers.map((p, i) => <ProductCard key={p.id} p={p} lead={i < 2} data modele facing={f?.id} />)}<div className="rz-b">{suite}</div>{reste.map((p, k) => <Fragment key={p.id}><ProductCard p={p} data modele facing={f?.id} />{k === 7 && tuiles[0] && <CaseGrille x={tuiles[0]} n={1} />}{k === 31 && tuiles[1] && <CaseGrille x={tuiles[1]} n={2} />}</Fragment>)}</div><div id="rayon-plus" />{cartes.length > 240 && <p className="all"><a className="btn" href={`/produits/?q=${encodeURIComponent(c.one.replace(/^une? /, ""))}`}>Chercher parmi les {ps.length} produits</a></p>}</div> : <p className="muted">Les premiers produits arrivent avec le prochain relevé.</p>}
     <Banniere emplacement="rayon" cat={c.slug} />
     {cartes.length > 240 && <details className="az"><summary>Tous les modèles suivis ({cartes.length})</summary>

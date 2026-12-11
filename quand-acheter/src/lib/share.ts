@@ -39,6 +39,7 @@ const fixed: Record<string, () => Card> = {
 };
 const extra = (): [string, () => Card][] => [
   ["idees-cadeaux", () => ({ over: "Par budget", title: "Idées cadeaux par budget" })],
+  ["cuisine", () => ({ over: "Café, pâtisserie, cuisson", title: "Équiper sa cuisine" })],
   ["comparer", () => ({ over: "Modèle contre modèle", title: nb("Lequel acheter ?") })],
   ["cyber-monday", () => ({ over: fr(nextCyber()), title: `Cyber Monday ${nextCyber().slice(0, 4)}`, list: deals.slice(0, 3).map((x) => ({ name: split(x.p.name).base, price: eur(x.p.v.current), off: `−${Math.round(x.d.off * 100)} %` })) })],
   ["black-friday", () => { const y = Number(nextCyber().slice(0, 4)); return { over: fr(blackFriday(y)), title: `Black Friday ${y}`, sub: "Date et vraies promos" }; }],

@@ -3,7 +3,7 @@ import { category, eur } from "@/lib/data";
 import { kind, noel, off, price, type Item } from "@/lib/collections";
 import { crumbs, itemList, ldJson, set } from "@/lib/market";
 import { page as share } from "@/lib/share";
-import "./cadeaux.css";
+import "@/components/tuiles.css";
 import Ariane from "@/components/Ariane";
 import { coffrets } from "@/lib/coffrets";
 export const metadata = share({ title: noel ? "Idées cadeaux de Noël par budget en Belgique" : "Idées cadeaux par budget en Belgique", description: `Cadeaux à moins de ${kind("cadeau").map((c) => c.max).join(", ")} € : high-tech, LEGO, jeux de société, cartes Pokémon… au bon prix, les vraies promos d’abord.`, path: "/idees-cadeaux/", img: "idees-cadeaux" });

@@ -18,7 +18,7 @@ const vitrine = (l: Item[], used: Set<string>, n = 4) => {
 const larges = (n: number) => (4 - (n % 4)) % 4, tuile = (t: number, w: boolean) => ["gt", `t${t}`, ...(w ? ["w"] : [])].join(" ");
 function Cases({ l, pct }: { l: Item[]; pct?: boolean }) {
   return (<ul className="gt-g">{l.map((p) => <li key={p.id}><a href={`/produit/${p.slug}/`}>
-    <img src={p.image!} srcSet={set(p.image!)} sizes="(max-width:760px) 38vw, 12vw" alt="" width={500} height={500} loading="lazy" decoding="async" />
+    <img src={p.image!} srcSet={set(p.image!)} sizes="(max-width:760px) 38vw, 12vw" alt={p.name} width={500} height={500} loading="lazy" decoding="async" />
     <span className="sr">{p.name}</span><span className="gt-p">{eur(price(p))}</span>{pct && off(p) >= 0.05 && <span className="gt-o">−{Math.round(off(p) * 100)} %</span>}</a></li>)}</ul>);
 }
 export default function Page() {
@@ -46,7 +46,7 @@ export default function Page() {
         <Cases l={x} /><a className="gt-c" href={c.path}>Les {c.items.length} idées</a></article>)}</div></section>
     {baisses.length >= 4 && <section className="gc-baisses full" aria-labelledby="baisses"><div className="gc-bh"><h2 id="baisses">Cadeaux en vraie promo</h2><p>Sous leur prix habituel, en stock aujourd’hui.</p></div>
       <ul className="gc-row">{baisses.map((p) => <li key={p.id}><a href={`/produit/${p.slug}/`}>
-        <span className="gc-shot"><img src={p.image!} srcSet={set(p.image!)} sizes="(max-width:760px) 60vw, 18vw" alt="" width={500} height={500} loading="lazy" decoding="async" /><span className="gt-o">−{Math.round(off(p) * 100)} %</span></span>
+        <span className="gc-shot"><img src={p.image!} srcSet={set(p.image!)} sizes="(max-width:760px) 60vw, 18vw" alt={p.name} width={500} height={500} loading="lazy" decoding="async" /><span className="gt-o">−{Math.round(off(p) * 100)} %</span></span>
         <span className="gc-nm">{p.name}</span><b>{eur(price(p))}</b></a></li>)}</ul>
       <p className="gc-all"><a className="btn" href="/baisses/">Les vraies promos du jour</a></p></section>}
     <section aria-labelledby="envies"><h2 id="envies">Par envie</h2>

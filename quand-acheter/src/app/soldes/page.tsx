@@ -1,10 +1,11 @@
+import Ariane from "@/components/Ariane";
 import Icon from "@/components/Icon";
 import Name from "@/components/Name";
 import { best } from "@/lib/offers";
 import { eur, inStock, live, meta, MONTHS, navCategories, withVerdict } from "@/lib/data";
 import { magasins } from "@/lib/magasins";
 import { attente, joursJusqua, nextSales, sales } from "@/lib/events";
-import { date as dateBrute, ldJson } from "@/lib/market";
+import { crumbs, date as dateBrute, ldJson } from "@/lib/market";
 // « 1er janvier », pas « 1 janvier ».
 const date = (d: string) => dateBrute(d).replace(/^1 /, "1er ");
 import { page as share } from "@/lib/share";
@@ -41,7 +42,8 @@ export default function Page() { const run = meta().lastRun?.slice(0, 10) ?? "";
     { q: "Un magasin peut-il solder n’importe quel produit ?", a: "Non. Le produit doit avoir été proposé à la vente pendant au moins 30 jours avant les soldes et être encore en stock à leur début." },
     { q: "Le high-tech est-il soldé ?", a: "Les soldes concernent surtout la mode. En high-tech, les baisses visent plutôt les fins de série : comparez avec le plus bas prix connu." }];
   const rows = navCategories.map((c) => ({ c, l: live().map(withVerdict).filter((p) => p.category === c.slug && inStock(p) && new Set(p.history.map((h) => h.d)).size >= 3).sort((a, b) => b.history.length - a.history.length).slice(0, 5) })).filter((x) => x.l.length >= 2);
-  return (<><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson({ "@context": "https://schema.org", "@type": "FAQPage", ...(run ? { dateModified: run } : {}), mainEntity: faq.map((x) => ({ "@type": "Question", name: x.q, acceptedAnswer: { "@type": "Answer", text: x.a } })) }) }} />
+  return (<><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson([crumbs([`${s.name} ${year}`]), { "@context": "https://schema.org", "@type": "FAQPage", ...(run ? { dateModified: run } : {}), mainEntity: faq.map((x) => ({ "@type": "Question", name: x.q, acceptedAnswer: { "@type": "Answer", text: x.a } })) }]) }} />
+    <Ariane l={[[`${s.name} ${year}`, "/soldes/"]]} />
     <h1 className="h-ic"><Icon id="soldes" className="ic-xl" /><span>{s.name} {year} en Belgique</span></h1><div className="sd-top"><p className="sd-n"><b>{n}</b><span>{open ? (n === 1 ? "dernier jour des soldes" : "jours de soldes restants") : n === 1 ? "jour avant les soldes" : "jours avant les soldes"}</span></p>
       <p className="lead">{reponse}{veille && ` C’est un jour plus tôt que d’habitude : le ${date(lendemain)} tombe un dimanche.`}{open && ` ${etat}`}</p></div>
     <div className="g-sum"><h2>L’essentiel</h2><ul>{essentiel.map(([b, t]) => <li key={b}><b>{b}</b>{"\u00a0"}: {t}</li>)}</ul></div>

@@ -1,6 +1,67 @@
 import type { Guide } from "./guides";
 // Guides rédigés pour QuandAcheter.
 export const MORE: Guide[] = [
+{
+ "slug": "quand-acheter-lego",
+ "short": "Quand acheter des LEGO",
+ "title": "Quand acheter des LEGO moins cher ?",
+ "topic": "Jeux",
+ "cat": "lego",
+ "updated": "2026-12-11",
+ "description": "Évitez le prix de lancement : la plupart des sets LEGO baissent chez les revendeurs quelques mois après leur sortie, puis au Black Friday et aux soldes. Achetez avant le retrait du catalogue.",
+ "answer": "Pour un set LEGO, le bon moment est entre quelques mois après sa sortie et son retrait du catalogue. Les revendeurs le remisent alors souvent, surtout au Black Friday et aux soldes de janvier et de juillet. Évitez la semaine de lancement, où le prix est presque toujours plein, et ne tardez pas trop : un set retiré devient vite plus cher.",
+ "resume": [
+  "Sorties : deux grandes vagues de nouveautés, en janvier et en juin, avec des sorties plus petites entre les deux.",
+  "Au lancement, le prix est presque toujours plein, sauf promotion d'ouverture d'un revendeur.",
+  "Les remises chez les revendeurs arrivent en général quelques mois après la sortie.",
+  "Black Friday, soldes de janvier et de juillet : les périodes où les grands sets baissent le plus souvent.",
+  "Un set retiré du catalogue disparaît des rayons, puis se revend plus cher : achetez-le avant."
+ ],
+ "sections": [
+  {
+   "h": "Le cycle de vie d'un set",
+   "p": [
+    "Un set LEGO reste en vente un à trois ans en moyenne. Il sort au prix conseillé, puis les revendeurs commencent à le remiser quand les stocks sont bien installés. En fin de vie, il est souvent déstocké une dernière fois avant d'être retiré.",
+    "Après le retrait, il ne reste que les invendus et la revente entre particuliers. Pour les sets recherchés, le prix monte alors au-dessus du prix de départ."
+   ]
+  },
+  {
+   "h": "Les meilleures périodes",
+   "p": [
+    "Le Black Friday et les soldes (à partir du 3 janvier et du 1er juillet en Belgique) concentrent les plus fortes baisses, surtout sur les grands sets Technic, Star Wars ou Icons.",
+    "Les fêtes du printemps et la rentrée sont plus calmes. Avant Noël, les prix remontent parfois sur les sets les plus demandés : mieux vaut acheter un cadeau en novembre qu'à la mi-décembre."
+   ]
+  },
+  {
+   "h": "Revendeur ou boutique LEGO ?",
+   "p": [
+    "La boutique LEGO remise rarement ses sets. Elle compense par des points de fidélité, des cadeaux offerts dès un certain montant et quelques sets exclusifs.",
+    "Pour un set vendu partout, comparez donc d'abord les revendeurs : l'écart avec le prix conseillé y est souvent bien plus grand. Pour un set exclusif, la boutique LEGO reste en général la seule option."
+   ]
+  },
+  {
+   "h": "Suivre le prix d'un set précis",
+   "p": [
+    "Chaque fiche LEGO du site montre l'historique du prix et le prix habituel du set. Un prix bien sous ce niveau est une vraie baisse ; sinon, suivez le prix et attendez l'alerte."
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "q": "Quand les LEGO sont-ils le moins cher ?",
+   "r": "Au Black Friday et pendant les soldes de janvier et de juillet, chez les revendeurs. Un set baisse aussi souvent quelques mois après sa sortie et juste avant son retrait du catalogue."
+  },
+  {
+   "q": "Faut-il acheter un set LEGO dès sa sortie ?",
+   "r": "Seulement s'il est exclusif ou très demandé. Sinon, le prix de lancement est presque toujours le plus élevé de sa vie en rayon."
+  },
+  {
+   "q": "Un set LEGO retiré devient-il plus cher ?",
+   "r": "Souvent, oui : une fois les stocks écoulés, il ne reste que la revente, en général au-dessus du prix d'origine pour les sets recherchés."
+  }
+ ],
+ "sources": []
+},
  {
   "slug": "taille-televiseur",
   "short": "Taille de téléviseur",

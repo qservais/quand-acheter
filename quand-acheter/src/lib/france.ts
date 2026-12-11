@@ -2,6 +2,8 @@
 // Pas de texte affiché ici : les textes sont dans src/app/fr/, que le site néerlandais ne reprend pas (scripts/nl.mjs).
 import { category, navCategories, product } from "./data";
 import { indexableFr, releveFr } from "./fiche-pays";
+import { duels } from "./versus";
+import { PAS_EN_FRANCE } from "../../config/merchants.mjs";
 const iso = (d: Date) => d.toISOString().slice(0, 10), at = (y: number, m: number, d: number) => new Date(Date.UTC(y, m - 1, d));
 const plus = (d: Date, j: number) => new Date(+d + j * 864e5);
 import { mercredis, soldesFr } from "./soldes-fr";
@@ -42,8 +44,19 @@ export function versFr(chemin: string): string | null {
   }
   if (!chemin.startsWith("/") || chemin.startsWith("/fr/") || /^\/(api|pilote|partage)\//.test(chemin) || BELGES.some((r) => r.test(chemin))) return null;
   const f = /^\/produit\/([^/]+)\/$/.exec(chemin); if (f) { const p = product(f[1]); return p && indexableFr(p) ? `/fr${chemin}` : null; }
+  // Comparatif : la variante France forme ses duels sur ses propres fiches, sans les magasins qui ne livrent pas la France (bol…).
+  // Un modèle qui n'a que de ces fiches n'y existe pas, ni le duel : pas de lien vers une page absente.
+  const d = /^\/comparer\/([^/]+)\/$/.exec(chemin); if (d) { const x = duels().find((y) => y.slug === d[1]); return x && [x.a, x.b].every((m) => m.list.some((p) => !PAS_EN_FRANCE.has(p.merchant))) ? `/fr${chemin}` : null; }
   if (chemin.startsWith(RAYON)) return category(chemin.slice(RAYON.length).replace(/\/$/, "")) ? `/fr${chemin}` : null;
   return `/fr${chemin}`;
+}
+// La même règle vue du site néerlandais (src/lib/langue.ts) : chemin = adresse néerlandaise de la page (scripts/nl.mjs traduit ces motifs comme elle),
+// fiche lue sur le site néerlandais (mêmes offres, même calcul indexableFr). Vrai si la jumelle belge de cette page a une jumelle France ouverte aux moteurs.
+export function jumelleFrOuverte(chemin: string): boolean {
+  if (FIXES.has(chemin)) return true;
+  if (!EN_LIGNE || /^\/(api|pilote|partage)\//.test(chemin) || BELGES.some((r) => r.test(chemin))) return false;
+  const f = /^\/produit\/([^/]+)\/$/.exec(chemin); if (f) { const p = product(f[1]); return !!p && indexableFr(p); }
+  return true;
 }
 // Fiche France seulement (magasin qui ne livre pas la Belgique, Costway ; SEULS_FR de config/merchants.mjs) : construite seulement sous /fr/, sans jumelle belge.
 const seuleFr = (chemin: string) => { const f = /^\/fr\/produit\/([^/]+)\/$/.exec(chemin), p = f ? product(f[1]) : undefined; return p && releveFr(p) ? p : null; };

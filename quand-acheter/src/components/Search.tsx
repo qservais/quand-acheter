@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useMemo, useState, type KeyboardEvent, type MouseEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type MouseEvent } from "react";
 import { query, score, search, words } from "@/lib/search";
 import { ouvrir, tel } from "@/lib/ouvrir";
 import { long, photo, type Compact } from "@/lib/index-recherche";
@@ -13,7 +13,9 @@ export function parModele(l: Item[], premier = false): (Item & { n: number })[] 
   for (const i of l) { const k = i.g ?? i.slug, x = m.get(k); if (!x) m.set(k, { ...i, n: 1 }); else if (!premier && c(i) < c(x)) m.set(k, { ...i, n: x.n + 1 }); else x.n++; }
   return [...m.values()];
 }
-const ouvrirIndex = (c: Compact): Db => ({ pages: c.pages, items: c.lignes.map(([name, s, p, r, st, i, via, b, d, g, gb]) => ({ name, slug: long(name, s), p, price: p.toLocaleString("fr-BE", { style: "currency", currency: "EUR" }), cat: c.rayons[r], stock: st === 1, img: photo(i), via, b: c.marques[b], d, g, gb })) });
+// Un seul formateur pour toutes les lignes : toLocaleString en recrée un par prix (près d'une demi-seconde pour l'index entier).
+const EUR = new Intl.NumberFormat("fr-BE", { style: "currency", currency: "EUR" });
+const ouvrirIndex = (c: Compact): Db => ({ pages: c.pages, items: c.lignes.map(([name, s, p, r, st, i, via, b, d, g, gb]) => ({ name, slug: long(name, s), p, price: EUR.format(p), cat: c.rayons[r], stock: st === 1, img: photo(i), via, b: c.marques[b], d, g, gb })) });
 let load: Promise<Db> | null = null;
 export const index = () => (load ??= fetch("/api/recherche.json").then((r) => r.json() as Promise<Compact>).then(ouvrirIndex).catch((e) => { load = null; throw e; }));
 const NONE: Db = { items: [], pages: [] };
@@ -34,6 +36,9 @@ function clavier(e: KeyboardEvent<HTMLFormElement>, q: string, vider: () => void
 export default function Search({ id = "q" }: { id?: string }) {
   const [q, setQ] = useState(""), [db, setDb] = useState<Db | null>(null), [rec, setRec] = useState<Recent[]>([]), on = !!db, { items, pages } = db ?? NONE;
   const start = () => { if (db) return; index().then(setDb, () => {}); };
+  // Souris : l'index (plus d'1 Mo) ne part que si le pointeur reste un instant sur le champ, pas au simple passage.
+  const survol = useRef<ReturnType<typeof setTimeout>>(undefined), attendre = () => { if (db) return; clearTimeout(survol.current); survol.current = setTimeout(start, 150); }, quitter = () => clearTimeout(survol.current);
+  useEffect(() => () => clearTimeout(survol.current), []);
   const tete = id === "hq", garde = (e: MouseEvent) => { if (tete) e.preventDefault(); }, va = (h: string, l: string) => () => noter(h, l);
   // L'index n'est construit qu'au premier usage.
   const idx = useMemo(() => on ? { it: new Map(items.map((i) => [i.slug, words(`${i.name} ${i.cat}`)])), pg: new Map(pages.map((p) => [p.href, words(p.keys)])) } : null, [on, items, pages]);
@@ -47,7 +52,7 @@ export default function Search({ id = "q" }: { id?: string }) {
     addEventListener("keydown", k); return () => removeEventListener("keydown", k); }, [tete, id]);
   return (<form id={`f-${id}`} className="search" role="search" aria-label={id === "q" ? "Accueil" : tete ? "En-tête" : "Raccourcis"} action="/produits/" onKeyDown={(e) => clavier(e, q, () => setQ(""))} onSubmit={() => { if (q.trim()) noter(`/produits/?q=${encodeURIComponent(q.trim())}`, q.trim()); }}>
     <label htmlFor={id}>Quel produit voulez-vous acheter ?</label>
-    <input id={id} name="q" type="search" enterKeyHint="search" autoCorrect="off" spellCheck={false} value={q} onMouseDown={(e) => { if (!pop && tel() && "showPopover" in e.currentTarget) e.preventDefault(); }} onClick={(e) => { if (!pop && tel() && !ouvrir()) e.currentTarget.focus(); }} onPointerEnter={start} onTouchStart={start} onFocus={() => { start(); setRec(lire()); }} onChange={(e) => { start(); setQ(e.target.value); }} placeholder={pop ? "Rechercher un produit" : tete ? "Rechercher un produit, une marque…" : "Quel produit voulez-vous acheter ?"} autoComplete="off" />
+    <input id={id} name="q" type="search" enterKeyHint="search" autoCorrect="off" spellCheck={false} value={q} onMouseDown={(e) => { if (!pop && tel() && "showPopover" in e.currentTarget) e.preventDefault(); }} onClick={(e) => { if (!pop && tel() && !ouvrir()) e.currentTarget.focus(); }} onPointerEnter={attendre} onPointerLeave={quitter} onTouchStart={start} onFocus={() => { start(); setRec(lire()); }} onChange={(e) => { start(); setQ(e.target.value); }} placeholder={pop ? "Rechercher un produit" : tete ? "Rechercher un produit, une marque…" : "Quel produit voulez-vous acheter ?"} autoComplete="off" />
     {link && <ul role="list"><li className="pg"><a href={`/ajouter/?u=${encodeURIComponent(q.trim())}`}><span>Analyser ce lien</span></a></li></ul>}
     {pop && q && <button type="button" className="s-c" aria-label="Effacer la recherche" onClick={(e) => { setQ(""); (e.currentTarget.form?.elements.namedItem("q") as HTMLInputElement)?.focus(); }}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button>}
     {!q && (tete || (pop && rec.length > 0)) && <div className="s-v" onMouseDown={garde}>

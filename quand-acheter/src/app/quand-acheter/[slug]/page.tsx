@@ -94,8 +94,10 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     <Remind id={f.slug} months={f.months} />
     </div>
     {trois.length > 0 && <aside className="qa-3" aria-labelledby="qa-3-t"><h2 id="qa-3-t">Les moins chers en stock</h2>
-      <ol role="list">{trois.map(({ p, o }) => <li key={p.id}><a href={`/produit/${p.slug}/`}><img src={p.image!} srcSet={set(p.image!)} sizes="80px" alt="" width={80} height={80} /><span><b>{brief(p.name, 64)}</b><small><strong>{eur(o.price)}</strong> chez {o.name}</small></span></a></li>)}</ol>
-      <p className="muted">Prix du <time dateTime={day}>{date(day)}</time>, en neuf.</p></aside>}
+      {/* Accès direct au magasin le moins cher (data-z="quand" : clics comptés dans le pilote) ; la carte mène toujours à la fiche et à son historique. */}
+      <ol role="list">{trois.map(({ p, o }) => <li key={p.id}><a href={`/produit/${p.slug}/`}><img src={p.image!} srcSet={set(p.image!)} sizes="80px" alt="" width={80} height={80} /><span><b>{brief(p.name, 64)}</b><small><strong>{eur(o.price)}</strong> chez {o.name}</small></span></a><a className="qa-go" href={o.url} rel={`${o.aff ? "sponsored " : ""}nofollow noopener`} target="_blank" data-m={o.name} data-z="quand" aria-label={`Voir chez ${o.name}`}>Voir ↗</a></li>)}</ol>
+      <p className="muted">Prix du <time dateTime={day}>{date(day)}</time>, en neuf.</p>
+      {trois.some((x) => x.o.aff) && <p className="muted">Liens rémunérés : certains magasins nous versent une commission, sans changer votre prix.</p>}</aside>}
     </div>
     <h2>Les mois favorables</h2>
     <ol className="year">{MONTHS.map((n, i) => { const on = f.months.includes(i + 1); return <li key={n} className={`${on ? "best" : ""}${m === i + 1 ? " now" : ""}`}><span>{n[0].toUpperCase() + n.slice(1)}</span>{on && <small>favorable</small>}{m === i + 1 && !on && <small>ce mois-ci</small>}</li>; })}</ol>

@@ -88,13 +88,18 @@
 .qa-3 small{font-size:14px;color:var(--muted)}
 .qa-3 strong{font-size:17px;font-weight:700;color:var(--ink)}
 .qa-3 .muted{margin:12px 4px 0;font-size:13px}
-@media (hover:hover){.qa-3 a{transition:box-shadow .2s}.qa-3 a:hover{box-shadow:0 0 0 1.5px var(--ink)}}
+/* Carte (vers la fiche) et bouton « Voir » (vers le magasin) côte à côte : deux liens, un seul fond. */
+.qa-3 li{display:flex;align-items:center;gap:6px;padding-right:10px;border-radius:16px;background:var(--paper)}
+.qa-3 li>a:first-child{flex:1;min-width:0;background:none}
+.qa-3 .qa-go{flex:none;display:inline-flex;min-height:44px;padding:0 16px;border-radius:999px;background:var(--ink);color:var(--paper);font-size:14px;font-weight:600;white-space:nowrap}
+.qa-3 .muted+.muted{margin-top:4px}
+@media (hover:hover){.qa-3 li>a:first-child{transition:box-shadow .2s}.qa-3 li>a:first-child:hover{box-shadow:0 0 0 1.5px var(--ink)}.qa-3 .qa-go{transition:opacity .2s}.qa-3 .qa-go:hover{opacity:.82}}
 @media (min-width:1001px){.qa-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,420px);column-gap:clamp(40px,5vw,96px);align-items:start}.qa-3{margin-top:24px}}
 @media (max-width:1000px){
   .qa-top{display:flex;flex-direction:column}.qa-top .qa-l{display:contents}
   .qa-top .qa-l>*{order:3}.qa-top .qa-h1{order:0}.qa-top .qa-vd{order:1}.qa-top .qa-3{order:2;margin:0 0 20px}
 }
-@media (max-width:760px){.qa-3{padding:16px 14px}.qa-3 h2{font-size:18px;margin-bottom:12px}.qa-3 img{width:64px;height:64px}.qa-3 a{padding:8px}}
+@media (max-width:760px){.qa-3{padding:16px 14px}.qa-3 h2{font-size:18px;margin-bottom:12px}.qa-3 img{width:64px;height:64px}.qa-3 a{padding:8px}.qa-3 .qa-go{padding:0 14px}.qa-3 li{padding-right:8px}}
 .qa-vd+.lead{margin-top:0}
 /* Résumés chiffrés des pages coffrets et soldes : sous les produits. */
 .lead.ls-apres{max-width:68ch;margin-top:40px;font-size:clamp(16px,1.3vw,19px)}

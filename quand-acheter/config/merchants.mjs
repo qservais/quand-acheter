@@ -64,6 +64,12 @@ export const MERCHANTS = [
     // Lien de suivi Daisycon (identifiants publics du lien du flux) ; dl = chemin sur lotana.be, pas l'adresse complète (sinon page 404).
     affiliate: (url) => { try { const u = new URL(url); return /(^|\.)lotana\.be$/.test(u.hostname) ? `https://jdt8.net/c/?si=17333&li=1760419&wi=458049&ws=&dl=${encodeURIComponent(u.pathname.replace(/^\//, "") + u.search)}` : url; } catch { return url; } } },
   { id: "steam", livre: ["BE", "FR"], name: "Steam", country: "BE", origin: "https://store.steampowered.com", listOnly: true, productUrl: /store\.steampowered\.com\/app\//, affiliate: (u) => u },
+  // Costway (meubles, jardin, jouets, puériculture, animalerie ; Effinity, programme « Costway - Standard & Network », accepté le 10 décembre 2026) : livre la France, pas la Belgique.
+  // Fiches France seulement (SEULS_FR) : sur quandacheter.com/fr/ uniquement. Prix et nouvelles fiches par son flux produits Effinity
+  // (scripts/effinity.mjs ; effinity = id_affilieur de l'annonceur dans la liste des flux ; rayons : config/effinity.mjs).
+  { id: "costway", livre: ["FR"], name: "Costway", country: "FR", origin: "https://www.costway.fr", listOnly: true, effinity: "660025775", productUrl: /costway\.fr\//,
+    // Lien de suivi Effinity, le même que celui du flux (id_compteur du flux produits, l'adresse de la page en paramètre url).
+    affiliate: (url) => /^https:\/\/track\.effiliation\.com\//.test(url) ? url : `https://track.effiliation.com/servlet/effi.redir?id_compteur=23355714&url=${encodeURIComponent(url)}` },
   // MediaMarkt renvoie 403 aux robots : désactivé (à remplacer par son flux Awin une fois inscrit).
   {
     disabled: true,
@@ -79,3 +85,6 @@ export const MERCHANTS = [
     },
   },
 ];
+// Fiches France seulement : celles des magasins qui ne livrent pas la Belgique (Costway). Elles ne vont que sur la variante France (/fr/) :
+// ni sur quandacheter.com ni sur wanneerkopen.com (src/lib/data.ts, src/lib/offers.ts), jamais reliées par code-barres aux fiches belges (scripts/garder.mjs).
+export const SEULS_FR = new Set(MERCHANTS.filter((m) => m.livre && !m.livre.includes("BE")).map((m) => m.id));

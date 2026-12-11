@@ -4,6 +4,7 @@ import { elsewhere } from "./market";
 import { listed, offers, type Offer } from "./offers";
 import { promo } from "./soldes";
 import { livre, liensBoutiques, PAYS, type Pays } from "./pays";
+import { SEULS_FR } from "../../config/merchants.mjs";
 export const offresPays = (p: Product, pays: Pays = PAYS): Offer[] => offers(p).filter((o) => livre(o.id, pays));
 // « Comparer aussi » : liens des magasins belges et des boutiques françaises qui livrent le pays.
 export const ailleurs = (p: Product, pays: Pays = PAYS) => pays === "BE" ? elsewhere(p.name, p.gtin, p.category)
@@ -15,3 +16,5 @@ export const promoPays = (p: Product, pays: Pays = PAYS) => livre(p.merchant, pa
 export const indexableFr = (p: Product) => listed(p) && offresPays(p, "FR").some((o) => o.stock || o.store);
 // Aucune offre livrable : une offre vide au prix de référence, pour que la page se construise (rien n'est montré comme achetable).
 export const aucune = (p: Product, prix: number): Offer => ({ id: "", name: "", url: "", price: prix, stock: false, date: p.lastSeen, own: false, aff: false });
+// Fiche France seulement (magasin qui ne livre pas la Belgique, Costway) : historique et avis viennent de prix relevés en France, pas en Belgique.
+export const releveFr = (p: Product) => SEULS_FR.has(p.merchant);

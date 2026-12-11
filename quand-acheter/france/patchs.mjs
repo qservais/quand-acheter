@@ -5,8 +5,8 @@ const FICHE = "src/app/produit/[slug]/page.tsx";
 export const PATCHS = [
   // Assistant d'achat masqué en France pour l'instant : il répond avec les dates de soldes et les marchands belges (conception assistant v2).
   ["src/app/layout.tsx", '<nav aria-label="Outils" className="tools"><AssistantPlein /><Suivis /></nav>', '<nav aria-label="Outils" className="tools"><Suivis /></nav>'],
-  // Pays des pages : offres des magasins qui livrent la France, boutiques françaises (src/lib/pays.ts, src/lib/fiche-pays.ts).
-  ["src/lib/pays.ts", 'export const PAYS: Pays = "BE";', 'export const PAYS: Pays = "FR";'],
+  // Pays des pages : offres des magasins qui livrent la France, boutiques françaises, fiches France seulement (src/lib/pays-site.ts, src/lib/data.ts, src/lib/fiche-pays.ts).
+  ["src/lib/pays-site.ts", 'export const PAYS: Pays = "BE";', 'export const PAYS: Pays = "FR";'],
   // France en ligne par définition dans la variante : toutes les jumelles sous /fr/ (src/lib/france.ts, EN_LIGNE).
   ["src/lib/france.ts", 'const EN_LIGNE = process.env.FRANCE_EN_LIGNE === "1";', "const EN_LIGNE = true;"],
   // Construction sous /fr : fichiers de Next dans /fr/_next (rangés là par « france.mjs apres »).
@@ -57,12 +57,13 @@ export const PATCHS = [
   ["src/app/sitemap.ts", "export default function sitemap(): MetadataRoute.Sitemap {", "export default function sitemap(): MetadataRoute.Sitemap { return tout().filter((x) => ouverteFr(new URL(x.url).pathname)); }\nfunction tout(): MetadataRoute.Sitemap {"],
   ["src/app/sitemap.ts", '...["", "/produits",', '...["/fr", "/fr/french-days", "/produits",'],
   ["src/app/sitemap.ts", "allProducts().filter(listed)", "allProducts().filter(indexableFr)"],
-  // Fiche produit France : offres des magasins qui livrent la France, puis les boutiques françaises ; historique marqué « relevé en Belgique ».
-  [FICHE, 'import { elsewhere, ldJson, set } from "@/lib/market";', 'import { ldJson, set } from "@/lib/market";\nimport { ailleurs, aucune, indexableFr, offresPays, promoPays } from "@/lib/fiche-pays";'],
+  // Fiche produit France : offres des magasins qui livrent la France, puis les boutiques françaises ; historique marqué « relevé en Belgique »,
+  // sauf sur les fiches France seulement (Costway : prix relevés en France, releveFr).
+  [FICHE, 'import { elsewhere, ldJson, set } from "@/lib/market";', 'import { ldJson, set } from "@/lib/market";\nimport { ailleurs, aucune, indexableFr, offresPays, promoPays, releveFr } from "@/lib/fiche-pays";'],
   [FICHE, "b = offers(p)[0], n = offers(p).filter((o) => o.stock).length;", "b = offresPays(p)[0] ?? aucune(p, v.current), n = offresPays(p).filter((o) => o.stock).length;"],
   [FICHE, "const pr = promo(p), x", "const pr = promoPays(p), x"],
   [FICHE, "`${brief(p.name, 44)} : indisponible. Prix le plus bas : ${rond(v.minAll)}. Historique des prix et bons mois pour acheter.`",
-    "`${brief(p.name, 44)} : ${ailleurs(p).length ? `où l’acheter en France (${ailleurs(p).slice(0, 3).map((o) => o.name).join(\", \")}), ` : \"\"}historique des prix relevés en Belgique (plus bas : ${rond(v.minAll)}) et bons mois pour acheter.`"],
+    "`${brief(p.name, 44)} : ${ailleurs(p).length ? `où l’acheter en France (${ailleurs(p).slice(0, 3).map((o) => o.name).join(\", \")}), ` : \"\"}historique des prix relevés ${releveFr(p) ? `chez ${mag}` : \"en Belgique\"} (plus bas : ${rond(v.minAll)}) et bons mois pour acheter.`"],
   [FICHE, "robots: { index: listed(p), follow: true }", "robots: { index: indexableFr(p), follow: true }"],
   [FICHE, "m = merchant(p.merchant), pr = promo(p0);", "m = merchant(p.merchant), pr = promoPays(p0);"],
   [FICHE, "const list = offers(p), autres = elsewhere(p.name, p.gtin, p.category).filter((o) => !list.some((x) => x.name === o.name)), top = vitrine(list)[0], cheap = list[0],",
@@ -70,15 +71,15 @@ export const PATCHS = [
   // Données structurées Product : seulement avec une offre livrable en France.
   [FICHE, '...(stale(p) ? [] : [{ "@context": "https://schema.org", "@type": "Product",', '...(stale(p) || !list.length ? [] : [{ "@context": "https://schema.org", "@type": "Product",'],
   [FICHE, "{ q: `Quel est le prix le plus bas de ${p.name} ?`, a: `Le plus bas prix connu chez ${m.name} est",
-    "...(!inS.length && autres.length ? [{ q: `Où acheter ${p.name} en France ?`, a: `Nous ne relevons pas encore de prix chez une boutique qui livre la France. Comparez chez ${autres.map((o) => o.name).join(\", \")}. Le prix relevé en Belgique (${eur(v.current)}) donne un repère.` }] : []),\n    { q: `Quel est le prix le plus bas de ${p.name} ?`, a: `Le plus bas prix relevé en Belgique, chez ${m.name}, est"],
-  [FICHE, "<span>Notre avis</span>", "<span>Notre avis, d’après les prix relevés en Belgique</span>"],
+    "...(!inS.length && autres.length && !releveFr(p) ? [{ q: `Où acheter ${p.name} en France ?`, a: `Nous ne relevons pas encore de prix chez une boutique qui livre la France. Comparez chez ${autres.map((o) => o.name).join(\", \")}. Le prix relevé en Belgique (${eur(v.current)}) donne un repère.` }] : []),\n    { q: `Quel est le prix le plus bas de ${p.name} ?`, a: `Le plus bas prix relevé${releveFr(p) ? \"\" : \" en Belgique,\"} chez ${m.name}${releveFr(p) ? \"\" : \",\"} est"],
+  [FICHE, "<span>Notre avis</span>", "<span>Notre avis{releveFr(p) ? \"\" : \", d’après les prix relevés en Belgique\"}</span>"],
   [FICHE, "<Offres slug={p.slug}", "{list.length > 0 && <Offres slug={p.slug}"],
   [FICHE, "aff: o.aff }))} />", "aff: o.aff }))} />}"],
   [FICHE, '<ul className="pp-else" aria-label="Comparer aussi">',
     '{!list.length && <p className="po-best">{autres.length ? <>Pas encore de prix relevé chez une boutique qui livre la France. Cherchez ce modèle chez :</> : <>Ce modèle n’est vendu que par un magasin belge qui ne livre pas la France.</>}</p>}<ul className="pp-else" aria-label="Boutiques qui livrent la France">'],
-  [FICHE, '<h2 id="prix">Évolution du prix</h2>', '<h2 id="prix">Évolution du prix en Belgique</h2>'],
-  [FICHE, '<p className="pp-lead">{p.name} {stale(p)', '<p className="pp-lead">Relevés faits en Belgique : un repère de tendance pour la France. {p.name} {stale(p)'],
-  [FICHE, "chez {m.name} au {date(p.lastSeen)}.", "chez {m.name} (Belgique) au {date(p.lastSeen)}."],
+  [FICHE, '<h2 id="prix">Évolution du prix</h2>', '<h2 id="prix">Évolution du prix{releveFr(p) ? "" : " en Belgique"}</h2>'],
+  [FICHE, '<p className="pp-lead">{p.name} {stale(p)', '<p className="pp-lead">{!releveFr(p) && "Relevés faits en Belgique : un repère de tendance pour la France. "}{p.name} {stale(p)'],
+  [FICHE, "chez {m.name} au {date(p.lastSeen)}.", "chez {m.name}{releveFr(p) ? \"\" : \" (Belgique)\"} au {date(p.lastSeen)}."],
   // Barre d'achat : sans offre livrable, pas de prix (jamais un prix de magasin belge) et la première boutique française.
   [FICHE, '<div className="buybar">', '{list.length > 0 ? <div className="buybar">'],
   [FICHE, "<Share title={p.name} /></div>",

@@ -1,6 +1,7 @@
 // Awin en direct pour la page pilote (protégée par _middleware.js) : clics, ventes et commissions par annonceur sur 30 jours,
 // lus par le rapport « advertiser » de l'API Awin. Le jeton (secret AWIN_API_TOKEN, copié par « Secrets des Workers ») ne quitte pas le Worker.
-const EDITEUR = 3171293, JOURS = 30, CACHE_S = 1800;
+// Si Awin échoue, la réponse d'erreur est gardée 5 min : Awin n'est rappelé qu'une fois toutes les 5 min au plus.
+const EDITEUR = 3171293, JOURS = 30, CACHE_S = 1800, CACHE_ERREUR_S = 300;
 const H = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" };
 const json = (status, o) => new Response(JSON.stringify(o), { status, headers: H });
 const r2 = (x) => Math.round((Number(x) || 0) * 100) / 100;
@@ -11,8 +12,11 @@ export async function onRequestGet({ request, env }) {
   if (!frais) { const hit = await c.match(cle); if (hit) return new Response(hit.body, { headers: H }); }
   const fin = new Date(), debut = new Date(fin.getTime() - (JOURS - 1) * 864e5), j = (d) => d.toISOString().slice(0, 10);
   const r = await fetch(`https://api.awin.com/publishers/${EDITEUR}/reports/advertiser?startDate=${j(debut)}&endDate=${j(fin)}&region=BE&timezone=UTC`,
-    { headers: { Authorization: `Bearer ${env.AWIN_API_TOKEN}` } });
-  if (!r.ok) return json(200, { configure: true, erreur: `Awin ${r.status}` });
+    { headers: { Authorization: `Bearer ${env.AWIN_API_TOKEN}` } }).catch(() => null);
+  if (!r?.ok) {
+    const err = new Response(JSON.stringify({ configure: true, erreur: r ? `Awin ${r.status}` : "Awin injoignable" }), { headers: { ...H, "Cache-Control": `max-age=${CACHE_ERREUR_S}` } });
+    await c.put(cle, err.clone()); return new Response(err.body, { headers: H });
+  }
   const lignes = (await r.json()).map((x) => ({ nom: String(x.advertiserName ?? x.advertiserId), clics: Number(x.clicks) || 0, ventes: Number(x.totalNo) || 0,
     enAttente: r2(x.pendingComm), acceptees: r2(x.confirmedComm), refusees: r2(x.declinedComm), commission: r2(x.totalComm), montant: r2(x.totalValue) }))
     .filter((x) => x.clics || x.ventes).sort((a, b) => b.commission - a.commission || b.clics - a.clics);

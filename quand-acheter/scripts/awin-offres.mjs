@@ -9,14 +9,24 @@ const JETON = process.env.AWIN_API_TOKEN, EDITEUR = process.env.AWIN_PUBLISHER |
 const SORTIE = path.join(path.dirname(new URL(import.meta.url).pathname), "..", "data", "awin-offres.json");
 if (!JETON) { console.log("[offres awin] AWIN_API_TOKEN absent : offres gardées telles quelles."); process.exit(0); }
 
-async function page(status, n) {
-  const r = await fetch(`https://api.awin.com/publisher/${EDITEUR}/promotions`, {
+// Awin occupé (429, 503, 504) : un seul nouvel essai après Retry-After (60 s sans en-tête, 120 s au plus). Autre refus : abandon direct.
+async function appel(url, options) {
+  for (let essai = 1; ; essai++) {
+    const r = await fetch(url, { ...options, signal: AbortSignal.timeout(30000) });
+    if (r.ok) return r.json();
+    if (essai >= 2 || ![429, 503, 504].includes(r.status)) throw new Error(`Awin a répondu ${r.status}`);
+    const v = r.headers.get("retry-after")?.trim(), s = !v ? NaN : /^\d+$/.test(v) ? Number(v) : (Date.parse(v) - Date.now()) / 1000;
+    const attente = Math.min(s >= 0 ? Math.ceil(s) : 60, 120);
+    console.log(`[offres awin] Awin a répondu ${r.status} : nouvel essai dans ${attente} s.`);
+    await new Promise((ok) => setTimeout(ok, attente * 1000));
+  }
+}
+
+function page(status, n) {
+  return appel(`https://api.awin.com/publisher/${EDITEUR}/promotions`, {
     method: "POST", headers: { Authorization: `Bearer ${JETON}`, "Content-Type": "application/json" },
     body: JSON.stringify({ filters: { membership: "joined", regionCodes: ["BE"], status, type: "all" }, pagination: { page: n, pageSize: 200 } }),
-    signal: AbortSignal.timeout(30000),
   });
-  if (!r.ok) throw new Error(`Awin a répondu ${r.status}`);
-  return r.json();
 }
 
 try {

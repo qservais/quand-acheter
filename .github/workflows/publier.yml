@@ -187,9 +187,6 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm, cache-dependency-path: quand-acheter/package-lock.json }
       - run: npm ci
-      - name: Offres des annonceurs Awin (codes promo, promotions)
-        run: node scripts/awin-offres.mjs
-        env: { AWIN_API_TOKEN: "${{ secrets.AWIN_API_TOKEN }}" }
       # Fiches les plus regardées de la semaine (pastille sur la fiche) : visites Cloudflare Web Analytics ; sans réponse, aucune pastille.
       - name: Fiches les plus regardées
         run: node scripts/populaires.mjs

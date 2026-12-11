@@ -13,7 +13,7 @@ import { idOf, noter, slugify } from "./collect.mjs";
 import { DATA, DIR, json, ouvrir, today } from "./garder.mjs";
 import { CATEGORIES, categorize } from "../config/categories.mjs";
 import { SEULS_NL } from "../config/langues.mjs";
-import { MERCHANTS } from "../config/merchants.mjs";
+import { MERCHANTS, SEULS_FR } from "../config/merchants.mjs";
 const DOSSIER = process.argv[2];
 if (!DOSSIER) { console.error("usage : node scripts/bol-flux-appliquer.mjs <copie de la branche donnees-bol>"); process.exit(1); }
 // Un point par jour : le dernier prix lu remplace celui du même jour.
@@ -25,7 +25,7 @@ const point = (h, prix, n) => h.at(-1)?.[1] === prix ? h : [...h.filter(([d]) =>
 // Lien belge en français : le flux donne la page néerlandaise.
 const be = (u) => u && /^https:\/\/www\.bol\.com\//.test(u) ? u.replace(/^https:\/\/www\.bol\.com\/(nl|be)\/(nl|fr)\//, "https://www.bol.com/be/fr/") : null;
 const flux = await json(path.join(DOSSIER, "bol-flux.json"), null), age = flux ? (Date.now() - Date.parse(flux.genere)) / 36e5 : Infinity;
-const P = []; for (const f of await fs.readdir(DIR)) { const r = await json(path.join(DIR, f)); if (r?.gtin && !SEULS_NL.has(r.merchant)) P.push(r); } // fiches du site néerlandais seul : jamais comparées (comme garder.mjs)
+const P = []; for (const f of await fs.readdir(DIR)) { const r = await json(path.join(DIR, f)); if (r?.gtin && !SEULS_NL.has(r.merchant) && !SEULS_FR.has(r.merchant)) P.push(r); } // fiches du site néerlandais seul ou de la France seule : jamais comparées (comme garder.mjs)
 if (age < 26) {
   const OF = path.join(DATA, "offers.json"), BJ = path.join(DATA, "bol.json"), db = await json(OF, { seen: {}, map: {}, offers: {} }), bol = await json(BJ, {});
   let fiches = 0, offres = 0, courbes = 0;
@@ -74,7 +74,7 @@ const cat = await json(path.join(DOSSIER, "catalogue.json"), null), ageC = cat ?
 if (ageC < 26) {
   const { P: TOUT, garder, fermer, n } = await ouvrir([]), LOT = / \+ |\bset\b|omnidesk|\bomen \d+l\b|desktop|mini ?pc|\bpc de bureau|objectif|\d+ ?mm f\//i;
   const NB = Number(process.env.FLUX_NOUVELLES ?? 150), MAX = Object.fromEntries(CATEGORIES.map((c) => [c.slug, 2 * (c.max ?? 40)]));
-  const pris = new Set([...TOUT.values()].map((r) => code(r.gtin)).filter(Boolean)), parRayon = {}, rejet = new Set(await json(path.join(DATA, "rejected.json"), []));
+  const pris = new Set([...TOUT.values()].filter((r) => !SEULS_FR.has(r.merchant)).map((r) => code(r.gtin)).filter(Boolean)), parRayon = {}, rejet = new Set(await json(path.join(DATA, "rejected.json"), []));
   for (const r of TOUT.values()) parRayon[`${r.merchant}/${r.category}`] = (parRayon[`${r.merchant}/${r.category}`] ?? 0) + 1;
   const NLF = path.join(DATA, "nl.json"), nl = await json(NLF, { rayons: {}, p: {} }), crees = {};
   // Plafond par jour (l'étape repasse dans la journée, flux-journee.yml) : les fiches de ces marchands nées aujourd'hui comptent déjà.

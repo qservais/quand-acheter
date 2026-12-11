@@ -5,9 +5,9 @@ import { MERCHANTS } from "../../config/merchants.mjs";
 import { SELLERS } from "../../config/sellers.mjs";
 import { lienFr, MARCHANDS_FR, PAR_UNIVERS } from "../../config/marchands-fr.mjs";
 import { groupe } from "./data";
-export type Pays = "BE" | "FR";
-// Pays des pages construites : "BE" pour quandacheter.com (et wanneerkopen.com), "FR" pour la variante /fr/ (scripts/france.mjs).
-export const PAYS: Pays = "BE";
+import { PAYS, type Pays } from "./pays-site";
+// Pays des pages construites (src/lib/pays-site.ts) : "BE" pour quandacheter.com (et wanneerkopen.com), "FR" pour la variante /fr/.
+export { PAYS, type Pays };
 // Boutiques françaises qui livrent la Belgique dans « Comparer aussi » des fiches belges. Le site néerlandais n'en montre pas (nl/patchs.mjs).
 export const AVEC_BOUTIQUES_FR = true;
 type Livre = { id: string; livre?: string[] };

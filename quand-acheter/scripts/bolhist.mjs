@@ -1,11 +1,12 @@
 // Historique des prix bol : un relevé par jour des produits au code-barres connu, par notre propre /api/bol (limites de bol respectées).
 import fs from "node:fs/promises";
 import path from "node:path";
+import { SEULS_FR } from "../config/merchants.mjs"; // fiches France seulement : bol ne livre pas la France
 const DATA = path.join(path.resolve(path.dirname(new URL(import.meta.url).pathname), ".."), "data"), today = new Date().toISOString().slice(0, 10);
 const MAX = Number(process.env.BOL_MAX || 330), BASE = process.env.BOL_URL || "https://quandacheter.com/api/bol", sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const json = async (f, d) => { try { return JSON.parse(await fs.readFile(f, "utf8")); } catch { return d; } };
 const file = path.join(DATA, "bol.json"), db = await json(file, {}), P = [];
-for (const f of await fs.readdir(path.join(DATA, "products"))) { const r = await json(path.join(DATA, "products", f)); if (r?.gtin && r.merchant !== "bol" && r.history?.length && Date.now() - Date.parse(r.lastSeen) < 5 * 864e5) P.push(r); }
+for (const f of await fs.readdir(path.join(DATA, "products"))) { const r = await json(path.join(DATA, "products", f)); if (r?.gtin && r.merchant !== "bol" && !SEULS_FR.has(r.merchant) && r.history?.length && Date.now() - Date.parse(r.lastSeen) < 5 * 864e5) P.push(r); }
 // Le plus ancien relevé d'abord ; les produits high-tech avant l'électroménager à égalité.
 P.sort((a, b) => (db[a.id]?.v ?? "").localeCompare(db[b.id]?.v ?? "") || Number(a.merchant !== "coolblue") - Number(b.merchant !== "coolblue"));
 let n = 0, ok = 0, ko = 0;

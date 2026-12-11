@@ -1,7 +1,7 @@
 // Section France (quandacheter.com/fr/) : dates françaises et correspondance des adresses avec le site belge.
 // Pas de texte affiché ici : les textes sont dans src/app/fr/, que le site néerlandais ne reprend pas (scripts/nl.mjs).
 import { category, navCategories, product } from "./data";
-import { indexableFr } from "./fiche-pays";
+import { indexableFr, releveFr } from "./fiche-pays";
 const iso = (d: Date) => d.toISOString().slice(0, 10), at = (y: number, m: number, d: number) => new Date(Date.UTC(y, m - 1, d));
 const plus = (d: Date, j: number) => new Date(+d + j * 864e5);
 import { mercredis, soldesFr } from "./soldes-fr";
@@ -45,7 +45,9 @@ export function versFr(chemin: string): string | null {
   if (chemin.startsWith(RAYON)) return category(chemin.slice(RAYON.length).replace(/\/$/, "")) ? `/fr${chemin}` : null;
   return `/fr${chemin}`;
 }
-// Page France -> page belge, ou null.
-export function versBe(chemin: string): string | null { if (!chemin.startsWith("/fr/")) return null; const be = chemin.slice(3); return versFr(be) === chemin ? be : null; }
-// Page France ouverte aux moteurs : jumelle d'une page belge ouverte, ou page propre à la France.
-export const ouverteFr = (chemin: string) => SEULES_FR.has(chemin) || !!versBe(chemin);
+// Fiche France seulement (magasin qui ne livre pas la Belgique, Costway ; SEULS_FR de config/merchants.mjs) : construite seulement sous /fr/, sans jumelle belge.
+const seuleFr = (chemin: string) => { const f = /^\/fr\/produit\/([^/]+)\/$/.exec(chemin), p = f ? product(f[1]) : undefined; return p && releveFr(p) ? p : null; };
+// Page France -> page belge, ou null (jamais pour une fiche France seulement : pas de hreflang fr-BE vers une page absente).
+export function versBe(chemin: string): string | null { if (!chemin.startsWith("/fr/") || seuleFr(chemin)) return null; const be = chemin.slice(3); return versFr(be) === chemin ? be : null; }
+// Page France ouverte aux moteurs : jumelle d'une page belge ouverte, page propre à la France, ou fiche France seulement indexable (indexableFr).
+export const ouverteFr = (chemin: string) => { if (SEULES_FR.has(chemin) || versBe(chemin)) return true; const p = seuleFr(chemin); return !!p && indexableFr(p); };

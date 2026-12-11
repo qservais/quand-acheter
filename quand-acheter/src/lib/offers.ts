@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { SELLERS } from "../../config/sellers.mjs";
 import { MERCHANTS } from "../../config/merchants.mjs";
-import { allProducts, anciens, buyUrl, indexable, inStock, merchant, partenaire, stale, withVerdict, type Product } from "./data";
+import { allProducts, anciens, buyUrl, indexable, inStock, merchant, partenaire, stale, surCeSite, withVerdict, type Product } from "./data";
 export type Pt = [string, number, 1?]; // 1 : ancien prix
 export type Offer = { id: string; name: string; url: string; price: number; stock: boolean; store?: boolean; date: string; at?: string; own: boolean; aff: boolean; pts?: Pt[] };
 type Raw = { u: string; p: number; s: number; d: string; h?: [string, number][] };
@@ -16,7 +16,7 @@ const memo = new WeakMap<Product, Offer[]>();
 export function offers(p: Product): Offer[] { let l = memo.get(p); if (!l) memo.set(p, l = calculer(p)); return [...l]; }
 function calculer(p: Product): Offer[] {
   const mine: Offer = { id: p.merchant, name: merchant(p.merchant).name, url: buyUrl(p), price: p.history.at(-1)!.p, stock: inStock(p) && !stale(p), date: p.lastSeen, at: p.seenAt, own: true, aff: partenaire(p.merchant) };
-  const rest = Object.entries(load()[p.id] ?? {}).filter(([, o]) => Date.now() - Date.parse(o.d) < 8 * 864e5).map(([id, o]): Offer => ({ id, name: name(id), url: lien(id, o.u), price: o.p, stock: o.s === 1, store: o.s === 2, date: o.d, own: false, aff: partenaire(id), pts: [...anciens(`${p.id}|${id}`).map(([d, x]): Pt => [d, x, 1]), ...(o.h?.length ? o.h : [[o.d, o.p] as Pt])].filter((x, i, t) => i === 0 || x[0] > t[i - 1][0]) }));
+  const rest = Object.entries(load()[p.id] ?? {}).filter(([id, o]) => Date.now() - Date.parse(o.d) < 8 * 864e5 && surCeSite(id)).map(([id, o]): Offer => ({ id, name: name(id), url: lien(id, o.u), price: o.p, stock: o.s === 1, store: o.s === 2, date: o.d, own: false, aff: partenaire(id), pts: [...anciens(`${p.id}|${id}`).map(([d, x]): Pt => [d, x, 1]), ...(o.h?.length ? o.h : [[o.d, o.p] as Pt])].filter((x, i, t) => i === 0 || x[0] > t[i - 1][0]) }));
   return [mine, ...rest].sort((a, b) => Number(b.stock) - Number(a.stock) || Number(!!b.store) - Number(!!a.store) || a.price - b.price || Number(b.aff) - Number(a.aff) || Number(b.own) - Number(a.own));
 }
 export const best = (p: Product) => offers(p)[0];

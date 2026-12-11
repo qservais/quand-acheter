@@ -44,6 +44,14 @@ jobs:
           git diff --cached --quiet && exit 0
           git -c user.name=quandacheter-bot -c user.email=actions@users.noreply.github.com commit -qm "[CF-Pages-Skip] Codes-barres suivis $(date -u +%F)"
           git push -q origin HEAD:donnees-bol || echo "Branche modifiée par le serveur entre-temps : liste envoyée au prochain relevé."
+      # Flux produits Effinity (Costway…) : lus ici, GitHub atteint products.effinity.fr ; rien à installer sur le serveur. Prix du jour et nouvelles fiches
+      # (France seulement pour Costway). Un refus de l'API (même demande deux fois dans l'heure) est repris en journée par flux-journee.yml.
+      - name: Flux produits Effinity (Costway, fiches France seulement)
+        if: ${{ !inputs.offres_seules && !inputs.repasse && steps.fait.outputs.oui != '1' }}
+        continue-on-error: true
+        timeout-minutes: 10
+        run: node scripts/effinity.mjs
+        env: { EFFINITY_API_KEY: "${{ secrets.EFFINITY_API_KEY }}" }
       # Rayons animaux, prix des autres marchands et historique bol : relevés la nuit par le serveur OVH (serveur/releve.sh).
       # Chaque relevé réussi là-bas est sauté ici ; un échec ou un dépôt de plus de 20 heures, et GitHub le fait lui-même.
       - name: Relevés du serveur OVH (branche donnees-releve)

@@ -30,6 +30,13 @@ jobs:
           git fetch -q --depth 1 origin donnees-bol || { echo "Pas de branche donnees-bol."; exit 0; }
           git worktree add -q --detach "$D" FETCH_HEAD
           node scripts/bol-flux-appliquer.mjs "$D"
+      # Flux produits Effinity (Costway…) : lus une fois par jour par le relevé du matin ; s'il n'a pas pu (refus de l'API, panne), repris ici à l'heure suivante.
+      - name: Flux produits Effinity, s'ils n'ont pas été lus aujourd'hui
+        if: steps.pret.outputs.oui == '1'
+        continue-on-error: true
+        timeout-minutes: 10
+        run: node scripts/effinity.mjs
+        env: { EFFINITY_API_KEY: "${{ secrets.EFFINITY_API_KEY }}", EFFINITY_SI_ABSENT: "1" }
       - name: Photos bol du serveur (branche donnees-photos)
         if: steps.pret.outputs.oui == '1'
         continue-on-error: true

@@ -1,11 +1,12 @@
 import fs from "node:fs";
 import path from "node:path";
 import { CATEGORIES } from "../../config/categories.mjs";
-import { MERCHANTS } from "../../config/merchants.mjs";
+import { MERCHANTS, SEULS_FR } from "../../config/merchants.mjs";
 import { SELLERS } from "../../config/sellers.mjs";
 import { SEULS_NL } from "../../config/langues.mjs";
 import { propre } from "../../config/noms-nl.mjs";
 import { verdict, type Verdict } from "./score";
+import { PAYS } from "./pays-site";
 
 export type Point = { d: string; p: number; s: number; a?: 1 }; // a: prix archivé
 export type Product = {
@@ -35,13 +36,17 @@ function calme(p: Product): Product {
   let max = 0, last = 0; const history = p.history.map((h) => { if (!h.s && last && h.p > max * 1.4) return { ...h, p: last }; if (h.s) { last = h.p; max = Math.max(max, h.p); } return h; });
   return { ...p, history };
 }
+// Fiches France seulement (magasin qui ne livre pas la Belgique, config/merchants.mjs) : seulement dans la variante France (PAYS "FR").
+// Ni fiche, ni rayon, ni plan du site, ni recherche, ni bonnes affaires, ni données de l'assistant ou de l'extension sur quandacheter.com et wanneerkopen.com.
+// Vaut aussi pour leurs prix posés sur la fiche d'un autre magasin (src/lib/offers.ts).
+export const surCeSite = (marchand: string) => PAYS === "FR" || !SEULS_FR.has(marchand);
 export function allProducts(): Product[] {
   if (cache) return cache;
   const files = fs.existsSync(DIR) ? fs.readdirSync(DIR).filter((f) => f.endsWith(".json")) : [];
   // QA_LIMITE (vérification locale seulement, jamais en CI) : échantillon = tous les produits des rayons QA_RAYONS, plus un produit sur n ailleurs.
   const lim = Number(process.env.QA_LIMITE) || 0, pas = Math.max(1, Math.floor(files.length / (lim || 1))), qa = new Set((process.env.QA_RAYONS ?? "smartphones,consoles,jeux-video").split(","));
   const garde = (p: Product, i: number) => !lim || qa.has(p.category) || i % pas === 0;
-  cache = files.map((f) => JSON.parse(fs.readFileSync(path.join(DIR, f), "utf8")) as Product).filter(garde)
+  cache = files.map((f) => JSON.parse(fs.readFileSync(path.join(DIR, f), "utf8")) as Product).filter(garde).filter((p) => surCeSite(p.merchant))
     .map(avecAnciens)
     .filter((p) => !SEULS_NL.has(p.merchant)).map((p) => calme(pending({ ...p, name: propre(p.name.replace(/\s+/g, " ")) })))
     .filter((p) => p.history?.length)
@@ -114,7 +119,7 @@ const lire = (f: string) => { try { return JSON.parse(fs.readFileSync(path.join(
 const frais = (d?: string) => !!d && Date.now() - Date.parse(d) < 3 * 864e5;
 function moinsCher(p: Product): { price: number; name: string } | null {
   autres ??= { o: lire("offers.json").offers ?? {}, b: lire("bol.json") };
-  const l = Object.entries(autres.o[p.id] ?? {}).filter(([, o]) => o.s === 1 && o.p > 0 && frais(o.d)).map(([id, o]) => ({ price: o.p, name: (SELLERS as { id: string; name: string }[]).find((s) => s.id === id)?.name ?? MERCHANTS.find((m) => m.id === id)?.name ?? id }));
+  const l = Object.entries(autres.o[p.id] ?? {}).filter(([id, o]) => o.s === 1 && o.p > 0 && frais(o.d) && surCeSite(id)).map(([id, o]) => ({ price: o.p, name: (SELLERS as { id: string; name: string }[]).find((s) => s.id === id)?.name ?? MERCHANTS.find((m) => m.id === id)?.name ?? id }));
   const b = autres.b[p.id], bp = b?.h?.at(-1)?.[1]; if (bp && frais(b?.v)) l.push({ price: bp, name: "Bol" });
   return l.sort((a, b) => a.price - b.price)[0] ?? null;
 }

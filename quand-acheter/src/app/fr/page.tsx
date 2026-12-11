@@ -5,13 +5,14 @@ import { frenchDays, prochainsSoldesFr } from "@/lib/france";
 import { nextBlackFriday } from "@/lib/events";
 import { SITE_URL } from "../../../config/site.mjs";
 import { PAYS } from "@/lib/pays";
+import { releveFr } from "@/lib/fiche-pays";
 import { rayons, nomFr, du, jourFr, NavFr, pageFr, quandCourt, rendezVous } from "./commun";
 
 const annee = () => { const d = new Date(); return d.getMonth() === 11 ? d.getFullYear() + 1 : d.getFullYear(); };
 export const metadata = pageFr({ path: "/fr/", img: "fr-accueil", title: `Quand acheter en France ? Calendrier ${annee()} des soldes et des promos`, description: `Soldes d’hiver et d’été, French Days, Black Friday : les dates ${annee()} en France et le meilleur moment pour acheter une TV, un smartphone, un lave-linge ou un aspirateur.` });
 export default function Page() {
   const m = new Date().getMonth() + 1, r = rendezVous(), s = prochainsSoldesFr(), y = annee(), fd = frenchDays(y), bf = nextBlackFriday();
-  const ce = rayons().filter((c) => c.bestMonths.includes(m)), suivis = allProducts().filter((p) => !stale(p)).length;
+  const ce = rayons().filter((c) => c.bestMonths.includes(m)), vifs = allProducts().filter((p) => !stale(p)), fr = vifs.filter(releveFr).length, suivis = vifs.length - fr;
   const faq = [
     { q: "Quand ont lieu les prochains soldes en France ?", a: `${s.id === "hiver" ? "Soldes d’hiver" : "Soldes d’été"} : ${du(s.from, s.to)}, partout en métropole sauf quelques départements (voir notre page soldes).` },
     { q: `Quand sont les French Days ${y} ?`, a: fd.estime ? `Les dates ne sont pas encore annoncées. Comme chaque année, la première édition devrait se tenir fin avril, vers le ${jourFr(fd.printemps[0])}, et la seconde en septembre.` : `Au printemps ${du(fd.printemps[0], fd.printemps[1])}.` },
@@ -30,6 +31,6 @@ export default function Page() {
     {groups.map((g) => { const l = g.list.filter((c) => rayons().some((x) => x.slug === c.slug)).map(nomFr); return l.length ? <section key={g.name}><h3>{g.name}</h3><div className="chips">{l.map((c) => <a key={c.slug} href={`/fr/meilleur-moment-pour-acheter/${c.slug}/`}>{c.name}</a>)}</div></section> : null; })}
     <section className="pp-faq qa-faq"><h2>Questions fréquentes</h2>{faq.map((x, i) => <details key={x.q} className="acc" open={i === 0}><summary>{x.q.replace(/ \?$/, " ?")}</summary><p>{x.a}</p></details>)}</section>
     <h2>D’où viennent ces conseils</h2>
-    <p className="fr-note">QuandAcheter relève chaque jour le prix de {suivis.toLocaleString("fr-FR")} produits chez des marchands belges et garde leur historique. Les marques, les lancements et les grandes vagues de promotions sont les mêmes des deux côtés de la frontière : les bons mois que nous mesurons valent aussi en France. Les dates de soldes et de fêtes, elles, changent : cette section donne celles de la France. {PAYS === "FR" ? <>Chaque produit a sa <a href="/fr/produits/">fiche France</a> : les offres des boutiques qui livrent la France, les boutiques françaises où le chercher, et l’historique des prix relevé en Belgique comme repère. Vous êtes en Belgique ? <a href="/">quandacheter.com</a>.</> : <>Les prix suivis en Belgique restent sur <a href="/">quandacheter.com</a>.</>}</p>
+    <p className="fr-note">QuandAcheter relève chaque jour le prix de {suivis.toLocaleString("fr-FR")} produits chez des marchands belges{fr > 0 && <> et de {fr.toLocaleString("fr-FR")} produits chez des boutiques françaises</>} et garde leur historique. Les marques, les lancements et les grandes vagues de promotions sont les mêmes des deux côtés de la frontière : les bons mois que nous mesurons valent aussi en France. Les dates de soldes et de fêtes, elles, changent : cette section donne celles de la France. {PAYS === "FR" ? <>Chaque produit a sa <a href="/fr/produits/">fiche France</a> : les offres des boutiques qui livrent la France, les boutiques françaises où le chercher, et l’historique des prix relevé en Belgique comme repère. Vous êtes en Belgique ? <a href="/">quandacheter.com</a>.</> : <>Les prix suivis en Belgique restent sur <a href="/">quandacheter.com</a>.</>}</p>
   </>);
 }

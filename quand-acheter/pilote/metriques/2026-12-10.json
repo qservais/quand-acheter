@@ -1,0 +1,315 @@
+{
+ "jour": "2026-12-10",
+ "genere": "2026-12-11T05:50:35.296Z",
+ "visites": {
+  "total": 83,
+  "belgique": 0,
+  "pagesVues": 92,
+  "pagesVuesBE": 0,
+  "parSite": {
+   "quandacheter.com": {
+    "total": 60,
+    "belgique": 0,
+    "pagesVues": 67,
+    "pagesVuesBE": 0
+   },
+   "wanneerkopen.com": {
+    "total": 21,
+    "belgique": 0,
+    "pagesVues": 23,
+    "pagesVuesBE": 0
+   },
+   "quand-acheter.pages.dev": {
+    "total": 2,
+    "belgique": 0,
+    "pagesVues": 2,
+    "pagesVuesBE": 0
+   }
+  },
+  "parPays": {
+   "CN": 49,
+   "US": 15,
+   "IN": 5,
+   "DZ": 5,
+   "FR": 2,
+   "CA": 2,
+   "BR": 2,
+   "UA": 1,
+   "BJ": 1,
+   "AE": 1
+  },
+  "pagesBE": [],
+  "sourcesBE": [],
+  "appareilsBE": {}
+ },
+ "clics": {
+  "total": 84,
+  "payes": 56,
+  "parMarchand": {
+   "Bol": 27,
+   "Coolblue": 19,
+   "Vanden Borre": 12,
+   "DreamLand": 8,
+   "Cdiscount": 4,
+   "Zooplus": 3,
+   "Gomibo": 2,
+   "LDLC": 2,
+   "MediaMarkt": 2,
+   "Amazon.fr": 1,
+   "Fnac": 1,
+   "IKEA": 1,
+   "Mr Bricolage": 1,
+   "Amazon.com.be": 1
+  },
+  "parZone": {
+   "autres": 11,
+   "barre": 25,
+   "liste": 46,
+   "phrase": 2
+  },
+  "parSite": {
+   "quandacheter.com": 57,
+   "wanneerkopen.com": 27
+  },
+  "pages": [
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/kenwood-multipro-one-touch-foodprocessor-fdm73-480ss-3007748/",
+    "n": 11
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/jumbopack-felix-120-x-80-85-g-44-x-85-g-sachets-offerts-tendres-effiles-boeuf-sa-26908272/",
+    "n": 5
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/tp-link-deco-be68-mesh-wifi-14000-mbit-s-pack-de-3-1210002600354/",
+    "n": 4
+   },
+   {
+    "site": "wanneerkopen.com",
+    "page": "/product/jbl-partybox-encore-2-zwart-met-microphone-0020216/",
+    "n": 4
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/garmin-venu-4-noir-45-mm-969830/",
+    "n": 3
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/philips-2000-series-na231-00-friteuse-unique-autonome-1700-w-friteuse-a-8720389035074/",
+    "n": 3
+   },
+   {
+    "site": "wanneerkopen.com",
+    "page": "/product/garmin-forerunner-165-grijs-wit-944161/",
+    "n": 3
+   },
+   {
+    "site": "wanneerkopen.com",
+    "page": "/product/hisense-rs818n4tfc-7077677/",
+    "n": 3
+   },
+   {
+    "site": "wanneerkopen.com",
+    "page": "/product/jbl-partybox-stage-320-black-0008764/",
+    "n": 3
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/camera-de-surveillance-exterieure-tapo-c610-kit-avec-panneau-solaire-8885020629651/",
+    "n": 2
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/dji-osmo-pocket-4-creator-combo-978119/",
+    "n": 2
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/samsung-nv68a1170bs-ef-2127371/",
+    "n": 2
+   },
+   {
+    "site": "wanneerkopen.com",
+    "page": "/product/brother-hl-l1240w-monochrome-laserprinter-4977766841474/",
+    "n": 2
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/fr/produit/apple-iphone-16-plus-256-go-vert-0195949723971/",
+    "n": 1
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/de-longhi-nespresso-citiz-en167-w-955109/",
+    "n": 1
+   }
+  ],
+  "partPayee": 66.7
+ },
+ "sections": {
+  "tcg": {
+   "visites": 0,
+   "belgique": 0,
+   "pages": []
+  },
+  "coffrets": {
+   "visites": 0,
+   "belgique": 0,
+   "pages": []
+  }
+ },
+ "awin": {
+  "rejoints": [
+   {
+    "id": 16159,
+    "nom": "DreamLand BE"
+   },
+   {
+    "id": 85165,
+    "nom": "Coolblue BE"
+   }
+  ],
+  "enAttente": [
+   {
+    "id": 8396,
+    "nom": "Cofidis BE"
+   },
+   {
+    "id": 9226,
+    "nom": "Credafin BE"
+   },
+   {
+    "id": 12648,
+    "nom": "FNAC BE"
+   },
+   {
+    "id": 12878,
+    "nom": "Zooplus BE"
+   },
+   {
+    "id": 21992,
+    "nom": "Startselect BE"
+   },
+   {
+    "id": 22912,
+    "nom": "Kenwood BE"
+   },
+   {
+    "id": 22917,
+    "nom": "Delonghi BE"
+   },
+   {
+    "id": 25207,
+    "nom": "Back Market BE"
+   },
+   {
+    "id": 25798,
+    "nom": "KitchenAid BE"
+   },
+   {
+    "id": 26721,
+    "nom": "AEG BE"
+   },
+   {
+    "id": 26722,
+    "nom": "AEG Shop BE"
+   },
+   {
+    "id": 31173,
+    "nom": "Electro Depot BE"
+   },
+   {
+    "id": 67540,
+    "nom": "Sony BE"
+   },
+   {
+    "id": 68696,
+    "nom": "Maxi Zoo BE"
+   },
+   {
+    "id": 86417,
+    "nom": "tink BE"
+   },
+   {
+    "id": 125388,
+    "nom": "Pro Breeze (BE)"
+   }
+  ],
+  "ventes7j": {
+   "total": 3,
+   "parStatut": {
+    "pending": 3
+   },
+   "parProgramme": {
+    "Coolblue BE": 2,
+    "DreamLand BE": 1
+   }
+  }
+ },
+ "daisycon": {
+  "acceptes": [
+   "Lotana"
+  ],
+  "enAttente": 10,
+  "refuses": 1,
+  "ventes30j": {
+   "total": 0,
+   "enAttente": 0,
+   "acceptees": 0,
+   "refusees": 0,
+   "parProgramme": {}
+  }
+ },
+ "couverture": {
+  "bol": {
+   "fiches": 11663,
+   "avecOffrePayante": 0
+  },
+  "coolblue": {
+   "fiches": 2232,
+   "avecOffrePayante": 0
+  },
+  "dreamland": {
+   "fiches": 27,
+   "avecOffrePayante": 0
+  },
+  "ikea": {
+   "fiches": 801,
+   "avecOffrePayante": 0
+  },
+  "maxizoo": {
+   "fiches": 167,
+   "avecOffrePayante": 7
+  },
+  "zooplus": {
+   "fiches": 1251,
+   "avecOffrePayante": 302
+  },
+  "zooplusnl": {
+   "fiches": 1096,
+   "avecOffrePayante": 0
+  }
+ },
+ "manque": [],
+ "erreurs": [],
+ "bol": {
+  "periode": [
+   "2026-12-04",
+   "2026-12-10"
+  ],
+  "total": 5,
+  "parStatut": {
+   "Open": 5
+  },
+  "dernierImport": "2026-12-11T00:24:04.149Z",
+  "synchro": {
+   "quand": "2026-12-11T00:24:04.149Z",
+   "etat": "ok",
+   "lignes": 5
+  }
+ }
+}

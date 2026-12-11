@@ -889,7 +889,7 @@ export const MORE: Guide[] = [
    "Écran : 7,9 pouces en 1080p et jusqu’à 120 Hz sur la Switch 2, contre 7 pouces OLED en 720p, aux noirs plus profonds.",
    "Sur le téléviseur : jusqu’à la 4K avec la Switch 2, 1080p avec la Switch OLED.",
    "Stockage : 256 Go dans la Switch 2, 64 Go dans la Switch OLED.",
-   "Prix : 469,99 € conseillés pour la Switch 2 à sa sortie ; la Switch OLED doit coûter nettement moins pour valoir le coup."
+   "Prix : 499,99 € conseillés pour la Switch 2 depuis le 1er septembre 2026 (469,99 € à sa sortie) ; la Switch OLED doit coûter nettement moins pour valoir le coup."
   ],
   "sections": [
    {
@@ -921,7 +921,14 @@ export const MORE: Guide[] = [
    {
     "h": "Quel prix viser",
     "p": [
-     "À sa sortie en juin 2025, la Switch 2 était annoncée à 469,99 € en Europe, ou 509,99 € avec Mario Kart World. Une Switch OLED n’a d’intérêt que si l’écart reste important, par exemple en seconde main ou en promotion."
+     "À sa sortie en juin 2025, la Switch 2 était annoncée à 469,99 € en Europe, ou 509,99 € avec Mario Kart World ; ce pack n’est plus l’offre de référence. Depuis le 1er septembre 2026, le prix conseillé de la Switch 2 seule est de 499,99 €. En Europe, Nintendo n’a pas augmenté le prix de la Switch OLED. Une Switch OLED n’a d’intérêt que si l’écart reste important, par exemple en seconde main ou en promotion."
+    ]
+   },
+   {
+    "h": "Ce qu’on sait au 11 décembre 2026",
+    "p": [
+     "Officiel : la Switch 2 coûte 499,99 € en prix conseillé depuis le 1er septembre 2026. Au Japon seulement, Nintendo a aussi augmenté la Switch OLED en mai 2026.",
+     "Rumeur : selon un seul média, Notebookcheck, Nintendo arrêterait de vendre la Switch, la Switch OLED et la Switch Lite en Europe à partir de mi-février 2027, les magasins pouvant écouler leur stock. Nintendo ne l’a pas confirmé."
     ]
    }
   ],
@@ -930,7 +937,20 @@ export const MORE: Guide[] = [
    {"q": "Les jeux Switch 2 marchent-ils sur la Switch OLED ?", "r": "Non. Les jeux Switch 2 ne fonctionnent que sur la Switch 2. Dans l’autre sens, la Switch 2 lit la plupart des jeux Switch."},
    {"q": "Les Joy-Con de la Switch OLED vont-ils sur la Switch 2 ?", "r": "Oui, sans fil : les anciens Joy-Con et la manette Pro fonctionnent sur la Switch 2, mais ils ne s’attachent pas à la console. Les Joy-Con de la Switch 2 ne se fixent pas sur la Switch OLED."}
   ],
-  "sources": []
+  "sources": [
+   {
+    "name": "Nintendo",
+    "url": "https://www.nintendo.co.jp/corporate/release/en/2026/260508.html"
+   },
+   {
+    "name": "Gematsu",
+    "url": "https://www.gematsu.com/2026/05/switch-2-switch-and-nintendo-switch-online-price-increases-announced"
+   },
+   {
+    "name": "Notebookcheck",
+    "url": "https://www.notebookcheck.net/new-nintendo-switch-mario-kart-bundle-listed-at-eur200-defying-console-price-increases.1404055.0.html"
+   }
+  ]
  },
  {
   "slug": "console-portable-pc",
@@ -2091,20 +2111,27 @@ export const MORE: Guide[] = [
   "title": "Acheter l’iPhone 17 maintenant ou attendre l’iPhone 18 ?",
   "topic": "Mobile",
   "cat": "smartphones",
-  "updated": "2026-12-03",
-  "description": "Si votre téléphone tient jusqu’au printemps, attendez : l’iPhone 18 est attendu vers février ou mars 2027.",
-  "answer": "Si votre téléphone tient jusqu’au printemps, attendez : l’iPhone 18 est attendu vers février ou mars 2027. Si vous devez changer maintenant, suivez le prix de l’iPhone 17, qu’Apple a relevé en septembre 2026.",
+  "updated": "2026-12-11",
+  "description": "Si votre téléphone tient jusqu’au printemps, attendez : l’iPhone 18 est attendu au printemps 2027, en mars selon les derniers rapports.",
+  "answer": "Si votre téléphone tient jusqu’au printemps, attendez : l’iPhone 18 est attendu au printemps 2027, en mars selon les derniers rapports. Si vous devez changer maintenant, suivez le prix de l’iPhone 17, qu’Apple a relevé en septembre 2026.",
   "sections": [
    {
     "h": "Où en est l’iPhone 18 ?",
     "p": [
-     "Apple a présenté l’iPhone 18 Pro et l’iPhone 18 Pro Max le 9 septembre 2026, mais pas le modèle de base. Selon Bloomberg, l’iPhone 18 et l’iPhone 18e sont prévus pour février ou mars 2027. Apple ne l’a pas confirmé."
+     "Apple a présenté l’iPhone 18 Pro et l’iPhone 18 Pro Max le 9 septembre 2026, mais pas le modèle de base. Selon la presse, l’iPhone 18, l’iPhone 18e et l’iPhone Air 2 sortiraient début 2027 ; les derniers rapports, en novembre 2026, parlent de mars. Apple ne l’a pas confirmé."
     ]
    },
    {
     "h": "Le prix de l’iPhone 17 a augmenté",
     "p": [
-     "Lancé à 969 € en Belgique en septembre 2025, l’iPhone 17 coûte 1 119 € chez Apple depuis septembre 2026. Apple a relevé le prix de ses anciens modèles en invoquant le coût de la mémoire. Chez les revendeurs, le prix varie : comparez-le à son historique."
+     "Lancé à 969 € en Belgique en septembre 2025, l’iPhone 17 coûte 1 119 € chez Apple depuis le 9 septembre 2026 (prix constaté en octobre 2026 : vérifiez-le sur le site d’Apple). Apple a relevé le prix de ses anciens modèles, une hausse liée au coût des puces de mémoire et de stockage. Reconditionné, il se trouvait vers 859 € en octobre 2026. Chez les revendeurs, le prix varie : comparez-le à son historique."
+    ]
+   },
+   {
+    "h": "Ce qu’on sait au 11 décembre 2026",
+    "p": [
+     "Officiel : l’iPhone 17 reste le modèle standard de la gamme, à côté des iPhone 18 Pro présentés le 9 septembre 2026.",
+     "Pas encore officiel : l’iPhone 18, l’iPhone 18e et l’iPhone Air 2 sont annoncés par la presse pour le début de 2027. Selon ETNews, les fournisseurs d’écrans se préparent pour un lancement en mars 2027."
     ]
    },
    {
@@ -2118,6 +2145,14 @@ export const MORE: Guide[] = [
    {
     "name": "Apple Belgique",
     "url": "https://www.apple.com/be-fr/shop/buy-iphone"
+   },
+   {
+    "name": "Apple Newsroom",
+    "url": "https://www.apple.com/befr/newsroom/2025/09/apple-introduces-iphone-17/"
+   },
+   {
+    "name": "9to5Mac",
+    "url": "https://9to5mac.com/2026/11/18/iphone-18-iphone-air-2-get-new-release-timing-updates"
    },
    {
     "name": "Forbes",
@@ -2136,26 +2171,34 @@ export const MORE: Guide[] = [
   "annuel": true,
   "topic": "Jeux",
   "cat": "consoles",
-  "updated": "2026-12-03",
-  "description": "Achetez une PS5 si vous voulez jouer dans l’année : Sony n’a annoncé ni date ni prix pour la PS6, et plusieurs analystes l’attendent en 2028.",
-  "answer": "Achetez une PS5 si vous voulez jouer dans l’année : Sony n’a annoncé ni date ni prix pour la PS6, et plusieurs analystes l’attendent en 2028. Visez une promotion, car le prix conseillé a encore augmenté en avril 2026.",
+  "updated": "2026-12-11",
+  "description": "Achetez une PS5 si vous voulez jouer dans l’année : Sony n’a annoncé ni date ni prix pour la PS6, attendue fin 2027 ou en 2028 selon les fuites et les analystes.",
+  "answer": "Achetez une PS5 si vous voulez jouer dans l’année : Sony n’a annoncé ni date ni prix pour la PS6, attendue fin 2027 ou en 2028 selon les fuites et les analystes. Visez une promotion, car le prix conseillé a encore augmenté en avril 2026.",
   "resume": [
-   "PS6 : ni date ni prix annoncés par Sony ; plusieurs analystes l’attendent en 2028.",
+   "PS6 : ni date ni prix annoncés par Sony ; les fuites parlent de fin 2027, d’autres estimations de 2028.",
    "Prix conseillés de la PS5 depuis le 2 avril 2026 : 649,99 € avec lecteur, 599,99 € en numérique, 899,99 € pour la Pro.",
-   "Les meilleures promotions arrivent autour du Black Friday et des fêtes.",
+   "Le Black Friday est passé : restent les promotions des fêtes, puis les soldes de janvier.",
    "La PS5 Pro se justifie surtout avec un téléviseur 4K récent."
   ],
   "sections": [
    {
     "h": "Quand sort la PS6 ?",
     "p": [
-     "Sony n’a fixé ni date ni prix, selon son patron. Les estimations varient : fin 2027 pour certaines fuites, 2028 ou plus tard selon Bloomberg et plusieurs analystes."
+     "Sony n’a fixé ni date ni prix, selon son patron, Hiroki Totoki, qui cite la pénurie de mémoire liée à la demande de l’IA. Le 5 novembre 2026, Sony a seulement dit que sa prochaine console avançait comme prévu. Les estimations varient : fin 2027 pour certaines fuites, 2028 ou plus tard selon Bloomberg et plusieurs analystes."
     ]
    },
    {
     "h": "Le prix de la PS5 a augmenté",
     "p": [
-     "Depuis le 2 avril 2026, les prix conseillés en Europe sont de 649,99 € pour la PS5 avec lecteur, 599,99 € pour l’édition numérique et 899,99 € pour la PS5 Pro. Les promotions se concentrent autour du Black Friday et des fêtes."
+     "Depuis le 2 avril 2026, les prix conseillés en Europe sont de 649,99 € pour la PS5 avec lecteur, 599,99 € pour l’édition numérique et 899,99 € pour la PS5 Pro. Les promotions se concentrent autour du Black Friday et des fêtes ; en décembre, il reste celles de fin d’année et les soldes de janvier."
+    ]
+   },
+   {
+    "h": "Ce qu’on sait au 11 décembre 2026",
+    "p": [
+     "Officiel : Sony n’a annoncé ni date, ni prix, ni nom pour la PS6. Il dit seulement que sa prochaine console avance comme prévu.",
+     "Rumeur : des fuites annoncent une sortie pour les fêtes 2027, d’autres estimations parlent de 2028 ou plus tard. Certains analystes s’attendent à un prix au-delà de 1 000 dollars, à cause du coût de la mémoire. Rien n’est confirmé.",
+     "La seule nouvelle machine de Sony en décembre 2026 est une PlayStation Portal avec stockage intégré, vendue au Japon seulement depuis le 10 décembre. Ce n’est ni une nouvelle PS5 ni la PS6."
     ]
    },
    {
@@ -2165,7 +2208,7 @@ export const MORE: Guide[] = [
     ]
    }
   ],
-  "questions": [{"q": "Quand la PS5 devient-elle moins chère ?", "r": "Autour du Black Friday et des fêtes de fin d’année : c’est là que se concentrent les promotions. Le prix conseillé, lui, a augmenté le 2 avril 2026."}],
+  "questions": [{"q": "Quand la PS5 devient-elle moins chère ?", "r": "Autour du Black Friday et des fêtes de fin d’année : c’est là que se concentrent les promotions. Après le Black Friday, restent les fêtes et les soldes de janvier. Le prix conseillé, lui, a augmenté le 2 avril 2026."}],
   "sources": [
    {
     "name": "PlayStation Blog",
@@ -2174,6 +2217,14 @@ export const MORE: Guide[] = [
    {
     "name": "Tbreak",
     "url": "https://tbreak.com/ps6-release-date/"
+   },
+   {
+    "name": "TweakTown",
+    "url": "https://www.tweaktown.com/news/113148/sony-says-playstation-6-release-date-and-pricing-are-still-up-in-the-air/index.html"
+   },
+   {
+    "name": "CBR",
+    "url": "https://www.cbr.com/playstation-new-hardware-reveal-december-10/"
    }
   ]
  },
@@ -2183,20 +2234,26 @@ export const MORE: Guide[] = [
   "title": "Acheter le Galaxy S26 maintenant ou attendre le S27 ?",
   "topic": "Mobile",
   "cat": "smartphones",
-  "updated": "2026-12-03",
-  "description": "Le Galaxy S27 est attendu fin janvier ou début février 2027.",
-  "answer": "Le Galaxy S27 est attendu fin janvier ou début février 2027. Si vous pouvez patienter deux mois, attendez : l’arrivée d’un nouveau modèle fait souvent baisser le précédent.",
+  "updated": "2026-12-11",
+  "description": "Selon la presse, le Galaxy S27 serait présenté en janvier ou février 2027. Samsung ne l’a pas encore annoncé.",
+  "answer": "Selon la presse, le Galaxy S27 serait présenté en janvier ou février 2027. Si vous pouvez patienter deux mois, attendez : l’arrivée d’un nouveau modèle fait souvent baisser le précédent. Le S26 est toutefois déjà souvent en promotion.",
   "sections": [
    {
     "h": "Quand sort le Galaxy S27 ?",
     "p": [
-     "Samsung ne l’a pas encore annoncé. Ses Galaxy S sont présentés en début d’année : le S25 le 22 janvier 2025, le S26 le 25 février 2026. La presse spécialisée attend le S27 fin janvier ou début février 2027."
+     "Samsung ne l’a pas encore annoncé. Ses Galaxy S sont présentés en début d’année : le S25 le 22 janvier 2025, le S26 le 25 février 2026, en vente en Belgique dès le 11 mars 2026. Selon la presse spécialisée, le S27 serait présenté entre janvier et février 2027 ; ce n’est pas confirmé."
     ]
    },
    {
     "h": "Le S26 en attendant",
     "p": [
-     "Comparez son prix du jour à son plus bas connu. Quand l’écart est faible, attendre deux mois rapporte peu."
+     "Comparez son prix du jour à son plus bas connu. Quand l’écart est faible, attendre deux mois rapporte peu.", "Les revendeurs belges le soldent déjà nettement : en décembre 2026, MediaMarkt affichait le S26 512 Go à 927 € au lieu de 1 179 €. Une grosse baisse supplémentaire à la sortie du S27 n’est donc pas garantie."
+    ]
+   },
+   {
+    "h": "Ce qu’on sait au 11 décembre 2026",
+    "p": [
+     "Rumeur : selon ETNews, Samsung prévoit quatre modèles (S27, S27+, S27 Pro et S27 Ultra) pour le premier trimestre 2027. Les dates citées vont de mi-janvier à février. Samsung n’a rien confirmé."
     ]
    },
    {
@@ -2210,6 +2267,14 @@ export const MORE: Guide[] = [
    {
     "name": "Samsung Newsroom",
     "url": "https://news.samsung.com/global/galaxy-unpacked-2026-a-first-look-at-the-galaxy-s26-series-samsungs-most-intuitive-ai-phone-yet"
+   },
+   {
+    "name": "Samsung Belgique",
+    "url": "https://news.samsung.com/be_fr/les-belges-choisissent-massivement-le-galaxy-s26-ultra"
+   },
+   {
+    "name": "Android Headlines",
+    "url": "https://www.androidheadlines.com/2026/07/four-galaxy-s27-phones-and-four-foldables-samsungs-2027-lineup-is-massive.html"
    }
   ]
  },
@@ -2219,14 +2284,14 @@ export const MORE: Guide[] = [
   "title": "Switch 2 : acheter maintenant ou attendre ?",
   "topic": "Jeux",
   "cat": "consoles",
-  "updated": "2026-12-03",
+  "updated": "2026-12-11",
   "description": "Achetez-la quand une promotion ou un pack la ramène vers son ancien prix : Nintendo a relevé le prix conseillé de 469,99 € à 499,99 € en Europe le 1er septembre 2026, et aucune autre version n’est annoncée.",
   "answer": "Achetez-la quand une promotion ou un pack la ramène vers son ancien prix : Nintendo a relevé le prix conseillé de 469,99 € à 499,99 € en Europe le 1er septembre 2026, et aucune autre version n’est annoncée.",
   "sections": [
    {
     "h": "Un prix en hausse",
     "p": [
-     "Lancée le 5 juin 2025 à 469,99 €, la Switch 2 coûte 499,99 € en prix conseillé depuis le 1er septembre 2026."
+     "Lancée le 5 juin 2025 à 469,99 €, la Switch 2 coûte 499,99 € en prix conseillé depuis le 1er septembre 2026, soit 30 € de plus. Nintendo invoque l’évolution du marché."
     ]
    },
    {
@@ -2249,7 +2314,11 @@ export const MORE: Guide[] = [
    },
    {
     "name": "Nintendo Life",
-    "url": "https://www.nintendolife.com/news/2026/08/nintendo-details-switch-2-price-increase-for-the-uk"
+    "url": "https://www.nintendolife.com/news/2026/05/nintendo-announces-sweeping-price-hikes-for-switch-2"
+   },
+   {
+    "name": "VGC",
+    "url": "https://www.videogameschronicle.com/news/nintendo-confirms-switch-2-price-rises-consoles-now-500-in-the-us/"
    }
   ]
  },

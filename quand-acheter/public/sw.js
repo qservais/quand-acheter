@@ -11,7 +11,7 @@ self.addEventListener("activate", (e) => e.waitUntil(self.clients.claim()));
 self.addEventListener("push", (e) => {
   let d = {}; try { d = e.data?.json() ?? {}; } catch {}
   const nl = /wanneerkopen/.test(ORIGINE), titre = texte(d.t, 120) || (nl ? "Een van je producten is in prijs gedaald" : "Un de vos produits a baissé");
-  const options = { body: texte(d.b, 300), icon: "/apple-icon", data: { url: sur(d.u) }, lang: nl ? "nl-BE" : "fr-BE" };
+  const options = { body: texte(d.b, 300), icon: "/icones/192.png", data: { url: sur(d.u) }, lang: nl ? "nl-BE" : "fr-BE" };
   if (texte(d.g, 32)) options.tag = texte(d.g, 32);
   e.waitUntil(self.registration.showNotification(titre, options));
 });

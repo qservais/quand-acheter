@@ -25,5 +25,7 @@ body:has(input[type=search]:focus) :is(.tabbar,.buybar){display:none}
 .qc-ranges button{min-height:44px}.qc-plot{touch-action:pan-y}
 .site-foot{gap:48px;margin-top:64px;padding-block:48px 24px}.foot{gap:32px 16px}}
 @media (max-width:340px){.products{gap:24px 6px}.buybar .pp-buy span{display:none}}
-@media (max-height:480px) and (orientation:landscape){.site-head{position:relative}.jump{top:0}}/* Audit UX : réserve sous le pied de page la place du bouton assistant flottant (52 px + marge) au-dessus de la barre d'onglets. */
+@media (max-height:480px) and (orientation:landscape){.site-head{position:relative}.jump{top:0}}
+/* Audit UX : réserve sous le pied de page la place du bouton assistant flottant (52 px + marge) au-dessus de la barre d'onglets. */
 @media (max-width:760px){.site-foot{padding-bottom:64px}}
+

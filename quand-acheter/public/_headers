@@ -18,8 +18,6 @@
   Cache-Control: public, max-age=86400
 /_next/static/*
   Cache-Control: public, max-age=31536000, immutable
-/apple-icon*
-  Content-Type: image/png
 /rappel/*
   Content-Type: text/calendar; charset=utf-8
 /baisses.xml

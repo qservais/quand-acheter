@@ -28,6 +28,7 @@ import PriceChart from "@/components/PriceChart";
 import Icon from "@/components/Icon";
 import Follow from "@/components/Follow";
 import Offres from "@/components/Offres";
+import { populaire } from "@/lib/populaires";
 import ExtensionEncart from "@/components/ExtensionEncart";
 import LogoMarchand from "@/components/LogoMarchand";
 import { elsewhere, ldJson, set } from "@/lib/market";
@@ -114,6 +115,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         {p.brand && <p className="pp-brand">{p.brand}</p>}
         <h1 className="pp-name"><Name name={p.name} brand={p.brand} /></h1>
         {fc?.fiche?.(p)}
+        {populaire(p) && <p className="pp-pop" title="D’après les visites des 7 derniers jours sur le site">Parmi les plus regardés du rayon cette semaine</p>}
         <div className={`pp-call ${v.tone}`}>
           {(v.tone === "good" || v.tone === "wait") && <Icon id={v.tone === "good" ? "acheter" : "attendre"} />}<span>Notre avis</span><strong>{v.label}</strong><p>{sentence}</p>
           {v.fakePromo && <p><b>Fausse promo ?</b> le prix a d’abord été remonté ce mois-ci. Plus bas sur 3 mois : {eur(v.min90)}.</p>}

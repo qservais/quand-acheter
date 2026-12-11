@@ -60,6 +60,12 @@ jobs:
       - name: Offres des annonceurs Awin (codes promo, promotions)
         run: node scripts/awin-offres.mjs
         env: { AWIN_API_TOKEN: "${{ secrets.AWIN_API_TOKEN }}" }
+      # Fiches les plus regardées de la semaine (pastille sur la fiche) : visites Cloudflare Web Analytics ; sans réponse, aucune pastille.
+      - name: Fiches les plus regardées
+        run: node scripts/populaires.mjs
+        continue-on-error: true
+        timeout-minutes: 2
+        env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_API_TOKEN }}", CLOUDFLARE_ACCOUNT_ID: "${{ secrets.CLOUDFLARE_ACCOUNT_ID }}" }
       # Images de partage déjà dessinées (une par contenu de carte) : seules les cartes changées sont redessinées.
       - name: Images de partage déjà dessinées
         uses: actions/cache/restore@v4
@@ -121,6 +127,12 @@ jobs:
       - name: Offres des annonceurs Awin (codes promo, promotions)
         run: node scripts/awin-offres.mjs
         env: { AWIN_API_TOKEN: "${{ secrets.AWIN_API_TOKEN }}" }
+      # Fiches les plus regardées de la semaine (pastille sur la fiche) : visites Cloudflare Web Analytics ; sans réponse, aucune pastille.
+      - name: Fiches les plus regardées
+        run: node scripts/populaires.mjs
+        continue-on-error: true
+        timeout-minutes: 2
+        env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_API_TOKEN }}", CLOUDFLARE_ACCOUNT_ID: "${{ secrets.CLOUDFLARE_ACCOUNT_ID }}" }
       - name: Images de partage déjà dessinées
         uses: actions/cache/restore@v4
         with: { path: "${{ runner.temp }}/partage", key: "partage-nl-${{ github.run_id }}", restore-keys: "partage-nl-" }
@@ -178,6 +190,12 @@ jobs:
       - name: Offres des annonceurs Awin (codes promo, promotions)
         run: node scripts/awin-offres.mjs
         env: { AWIN_API_TOKEN: "${{ secrets.AWIN_API_TOKEN }}" }
+      # Fiches les plus regardées de la semaine (pastille sur la fiche) : visites Cloudflare Web Analytics ; sans réponse, aucune pastille.
+      - name: Fiches les plus regardées
+        run: node scripts/populaires.mjs
+        continue-on-error: true
+        timeout-minutes: 2
+        env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_API_TOKEN }}", CLOUDFLARE_ACCOUNT_ID: "${{ secrets.CLOUDFLARE_ACCOUNT_ID }}" }
       - name: Construire quandacheter.com/fr/
         run: |
           ( while sleep 20; do free -m | awk '/Mem/{print $3}'; done > /tmp/memoire.log ) & VEILLE=$!

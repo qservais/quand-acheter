@@ -9,3 +9,4 @@ next-env.d.ts
 /extension/dist/
 /extension/*.zip
 .france/
+/data/populaires.json

@@ -50,7 +50,7 @@ export const collections = (): Collection[] => cache ??= (() => {
     out.push({ slug: e.slug, kind: "envie", path: `/selection/${e.slug}/`, title: noel ? `${e.h1} : cadeaux de Noël au bon prix en Belgique` : `${e.h1} : au bon prix en Belgique`, h1: e.h1, short: e.short, cats, ton: e.ton, items, ok: items.length >= 6 }); }
   const by = new Map<string, Item[]>(), noms = new Map<string, Map<string, number>>();
   for (const p of ps) { const k = cle(p.brand ?? ""); if (!k) continue; by.set(k, [...(by.get(k) ?? []), p]); const n = noms.get(k) ?? new Map(); n.set(p.brand!.trim(), (n.get(p.brand!.trim()) ?? 0) + 1); noms.set(k, n); }
-  for (const [k, l] of by) { const b = NOM[k] ?? [...noms.get(k)!].toSorted((x, y) => y[1] - x[1])[0][0]; const items = solo(l.toSorted(order)); if (l.length < 4) continue; out.push({ slug: slugify(b), kind: "marque", path: `/marque/${slugify(b)}/`, title: `${b} : prix, baisses et bons moments en Belgique`, h1: b, short: b, items, ok: l.filter(inStock).length >= 5 && items.length >= 5 }); }
+  for (const [k, l] of by) { const b = NOM[k] ?? [...noms.get(k)!].toSorted((x, y) => y[1] - x[1])[0][0]; const items = solo(l.toSorted(order)); if (l.length < 4) continue; out.push({ slug: slugify(b), kind: "marque", path: `/marque/${slugify(b)}/`, title: `${b} : prix, promos et soldes en Belgique`, h1: b, short: b, items, ok: l.filter(inStock).length >= 5 && items.length >= 5 }); }
   return out;
 })();
 export const kind = (k: Collection["kind"]) => collections().filter((c) => c.kind === k && c.ok);

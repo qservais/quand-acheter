@@ -14,7 +14,7 @@
 /* Vue Année */
 .cal-grille{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
 .cal-m{position:relative;display:flex;flex-direction:column;gap:6px;min-height:176px;padding:20px 20px 18px;border-radius:var(--r);background:var(--sand);outline:none;cursor:default;transition:background-color .25s var(--ease),box-shadow .25s var(--ease),translate .25s var(--ease)}
-.cal-m h2{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0;font-size:22px;letter-spacing:-.02em}
+.cal-m h2{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 8px;min-width:0;margin:0;font-size:22px;letter-spacing:-.02em}
 .cal-m h2 small{padding:3px 10px;border-radius:var(--pill);background:var(--red);color:var(--paper);font-size:12px;font-weight:600;letter-spacing:0;white-space:nowrap}
 .cal-ev{margin:0;min-height:1.4em;font-size:14px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cal-n{margin:auto 0 0;font-size:15px}.cal-n b{font-size:28px;letter-spacing:-.03em;margin-right:4px}

@@ -298,3 +298,6 @@ html .site-head .bande a.bd-s{flex:none;min-height:30px;margin-inline:0 2px;padd
 /* Menu sur 320 à 359 px : la croix garde son nom « Fermer » (lu) mais n'affiche que l'icône, pour tenir dans l'écran ; les longs noms d'univers se coupent. */
 @media (max-width:359px){.menu .menu-x{width:44px;padding:0;justify-content:center}.menu .menu-x span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
   .menu .uv-r label{hyphens:auto;overflow-wrap:anywhere}}
+/* Bulle des outils sur grand écran (marge de 45 px) : un rond de 40 px logé dans la marge de droite, qui ne recouvre plus le bord des cartes
+   quand la page défile sous elle (il en couvrait 35 × 56 px à 1440 px). Au survol, elle s'allonge toujours pour afficher « Outils ». */
+@media (min-width:901px){.dock-b{right:4px;bottom:16px;width:40px;min-height:40px;height:40px;padding-left:9px;gap:14px}}

@@ -27,8 +27,6 @@ const USAGE = /traces d.utilisation|refurb|reconditionn|occasion|seconde? ?(main
 // Le plancher ne compte que les offres neuves : un reconditionné moins cher ne doit pas écarter tous les prix neufs.
 const accroche = (all: ReturnType<typeof rows>) => { const neuf = all.filter((x) => x.stock && !USAGE.test(x.p.name)), lo = Math.min(...all.filter((x) => x.known && !USAGE.test(x.p.name)).map((x) => x.lo));
   return neuf.filter((x) => !Number.isFinite(lo) || x.p.v.current <= lo * 1.5); };
-// Pour « le moins cher en stock » : si le plafond écarte tout, on garde toutes les offres neuves en stock.
-const neufs = (all: ReturnType<typeof rows>) => { const r = accroche(all); return r.length ? r : all.filter((x) => x.stock && !USAGE.test(x.p.name)); };
 const nb = (t: string) => t.replace(/ ([?!:;])/g, "\u00a0$1");
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const f = get((await params).slug); if (!f) return {};
@@ -45,18 +43,20 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const f = get((await params).slug); if (!f) notFound();
-  const c = category(f.cat)!, pr = promos(members(f))[0], all = rows(f), here = all.filter((x) => x.stock), prices = here.map((x) => x.p.v.current).sort((a, b) => a - b), m = new Date().getMonth() + 1;
+  const c = category(f.cat)!, pr = promos(members(f))[0], all = rows(f), m = new Date().getMonth() + 1;
+  // En stock chez au moins un magasin, à son meilleur prix : un modèle épuisé chez le magasin de sa fiche mais vendu ailleurs (DreamLand, Bol…) compte aussi.
+  const dispo = all.map((x) => ({ x, o: best(x.p) })).filter((y) => y.o.stock), here = dispo.map((y) => y.x), prices = dispo.map((y) => y.o.price).sort((a, b) => a - b);
   const day = all.map((x) => x.p.lastSeen).sort().at(-1)!, date = (d: string) => new Date(d).toLocaleDateString("fr-BE", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
-  const cheap = [...here].sort((a, b) => a.p.v.current - b.p.v.current)[0], floor = all.filter((x) => x.known).sort((a, b) => a.lo - b.lo)[0];
+  const cheap = [...dispo].sort((a, b) => a.o.price - b.o.price)[0], floor = all.filter((x) => x.known).sort((a, b) => a.lo - b.lo)[0];
   // Le moins cher en neuf : un article d'occasion ou de seconde chance ne répond pas à la question.
-  const moins = neufs(all).map((x) => ({ p: x.p, o: best(x.p) })).filter((y) => y.o.stock).sort((a, b) => a.o.price - b.o.price)[0];
-  const atLow = here.filter((x) => x.known && x.gap < 0.01), next = f.months.toSorted((a, b) => a - b).find((x) => x >= m) ?? Math.min(...f.months);
+  const moins = dispo.filter((y) => !USAGE.test(y.x.p.name)).map((y) => ({ p: y.x.p, o: y.o })).sort((a, b) => a.o.price - b.o.price)[0];
+  const atLow = all.filter((x) => x.stock && x.known && x.gap < 0.01), next = f.months.toSorted((a, b) => a - b).find((x) => x >= m) ?? Math.min(...f.months);
   const faq = [
     { q: `Quel est le meilleur moment pour acheter ${f.one} ?`, a: f.answer },
     { q: `Faut-il acheter ${f.one} en ${MONTHS[m - 1]} ?`, a: f.months.includes(m) ? `${MONTHS[m - 1][0].toUpperCase() + MONTHS[m - 1].slice(1)} fait partie des mois favorables. Vérifiez la courbe du modèle avant d’acheter.` : `Ce n’est pas une période particulièrement favorable. La prochaine est en général ${MONTHS[next - 1]}.` },
     // « Où acheter X le moins cher ? » : le modèle et le magasin les moins chers du jour, tous marchands confondus.
     ...(moins ? [{ q: `Où acheter ${f.one} le moins cher ?`, a: `Au ${date(moins.o.date)}, le moins cher en stock est ${moins.p.name}, à ${eur(moins.o.price)} chez ${moins.o.name}.${floor ? ` Le plus bas prix connu de la famille est ${eur(floor.lo)} (${floor.p.name}, le ${date(floor.low.d)}).` : ""}` }]
-      : cheap ? [{ q: `Quel est le prix le plus bas aujourd’hui ?`, a: `${cheap.p.name} à ${eur(cheap.p.v.current)}, au ${date(cheap.p.lastSeen)}.${floor ? ` Le plus bas prix connu de la famille est ${eur(floor.lo)} (${floor.p.name}, le ${date(floor.low.d)}).` : ""}` }] : []),
+      : cheap ? [{ q: `Quel est le prix le plus bas aujourd’hui ?`, a: `${cheap.x.p.name} à ${eur(cheap.o.price)}, au ${date(cheap.o.date)}.${floor ? ` Le plus bas prix connu de la famille est ${eur(floor.lo)} (${floor.p.name}, le ${date(floor.low.d)}).` : ""}` }] : []),
     ...f.points.map(([q, a]) => ({ q, a })),
   ];
   // « CPU 18 Cœurs / GPU 40 Cœurs » et « 18 CPU / 40 GPU » : une seule écriture, et « 48 Go » ne se coupe pas.
@@ -75,7 +75,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         .sort((a, b) => Number(!a.x.stock) - Number(!b.x.stock) || best(a.x.p).price - best(b.x.p).price) }; }); })();
   // Haut de page : le verdict du mois (mois favorables du modèle) et les trois modèles en stock les moins chers aujourd'hui, un par modèle, en neuf.
   const v = verdictMois(f.months);
-  const trois = (() => { const vus = new Set<string>(); return here.filter((x) => x.p.image && !/traces d.utilisation|refurb|reconditionn|occasion|seconde? ?(main|chance)/i.test(x.p.name)).map((x) => ({ p: x.p, o: best(x.p) })).filter((y) => y.o.stock).sort((a, b) => a.o.price - b.o.price)
+  const trois = (() => { const vus = new Set<string>(); return dispo.filter((y) => y.x.p.image && !USAGE.test(y.x.p.name)).map((y) => ({ p: y.x.p, o: y.o })).sort((a, b) => a.o.price - b.o.price)
     .filter((y) => { const k = split(y.p.name, y.p.brand).base.toLowerCase(); return !vus.has(k) && !!vus.add(k); }).slice(0, 3); })();
   const sib = families.filter((x) => x.cat === f.cat && x.slug !== f.slug), guides = GUIDES.filter((g) => g.cat === f.cat).slice(0, 4);
   const ld = [{ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Accueil", item: `${SITE_URL}/` }, { "@type": "ListItem", position: 2, name: "Quand acheter", item: `${SITE_URL}/quand-acheter/` }, { "@type": "ListItem", position: 3, name: f.name }] },

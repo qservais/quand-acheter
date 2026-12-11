@@ -16,10 +16,10 @@ export default function BesoinTout({ items, faces, marques, exemples, ph }: { it
       <h2 id="bs-t">Décrivez votre besoin</h2>
       <p className="bs-l">{fine("Écrivez ce qu’il vous faut avec vos mots : on choisit trois modèles en stock, au prix d’aujourd’hui.")}</p>
       <form className="bs-f" role="search" onSubmit={(ev) => { ev.preventDefault(); setQ(t); }}>
-        <input id="bs-q" type="search" aria-label="Décrivez votre besoin" value={t} onChange={(ev) => setT(ev.target.value)} placeholder={ph} autoComplete="off" enterKeyHint="search" maxLength={200} />
+        <input id="bs-q" type="search" aria-label="Décrivez votre besoin" value={t} onChange={(ev) => setT(ev.target.value)} placeholder={fine(ph)} autoComplete="off" enterKeyHint="search" maxLength={200} />
         <button type="submit" className="btn">Trouver</button>
       </form>
-      <div className="bs-ex" aria-label="Exemples">{exemples.map((x) => <button key={x} type="button" onClick={() => lancer(x)} aria-pressed={q === x}>{x}</button>)}</div>
+      <div className="bs-ex" aria-label="Exemples">{exemples.map((x) => <button key={x} type="button" onClick={() => lancer(x)} aria-pressed={q === x}>{fine(x)}</button>)}</div>
       <div aria-live="polite">{r && <>
         <p className="bs-vu">{vu.length ? <>Compris : {vu.map((x) => <em key={x}>{x}</em>)}</> : <>Aucun critère reconnu : voici les modèles les plus intéressants du moment.</>}
           {r.assoupli.length > 0 && <span> Rien ne coche tout : on a laissé de côté {r.assoupli.join(", ")}.</span>}</p>

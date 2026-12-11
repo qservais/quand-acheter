@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Select, { type Opt } from "./Select";
+import { rangs } from "@/lib/tri";
 // Nombre de fiches montrées d'abord, puis à chaque « Voir plus ».
 const PAS = 24;
 const TRI: Opt[] = [{ v: "", l: "Conseillés" }, { v: "prix", l: "Prix croissant" }, { v: "cher", l: "Prix décroissant" }, { v: "baisse", l: "Plus fortes baisses" }];
@@ -28,9 +29,10 @@ export default function Sort({ brands, id, tri: premier, reperes = [] }: { brand
     const a = u.pathname + u.search + u.hash; if (a !== location.pathname + location.search + location.hash) history.replaceState(history.state, "", a);
   }, [ready, by, brand, stock, max, rep, reperes]);
   useEffect(() => { if (!ready) return;
-    const els = [...document.querySelectorAll<HTMLElement>(`#${id} .product`)], keep: { e: HTMLElement; o: number }[] = [];
-    els.forEach((e, i) => { const p = Number(e.dataset.p), f = (e.dataset.f ?? "").split(" "), ok = (!brand || e.dataset.b === brand) && (!stock || e.dataset.s === "1") && (!max || p <= max) && Object.entries(rep).every(([k, v]) => !v || f.includes(`${k}:${v}`)), o = by === "prix" ? p : by === "cher" ? -p : by === "baisse" ? Number(e.dataset.d) : i; e.style.order = by ? String(Math.round(o)) : ""; if (ok) keep.push({ e, o }); else e.hidden = true; });
-    keep.sort((a, b) => a.o - b.o).forEach(({ e }, i) => { e.hidden = i >= lim; });
+    const els = [...document.querySelectorAll<HTMLElement>(`#${id} .product`)], keep: { e: HTMLElement; i: number }[] = [], vals: number[] = [];
+    els.forEach((e, i) => { const p = Number(e.dataset.p), f = (e.dataset.f ?? "").split(" "), ok = (!brand || e.dataset.b === brand) && (!stock || e.dataset.s === "1") && (!max || p <= max) && Object.entries(rep).every(([k, v]) => !v || f.includes(`${k}:${v}`)), o = by === "prix" ? p : by === "cher" ? -p : by === "baisse" ? Number(e.dataset.d) : i; if (ok) keep.push({ e, i }); else e.hidden = true; vals.push(o); });
+    const rg = rangs(vals); els.forEach((e, i) => { e.style.order = by ? String(rg[i]) : ""; });
+    keep.sort((a, b) => rg[a.i] - rg[b.i]).forEach(({ e }, i) => { e.hidden = i >= lim; });
     setN(keep.length); }, [ready, by, brand, stock, max, id, lim, rep]);
   const pan = useRef<HTMLDivElement>(null);
   // Le panneau lui-même prend le focus à l'ouverture : pas d'anneau sur « Fermer ».

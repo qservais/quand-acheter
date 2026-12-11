@@ -4,7 +4,7 @@ import { CATEGORIES } from "../../config/categories.mjs";
 import { MERCHANTS, PAS_EN_FRANCE, SEULS_FR } from "../../config/merchants.mjs";
 import { SELLERS } from "../../config/sellers.mjs";
 import { SEULS_NL } from "../../config/langues.mjs";
-import { couleursFr, propre } from "../../config/noms-nl.mjs";
+import { couleursFr, propre, virguleTete } from "../../config/noms-nl.mjs";
 import { verdict, type Ailleurs, type Verdict } from "./score";
 import { PAYS } from "./pays-site";
 
@@ -49,7 +49,7 @@ let titresNl: Record<string, [string | null, string]> | null = null;
 const LOT = /\b(?:bundel|bundle)\b/i, DIT_LOT = /\b(?:pack|lot|bundle|bundel|coffret|ensemble|avec|kit)\b|\+/i;
 function nomBol(p: Product): string {
   titresNl ??= (() => { try { return JSON.parse(fs.readFileSync(path.join(process.cwd(), "data", "nl.json"), "utf8")).p ?? {}; } catch { return {}; } })();
-  const n = couleursFr(p.name), nl = titresNl![p.id]?.[0];
+  const n = virguleTete(couleursFr(p.name)), nl = titresNl![p.id]?.[0];
   return nl && LOT.test(nl) && !DIT_LOT.test(n) ? `Pack ${n}` : n;
 }
 export function allProducts(): Product[] {

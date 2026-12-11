@@ -74,3 +74,10 @@ test("un débit « 448 Go/s » n'est pas coupé en capacité, et une coupe ne la
   assert.deepEqual(split("Apple iPhone 16 128 Go Noir", "Apple"), { base: "iPhone 16", specs: ["128 Go", "Noir"] });
   assert.equal(brief(`Pack ${ps5}`, 64), "Pack Sony Playstation 5 Slim, Noir, Blanc, 16384 Mo, GDDR6");
 });
+
+test("virguleTete : la virgule après le premier mot d'un titre bol part, les autres restent", async () => {
+  const { virguleTete } = await import("../config/noms-nl.mjs");
+  assert.equal(propre(virguleTete("- bosch, B1EMC812S8")), "Bosch B1EMC812S8");
+  assert.equal(virguleTete("Aurzen, Boom Air, Smart Beamer"), "Aurzen Boom Air, Smart Beamer");
+  assert.equal(virguleTete("Krups Nespresso Essenza Mini XN1108, Machine à café"), "Krups Nespresso Essenza Mini XN1108, Machine à café");
+});

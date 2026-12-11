@@ -18,6 +18,9 @@ const PRUDENTS = new Set(["or", "rose", "orange", "menthe", "bronze", "chrome", 
 // Un nom qui commence par de la ponctuation (« - bosch, B1EMC812S8 », titres de vendeurs bol) : la ponctuation part, le premier mot prend sa majuscule.
 const tete = (t) => { const x = t.replace(/^(?:[\s,;:.]|[–—-](?=\s|$))+/, ""); return x === t ? t : x.replace(/^\p{Ll}+(?=[\s,]|$)/u, (m) => m[0].toUpperCase() + m.slice(1)); };
 export const propre = (t) => tete(String(t ?? "").replace(/[\u200b-\u200d\ufeff]/g, "").replace(/[^\S\u00a0\u202f]+/g, " ").replace(/\s*:\s*,/g, ",").replace(/\s+(?=,)/g, "").replace(/,(?:\s*,)+/g, ",").replace(/,(?=\p{L})/gu, ", ")).replace(/[\s,;:–—-]+$/g, "");
+// Titres des vendeurs bol découpés par des virgules, la marque d'abord (« Bosch, B1EMC812S8 », « Aurzen, Boom Air, … ») : la virgule qui suit
+// un premier mot seul part (« Bosch B1EMC812S8 »). Les autres virgules, souvent descriptives, restent. Ponctuation de tête tolérée (retirée ensuite par propre).
+export const virguleTete = (t) => String(t ?? "").replace(/^([\s,;:.–—-]*[\p{L}\d][\p{L}\d&.'’+-]*),\s+/u, "$1 ");
 // Couleurs restées en néerlandais dans les titres français des vendeurs bol (« Sac de transport, Taille S, Zwart ») : en français sur quandacheter.com.
 // Mot entier seulement, et jamais sur wanneerkopen.com (nl/patchs.mjs remplace l'appel dans src/lib/data.ts).
 const COULEURS_NL = { zwart: "noir", wit: "blanc", grijs: "gris", zilver: "argent", blauw: "bleu", rood: "rouge", groen: "vert", roze: "rose", goud: "or", paars: "violet", geel: "jaune", bruin: "marron", oranje: "orange", antraciet: "anthracite", donkerblauw: "bleu foncé", lichtblauw: "bleu clair", donkergrijs: "gris foncé", lichtgrijs: "gris clair" };

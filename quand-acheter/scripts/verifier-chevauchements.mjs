@@ -113,11 +113,18 @@ const FOCUS = () => {
 async function attendre(page) { await page.waitForLoadState("networkidle", { timeout: 8000 }).catch(() => {}); await page.waitForTimeout(500); }
 async function bas(page) { await page.evaluate(async () => { for (let i = 0; i < 40; i++) { scrollBy(0, innerHeight); await new Promise((r) => setTimeout(r, 40)); } scrollTo(0, document.documentElement.scrollHeight); }); await page.waitForTimeout(500); }
 
+// Clic sur l'ouvreur du menu : si un élément passe devant (lien « Aller au contenu » resté focalisé, panneau de suggestions), on clique l'élément
+// lui-même plutôt que de laisser Playwright attendre 30 s et arrêter tout le contrôle.
+async function cliquer(h) { try { await h.click({ timeout: 3000 }); } catch { await h.evaluate((b) => b.click()); } }
+// Focus rendu à la page : un champ de recherche focalisé masque la barre d'onglets et garde ses suggestions ouvertes (faux « aucun bouton Menu »).
+async function repos(page) { await page.evaluate(() => { const a = document.activeElement; if (a && a !== document.body) a.blur(); }); await page.waitForTimeout(150); }
+
 async function menu(page, w, url) {
   const pb = [];
+  await repos(page);
   const ouvreur = await page.evaluateHandle(() => [...document.querySelectorAll('[popovertarget="menu"]:not([popovertargetaction="hide"])')].find((b) => b.checkVisibility() && b.getBoundingClientRect().width > 0) ?? null);
   if (!(await ouvreur.evaluate((b) => !!b))) return [{ t: "menu", m: "aucun bouton Menu visible" }];
-  await ouvreur.asElement().click(); await page.waitForTimeout(450);
+  await cliquer(ouvreur.asElement()); await page.waitForTimeout(450);
   if (!(await page.evaluate(() => document.getElementById("menu")?.matches(":popover-open")))) return [{ t: "menu", m: "le menu ne s'ouvre pas" }];
   // Fermeture visible : un bouton qui ferme le menu (ou le bouton Menu de la barre d'onglets), à l'écran, au moins 44 px.
   const croix = await page.evaluate(() => [...document.querySelectorAll('[popovertarget="menu"]')].filter((b) => { const r = b.getBoundingClientRect(); return b.checkVisibility({ visibilityProperty: true, opacityProperty: true }) && r.width >= 44 && r.height >= 44 && r.top >= 0 && r.bottom <= innerHeight && r.left >= 0 && r.right <= document.documentElement.clientWidth && (() => { const h = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return h && (b.contains(h) || h === b); })(); }).length);
@@ -144,7 +151,7 @@ async function menu(page, w, url) {
     if (page.url() !== avant) { await page.goto(url); await attendre(page); }
   }
   // Échap.
-  if (!(await page.evaluate(() => document.getElementById("menu")?.matches(":popover-open")))) { await ouvreur.asElement().click().catch(() => {}); await page.waitForTimeout(400); }
+  if (!(await page.evaluate(() => document.getElementById("menu")?.matches(":popover-open")))) { await cliquer(ouvreur.asElement()).catch(() => {}); await page.waitForTimeout(400); }
   await page.keyboard.press("Escape"); await page.waitForTimeout(300);
   if (await page.evaluate(() => document.getElementById("menu")?.matches(":popover-open"))) pb.push({ t: "menu", m: "Échap ne ferme pas le menu" });
   return pb;
@@ -181,6 +188,7 @@ for (const w of LARGEURS) {
     await attendre(page);
     for (const p of await page.evaluate(MESURE)) tous.push({ w, url, ou: "haut", ...p });
     for (const p of await clavier(page)) tous.push({ w, url, ou: "clavier", ...p });
+    await repos(page);
     await bas(page);
     for (const p of await page.evaluate(MESURE)) tous.push({ w, url, ou: "bas", ...p });
     await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(200);
@@ -193,6 +201,7 @@ for (const w of LARGEURS) {
     if (!(await page.evaluate(() => !!document.querySelector(".enc:not([data-cache])")))) continue;
     for (const p of await page.evaluate(MESURE)) tous.push({ w, url, ou: "encart", ...p });
     for (const p of await clavier(page)) tous.push({ w, url, ou: "encart+clavier", ...p });
+    await repos(page);
     await bas(page);
     for (const p of await page.evaluate(MESURE)) tous.push({ w, url, ou: "encart+bas", ...p });
     await page.evaluate(() => { try { localStorage.setItem("qa-encart-ferme", JSON.stringify({ n: 1, j: Date.now() + 864e5 })); } catch {} });

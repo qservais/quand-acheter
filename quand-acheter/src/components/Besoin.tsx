@@ -19,7 +19,7 @@ export default function Besoin({ cat, items }: { cat: string; items: Item[] }) {
         <input id="bs-q" type="search" aria-label={b.titre} value={t} onChange={(ev) => setT(ev.target.value)} placeholder={b.ph} autoComplete="off" enterKeyHint="search" maxLength={200} />
         <button type="submit" className="btn">Trouver</button>
       </form>
-      <div className="bs-ex" aria-label="Exemples">{b.exemples.map((x) => <button key={x} type="button" onClick={() => lancer(x)} aria-pressed={q === x}>{x}</button>)}</div>
+      <div className="bs-ex" aria-label="Exemples">{b.exemples.map((x) => <button key={x} type="button" onClick={() => lancer(x)} aria-pressed={q === x}>{fine(x)}</button>)}</div>
       <div aria-live="polite">{r && <>
         <p className="bs-vu">{vu.length ? <>Compris : {vu.map((x) => <em key={x}>{x}</em>)}</> : <>Aucun critère reconnu : voici les modèles les plus équilibrés.</>}
           {r.assoupli.length > 0 && <span> Rien ne coche tout : on a laissé de côté {r.assoupli.join(", ")}.</span>}</p>

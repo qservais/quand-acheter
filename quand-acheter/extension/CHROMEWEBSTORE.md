@@ -1,6 +1,6 @@
 # Fiche Chrome Web Store — QuandAcheter : moins cher ailleurs ?
 
-> Mise à jour : 2026-12-09 · version 1.0.0 · zip : `node extension/construire.mjs` → `extension/quandacheter-1.0.0.zip`
+> Mise à jour : 2026-12-12 · version 1.1.0 · zip : `node extension/construire.mjs` → `extension/quandacheter-1.1.0.zip`
 > Ce fichier n'entre pas dans le zip. Textes prêts à coller dans la console développeur.
 
 ## Après publication
@@ -59,7 +59,7 @@ Goed om te weten: wanneerkopen.com is gratis. De site kan een commissie krijgen 
 
 Privacy: https://wanneerkopen.com/privacy/#extension
 
-**Visuels** (dans `extension/store/`) : icône 128 px (générée dans le zip), captures 1280×800 `1-bol.png`, `2-vandenborre.png`, petite tuile 440×280 `tuile-440x280.png`, tuile marquee 1400×560 `tuile-1400x560.png`.
+**Visuels** (dans `extension/store/`) : icône 128 px (générée dans le zip), captures 1280×800 `1-electrodepot.png`, `2-vandenborre.png`, petite tuile 440×280 `tuile-440x280.png`, tuile marquee 1400×560 `tuile-1400x560.png`.
 
 **Site officiel** : https://quandacheter.com/extension/ · **Assistance** : https://quandacheter.com/contact/
 
@@ -90,3 +90,4 @@ Ne jamais énumérer les magasins dans la description (refus « Yellow Argon »,
 
 ## Historique des versions
 - 1.0.0 (2026-12-09) : première version. Carte « Moins cher chez … », badge, fenêtre de l’icône, masquage par site, FR/NL.
+- 1.1.0 : bol retiré des magasins et du résumé (manifeste). Au 2026-12-12 la fiche publique affiche encore la 1.0.0.

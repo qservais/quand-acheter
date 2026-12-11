@@ -51,7 +51,8 @@ jobs:
             DER=$(gh api "repos/$R/contents/quand-acheter/data/meta.json" -H 'Accept: application/vnd.github.raw' | jq -r '[.lastRun, .repasse // ""] | max' || true)
             AGE=$(( ($(date -u +%s) - $(date -u -d "${DER:-now}" +%s)) / 60 ))
             OCC=$(gh run list -R "$R" -w collect-prices.yml -L 10 --json status --jq '[.[]|select(.status!="completed")]|length' || echo 1)
-            DEJA=$(gh run list -R "$R" -w collect-prices.yml -L 10 --json createdAt --jq "[.[]|select(.createdAt > \"$(date -u -d '3 hours ago' +%FT%TZ)\")]|length" || echo 1)
+            # Les passages éclair de l'horloge de secours (relevé du jour déjà fait, moins de 5 min) ne comptent pas : sinon le second passage ne part jamais.
+            DEJA=$(gh run list -R "$R" -w collect-prices.yml -L 10 --json createdAt,updatedAt,status,conclusion --jq "[.[]|select(.createdAt > \"$(date -u -d '3 hours ago' +%FT%TZ)\")|select(.status != \"completed\" or .conclusion != \"success\" or ((.updatedAt|fromdate) - (.createdAt|fromdate)) > 300)]|length" || echo 1)
             if [ "$H" -ge 9 ] && [ "$H" -le 19 ] && [ "$AGE" -gt 210 ] && [ "$OCC" = "0" ] && [ "$DEJA" = "0" ]; then gh workflow run collect-prices.yml -R "$R" --ref main -f repasse=true; else echo "Déjà fait, il y a $AGE min."; fi
             exit 0
           fi

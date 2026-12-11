@@ -13,5 +13,13 @@
 "Plus bas des 30 jours": "Laagste van de 30 dagen",
 "depuis le {0}": "sinds {0}",
 "Toutes les dates des soldes": "Alle data van de solden",
-"Les vraies remises par rayon": "De echte kortingen per categorie"
+"Les vraies remises par rayon": "De echte kortingen per categorie",
+"Soldes {0} {1} : les vraies remises du jour": "Solden {0} {1}: de echte kortingen van vandaag",
+"Soldes {0} {1} : vraies remises": "Solden {0} {1}: echte kortingen",
+"Soldes {0} {1} : promos du jour et prix à viser": "Solden {0} {1}: promo’s van vandaag en richtprijzen",
+"Soldes {0} {1} : promos et prix à viser": "Solden {0} {1}: promo’s en richtprijzen",
+"Soldes {0} {1} : les prix à viser en Belgique": "Solden {0} {1}: de richtprijzen in België",
+"Soldes {0} {1} : les prix à viser": "Solden {0} {1}: de richtprijzen",
+"Soldes {0} {1}": "Solden {0} {1}",
+"{0} : prix, promos et soldes en Belgique": "{0}: prijzen, promo’s en solden in België"
 }

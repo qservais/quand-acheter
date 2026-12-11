@@ -12,13 +12,16 @@ import { enSoldes, promos, rayonsSoldes, soldesRayon, suivis } from "@/lib/solde
 import { brief } from "@/lib/title";
 // Vraies remises des soldes, rayon par rayon : prix du jour contre plus bas relevé des 30 jours précédents.
 const s = nextSales(), year = s.from.slice(0, 4);
+// « Aspirateurs balais » → « aspirateurs balais » ; « LEGO » et « GPS » gardent leurs majuscules.
+const minuscule = (n: string) => /^.[a-zà-ÿ]/.test(n) ? n[0].toLowerCase() + n.slice(1) : n;
 export const dynamicParams = false;
 export function generateStaticParams() { return rayonsSoldes().map((c) => ({ rayon: c.slug })); }
 export async function generateMetadata({ params }: { params: Promise<{ rayon: string }> }): Promise<Metadata> {
   const c = category((await params).rayon); if (!c) return {};
-  // Pendant les soldes, le titre des soldes. Hors soldes, « Promo <rayon> » seulement si un produit est en vraie promo (au moins 5 % sous son plus bas des 30 jours précédents).
-  const pr = promos(suivis(c.slug))[0], bas = c.name[0].toLowerCase() + c.name.slice(1);
-  const title = enSoldes() ? `${c.name} : vraies remises des ${s.name.toLowerCase()} ${year}` : pr ? [`Promo ${bas} : vraies remises du jour en Belgique`, `Promo ${bas} : vraies remises du jour`].find((t) => t.length <= 70) ?? `Promo ${bas}` : `${c.name} : prix à viser avant les ${s.name.toLowerCase()} ${year}`;
+  // « Soldes <rayon> <année> » en tête du titre, comme dans les recherches (« soldes aspirateur balai », « robot aspirateur soldes ») :
+  // c’est le sujet de la page, jamais une promesse. « Promos du jour » seulement si un produit est en vraie promo (au moins 5 % sous son plus bas des 30 jours précédents).
+  const pr = promos(suivis(c.slug))[0], bas = minuscule(c.name);
+  const title = (enSoldes() ? [`Soldes ${bas} ${year} : les vraies remises du jour`, `Soldes ${bas} ${year} : vraies remises`] : pr ? [`Soldes ${bas} ${year} : promos du jour et prix à viser`, `Soldes ${bas} ${year} : promos et prix à viser`] : [`Soldes ${bas} ${year} : les prix à viser en Belgique`, `Soldes ${bas} ${year} : les prix à viser`]).find((t) => t.length <= 70) ?? `Soldes ${bas} ${year}`;
   const ref = enSoldes() || !pr ? "" : `En promo aujourd’hui : ${brief(pr.p.name, 44)}, −${Math.round(pr.off * 100)} % par rapport au plus bas des 30 jours précédents (${rond(pr.bas)}). `;
   return share({ title, description: ref + `${c.name} en Belgique : le prix du jour comparé au plus bas relevé des 30 jours précédents, comme le veut la règle belge des réductions. Soldes du ${date(s.from)} au ${date(s.to)}.`, path: `/soldes/${c.slug}/`, img: `soldes-${c.slug}` });
 }
@@ -27,7 +30,7 @@ export default async function Page({ params }: { params: Promise<{ rayon: string
   const { baisses, reperes } = soldesRayon(c.slug), run = meta().lastRun?.slice(0, 10) ?? "", open = run >= s.from;
   return (<><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(crumbs(["Soldes", "/soldes/"], [c.name, `/soldes/${c.slug}/`])) }} />
     <Ariane l={[["Soldes", "/soldes/"], [c.name, `/soldes/${c.slug}/`]]} />
-    <h1 className="h-ic"><Icon id="soldes" className="ic-xl" /><span>{c.name} : vraies remises</span></h1>
+    <h1 className="h-ic"><Icon id="soldes" className="ic-xl" /><span>{open ? `Soldes ${minuscule(c.name)} ${year} : vraies remises` : `Soldes ${minuscule(c.name)} ${year} : les prix à viser`}</span></h1>
     <p className="stat">Prix du <time dateTime={run}>{date(run)}</time>.</p>
     {baisses.length > 0 ? <section><h2>Sous leur plus bas des 30 jours</h2><div className="products">{baisses.slice(0, 24).map((x) => <div key={x.p.id} className="deal"><ProductCard p={x.p} /><p><b>−{Math.round(x.off * 100)} %</b> sous le plus bas relevé depuis le {date(x.depuis)} ({eur(x.bas)})</p></div>)}</div></section>
       : <section><h2>Pas de vraie promo aujourd’hui</h2><p>Aucun produit de ce rayon n’est aujourd’hui moins cher que son plus bas prix des 30 jours précédents. Voici le prix à viser pour les produits les plus suivis.</p>

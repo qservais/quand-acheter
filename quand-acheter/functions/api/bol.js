@@ -5,6 +5,7 @@
 import { sameBol, recherches } from "../../scripts/match-bol.mjs";
 import { RAYONS_BOL } from "../../config/bol.mjs";
 import { PRIORITAIRES } from "../../config/bol-prioritaires.mjs";
+import { JOYBUY } from "../../config/bol-joybuy.mjs";
 const API = "https://api.bol.com/marketing/catalog/v1", SITE = "1565503";
 const H = { "Content-Type": "application/json; charset=utf-8", "X-Content-Type-Options": "nosniff", "X-Robots-Tag": "noindex" };
 const rep = (status, body, age = 0) => new Response(body ? JSON.stringify(body) : null, { status, headers: { ...H, "Cache-Control": age ? `public, max-age=${age}` : "no-store" } });
@@ -107,7 +108,7 @@ const sur = (u, re) => { try { const x = new URL(u); return x.protocol === "http
 async function rayon(env, url, r) {
   const page = Number(url.searchParams.get("page") ?? "1"), cat = url.searchParams.get("cat") ?? "", terme = url.searchParams.get("q");
   // Recherche d'un modèle prioritaire (config/bol-prioritaires.mjs) : seulement les recherches de la liste, pour ce rayon.
-  const prio = terme !== null && PRIORITAIRES.some((x) => x.rayon === r && x.q === terme);
+  const prio = terme !== null && (PRIORITAIRES.some((x) => x.rayon === r && x.q === terme) || JOYBUY.some((x) => x.rayon === r && x.q === terme));
   if (!Object.hasOwn(RAYONS_BOL, r) || !(prio || RAYONS_BOL[r].cats.includes(cat)) || !Number.isInteger(page) || page < 1 || page > 10) return rep(400, { erreur: "rayon" });
   const c = caches.default, k = new Request(`${url.origin}/api/bol?rayon=${r}&${prio ? `q=${encodeURIComponent(terme)}` : `cat=${cat}`}&page=${page}`), hit = await c.match(k); if (hit) return hit;
   const q = prio ? `/products/search?country-code=BE&search-term=${encodeURIComponent(terme)}&page=${page}&page-size=50&include-image=true&include-offer=true&include-rating=true`

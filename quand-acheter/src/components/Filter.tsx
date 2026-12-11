@@ -6,8 +6,8 @@ import Facets, { VIDE, ecrire, garde, lire, range, type F } from "./Facets";
 import { index, parModele, type Db } from "./Search";
 // Cherche dans tout le catalogue ; sans JavaScript, les rayons restent visibles.
 export default function Filter({ total }: { total: number }) {
-  const [q, setQ] = useState(""), [db, setDb] = useState<Db | null>(null), [cat, setCat] = useState(""), [more, setMore] = useState(60), [f, setF] = useState<F>(VIDE);
-  useEffect(() => { const sp = new URLSearchParams(location.search), x = sp.get("q") ?? ""; if (x) { setQ(x); setCat(sp.get("rayon") ?? ""); setF(lire(sp)); }
+  const [q, setQ] = useState(""), [db, setDb] = useState<Db | null>(null), [cat, setCat] = useState(""), [more, setMore] = useState(60), [f, setF] = useState<F>(VIDE), [lu, setLu] = useState(false);
+  useEffect(() => { const sp = new URLSearchParams(location.search), x = sp.get("q") ?? ""; if (x) { setQ(x); setCat(sp.get("rayon") ?? ""); setF(lire(sp)); } setLu(true);
     const focus = () => { if (location.hash === "#f") document.getElementById("f")?.focus(); };
     focus(); addEventListener("hashchange", focus); return () => removeEventListener("hashchange", focus); }, []);
   const w = useMemo(() => query(q), [q]), on = w.length > 0;
@@ -19,8 +19,9 @@ export default function Filter({ total }: { total: number }) {
   const cats = useMemo(() => { const m = new Map<string, number>(); parModele(r?.list ?? []).forEach((i) => { if (i.cat) m.set(i.cat, (m.get(i.cat) ?? 0) + 1); }); return [...m].sort((a, b) => b[1] - a[1]); }, [r]);
   const pick = cats.some(([c]) => c === cat) ? cat : "", base = useMemo(() => r ? (pick ? r.list.filter((i) => i.cat === pick) : r.list) : [], [r, pick]), shown = useMemo(() => parModele(range(f, base.filter((i) => garde(f, i))), f.tri === "cher" || f.tri === "baisse"), [base, f]), modeles = useMemo(() => parModele(base).length, [base]);
   const change = (g: F) => { setF(g); setMore(60); }, rayon = (c: string) => { setCat(c); change({ ...f, min: 0, max: 0, marques: [] }); };
-  // L’adresse garde la recherche et le rayon : on peut la partager ou revenir en arrière.
-  useEffect(() => { if (!r && on) return; const u = new URL(location.href), before = u.search; if (on) u.searchParams.set("q", q); else u.searchParams.delete("q"); if (on && pick) u.searchParams.set("rayon", pick); else u.searchParams.delete("rayon"); ecrire(u.searchParams, on ? f : VIDE); if (u.search !== before && (on || before)) history.replaceState(history.state, "", u); }, [r, on, q, pick, f]);
+  // L’adresse garde la recherche et le rayon : on peut la partager ou revenir en arrière. Rien n'est écrit avant la lecture de l'adresse (lu) :
+  // au premier rendu q vaut encore "", et l'effet effaçait ?q=… jusqu'à l'arrivée de l'index.
+  useEffect(() => { if (!lu || (!r && on)) return; const u = new URL(location.href), before = u.search; if (on) u.searchParams.set("q", q); else u.searchParams.delete("q"); if (on && pick) u.searchParams.set("rayon", pick); else u.searchParams.delete("rayon"); ecrire(u.searchParams, on ? f : VIDE); if (u.search !== before && (on || before)) history.replaceState(history.state, "", u); }, [lu, r, on, q, pick, f]);
   const n = r ? modeles : null, k = shown.length;
   const hide = on && n !== 0;
   useEffect(() => { document.getElementById("liste")?.toggleAttribute("hidden", hide); document.querySelector(".jump")?.toggleAttribute("hidden", hide); }, [hide]);

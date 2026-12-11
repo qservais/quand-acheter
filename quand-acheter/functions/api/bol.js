@@ -4,6 +4,7 @@
 // bol demande un prix toujours à jour : la réponse vit 5 minutes. Seule la correspondance produit (EAN) est gardée une semaine.
 import { sameBol, recherches } from "../../scripts/match-bol.mjs";
 import { RAYONS_BOL } from "../../config/bol.mjs";
+import { PRIORITAIRES } from "../../config/bol-prioritaires.mjs";
 const API = "https://api.bol.com/marketing/catalog/v1", SITE = "1565503";
 const H = { "Content-Type": "application/json; charset=utf-8", "X-Content-Type-Options": "nosniff", "X-Robots-Tag": "noindex" };
 const rep = (status, body, age = 0) => new Response(body ? JSON.stringify(body) : null, { status, headers: { ...H, "Cache-Control": age ? `public, max-age=${age}` : "no-store" } });
@@ -46,10 +47,13 @@ async function liste(env, path, origin, lang) {
 }
 const sur = (u, re) => { try { const x = new URL(u); return x.protocol === "https:" && re.test(x.hostname) ? x.href : null; } catch { return null; } };
 async function rayon(env, url, r) {
-  const page = Number(url.searchParams.get("page") ?? "1"), cat = url.searchParams.get("cat") ?? "";
-  if (!Object.hasOwn(RAYONS_BOL, r) || !RAYONS_BOL[r].cats.includes(cat) || !Number.isInteger(page) || page < 1 || page > 10) return rep(400, { erreur: "rayon" });
-  const c = caches.default, k = new Request(`${url.origin}/api/bol?rayon=${r}&cat=${cat}&page=${page}`), hit = await c.match(k); if (hit) return hit;
-  const q = `/products/lists/popular?country-code=BE&category-id=${cat}&page=${page}&page-size=50&include-image=true&include-offer=true&include-rating=true`;
+  const page = Number(url.searchParams.get("page") ?? "1"), cat = url.searchParams.get("cat") ?? "", terme = url.searchParams.get("q");
+  // Recherche d'un modèle prioritaire (config/bol-prioritaires.mjs) : seulement les recherches de la liste, pour ce rayon.
+  const prio = terme !== null && PRIORITAIRES.some((x) => x.rayon === r && x.q === terme);
+  if (!Object.hasOwn(RAYONS_BOL, r) || !(prio || RAYONS_BOL[r].cats.includes(cat)) || !Number.isInteger(page) || page < 1 || page > 10) return rep(400, { erreur: "rayon" });
+  const c = caches.default, k = new Request(`${url.origin}/api/bol?rayon=${r}&${prio ? `q=${encodeURIComponent(terme)}` : `cat=${cat}`}&page=${page}`), hit = await c.match(k); if (hit) return hit;
+  const q = prio ? `/products/search?country-code=BE&search-term=${encodeURIComponent(terme)}&page=${page}&page-size=50&include-image=true&include-offer=true&include-rating=true`
+    : `/products/lists/popular?country-code=BE&category-id=${cat}&page=${page}&page-size=50&include-image=true&include-offer=true&include-rating=true`;
   const fr = await liste(env, q, url.origin, "fr-BE"); if (!fr) return rep(404, { erreur: "vide" });
   const nl = new Map(((await liste(env, q, url.origin, "nl-BE"))?.results ?? []).map((x) => [x.ean, x]));
   const l = (fr.results ?? []).flatMap((x) => {

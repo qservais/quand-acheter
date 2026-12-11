@@ -1,6 +1,7 @@
 import ProductCard from "@/components/ProductCard";
 import { live, inStock, navCategories, withVerdict } from "@/lib/data";
-export const metadata = { title: "Page introuvable", robots: { index: false, follow: true } };
+// Pas de balise robots ici : Next ajoute déjà « noindex » à la page 404, une seconde balise ferait doublon.
+export const metadata = { title: "Page introuvable" };
 export default function NotFound() {
   const picks = navCategories.map((c) => live().find((p) => p.category === c.slug && p.image && inStock(p))).filter((p) => !!p).slice(0, 4);
   return (<><section className="lost"><h1>Page introuvable</h1><p className="lead">Le produit n’est peut-être plus suivi, ou l’adresse a changé.</p>

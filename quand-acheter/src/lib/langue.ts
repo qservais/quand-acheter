@@ -2,7 +2,9 @@
 import fs from "node:fs";
 import path from "node:path";
 import { autrePage, enNeerlandais, MARCHANDS_NL, nomDe, OUVERT, SEULS_NL, SITE_FR, SITE_NL, slugDe } from "../../config/langues.mjs";
-import { allProducts, byCategory, product, stale } from "./data";
+import { allProducts, byCategory, live, product, stale, withVerdict } from "./data";
+import { classement } from "./pas-cher";
+import { fourchettes } from "./tranches";
 import { versBe, versFr } from "./france";
 import { suivis } from "./soldes";
 import { extension, formatTcg, PAGE, pageTcg } from "./tcg-pages";
@@ -22,10 +24,17 @@ const tcgOk = (slug: string) => { const x = pageTcg(slug); if (!x) return false;
   const l = nl() ? x.items.map((p) => ({ ...p, name: (p as typeof p & { nomFr?: string }).nomFr ?? p.name }))
     : x.items.filter((p) => MARCHANDS_NL.has(p.merchant) && (p.merchant !== "maxizoo" || !!noms().p[p.id])).map((p) => ({ ...p, name: nomDe(p, noms()) }));
   return solo(l.filter((p) => x.fmt ? formatTcg(p) === x.fmt : extension(p)?.slug === x.ext?.slug)).length >= PAGE; };
-export const autre = (chemin: string): string | null => OUVERT ? autrePage(chemin, !nl(), { rayonOk, fiche, soldesOk, tcgOk }) : null;
-// Section France (quandacheter.com/fr/) : fr-FR à côté de fr-BE, dans les deux sens. Le site néerlandais n'en parle pas.
+// Pages « meilleur » (pas cher, fourchettes de prix) : l'autre site n'est lié que s'il a la page et l'ouvre aux moteurs (même calcul que lib/pas-cher et lib/tranches, sur ses fiches).
+// Depuis wanneerkopen.com, les fiches du site français ne sont pas chargées : le lien reste (le site français suit plus de magasins, donc les mêmes rayons et davantage).
+let ouvertes: Set<string> | null = null;
+const trancheOk = (slug: string) => { if (nl()) return true;
+  ouvertes ??= (() => { const ps = live().filter((p) => enNeerlandais(p, noms())).map(withVerdict); return new Set([...classement(ps), ...fourchettes(ps)].filter((x) => x.ok).map((x) => x.slug)); })();
+  return ouvertes.has(slug); };
+export const autre = (chemin: string): string | null => OUVERT ? autrePage(chemin, !nl(), { rayonOk, fiche, soldesOk, tcgOk, trancheOk }) : null;
+// Section France (quandacheter.com/fr/) : fr-FR à côté de fr-BE, dans les deux sens, et nl-BE quand la page belge a sa jumelle néerlandaise (même jeu de langues que sur la page belge).
+// Le site néerlandais ne cite pas /fr/ : il ne charge pas les fiches françaises et ne peut pas savoir quelles jumelles /fr/ existent.
 export function langues(chemin: string): Record<string, string> | undefined {
-  if (!nl() && chemin.startsWith("/fr/")) { const be = versBe(chemin); return be ? { "fr-FR": SITE_FR + chemin, "fr-BE": SITE_FR + be } : undefined; } // pas de nl-BE : le site néerlandais ne renvoie pas vers /fr/
+  if (!nl() && chemin.startsWith("/fr/")) { const be = versBe(chemin); if (!be) return undefined; const a = autre(be); return { "fr-FR": SITE_FR + chemin, "fr-BE": SITE_FR + be, ...(a ? { "nl-BE": SITE_NL + a } : {}) }; }
   const a = autre(chemin), f = nl() ? null : versFr(chemin); if (!a && !f) return undefined;
   if (nl()) return { "nl-BE": SITE_NL + chemin, "fr-BE": SITE_FR + a };
   return { "fr-BE": SITE_FR + chemin, ...(a ? { "nl-BE": SITE_NL + a } : {}), ...(f ? { "fr-FR": SITE_FR + f } : {}) };

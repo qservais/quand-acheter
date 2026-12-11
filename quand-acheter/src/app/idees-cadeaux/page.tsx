@@ -19,7 +19,7 @@ const larges = (n: number) => (4 - (n % 4)) % 4, tuile = (t: number, w: boolean)
 function Cases({ l, pct }: { l: Item[]; pct?: boolean }) {
   return (<ul className="gt-g">{l.map((p) => <li key={p.id}><a href={`/produit/${p.slug}/`}>
     <img src={p.image!} srcSet={set(p.image!)} sizes="(max-width:760px) 38vw, 12vw" alt={p.name} width={500} height={500} loading="lazy" decoding="async" />
-    <span className="sr">{p.name}</span><span className="gt-p">{eur(price(p))}</span>{pct && off(p) >= 0.05 && <span className="gt-o">−{Math.round(off(p) * 100)} %</span>}</a></li>)}</ul>);
+    <span className="gt-p">{eur(price(p))}</span>{pct && off(p) >= 0.05 && <span className="gt-o">−{Math.round(off(p) * 100)} %</span>}</a></li>)}</ul>);
 }
 export default function Page() {
   const l = kind("cadeau"), used = new Set<string>();

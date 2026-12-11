@@ -7,6 +7,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { RAYONS_BOL, nomBol } from "../config/bol.mjs";
 import { PRIORITAIRES } from "../config/bol-prioritaires.mjs";
+import { JOYBUY } from "../config/bol-joybuy.mjs";
 import { CATEGORIES } from "../config/categories.mjs";
 import { pasNeuf, sameBol } from "./match-bol.mjs";
 import { DATA, json, ouvrir, sleep, today } from "./garder.mjs";
@@ -49,6 +50,26 @@ async function main() {
     }
     console.log(`[bol] prioritaire ${cat} « ${q} » : ${gardes} gardés`);
     if (b) etat[cle] = today; await sleep(1500);
+  }
+  // Produits Joybuy sans fiche (config/bol-joybuy.mjs) : cherchés une seule fois chez bol par leur code-barres ; fiche créée seulement si bol le vend.
+  // 25 recherches par jour au plus (tout le budget lors d'un passage manuel), avant les catégories.
+  const sansZero = (e) => String(e).replace(/^0+/, ""), PARTJ = SEULS.size ? BUDGET : Math.min(25, Math.floor(BUDGET / 6));
+  let faitesJ = 0;
+  for (const { rayon: cat, q } of JOYBUY) {
+    const cle = `${cat}|j:${q}`; if (stop || faitesJ >= PARTJ || pages >= BUDGET) break; if (SEULS.size && !SEULS.has(cat)) continue; if (etat[cle]) continue;
+    const { exclut, min: plancher } = RAYONS_BOL[cat] ?? {}; let b = null, fini = false; pages++; faitesJ++;
+    try { const r = await fetch(`${BASE}?rayon=${cat}&q=${encodeURIComponent(q)}&page=1`, { signal: AbortSignal.timeout(60000) }); if (r.status === 200) { b = await r.json(); fini = true; } else if (r.status === 404) fini = true; else { console.log(`[bol] joybuy ${q} : ${r.status}${await erreur(r)}`); if (r.status === 503 && r.code !== "indisponible") { stop = true; break; } } } catch (e) { console.log(`[bol] joybuy ${q} : ${e.message}`); }
+    const x = (b?.l ?? []).find((y) => sansZero(y.ean) === sansZero(q));
+    if (x && !(x.prix < (plancher ?? min[cat] ?? 0) || pasNeuf(x.titre, cat) || exclut?.test(x.titre))) {
+      const id = `bol-${x.ean}`, name = nomBol(x.titre);
+      if (name && !(P.get(id)?.merchant === "bol" && P.get(id).category !== cat)) {
+        lus++; await garder({ id, name, brand: null, gtin: x.ean, image: x.image, url: x.url, price: x.prix, inStock: true }, "bol", cat);
+        const c = chemin(x.urlNl), nn = x.titreNl && nomBol(x.titreNl);
+        if (c && nn && P.get(id)?.merchant === "bol" && !db.p[id]) { db.p[id] = [nn, c]; noms++; }
+        console.log(`[bol] joybuy ${cat} ${q} : fiche « ${name} »`);
+      }
+    }
+    if (fini) etat[cle] = today; await sleep(1500);
   }
   // Catégories : le reste du budget.
   for (const [cat, bcat, { max, exclut, min: plancher, plateformes }] of L) {

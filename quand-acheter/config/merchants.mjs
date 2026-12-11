@@ -18,6 +18,9 @@ export const daisycon = (programme) => {
 // Une offre n’apparaît sur une fiche que si le magasin livre le pays de la fiche (src/lib/pays.ts).
 export const MERCHANTS = [
   {
+    // Depuis le 11/12/2026, Coolblue refuse notre robot (403 partout, robots.txt compris) : on respecte ce refus,
+    // ses pages ne sont plus lues. Ses prix viennent de son flux Awin, lu par le serveur OVH.
+    listOnly: true,
     id: "coolblue", livre: ["BE"],
     name: "Coolblue",
     country: "BE",

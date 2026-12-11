@@ -10,7 +10,7 @@ on:
   push: { branches: [reels], paths: ["quand-acheter/scripts/reels.mjs", "quand-acheter/scripts/shorts/**", "quand-acheter/scripts/reels-audio/**", "quand-acheter/src/lib/shorts.ts", ".github/workflows/reels.yml"] }
   workflow_dispatch:
     inputs:
-      serie: { description: "Série forcée (vide : celle du jour)", type: choice, options: ["", nachete, devine, black-friday], default: "" }
+      serie: { description: "Série forcée (vide : celle du jour)", type: choice, options: ["", nachete, devine, black-friday, extension], default: "" }
       horloge: { description: "Horaire remplacé (cron), rempli par l'horloge de secours", default: "" }
 permissions: { contents: read }
 concurrency: { group: "reels-${{ github.ref }}", cancel-in-progress: false }

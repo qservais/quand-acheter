@@ -4,7 +4,7 @@
 const FICHE = "src/app/produit/[slug]/page.tsx";
 export const PATCHS = [
   // Assistant d'achat masqué en France pour l'instant : il répond avec les dates de soldes et les marchands belges (conception assistant v2).
-  ["src/app/layout.tsx", '<nav aria-label="Outils" className="tools"><AssistantPlein /><Suivis /></nav>', '<nav aria-label="Outils" className="tools">{AssistantPlein && null}<Suivis /></nav>'],
+  ["src/app/layout.tsx", '<nav aria-label="Outils" className="tools"><AssistantPlein /><Suivis /></nav>', '<nav aria-label="Outils" className="tools"><Suivis /></nav>'],
   // Pays des pages : offres des magasins qui livrent la France, boutiques françaises (src/lib/pays.ts, src/lib/fiche-pays.ts).
   ["src/lib/pays.ts", 'export const PAYS: Pays = "BE";', 'export const PAYS: Pays = "FR";'],
   // France en ligne par définition dans la variante : toutes les jumelles sous /fr/ (src/lib/france.ts, EN_LIGNE).

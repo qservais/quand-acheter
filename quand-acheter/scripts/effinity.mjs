@@ -22,7 +22,7 @@ import { MERCHANTS } from "../config/merchants.mjs";
 import { EFFINITY } from "../config/effinity.mjs";
 
 const CLE = process.env.EFFINITY_API_KEY ?? "", FICHIER = process.env.EFFINITY_FICHIER ?? "";
-const masquer = (t) => (CLE ? String(t).split(CLE).join("KEY") : String(t));
+const masquer = (t) => (CLE ? String(t).split(CLE).join("KEY").split(encodeURIComponent(CLE)).join("KEY") : String(t));
 const MF = path.join(DATA, "meta.json"), meta = await json(MF, {});
 if (!CLE && !FICHIER) { console.log("[effinity] pas de clé EFFINITY_API_KEY : rien à lire"); process.exit(0); }
 if (process.env.EFFINITY_SI_ABSENT === "1" && meta.flux?.effinity?.slice(0, 10) === today) { console.log(`[effinity] flux déjà lus aujourd'hui (${meta.flux.effinity})`); process.exit(0); }

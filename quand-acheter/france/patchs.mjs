@@ -3,6 +3,8 @@
 // Pour écrire un lien vers le site belge dans un fichier transformé : href={"/"} (une expression, pas un attribut texte, n'est pas préfixée).
 const FICHE = "src/app/produit/[slug]/page.tsx";
 export const PATCHS = [
+  // Sélections à petit prix : pas de « en Belgique » dans le titre français.
+  ["src/lib/collections.ts", "`${c.name} à moins de ${max} € : prix du jour en Belgique`", "`${c.name} à moins de ${max} € : prix du jour`"],
   // Assistant d'achat masqué en France pour l'instant : il répond avec les dates de soldes et les marchands belges (conception assistant v2).
   ["src/app/layout.tsx", '<nav aria-label="Outils" className="tools"><AssistantPlein /><Suivis /></nav>', '<nav aria-label="Outils" className="tools"><Suivis /></nav>'],
   // Pays des pages : offres des magasins qui livrent la France, boutiques françaises, fiches France seulement (src/lib/pays-site.ts, src/lib/data.ts, src/lib/fiche-pays.ts).

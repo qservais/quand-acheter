@@ -8,12 +8,18 @@ import { date as dateBrute, ldJson } from "@/lib/market";
 // « 1er janvier », pas « 1 janvier ».
 const date = (d: string) => dateBrute(d).replace(/^1 /, "1er ");
 import { page as share } from "@/lib/share";
+import { sansMarque } from "@/lib/titres";
+import { SITE_NAME } from "../../../config/site.mjs";
 import { rayonsSoldes } from "@/lib/soldes";
 // « du 2 au 31 janvier » : la période dans le titre, comme dans les recherches (« soldes hiver 2027 belgique »).
 const court = (a: string, b: string) => { const m = (d: string) => new Date(d).toLocaleDateString("fr-BE", { month: "long", timeZone: "UTC" }), j = (d: string) => Number(d.slice(8, 10)) === 1 ? "1er" : String(Number(d.slice(8, 10))); return m(a) === m(b) ? `du ${j(a)} au ${j(b)} ${m(b)}` : `du ${j(a)} ${m(a)} au ${j(b)} ${m(b)}`; };
 const jour = (d: string) => new Date(d).toLocaleDateString("fr-BE", { weekday: "long", timeZone: "UTC" });
 const s = nextSales(), open = new Date().toISOString().slice(0, 10) >= s.from, year = s.from.slice(0, 4);
-export const metadata = share({ title: `${s.name} ${year} en Belgique : ${court(s.from, s.to)}`, description: `Les ${s.name.toLowerCase()} ${year} en Belgique commencent le ${jour(s.from)} ${date(s.from)} et se terminent le ${date(s.to)}. Dates légales, règles et vrais prix du jour, comparés au plus bas connu.`, path: "/soldes/", img: "soldes" });
+// « 2-31 janvier » : la forme courte pour le titre, qui doit tenir dans les 60 signes environ affichés par Google.
+const plage = (a: string, b: string) => { const m = (d: string) => new Date(d).toLocaleDateString("fr-BE", { month: "long", timeZone: "UTC" }), j = (d: string) => String(Number(d.slice(8, 10))); return m(a) === m(b) ? `${j(a)}-${j(b)} ${m(b)}` : `${j(a)} ${m(a)}-${j(b)} ${m(b)}`; };
+const titre = `${s.name} ${year} Belgique : ${plage(s.from, s.to)}, vrais prix`;
+// Description courte (moins de 155 signes) : les dates d'abord, puis ce que la page montre en plus.
+export const metadata = share({ title: titre, absolute: sansMarque(titre, SITE_NAME), description: `${s.name} ${year} en Belgique ${court(s.from, s.to)} : dates légales, règles, et prix relevés chaque jour pour voir quelles baisses sont réelles.`, path: "/soldes/", img: "soldes" });
 export default function Page() { const run = meta().lastRun?.slice(0, 10) ?? "";
   // Tout est recalculé à chaque publication (plusieurs fois par jour) : compte à rebours, période d'attente, prochaines soldes.
   const avant = joursJusqua(s.from), reste = joursJusqua(s.to) + 1, at = attente(s), long = (d: string) => `${jour(d)} ${date(d)}`;

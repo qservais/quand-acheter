@@ -1,5 +1,6 @@
+import { anAchat } from "./events";
 import { MORE } from "./guides-data";
-export type Guide = { slug: string; topic: string; cat?: string | null; short: string; title: string; description: string; updated: string; answer: string; resume?: string[]; sections: { h: string; p: string[] }[]; sources: { name: string; url: string }[]; familles?: string[]; questions?: { q: string; r: string }[] };
+export type Guide = { slug: string; topic: string; cat?: string | null; short: string; title: string; description: string; updated: string; answer: string; resume?: string[]; sections: { h: string; p: string[] }[]; sources: { name: string; url: string }[]; familles?: string[]; questions?: { q: string; r: string }[]; annuel?: boolean };
 // « soldes-belgique » est fusionné dans /soldes/ (redirection 301) : une seule page sur les soldes.
 const FIRST: Guide[] = [
   { slug: "vraie-promo", topic: "Prix et promos", short: "Reconnaître une vraie promo", title: "Comment reconnaître une vraie promotion ?", updated: "2026-11-29",
@@ -19,6 +20,13 @@ const FIRST: Guide[] = [
       { h: "En cas de doute", p: ["Signalez le site au SPF Économie et prévenez votre banque dès que possible si vous avez payé."] }],
     sources: [{ name: "Banque-Carrefour des Entreprises", url: "https://kbopub.economie.fgov.be/kbopub/zoeknummerform.html?lang=fr" }, { name: "ConsumerConnect", url: "https://consumerconnect.be" }] },
 ];
-export const GUIDES: Guide[] = [...FIRST, ...MORE];
+// Guides « annuels » : {an} dans le titre et la description devient l'année d'achat (en décembre, déjà l'année suivante),
+// comme sur les pages « Quand acheter ». Seuls les guides marqués « annuel » (contenu revu) en profitent ; les autres gardent leur année écrite.
+const annee = (g: Guide): Guide => !g.annuel ? g : { ...g, title: g.title.replaceAll("{an}", String(anAchat())), description: g.description.replaceAll("{an}", String(anAchat())) };
+export const GUIDES: Guide[] = [...FIRST, ...MORE].map(annee);
+// Contrôle à la publication : un guide annuel dont le titre affiche une année passée bloque ; les autres sont seulement signalés.
+for (const g of GUIDES) { const y = Math.min(...(g.title.match(/\b20\d\d\b/g) ?? []).map(Number)); if (y >= anAchat()) continue;
+  if (g.annuel) throw new Error(`Guide annuel « ${g.slug} » : année ${y} dans le titre, l'année d'achat est ${anAchat()}.`);
+  if (process.env.QA_GUIDES) console.warn(`Guide « ${g.slug} » : année ${y} dans le titre, à revoir.`); }
 export const TOPICS = [...new Set(GUIDES.map((g) => g.topic))];
 export const FEATURED = ["vraie-promo", "ps5-ou-attendre-ps6", "eviter-faux-sites", "garantie-legale", "taille-televiseur", "reconditionne-ou-neuf"].map((s) => GUIDES.find((g) => g.slug === s)!);

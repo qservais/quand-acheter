@@ -7,7 +7,8 @@ import ProductCard from "@/components/ProductCard";
 import { ldJson } from "@/lib/market";
 import { blackFriday, cyberMonday, nextBlackFriday } from "@/lib/events";
 import { feteDesMeres, feteDesPeres, frenchDays, prochainsSoldesFr, soldesFr } from "@/lib/france";
-import { SITE_URL } from "../../../../../config/site.mjs";
+import { SITE_NAME, SITE_URL } from "../../../../../config/site.mjs";
+import { sansMarque } from "@/lib/titres";
 import { PAYS } from "@/lib/pays";
 import { rayons, tousRayons, nomFr, imgRayonFr, cap, du, jourFr, Marchands, moisDe, NavFr, NOTE_LIENS, pageFr, universDe } from "../../commun";
 
@@ -49,7 +50,7 @@ function periodesFr(c: Category) {
 }
 export async function generateMetadata({ params }: { params: Promise<{ cat: string }> }): Promise<Metadata> {
   const c = rayon((await params).cat); if (!c) return {};
-  return pageFr({ path: `/fr/meilleur-moment-pour-acheter/${c.slug}/`, img: imgRayonFr(c.slug), title: `${cap(sans(c.one))} pas cher : bons plans et meilleur moment en ${annee()}`,
+  return pageFr({ path: `/fr/meilleur-moment-pour-acheter/${c.slug}/`, img: imgRayonFr(c.slug), title: `${cap(sans(c.one))} pas cher : bons plans et meilleur moment en ${annee()}`, absolute: sansMarque(`${cap(sans(c.one))} pas cher : bons plans et meilleur moment en ${annee()}`, SITE_NAME),
     description: `Bons plans ${sans(c.one)} et meilleur moment pour acheter en France : ${moisDe(c.bestMonths)}. Soldes, French Days et Black Friday ${annee()} : les dates, et où comparer les prix.` });
 }
 export default async function Page({ params }: { params: Promise<{ cat: string }> }) {

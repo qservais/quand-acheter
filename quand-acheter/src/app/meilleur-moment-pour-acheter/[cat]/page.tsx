@@ -5,7 +5,7 @@ import CaseGrille from "@/components/CaseGrille";
 import Facts from "@/components/Facts";
 import { page as share } from "@/lib/share";
 import type { Metadata } from "next";
-import { SITE_URL } from "../../../../config/site.mjs";
+import { SITE_NAME, SITE_URL } from "../../../../config/site.mjs";
 import { kind } from "@/lib/collections";
 import { duRayon } from "@/lib/tranches";
 import { duels } from "@/lib/versus";
@@ -29,7 +29,7 @@ import { best } from "@/lib/offers";
 import BesoinTout from "@/components/BesoinTout";
 import type { ItemT } from "@/lib/besoin-tout";
 import { etiquettes } from "@/lib/facings/types";
-import { titreQuand } from "@/lib/titres";
+import { sansMarque, titreQuand } from "@/lib/titres";
 import { joursJusqua, soldesProches } from "@/lib/events";
 import { rayonsSoldes } from "@/lib/soldes";
 import { jeu, quand } from "@/lib/tcg-sorties";
@@ -39,8 +39,8 @@ export const dynamicParams = false;
 export function generateStaticParams() { return categories.map((c) => ({ cat: c.slug })); }
 export async function generateMetadata({ params }: { params: Promise<{ cat: string }> }): Promise<Metadata> {
   const c = category((await params).cat); if (!c) return {};
-  const m = facing(c.slug)?.meta?.(c); if (m) return share({ ...m, path: `/meilleur-moment-pour-acheter/${c.slug}/`, img: `rayon-${c.slug}` });
-  return share({ title: titreQuand(c, "Meilleurs mois et prix du jour"),
+  const m = facing(c.slug)?.meta?.(c); if (m) return share({ ...m, absolute: sansMarque(m.title, SITE_NAME), path: `/meilleur-moment-pour-acheter/${c.slug}/`, img: `rayon-${c.slug}` });
+  return share({ title: titreQuand(c, "Meilleurs mois et prix du jour"), absolute: sansMarque(titreQuand(c), SITE_NAME),
     description: (() => { const st = byCategory(c.slug).map(withVerdict).filter(inStock), min = st.length ? Math.min(...st.map((p) => p.v.current)) : 0, bas = st.filter((p) => p.v.tone === "good").length, d = meta().lastRun;
       return `Meilleur moment pour acheter ${c.one} : ${c.bestMonths.map((x) => MONTHS[x - 1]).join(", ").replace(/, ([^,]+)$/, " et $1")}.${min && d ? ` Prix du ${new Date(d).toLocaleDateString("fr-BE", { day: "numeric", month: "short", timeZone: "UTC" })} dès ${rond(min)}${bas ? `, ${bas} modèles au plus bas` : ""}.` : ""} Baisses déjà vues et prochaines dates.`; })(),
     path: `/meilleur-moment-pour-acheter/${c.slug}/`, img: `rayon-${c.slug}` });

@@ -1,12 +1,15 @@
 import Icon from "@/components/Icon";
 import { ldJson } from "@/lib/market";
 import { prochainsSoldesFr, soldesFr } from "@/lib/france";
-import { SITE_URL } from "../../../../config/site.mjs";
+import { SITE_NAME, SITE_URL } from "../../../../config/site.mjs";
+import { sansMarque } from "@/lib/titres";
 import { du, jourFr, NavFr, pageFr } from "../commun";
 
 const s = prochainsSoldesFr(), y = s.from.slice(0, 4), nom = s.id === "hiver" ? "Soldes d’hiver" : "Soldes d’été";
 const court = (a: string, b: string) => { const m = (d: string) => new Date(d).toLocaleDateString("fr-FR", { month: "long", timeZone: "UTC" }), j = (d: string) => Number(d.slice(8, 10)); return m(a) === m(b) ? `${j(a)}-${j(b)} ${m(b)}` : `${j(a)} ${m(a)}-${j(b)} ${m(b)}`; };
-export const metadata = pageFr({ path: "/fr/soldes/", img: "fr-soldes", title: `${nom} ${y} en France : dates (${court(s.from, s.to)}) et règles`, description: `${nom} ${y} en France : ${du(s.from, s.to)}. Dates nationales, départements à part, règles des soldes et produits qui baissent vraiment.` });
+// Titre court (60 signes environ) : les dates d'abord, sans le nom du site s'il ne tient pas.
+const titre = `${nom} ${y} France : ${court(s.from, s.to)}`;
+export const metadata = pageFr({ path: "/fr/soldes/", img: "fr-soldes", title: titre, absolute: sansMarque(titre, SITE_NAME), description: `${nom} ${y} en France : ${du(s.from, s.to)}. Dates nationales, départements à part, règles des soldes et produits qui baissent vraiment.` });
 export default function Page() {
   const t = new Date().toISOString().slice(0, 10), open = t >= s.from, k = Math.round((Date.parse(open ? s.to : s.from) - Date.parse(t)) / 864e5) + (open ? 1 : 0), n = Number(y), suite = [...soldesFr(n), ...soldesFr(n + 1)].filter((x) => x.from >= s.from).slice(0, 4);
   const faq = [

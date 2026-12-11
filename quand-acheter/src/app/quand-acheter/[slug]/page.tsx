@@ -21,11 +21,16 @@ import { SITE_URL } from "../../../../config/site.mjs";
 export const dynamicParams = false;
 export const generateStaticParams = () => families.map((f) => ({ slug: f.slug }));
 const get = (s: string) => families.find((f) => f.slug === s);
+// Prix d'accroche : en stock, en neuf, et pas plus de 1,5 fois le plus bas connu de la famille.
+// Une offre de marketplace ou un pack hors de prix ne doit pas servir de « dès … » dans le titre.
+const USAGE = /traces d.utilisation|refurb|reconditionn|occasion|seconde? ?(main|chance)/i;
+const accroche = (all: ReturnType<typeof rows>) => { const lo = Math.min(...all.filter((x) => x.known).map((x) => x.lo));
+  return all.filter((x) => x.stock && !USAGE.test(x.p.name) && (!Number.isFinite(lo) || x.p.v.current <= lo * 1.5)); };
 const nb = (t: string) => t.replace(/ ([?!:;])/g, "\u00a0$1");
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const f = get((await params).slug); if (!f) return {};
   // Titre : l'année et le prix du jour ; description : les mois, le prix daté et ce que la page montre en plus.
-  const r = rows(f).filter((x) => x.stock), min = r.length ? Math.min(...r.map((x) => x.p.v.current)) : 0, bas = r.filter((x) => x.known && x.gap < 0.01).length;
+  const r = accroche(rows(f)), min = r.length ? Math.min(...r.map((x) => x.p.v.current)) : 0, bas = rows(f).filter((x) => x.stock && x.known && x.gap < 0.01).length;
   const an = new Date().getMonth() === 11 ? new Date().getFullYear() + 1 : new Date().getFullYear(), jour = court(meta().lastRun);
   const mois = f.months.toSorted((a, b) => a - b).map((x) => MONTHS[x - 1]).join(", ").replace(/, ([^,]+)$/, " et $1");
   // Un modèle en vraie promo (au moins 5 % sous son plus bas des 30 jours précédents) : le titre le dit, la description donne la référence.
@@ -41,7 +46,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const day = all.map((x) => x.p.lastSeen).sort().at(-1)!, date = (d: string) => new Date(d).toLocaleDateString("fr-BE", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
   const cheap = [...here].sort((a, b) => a.p.v.current - b.p.v.current)[0], floor = all.filter((x) => x.known).sort((a, b) => a.lo - b.lo)[0];
   // Le moins cher en neuf : un article d'occasion ou de seconde chance ne répond pas à la question.
-  const moins = here.filter((x) => !/traces d.utilisation|refurb|reconditionn|occasion|seconde? ?(main|chance)/i.test(x.p.name)).map((x) => ({ p: x.p, o: best(x.p) })).filter((y) => y.o.stock).sort((a, b) => a.o.price - b.o.price)[0];
+  const moins = accroche(all).map((x) => ({ p: x.p, o: best(x.p) })).filter((y) => y.o.stock).sort((a, b) => a.o.price - b.o.price)[0];
   const atLow = here.filter((x) => x.known && x.gap < 0.01), next = f.months.toSorted((a, b) => a - b).find((x) => x >= m) ?? Math.min(...f.months);
   const faq = [
     { q: `Quel est le meilleur moment pour acheter ${f.one} ?`, a: f.answer },

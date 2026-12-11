@@ -46,7 +46,8 @@ const reperesDe = (cat: string): Repere[] => {
 export const tech: Facing = {
   id: "tech",
   cats: ["smartphones", "tablettes", "ordinateurs-portables", "montres-connectees", "televiseurs", "ecrans", "pc-bureau"],
-  h1: (c) => ECRAN.has(c.slug) ? `${c.name} : prix par taille d’écran` : GEN_CATS.has(c.slug) ? `${c.name} : prix par génération` : `Quand acheter ${c.one} ?`,
+  // La question « quand acheter » d'abord (celle qu'on tape dans Google), l'angle de la page ensuite.
+  h1: (c) => ECRAN.has(c.slug) ? `Quand acheter ${c.one} ? Prix par taille d’écran` : GEN_CATS.has(c.slug) ? `Quand acheter ${c.one} ? Prix par génération` : `Quand acheter ${c.one} ?`,
   lead: (c, ps) => {
     const st = ps.filter(inStock), n = st.length, nom = c.name.replace(/^./, (x) => x.toLowerCase());
     if (GEN_CATS.has(c.slug) && !ECRAN.has(c.slug)) { const old = st.filter(ancienne).length, g = gainMax(c.slug);

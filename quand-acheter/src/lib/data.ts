@@ -140,7 +140,9 @@ const own = (p: Product) => { const h = p.history.filter((x) => !x.a); return h.
 let m0: { lastRun?: string } | null = null;
 export const meta = (): { lastRun?: string } => m0 ??= (() => { try { return JSON.parse(fs.readFileSync(path.join(process.cwd(), "data", "meta.json"), "utf8")); } catch { return {}; } })();
 export const indexable = (p: Product) => !stale(p) && new Set(p.history.map((h) => h.d)).size >= 3;
-export const eur = (n: number) => n.toLocaleString("fr-BE", { style: "currency", currency: "EUR" });
+// Formateurs créés une seule fois : toLocaleString en recrée un à chaque appel (lent sur des dizaines de milliers de pages).
+const EUR = new Intl.NumberFormat("fr-BE", { style: "currency", currency: "EUR" }), EUR0 = new Intl.NumberFormat("fr-BE", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
+export const eur = (n: number) => EUR.format(n);
 // Sans les centimes quand ils sont nuls.
-export const rond = (n: number) => (Number.isInteger(n) ? n.toLocaleString("fr-BE", { style: "currency", currency: "EUR", maximumFractionDigits: 0 }) : eur(n));
+export const rond = (n: number) => (Number.isInteger(n) ? EUR0.format(n) : eur(n));
 export const MONTHS = ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];

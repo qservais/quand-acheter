@@ -9,11 +9,18 @@ const RANGES = [["7 j", 7], ["1 mois", 30], ["3 mois", 91], ["6 mois", 183], ["1
 // Une couleur fixe par magasin, distinctes deux à deux, daltonisme compris.
 const HUE: Record<string, string> = { coolblue: "#e8190c", gomibo: "#2468e0", alternate: "#782bab", electrodepot: "#eb47a9", artcraft: "#950448", bol: "#0f8a79", vandenborre: "#c98a00" };
 const hue = (id: string) => HUE[id] ?? "#5c5c63";
-const eur = (n: number) => n.toLocaleString("fr-BE", { style: "currency", currency: "EUR" });
-const short = (n: number) => `${n.toLocaleString("fr-BE", { maximumFractionDigits: n < 100 ? 2 : 0 })} €`;
-const fmt = (d: string | number, o: Intl.DateTimeFormatOptions) => new Date(d).toLocaleDateString("fr-BE", { timeZone: "UTC", ...o });
+// Formateurs créés une seule fois (un par jeu d'options) : toLocaleString en recrée un à chaque appel.
+const EUR = new Intl.NumberFormat("fr-BE", { style: "currency", currency: "EUR" }), N2 = new Intl.NumberFormat("fr-BE", { maximumFractionDigits: 2 }), N0 = new Intl.NumberFormat("fr-BE", { maximumFractionDigits: 0 }), N1 = new Intl.NumberFormat("fr-BE", { maximumFractionDigits: 1 });
+const DF = new Map<string, Intl.DateTimeFormat>();
+const eur = (n: number) => EUR.format(n);
+const short = (n: number) => `${(n < 100 ? N2 : N0).format(n)} €`;
+const fmt = (d: string | number, o: Intl.DateTimeFormatOptions) => {
+  const k = JSON.stringify(o), x = new Date(d); let f = DF.get(k);
+  if (!f) DF.set(k, f = new Intl.DateTimeFormat("fr-BE", { timeZone: "UTC", ...o }));
+  return isNaN(+x) ? "Invalid Date" : f.format(x);
+};
 const day = (d: string | number) => fmt(d, { day: "numeric", month: "short", year: "numeric" });
-const pct = (n: number) => `${n > 0 ? "+" : n < 0 ? "−" : ""}${Math.abs(n).toLocaleString("fr-BE", { maximumFractionDigits: 1 })} %`;
+const pct = (n: number) => `${n > 0 ? "+" : n < 0 ? "−" : ""}${N1.format(Math.abs(n))} %`;
 const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function Change({ from, to, label }: { from: number; to: number; label: string }) {

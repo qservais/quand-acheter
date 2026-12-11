@@ -5,9 +5,11 @@ import { coffrets } from "@/lib/coffrets";
 // Noël jusqu'au 24 décembre : d'abord les idées cadeaux par budget (la plus belle page), puis les coffrets, puis les baisses.
 // Le reste de l'année : soldes (dix jours avant et pendant) ou baisses du jour, puis les idées cadeaux.
 // Rotation en CSS seul (pas de JS) ; pause au survol ; une seule phrase si l'appareil demande moins d'animations.
+// Formateur créé une seule fois (une date invalide donne « Invalid Date », comme toLocaleDateString).
+const JOUR = new Intl.DateTimeFormat("fr-BE", { day: "numeric", month: "long", timeZone: "UTC" });
 const ARRIVE = <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>;
 export default function Bandeau() {
-  const now = new Date(), t = now.toISOString().slice(0, 10), s = nextSales(now), jour = (d: string) => new Date(d).toLocaleDateString("fr-BE", { day: "numeric", month: "long", timeZone: "UTC" });
+  const now = new Date(), t = now.toISOString().slice(0, 10), s = nextSales(now), jour = (d: string) => { const x = new Date(d); return isNaN(+x) ? "Invalid Date" : JOUR.format(x); };
   const c = coffrets(), noel = now.getUTCMonth() === 11 && now.getUTCDate() <= 24;
   const baisses: [string, string] = ["/baisses/", "Les vraies promos du jour"];
   const l: [string, string][] = noel ? [["/idees-cadeaux/", "Idées cadeaux de Noël par budget"], ...(c.ok ? [[c.path, "Coffrets cadeaux de Noël au prix d’aujourd’hui"] as [string, string]] : []), baisses]

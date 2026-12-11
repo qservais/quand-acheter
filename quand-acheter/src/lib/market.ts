@@ -27,4 +27,6 @@ export const set = (u: string) => u.includes("/500x500/") ? `${u.replace("/500x5
 export const crumbs = (...l: [string, string?][]) => ({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: ([["Accueil", "/"], ...l] as [string, string?][]).map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, ...(path ? { item: SITE_URL + path } : {}) })) });
 export const itemList = (name: string, l: [string, string][]) => ({ "@context": "https://schema.org", "@type": "ItemList", name, numberOfItems: l.length, itemListElement: l.map(([n, path], i) => ({ "@type": "ListItem", position: i + 1, name: n, url: SITE_URL + path })) });
 export const ldJson = (x: unknown) => JSON.stringify(x).replace(/</g, "\\u003c");
-export const date = (d: string) => new Date(d).toLocaleDateString("fr-BE", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+// Formateur créé une seule fois (une date invalide donne « Invalid Date », comme toLocaleDateString).
+const DATE = new Intl.DateTimeFormat("fr-BE", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+export const date = (d: string) => { const x = new Date(d); return isNaN(+x) ? "Invalid Date" : DATE.format(x); };

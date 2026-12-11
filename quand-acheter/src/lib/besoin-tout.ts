@@ -121,7 +121,7 @@ export function choisirT(items: ItemT[], e: EnvieT, faces: Face[]): { choix: Cho
   if (e.eco) {
     const bon = l.toSorted((x, y) => x.p - y.p || V(y) - V(x));
     prend("Le moins cher", bon[0], raison1(bon[0]) || "Le prix le plus bas parmi les modèles qui conviennent");
-    for (const i of bon) if (choix.length < 3) prend("Autre petit prix", i, `${e2(i.p - bon[0].p)} de plus que le moins cher${i.bas ? ", à son prix le plus bas relevé" : ""}`);
+    for (const i of bon) if (choix.length < 3) prend("Autre petit prix", i, `${i.p === bon[0].p ? "Même prix" : `${e2(i.p - bon[0].p)} de plus que le moins cher`}${i.bas ? ", à son prix le plus bas relevé" : ""}`);
     return { choix, assoupli, lus, cands: bon.slice(0, 30) };
   }
   prend("Le meilleur choix", top[0], raison1(top[0]) || "Le mieux placé pour votre recherche");

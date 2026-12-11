@@ -1,10 +1,11 @@
 "use client";
-import { useState } from "react";
-import { choisirT, comprisT, lireEnvieT, type Face, type ItemT } from "@/lib/besoin-tout";
+import { useMemo, useState } from "react";
+import { choisirT, comprisT, lireEnvieT, deplier, type Face, type ItemC, type ItemT } from "@/lib/besoin-tout";
 import "./besoin.css";
 // « Décrivez votre besoin » des rayons sans moteur propre : la phrase du visiteur devient trois choix, calculés dans le navigateur.
 const eur = (x: number) => x.toLocaleString("fr-BE", { style: "currency", currency: "EUR", minimumFractionDigits: x % 1 ? 2 : 0 });
-export default function BesoinTout({ items, faces, marques, exemples, ph }: { items: ItemT[]; faces: Face[]; marques: string[]; exemples: string[]; ph: string }) {
+export default function BesoinTout({ pre, c, faces, marques, exemples, ph }: { pre: string; c: ItemC[]; faces: Face[]; marques: string[]; exemples: string[]; ph: string }) {
+  const items = useMemo(() => deplier(pre, c), [pre, c]);
   const [t, setT] = useState(""), [q, setQ] = useState<string | null>(null);
   const e = q === null || !q.trim() ? null : lireEnvieT(q, faces, marques), r = e && choisirT(items, e, faces), vu = e && r ? comprisT(e, faces, r.lus) : [];
   const lib = (k: string) => { const [id, v] = k.split(":"); return faces.find((f) => f.id === id)?.opts.find((o) => o.v === v)?.l; };

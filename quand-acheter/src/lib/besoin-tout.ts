@@ -7,6 +7,17 @@ export type Face = { id: string; nom: string; opts: Opt[] };
 // s : adresse, n : nom, i : image, p : prix, m : marchand, bas : prix au plus bas, b : marque, f : filtres « id:v », d : baisse (‰, négative),
 // r : rang dans le rayon, g : modèle (versions d'un même produit).
 export type ItemT = { s: string; n: string; i: string; p: number; m: string; bas: boolean; b: string; f: string[]; d: number; r: number; g: number };
+// Forme réduite envoyée au navigateur : champs vides omis, rang déduit de la position, début commun des images donné une seule fois.
+// Les 200 versions d'un rayon passent dans la charge RSC de la page : chaque octet compte.
+export type ItemC = { s: string; n: string; i?: string; p: number; m?: string; bas?: 1; b?: string; f?: string[]; d?: number; g?: number };
+export function plier(items: ItemT[]): { pre: string; c: ItemC[] } {
+  const imgs = items.map((x) => x.i).filter(Boolean);
+  let pre = imgs[0] ?? "";
+  for (const u of imgs) while (pre && !u.startsWith(pre)) pre = pre.slice(0, -1);
+  return { pre, c: items.map((x) => ({ s: x.s, n: x.n, p: x.p, ...(x.i ? { i: x.i.slice(pre.length) } : {}), ...(x.m ? { m: x.m } : {}), ...(x.bas ? { bas: 1 as const } : {}),
+    ...(x.b ? { b: x.b } : {}), ...(x.f.length ? { f: x.f } : {}), ...(x.d ? { d: x.d } : {}), ...(x.g ? { g: x.g } : {}) })) };
+}
+export const deplier = (pre: string, c: ItemC[]): ItemT[] => c.map((x, r) => ({ s: x.s, n: x.n, i: x.i === undefined ? "" : pre + x.i, p: x.p, m: x.m ?? "", bas: !!x.bas, b: x.b ?? "", f: x.f ?? [], d: x.d ?? 0, r, g: x.g ?? 0 }));
 type Unite = { u: string; v: number; max: boolean; texte: string };
 export type EnvieT = { eco: boolean; promo: boolean; haut: boolean; max: number; marques: string[]; opts: string[]; unites: Unite[]; mots: string[] };
 export type ChoixT = { titre: string; it: ItemT; pourquoi: string };

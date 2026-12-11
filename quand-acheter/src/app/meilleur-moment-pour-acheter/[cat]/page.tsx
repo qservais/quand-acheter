@@ -27,7 +27,7 @@ import Besoin from "@/components/Besoin";
 import { BESOINS, lireBatterie, type Item } from "@/lib/besoin";
 import { best } from "@/lib/offers";
 import BesoinTout from "@/components/BesoinTout";
-import type { ItemT } from "@/lib/besoin-tout";
+import { plier, type ItemT } from "@/lib/besoin-tout";
 import { etiquettes } from "@/lib/facings/types";
 import { titreQuand } from "@/lib/titres";
 import { joursJusqua, soldesProches } from "@/lib/events";
@@ -77,7 +77,7 @@ export default async function Page({ params }: { params: Promise<{ cat: string }
     const budget = med < 20 ? Math.ceil(med / 5) * 5 : med < 200 ? Math.ceil(med / 10) * 10 : Math.ceil(med / 50) * 50;
     const opt = faces.flatMap((r) => r.opts.map((o) => o.l)).find((l) => !/\d/.test(l))?.replace(/^\p{Lu}(?=[^\p{Lu}]*$)/u, (x) => x.toLowerCase());
     const exemples = [faces[0]?.opts[0]?.l, top, `Moins de ${budget} €`, faces[1]?.opts[0]?.l ?? faces[0]?.opts[1]?.l, "Le moins cher possible", "La meilleure affaire du moment"].filter((x): x is string => !!x);
-    return { items, faces, marques: [...n.keys()], exemples, ph: `Ex. : ${[opt, top].filter(Boolean).join(", ") || "le moins cher possible"}, moins de ${budget} €` };
+    return { ...plier(items), faces, marques: [...n.keys()], exemples, ph: `Ex. : ${[opt, top].filter(Boolean).join(", ") || "le moins cher possible"}, moins de ${budget} €` };
   })();
   // Verdict du mois (meilleurs mois du rayon), puis les repères habituels : une seule ligne sous le titre.
   const v = verdictMois(c.bestMonths);

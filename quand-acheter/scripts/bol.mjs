@@ -16,7 +16,9 @@ const SEULS = new Set((process.env.BOL_RAYONS || "").split(",").map((x) => x.tri
 const BUDGET = Number(process.env.BOL_PAGES || 160), min = Object.fromEntries(CATEGORIES.map((c) => [c.slug, c.minPrice]));
 const chemin = (u) => u?.replace(/^https:\/\/www\.bol\.com\//, "");
 // 503 de /api/bol : sa raison (limite d'appels, bol429, auth, indisponible), puis arrêt du passage.
-const erreur = async (r) => (r.status === 503 ? ` (${(await r.json().catch(() => null))?.erreur ?? "?"})` : "");
+const erreur = async (r) => (r.status === 503 ? ` (${(r.code = (await r.json().catch(() => null))?.erreur ?? "?")})` : "");
+// Arrêt du passage : notre plafond, pause demandée par bol, jeton refusé, ou clé absente (204). « indisponible » : on passe à la suite.
+const arreter = (r) => r.status === 204 || (r.status === 503 && r.code !== "indisponible");
 async function main() {
   const { P, garder, fermer, n } = await ouvrir(["bol"]), db = await json(NL, { rayons: {}, p: {} }), etat = await json(ETAT, {}); db.p ??= {};
   // Noms des fiches des autres marchands, par rayon.
@@ -32,7 +34,7 @@ async function main() {
   for (const { rayon: cat, q, max = 10 } of Q) {
     const cle = `${cat}|q:${q}`; if (stop || pages >= PART) break; if (SEULS.size && !SEULS.has(cat)) continue; if (!SEULS.size && etat[cle] === today) continue;
     const { exclut, min: plancher } = RAYONS_BOL[cat] ?? {}; let b = null; pages++;
-    try { const r = await fetch(`${BASE}?rayon=${cat}&q=${encodeURIComponent(q)}&page=1`, { signal: AbortSignal.timeout(60000) }); if (r.status === 200) b = await r.json(); else { console.log(`[bol] ${cat} « ${q} » : ${r.status}${await erreur(r)}`); if (r.status === 503 || r.status === 204) { stop = true; break; } } } catch (e) { console.log(`[bol] ${cat} « ${q} » : ${e.message}`); }
+    try { const r = await fetch(`${BASE}?rayon=${cat}&q=${encodeURIComponent(q)}&page=1`, { signal: AbortSignal.timeout(60000) }); if (r.status === 200) b = await r.json(); else { console.log(`[bol] ${cat} « ${q} » : ${r.status}${await erreur(r)}`); if (arreter(r)) { stop = true; break; } if (r.status === 503) etat[cle] = today; } } catch (e) { console.log(`[bol] ${cat} « ${q} » : ${e.message}`); }
     let gardes = 0;
     for (const x of b?.l ?? []) {
       if (gardes >= max) break;
@@ -54,7 +56,7 @@ async function main() {
     let gardes = 0, complet = false;
     for (let page = 1; page <= 10 && gardes < max && pages < BUDGET; page++) {
       let b = null; pages++;
-      try { const r = await fetch(`${BASE}?rayon=${cat}&cat=${bcat}&page=${page}`, { signal: AbortSignal.timeout(60000) }); if (r.status === 200) b = await r.json(); else { console.log(`[bol] ${cat} ${bcat} page ${page} : ${r.status}${await erreur(r)}`); if (r.status === 503 || r.status === 204) stop = true; } } catch (e) { console.log(`[bol] ${cat} ${bcat} page ${page} : ${e}`); }
+      try { const r = await fetch(`${BASE}?rayon=${cat}&cat=${bcat}&page=${page}`, { signal: AbortSignal.timeout(60000) }); if (r.status === 200) b = await r.json(); else { console.log(`[bol] ${cat} ${bcat} page ${page} : ${r.status}${await erreur(r)}`); if (arreter(r)) stop = true; else if (r.status === 503) etat[`${cat}|${bcat}`] = today; } } catch (e) { console.log(`[bol] ${cat} ${bcat} page ${page} : ${e}`); }
       if (!b?.l) break;
       for (const x of b.l) {
         if (gardes >= max) break;

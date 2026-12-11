@@ -105,6 +105,7 @@ await Promise.all(Array.from({ length: Math.min(N, file.length) }, async () => {
 const lus = Object.values(groupes).filter(Boolean).length;
 if (!lus) { console.error("[flux bol] aucun groupe lu, bol-flux.json inchangé."); process.exit(1); }
 // Nombre de produits du passage précédent (fichier encore en place) : la veille signale une chute.
-let avant; try { avant = Object.keys(JSON.parse(await fs.readFile("bol-flux.json", "utf8")).p ?? {}).length || undefined; } catch { /* premier passage */ }
+// La référence reste celle d'avant la chute tant que le nombre ne s'est pas rétabli (sinon l'alerte disparaît au passage suivant).
+let avant; try { const prev = JSON.parse(await fs.readFile("bol-flux.json", "utf8")), np = Object.keys(prev.p ?? {}).length; avant = (prev.avant > 0 && np < 0.8 * prev.avant ? prev.avant : np) || undefined; } catch { /* premier passage */ }
 await fs.writeFile("bol-flux.json", JSON.stringify({ genere: new Date().toISOString(), groupes, p, avant }));
 console.log(`[flux bol] ${lus}/${GROUPES.length} groupes, ${Object.keys(p).length}/${eans.size} codes-barres suivis trouvés, ${Math.round((Date.now() - debut) / 1000)} s`);

@@ -37,6 +37,16 @@ Commissions Amazon BE : 14 % mode, montres, bagagerie ; 10 % maison, jouets, ani
 
 ## 3. Priorités (dans l'ordre)
 
+> **Objectif fixé par le propriétaire le 11 décembre 2026 : que le site rapporte trois fois plus.**
+> Base, relevée le 10 décembre : 84 clics vers les marchands dont 56 payés ; 8 ventes sur 7 jours (Awin 3, bol 5) ; environ 28 clics par jour depuis Google sur quandacheter.com, 13 sur wanneerkopen.com.
+> Cible : **170 clics payés par jour** et **24 ventes par semaine** (Awin + bol + Amazon), tenus 7 jours de suite. Les montants restent dans Awin et bol.
+> Chaque lundi, le bilan dit où on en est par rapport à cette base (×1, ×2, ×3) et quel terme de l'équation a le plus bougé.
+> Leviers, du plus proche au plus lointain :
+> 1. les recherches « soldes + rayon / marque / produit » avant le 2 janvier (#371 : titres « Soldes <rayon> 2027 » ; contrôle des positions le 24 décembre, 2ᵉ contrôle le 8 janvier) ;
+> 2. brancher chaque programme accepté le jour même, avec son flux de prix (France d'abord : la moitié des clics Google viennent de France et presque aucun n'est payé) ;
+> 3. wanneerkopen.com : toutes les ventes Awin en viennent, lui donner le même soin qu'au site français ;
+> 4. le trafic durable (priorité 6), qui monte seul avec l'âge du domaine : ne rien casser.
+
 1. **Que rien ne casse.** Relevé quotidien, publication, flux bol (branche `donnees-bol`), compteur de clics. Une panne passe avant tout le reste.
 2. **Faire payer les clics.** Dès qu'un programme Awin ou Daisycon est accepté (visible dans les métriques : `awin.rejoints`, `daisycon.acceptes`), brancher son lien. Pour Daisycon, `data/daisycon.json` donne le lien de suivi : `daisycon(<id du programme>)` dans `config/merchants.mjs` (Alternate l'est déjà), puis ajouter le marchand aux listes des marchands payants. Montrer bol ou Amazon en repli quand le marchand principal ne paie pas, toujours trié par prix. Préférer les rayons à 10–14 %.
    Premier chantier : les fiches Vanden Borre. Quand le même produit (même code-barres) existe chez Coolblue, bol ou un autre marchand qui paie, l'afficher à côté, toujours trié par prix. Une nouvelle candidature Vanden Borre revient au propriétaire : le pilote peut la proposer (ticket `à décider`) quand le trafic et les clics auront monté, avec les chiffres à l'appui.

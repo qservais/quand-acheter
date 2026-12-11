@@ -29,8 +29,10 @@ function classer(p: Item): Classe {
   return { p, score: (d ? Math.max(d.off, -0.1) : 0) + (bas ? 0.05 : 0) + Math.min(ecart, 0.2) + (p.v.tone === "good" ? 0.02 : 0), raisons: r, chez: l[0].name, atout };
 }
 let cache: PasCher[] | null = null;
-export const pasChers = (): PasCher[] => cache ??= (() => {
-  const out: PasCher[] = [], ps = live().map(withVerdict), an = anAchat();
+export const pasChers = (): PasCher[] => cache ??= classement(live().map(withVerdict));
+// Même calcul sur une autre liste de fiches : lib/langue s'en sert pour savoir si l'autre site a la page et l'ouvre aux moteurs.
+export const classement = (ps: Item[]): PasCher[] => {
+  const out: PasCher[] = [], an = anAchat();
   for (const c of navCategories) {
     const mine = solo(ps.filter((p) => p.category === c.slug && buyable(p)).sort(order)); if (mine.length < MIN) continue;
     // « Pas cher » : le tiers le moins cher des prix en stock du rayon, arrondi vers le haut.
@@ -41,6 +43,6 @@ export const pasChers = (): PasCher[] => cache ??= (() => {
       title: `${g.meilleur} ${g.nom} ${g.pas} en ${an} : top ${n} au prix d’aujourd’hui en Belgique`, h1: `${g.meilleur} ${g.nom} ${g.pas} : le top ${n} du jour`, short: `Pas cher : moins de ${euros(max)} €`, q: `${g.quel} ${g.nom} ${g.pas} ?` });
   }
   return out;
-})();
+};
 export const pasCher = (slug: string) => pasChers().find((x) => x.slug === slug);
 export const pasCherDu = (cat: string) => pasChers().find((x) => x.cat === cat && x.ok);

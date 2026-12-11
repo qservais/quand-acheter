@@ -20,6 +20,10 @@ export const PATCHS = [
   ["src/lib/when.ts", "Le deuxième dimanche de mai en Belgique.", "Le dernier dimanche de mai en France (ou le premier de juin, si c’est la Pentecôte)."],
   // Page entière : français de France, sans redirection de langue ni script « Vous êtes en France ? ».
   ["src/app/layout.tsx", '<html lang="fr-BE"', '<html lang="fr-FR"'],
+  // Données structurées du site : langue fr-FR et zone Belgique + France (même #org et #site que le site belge).
+  ["src/app/layout.tsx", 'description: "Prix high-tech relevés chaque jour en Belgique et historique des prix.", areaServed: "BE"', 'description: "Prix high-tech relevés chaque jour en Belgique, historique des prix et boutiques qui livrent en France.", areaServed: ["BE", "FR"]'],
+  ["src/app/layout.tsx", 'inLanguage: "fr-BE", potentialAction', 'inLanguage: "fr-FR", potentialAction'],
+  ["src/app/guides/[slug]/page.tsx", 'inLanguage: "fr-BE", mainEntityOfPage', 'inLanguage: "fr-FR", mainEntityOfPage'],
   ["src/app/layout.tsx", "title: { default: `J’achète ou j’attends ? Prix high-tech en Belgique | ${SITE_NAME}`", "title: { default: `J’achète ou j’attends ? Historique des prix et boutiques en France | ${SITE_NAME}`"],
   ["src/app/layout.tsx", 'openGraph: { type: "website", locale: "fr_BE"', 'openGraph: { type: "website", locale: "fr_FR"'],
   ["src/app/layout.tsx", 'description: "Historique des prix et verdict « acheter maintenant ou attendre » pour les produits high-tech en Belgique.",', 'description: "Historique des prix (relevés en Belgique), verdict « acheter maintenant ou attendre » et boutiques qui livrent en France.",'],

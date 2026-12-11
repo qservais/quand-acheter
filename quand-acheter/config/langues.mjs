@@ -34,13 +34,13 @@ const tranche = (b, versNl, T) => { const pc = b.match(versNl ? /^(.+)-pas-cher$
 // Cartes à collectionner par jeu et format ou extension (src/lib/tcg-pages.ts) : adresse de l'autre langue, ou null. Les codes d'extension (one-piece-op-13) sont les mêmes dans les deux langues.
 const TCG_FR = inv(TCG);
 export const tcgVers = (b, versNl) => (versNl ? TCG : TCG_FR)[b] ?? (/^(?:one-piece|dragon-ball)-(?:op|eb|fb)-\d{2}$/.test(b) ? b : null);
-// Même page dans l'autre langue, ou null si elle n'existe pas. rayonOk(slug français), fiche(slug) -> slug de l'autre langue ou null, soldesOk(slug de ce site) : l'autre site a aussi la page soldes de ce rayon ; tcgOk(slug de ce site) : idem pour une page de cartes à collectionner.
-export function autrePage(chemin, versNl, { rayonOk, fiche, soldesOk, tcgOk }) {
+// Même page dans l'autre langue, ou null si elle n'existe pas. rayonOk(slug français), fiche(slug) -> slug de l'autre langue ou null, soldesOk(slug de ce site) : l'autre site a aussi la page soldes de ce rayon ; tcgOk(slug de ce site) : idem pour une page de cartes à collectionner ; trancheOk(slug de ce site) : idem pour une page pas cher ou une fourchette de prix.
+export function autrePage(chemin, versNl, { rayonOk, fiche, soldesOk, tcgOk, trancheOk }) {
   if (chemin === "/") return "/"; const [a, b, c, d] = chemin.split("/").filter(Boolean), T = versNl ? F : N, fr = versNl ? a : (N.vers[a] ?? a), x = versNl ? (SEGMENTS[a] ?? a) : fr;
   // Coffrets cadeaux : l'accueil et les pages par budget (les pages par type dépendent des fiches de chaque langue : pas de lien).
   if (fr === "idees-cadeaux" && b && (versNl ? b : N.vers[b]) === "coffrets") { const k = c && (versNl ? COFFRETS : inv(COFFRETS))[c]; return d || c && !k ? null : `/${x}/${versNl ? SEGMENTS.coffrets : "coffrets"}/${k ? `${k}/` : ""}`; }
   if (c) return null;
   if (!b) return SEULES.has(fr) ? `/${x}/` : null;
-  const s = fr === "meilleur-moment-pour-acheter" ? (rayonOk(versNl ? b : N.r[b] ?? b) ? T.r[b] ?? b : null) : fr === "quand-acheter" ? T.f[b] ?? b : fr === "guides" ? T.g[b] ?? b : fr === "produit" ? fiche(b) : fr === "meilleur" ? tranche(b, versNl, T) ?? (tcgOk?.(b) ? tcgVers(b, versNl) : null) : fr === "soldes" ? (soldesOk?.(b) ? T.r[b] ?? b : null) : fr === "prochaines-sorties" ? T.r[b] ?? b : null;
+  const s = fr === "meilleur-moment-pour-acheter" ? (rayonOk(versNl ? b : N.r[b] ?? b) ? T.r[b] ?? b : null) : fr === "quand-acheter" ? T.f[b] ?? b : fr === "guides" ? T.g[b] ?? b : fr === "produit" ? fiche(b) : fr === "meilleur" ? (trancheOk?.(b) === false ? null : tranche(b, versNl, T)) ?? (tcgOk?.(b) ? tcgVers(b, versNl) : null) : fr === "soldes" ? (soldesOk?.(b) ? T.r[b] ?? b : null) : fr === "prochaines-sorties" ? T.r[b] ?? b : null;
   return s ? `/${x}/${s}/` : null;
 }

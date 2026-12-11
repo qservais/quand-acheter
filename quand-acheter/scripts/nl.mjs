@@ -45,6 +45,10 @@ function transformer(f, src) {
       if (ts.isStringLiteral(n) || ts.isNoSubstitutionTemplateLiteral(n)) {
         const p = n.parent, attr = p && ts.isJsxAttribute(p) ? p.name.getText() : "";
         if (/^(className|id|type|rel|name|role|d|viewBox|fill|stroke|method|target|as)$/.test(attr)) return n;
+        // Types schema.org (« "@type": "Article" ») : des noms fixes, jamais traduits (« Artikel » n'existe pas pour Google).
+        if (p && ts.isPropertyAssignment(p) && p.initializer === n && ts.isStringLiteral(p.name) && /^@(type|context)$/.test(p.name.text)) return n;
+        // « LANGUE === "fr" » : la comparaison garde le code de langue d'origine, sinon elle devient vraie sur ce site (textes.json traduit "fr" en "nl").
+        if (p && ts.isBinaryExpression(p) && /^[!=]==?$/.test(p.operatorToken.getText()) && [p.left, p.right].some((x) => ts.isIdentifier(x) && x.text === "LANGUE")) return n;
         const t = chercher(f, n.text); const x = t ?? adresse(n.text); if (x === n.text) return n;
         return attr ? F.createStringLiteral(x) : ts.isNoSubstitutionTemplateLiteral(n) ? F.createNoSubstitutionTemplateLiteral(x) : F.createStringLiteral(x);
       }

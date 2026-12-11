@@ -1,5 +1,7 @@
 import { split } from "@/lib/title";
-export default function Name({ name, brand, note }: { name: string; brand?: string | null; note?: string }) {
-  const { base, specs: s } = split(name, brand), specs = note ? [...s, note] : s;
+// marque : la remet devant le modèle (titre H1 de la fiche), sauf si le nom commence déjà par elle.
+export default function Name({ name, brand, note, marque }: { name: string; brand?: string | null; note?: string; marque?: boolean }) {
+  const { base: b0, specs: s } = split(name, brand), specs = note ? [...s, note] : s;
+  const base = marque && brand && !b0.toLowerCase().startsWith(brand.toLowerCase()) ? `${brand} ${b0}` : b0;
   return (<span className="nm"><span className="nm-b">{base}</span>{specs.length > 0 && <>{" "}<small>{specs.join(", ")}</small></>}</span>);
 }

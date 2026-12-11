@@ -21,6 +21,8 @@ export const PATCHS = [
   ["src/lib/when.ts", "Le deuxième dimanche de juin en Belgique.", "Le troisième dimanche de juin en France."],
   ["src/lib/when.ts", "Le deuxième dimanche de mai en Belgique.", "Le dernier dimanche de mai en France (ou le premier de juin, si c’est la Pentecôte)."],
   // Page entière : français de France, sans redirection de langue ni script « Vous êtes en France ? ».
+  // Fiche : pas de comparaison à la médiane belge du rayon.
+  ["src/app/produit/[slug]/page.tsx", "const AUTRE_PAYS = false;", "const AUTRE_PAYS = true;"],
   ["src/app/layout.tsx", '<html lang="fr-BE"', '<html lang="fr-FR"'],
   // Données structurées du site : langue fr-FR et zone Belgique + France (même #org et #site que le site belge).
   ["src/app/layout.tsx", 'description: "Prix high-tech relevés chaque jour en Belgique et historique des prix.", areaServed: "BE"', 'description: "Prix high-tech relevés chaque jour en Belgique, historique des prix et boutiques qui livrent en France.", areaServed: ["BE", "FR"]'],

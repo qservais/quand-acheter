@@ -88,7 +88,8 @@ async function demanderIa(corps: { q: string; fiche: Fiche | null; reponse?: str
   if (iaFermee) return null;
   try {
     const res = await fetch("/api/assistant-ia", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corps), signal: AbortSignal.timeout(14000) });
-    if (res.status === 503) iaFermee = true;
+    // 503 (pas de clé) ou 429 (plafond atteint) : on ne rappelle plus le serveur pendant la visite, le calcul local prend le relais.
+    if (res.status === 503 || res.status === 429) iaFermee = true;
     return res.ok ? await res.json() as ResIA : null;
   } catch { return null; }
 }
@@ -96,7 +97,7 @@ async function demanderIa(corps: { q: string; fiche: Fiche | null; reponse?: str
 export default function Assistant() {
   const [t, setT] = useState(""), [msgs, setMsgs] = useState<Msg[]>([]), [cur, setCur] = useState<{ s: string; q: string } | null>(null), [occupe, setOccupe] = useState(false);
   const [fiche, setFiche] = useState<Fiche | null>(null), [base, setBase] = useState("");
-  const fin = useRef<HTMLDivElement>(null);
+  const fin = useRef<HTMLDivElement>(null), champ = useRef<HTMLInputElement>(null);
   const bas = () => requestAnimationFrame(() => fin.current?.scrollIntoView({ behavior: "smooth", block: "end" }));
   const montrer = async (s: string, q: string, autres: { s: string; n: string }[]) => {
     const r = await charger(s);
@@ -139,9 +140,9 @@ export default function Assistant() {
       <div ref={fin} />
     </div>
     <div className="as-pied">
-    <div className="bs-ex">{cur && <button type="button" className="as-new" onClick={() => { setMsgs([]); setCur(null); setFiche(null); setBase(""); }}>↺ Nouvelle recherche</button>}{(cur ? SUITES : EXEMPLES).map((x) => <button key={x} type="button" onClick={() => envoyer(x)}>{x}</button>)}</div>
+    <div className="bs-ex">{cur && <button type="button" className="as-new" onClick={() => { setMsgs([]); setCur(null); setFiche(null); setBase(""); champ.current?.focus(); }}>↺ Nouvelle recherche</button>}{(cur ? SUITES : EXEMPLES).map((x) => <button key={x} type="button" onClick={() => envoyer(x)}>{x}</button>)}</div>
     <form className="bs-f" onSubmit={(ev) => { ev.preventDefault(); envoyer(t); }}>
-      <input type="text" aria-label="Votre question" value={t} onChange={(ev) => setT(ev.target.value)} placeholder={cur ? "Précisez : budget, marque, taille…" : "Ex. : télé 55 pouces, moins de 800 €"} autoComplete="off" enterKeyHint="send" maxLength={200} />
+      <input ref={champ} autoFocus type="text" aria-label="Votre question" value={t} onChange={(ev) => setT(ev.target.value)} placeholder={cur ? "Précisez : budget, marque, taille…" : "Ex. : télé 55 pouces, moins de 800 €"} autoComplete="off" enterKeyHint="send" maxLength={200} />
       <button type="submit" className="btn" disabled={occupe}>Envoyer</button>
     </form>
     </div>

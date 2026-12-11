@@ -62,6 +62,9 @@ export default function PriceChart({ bol, ...p }: Props) {
 function Chart({ history, merchant, id, shops, sans }: Props) {
   const box = useRef<HTMLDivElement>(null), [w, setW] = useState(720);
   const [range, setRange] = useState<number>(ALL), [at, setAt] = useState<number | null>(null);
+  // Au doigt, le navigateur envoie « pointerleave » puis le focus juste après le toucher : on garde le point touché
+  // (pas d'effacement hors souris, pas de retour au dernier point si le focus suit un toucher).
+  const tape = useRef(0);
   const ts = useMemo(() => history.map((h) => Date.parse(h.d)), [history]);
   const multi = shops.length > 0;
   const lines = useMemo(() => shops.map((x) => ({ ...x, c: hue(x.id), end: Date.parse(x.d), pt: x.pts.map(([d, p, a]) => ({ t: Date.parse(d), p, a })), now: x.pts.at(-1)![1] })), [shops]);
@@ -145,6 +148,7 @@ function Chart({ history, merchant, id, shops, sans }: Props) {
     ...lines.flatMap((x) => { const q = st <= x.end ? x.pt.findLast((y) => y.t <= st) : undefined; return q && (!q.a || q.t === st) ? [{ name: x.name, c: x.c, p: q.p, note: q.a ? "ancien prix" : x.stock || st < x.end ? "" : x.store ? "selon le magasin" : "indisponible" }] : []; })].sort((a, b) => a.p - b.p);
   const sx = X(st), sy = sel ? Y(sel.p) : row.length ? Y(row[0].p) : P.t;
   const pick = (e: React.PointerEvent<HTMLDivElement>) => {
+    tape.current = Date.now();
     const x = e.clientX - e.currentTarget.getBoundingClientRect().left;
     let b = 0; for (let k = 0; k < m; k++) if (Math.abs(X(steps[k]) - x) <= Math.abs(X(steps[b]) - x)) b = k;
     setAt(b);
@@ -167,7 +171,7 @@ function Chart({ history, merchant, id, shops, sans }: Props) {
     </div>
     <div ref={box} className="qc-plot" tabIndex={0} role="slider" aria-label="Parcourir les prix, flèches gauche et droite" aria-valuemin={1} aria-valuemax={m} aria-valuenow={i + 1}
       aria-valuetext={`${day(st)} : ${row.map((x) => `${multi ? `${x.name} ` : ""}${eur(x.p)}${x.note ? `, ${x.note}` : ""}`).join(" ; ")}`}
-      onPointerDown={pick} onPointerMove={pick} onPointerLeave={() => setAt(null)} onPointerCancel={() => setAt(null)} onFocus={() => setAt((v) => v ?? m - 1)} onBlur={() => setAt(null)} onKeyDown={key}>
+      onPointerDown={pick} onPointerMove={pick} onPointerLeave={(e) => { if (e.pointerType === "mouse") setAt(null); }} onPointerCancel={() => setAt(null)} onFocus={() => { if (Date.now() - tape.current > 800) setAt((v) => v ?? m - 1); }} onBlur={() => setAt(null)} onKeyDown={key}>
       <svg viewBox={`0 0 ${w} ${H}`} aria-hidden="true">
         <defs><linearGradient id="qc-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="var(--red)" stopOpacity=".2" /><stop offset="1" stopColor="var(--red)" stopOpacity="0" /></linearGradient>
           <clipPath id="qc-clip"><rect x={P.l - 8} y={P.t - 10} width={R - P.l + 16} height={B - P.t + 10} /></clipPath></defs>

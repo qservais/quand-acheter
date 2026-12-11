@@ -116,6 +116,14 @@ export function choisirT(items: ItemT[], e: EnvieT, faces: Face[]): { choix: Cho
   const e2 = (x: number) => x.toLocaleString("fr-BE", { style: "currency", currency: "EUR", maximumFractionDigits: x % 1 ? 2 : 0 });
   const demande = [...(e.max ? [`moins de ${e2(e.max)}`] : []), ...(e.marques.length ? ["la marque voulue"] : []), ...(groupes.length || e.unites.length ? ["vos critères"] : [])];
   const raison1 = (i: ItemT) => [demande.length && !assoupli.length ? `Respecte ${demande.join(", ")}` : "", i.bas ? "à son prix le plus bas relevé" : i.d <= -50 ? `${Math.round(-i.d / 10)} % sous son prix le plus haut` : ""].filter(Boolean).join(", ");
+  // « Moins cher » : le visiteur veut les plus petits prix parmi les modèles qui conviennent, pas une simple pondération
+  // (sinon la même sélection, avec un modèle à 100 €, revenait telle quelle et le bouton semblait ne rien faire).
+  if (e.eco) {
+    const bon = l.toSorted((x, y) => x.p - y.p || V(y) - V(x));
+    prend("Le moins cher", bon[0], raison1(bon[0]) || "Le prix le plus bas parmi les modèles qui conviennent");
+    for (const i of bon) if (choix.length < 3) prend("Autre petit prix", i, `${e2(i.p - bon[0].p)} de plus que le moins cher${i.bas ? ", à son prix le plus bas relevé" : ""}`);
+    return { choix, assoupli, lus, cands: bon.slice(0, 30) };
+  }
   prend("Le meilleur choix", top[0], raison1(top[0]) || "Le mieux placé pour votre recherche");
   const base = V(top[0]), seuil = base - Math.max(0.15, Math.abs(base) * 0.2);
   // Moins cher que le premier choix, sinon rien : l'étiquette doit rester vraie. Pas proposé à qui veut le haut de gamme.

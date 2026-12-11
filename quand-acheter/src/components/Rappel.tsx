@@ -8,7 +8,11 @@ export default function Rappel({ id, quand, mois, fichier }: { id: string; quand
   const ics = `/rappel/${id}.ics`, cle = `rappel-${id}`;
   useEffect(() => { const q = new URLSearchParams(location.search); if (q.get("rappel") === "confirme") { setOpen(true); setM({ tone: "good", t: "Rappel confirmé.", p: `Vous recevrez un e-mail début ${quand}.` }); q.delete("rappel"); history.replaceState(null, "", location.pathname + (q.size ? `?${q}` : "") + location.hash); } }, [quand]);
   useEffect(() => { if (open && !m) champ.current?.focus(); }, [open, m]);
-  if (!open) return <a className="remind" href={ics} download={fichier} onClick={(e) => { e.preventDefault(); setOpen(true); }}>{CAL}Me le rappeler en {quand}</a>;
+  // Fermer (bouton ou Échap) replie le formulaire et rend le focus au lien.
+  const lien = useRef<HTMLAnchorElement>(null), revenir = useRef(false);
+  useEffect(() => { if (!open && revenir.current) { revenir.current = false; lien.current?.focus(); } }, [open]);
+  const fermer = () => { revenir.current = true; setOpen(false); setM(null); };
+  if (!open) return <a ref={lien} className="remind" href={ics} download={fichier} onClick={(e) => { e.preventDefault(); setOpen(true); }}>{CAL}Me le rappeler en {quand}</a>;
   const go = async (e: React.FormEvent) => {
     e.preventDefault(); if (busy) return;
     if (!/^\S+@\S+\.\S+$/.test(email.trim())) { setM({ tone: "bad", t: "Cette adresse e-mail n’est pas valide." }); return; }
@@ -24,7 +28,8 @@ export default function Rappel({ id, quand, mois, fichier }: { id: string; quand
     finally { setBusy(false); }
   };
   const fini = m?.tone === "good";
-  return (<div className="ask rap">
+  return (<div className="ask rap" onKeyDown={(e) => { if (e.key === "Escape") { e.preventDefault(); fermer(); } }}>
+    <button type="button" className="rap-x" onClick={fermer} aria-label="Fermer le rappel">✕</button>
     {!fini && <form onSubmit={go} className="ask-f" noValidate>
       <label htmlFor={cle}>{CAL}Recevoir un e-mail début {quand}</label>
       <div><input ref={champ} id={cle} type="email" inputMode="email" autoComplete="email" maxLength={254} placeholder="Votre adresse e-mail" value={email} onChange={(e) => setEmail(e.target.value)} aria-describedby={`${cle}-h`} /><button className="btn" disabled={busy}>{busy ? "Envoi…" : "Me prévenir"}</button></div>

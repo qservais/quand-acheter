@@ -5,13 +5,14 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { RAYONS_BOL, nomBol } from "../config/bol.mjs";
+import { PRIORITAIRES } from "../config/bol-prioritaires.mjs";
 import { CATEGORIES } from "../config/categories.mjs";
 import { pasNeuf, sameBol } from "./match-bol.mjs";
 import { DATA, json, ouvrir, sleep, today } from "./garder.mjs";
 const BASE = process.env.BOL_URL || "https://quandacheter.com/api/bol", NL = path.join(DATA, "nl.json"), ETAT = path.join(DATA, "bol-rayons.json");
 // BOL_RAYONS=dessertes,lego : seulement ces rayons (passage manuel, workflow bol-rayons.yml), lus même s'ils l'ont déjà été aujourd'hui.
 const SEULS = new Set((process.env.BOL_RAYONS || "").split(",").map((x) => x.trim()).filter(Boolean));
-const BUDGET = Number(process.env.BOL_PAGES || 80), min = Object.fromEntries(CATEGORIES.map((c) => [c.slug, c.minPrice]));
+const BUDGET = Number(process.env.BOL_PAGES || 160), min = Object.fromEntries(CATEGORIES.map((c) => [c.slug, c.minPrice]));
 const chemin = (u) => u?.replace(/^https:\/\/www\.bol\.com\//, "");
 async function main() {
   const { P, garder, fermer, n } = await ouvrir(["bol"]), db = await json(NL, { rayons: {}, p: {} }), etat = await json(ETAT, {}); db.p ??= {};
@@ -45,6 +46,27 @@ async function main() {
       if (page >= b.pages) { complet = true; break; } await sleep(1500);
     }
     if (gardes >= max || complet) etat[`${cat}|${bcat}`] = today;
+  }
+  // Modèles prioritaires : cherchés par leur nom, une page par recherche, une fois par jour, après les catégories.
+  const mots = (q) => q.toLowerCase().split(/\s+/).filter(Boolean), tous = (t, q) => { const l = t.toLowerCase(); return mots(q).every((w) => l.includes(w)); };
+  for (const { rayon: cat, q, max = 10 } of PRIORITAIRES) {
+    const cle = `${cat}|q:${q}`; if (stop || pages >= BUDGET) break; if (SEULS.size && !SEULS.has(cat)) continue; if (!SEULS.size && etat[cle] === today) continue;
+    const { exclut, min: plancher } = RAYONS_BOL[cat] ?? {}; let b = null; pages++;
+    try { const r = await fetch(`${BASE}?rayon=${cat}&q=${encodeURIComponent(q)}&page=1`, { signal: AbortSignal.timeout(60000) }); if (r.status === 200) b = await r.json(); else console.log(`[bol] ${cat} « ${q} » : ${r.status}`); } catch (e) { console.log(`[bol] ${cat} « ${q} » : ${e.message}`); }
+    let gardes = 0;
+    for (const x of b?.l ?? []) {
+      if (gardes >= max) break;
+      if (!tous(x.titre, q) || x.prix < (plancher ?? min[cat] ?? 0) || pasNeuf(x.titre, cat) || exclut?.test(x.titre)) { ecartes++; continue; }
+      const id = `bol-${x.ean}`, name = nomBol(x.titre); if (!name) continue;
+      if (!P.has(id) && ailleurs.get(cat)?.some((a) => sameBol(a, x.titre))) { doublons++; continue; }
+      if (P.get(id)?.merchant === "bol" && P.get(id).category !== cat) { doublons++; continue; }
+      gardes++; lus++;
+      await garder({ id, name, brand: null, gtin: x.ean, image: x.image, url: x.url, price: x.prix, inStock: true }, "bol", cat);
+      const c = chemin(x.urlNl), nn = x.titreNl && nomBol(x.titreNl);
+      if (c && nn && P.get(id)?.merchant === "bol" && !db.p[id]) { db.p[id] = [nn, c]; noms++; }
+    }
+    console.log(`[bol] prioritaire ${cat} « ${q} » : ${gardes} gardés`);
+    if (b) etat[cle] = today; await sleep(1500);
   }
   await fermer(); await fs.writeFile(ETAT, JSON.stringify(Object.fromEntries(Object.entries(etat).sort()), null, 0).replace(/,"/g, ',\n"') + "\n");
   if (noms) await fs.writeFile(NL, JSON.stringify({ rayons: db.rayons, p: Object.fromEntries(Object.entries(db.p).sort(([a], [b]) => a.localeCompare(b))) }, null, 0).replace(/(\],|\{)"(?=[a-z]+-)/g, '$1\n"') + "\n");

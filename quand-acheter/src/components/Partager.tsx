@@ -1,11 +1,11 @@
 "use client";
 import { useEffect, useState } from "react";
 import { cleAdresse, empreinte, fichierAdresse, lienFiche, MAGASINS } from "../../extension/src/commun.mjs";
-import { LANGUE } from "@/lib/langue";
 // Reçoit l'adresse partagée (url, ou dans le texte), retrouve le produit dans les mêmes fichiers partagés que l'extension
 // (rien n'est envoyé : le fichier couvre des dizaines de produits) et ouvre sa fiche. Sinon, une recherche sur le titre.
 type Etat = { k: "cherche" } | { k: "inconnu"; titre: string } | { k: "vide" };
-export default function Partager() {
+// nl : site néerlandais, transmis par la page (src/lib/langue.ts lit des fichiers : il ne peut pas venir dans le navigateur).
+export default function Partager({ nl }: { nl: boolean }) {
   const [e, setE] = useState<Etat>({ k: "cherche" });
   useEffect(() => {
     const q = new URLSearchParams(location.search), texte = `${q.get("url") ?? ""} ${q.get("text") ?? ""}`;
@@ -14,7 +14,7 @@ export default function Partager() {
     if (!cle) { setE(url || titre ? { k: "inconnu", titre } : { k: "vide" }); return; }
     fetch(fichierAdresse(cle)).then((r) => r.json()).then((f) => {
       const x = f?.p?.[empreinte(cle)];
-      if (x) location.replace(lienFiche(x, LANGUE === "nl").replace(/^https:\/\/[^/]+/, "").replace("utm_source=extension", "utm_source=partage"));
+      if (x) location.replace(lienFiche(x, nl).replace(/^https:\/\/[^/]+/, "").replace("utm_source=extension", "utm_source=partage"));
       else setE({ k: "inconnu", titre });
     }).catch(() => setE({ k: "inconnu", titre }));
   }, []);

@@ -1,6 +1,6 @@
 {
  "jour": "2026-12-10",
- "genere": "2026-12-11T17:18:21.434Z",
+ "genere": "2026-12-11T22:09:25.971Z",
  "visites": {
   "total": 83,
   "belgique": 0,
@@ -266,7 +266,7 @@
  },
  "couverture": {
   "bol": {
-   "fiches": 16198,
+   "fiches": 16428,
    "avecOffrePayante": 0
   },
   "coolblue": {
@@ -282,7 +282,7 @@
    "avecOffrePayante": 1
   },
   "ikea": {
-   "fiches": 1093,
+   "fiches": 1341,
    "avecOffrePayante": 0
   },
   "maxizoo": {
@@ -290,12 +290,12 @@
    "avecOffrePayante": 7
   },
   "mrbricolage": {
-   "fiches": 875,
-   "avecOffrePayante": 374
+   "fiches": 1374,
+   "avecOffrePayante": 582
   },
   "vandenborre": {
    "fiches": 5488,
-   "avecOffrePayante": 3202
+   "avecOffrePayante": 3206
   },
   "zooplus": {
    "fiches": 1280,
@@ -331,9 +331,9 @@
   "parStatut": {
    "Open": 5
   },
-  "dernierImport": "2026-12-11T16:47:20.498Z",
+  "dernierImport": "2026-12-11T19:50:44.726Z",
   "synchro": {
-   "quand": "2026-12-11T16:47:20.498Z",
+   "quand": "2026-12-11T19:50:44.726Z",
    "etat": "ok",
    "lignes": 5
   }

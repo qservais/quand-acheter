@@ -3546,5 +3546,11 @@
 "{0} : {1} chez {2}, soldes et historique": "{0}: {1} bij {2}, solden en prijsverloop",
 "{0} : prix, soldes et historique": "{0}: prijs, solden en prijsverloop",
 "« soldes » comme sujet (recherches « soldes + produit », surtout en France), jamais comme promesse : « en soldes » reste réservé aux vraies baisses pendant les soldes légales.": "« soldes » comme sujet (recherches « soldes + produit », surtout en France), jamais comme promesse : « en soldes » reste réservé aux vraies baisses pendant les soldes légales.",
-"Fermer le menu": "Menu sluiten"
+"Fermer le menu": "Menu sluiten",
+"as-v {0}": "as-v {0}",
+"Rien ne coche tout : on a laissé de côté {0}.": "Niets voldoet aan alles: we hebben {0} losgelaten.",
+"Voir les {0} modèles du rayon {1} →": "Alle {0} modellen in {1} bekijken →",
+"Voir tout le rayon {0} →": "Alles in {0} bekijken →",
+" · Autre rayon : {0}": " · Andere categorie: {0}",
+"Besoin maintenant ? Voici nos meilleurs choix aujourd’hui.": "Nu nodig? Dit zijn vandaag onze beste keuzes."
 }

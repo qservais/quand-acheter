@@ -15,11 +15,13 @@ export default function Mine() {
   const [l, setL] = useState<Suivi[] | null>(null), [db, setDb] = useState<Map<string, Item> | null>(null), [px, setPx] = useState<Map<string, Entree>>(new Map()), [nv, setNv] = useState<Set<string>>(new Set()), [ok, setOk] = useState(false);
   useEffect(() => {
     const f = () => setL(lire()); f(); setOk(confirmee());
-    index().then((d) => setDb(new Map(d.items.map((i) => [i.slug, i]))), () => setDb(new Map()));
     // Les baisses « nouvelles » sont relevées une fois, à l'ouverture, avant d'être marquées comme vues.
     const l0 = lire(); if (l0.length) prix(l0.map((x) => x.s)).then((m) => { setPx(m); setNv(new Set(nouvelles(l0, m).map((x) => x.s))); marquerVus(prixDuJour(m)); }, () => {});
     return ecouter(f);
   }, []);
+  // L'index (plus d'1 Mo) n'est lu que si au moins un produit est suivi : rien à télécharger pour une liste vide.
+  const suit = !!l?.length;
+  useEffect(() => { if (suit) index().then((d) => setDb(new Map(d.items.map((i) => [i.slug, i]))), () => setDb(new Map())); }, [suit]);
   if (!l) return <p className="lead">La liste a besoin de JavaScript.</p>;
   if (!l.length) return <><p className="lead">Aucun produit suivi.</p><p className="all"><a className="btn" href="/produits/">Choisir un produit</a></p>{ok && <div className="ask-m good"><b>{MSG_CONFIRME.t}</b><p>{MSG_CONFIRME.p}</p></div>}</>;
   // Prix pas encore lus : des lignes grisées à la place de la liste, à la même hauteur (pas de saut à l'arrivée) ; le texte reste annoncé.

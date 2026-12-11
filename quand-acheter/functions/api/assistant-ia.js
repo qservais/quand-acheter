@@ -118,7 +118,9 @@ export async function onRequestPost({ request, env }) {
     const nl = env.LANGUE === "nl", T = TEXTES[nl ? "nl" : "fr"], base = request.url;
     const [rayons, sav] = await Promise.all([lire(env, base, "/api/assistant.json"), lire(env, base, "/api/assistant-guides.json")]);
     if (!Array.isArray(rayons) || !sav) return rep(503, { etat: "donnees" });
-    const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, maxRetries: 0, timeout: 7_000 });
+    // Sans réflexion préalable (thinking désactivé, accepté par Haiku 5.5 jusqu’à l’effort « high ») : les deux appels tiennent en 2 à 4 s
+    // au lieu de 7 à 8 s, sous le délai de 14 s du visiteur (Assistant.tsx).
+    const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, maxRetries: 0, timeout: 6_500 });
 
     // Temps 1 : comprendre (sauf si le visiteur vient de toucher une réponse à notre question : elle devient un critère).
     let fiche;
@@ -130,8 +132,8 @@ export async function onRequestPost({ request, env }) {
       const f = sav.faits ?? {};
       const dates = `${f.soldes ? `${f.soldes.nom} : ${f.soldes.du} → ${f.soldes.au}` : ""}\nBlack Friday : ${f.black_friday ?? "?"}`;
       const r1 = await client.messages.parse({
-        model: "claude-haiku-5-5", max_tokens: 1200,
-        output_config: { effort: "low", format: zodOutputFormat(Fiche) },
+        model: "claude-haiku-5-5", max_tokens: 2000,
+        thinking: { type: "disabled" }, output_config: { effort: "low", format: zodOutputFormat(Fiche) },
         system: [{ type: "text", text: `${T.comprendre(f.jour ?? jour())}\n\n${T.entete.rayons}\n${listeR}\n\n${T.entete.guides}\n${listeG}\n\n${T.entete.dates}\n${dates}`, cache_control: { type: "ephemeral" } }],
         messages: [{ role: "user", content: `${avant?.success ? `${T.entete.avant} : ${JSON.stringify(avant.data)}\n` : ""}${T.entete.demande} : ${q}` }],
       });
@@ -153,12 +155,13 @@ export async function onRequestPost({ request, env }) {
     const r = await lire(env, base, `/api/assistant-rayon/${fiche.rayon}.json`);
     if (!r?.items?.length) return rep(200, { ...sortie, etat: "reponse", choix: [] });
     const { items, assoupli } = filtrer(r.items, fiche), vusG = new Set();
-    const uniques = items.filter((x) => (x.g == null || !vusG.has(x.g)) && vusG.add(x.g)).slice(0, MAX_CANDIDATS);
+    const vusN = new Set(), nomC = (x) => String(x.n).toLowerCase().replace(/[^a-z0-9]+/g, " ").trim().slice(0, 60);
+    const uniques = items.filter((x) => (x.g == null || !vusG.has(x.g)) && !vusN.has(nomC(x)) && vusG.add(x.g) && vusN.add(nomC(x))).slice(0, MAX_CANDIDATS);
     const cands = uniques.map((x) => ({ slug: x.s, nom: x.n, prix: x.p, magasin: x.m, prix_le_plus_bas_releve: !!x.bas, baisse: x.d ? `${Math.round(-x.d / 10)} %` : "0 %" }));
     const demande = `${q}${choisie ? ` (${choisie})` : ""}`;
     const r2 = await client.messages.parse({
-      model: "claude-haiku-5-5", max_tokens: 1200,
-      output_config: { effort: "low", format: zodOutputFormat(Choix) },
+      model: "claude-haiku-5-5", max_tokens: 2000,
+      thinking: { type: "disabled" }, output_config: { effort: "low", format: zodOutputFormat(Choix) },
       system: T.choisir,
       messages: [{ role: "user", content: `${T.entete.rayon} : ${r.n}\n${T.entete.demande} : ${demande}\n\n${T.entete.cands} :\n${JSON.stringify(cands)}` }],
     });
@@ -169,6 +172,6 @@ export async function onRequestPost({ request, env }) {
   } catch (e) {
     if (e instanceof Anthropic.RateLimitError) return rep(429, { etat: "occupe" });
     if (e instanceof Anthropic.APIError) return rep(502, { etat: "api", status: e.status });
-    return rep(500, { etat: "erreur" });
+    return rep(500, { etat: "erreur", type: String(e?.name ?? "?").slice(0, 40) });
   }
 }

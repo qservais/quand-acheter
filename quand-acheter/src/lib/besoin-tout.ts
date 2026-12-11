@@ -109,7 +109,9 @@ export function choisirT(items: ItemT[], e: EnvieT, faces: Face[]): { choix: Cho
   const N = new Map(l.map((i) => [i, note(i)])), V = (i: ItemT) => N.get(i)!;
   const top = l.toSorted((a, b) => V(b) - V(a) || a.p - b.p), pris = new Set<number>(), choix: ChoixT[] = [];
   // Deux versions d'un même modèle (couleur, taille) ne prennent qu'une place.
-  const prend = (titre: string, it?: ItemT, pourquoi = "") => { if (it && !pris.has(it.g)) { pris.add(it.g); choix.push({ titre, it, pourquoi }); } };
+  // Deux fiches au même nom (vendeurs ou coloris non distingués) aussi : le visiteur verrait deux fois la même carte.
+  const nomsPris = new Set<string>(), cle = (i: ItemT) => i.n.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim().slice(0, 60);
+  const prend = (titre: string, it?: ItemT, pourquoi = "") => { if (it && !pris.has(it.g) && !nomsPris.has(cle(it))) { pris.add(it.g); nomsPris.add(cle(it)); choix.push({ titre, it, pourquoi }); } };
   // Pourquoi ce modèle : seulement des faits tirés de nos relevés et de la demande du visiteur.
   const e2 = (x: number) => x.toLocaleString("fr-BE", { style: "currency", currency: "EUR", maximumFractionDigits: x % 1 ? 2 : 0 });
   const demande = [...(e.max ? [`moins de ${e2(e.max)}`] : []), ...(e.marques.length ? ["la marque voulue"] : []), ...(groupes.length || e.unites.length ? ["vos critères"] : [])];

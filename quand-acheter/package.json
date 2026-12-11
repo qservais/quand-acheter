@@ -11,7 +11,9 @@
     "start": "next start",
     "collect": "node scripts/collect.mjs",
     "extension": "node extension/construire.mjs",
-    "test:extension": "node --test extension/tests/*.test.mjs"
+    "test:extension": "node --test extension/tests/*.test.mjs",
+    "test:interface": "node --test src/lib/deviner.test.mjs",
+    "verifier:chevauchements": "node scripts/verifier-chevauchements.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.20.0",

@@ -40,6 +40,7 @@ function calme(p: Product): Product {
 // Ni fiche, ni rayon, ni plan du site, ni recherche, ni bonnes affaires, ni données de l'assistant ou de l'extension sur quandacheter.com et wanneerkopen.com.
 // Vaut aussi pour leurs prix posés sur la fiche d'un autre magasin (src/lib/offers.ts).
 // À l’inverse, les fiches bol (PAS_EN_FRANCE) ne sont que sur quandacheter.com et wanneerkopen.com.
+const IMAGES_BLOQUEES = /^https:\/\/www\.costway\.fr\//;
 export const surCeSite = (marchand: string) => PAYS === "FR" ? !PAS_EN_FRANCE.has(marchand) : !SEULS_FR.has(marchand);
 export function allProducts(): Product[] {
   if (cache) return cache;
@@ -49,6 +50,8 @@ export function allProducts(): Product[] {
   const garde = (p: Product, i: number) => !lim || qa.has(p.category) || i % pas === 0;
   cache = files.map((f) => JSON.parse(fs.readFileSync(path.join(DIR, f), "utf8")) as Product).filter(garde).filter((p) => surCeSite(p.merchant))
     .map(avecAnciens)
+    // Costway interdit l'affichage de ses photos hors de son site (Cross-Origin-Resource-Policy: same-origin) : fiche traitée comme sans photo plutôt qu'une image cassée.
+    .map((p) => (p.image && IMAGES_BLOQUEES.test(p.image) ? { ...p, image: null } : p))
     .filter((p) => !SEULS_NL.has(p.merchant)).map((p) => calme(pending({ ...p, name: propre(p.name.replace(/\s+/g, " ")) })))
     .filter((p) => p.history?.length)
     .sort((a, b) => a.name.localeCompare(b.name, "fr"));

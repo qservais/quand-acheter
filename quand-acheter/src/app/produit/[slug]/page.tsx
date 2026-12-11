@@ -35,6 +35,10 @@ import { elsewhere, ldJson, set } from "@/lib/market";
 import { promo } from "@/lib/soldes";
 import { allProducts, product, category, withVerdict, buyUrl, merchant, eur, rond, byCategory, navCategories, stale, MONTHS, inStock } from "@/lib/data";
 
+// Formateurs de dates créés une seule fois pour toutes les fiches (une date invalide donne « Invalid Date », comme toLocaleDateString).
+const DATE = new Intl.DateTimeFormat("fr-BE", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }), DM = new Intl.DateTimeFormat("fr-BE", { day: "numeric", month: "short", timeZone: "UTC" });
+const HEURE = new Intl.DateTimeFormat("fr-BE", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Brussels" });
+const dt = (f: Intl.DateTimeFormat, d: Date) => (isNaN(+d) ? "Invalid Date" : f.format(d));
 export const dynamicParams = false;
 export function generateStaticParams() { return allProducts().map((p) => ({ slug: p.slug })); }
 
@@ -71,10 +75,10 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const p = withVerdict(p0), v = p.v, c = category(p.category)!, m = merchant(p.merchant), pr = promo(p0);
   const own = p.history.filter((h) => !h.a), month = new Date().getMonth() + 1, latest = own.at(-1) ?? p.history.at(-1)!;
   const all = p.history.map((h) => h.p), lo = Math.min(...all), hi = Math.max(...all), first = p.history[0];
-  const date = (d: string) => new Date(d).toLocaleDateString("fr-BE", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+  const date = (d: string) => dt(DATE, new Date(d));
   // Heure belge du relevé : les prix changent dans la journée.
-  const heure = (at?: string) => at ? ` à ${new Date(at).toLocaleTimeString("fr-BE", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Brussels" }).replace(/^0/, "").replace(":", " h ")}` : "";
-  const dm = (d: string) => new Date(d).toLocaleDateString("fr-BE", { day: "numeric", month: "short", timeZone: "UTC" });
+  const heure = (at?: string) => at ? ` à ${dt(HEURE, new Date(at)).replace(/^0/, "").replace(":", " h ")}` : "";
+  const dm = (d: string) => dt(DM, new Date(d));
   const at = (x: number) => p.history.findLast((h) => h.p === x && h.s) ?? p.history.findLast((h) => h.p === x)!, low = at(lo), high = at(hi);
   const list = offers(p), autres = elsewhere(p.name, p.gtin, p.category).filter((o) => !list.some((x) => x.name === o.name)), top = vitrine(list)[0], cheap = list[0], inS = list.filter((o) => o.stock), gapTo = inS.length > 1 ? Math.round((inS.at(-1)!.price - inS[0].price) * 100) / 100 : 0, old = previous(p);
   const vues = photos(p);

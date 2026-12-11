@@ -15,14 +15,21 @@ const simbye = (x: Promo): Promo => { if (x.marchand !== "Simbye") return x; con
 // Les offres actives (config/bannieres.mjs) passent d'abord ; le reste, ce sont les baisses du moment,
 // de préférence dans le rayon (ou l'univers) de la page.
 // Les cases possibles d'un emplacement : offres partenaires actives, puis baisses (rayon, univers, puis tout le site).
+// Gardées par emplacement, rayon et jour : promos et baisses ne changent pas pendant la publication, et les appelants ne font que copier.
+const cache = new Map<string, ReturnType<typeof calculer>>();
 export function casesPour(emplacement: string, cat?: string) {
-  const jour = new Date().toISOString().slice(0, 10), actives = (PROMOS as Promo[]).filter((x) => x.emplacements.includes(emplacement) && x.du <= jour && jour <= x.au);
+  const jour = new Date().toISOString().slice(0, 10), k = `${emplacement}|${cat}|${jour}`;
+  let r = cache.get(k); if (!r) cache.set(k, r = calculer(emplacement, cat, jour));
+  return r;
+}
+function calculer(emplacement: string, cat: string | undefined, jour: string) {
+  const actives = (PROMOS as Promo[]).filter((x) => x.emplacements.includes(emplacement) && x.du <= jour && jour <= x.au);
   const offres: Case[] = actives.filter((x) => !x.pleine).map(simbye).map((x) => ({ cle: x.lien, href: x.lien, ext: x.marchand, gauche: x.accroche ?? "", sous: x.sous ?? "", etiquette: x.etiquette ?? "Offre", titre: x.titre ?? "", bas: x.detail, image: x.image, bouton: x.bouton ?? "Voir l’offre" }));
   // Offres des annonceurs Awin qui concernent ce rayon (lib/offres-awin), avant les offres générales de config/bannieres.mjs.
   if (cat && emplacement !== "accueil") offres.unshift(...offresRayon(cat));
   const g = cat ? groupe(cat) : null, ici = cat ? deals.filter((x) => x.p.category === cat) : [], famille = g ? deals.filter((x) => groupe(x.p.category) === g) : [];
   // Au-delà de 70 % sous le prix habituel, c'est presque toujours un prix de référence erroné : écarté.
-  const baisses: Case[] = [...ici, ...famille, ...deals].filter((x, i, all) => x.d.off < 0.7 && all.findIndex((y) => y.p.id === x.p.id) === i).slice(0, 12)
+  const vu = new Set<string>(), baisses: Case[] = [...ici, ...famille, ...deals].filter((x) => x.d.off < 0.7 && !vu.has(x.p.id) && !!vu.add(x.p.id)).slice(0, 12)
     .map((x) => ({ cle: x.p.id, href: `/produit/${x.p.slug}/`, gauche: `−${Math.round(x.d.off * 100)} %`, sous: "sous le prix habituel", etiquette: "Au plus bas connu", titre: brief(x.p.name, 54), bas: <span className="bn-p"><s>{eur(x.d.median)}</s><b>{eur(x.p.v.current)}</b></span>, image: photos(x.p)[0], bouton: "Voir le prix" }));
   return { actives, offres, baisses };
 }

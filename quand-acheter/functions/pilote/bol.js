@@ -3,14 +3,24 @@
 // de la vue Ventes si la dernière lecture date de plus d'une heure. Le dépôt du rapport .xlsx sur la page pilote reste un secours.
 // Les montants restent dans la base D1 « clics » (privée) ; le relevé du matin n'en publie que le nombre de ventes.
 // POST : ajoute ou met à jour des lignes (par OrderItemId). GET : les 90 derniers jours.
-// Jeton de l'API de rapports, gardé tant qu'il est valable (bol bannit les demandes de jeton répétées).
+// Jeton de l'API de rapports, gardé tant qu'il est valable (bol bannit les demandes de jeton répétées) : en mémoire, puis dans le KV
+// DEMANDES (bol:jeton-rapports). Jeton refusé : noté dans bol:jeton-rapports-ko, plus de demande pendant 15 min (1 h si les identifiants sont en cause).
 let jeton = null;
 async function token(env) {
   if (jeton && jeton.fin > Date.now()) return jeton.t;
+  const kv = env.DEMANDES, [k, ko] = kv ? await Promise.all([kv.get("bol:jeton-rapports", "json"), kv.get("bol:jeton-rapports-ko")]) : [];
+  if (k?.t && k.fin > Date.now()) { jeton = k; return k.t; }
+  if (Number(ko) > Date.now()) throw new Error("jeton bol refusé, nouvel essai plus tard");
   const r = await fetch("https://login.bol.com/token?grant_type=client_credentials", { method: "POST",
     headers: { Authorization: `Basic ${btoa(`${env.BOL_RAPPORT_ID}:${env.BOL_RAPPORT_SECRET}`)}`, Accept: "application/json", "Content-Length": "0" } });
-  if (!r.ok) throw new Error(`jeton bol ${r.status}`);
-  const b = await r.json(); jeton = { t: b.access_token, fin: Date.now() + (b.expires_in - 30) * 1000 }; return jeton.t;
+  if (!r.ok) {
+    const s = [401, 403, 404].includes(r.status) ? 3600 : 900; console.error("bol jeton rapports", r.status);
+    await kv?.put("bol:jeton-rapports-ko", String(Date.now() + s * 1000), { expirationTtl: s }).catch(() => {});
+    throw new Error(`jeton bol ${r.status}`);
+  }
+  const b = await r.json(), s = Number(b.expires_in) || 300; jeton = { t: b.access_token, fin: Date.now() + (s - 30) * 1000 };
+  await kv?.put("bol:jeton-rapports", JSON.stringify(jeton), { expirationTtl: Math.max(60, s - 60) }).catch(() => console.error("bol jeton rapports : écriture KV impossible"));
+  return jeton.t;
 }
 const H = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" };
 const json = (status, o) => new Response(JSON.stringify(o), { status, headers: H });

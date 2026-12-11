@@ -1,11 +1,12 @@
 "use client";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { query, score, search, words } from "@/lib/search";
 import { split } from "@/lib/title";
 import Facets, { VIDE, ecrire, garde, lire, range, type F } from "./Facets";
-import { index, parModele, type Db } from "./Search";
+import { index, parModele, SOUVENT, type Db } from "./Search";
 // Cherche dans tout le catalogue ; sans JavaScript, les rayons restent visibles.
-export default function Filter({ total }: { total: number }) {
+// vide : pistes montrées quand rien ne correspond (rayons, produits populaires, rendus par la page), à la place du catalogue entier.
+export default function Filter({ total, vide }: { total: number; vide?: ReactNode }) {
   const [q, setQ] = useState(""), [db, setDb] = useState<Db | null>(null), [cat, setCat] = useState(""), [more, setMore] = useState(60), [f, setF] = useState<F>(VIDE);
   useEffect(() => { const sp = new URLSearchParams(location.search), x = sp.get("q") ?? ""; if (x) { setQ(x); setCat(sp.get("rayon") ?? ""); setF(lire(sp)); }
     const focus = () => { if (location.hash === "#f") document.getElementById("f")?.focus(); };
@@ -22,12 +23,13 @@ export default function Filter({ total }: { total: number }) {
   // L’adresse garde la recherche et le rayon : on peut la partager ou revenir en arrière.
   useEffect(() => { if (!r && on) return; const u = new URL(location.href), before = u.search; if (on) u.searchParams.set("q", q); else u.searchParams.delete("q"); if (on && pick) u.searchParams.set("rayon", pick); else u.searchParams.delete("rayon"); ecrire(u.searchParams, on ? f : VIDE); if (u.search !== before && (on || before)) history.replaceState(history.state, "", u); }, [r, on, q, pick, f]);
   const n = r ? modeles : null, k = shown.length;
-  const hide = on && n !== 0;
+  const hide = on;
   useEffect(() => { document.getElementById("liste")?.toggleAttribute("hidden", hide); document.querySelector(".jump")?.toggleAttribute("hidden", hide); }, [hide]);
   return (<><form className="search wide-search" role="search" action="/produits/" onSubmit={(e) => { e.preventDefault(); (document.activeElement as HTMLElement)?.blur(); }}><label htmlFor="f">Rechercher un produit</label>
     <input id="f" name="q" type="search" placeholder="Ex. : iPhone 17, Dyson, PS5…" enterKeyHint="search" autoComplete="off" autoCorrect="off" spellCheck={false} value={q} onFocus={() => { if (!db) index().then(setDb, () => {}); }} onChange={(e) => { setQ(e.target.value); change({ ...f, min: 0, max: 0, marques: [] }); }} /><p aria-live="polite" className="muted">{!on ? `${total} produits` : n === null ? "" : !n ? "Aucun produit. Essayez une marque ou un modèle." : r!.exact ? `${k} produit${k > 1 ? "s" : ""}` : `Pas de résultat exact. ${n} produit${n > 1 ? "s" : ""} proche${n > 1 ? "s" : ""}.`}</p>
     {n === 0 && <p className="all"><a className="btn" href={/^https?:\/\//i.test(q.trim()) ? `/ajouter/?u=${encodeURIComponent(q.trim())}` : "/ajouter/"}>Faire suivre un produit</a></p>}
     {pg.length > 0 && <div className="chips">{pg.map((p) => <a key={p.href} href={p.href}>{p.label}</a>)}</div>}</form>
+    {n === 0 && <><section className="lot lot-full" aria-labelledby="vide-s"><h2 id="vide-s">Souvent cherchés</h2><div className="chips">{SOUVENT.map(([s, l]) => <a key={s} href={`/quand-acheter/${s}/`}>{l}</a>)}</div></section>{vide}</>}
     {r && cats.length > 1 && <div className="chips rayons" role="group" aria-label="Filtrer par catégorie"><button type="button" aria-pressed={!pick} onClick={() => rayon("")}>Tout <small>{parModele(r.list).length}</small></button>{cats.map(([c, k]) => <button key={c} type="button" aria-pressed={pick === c} onClick={() => rayon(pick === c ? "" : c)}>{c} <small>{k}</small></button>)}</div>}
     {r && n! > 0 && <Facets all={base} n={k} f={f} set={change}><div className="products edge full found">{shown.slice(0, more).map((i) => { const s = split(i.n > 1 ? i.gb! : i.name); if (i.n > 1) s.specs.push(`${i.n} versions`); return <a key={i.slug} href={`/produit/${i.slug}/`} className="product"><span className="shot">{i.img && <img src={i.img} alt="" width={300} height={300} loading="lazy" decoding="async" />}{!i.stock && <span className="tag none">Indisponible</span>}</span><span className="line1"><span className="nm"><span className="nm-b">{s.base}</span>{s.specs.length > 0 && <>{" "}<small>{s.specs.join(", ")}</small></>}</span><b>{i.n > 1 && (!f.tri || f.tri === "prix") && <small className="des">dès </small>}{i.price}</b></span>{i.via && <span className="via">chez {i.via}</span>}</a>; })}</div>
     {shown.length > more && <p className="all"><button type="button" className="btn" onClick={() => setMore(more + 60)}>Voir plus <small>{more} sur {k}</small></button></p>}</Facets>}</>);

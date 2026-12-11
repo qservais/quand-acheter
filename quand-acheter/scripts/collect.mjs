@@ -179,7 +179,8 @@ async function main() {
   const avant = await readJson(path.join(DATA, "meta.json"), {}), state = avant.discovered ?? {};
   let updated = 0, failed = 0, gone = 0, doneToday = false;
 
-  for (const m of MERCHANTS.filter((m) => !m.disabled && !m.listOnly)) {
+  const actifs = MERCHANTS.filter((m) => !m.disabled && !m.listOnly);
+  for (const m of actifs) {
     const origin = m.origin;
     const allowed = await robots(origin);
     if (!allowed) continue;
@@ -233,7 +234,8 @@ async function main() {
   await fs.writeFile(path.join(DATA, "meta.json"), JSON.stringify({ ...avant, lastRun: updated ? new Date().toISOString() : avant.lastRun, updated, failed, gone, discovered: state }, null, 1));
   // Échec massif : les prix lus sont gardés, mais le relevé passe en rouge et GitHub prévient par e-mail.
   if (failed + updated > 20 && failed > updated) process.exitCode = 2;
-  if (!updated && Object.keys(tracked).length && !doneToday) process.exitCode = 2;
+  // Seuls les marchands dont on lit encore les pages comptent (Coolblue passe par son flux Awin).
+  if (!updated && !doneToday && actifs.some((m) => Object.values(tracked[m.id] || {}).flat().length)) process.exitCode = 2;
   console.log(`Terminé : ${updated} prix relevés, ${failed} échecs.`);
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === new URL(import.meta.url).pathname) (process.env.REPASSE === "1" ? repasser : main)().catch((e) => { console.error(e); process.exit(1); });

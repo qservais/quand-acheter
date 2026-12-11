@@ -10,6 +10,7 @@ import { page as share } from "@/lib/share";
 import { notFound } from "next/navigation";
 import { GUIDES } from "@/lib/guides";
 import ProductCard from "@/components/ProductCard";
+import { deals } from "@/lib/deals";
 import { navCategories, byCategory, category, inStock, withVerdict, rond, meta, eur } from "@/lib/data";
 import { crumbs, ldJson } from "@/lib/market";
 import { LANGUE } from "@/lib/langue";
@@ -34,17 +35,22 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const c = g.cat ? category(g.cat) : undefined, here = c ? byCategory(c.slug).filter((p) => inStock(p) && p.image).map(withVerdict) : [], prices = here.map((p) => p.v.current).sort((a, b) => a - b);
   // « Mis à jour » reste la date du texte (et dateModified aussi) : seuls les prix du guide changent à chaque relevé, on l'écrit à part.
   const prixDu = c && here.length > 1 ? meta().lastRun?.slice(0, 10) : undefined;
-  const seen = new Set<string>(), picks = here.filter((p) => { const k = p.name.split(" ").slice(0, 3).join(" "); return !seen.has(k) && !!seen.add(k); }).slice(0, 4);
+  // Au milieu du guide, avec parcimonie : 3 vraies baisses du jour, du rayon du guide (ou de tout le site pour un guide général).
+  const mid = (c ? deals.filter((x) => x.p.category === c.slug) : deals).slice(0, 3), pris = new Set(mid.map((x) => x.p.id));
+  const seen = new Set<string>(), picks = here.filter((p) => !pris.has(p.id)).filter((p) => { const k = p.name.split(" ").slice(0, 3).join(" "); return !seen.has(k) && !!seen.add(k); }).slice(0, 4);
   // Les suivants du même thème d'abord : chaque guide reçoit ainsi des liens.
   const at = GUIDES.indexOf(g), turn = [...GUIDES.slice(at + 1), ...GUIDES.slice(0, at)], peer = turn.filter((x) => x.topic === g.topic), kin = turn.filter((x) => g.cat && x.cat === g.cat);
   // Les gammes du guide au prix d’aujourd’hui (robots pâtissiers…) : seules les gammes publiées (3 produits au moins) apparaissent.
   const gammes = (g.familles ?? []).flatMap((s) => { const f = (FAMILIES as unknown as Family[]).find((x) => x.slug === s), m = f && fromFamily(f); return f && m ? [{ f, m }] : []; });
   const near = [...new Set([...kin.slice(0, 2), ...peer, ...kin, ...turn])].slice(0, 4);
-  return (<article className="guide"><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson([crumbs(["Guides", "/guides/"], [g.title]), ld]) }} />
+  return (<article className="guide"><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson([crumbs(["Guides", "/guides/"], [g.title]), ld, ...(g.questions?.length ? [{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: g.questions.map((x) => ({ "@type": "Question", name: x.q, acceptedAnswer: { "@type": "Answer", text: x.r } })) }] : [])]) }} />
     <nav className="pp-crumb" aria-label="Fil d’Ariane"><a href="/">Accueil</a><span aria-hidden="true">/</span><a href="/guides/">Guides</a></nav><h1>{g.title}</h1><p className="muted">Mis à jour le <time dateTime={g.updated}>{new Date(g.updated).toLocaleDateString("fr-BE", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}</time>{prixDu && <>, prix vérifiés le <time dateTime={prixDu}>{new Date(prixDu).toLocaleDateString("fr-BE", { day: "numeric", month: "long", timeZone: "UTC" })}</time></>}</p><p className="lead">{g.answer}</p>
     <div className="g-sum"><h2>L’essentiel</h2><ul>{sum.map(([b, t]) => <li key={t}>{b && <><b>{b}</b>{DP}</>}{t}</li>)}</ul>{g.sections.length > 1 && <nav aria-label="Sommaire"><span>Dans ce guide</span>{g.sections.map((s) => <a key={s.h} href={`#${slugify(s.h)}`}>{s.h}</a>)}</nav>}</div>
     {g.sections.map((s, i) => <Fragment key={s.h}><section id={slugify(s.h)}><h2>{s.h}</h2>{s.p.map((t) => <p key={t}>{t}</p>)}</section>
-      {i === Math.min(1, g.sections.length - 1) && <div className="bas-g"><BonASavoir page="guide" guide={g.slug} rayon={g.cat ?? undefined} /></div>}</Fragment>)}
+      {i === Math.min(1, g.sections.length - 1) && <div className="bas-g"><BonASavoir page="guide" guide={g.slug} rayon={g.cat ?? undefined} /></div>}
+      {i === Math.min(2, g.sections.length - 1) && mid.length >= 2 && <aside className="g-mid" aria-label="En baisse en ce moment"><h2>En baisse en ce moment</h2><div className="products">{mid.map((x) => <div key={x.p.id} className="deal"><ProductCard p={x.p} /><p><b>−{Math.round(x.d.off * 100)} %</b> sous son prix habituel ({eur(x.d.median)})</p></div>)}</div></aside>}</Fragment>)}
+    {/* Questions telles qu’on les tape dans Google (Search Console, recherches de 4 mots ou plus) : la réponse en première ligne. */}
+    {(g.questions?.length ?? 0) > 0 && <section id="questions" className="g-faq"><h2>Questions fréquentes</h2>{g.questions!.map((x) => <Fragment key={x.q}><h3>{x.q}</h3><p>{x.r}</p></Fragment>)}</section>}
     {gammes.length > 1 && <><h2>Les gammes au prix d’aujourd’hui</h2><div className="qa-wrap" tabIndex={0} role="group" aria-label="Les gammes au prix d’aujourd’hui"><table className="qa-table"><thead><tr><th scope="col">Gamme</th><th scope="col">Dès aujourd’hui</th><th scope="col">Plus bas relevé</th></tr></thead><tbody>{gammes.map(({ f, m }) => <tr key={f.slug}><th scope="row"><a href={`/quand-acheter/${f.slug}/`}>{f.name}</a></th><td>{m.on ? <a href={`/produit/${m.list[0].slug}/`}>{eur(m.min)}</a> : "Indisponible"}</td><td>{eur(m.low)}</td></tr>)}</tbody></table></div></>}
     {g.sources.length > 0 && <section className="sources"><h2>Sources</h2><ul role="list">{g.sources.map((s) => <li key={s.url}><a href={s.url} rel="noopener">{s.name}</a></li>)}</ul></section>}
         {c && picks.length > 1 && <div className="g-buy"><h2>{c.name} : les prix du moment</h2><Facts items={[{ l: "En stock", v: here.length }, { l: "Prix", v: <>{rond(prices[0])} à {rond(prices.at(-1)!)}</> }, { l: "La moitié à moins de", v: rond(prices[Math.floor(prices.length / 2)]) }]} /><div className="products">{picks.map((p) => <ProductCard key={p.id} p={p} />)}</div><p className="all"><a className="btn" href={`/meilleur-moment-pour-acheter/${c.slug}/`}>Tous les produits : {c.name.toLowerCase()}</a></p></div>}

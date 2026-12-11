@@ -21,5 +21,10 @@
 "Soldes {0} {1} : les prix à viser en Belgique": "Solden {0} {1}: de richtprijzen in België",
 "Soldes {0} {1} : les prix à viser": "Solden {0} {1}: de richtprijzen",
 "Soldes {0} {1}": "Solden {0} {1}",
-"{0} : prix, promos et soldes en Belgique": "{0}: prijzen, promo’s en solden in België"
+"{0} : prix, promos et soldes en Belgique": "{0}: prijzen, promo’s en solden in België",
+"Quel prix viser pour {0} pendant les {1} {2} ?": "Welke prijs mikken voor {0} tijdens de {1} {2}?",
+"Les {0} {1} ont lieu du {2} au {3} en Belgique. Aujourd’hui, le prix à battre est {4} : c’est le plus bas prix de {5} chez {6} sur les 30 derniers jours. En Belgique, une remise annoncée se calcule sur le plus bas prix des 30 jours précédents, pas sur un prix conseillé.": "De {0} {1} lopen van {2} tot {3} in België. Vandaag is de te kloppen prijs {4}: dat is de laagste prijs van {5} bij {6} in de laatste 30 dagen. In België wordt een aangekondigde korting berekend op de laagste prijs van de 30 dagen ervoor, niet op een adviesprijs.",
+"Prix à battre aux soldes": "Te kloppen prijs tijdens de solden",
+"{0}, son plus bas des 30 derniers jours": "{0}, de laagste prijs van de laatste 30 dagen",
+"Soldes {0}": "Solden {0}"
 }

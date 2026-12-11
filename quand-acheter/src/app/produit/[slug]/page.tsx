@@ -32,7 +32,8 @@ import { populaire } from "@/lib/populaires";
 import ExtensionEncart from "@/components/ExtensionEncart";
 import LogoMarchand from "@/components/LogoMarchand";
 import { elsewhere, ldJson, set } from "@/lib/market";
-import { promo } from "@/lib/soldes";
+import { promo, rayonsSoldes, remise } from "@/lib/soldes";
+import { soldesProches } from "@/lib/events";
 import { allProducts, product, category, withVerdict, buyUrl, merchant, eur, rond, byCategory, navCategories, stale, MONTHS, inStock } from "@/lib/data";
 
 // Formateurs de dates créés une seule fois pour toutes les fiches (une date invalide donne « Invalid Date », comme toLocaleDateString).
@@ -101,6 +102,10 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const fam = families.filter((x) => x.cat === p.category && x.match.test(p.name)).at(-1);
   // Jours restants avant l'avis : le même nombre sert au texte et à l'accord du pluriel.
   const reste = Math.max(1, 14 - v.days);
+  // Un mois avant les soldes et pendant : le prix à battre, c'est-à-dire le plus bas prix des 30 derniers jours chez ce magasin, recalculé à chaque publication.
+  // Réponse chiffrée aux recherches « soldes + produit » (Search Console, décembre 2026) ; jamais une promesse de remise. Pas sur la variante France (autres dates).
+  const sp = AUTRE_PAYS || stale(p) || !latest.s ? null : soldesProches(), r30 = sp ? remise(p0) : null, cible = r30 ? Math.min(r30.bas, r30.prix) : null;
+  const rayonSoldes = sp && rayonsSoldes().some((r) => r.slug === c.slug) ? (/^.[a-zà-ÿ]/.test(c.name) ? c.name[0].toLowerCase() + c.name.slice(1) : c.name) : "";
   const faq = [
     // Suivi trop court pour un avis : on répond avec le prix du jour et les bons mois du rayon, pas avec « Avis dans N jours ».
     { q: `Faut-il acheter ${p.name} maintenant ou attendre ?`, a: v.label === "Suivi récent" ? `${inS[0] ? `Aujourd’hui, ${inS[0].name} le vend ${eur(inS[0].price)}. ` : ""}Nous suivons son prix depuis le ${date(first.d)} : notre avis arrive dans ${reste} jour${reste > 1 ? "s" : ""}.${c.bestMonths.length ? ` En général, les bons mois pour acheter sont : ${c.bestMonths.map((x) => MONTHS[x - 1]).join(", ")}.` : ""}` : `${v.label}. ${v.reason}` },
@@ -108,6 +113,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     ...(inS.length ? [{ q: `Où acheter ${p.name} le moins cher ?`, a: `${inS.length > 1 ? `Au ${date(inS[0].date)}, le moins cher en stock est ${inS[0].name}, à ${eur(inS[0].price)}${gapTo > 0 ? `, soit ${eur(gapTo)} de moins que ${inS.at(-1)!.name} (${eur(inS.at(-1)!.price)})` : ""}.` : `Au ${date(inS[0].date)}, ${inS[0].name} le vend ${eur(inS[0].price)}, en stock.`} ${lo < inS[0].price ? `Le plus bas relevé chez ${m.name} est ${eur(lo)}, le ${date(low.d)}.` : "C’est le prix le plus bas que nous ayons relevé."}` }] : []),
     { q: `Quel est le prix le plus bas de ${p.name} ?`, a: `Le plus bas prix connu chez ${m.name} est ${eur(lo)}, le ${date(low.d)}${low.a ? " (ancien prix)" : ""}.` },
     { q: `Quand acheter ${fam?.one ?? c.one} ?`, a: `En général : ${c.bestMonths.map((x) => MONTHS[x - 1]).join(", ")}. ${fam?.answer ?? c.why}` },
+    ...(sp && cible ? [{ q: `Quel prix viser pour ${p.name} pendant les ${sp.name.toLowerCase()} ${sp.from.slice(0, 4)} ?`, a: `Les ${sp.name.toLowerCase()} ${sp.from.slice(0, 4)} ont lieu du ${date(sp.from)} au ${date(sp.to)} en Belgique. Aujourd’hui, le prix à battre est ${eur(cible)} : c’est le plus bas prix de ${p.name} chez ${m.name} sur les 30 derniers jours. En Belgique, une remise annoncée se calcule sur le plus bas prix des 30 jours précédents, pas sur un prix conseillé.` }] : []),
   ];
   // Même budget : d'abord ce qu'on peut acheter aujourd'hui, au prix le plus proche.
   const proches = uniques(byCategory(p.category).filter((x) => x.id !== p.id && (!gr || groupe(x) !== gr)).map(withVerdict).sort((a, b) => Math.abs(a.v.current - v.current) - Math.abs(b.v.current - v.current))), near = [...proches.filter(inStock), ...proches.filter((x) => !inStock(x))].slice(0, 4);
@@ -120,7 +126,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const baisse = own.findLast((h, i) => i > 0 && h.p < own[i - 1].p), med = medianeRayon(p.category), cur = inS[0]?.price;
   const facts = [["Marque", p.brand], ["Référence", ref], ["Catégorie", c.name], ["Disponibilité", latest.s && !stale(p) ? "En stock" : "Indisponible"], ["Prix vérifié le", `${date(p.lastSeen)}${heure(p.seenAt)}`],
     ["Prix sur 30 jours", plage(30)], ["Prix sur 90 jours", plage(90) !== plage(30) ? plage(90) : ""], ["Dernière baisse", baisse ? `le ${date(baisse.d)}, à ${eur(baisse.p)}` : ""],
-    ["Magasins comparés", inS.length > 1 ? `${inS.length} en stock` : ""],
+    ["Magasins comparés", inS.length > 1 ? `${inS.length} en stock` : ""], ["Prix à battre aux soldes", cible ? `${eur(cible)}, son plus bas des 30 derniers jours` : ""],
     ["Dans le rayon", cur && med && !AUTRE_PAYS ? cur < med * 0.95 ? `sous le prix médian du rayon (${eur(med)})` : cur > med * 1.05 ? `au-dessus du prix médian du rayon (${eur(med)})` : `proche du prix médian du rayon (${eur(med)})` : ""]].filter((f) => f[1]);
   const ld = [
     { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Accueil", item: `${SITE_URL}/` }, { "@type": "ListItem", position: 2, name: c.name, item: `${SITE_URL}/meilleur-moment-pour-acheter/${c.slug}/` }, { "@type": "ListItem", position: 3, name: p.name }] },
@@ -177,7 +183,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       <section className="pp-faq" aria-labelledby="faq"><h2 id="faq">Questions fréquentes</h2>{faq.map((f, i) => <details key={f.q} className="acc" open={i === 0}><summary>{f.q}</summary><p>{f.a}</p></details>)}</section>
     </div>
     <div className="buybar"><div><b>{stale(p) && top.own ? "n. c." : eur(top.price)}</b><small>{top.stock ? (list.length < 2 || top.price > cheap.price ? "En stock" : list.some((x) => x.store && x.price < top.price) ? "Le moins cher en stock" : "Le moins cher") : "Indisponible"}</small></div><a className="pp-buy" href={top.url} rel={`${top.aff ? "sponsored " : ""}nofollow noopener`} target="_blank" data-m={top.name} data-z="barre">{top.stock ? "Voir" : "Vérifier"} chez {top.name} <span aria-hidden="true">↗</span></a><Share title={p.name} /></div>
-    {(vs.length > 0 || brand || bud) && <section className="pp-sec" aria-labelledby="aller"><h2 id="aller">Pour comparer</h2><div className="chips">{vs.map((d) => <a key={d.slug} href={`/comparer/${d.slug}/`}>{d.a.full} ou {d.b.full}</a>)}{bud && <a href={bud.path}>{bud.h1}</a>}{brand && <a href={brand.path}>Tous les prix {brand.h1}</a>}</div></section>}
+    {(vs.length > 0 || brand || bud || rayonSoldes) && <section className="pp-sec" aria-labelledby="aller"><h2 id="aller">Pour comparer</h2><div className="chips">{vs.map((d) => <a key={d.slug} href={`/comparer/${d.slug}/`}>{d.a.full} ou {d.b.full}</a>)}{bud && <a href={bud.path}>{bud.h1}</a>}{brand && <a href={brand.path}>Tous les prix {brand.h1}</a>}{rayonSoldes && <a href={`/soldes/${c.slug}/`}>{`Soldes ${rayonSoldes}`}</a>}</div></section>}
     {fam && <p className="pp-fam"><a href={`/quand-acheter/${fam.slug}/`}>Quand acheter {fam.one} ?</a></p>}
     {near.length > 0 && <section className="pp-sec" aria-labelledby="proches"><h2 id="proches">Dans le même budget</h2><div className="products">{near.map((x) => <ProductCard key={x.id} p={x} />)}</div></section>}
     {(before || after) && <nav className="pp-next" aria-label={`Autres produits : ${c.name}`}>{[[before, "Produit précédent", "prev"], [after, "Produit suivant", "next"]].map((x) => { const [q, l, r] = x as [typeof before, string, string]; return q && <a key={r} href={`/produit/${q.slug}/`} rel={r}>{q.image && <img src={q.image} srcSet={set(q.image)} sizes="84px" alt="" width={84} height={84} loading="lazy" />}<span><small>{l}</small>{q.name}</span></a>; })}</nav>}

@@ -231,11 +231,13 @@ async function main() {
   }
   await fs.writeFile(path.join(DATA, "tracked.json"), JSON.stringify(tracked, null, 1));
   await fs.writeFile(path.join(DATA, "rejected.json"), JSON.stringify([...rejected]));
-  await fs.writeFile(path.join(DATA, "meta.json"), JSON.stringify({ ...avant, lastRun: updated ? new Date().toISOString() : avant.lastRun, updated, failed, gone, discovered: state }, null, 1));
+  // Aucun marchand actif n'a de fiche suivie : rien à relever, le passage compte quand même comme fait.
+  const aSuivre = actifs.some((m) => Object.values(tracked[m.id] || {}).flat().length);
+  await fs.writeFile(path.join(DATA, "meta.json"), JSON.stringify({ ...avant, lastRun: updated || !aSuivre ? new Date().toISOString() : avant.lastRun, updated, failed, gone, discovered: state }, null, 1));
   // Échec massif : les prix lus sont gardés, mais le relevé passe en rouge et GitHub prévient par e-mail.
   if (failed + updated > 20 && failed > updated) process.exitCode = 2;
   // Seuls les marchands dont on lit encore les pages comptent (Coolblue passe par son flux Awin).
-  if (!updated && !doneToday && actifs.some((m) => Object.values(tracked[m.id] || {}).flat().length)) process.exitCode = 2;
+  if (!updated && !doneToday && aSuivre) process.exitCode = 2;
   console.log(`Terminé : ${updated} prix relevés, ${failed} échecs.`);
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === new URL(import.meta.url).pathname) (process.env.REPASSE === "1" ? repasser : main)().catch((e) => { console.error(e); process.exit(1); });

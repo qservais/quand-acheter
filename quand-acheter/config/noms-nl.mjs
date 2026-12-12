@@ -33,3 +33,20 @@ export function nomNl(nom, marchand = "coolblue") {
     if (PRUDENTS.has(k)) { const fin = w.slice(i + 1).every((z) => /^(\(|Wifi|4G|5G|Bracelet|Band|Sportband|S\/M|M\/L|Sport|Loop|AZERTY|\d|Solar|Titanium|en$)/i.test(z) || M[z.toLowerCase()] !== undefined || /^[A-Z0-9/-]+$/.test(z)); if (!["or", "rose", "orange", "menthe", "bronze", "graphite", "platine", "naturel", "clair", "perle"].includes(k) || marchand !== "coolblue" || !fin) return y; }
     const bas = m[2] === m[2].toLowerCase() || ["met", "zonder", "voor", "en", "van", "inch"].includes(v); return m[1] + (bas ? v[0] === v[0]?.toUpperCase() && !/^(GB|TB)$/.test(v) ? v.toLowerCase() : v : v) + m[3]; }).join("/")).filter(Boolean).join(" ").replace(/\s+/g, " ").trim();
 }
+// Mots courants restés en néerlandais dans les titres français de bol (« koelkast américain », « Pokémon Kaarten », « Babyfoon avec caméra ») : appliqués après
+// couleursFr et propre, quand la fiche n'a pas de nom traduit à la main (config/noms-fr.json). Jamais sur wanneerkopen.com.
+const MOTS_FR = [
+  [/Pok[ée]mon Kaarten/gi, "Cartes Pokémon"], [/(\d+) kaarten per pakje/gi, "$1 cartes par paquet"], [/(\d+) pakje (\d+) kaarten/gi, "$1 paquets, $2 cartes"], [/kaarten/gi, "cartes"], [/Scarlet en Violet/g, "Scarlet et Violet"],
+  [/kleureninkjetprinter/gi, "imprimante jet d’encre couleur"], [/cadeaubundel/gi, "coffret cadeau"], [/koelkast/gi, "réfrigérateur"],
+  [/(?:zorgmatras) abordables/gi, "matelas médical abordable"], [/zorgmatras/gi, "matelas médical"], [/matras de luxe Kinder|matras Kinder de luxe/gi, "matelas enfant de luxe"], [/matras/gi, "matelas"],
+  [/Babyphone, Babyfoon/g, "Babyphone"], [/Moniteur Babyfoon/g, "Babyphone"], [/babyfoon/gi, "babyphone"], [/kussen/gi, "coussin"], [/hoeslaken/gi, "drap-housse"], [/kleerkast/gi, "penderie"], [/kasteel/gi, "château"],
+  [/meerkleurig|veelkleurig/gi, "multicolore"], [/Jongen\/meisje/gi, "Garçon/fille"], [/stuk\(s\)/gi, "pièce(s)"], [/bordspellen/gi, "jeux de société"], [/basisspel/gi, "jeu de base"], [/schaakspel/gi, "jeu d’échecs"], [/kleurboek/gi, "livre de coloriage"],
+  [/essenhout/gi, "frêne"], [/(?:de )?Japanse editie/gi, "édition japonaise"], [/(?<=\d )Teile/g, "=pièces"], [/(?<=\d )inch/gi, "=pouces"], [/massagekoppen/gi, "têtes de massage"], [/VESA-montageset/gi, "=kit de montage VESA"], [/montageset/gi, "kit de montage"], [/meubels/gi, "meubles"],
+  [/Engels/g, "=anglais"], [/Spellen/g, "jeux"], [/(?:met|avec) naam/gi, "avec prénom"], [/vos eigen/gi, "vos propres"], [/Kip pour chiens/g, "Croquettes pour chiens"], [/Kip/g, "poulet"], [/(?<=\d )vellen/gi, "feuilles"], [/spiraalmixer/gi, "pétrin à spirale"],
+  [/GPS-terugkeer/gi, "Retour GPS"], [/obstakelvermijding/gi, "évitement d’obstacles"], [/professioneel/gi, "professionnel"], [/erwachsenenpuzzle/gi, "puzzle adultes"], [/kinderpuzzle/gi, "puzzle enfants"],
+].map(([r, v]) => [new RegExp(`(?<![\\p{L}\\d-])(?:${r.source})(?![\\p{L}\\d-]|\\.\\p{L}| ®|®)`, r.flags.includes("u") ? r.flags : r.flags + "u"), v]);
+// « = » devant un mot : jamais de majuscule. Sinon la majuscule du mot remplacé est gardée, et le premier mot du nom en prend une.
+export const motsFr = (t) => {
+  const x = String(t ?? ""), y = MOTS_FR.reduce((n, [r, v]) => n.replace(r, (m, ...g) => { const z = v.replace(/\$(\d)/g, (_, k) => g[k - 1]); return z[0] === "=" ? z.slice(1) : /^\p{Lu}/u.test(m) ? z[0].toUpperCase() + z.slice(1) : z; }), x);
+  return y === x ? x : /^\p{Ll}/u.test(y) && y[0] !== x[0] ? y[0].toUpperCase() + y.slice(1) : y;
+};

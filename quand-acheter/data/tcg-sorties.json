@@ -4,7 +4,7 @@
   "pokemon": {
    "nom": "Pokémon JCC",
    "verifie": "2026-12-09",
-   "lu": "2026-12-12T12:01:35.114Z",
+   "lu": "2026-12-12T13:23:59.557Z",
    "modifie": "2026-12-09",
    "lecture": "https://press.pokemon.com/en/Items/Schedule?period=All&types=3",
    "comment": "Site presse officiel de The Pokémon Company : un tableau HTML simple (Produit / Date de sortie), trié par date décroissante, qui se lit sans JavaScript. Ne contient que les extensions principales, pas chaque coffret. pokemon.com/fr est protégé par un anti-bot (« Pardon Our Interruption ») et ne doit pas servir à un script.",
@@ -73,7 +73,7 @@
   "onepiece": {
    "nom": "One Piece Card Game",
    "verifie": "2026-12-09",
-   "lu": "2026-12-12T12:01:37.496Z",
+   "lu": "2026-12-12T13:24:01.821Z",
    "modifie": "2026-12-09",
    "lecture": "https://fr.onepiece-cardgame.com/products/",
    "comment": "Le site officiel Bandai existe en version française. Liste HTML paginée (?page=2…) qui donne pour chaque produit le nom, le code [OP-xx] et « Date de sortie ». Facile à lire avec un script. La version anglaise NA/EU : https://en.onepiece-cardgame.com/products/. Attention : coquilles possibles (le DP-13 est daté « 20 novembre 2020 »).",
@@ -181,7 +181,7 @@
   "lorcana": {
    "nom": "Disney Lorcana",
    "verifie": "2026-12-09",
-   "lu": "2026-12-12T12:01:39.805Z",
+   "lu": "2026-12-12T13:24:04.353Z",
    "modifie": "2026-12-09",
    "lecture": "https://disneylorcana.com/fr/product/into-the-inkdark/",
    "comment": "Possible mais fragile. Chaque extension à venir a sa page (/fr/product/<slug>/) avec « Avant-première : … » et « Lancement officiel : … ». Une fois l'extension sortie, la page affiche seulement « Disponible maintenant ». La liste « Prochainement » se trouve sur https://disneylorcana.com/fr/ et un flux RSS des actualités existe : https://disneylorcana.com/en/feed/. La date est parfois donnée seulement au trimestre.",
@@ -239,7 +239,7 @@
   "magic": {
    "nom": "Magic: The Gathering",
    "verifie": "2026-12-09",
-   "lu": "2026-12-12T12:01:45.949Z",
+   "lu": "2026-12-12T13:24:10.349Z",
    "modifie": "2026-12-09",
    "lecture": "https://magic.wizards.com/fr/products",
    "comment": "Page « Produits » en français, rendue côté serveur. Elle sépare « Bientôt » et « Maintenant disponible » et donne la date de chaque extension (5 février 2027, etc.). Le format des dates n'est pas toujours le même (« 2 OCTOBRE 2026 », « Février 2027 » dans le bandeau) : prévoir un parseur tolérant. Pas de date par produit dérivé (bundle, collector, decks Commander), seulement la date de l'extension.",
@@ -330,7 +330,7 @@
   "yugioh": {
    "nom": "Yu-Gi-Oh! JCC",
    "verifie": "2026-12-09",
-   "lu": "2026-12-12T10:24:05.115Z",
+   "lu": "2026-12-12T13:24:14.066Z",
    "modifie": "2026-12-11",
    "lecture": "https://www.yugioh-card.com/eu/fr/product-category/boosters/",
    "comment": "Lecture en deux temps. Les pages de catégorie (boosters, decks-de-structure, autres, boites) listent les produits sans date. Chaque fiche produit (/eu/fr/product/<slug>/) a un champ « Release Date: 18 March 2027 » (en anglais, même sur le site FR). Faisable, mais il faut ouvrir chaque fiche. L'API WordPress n'est pas exposée (wp-json renvoie 404).",
@@ -432,7 +432,7 @@
   "dragonball": {
    "nom": "Dragon Ball Super Card Game (Fusion World et Masters)",
    "verifie": "2026-12-09",
-   "lu": "2026-12-12T12:01:48.419Z",
+   "lu": "2026-12-12T13:24:16.647Z",
    "modifie": "2026-12-09",
    "lecture": "https://www.dbs-cardgame.com/fw/en/products/",
    "comment": "Fusion World : liste HTML en anglais (NA/LatAm/Europe/Océanie), avec code [FBxx] et « Release Date » par produit. Pas de version FR. Le format de date varie (« 2027.01.15 »). Masters : https://www.dbs-cardgame.com/europe-fr/produits/ (en français) affiche seulement la date du dernier set. Les dates se lisent sur les fiches /europe-fr/produits/dbs-bXX.php. Faisable avec un script.",

@@ -24,6 +24,24 @@ Le bilan du lundi ajoute : les 5 chiffres sur 7 jours comparés à la semaine d'
 
 ---
 
+## 2026-12-12 — rodage
+
+**État** : ⚠️ une panne trouvée, le site tourne. Les deux sites répondent 200. Publication réussie (06:50 UTC). Flux bol du jour (07:50). Second passage revenu (`repasse` 11/12 19:33). **Panne** : `lastRun` est bloqué au 11/12 06:07. Depuis que Coolblue passe par son flux Awin (11/12), le script de relevé n'a plus aucune fiche à lire lui-même, donc il ne date plus le relevé. Les horaires croient qu'il n'a pas eu lieu et le relevé complet (37 min, 160 pages bol, 480 pages Vanden Borre) repart chaque heure : 4 fois ce matin, chaque fois « 0 prix relevés ». En plus, `flux-journee` n'applique plus les flux. Alerte #391.
+**Chiffres d'hier (11/12)** : 149 visites BE dans Web Analytics (de nouveau au-dessus de 0) ; 139 entrées belges selon notre compteur (118 FR, 21 NL) · 91 clics · 73,6 % payés (67 payés : bol 41, Coolblue 13, Amazon BE 7, Zooplus 5 ; Vanden Borre 11 non payés) · relevé ok (en boucle, voir plus haut) · publication ok. Awin : 3 ventes en attente sur 7 jours (Coolblue 2, DreamLand 1). bol : 8 ventes ouvertes sur 7 jours, rapport importé cette nuit. Daisycon : Lotana accepté, 10 en attente. Objectif ×3 : 67 clics payés/jour (base 56, cible 170) ; ventes 11/sem. (base 8, cible 24).
+**Contrôle des actions passées** :
+- #353 second passage — attendu : `repasse` du jour et fiches IKEA relevées — constaté : `repasse` le 11/12 à 19:33 ; 540 fiches IKEA et 1 374 Mr Bricolage vues le 11/12 (tenu ; IKEA en partie seulement, à revoir le 14/12).
+- #283 Lettre du jeudi — contrôle le 17/12 (pas encore).
+- #185 pages soldes — contrôle le 14/12 (pas encore).
+- #184 Mr Bricolage — contrôle le 15/12 (pas encore).
+**Fait aujourd'hui** :
+- #390 (correction, ouverte) — le relevé date aussi `lastRun` quand aucun marchand lu fiche par fiche n'a de fiche à suivre. Pourquoi : panne ci-dessus. Effet attendu : une seule exécution longue du relevé par jour, `lastRun` daté du jour, `flux-journee` qui applique de nouveau les flux. Contrôle : lendemain de la fusion. Construction lancée par l'exécutant mais arrêtée à mi-chemin (33 800 pages sur 64 080, sans erreur) : le changement ne touche que le script de relevé. Le pilote n'a pas pu fusionner (appel refusé par le contrôle automatique de la session, comme hier). Étiquette `proposition` posée.
+- #391 (alerte) — pour obtenir un « ok #390 » rapide.
+**En attente du propriétaire** : « ok #390 » (alerte #391). Supprimer les branches déjà fusionnées `pilote/lettre-liste-vide` et, après fusion, `pilote/lastrun-sans-marchand`.
+**Réponses au propriétaire** : rien (aucun nouveau commentaire, aucune décision, aucune demande).
+**Usage** : sur téléphone, 22,5 % des clics des fiches produit se font dans le premier écran (10 % le 10/12, 20 % hier), 49 % dans le deuxième. Clics morts sur `li.best` (le « meilleur mois ») des pages « Quand acheter » : 10, plus 1 clic rageur.
+**Recherche** : rien de neuf : `/soldes/` reste en position 9,2 sur « soldes hiver 2027 belgique » (100 impressions, 0 clic).
+**Prochaine idée** : rendre cliquable le « meilleur mois » (`li.best`) des pages « Quand acheter », vers les produits du rayon (proposition).
+
 ## 2026-12-11 — rodage
 
 **État** : ⚠️ une panne trouvée, le reste tourne. Relevé fait (05:50 UTC, `lastRun` 06:07, Vanden Borre de nouveau relevé : 5 488 fiches à jour), publication réussie (07:31, une autre en cours ; l'échec de 06:58 a été réparé par #346), flux bol du jour (06:43 UTC), les deux sites en 200. **Panne** : le second passage du relevé (IKEA, Bricolage) ne part plus depuis le 9/12 (`repasse` bloqué au 09/12 16:29). Cause : l'horloge de secours lance le relevé chaque heure ; ces passages s'arrêtent en 20 secondes mais comptent comme « relevé récent », donc `relance.yml` ne lance jamais le second passage. IKEA : 1 695 fiches, dernier prix le 9/12 ; elles quitteraient le site vers le 19/12.

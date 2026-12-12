@@ -14,6 +14,7 @@ import * as pushLot from "../functions/api/push-lot.js";
 import * as garde from "../functions/pilote/_middleware.js";
 import * as pilote from "../functions/pilote/index.js";
 import * as stats from "../functions/pilote/stats.js";
+import * as admin from "../functions/pilote/admin.js";
 import * as decision from "../functions/pilote/decision.js";
 import * as ventesBol from "../functions/pilote/bol.js";
 import * as usagePilote from "../functions/pilote/usage.js";
@@ -24,7 +25,7 @@ import * as amazonPilote from "../functions/pilote/amazon.js";
 import * as message from "../functions/pilote/message.js";
 import retires from "./retires.json";
 
-const ROUTES = { "/api/alerte": alerte, "/api/assistant-ia": assistantIa, "/api/clic": clic, "/api/bol": bol, "/api/demande": demande, "/api/newsletter": newsletter, "/api/rappel": rappel, "/api/usage": usage, "/api/push": push, "/api/push/lot": pushLot, "/pilote": pilote, "/pilote/stats": stats, "/pilote/awin": awinPilote, "/pilote/abonnes": abonnesPilote, "/pilote/amazon": amazonPilote, "/pilote/decision": decision, "/pilote/bol": ventesBol, "/pilote/usage": usagePilote, "/pilote/daisycon": daisycon, "/pilote/message": message };
+const ROUTES = { "/api/alerte": alerte, "/api/assistant-ia": assistantIa, "/api/clic": clic, "/api/bol": bol, "/api/demande": demande, "/api/newsletter": newsletter, "/api/rappel": rappel, "/api/usage": usage, "/api/push": push, "/api/push/lot": pushLot, "/pilote": pilote, "/pilote/stats": stats, "/pilote/admin": admin, "/pilote/awin": awinPilote, "/pilote/abonnes": abonnesPilote, "/pilote/amazon": amazonPilote, "/pilote/decision": decision, "/pilote/bol": ventesBol, "/pilote/usage": usagePilote, "/pilote/daisycon": daisycon, "/pilote/message": message };
 // Comme Pages Functions : onRequestGet, onRequestPost… sinon onRequest ; HEAD se sert du GET.
 // Fiches retirées (worker/retires.json : les jeux PC Steam, qui ne rémunèrent pas les liens) et leur ancien rayon : redirection permanente
 // vers le rayon jeux vidéo, dans la langue et la variante du site. Seules les adresses sans fichier arrivent ici.

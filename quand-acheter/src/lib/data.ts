@@ -4,7 +4,7 @@ import { CATEGORIES } from "../../config/categories.mjs";
 import { MERCHANTS, PAS_EN_FRANCE, SEULS_FR } from "../../config/merchants.mjs";
 import { SELLERS } from "../../config/sellers.mjs";
 import { SEULS_NL } from "../../config/langues.mjs";
-import { couleursFr, propre, virguleTete } from "../../config/noms-nl.mjs";
+import { couleursFr, motsFr, propre, virguleTete } from "../../config/noms-nl.mjs";
 import { verdict, type Ailleurs, type Verdict } from "./score";
 import { PAYS } from "./pays-site";
 
@@ -53,7 +53,7 @@ const LOT = /\b(?:bundel|bundle)\b/i, DIT_LOT = /\b(?:pack|lot|bundle|bundel|cof
 function nomBol(p: Product): string {
   titresNl ??= (() => { try { return JSON.parse(fs.readFileSync(path.join(process.cwd(), "data", "nl.json"), "utf8")).p ?? {}; } catch { return {}; } })();
   nomsFr ??= (() => { try { return JSON.parse(fs.readFileSync(path.join(process.cwd(), "config", "noms-fr.json"), "utf8")); } catch { return {}; } })();
-  const brut = virguleTete(couleursFr(p.name)), tr = nomsFr![p.id], n = tr && tr[0] === propre(brut) ? tr[1] : brut, nl = titresNl![p.id]?.[0];
+  const brut = virguleTete(couleursFr(p.name)), tr = nomsFr![p.id], n = tr && tr[0] === propre(brut) ? tr[1] : motsFr(propre(brut)), nl = titresNl![p.id]?.[0];
   return nl && LOT.test(nl) && !DIT_LOT.test(n) ? `Pack ${n}` : n;
 }
 export function allProducts(): Product[] {

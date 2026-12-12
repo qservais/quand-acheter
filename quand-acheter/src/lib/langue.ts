@@ -69,8 +69,8 @@ export const autre = (chemin: string): string | null => OUVERT ? autrePage(chemi
 // La page belge garde ses trois langues : chaque paire avec elle est réciproque.
 // (paireNlFr est dans config/langues.mjs : scripts/nl.mjs traduirait ici « /produit/ », alors qu'elle lit toujours l'adresse belge.)
 export function langues(chemin: string): Record<string, string> | undefined {
-  if (!nl() && chemin.startsWith("/fr/")) { const be = versBe(chemin); if (!be) return undefined; const a = paireNlFr(be) ? autre(be) : null; return { "fr-FR": SITE_FR + chemin, "fr-BE": SITE_FR + be, ...(a ? { "nl-BE": SITE_NL + a } : {}), "x-default": SITE_FR + be }; }
+  if (!nl() && chemin.startsWith("/fr/")) { const be = versBe(chemin); if (!be) return undefined; const a = paireNlFr(be) ? autre(be) : null; return { "fr-FR": SITE_FR + chemin, "fr-BE": SITE_FR + be, ...(a ? { "nl": SITE_NL + a } : {}), "x-default": SITE_FR + be }; }
   const a = autre(chemin), f = nl() ? null : versFr(chemin); if (!a && !f) return undefined;
-  if (nl()) return { "nl-BE": SITE_NL + chemin, "fr-BE": SITE_FR + a, ...(a && paireNlFr(a) && jumelleFrOuverte(chemin) ? { "fr-FR": SITE_FR + "/fr" + a } : {}), "x-default": SITE_FR + a };
-  return { "fr-BE": SITE_FR + chemin, ...(a ? { "nl-BE": SITE_NL + a } : {}), ...(f ? { "fr-FR": SITE_FR + f } : {}), "x-default": SITE_FR + chemin };
+  if (nl()) return { "nl": SITE_NL + chemin, "fr-BE": SITE_FR + a, ...(a && paireNlFr(a) && jumelleFrOuverte(chemin) ? { "fr-FR": SITE_FR + "/fr" + a } : {}), "x-default": SITE_FR + a };
+  return { "fr-BE": SITE_FR + chemin, ...(a ? { "nl": SITE_NL + a } : {}), ...(f ? { "fr-FR": SITE_FR + f } : {}), "x-default": SITE_FR + chemin };
 }

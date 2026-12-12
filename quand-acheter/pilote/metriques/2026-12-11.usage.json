@@ -1,6 +1,6 @@
 {
  "jour": "2026-12-11",
- "genere": "2026-12-11T18:52:58.438Z",
+ "genere": "2026-12-12T05:50:49.141Z",
  "periode": [
   "2026-12-05",
   "2026-12-11"
@@ -12,15 +12,15 @@
  "manque": [],
  "erreurs": [],
  "total": {
-  "vues": 1390,
-  "entrees": 948,
-  "rebond": 29.1,
-  "d50": 14.5,
+  "vues": 1447,
+  "entrees": 996,
+  "rebond": 28.8,
+  "d50": 14.6,
   "d75": 6.3,
   "d100": 2.4,
   "secondesParVue": 18,
   "clicsParVue": 1.02,
-  "morts": 141,
+  "morts": 143,
   "rageurs": 8
  },
  "totalAvant": {
@@ -49,43 +49,43 @@
    "rageurs": 0
   },
   "ordinateur": {
-   "vues": 472,
-   "entrees": 252,
-   "rebond": 26.2,
-   "d50": 16.3,
-   "d75": 8.7,
-   "d100": 2.8,
+   "vues": 488,
+   "entrees": 261,
+   "rebond": 25.7,
+   "d50": 16.6,
+   "d75": 8.6,
+   "d100": 2.7,
    "secondesParVue": 19,
    "clicsParVue": 1.21,
-   "morts": 77,
+   "morts": 78,
    "rageurs": 4
   },
   "telephone": {
-   "vues": 868,
-   "entrees": 667,
-   "rebond": 30.1,
+   "vues": 909,
+   "entrees": 706,
+   "rebond": 29.9,
    "d50": 12.9,
    "d75": 5.1,
    "d100": 2.4,
    "secondesParVue": 17,
    "clicsParVue": 0.9,
-   "morts": 54,
+   "morts": 55,
    "rageurs": 4
   }
  },
  "modeles": [
   {
    "modele": "/produit/*",
-   "pages": 412,
-   "vues": 770,
-   "entrees": 558,
-   "rebond": 29,
+   "pages": 432,
+   "vues": 816,
+   "entrees": 596,
+   "rebond": 28.5,
    "d50": 11,
-   "d75": 4.3,
-   "d100": 1.3,
+   "d75": 4,
+   "d100": 1.2,
    "secondesParVue": 17,
-   "clicsParVue": 0.89,
-   "morts": 51,
+   "clicsParVue": 0.91,
+   "morts": 53,
    "rageurs": 0,
    "avant": null
   },
@@ -106,45 +106,45 @@
   },
   {
    "modele": "autre",
-   "pages": 53,
-   "vues": 99,
-   "entrees": 76,
-   "rebond": 51.3,
-   "d50": 10.1,
-   "d75": 6.1,
-   "d100": 4,
-   "secondesParVue": 11,
-   "clicsParVue": 0.56,
+   "pages": 54,
+   "vues": 100,
+   "entrees": 77,
+   "rebond": 50.6,
+   "d50": 11,
+   "d75": 7,
+   "d100": 5,
+   "secondesParVue": 12,
+   "clicsParVue": 0.58,
    "morts": 6,
    "rageurs": 1,
    "avant": null
   },
   {
    "modele": "/meilleur-moment-pour-acheter/*",
-   "pages": 28,
-   "vues": 87,
-   "entrees": 28,
-   "rebond": 14.3,
-   "d50": 25.3,
-   "d75": 2.3,
+   "pages": 29,
+   "vues": 89,
+   "entrees": 30,
+   "rebond": 13.3,
+   "d50": 27,
+   "d75": 3.4,
    "d100": 0,
    "secondesParVue": 33,
-   "clicsParVue": 1.84,
+   "clicsParVue": 1.82,
    "morts": 31,
    "rageurs": 2,
    "avant": null
   },
   {
    "modele": "/quand-acheter/*",
-   "pages": 19,
-   "vues": 57,
-   "entrees": 49,
-   "rebond": 22.4,
-   "d50": 17.5,
-   "d75": 8.8,
-   "d100": 1.8,
-   "secondesParVue": 36,
-   "clicsParVue": 1.4,
+   "pages": 21,
+   "vues": 63,
+   "entrees": 55,
+   "rebond": 25.5,
+   "d50": 15.9,
+   "d75": 7.9,
+   "d100": 1.6,
+   "secondesParVue": 34,
+   "clicsParVue": 1.32,
    "morts": 20,
    "rageurs": 1,
    "avant": null
@@ -152,14 +152,14 @@
   {
    "modele": "/produits/",
    "pages": 2,
-   "vues": 31,
+   "vues": 32,
    "entrees": 6,
    "rebond": 33.3,
-   "d50": 41.9,
-   "d75": 22.6,
-   "d100": 6.5,
+   "d50": 40.6,
+   "d75": 21.9,
+   "d100": 6.3,
    "secondesParVue": 11,
-   "clicsParVue": 0.77,
+   "clicsParVue": 0.78,
    "morts": 1,
    "rageurs": 0,
    "avant": null
@@ -212,14 +212,14 @@
   {
    "modele": "/guides/*",
    "pages": 10,
-   "vues": 15,
-   "entrees": 8,
+   "vues": 16,
+   "entrees": 9,
    "rebond": 0,
-   "d50": 80,
-   "d75": 33.3,
-   "d100": 6.7,
-   "secondesParVue": 56,
-   "clicsParVue": 0.6,
+   "d50": 81.3,
+   "d75": 37.5,
+   "d100": 6.3,
+   "secondesParVue": 54,
+   "clicsParVue": 0.56,
    "morts": 2,
    "rageurs": 0,
    "avant": null
@@ -528,21 +528,6 @@
   },
   {
    "site": "quandacheter.com",
-   "page": "/produit/dyson-v16-piston-animal-968612/",
-   "modele": "/produit/*",
-   "vues": 8,
-   "entrees": 8,
-   "rebond": 50,
-   "d50": 12.5,
-   "d75": 12.5,
-   "d100": 0,
-   "secondesParVue": 13,
-   "clicsParVue": 0.63,
-   "morts": 0,
-   "rageurs": 0
-  },
-  {
-   "site": "quandacheter.com",
    "page": "/produit/oral-b-io-3-brosse-a-dents-electrique-noir-mat-batterie-longue-duree-8006540730744/",
    "modele": "/produit/*",
    "vues": 6,
@@ -569,6 +554,21 @@
    "secondesParVue": 5,
    "clicsParVue": 1.79,
    "morts": 1,
+   "rageurs": 0
+  },
+  {
+   "site": "quandacheter.com",
+   "page": "/produit/dyson-v16-piston-animal-968612/",
+   "modele": "/produit/*",
+   "vues": 9,
+   "entrees": 9,
+   "rebond": 44.4,
+   "d50": 11.1,
+   "d75": 11.1,
+   "d100": 0,
+   "secondesParVue": 16,
+   "clicsParVue": 0.67,
+   "morts": 0,
    "rageurs": 0
   },
   {
@@ -665,12 +665,12 @@
    "site": "quandacheter.com",
    "page": "/produits/",
    "modele": "/produits/",
-   "vues": 26,
+   "vues": 27,
    "entrees": 6,
    "rebond": 33.3,
-   "d50": 34.6,
-   "d75": 19.2,
-   "d100": 3.8,
+   "d50": 33.3,
+   "d75": 18.5,
+   "d100": 3.7,
    "secondesParVue": 11,
    "clicsParVue": 0.81,
    "morts": 1,
@@ -710,6 +710,21 @@
   },
   {
    "site": "quandacheter.com",
+   "page": "/produits/",
+   "modele": "/produits/",
+   "vues": 27,
+   "entrees": 6,
+   "rebond": 33.3,
+   "d50": 33.3,
+   "d75": 18.5,
+   "d100": 3.7,
+   "secondesParVue": 11,
+   "clicsParVue": 0.81,
+   "morts": 1,
+   "rageurs": 0
+  },
+  {
+   "site": "quandacheter.com",
    "page": "/baisses/",
    "modele": "/baisses/",
    "vues": 26,
@@ -722,21 +737,6 @@
    "clicsParVue": 1.23,
    "morts": 4,
    "rageurs": 1
-  },
-  {
-   "site": "quandacheter.com",
-   "page": "/produits/",
-   "modele": "/produits/",
-   "vues": 26,
-   "entrees": 6,
-   "rebond": 33.3,
-   "d50": 34.6,
-   "d75": 19.2,
-   "d100": 3.8,
-   "secondesParVue": 11,
-   "clicsParVue": 0.81,
-   "morts": 1,
-   "rageurs": 0
   },
   {
    "site": "wanneerkopen.com",
@@ -752,6 +752,21 @@
    "clicsParVue": 1.19,
    "morts": 0,
    "rageurs": 1
+  },
+  {
+   "site": "quandacheter.com",
+   "page": "/produit/lego-city-trains-60337-le-train-de-voyageurs-express-5702017162126/",
+   "modele": "/produit/*",
+   "vues": 19,
+   "entrees": 19,
+   "rebond": 31.6,
+   "d50": 5.3,
+   "d75": 0,
+   "d100": 0,
+   "secondesParVue": 11,
+   "clicsParVue": 0.68,
+   "morts": 0,
+   "rageurs": 0
   },
   {
    "site": "quandacheter.com",
@@ -860,21 +875,6 @@
   },
   {
    "site": "quandacheter.com",
-   "page": "/produit/lego-city-trains-60337-le-train-de-voyageurs-express-5702017162126/",
-   "modele": "/produit/*",
-   "vues": 10,
-   "entrees": 10,
-   "rebond": 20,
-   "d50": 10,
-   "d75": 0,
-   "d100": 0,
-   "secondesParVue": 17,
-   "clicsParVue": 0.8,
-   "morts": 0,
-   "rageurs": 0
-  },
-  {
-   "site": "quandacheter.com",
    "page": "/quand-acheter/ps5/",
    "modele": "/quand-acheter/*",
    "vues": 10,
@@ -901,6 +901,21 @@
    "secondesParVue": 14,
    "clicsParVue": 0.8,
    "morts": 2,
+   "rageurs": 0
+  },
+  {
+   "site": "quandacheter.com",
+   "page": "/produit/dyson-v16-piston-animal-968612/",
+   "modele": "/produit/*",
+   "vues": 9,
+   "entrees": 9,
+   "rebond": 44.4,
+   "d50": 11.1,
+   "d75": 11.1,
+   "d100": 0,
+   "secondesParVue": 16,
+   "clicsParVue": 0.67,
+   "morts": 0,
    "rageurs": 0
   },
   {
@@ -962,33 +977,18 @@
    "clicsParVue": 0.63,
    "morts": 0,
    "rageurs": 0
-  },
-  {
-   "site": "quandacheter.com",
-   "page": "/produit/dyson-v16-piston-animal-968612/",
-   "modele": "/produit/*",
-   "vues": 8,
-   "entrees": 8,
-   "rebond": 50,
-   "d50": 12.5,
-   "d75": 12.5,
-   "d100": 0,
-   "secondesParVue": 13,
-   "clicsParVue": 0.63,
-   "morts": 0,
-   "rageurs": 0
   }
  ],
  "zones": [
   {
    "modele": "/produit/*",
    "cible": "z:liste",
-   "clics": 185
+   "clics": 201
   },
   {
    "modele": "/produit/*",
    "cible": "z:barre",
-   "clics": 73
+   "clics": 81
   },
   {
    "modele": "/produit/*",
@@ -998,12 +998,17 @@
   {
    "modele": "/produit/*",
    "cible": ".pp-thumbs button",
-   "clics": 55
+   "clics": 58
   },
   {
    "modele": "/produit/*",
    "cible": ".pp-opt a",
-   "clics": 45
+   "clics": 49
+  },
+  {
+   "modele": "/produit/*",
+   "cible": "div.qc-plot",
+   "clics": 42
   },
   {
    "modele": "/produit/*",
@@ -1016,11 +1021,6 @@
    "clics": 35
   },
   {
-   "modele": "/produit/*",
-   "cible": "div.qc-plot",
-   "clics": 30
-  },
-  {
    "modele": "/",
    "cible": "button.as-o",
    "clics": 25
@@ -1028,7 +1028,7 @@
   {
    "modele": "/produit/*",
    "cible": "button.pp-zoom",
-   "clics": 17
+   "clics": 18
   },
   {
    "modele": "/",
@@ -1111,6 +1111,21 @@
    "clics": 9
   },
   {
+   "modele": "/quand-acheter/*",
+   "cible": ".qa-table a",
+   "clics": 9
+  },
+  {
+   "modele": "/quand-acheter/*",
+   "cible": "div.qa-wrap",
+   "clics": 9
+  },
+  {
+   "modele": "autre",
+   "cible": ".acc summary",
+   "clics": 9
+  },
+  {
    "modele": "/meilleur-moment-pour-acheter/*",
    "cible": "button.btn",
    "clics": 8
@@ -1118,16 +1133,6 @@
   {
    "modele": "/produit/*",
    "cible": ".pp-next a",
-   "clics": 8
-  },
-  {
-   "modele": "/quand-acheter/*",
-   "cible": ".qa-table a",
-   "clics": 8
-  },
-  {
-   "modele": "/quand-acheter/*",
-   "cible": "div.qa-wrap",
    "clics": 8
   },
   {
@@ -1161,6 +1166,11 @@
    "clics": 7
   },
   {
+   "modele": "/produits/",
+   "cible": "a.product",
+   "clics": 7
+  },
+  {
    "modele": "/",
    "cible": ".foot-d summary",
    "clics": 6
@@ -1169,23 +1179,13 @@
    "modele": "/",
    "cible": ".uv-s a",
    "clics": 6
-  },
-  {
-   "modele": "/comparer/*",
-   "cible": ".acc summary",
-   "clics": 6
-  },
-  {
-   "modele": "/meilleur-moment-pour-acheter/*",
-   "cible": "#bs-q",
-   "clics": 6
   }
  ],
  "jamaisClics": [
   {
    "modele": "/produit/*",
    "cible": "a.skip",
-   "affichages": 180
+   "affichages": 191
   },
   {
    "modele": "/produit/*",
@@ -1195,12 +1195,12 @@
   {
    "modele": "/produit/*",
    "cible": ".pp-fam a",
-   "affichages": 77
+   "affichages": 83
   },
   {
    "modele": "/produit/*",
    "cible": "a.bn-s",
-   "affichages": 50
+   "affichages": 54
   },
   {
    "modele": "/",
@@ -1226,6 +1226,11 @@
    "modele": "/",
    "cible": "a.skip",
    "affichages": 38
+  },
+  {
+   "modele": "/produit/*",
+   "cible": ".foot-d summary",
+   "affichages": 37
   },
   {
    "modele": "/",
@@ -1284,6 +1289,11 @@
   },
   {
    "modele": "/produit/*",
+   "cible": ".pp-gd a",
+   "affichages": 30
+  },
+  {
+   "modele": "/produit/*",
    "cible": "a.lg",
    "affichages": 30
   },
@@ -1296,16 +1306,6 @@
    "modele": "/",
    "cible": "#f-q label",
    "affichages": 28
-  },
-  {
-   "modele": "/produit/*",
-   "cible": "a.t-x",
-   "affichages": 28
-  },
-  {
-   "modele": "/produit/*",
-   "cible": ".foot-d summary",
-   "affichages": 26
   }
  ],
  "frustrations": [
@@ -1404,20 +1404,20 @@
   {
    "modele": "/produit/*",
    "appareil": "telephone",
-   "clics": 462,
-   "premierEcran": 23.2,
-   "deuxiemeEcran": 49.4,
-   "ecrans3a4": 13,
-   "auDela": 14.5
+   "clics": 494,
+   "premierEcran": 22.5,
+   "deuxiemeEcran": 48.8,
+   "ecrans3a4": 15,
+   "auDela": 13.8
   },
   {
    "modele": "/produit/*",
    "appareil": "ordinateur",
-   "clics": 165,
-   "premierEcran": 52.1,
-   "deuxiemeEcran": 27.3,
-   "ecrans3a4": 17.6,
-   "auDela": 3
+   "clics": 181,
+   "premierEcran": 53,
+   "deuxiemeEcran": 28.2,
+   "ecrans3a4": 16,
+   "auDela": 2.8
   },
   {
    "modele": "/",
@@ -1449,11 +1449,20 @@
   {
    "modele": "/meilleur-moment-pour-acheter/*",
    "appareil": "telephone",
-   "clics": 33,
-   "premierEcran": 24.2,
-   "deuxiemeEcran": 54.5,
-   "ecrans3a4": 9.1,
-   "auDela": 12.1
+   "clics": 35,
+   "premierEcran": 22.9,
+   "deuxiemeEcran": 51.4,
+   "ecrans3a4": 8.6,
+   "auDela": 17.1
+  },
+  {
+   "modele": "/quand-acheter/*",
+   "appareil": "telephone",
+   "clics": 32,
+   "premierEcran": 34.4,
+   "deuxiemeEcran": 3.1,
+   "ecrans3a4": 34.4,
+   "auDela": 28.1
   },
   {
    "modele": "/quand-acheter/*",
@@ -1465,13 +1474,13 @@
    "auDela": 10.3
   },
   {
-   "modele": "/quand-acheter/*",
+   "modele": "autre",
    "appareil": "telephone",
    "clics": 29,
-   "premierEcran": 34.5,
-   "deuxiemeEcran": 3.4,
-   "ecrans3a4": 31,
-   "auDela": 31
+   "premierEcran": 31,
+   "deuxiemeEcran": 37.9,
+   "ecrans3a4": 17.2,
+   "auDela": 13.8
   },
   {
    "modele": "/baisses/",
@@ -1481,15 +1490,6 @@
    "deuxiemeEcran": 19.2,
    "ecrans3a4": 11.5,
    "auDela": 42.3
-  },
-  {
-   "modele": "autre",
-   "appareil": "telephone",
-   "clics": 26,
-   "premierEcran": 34.6,
-   "deuxiemeEcran": 42.3,
-   "ecrans3a4": 7.7,
-   "auDela": 15.4
   },
   {
    "modele": "autre",
@@ -1541,19 +1541,19 @@
   "top": [
    {
     "pays": "BE",
-    "entrees": 197
+    "entrees": 204
    },
    {
     "pays": "FR",
-    "entrees": 154
+    "entrees": 188
    },
    {
     "pays": "US",
-    "entrees": 34
+    "entrees": 35
    },
    {
     "pays": "NL",
-    "entrees": 21
+    "entrees": 23
    },
    {
     "pays": "DZ",
@@ -1572,22 +1572,22 @@
     "entrees": 2
    },
    {
-    "pays": "HR",
+    "pays": "LU",
     "entrees": 2
    },
    {
-    "pays": "CN",
+    "pays": "HR",
     "entrees": 2
    }
   ],
   "entreesBE": {
    "quandacheter.com": {
-    "periode": 162,
-    "jour": 116
+    "periode": 164,
+    "jour": 118
    },
    "wanneerkopen.com": {
-    "periode": 35,
-    "jour": 16
+    "periode": 40,
+    "jour": 21
    }
   }
  },
@@ -1595,14 +1595,14 @@
   {
    "site": "quandacheter.com",
    "source": "directe",
-   "entrees": 451,
-   "engagees": 300
+   "entrees": 479,
+   "engagees": 320
   },
   {
    "site": "wanneerkopen.com",
    "source": "directe",
-   "entrees": 138,
-   "engagees": 102
+   "entrees": 146,
+   "engagees": 108
   }
  ]
 }

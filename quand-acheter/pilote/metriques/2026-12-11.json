@@ -1,41 +1,42 @@
 {
  "jour": "2026-12-11",
- "genere": "2026-12-11T18:52:48.446Z",
+ "genere": "2026-12-12T05:50:37.654Z",
  "visites": {
-  "total": 1297,
-  "belgique": 139,
-  "pagesVues": 1359,
-  "pagesVuesBE": 169,
+  "total": 1653,
+  "belgique": 149,
+  "pagesVues": 1730,
+  "pagesVuesBE": 181,
   "parSite": {
    "quandacheter.com": {
-    "total": 204,
-    "belgique": 120,
-    "pagesVues": 238,
-    "pagesVuesBE": 148
+    "total": 330,
+    "belgique": 125,
+    "pagesVues": 375,
+    "pagesVuesBE": 155
    },
    "wanneerkopen.com": {
-    "total": 52,
-    "belgique": 19,
-    "pagesVues": 54,
-    "pagesVuesBE": 21
+    "total": 66,
+    "belgique": 24,
+    "pagesVues": 68,
+    "pagesVuesBE": 26
    },
    "jecuisinequoi.com": {
-    "total": 1041,
+    "total": 1257,
     "belgique": 0,
-    "pagesVues": 1067,
+    "pagesVues": 1287,
     "pagesVuesBE": 0
    }
   },
   "parPays": {
-   "US": 1078,
-   "BE": 139,
-   "FR": 40,
-   "CN": 28,
-   "NL": 5,
-   "CA": 3,
+   "US": 1370,
+   "BE": 149,
+   "FR": 81,
+   "CN": 30,
+   "NL": 7,
+   "AL": 5,
+   "CA": 4,
+   "LU": 2,
    "GB": 2,
-   "CH": 1,
-   "DZ": 1
+   "IE": 1
   },
   "pagesBE": [
    {
@@ -65,13 +66,13 @@
    },
    {
     "site": "quandacheter.com",
-    "page": "/fr/meilleur-moment-pour-acheter/machines-a-cafe/",
-    "visites": 4
+    "page": "/pilote",
+    "visites": 5
    },
    {
     "site": "quandacheter.com",
-    "page": "/pilote",
-    "visites": 3
+    "page": "/fr/meilleur-moment-pour-acheter/machines-a-cafe/",
+    "visites": 4
    },
    {
     "site": "wanneerkopen.com",
@@ -80,18 +81,28 @@
    },
    {
     "site": "quandacheter.com",
+    "page": "/produit/de-longhi-nespresso-gran-lattissima-en640-w-blanc-924980/",
+    "visites": 2
+   },
+   {
+    "site": "quandacheter.com",
     "page": "/baisses/",
+    "visites": 2
+   },
+   {
+    "site": "wanneerkopen.com",
+    "page": "/wanneer-kopen/kitchenaid-artisan/",
+    "visites": 2
+   },
+   {
+    "site": "wanneerkopen.com",
+    "page": "/product/apple-watch-se-3-40-mm-sterrenlicht-sportband-m-l-969462/",
     "visites": 2
    },
    {
     "site": "quandacheter.com",
     "page": "/meilleur-moment-pour-acheter/consoles/",
     "visites": 2
-   },
-   {
-    "site": "quandacheter.com",
-    "page": "/fr/produit/machine-a-cafe-a-expresso-20-bars-avec-buse-vapeur-ecran-tactile-reservoir-d-eau-es10583desl/",
-    "visites": 1
    },
    {
     "site": "wanneerkopen.com",
@@ -102,26 +113,16 @@
     "site": "wanneerkopen.com",
     "page": "/product/dyson-v12-detect-slim-absolute-934200/",
     "visites": 1
-   },
-   {
-    "site": "wanneerkopen.com",
-    "page": "/product/jbl-tune-beam-2-black-0016479/",
-    "visites": 1
-   },
-   {
-    "site": "quandacheter.com",
-    "page": "/produits/",
-    "visites": 1
    }
   ],
   "sourcesBE": [
    {
     "source": "(direct)",
-    "visites": 125
+    "visites": 134
    },
    {
     "source": "wanneerkopen.com",
-    "visites": 13
+    "visites": 14
    },
    {
     "source": "chatgpt.com",
@@ -133,44 +134,58 @@
    }
   ],
   "appareilsBE": {
-   "desktop": 132,
-   "mobile": 7
+   "desktop": 133,
+   "mobile": 16
   }
  },
  "clics": {
-  "total": 64,
-  "payes": 45,
+  "total": 91,
+  "payes": 67,
   "parMarchand": {
-   "Bol": 24,
-   "Coolblue": 8,
-   "Vanden Borre": 8,
+   "Bol": 41,
+   "Coolblue": 13,
+   "Vanden Borre": 11,
    "Amazon.com.be": 7,
    "Zooplus": 5,
    "Amazon.fr": 4,
    "Cdiscount": 2,
    "DreamLand": 2,
    "MediaMarkt": 2,
-   "Mr Bricolage": 2
+   "Mr Bricolage": 2,
+   "Electro Dépôt": 1,
+   "Joybuy": 1
   },
   "parZone": {
    "autres": 15,
-   "barre": 13,
-   "liste": 36
+   "barre": 21,
+   "liste": 53,
+   "assistant": 1,
+   "quand": 1
   },
   "parSite": {
-   "quandacheter.com": 50,
-   "wanneerkopen.com": 14
+   "quandacheter.com": 72,
+   "wanneerkopen.com": 19
   },
   "pages": [
    {
     "site": "quandacheter.com",
     "page": "/produit/dyson-v16-piston-animal-968612/",
+    "n": 6
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/lego-city-trains-60337-le-train-de-voyageurs-express-5702017162126/",
     "n": 5
    },
    {
     "site": "quandacheter.com",
     "page": "/produit/petlibro-distributeur-automatique-de-nourriture-avec-wifi-plaf103-blanc-984004/",
     "n": 4
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/garmin-forerunner-170-montre-de-course-gps-noir-0753759368296/",
+    "n": 3
    },
    {
     "site": "quandacheter.com",
@@ -185,6 +200,11 @@
    {
     "site": "quandacheter.com",
     "page": "/produit/aoc-agon-ag276qzd2-26-7-qd-oled-qhd-280hz-0-03ms-hdr-400-adaptive-sync-4038986182478/",
+    "n": 2
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/apple-airpods-5-986177/",
     "n": 2
    },
    {
@@ -221,25 +241,10 @@
     "site": "wanneerkopen.com",
     "page": "/product/dji-osmo-action-6-adventure-combo-971932/",
     "n": 2
-   },
-   {
-    "site": "wanneerkopen.com",
-    "page": "/product/samsung-galaxy-tab-a11-plus-128gb-gray-8806097855040/",
-    "n": 2
-   },
-   {
-    "site": "quandacheter.com",
-    "page": "/produit/apple-airpods-5-986177/",
-    "n": 1
-   },
-   {
-    "site": "quandacheter.com",
-    "page": "/produit/apple-iphone-17-pro-max-256-go-orange-968966/",
-    "n": 1
    }
   ],
-  "partPayee": 70.3,
-  "tauxClicBE": 46
+  "partPayee": 73.6,
+  "tauxClicBE": 61.1
  },
  "sections": {
   "tcg": {
@@ -273,6 +278,10 @@
    {
     "id": 8396,
     "nom": "Cofidis BE"
+   },
+   {
+    "id": 8431,
+    "nom": "Mobile Vikings BE"
    },
    {
     "id": 9226,
@@ -362,15 +371,15 @@
  },
  "couverture": {
   "bol": {
-   "fiches": 16198,
+   "fiches": 17017,
    "avecOffrePayante": 0
   },
   "coolblue": {
-   "fiches": 2552,
+   "fiches": 2948,
    "avecOffrePayante": 0
   },
   "costway": {
-   "fiches": 296,
+   "fiches": 297,
    "avecOffrePayante": 0
   },
   "dreamland": {
@@ -378,27 +387,27 @@
    "avecOffrePayante": 1
   },
   "ikea": {
-   "fiches": 1093,
+   "fiches": 540,
    "avecOffrePayante": 0
   },
   "maxizoo": {
-   "fiches": 167,
+   "fiches": 168,
    "avecOffrePayante": 7
   },
   "mrbricolage": {
-   "fiches": 875,
-   "avecOffrePayante": 374
+   "fiches": 1374,
+   "avecOffrePayante": 582
   },
   "vandenborre": {
-   "fiches": 5488,
-   "avecOffrePayante": 3202
+   "fiches": 5596,
+   "avecOffrePayante": 3254
   },
   "zooplus": {
-   "fiches": 1280,
-   "avecOffrePayante": 304
+   "fiches": 1270,
+   "avecOffrePayante": 301
   },
   "zooplusnl": {
-   "fiches": 1111,
+   "fiches": 1077,
    "avecOffrePayante": 0
   }
  },
@@ -406,21 +415,21 @@
  "erreurs": [],
  "versions": {
   "be": {
-   "visites": 1217,
-   "belgique": 94,
-   "france": 40,
+   "visites": 1558,
+   "belgique": 99,
+   "france": 80,
    "paysBas": 0
   },
   "nl": {
-   "visites": 52,
-   "belgique": 19,
+   "visites": 66,
+   "belgique": 24,
    "france": 0,
-   "paysBas": 5
+   "paysBas": 7
   },
   "fr": {
-   "visites": 28,
+   "visites": 29,
    "belgique": 26,
-   "france": 0,
+   "france": 1,
    "paysBas": 0
   }
  },
@@ -429,15 +438,15 @@
    "2026-12-05",
    "2026-12-11"
   ],
-  "total": 5,
+  "total": 8,
   "parStatut": {
-   "Open": 5
+   "Open": 8
   },
-  "dernierImport": "2026-12-11T18:04:00.025Z",
+  "dernierImport": "2026-12-12T05:42:45.726Z",
   "synchro": {
-   "quand": "2026-12-11T18:04:00.025Z",
+   "quand": "2026-12-12T05:42:45.726Z",
    "etat": "ok",
-   "lignes": 5
+   "lignes": 8
   }
  }
 }

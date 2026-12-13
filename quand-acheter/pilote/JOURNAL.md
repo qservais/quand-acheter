@@ -24,6 +24,25 @@ Le bilan du lundi ajoute : les 5 chiffres sur 7 jours comparés à la semaine d'
 
 ---
 
+## 2026-12-13 — rodage
+
+**État** : ✅ tout tourne. #390 a réparé la boucle du relevé : un seul relevé complet ce matin (03:12 → 04:27 UTC), les autres passages s'arrêtent en 20 s, `lastRun` 13/12 03:13. Flux bol et Awin appliqués (06:45). Publication réussie (06:51). Les deux sites en 200. Reste : le second passage (IKEA, Bricolage) n'a pas tourné le 12/12 (`repasse` toujours au 11/12 19:33), car le relevé en boucle occupait la journée ; il devrait repartir aujourd'hui entre 9 h et 19 h.
+**Chiffres d'hier (12/12)** : 87 visites BE dans Web Analytics ; 60 entrées belges selon notre compteur (25 FR, 35 NL) · 79 clics · 68,4 % payés (54 payés : bol 28, DreamLand 12, Coolblue 8, Amazon BE 4 ; Vanden Borre 16 non payés) · relevé ok · publication ok. Awin : 5 ventes en attente sur 7 jours (Coolblue 4, DreamLand 1). bol : 9 ventes ouvertes sur 7 jours, rapport importé cette nuit. Daisycon : Lotana accepté, 10 en attente. Objectif ×3 : 54 clics payés/jour (base 56, cible 170) ; ventes 14/sem. (base 8, cible 24) : environ ×1,75 sur les ventes, ×1 sur les clics.
+**Contrôle des actions passées** :
+- #390 date du relevé — attendu : une seule exécution longue par jour, `lastRun` du jour, flux appliqués — constaté : oui sur les trois points (tenu).
+- #353 second passage — attendu : `repasse` du jour — constaté : pas de second passage le 12/12, à cause de la panne #390 (pas encore, revoir le 14/12).
+- #185 pages soldes — contrôle le 14/12 (pas encore).
+- #184 Mr Bricolage — contrôle le 15/12 (pas encore).
+- #283 Lettre du jeudi — contrôle le 17/12 (pas encore).
+- #375 / #378 premier écran « Quand acheter » — contrôle le 18/12 (pas encore).
+**Fait aujourd'hui** :
+- #395 (proposition) — les mois favorables de la frise des pages « Quand acheter » deviennent des liens vers « Les moins chers en stock » de la même page (sinon vers « Prix par modèle »), en FR et en NL. Pourquoi : `li.best` est l'élément le plus cliqué sans effet de ces pages (10 clics morts, 1 rageur, 74 vues en 7 jours). Construction complète réussie (71 153 pages). Effet attendu : clics morts sur `li.best` proches de 0 et clics de zone `quand` en hausse (6 le 12/12). Contrôle : 7 jours après la fusion.
+**En attente du propriétaire** : « ok #395 ». Supprimer les branches déjà fusionnées `pilote/lettre-liste-vide` et `pilote/lastrun-sans-marchand`.
+**Réponses au propriétaire** : rien (aucun nouveau commentaire, aucune décision, aucune demande).
+**Usage** : sur téléphone, 24,9 % des clics des fiches produit dans le premier écran (22,5 % hier, 10 % le 10/12). Sur les fiches, 13 clics morts sur le verdict (`div.pp-call`) pour 958 vues.
+**Recherche** : nouvelle requête « ikea belgique » (104 affichages, position 7,7, page `/marque/ikea/`, 0 clic) ; `/soldes/` stable en position 9,3 sur « soldes hiver 2027 belgique ».
+**Prochaine idée** : rendre le verdict des fiches (`div.pp-call`) utile au clic, par exemple vers l'historique des prix (à mesurer d'abord sur une semaine).
+
 ## 2026-12-12 — rodage
 
 **État** : ⚠️ une panne trouvée, le site tourne. Les deux sites répondent 200. Publication réussie (06:50 UTC). Flux bol du jour (07:50). Second passage revenu (`repasse` 11/12 19:33). **Panne** : `lastRun` est bloqué au 11/12 06:07. Depuis que Coolblue passe par son flux Awin (11/12), le script de relevé n'a plus aucune fiche à lire lui-même, donc il ne date plus le relevé. Les horaires croient qu'il n'a pas eu lieu et le relevé complet (37 min, 160 pages bol, 480 pages Vanden Borre) repart chaque heure : 4 fois ce matin, chaque fois « 0 prix relevés ». En plus, `flux-journee` n'applique plus les flux. Alerte #391.

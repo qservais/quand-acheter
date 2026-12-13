@@ -4,7 +4,7 @@ import { rayons } from "@/components/Menu";
 import { tranches } from "@/lib/tranches";
 import { pasChers } from "@/lib/pas-cher";
 import { price, type Item } from "@/lib/collections";
-import { navCategories, rond } from "@/lib/data";
+import { navCategories, partenaire, rond } from "@/lib/data";
 import { crumbs, ldJson, set } from "@/lib/market";
 import { page as share } from "@/lib/share";
 export const metadata = share({ title: "Quel modèle choisir pour votre budget ? Sélections par fourchette de prix", description: "Machine à café entre 100 et 300 €, téléviseur entre 500 et 800 €, smartphone entre 200 et 400 €… Pour chaque budget, les modèles en stock en Belgique et notre choix du jour, d’après les prix relevés.", path: "/meilleur/", img: "meilleurs" });
@@ -17,7 +17,7 @@ export default function Page() {
   const carte = (slug: string) => {
     const l = du(slug); if (!l.length) return null;
     const c = navCategories.find((x) => x.slug === slug); if (!c) return null;
-    const tous = l.flatMap((t) => t.items), im = tous.find((p) => p.image)?.image, dès = Math.min(...tous.map(price));
+    const tous = l.flatMap((t) => t.items), im = (tous.find((p) => p.image && partenaire(p.merchant)) ?? tous.find((p) => p.image))?.image, dès = Math.min(...tous.map(price));
     return <li key={slug} className="bd"><a className="bd-t" href={`/meilleur-moment-pour-acheter/${slug}/`}>{im ? <img src={im} srcSet={set(im)} sizes="96px" alt="" width={96} height={96} loading="lazy" /> : <Icon id={slug} className="ic-xl" />}<span><b>{c.name}</b>{Number.isFinite(dès) && <small>Dès {rond(dès)}</small>}</span></a>
       <div className="chips">{l.map((t) => <a key={t.slug} href={t.path}>{t.short}</a>)}</div></li>;
   };

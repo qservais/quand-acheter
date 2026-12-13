@@ -9,7 +9,7 @@ const FIRST: Guide[] = [
     sections: [
       { h: "Regardez le prix des 30 derniers jours", p: ["La directive européenne dite Omnibus oblige le vendeur qui annonce une réduction à indiquer le prix antérieur le plus bas pratiqué pendant au moins 30 jours."] },
       { h: "Comparez le modèle exact", p: ["Deux références presque identiques peuvent différer par la mémoire, la taille ou l’année. Vérifiez le code du produit avant de comparer deux prix."] },
-      { h: "Exemple : une machine à café ou un petit appareil", p: ["Une machine affichée à 299 € au lieu de 449 € semble une affaire. Si elle se vendait 309 € le mois dernier, la vraie baisse est de 10 €, pas de 150 €.", "Une promotion dure quelques jours ; un bon prix se juge sur plusieurs mois. Retirez aussi la valeur des cadeaux, comme du café ou des accessoires, si vous ne les auriez pas achetés."] },
+      { h: "Exemple : une machine à café ou un petit appareil", p: ["Une machine affichée à 299 € au lieu de 449 € semble une affaire. Si elle se vendait 309 € le mois dernier, la vraie baisse est de 10 €, pas de 150 €.", "Comparez le prix à ceux des derniers mois. Ne comptez pas la valeur des cadeaux, comme du café ou des accessoires, si vous ne les auriez pas achetés."] },
       { h: "Ajoutez la livraison et le retour", p: ["Le prix à comparer est celui du panier. Un achat en ligne dans l’Union européenne donne en principe 14 jours pour se rétracter, et un produit neuf bénéficie d’au moins deux ans de garantie légale."] }],
     sources: [{ name: "Directive (UE) 2019/2161", url: "https://eur-lex.europa.eu/eli/dir/2019/2161/oj" }] },
   { slug: "eviter-faux-sites", topic: "Sécurité", short: "Éviter les faux sites", title: "Comment repérer une fausse boutique en ligne ?", updated: "2026-11-29",

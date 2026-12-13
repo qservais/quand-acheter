@@ -1,0 +1,104 @@
+{
+ "blenders": [
+  {
+   "titre": "Lassi à la mangue",
+   "url": "https://jecuisinequoi.com/recette/lassi-mangue/",
+   "temps": 5
+  },
+  {
+   "titre": "Smoothie banane, dattes et avoine",
+   "url": "https://jecuisinequoi.com/recette/smoothie-banane-dattes-avoine/",
+   "temps": 5
+  },
+  {
+   "titre": "Smoothie fruits rouges et yaourt",
+   "url": "https://jecuisinequoi.com/recette/smoothie-fruits-rouges-yaourt/",
+   "temps": 5
+  }
+ ],
+ "mixeurs": [
+  {
+   "titre": "Houmous maison et bâtonnets de crudités",
+   "url": "https://jecuisinequoi.com/recette/houmous-crudites/",
+   "temps": 12
+  },
+  {
+   "titre": "Tapenade d'olives noires sur toasts",
+   "url": "https://jecuisinequoi.com/recette/tapenade-olives-noires-toasts/",
+   "temps": 15
+  },
+  {
+   "titre": "Velouté minute petits pois-menthe",
+   "url": "https://jecuisinequoi.com/recette/veloute-petits-pois-menthe/",
+   "temps": 15
+  }
+ ],
+ "crepieres-gaufriers": [
+  {
+   "titre": "Gaufres de Bruxelles",
+   "url": "https://jecuisinequoi.com/recette/gaufres-bruxelles/",
+   "temps": 35
+  },
+  {
+   "titre": "Crêpes au sucre et au citron",
+   "url": "https://jecuisinequoi.com/recette/crepes-sucre-citron/",
+   "temps": 45
+  },
+  {
+   "titre": "Gaufres de Liège",
+   "url": "https://jecuisinequoi.com/recette/gaufres-liege/",
+   "temps": 130
+  }
+ ],
+ "micro-ondes": [
+  {
+   "titre": "Haricots à la tomate sur pain grillé",
+   "url": "https://jecuisinequoi.com/recette/haricots-tomate-pain-grille/",
+   "temps": 4
+  },
+  {
+   "titre": "Hot-dog au micro-ondes",
+   "url": "https://jecuisinequoi.com/recette/hot-dog-micro-ondes/",
+   "temps": 4
+  },
+  {
+   "titre": "Quesadilla au micro-ondes, jambon et fromage",
+   "url": "https://jecuisinequoi.com/recette/quesadilla-micro-ondes-jambon-fromage/",
+   "temps": 5
+  }
+ ],
+ "grille-pain": [
+  {
+   "titre": "Tartine au fromage frais et à la tomate",
+   "url": "https://jecuisinequoi.com/recette/tartine-fromage-frais-tomate/",
+   "temps": 3
+  },
+  {
+   "titre": "Haricots à la tomate sur pain grillé",
+   "url": "https://jecuisinequoi.com/recette/haricots-tomate-pain-grille/",
+   "temps": 4
+  },
+  {
+   "titre": "Croque-monsieur sans poêle, au grille-pain",
+   "url": "https://jecuisinequoi.com/recette/croque-monsieur-sans-poele/",
+   "temps": 6
+  }
+ ],
+ "fours": [
+  {
+   "titre": "Tapenade d'olives noires sur toasts",
+   "url": "https://jecuisinequoi.com/recette/tapenade-olives-noires-toasts/",
+   "temps": 15
+  },
+  {
+   "titre": "Tartines chaudes chèvre, miel et noix",
+   "url": "https://jecuisinequoi.com/recette/tartines-chevre-miel-noix/",
+   "temps": 18
+  },
+  {
+   "titre": "Asperges vertes rôties au parmesan et noisettes",
+   "url": "https://jecuisinequoi.com/recette/asperges-vertes-roties-parmesan-noisettes/",
+   "temps": 20
+  }
+ ]
+}

@@ -4,6 +4,7 @@
 // Pas de redirection : la page belge reste lisible, et les robots (qui ne visitent pas depuis la France) voient la même page.
 (function () {
   var d = document, TAG = "quandachete0c-21", FR = /^(FR|MC|RE|GP|MQ|GF|YT)$/;
+  var LIVRE = /^(Gomibo|Lotana|Steam|Costway|Amazon\.fr)$/; // magasins suivis qui livrent la France (config/merchants.mjs, livre)
   if (d.documentElement.lang !== "fr-BE" || location.pathname.indexOf("/fr/") === 0) return;
   function appliquer(p) {
     if (!FR.test(p)) return;
@@ -26,8 +27,39 @@
     });
     d.querySelectorAll('.pp-else a[data-m="MediaMarkt"], .pp-else a[data-m="Alternate"], .pp-else a[data-m="Bol"]').forEach(function (a) { a.parentNode.hidden = true; });
     d.documentElement.dataset.pays = "fr";
+    // Pages « Quand acheter » : un bouton vers un magasin qui ne livre pas la France devient une recherche du modèle sur Amazon.fr ; le prix affiché reste belge, on le dit.
+    d.querySelectorAll(".qa-3 a.qa-go").forEach(function (a) {
+      var nom = a.parentNode.querySelector("b"), prix = a.parentNode.querySelector("small");
+      if (!nom || LIVRE.test(a.dataset.m)) return;
+      a.href = "https://www.amazon.fr/s?k=" + encodeURIComponent(nom.textContent) + "&tag=" + TAG;
+      a.rel = "sponsored nofollow noopener"; a.dataset.m = "Amazon.fr"; a.textContent = "Amazon.fr ↗"; a.setAttribute("aria-label", "Chercher " + nom.textContent + " chez Amazon.fr");
+      if (prix) prix.append(" en Belgique");
+    });
+    // Fiches : Amazon.fr juste avant la liste des magasins belges, et dans la barre d'achat. Éléments ajoutés à côté de ceux de React, jamais modifiés dedans.
+    var liste = d.querySelector("ul.po"), barre = d.querySelector(".buybar"), achat = barre && barre.querySelector("a.pp-buy");
+    if (!dejaFr) return;
+    function lien(zone, classe) { var a = d.createElement("a"); a.href = dejaFr.href; a.rel = dejaFr.rel; a.target = "_blank"; a.className = classe; a.dataset.m = "Amazon.fr"; a.dataset.z = zone; a.textContent = "Chercher chez Amazon.fr ↗"; return a; }
+    if (liste) {
+      var note = d.createElement("p"); note.className = "po-best"; note.textContent = "Vous êtes en France ? Les prix ci-dessous sont belges.";
+      var haut = lien("liste", "pp-buy"); haut.style.marginBottom = "8px";
+      liste.before(note, haut);
+    }
+    if (achat && !LIVRE.test(achat.dataset.m)) {
+      var texte = d.createElement("div"), b = d.createElement("b"), s2 = d.createElement("small");
+      b.textContent = "En France"; s2.textContent = "Prix à vérifier"; texte.append(b, s2);
+      barre.firstElementChild.style.display = achat.style.display = "none";
+      barre.prepend(texte, lien("barre", "pp-buy"));
+    }
   }
-  function pret(f) { if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", f); else f(); }
+  // Après React seulement : une page modifiée avant son hydratation est refaite par React (erreur 418) et l'adaptation disparaît.
+  // Le pied de page est hydraté en dernier ; sans React au bout de 10 s, on applique quand même.
+  function pret(f) {
+    var fin = Date.now() + 10000;
+    (function voir() {
+      var e = d.querySelector(".site-foot");
+      if (Date.now() > fin || (e && Object.keys(e).some(function (k) { return k.indexOf("__reactFiber") === 0; }))) setTimeout(f, 50); else setTimeout(voir, 100);
+    })();
+  }
   var p = null;
   try { p = sessionStorage.getItem("pays"); } catch (e) {}
   if (p) return pret(function () { appliquer(p); });

@@ -58,7 +58,7 @@ export default function EncartForm({ rayons, annoncer }: { rayons: string[]; ann
     {plie && !ok && <button type="button" className="enc-o" aria-expanded="false" aria-controls="enc-c" onClick={ouvrir}>S’inscrire</button>}
     <button type="button" className="enc-x" aria-label="Fermer" onClick={fermerIci}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
     {ok ? <p className="enc-ok" role="status"><b>Vérifiez votre boîte : un clic pour confirmer.</b></p> : <div id="enc-c" className="enc-c" hidden={plie}>
-      <p className="enc-p">Un e-mail le jeudi avec les vraies promos de la semaine. Pas de spam, désinscription en un clic.</p>
+      <p className="enc-p">Un e-mail le jeudi avec les plus fortes baisses de la semaine. Pas de spam, désinscription en un clic.</p>
       <form className="enc-f" onSubmit={go} noValidate>
         <label htmlFor="enc-e" className="sr">Adresse e-mail</label>
         <input ref={champ} id="enc-e" type="email" inputMode="email" autoComplete="email" maxLength={254} placeholder="Votre adresse e-mail" value={email} onChange={(e) => { setEmail(e.target.value); if (err) setErr(null); }} aria-invalid={err ? true : undefined} aria-describedby={err ? "enc-m" : undefined} />

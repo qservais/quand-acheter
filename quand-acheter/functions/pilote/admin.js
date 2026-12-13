@@ -8,30 +8,30 @@ const page = (nonce) => `<!DOCTYPE html><html lang="fr"><head><meta charset="utf
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
 <title>Admin · QuandAcheter</title>
 <style nonce="${nonce}">
-:root{--fond:#f6f5f2;--carte:#fff;--texte:#1b1a17;--doux:#6b675f;--ligne:#e7e3db;--rouge:#e8190c;--vert:#1f8a4c;--bleu:#2f5bd3;--jaune:#b7791f;--r:14px}
+:root{--fond:#fff;--carte:#fff;--texte:#1b1a17;--doux:#6b675f;--ligne:#e7e3db;--rouge:#e8190c;--vert:#1f8a4c;--bleu:#2f5bd3;--jaune:#b7791f;--r:14px}
 *{box-sizing:border-box}body{margin:0;background:var(--fond);color:var(--texte);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
 header{display:flex;align-items:center;gap:12px;padding:16px 20px;max-width:1180px;margin:auto}
 header h1{font-size:18px;margin:0;display:flex;align-items:center;gap:8px}header h1 i{width:22px;height:22px;border-radius:6px;background:var(--rouge);display:inline-block}
 header .maj{color:var(--doux);font-size:13px;margin-left:auto}
 button,.btn{font:inherit;font-size:14px;border:1px solid var(--ligne);background:var(--carte);color:var(--texte);border-radius:10px;padding:8px 12px;cursor:pointer;text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
 button:hover,.btn:hover{border-color:#cfc9bd}button.plein{background:var(--texte);color:#fff;border-color:var(--texte)}
-main{max-width:1180px;margin:auto;padding:0 20px 48px;display:grid;gap:16px}
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.carte{background:var(--carte);border:1px solid var(--ligne);border-radius:var(--r);padding:16px 18px}
+main{max-width:1180px;margin:auto;padding:0 20px 48px;display:grid;gap:40px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.carte{padding:18px 0 0;border-top:1px solid var(--texte)}
 .kpi small{color:var(--doux);font-size:13px;display:block}.kpi b{font-size:30px;font-weight:650;letter-spacing:-.02em;display:block;margin:4px 0 2px;font-variant-numeric:tabular-nums}
 .kpi span{font-size:13px;color:var(--doux)}.kpi.argent b{color:var(--vert)}
 h2{font-size:15px;margin:0 0 12px;display:flex;align-items:baseline;gap:8px}h2 span{color:var(--doux);font-weight:400;font-size:13px}
-.deux{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}.deux.egal{grid-template-columns:1fr 1fr}
+.deux{display:grid;grid-template-columns:1.4fr 1fr;gap:40px}.deux.egal{grid-template-columns:1fr 1fr}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{padding:8px 4px;border-bottom:1px solid var(--ligne);text-align:right;font-size:14px}
 th{color:var(--doux);font-weight:500;font-size:12px}td:first-child,th:first-child{text-align:left}tr:last-child td{border-bottom:0}
-.pastille{display:inline-block;font-size:11px;padding:2px 7px;border-radius:99px;background:#eef3ec;color:var(--vert);margin-left:6px;vertical-align:1px}
-.pastille.non{background:#f3efe6;color:var(--doux)}.pastille.att{background:#fbf3e3;color:var(--jaune)}
+.pastille{font-size:12px;color:var(--vert);margin-left:6px}
+.pastille.non{color:var(--doux)}.pastille.att{color:var(--jaune)}
 .legende{display:flex;gap:14px;font-size:12px;color:var(--doux);margin-top:6px}.legende i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 svg{display:block;width:100%;height:auto}svg text{font:11px system-ui,sans-serif;fill:var(--doux)}
 .l-v{background:#d9d4c8}.l-c{background:var(--bleu)}.l-p{background:var(--vert)}.spark{width:120px}td:has(>.barre){width:40%}
 .barre{min-width:4px;height:8px;border-radius:4px;background:var(--bleu);opacity:.85}
 .mini{color:var(--doux);font-size:13px}.erreur{color:var(--rouge);font-size:13px}
-.sq{background:linear-gradient(90deg,#eee9df,#f6f3ec,#eee9df);background-size:200% 100%;animation:sq 1.2s infinite;border-radius:8px;height:18px;margin:6px 0}
+.sq{background:linear-gradient(90deg,#eee,#f6f6f6,#eee);background-size:200% 100%;animation:sq 1.2s infinite;border-radius:8px;height:18px;margin:6px 0}
 @keyframes sq{to{background-position:-200% 0}}@media (prefers-reduced-motion:reduce){.sq{animation:none}}
 form.amz{display:grid;grid-template-columns:repeat(6,1fr) auto;gap:8px;align-items:end;margin-top:12px}
 form.amz label{font-size:12px;color:var(--doux);display:grid;gap:3px}form.amz input,form.amz select{font:inherit;font-size:14px;padding:7px 8px;border:1px solid var(--ligne);border-radius:8px;min-height:40px;width:100%}
@@ -136,9 +136,9 @@ async function tout() {
     const v7 = avant.reduce((t, x) => t + (x.belgique ?? 0), 0);
     $("#kpis").replaceChildren(
       kpi("Revenus 30 jours", eur(total), nb(ventes) + " ventes, tous réseaux", "argent"),
-      kpi("Clics payés aujourd'hui", nb(s.clics.auj.payes), "sur " + nb(s.clics.auj.total) + " clics · hier " + nb(hier.payes)),
+      kpi("Clics payés aujourd'hui", nb(s.clics.auj.payes), "sur " + nb(s.clics.auj.total) + " clics, hier " + nb(hier.payes)),
       kpi("Clics payés 7 jours", nb(s.clics.j7.payes), pct(s.clics.j7.payes, s.clics.j7.total) + " des " + nb(s.clics.j7.total) + " clics"),
-      kpi("Visites hier (Belgique)", nb(hier.belgique), "7 jours : " + nb(v7) + (prec.length ? " · " + evol(v7, prec.reduce((t, x) => t + (x.belgique ?? 0), 0) * 7 / prec.length) : "")));
+      kpi("Visites hier (Belgique)", nb(hier.belgique), "7 jours : " + nb(v7) + (prec.length ? ", " + evol(v7, prec.reduce((t, x) => t + (x.belgique ?? 0), 0) * 7 / prec.length) : "")));
     $("#courbe").replaceChildren(courbe(s.jours));
     const max = Math.max(1, ...s.clics.marchands.map((x) => x.j7));
     $("#marchands").replaceChildren(tableau(["Magasin", "", "Auj.", "7 j"], s.clics.marchands.filter((x) => x.j7).slice(0, 10).map((x) => {

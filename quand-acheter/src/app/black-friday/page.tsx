@@ -40,4 +40,4 @@ export default function Page() { const run = meta().lastRun?.slice(0, 10) ?? "",
       <div className="chips"><a href={guide("preparer-black-friday")}>Préparer le Black Friday</a><a href={guide("prix-conseille-barre")}>Prix conseillé et prix barré</a></div></section>
     <section><h2>Black Friday par magasin</h2><div className="chips">{liste.map((x) => <a key={x.m.slug} href={x.path}>{x.m.name}</a>)}</div></section>
     <section className="pp-faq qa-faq"><h2>Questions fréquentes</h2>{faq.map((x, i) => <details key={x.q} className="acc" open={i === 0}><summary>{fine(x.q)}</summary><p>{fine(x.a)}</p></details>)}</section>
-    <h2>À voir aussi</h2><div className="chips"><a href="/cyber-monday/">Cyber Monday</a><a href="/baisses/">Les vraies promos du jour</a><a href="/calendrier/">Calendrier des achats</a><a href="/soldes/">Soldes</a></div></>); }
+    <h2>À voir aussi</h2><div className="chips"><a href="/cyber-monday/">Cyber Monday</a><a href="/baisses/">Les baisses du jour</a><a href="/calendrier/">Calendrier des achats</a><a href="/soldes/">Soldes</a></div></>); }

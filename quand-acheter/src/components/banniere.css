@@ -3,7 +3,7 @@
 .bn{position:relative;height:200px;margin:56px 0;border-radius:var(--r);overflow:hidden;background:#0d0d0d;color:#fff;isolation:isolate}
 .bn-promo{background:var(--soft)}.bn-promo a,.bn-promo img{display:block;width:100%;height:100%;object-fit:cover}
 .bn-fond{position:absolute;inset:0;z-index:var(--z-fond)}
-.bn-fond i{position:absolute;border-radius:50%;filter:blur(40px);opacity:.55;animation:bn-flotte 14s ease-in-out infinite alternate}
+.bn-fond i{display:none}
 .bn-fond i:nth-child(1){width:340px;height:340px;left:-80px;top:-120px;background:#e8190c}
 .bn-fond i:nth-child(2){width:280px;height:280px;right:18%;bottom:-170px;background:#b3140a;animation-duration:18s}
 .bn-fond i:nth-child(3){width:220px;height:220px;right:-60px;top:-90px;background:#3a3a40;animation-duration:11s}

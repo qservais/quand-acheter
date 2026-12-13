@@ -63,4 +63,4 @@ export default function Page() { const run = meta().lastRun?.slice(0, 10) ?? "";
     <section className="pp-faq qa-faq"><h2>Questions fréquentes</h2>{faq.map((x, i) => <details key={x.q} className="acc" open={i === 0}><summary>{x.q.replace(/ \?/g, " ?")}</summary><p>{x.a}</p></details>)}</section>
     <h2>Les prochaines dates</h2><ul className="dates">{[...sales(Number(year)), ...sales(Number(year) + 1)].filter((x) => x.from >= s.from).slice(0, 4).map((x) => <li key={x.from}><b>{x.name}</b><span>du {date(x.from)} au {date(x.to)}</span></li>)}</ul>
     <section className="sources"><h2>Source</h2><ul role="list"><li><a href="https://economie.fgov.be/fr/themes/ventes/formes-de-vente/ventes-en-soldes" rel="noopener">SPF Économie : ventes en soldes</a></li></ul></section>
-    <div className="chips"><a href="/baisses/">Les vraies promos du jour</a><a href="/cyber-monday/">Cyber Monday</a><a href="/calendrier/">Calendrier des achats</a></div></>); }
+    <div className="chips"><a href="/baisses/">Les baisses du jour</a><a href="/cyber-monday/">Cyber Monday</a><a href="/calendrier/">Calendrier des achats</a></div></>); }

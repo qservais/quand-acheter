@@ -48,10 +48,10 @@ export default function Mine() {
     <ul className="mine" role="list">{liste.map((x) => { const i = db.get(x.s); if (!i) return <li key={x.s}><span className="mi-n"><b>Ce produit n’est plus suivi</b></span><button type="button" className="mi-x" onClick={() => retirer(x, liste)} aria-label="Retirer ce produit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button></li>;
       const s = split(i.name), g = Math.round((i.p - x.p) * 100) / 100, d = new Date(x.d).toLocaleDateString("fr-BE", { day: "numeric", month: "long", timeZone: "UTC" }), e = px.get(x.s), n = nv.has(x.s);
       return <li key={x.s} className={n ? "nv" : undefined}><a href={`/produit/${x.s}/`}><span className="mi-i">{i.img && <img src={i.img} alt="" width={96} height={96} loading="lazy" />}</span><span className="mi-n"><b>{s.base}</b>{s.specs.length > 0 && <small>{s.specs.join(", ")}</small>}
-        {vraie(e) && <span className="mi-vb">{n && <i>Nouveau</i>}<b>Vraie promo</b><span>Prix le plus bas relevé, −{e[2]} % sous son prix habituel</span></span>}</span>
+        {vraie(e) && <span className="mi-vb">{n && <i>Nouveau</i>}<b>Au plus bas</b><span>Prix le plus bas relevé, −{e[2]} % sous son prix habituel</span></span>}</span>
         <span className="mi-p"><strong>{i.stock ? i.price : "Indisponible"}</strong>{i.stock && <em className={g < 0 ? "down" : g > 0 ? "up" : ""}>{g < 0 ? `▼ ${eur(-g)}` : g > 0 ? `▲ ${eur(g)}` : "Même prix"} depuis le {d}</em>}</span></a>
         <button type="button" className="mi-x" onClick={() => retirer(x, liste)} aria-label={`Ne plus suivre ${i.name}`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button></li>; })}</ul>
-    {ALERTES && <section className="mi-al" aria-labelledby="mi-al-t"><h2 id="mi-al-t">Être prévenu des vraies promos</h2>
+    {ALERTES && <section className="mi-al" aria-labelledby="mi-al-t"><h2 id="mi-al-t">Être prévenu quand le prix baisse</h2>
       <p className="muted">{l.length > 20 ? "Une seule inscription pour vos 20 derniers produits suivis." : l.length > 1 ? `Une seule inscription pour vos ${l.length} produits suivis.` : "Une inscription pour le produit que vous suivez."} Si vous suivez d’autres produits plus tard, revenez ici pour les ajouter.</p>
       <Alerte id="alerte-tous" produits={alerte} titre="Recevoir un e-mail quand un de mes produits baisse vraiment" depart={ok ? MSG_CONFIRME : null} />
       <Appareil /></section>}

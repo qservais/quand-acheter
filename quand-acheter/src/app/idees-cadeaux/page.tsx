@@ -36,7 +36,7 @@ export default function Page() {
   return (<><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson([crumbs(["Idées cadeaux"]), itemList("Idées cadeaux", l.map((c) => [c.h1, c.path]))]) }} />
     <header className="gc-tete">
       <div><Ariane l={[]} /><h1 className="h-ic"><Icon id="cadeaux" className="ic-xl" /><span>{noel ? "Idées cadeaux de Noël par budget" : "Idées cadeaux par budget"}</span></h1>
-        <p className="gc-lead">Des cadeaux en stock chez les marchands belges, rangés par budget et par envie. Les vraies promos passent d’abord : un prix moins cher que d’habitude, pas une fausse promo.</p>
+        <p className="gc-lead">Des cadeaux en stock chez les marchands belges, rangés par budget et par envie. Les produits moins chers que d’habitude passent d’abord.</p>
         <nav className="gc-chips" aria-label="Budgets">{l.map((c) => <a key={c.slug} href={c.path}>{c.short}</a>)}<a href="#envies">Par envie</a>{coffrets().ok && <a href={coffrets().path}>Coffrets cadeaux</a>}</nav></div>
       {deco.length === 3 && <div className="gc-deco" aria-hidden="true">{deco.map((p) => <span key={p.id}><img src={p.image!} srcSet={set(p.image!)} sizes="(max-width:760px) 30vw, 14vw" alt="" width={500} height={500} fetchPriority="high" /></span>)}</div>}
     </header>
@@ -48,7 +48,7 @@ export default function Page() {
       <ul className="gc-row">{baisses.map((p) => <li key={p.id}><a href={`/produit/${p.slug}/`}>
         <span className="gc-shot"><img src={p.image!} srcSet={set(p.image!)} sizes="(max-width:760px) 60vw, 18vw" alt={p.name} width={500} height={500} loading="lazy" decoding="async" /><span className="gt-o">−{Math.round(off(p) * 100)} %</span></span>
         <span className="gc-nm">{p.name}</span><b>{eur(price(p))}</b></a></li>)}</ul>
-      <p className="gc-all"><a className="btn" href="/baisses/">Les vraies promos du jour</a></p></section>}
+      <p className="gc-all"><a className="btn" href="/baisses/">Les baisses du jour</a></p></section>}
     <section aria-labelledby="envies"><h2 id="envies">Par envie</h2>
       <div className="gt-grid">{envies.map(({ c, min, l: x }, i) => <article key={c.slug} className={tuile(c.ton ?? i % 8, i < we)}>
         <h3><a href={c.path}>{c.short}</a></h3><p className="gt-s">{c.items.length} idées · dès {eur(min)}</p>

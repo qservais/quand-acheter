@@ -2110,7 +2110,7 @@
 "Quelle est la meilleure": "Wat is de beste",
 "Quels sont les meilleurs": "Wat zijn de beste",
 "Quel est le meilleur": "Wat is de beste",
-"{0} {1} entre {2} et {3} € : sélection et prix du jour en Belgique": "{0} {1} tussen {2} en {3} €: selectie en prijzen van vandaag in België",
+"{0} {1} entre {2} et {3} € (Belgique) : prix du jour": "{0} {1} tussen {2} en {3} €: selectie en prijzen van vandaag in België",
 "{0} {1} entre {2} et {3} €": "{0} {1} tussen {2} en {3} €",
 "{0} {1} entre {2} et {3} € ?": "{0} {1} tussen {2} en {3} €?",
 "/meilleur/{0}-entre-{1}-et-{2}-euros/": "/beste/{0}-tussen-{1}-en-{2}-euro/",

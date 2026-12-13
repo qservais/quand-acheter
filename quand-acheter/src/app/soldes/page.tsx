@@ -18,7 +18,7 @@ const jour = (d: string) => new Date(d).toLocaleDateString("fr-BE", { weekday: "
 const s = nextSales(), open = new Date().toISOString().slice(0, 10) >= s.from, year = s.from.slice(0, 4);
 // « 2-31 janvier » : la forme courte pour le titre, qui doit tenir dans les 60 signes environ affichés par Google.
 const plage = (a: string, b: string) => { const m = (d: string) => new Date(d).toLocaleDateString("fr-BE", { month: "long", timeZone: "UTC" }), j = (d: string) => String(Number(d.slice(8, 10))); return m(a) === m(b) ? `${j(a)}-${j(b)} ${m(b)}` : `${j(a)} ${m(a)}-${j(b)} ${m(b)}`; };
-const titre = `${s.name} ${year} Belgique : dates (${plage(s.from, s.to)}) et baisses du jour`;
+const titre = `Soldes Belgique ${year} : dates (${plage(s.from, s.to)}) et baisses du jour`;
 // Description courte (moins de 155 signes) : les dates d'abord, puis ce que la page montre en plus.
 export const metadata = share({ title: titre, absolute: sansMarque(titre, SITE_NAME), description: `${s.name} ${year} en Belgique ${court(s.from, s.to)} : dates légales, règles, et prix relevés chaque jour pour voir quelles baisses sont réelles.`, path: "/soldes/", img: "soldes" });
 export default function Page() { const run = meta().lastRun?.slice(0, 10) ?? "";
@@ -42,7 +42,7 @@ export default function Page() { const run = meta().lastRun?.slice(0, 10) ?? "";
     ["High-tech et électroménager", "peu de vraies soldes : comparez avec le plus bas prix connu, ci-dessous, relevé chaque jour."],
     [`${autre.name} ${autreAn}`, `du ${long(autre.from)} au ${long(autre.to)}.`]];
   const faq = [{ q: `Quand commencent les ${s.name.toLowerCase()} ${year} en Belgique ?`, a: `Le ${long(s.from)}. Ils durent jusqu’au ${long(s.to)} inclus.` },
-    { q: "Quelles sont les dates des soldes en Belgique ?", a: "La loi les fixe : du 3 au 31 janvier et du 1er au 31 juillet. Si le premier jour tombe un dimanche, les soldes commencent la veille." },
+    { q: "Quand commencent les soldes en Belgique ?", a: "La loi fixe leurs dates : du 3 au 31 janvier et du 1er au 31 juillet. Si le premier jour tombe un dimanche, les soldes commencent la veille." },
     { q: `Quand commencent et se terminent les ${autre.name.toLowerCase()} ${autreAn} ?`, a: `Du ${long(autre.from)} au ${long(autre.to)} inclus.` },
     { q: "Qu’est-ce que la période d’attente avant les soldes ?", a: `C’est le mois qui précède les soldes, cette fois du ${date(at.from)} au ${date(at.to)}. Les magasins de vêtements, de chaussures et de maroquinerie ne peuvent alors ni annoncer de réductions ni distribuer de bons de réduction, sauf pendant une braderie locale de quatre jours au plus.` },
     { q: "Un magasin peut-il solder n’importe quel produit ?", a: "Non. Le produit doit avoir été proposé à la vente pendant au moins 30 jours avant les soldes et être encore en stock à leur début." },

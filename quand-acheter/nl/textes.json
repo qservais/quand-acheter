@@ -3600,5 +3600,8 @@
 "Les remises relevées, rayon par rayon.": "De gemeten kortingen, per categorie.",
 "Être prévenu quand le prix baisse": "Verwittigd worden als de prijs daalt",
 "Des cadeaux en stock chez les marchands belges, rangés par budget et par envie. Les produits moins chers que d’habitude passent d’abord.": "Cadeaus die op voorraad zijn bij Belgische winkels, gerangschikt per budget en per wens. Producten die goedkoper zijn dan gewoonlijk staan eerst.",
-"Vraie promo": "Echte prijsdaling"
+"Vraie promo": "Echte prijsdaling",
+"{0} rayons, {1} budgets. Pour chacun, les modèles en stock aujourd’hui en Belgique et notre choix du jour, d’après les prix relevés chez les marchands.": "{0} afdelingen, {1} budgetten. Voor elk: de modellen die vandaag in België op voorraad zijn en onze keuze van de dag, op basis van de prijzen die we bij de winkels noteren.",
+"Dès {0}": "Vanaf {0}",
+"Budgets par rayon": "Budgetten per afdeling"
 }

@@ -6,11 +6,13 @@ name: Reels des baisses
 # Sur la branche reels, chaque push rend les trois séries (artefacts reel-<série>) pour les valider : un lancement manuel
 # n'est possible qu'une fois ce fichier sur la branche par défaut.
 on:
-  schedule: [{ cron: "30 6 * * 1-5" }]
+  # 16 h 05 et 18 h 05 UTC, les 14, 16, 18 et 20 décembre 2026 : série « Cadeaux » en plus du Short du jour (second passage : rattrapage,
+  # sans effet si la vidéo du jour est déjà publiée). À retirer après le 20 décembre 2026.
+  schedule: [{ cron: "30 6 * * 1-5" }, { cron: "5 16,18 14,16,18,20 12 *" }]
   push: { branches: [reels], paths: ["quand-acheter/scripts/reels.mjs", "quand-acheter/scripts/shorts/**", "quand-acheter/scripts/reels-audio/**", "quand-acheter/src/lib/shorts.ts", ".github/workflows/reels.yml"] }
   workflow_dispatch:
     inputs:
-      serie: { description: "Série forcée (vide : celle du jour)", type: choice, options: ["", nachete, devine, black-friday, extension], default: "" }
+      serie: { description: "Série forcée (vide : celle du jour)", type: choice, options: ["", nachete, devine, black-friday, extension, cadeaux], default: "" }
       horloge: { description: "Horaire remplacé (cron), rempli par l'horloge de secours", default: "" }
 permissions: { contents: read }
 concurrency: { group: "reels-${{ github.ref }}", cancel-in-progress: false }
@@ -51,7 +53,7 @@ jobs:
           if curl -sSf --max-time 30 "https://quandacheter.com/api/shorts.json" -o shorts.json && node -e 'process.exit(JSON.parse(require("fs").readFileSync("shorts.json","utf8")).sujets?.length ? 0 : 1)'; then echo "shorts.json du site"; else node scripts/shorts/donnees.mjs shorts.json; fi
       - name: Fabriquer le Short
         run: node scripts/reels.mjs
-        env: { REELS_OUT: sortie-reels, DEJA: deja.json, SHORTS_JSON: shorts.json, SERIE: "${{ matrix.serie || inputs.serie }}" }
+        env: { REELS_OUT: sortie-reels, DEJA: deja.json, SHORTS_JSON: shorts.json, SERIE: "${{ matrix.serie || inputs.serie || ((github.event.schedule || inputs.horloge) == '5 16,18 14,16,18,20 12 *' && 'cadeaux') || '' }}" }
       - name: Contrôle de la composition et planches d'images
         if: always()
         run: |

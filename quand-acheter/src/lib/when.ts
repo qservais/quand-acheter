@@ -36,11 +36,17 @@ export function seen(ps: P[]) {
     const off = 1 - p.v.current / h.p; if (Date.now() - Date.parse(h.d) > 30 * 864e5 && off >= 0.12 && off < 0.75) out.push({ p, hi: h.p, hd: mois(h.d), now: p.v.current, off }); }
   return out.sort((a, b) => b.off - a.off).filter((x) => { const k = split(x.p.name).base; return !done.has(k) && !!done.add(k); }).slice(0, 6);
 }
+// Questions tapées dans Google (Search Console) pour un rayon précis, en plus des questions communes. Lues aussi par la page France.
+export const EN_PLUS: Record<string, { q: string; a: string }[]> = {
+  smartphones: [{ q: "Vaut-il mieux acheter un smartphone au Black Friday ou en septembre ?", a: "En septembre pour un iPhone de la génération précédente, au Black Friday pour un Android. Sur 47 smartphones suivis depuis six mois ou plus, 28 ont touché leur plus bas en novembre ou en décembre (relevé du 13 décembre 2026)." }],
+  televiseurs: [{ q: "Faut-il attendre les promos pour acheter une TV 4K ?", a: "Oui, si vous pouvez tenir jusqu’en novembre. Sur 24 téléviseurs suivis depuis six mois ou plus, 20 ont touché leur plus bas en novembre ou en décembre (relevé du 13 décembre 2026). En janvier et en mars, visez une fin de série." }],
+};
 export function questions(c: Category, ps: P[], day: string) {
   const here = ps.filter(inStock), pr = here.map((p) => best(p).price).sort((a, b) => a - b), low = here.filter((p) => p.v.tone === "good" && p.v.label !== "Meilleur prix").length, m = new Date().getMonth() + 1;
   const next = [...c.bestMonths].sort((a, b) => ((a - m + 12) % 12) - ((b - m + 12) % 12)).find((x) => x !== m) ?? c.bestMonths[0], fav = c.bestMonths.includes(m), list = c.bestMonths.map((x) => MONTHS[x - 1]), words = list.length > 1 ? `${list.slice(0, -1).join(", ")} et ${list.at(-1)}` : list[0];
   const q = [{ q: `Quel est le meilleur moment pour acheter ${c.one} ?`, a: `En général ${words}. ${c.why}` },
     { q: `Faut-il acheter ${c.one} en ${MONTHS[m - 1]} ?`, a: `${fav ? `Oui, ${MONTHS[m - 1]} est un mois favorable.` : `Si rien ne presse, ${MONTHS[next - 1]} est le prochain mois favorable.`}${low ? ` Aujourd’hui, ${low} modèle${low > 1 ? "s" : ""} en stock sur ${here.length} ${low > 1 ? "sont" : "est"} déjà à un prix bas.` : ""}` }];
+  q.push(...(EN_PLUS[c.slug] ?? []));
   const bon = here.map((p) => ({ p, b: best(p) })).sort((x, y) => x.b.price - y.b.price)[0];
   q.push({ q: `Quand le prix des ${c.name.toLowerCase()} baisse-t-il ?`, a: `Surtout ${words}. ${low > 1 ? `Nos relevés : ${low} modèles sont aujourd’hui sous leur prix habituel.` : low ? "Nos relevés : un modèle est aujourd’hui sous son prix habituel." : "Aujourd’hui, aucun modèle n’est nettement sous son prix habituel."}` });
   if (bon) q.push({ q: `Comment acheter ${c.one} moins cher ?`, a: `Visez ${words}, comparez les magasins et suivez le prix du modèle choisi : vous êtes prévenu dès qu’il baisse. Aujourd’hui, le moins cher en stock est ${bon.p.name} à ${rond(bon.b.price)}.` });

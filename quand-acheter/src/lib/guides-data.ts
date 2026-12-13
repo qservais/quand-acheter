@@ -2,6 +2,307 @@ import type { Guide } from "./guides";
 // Guides rédigés pour QuandAcheter.
 export const MORE: Guide[] = [
 {
+ "slug": "tablette-acheter-ou-attendre",
+ "short": "Tablette : acheter ou attendre",
+ "title": "Faut-il acheter une tablette maintenant ou attendre ?",
+ "topic": "Mobile",
+ "cat": "tablettes",
+ "updated": "2026-12-13",
+ "description": "Achetez maintenant si la vôtre ne reçoit plus de mises à jour ou si le prix est proche de son plus bas. Sinon, visez la rentrée ou le Black Friday.",
+ "answer": "Achetez maintenant si votre tablette ne reçoit plus de mises à jour de sécurité, ou si le modèle visé est proche de son plus bas prix connu. Si rien ne presse, les remises se concentrent à la rentrée et au Black Friday.",
+ "sections": [
+  {
+   "h": "Les signes qu’il est temps de changer",
+   "p": [
+    "Trois signes comptent vraiment : les mises à jour de sécurité se sont arrêtées, une application dont vous avez besoin refuse de s’installer, ou la batterie ne tient plus une soirée.",
+    "Une tablette lente n’est pas toujours à remplacer. Libérez d’abord du stockage et désinstallez ce qui ne sert plus. Si seule la batterie est en cause, demandez un devis de réparation avant d’acheter."
+   ]
+  },
+  {
+   "h": "Ce que disent nos relevés",
+   "p": [
+    "Au 13 décembre 2026, nous suivions 36 tablettes depuis six mois ou plus. 19 d’entre elles ont touché leur prix le plus bas en janvier ou en mars 2026, pas au Black Friday.",
+    "L’échantillon est petit et ne prédit pas l’an prochain. Il montre surtout qu’un bon prix peut tomber hors des grandes promotions : regardez la courbe du modèle plutôt que le calendrier."
+   ]
+  },
+  {
+   "h": "Nouvelle génération : faut-il l’attendre ?",
+   "p": [
+    "Pour la vidéo, la lecture et le web, non : la génération en place suffit largement. L’arrivée d’un nouveau modèle a surtout un intérêt pour le prix de l’ancien, qui baisse tant qu’il reste du stock.",
+    "Attendez seulement si l’annonce est proche et que la nouveauté change votre usage, par exemple un stylet ou un clavier compatible."
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "q": "Quand une tablette est-elle la moins chère ?",
+   "r": "Les remises se concentrent à la rentrée et au Black Friday, mais certains modèles descendent plus bas à un autre moment. Comparez le prix du jour au plus bas prix connu de la fiche."
+  },
+  {
+   "q": "Faut-il attendre les soldes pour acheter un iPad ?",
+   "r": "Pas forcément. Les soldes portent surtout sur la mode et la maison. Un iPad baisse plutôt à la rentrée, en novembre, ou quand une nouvelle génération arrive."
+  }
+ ],
+ "sources": []
+},
+{
+ "slug": "ordinateur-portable-black-friday-ou-rentree",
+ "short": "PC portable : quelle période",
+ "title": "PC portable : Black Friday, rentrée ou après les fêtes ?",
+ "topic": "Ordinateurs et photo",
+ "cat": "ordinateurs-portables",
+ "updated": "2026-12-13",
+ "description": "Le Black Friday pour le prix, la rentrée pour le choix et les offres étudiantes, janvier pour les fins de série. Comment choisir selon votre besoin.",
+ "answer": "Visez le Black Friday si seul le prix compte, la rentrée si vous voulez du choix ou une offre étudiante, et janvier pour une fin de série. Entre ces périodes, un portable proche de son plus bas prix connu reste un bon achat.",
+ "sections": [
+  {
+   "h": "Les trois périodes comparées",
+   "p": [
+    "À la rentrée, de juillet à la mi-septembre, les magasins ont le plus de modèles pour les études et le bureau. Les marques y ajoutent des offres étudiantes, à comparer au prix normal des autres magasins.",
+    "Au Black Friday, les remises touchent plus de gammes, mais les bonnes configurations partent vite. Après les fêtes, il reste surtout des fins de série : intéressant si vous n’êtes pas difficile sur la couleur ou le stockage."
+   ]
+  },
+  {
+   "h": "Ce que disent nos relevés",
+   "p": [
+    "Au 13 décembre 2026, sur 15 portables suivis depuis six mois ou plus, 4 ont touché leur plus bas en novembre, 3 en octobre et 2 en août. Les autres se répartissent entre septembre et le printemps.",
+    "C’est peu de modèles, mais le constat est net : novembre aide, sans être la seule bonne période."
+   ]
+  },
+  {
+   "h": "Faut-il attendre la prochaine génération ?",
+   "p": [
+    "Rarement. D’une année à l’autre, le gain se sent peu en bureautique. Attendez si vous visez la génération actuelle à prix réduit : elle baisse quand la suivante arrive en rayon.",
+    "Si votre ordinateur est en panne, n’attendez pas des mois pour une remise incertaine. Choisissez un modèle avec assez de mémoire et vérifiez qu’il n’a pas été moins cher récemment."
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "q": "Vaut-il mieux acheter un ordinateur portable avant ou après les soldes ?",
+   "r": "Pendant ou juste après, pour une fin de série. Mais les soldes pèsent moins que la rentrée et le Black Friday sur l’informatique : un bon prix avant les soldes ne mérite pas d’attendre."
+  },
+  {
+   "q": "Quand acheter un ordinateur pour le payer moins cher ?",
+   "r": "En juillet, en août et en novembre le plus souvent. Choisissez le modèle à l’avance et suivez son prix pour reconnaître une vraie baisse."
+  }
+ ],
+ "sources": []
+},
+{
+ "slug": "retour-article-solde",
+ "short": "Retourner un article soldé",
+ "title": "Peut-on retourner un article acheté en soldes ?",
+ "topic": "Vos droits",
+ "cat": null,
+ "updated": "2026-12-13",
+ "description": "En ligne, oui : 14 jours, même en soldes. En magasin, seulement si l’enseigne l’accepte. En cas de défaut, la garantie légale de deux ans s’applique.",
+ "answer": "En ligne, oui : vous avez 14 jours pour changer d’avis, même pour un article soldé. En magasin, le vendeur n’est pas obligé de le reprendre s’il n’a pas de défaut. Si l’article est défectueux, la garantie légale s’applique comme pour un prix normal.",
+ "resume": [
+  "En ligne : 14 jours après la réception pour se rétracter, sans donner de raison.",
+  "En magasin : échange ou remboursement seulement si l’enseigne le propose.",
+  "Article défectueux : garantie légale de deux ans, soldes ou pas.",
+  "Avant de payer : lisez les conditions de retour et gardez le ticket."
+ ],
+ "sections": [
+  {
+   "h": "Acheté en ligne",
+   "p": [
+    "Le droit de rétractation de 14 jours vaut pour les articles soldés comme pour les autres, en Belgique comme en France. Prévenez le vendeur par écrit, puis renvoyez l’article.",
+    "Les frais de retour peuvent rester à votre charge. Les exceptions habituelles s’appliquent, par exemple pour un article fait sur mesure."
+   ]
+  },
+  {
+   "h": "Acheté en magasin",
+   "p": [
+    "Aucune loi n’oblige le magasin à reprendre un article qui ne vous plaît plus, soldé ou non. Beaucoup le font par geste commercial, parfois avec un bon d’achat ou un délai plus court pendant les soldes.",
+    "Si l’enseigne annonce un échange ou un remboursement, sur une affiche ou sur le ticket, demandez qu’elle l’applique. Photographiez la condition affichée en cas de doute."
+   ]
+  },
+  {
+   "h": "L’article a un défaut",
+   "p": [
+    "« Ni repris ni échangé » ne supprime pas la garantie légale. Pour un défaut de conformité, le vendeur doit d’abord réparer ou remplacer l’article, puis le rembourser si ce n’est pas possible.",
+    "Une exception logique : un défaut signalé clairement avant l’achat, et qui explique la remise, ne peut pas être invoqué ensuite."
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "q": "Un magasin peut-il refuser de reprendre un article soldé ?",
+   "r": "Oui, s’il n’a pas de défaut et que l’enseigne n’a pas annoncé de reprise. Il ne peut pas refuser la garantie légale."
+  },
+  {
+   "q": "Que veut dire « cet article ne peut pas faire l’objet d’un retour en libre-service » ?",
+   "r": "En général, que le retour ne peut pas être lancé seul depuis votre compte. Cela ne supprime pas vos droits : contactez le vendeur par écrit, dans les 14 jours pour un achat en ligne."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Service Public (France), règles des soldes",
+   "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F24037"
+  },
+  {
+   "name": "Testachats, soldes et droit de retour",
+   "url": "https://www.test-achats.be/famille-prive/soldes/dossier/soldes-et-droit-de-retour"
+  },
+  {
+   "name": "L’Europe est à vous, retours",
+   "url": "https://europa.eu/youreurope/citizens/consumers/shopping/returns/index_fr.htm"
+  }
+ ]
+},
+{
+ "slug": "meilleur-mois-electronique",
+ "short": "Le meilleur mois par produit",
+ "title": "Quel est le meilleur mois pour acheter de l’électronique ?",
+ "topic": "Prix et promos",
+ "cat": null,
+ "updated": "2026-12-13",
+ "description": "Novembre pour presque tout, la rentrée pour les ordinateurs et tablettes, septembre pour les téléphones : le bon mois produit par produit.",
+ "answer": "Novembre est le mois le plus sûr pour l’ensemble de l’électronique, grâce au Black Friday. Les ordinateurs et les tablettes baissent aussi à la rentrée, et les téléphones quand leur remplaçant arrive.",
+ "resume": [
+  "Téléviseurs : novembre, janvier et mars, avant les nouvelles gammes.",
+  "Smartphones : septembre, novembre et janvier.",
+  "Ordinateurs et tablettes : juillet, août et novembre.",
+  "Écouteurs, enceintes et maison connectée : juillet et novembre.",
+  "Consoles : novembre et décembre, surtout en pack avec un jeu."
+ ],
+ "sections": [
+  {
+   "h": "Ce que disent nos relevés",
+   "p": [
+    "Au 13 décembre 2026, nous avons regardé les produits suivis depuis six mois ou plus. Leur prix le plus bas est tombé en novembre ou en décembre pour 20 téléviseurs sur 24, 28 montres connectées sur 39 et 28 smartphones sur 47.",
+    "Les tablettes font exception : 19 sur 36 ont touché leur plus bas en janvier ou en mars. Le suivi est encore jeune, donc ces chiffres donnent une tendance, pas une règle."
+   ]
+  },
+  {
+   "h": "Pourquoi le mois change selon le produit",
+   "p": [
+    "Deux choses font baisser un prix : une grande période de promotion et l’arrivée d’un remplaçant. Les téléviseurs changent de gamme au printemps, les iPhone en septembre et les Galaxy S en début d’année."
+   ]
+  },
+  {
+   "h": "Les mois à éviter",
+   "p": [
+    "Évitez les semaines qui suivent une sortie : le prix est presque toujours plein. Méfiez-vous aussi de la mi-décembre pour un produit très demandé, car le stock devient rare.",
+    "Si votre appareil est en panne, le meilleur mois est celui où vous en avez besoin. Vérifiez seulement que le prix n’est pas au-dessus de son niveau habituel."
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "q": "Quelle est la meilleure période pour acheter un ordinateur et un téléphone ?",
+   "r": "Novembre, si vous voulez acheter les deux en même temps. Séparément, visez la rentrée pour l’ordinateur et septembre pour le téléphone de la génération précédente."
+  },
+  {
+   "q": "Les soldes de janvier sont-elles intéressantes pour l’électronique ?",
+   "r": "Pour un téléviseur ou une fin de série, oui. Pour le reste, les remises sont souvent plus faibles qu’en novembre : comparez avec le plus bas prix connu."
+  }
+ ],
+ "sources": []
+},
+{
+ "slug": "appareil-connecte-ou-classique",
+ "short": "Connecté ou classique",
+ "title": "Appareil connecté ou classique : le surcoût vaut-il la peine ?",
+ "topic": "Maison",
+ "cat": "maison-connectee",
+ "updated": "2026-12-13",
+ "description": "Payez la connexion si elle vous sert chaque semaine : chauffage, éclairage, sécurité. Pour un lave-linge ou un four, elle justifie rarement le surcoût.",
+ "answer": "Le surcoût se justifie quand la connexion sert chaque semaine : chauffage, éclairage, caméra. Sur un lave-linge, un four ou un frigo, elle reste un bonus. À prix égal, prenez-la ; sinon, mettez la différence dans la qualité de l’appareil.",
+ "sections": [
+  {
+   "h": "Calculer le vrai surcoût",
+   "p": [
+    "Comparez deux modèles de même capacité et de même classe énergétique, l’un connecté, l’autre non. Beaucoup d’appareils connectés sont aussi mieux équipés : l’écart de prix ne vient pas seulement du Wi-Fi.",
+    "Ajoutez ce qui vient après l’achat : un abonnement pour l’enregistrement des caméras, un pont ou une box domotique, et des piles pour les capteurs.",
+    "La veille compte peu, mais elle existe. Un appareil qui consomme 2 W en permanence utilise environ 17,5 kWh par an."
+   ]
+  },
+  {
+   "h": "Là où la connexion sert vraiment",
+   "p": [
+    "Un thermostat se règle à distance et baisse le chauffage quand vous partez. Des ampoules suivent un horaire. Une caméra ou un détecteur prévient quand vous n’êtes pas là : sans connexion, l’intérêt disparaît.",
+    "Sur un lave-linge ou un four, l’application envoie surtout une notification de fin. Le départ différé, présent sur beaucoup de modèles classiques, couvre déjà l’essentiel."
+   ]
+  },
+  {
+   "h": "Les vérifications avant d’acheter",
+   "p": [
+    "L’appareil doit rester utilisable sans application ni internet. Cherchez aussi la durée des mises à jour annoncée par la marque : un objet connecté qui n’en reçoit plus devient un risque sur votre réseau.",
+    "Vérifiez enfin la compatibilité avec ce que vous avez déjà. Matter permet à des marques différentes de fonctionner ensemble, mais toutes les fonctions ne passent pas toujours."
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "q": "Quand les objets connectés baissent-ils le plus ?",
+   "r": "Surtout en juillet, au Prime Day, et en novembre, au Black Friday. Les soldes comptent moins pour ce rayon."
+  },
+  {
+   "q": "Un appareil connecté fonctionne-t-il sans internet ?",
+   "r": "Souvent pour les fonctions de base, mais pas toujours. Une caméra qui enregistre en ligne perd l’essentiel de son intérêt. Vérifiez la fiche ou la notice."
+  }
+ ],
+ "sources": []
+},
+{
+ "slug": "ipad-air-11-ou-13-pouces",
+ "short": "iPad Air 11 ou 13 pouces",
+ "title": "iPad Air 11 ou 13 pouces : lequel choisir ?",
+ "topic": "Mobile",
+ "cat": "tablettes",
+ "updated": "2026-12-13",
+ "description": "Même puce et même autonomie : le 11 pouces se tient en main, le 13 pouces remplace mieux un portable. Poids, écran et écart de prix comparés.",
+ "answer": "Prenez le 11 pouces pour lire, regarder des vidéos et le transporter : il pèse 464 g. Prenez le 13 pouces pour dessiner ou travailler avec un clavier et deux applications côte à côte. La puce et l’autonomie annoncée sont les mêmes.",
+ "resume": [
+  "Poids : 464 g pour le 11 pouces, 616 g pour le 13 pouces, en version Wi-Fi.",
+  "Écran : même finesse, mais 600 nits sur le 13 pouces contre 500 sur le 11 pouces.",
+  "Puissance : puce M4 et 12 Go de mémoire sur les deux.",
+  "Autonomie : jusqu’à 10 heures annoncées par Apple sur les deux.",
+  "Prix : environ 200 € d’écart en 128 Go, relevé en Belgique le 13 décembre 2026."
+ ],
+ "sections": [
+  {
+   "h": "La taille en pratique",
+   "p": [
+    "Le 11 pouces mesure 24,8 sur 17,9 cm, le 13 pouces 28,1 sur 21,5 cm. Les deux font 6,1 mm d’épaisseur. Les 150 g de plus se sentent vite quand on lit au lit ou debout.",
+    "Posé sur une table, le rapport s’inverse : le 13 pouces affiche deux applications confortablement et laisse plus de place au dessin."
+   ]
+  },
+  {
+   "h": "L’écart de prix, accessoires compris",
+   "p": [
+    "Le 13 décembre 2026, nos relevés en Belgique commençaient à 699 € environ pour le 11 pouces et à 899 € pour le 13 pouces, en 128 Go Wi-Fi. Les prix changent : les fiches ci-dessous donnent ceux du jour.",
+    "Le clavier et l’étui dépendent de la taille et ne passent pas d’un modèle à l’autre. Ajoutez-les avant de comparer. L’Apple Pencil Pro et l’Apple Pencil USB-C fonctionnent avec les deux."
+   ]
+  },
+  {
+   "h": "Taille ou stockage ?",
+   "p": [
+    "À budget fixe, demandez-vous ce qui vous manquera. Le stockage ne s’ajoute pas après l’achat : un 11 pouces en 256 Go sert plus longtemps qu’un 13 pouces en 128 Go si vous gardez des vidéos ou des fichiers hors ligne."
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "q": "L’iPad Air 13 pouces est-il plus puissant que le 11 pouces ?",
+   "r": "Non. Les deux ont la puce M4 et 12 Go de mémoire. Seuls la taille, le poids, la luminosité de l’écran et le prix changent vraiment."
+  },
+  {
+   "q": "Quel iPad Air choisir pour les études ?",
+   "r": "Le 11 pouces pour prendre des notes et le porter chaque jour. Le 13 pouces si vous annotez beaucoup de documents à côté d’un cours."
+  }
+ ],
+ "sources": [
+  {
+   "name": "Apple, caractéristiques de l’iPad Air",
+   "url": "https://www.apple.com/befr/ipad-air/specs/"
+  }
+ ]
+},
+{
  "slug": "quand-acheter-lego",
  "short": "Quand acheter des LEGO",
  "title": "Quand acheter des LEGO moins cher ?",
@@ -187,7 +488,7 @@ export const MORE: Guide[] = [
   "title": "Faut-il acheter le téléviseur de l’année précédente ?",
   "topic": "Image",
   "cat": "televiseurs",
-  "updated": "2026-11-29",
+  "updated": "2026-12-13",
   "description": "Oui, dans la plupart des cas. Les nouvelles séries arrivent au printemps et les différences d’image d’une année à l’autre restent souvent faibles, alors…",
   "answer": "Oui, dans la plupart des cas. Les nouvelles séries arrivent au printemps et les différences d’image d’une année à l’autre restent souvent faibles, alors que la baisse de prix est nette.",
   "sections": [
@@ -207,6 +508,13 @@ export const MORE: Guide[] = [
     "h": "Le bon moment",
     "p": [
      "Les stocks de l’année précédente s’écoulent surtout entre novembre et mars. Ensuite, les tailles les plus demandées disparaissent."
+    ]
+   },
+   {
+    "h": "Haut de gamme : quand attendre la nouvelle génération ?",
+    "p": [
+     "Attendez si vous achetez entre janvier et mars et que vous voulez le tout dernier modèle : les nouvelles séries arrivent au printemps. Comptez alors plusieurs mois avant les premières vraies remises.",
+     "Pour payer moins, faites l’inverse. Un Oled ou un Mini-LED haut de gamme de l’année en cours est plus intéressant en novembre, quand les remises sont larges et les tailles encore disponibles."
     ]
    }
   ],

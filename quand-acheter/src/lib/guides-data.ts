@@ -8,42 +8,52 @@ export const MORE: Guide[] = [
  "topic": "Mobile",
  "cat": "tablettes",
  "updated": "2026-12-13",
- "description": "Achetez maintenant si la vôtre ne reçoit plus de mises à jour ou si le prix est proche de son plus bas. Sinon, visez la rentrée ou le Black Friday.",
- "answer": "Achetez maintenant si votre tablette ne reçoit plus de mises à jour de sécurité, ou si le modèle visé est proche de son plus bas prix connu. Si rien ne presse, les remises se concentrent à la rentrée et au Black Friday.",
+ "description": "Vérifiez d’abord si votre tablette reçoit encore des mises à jour. Puis le prix : après le Cyber Monday 2026, 30 références sur 70 ont augmenté.",
+ "answer": "Remplacez-la maintenant si elle ne reçoit plus de mises à jour de sécurité. Sinon, rien ne presse : réparez ou attendez un prix clairement sous le niveau habituel du modèle. En décembre 2026, beaucoup de tablettes étaient déjà remontées après le Cyber Monday.",
  "sections": [
   {
-   "h": "Les signes qu’il est temps de changer",
+   "h": "Votre tablette reçoit-elle encore des mises à jour ?",
    "p": [
-    "Trois signes comptent vraiment : les mises à jour de sécurité se sont arrêtées, une application dont vous avez besoin refuse de s’installer, ou la batterie ne tient plus une soirée.",
-    "Une tablette lente n’est pas toujours à remplacer. Libérez d’abord du stockage et désinstallez ce qui ne sert plus. Si seule la batterie est en cause, demandez un devis de réparation avant d’acheter."
+    "Sur un iPad, ouvrez Réglages, Général, puis Mise à jour logicielle. iPadOS 27 prend en charge l’iPad Air à partir de la 4e génération et l’iPad mini à partir de la 6e. Apple publie la liste complète.",
+    "Sur Android, cherchez la date du correctif de sécurité dans les paramètres. Si elle a plus d’un an et qu’aucune mise à jour n’est proposée, évitez d’y garder vos accès bancaires."
    ]
   },
   {
-   "h": "Ce que disent nos relevés",
+   "h": "Réparer plutôt que remplacer",
    "p": [
-    "Au 13 décembre 2026, nous suivions 36 tablettes depuis six mois ou plus. 19 d’entre elles ont touché leur prix le plus bas en janvier ou en mars 2026, pas au Black Friday.",
-    "L’échantillon est petit et ne prédit pas l’an prochain. Il montre surtout qu’un bon prix peut tomber hors des grandes promotions : regardez la courbe du modèle plutôt que le calendrier."
+    "Pour les modèles mis en vente dans l’Union européenne depuis le 20 juin 2025, la batterie doit garder au moins 80 % de sa capacité après 800 cycles de charge. Les pièces essentielles doivent rester disponibles sept ans après la fin de la vente.",
+    "Ces règles ne couvrent pas les tablettes plus anciennes. Pour elles, demandez un devis : changer la batterie n’a de sens que si les mises à jour continuent."
    ]
   },
   {
-   "h": "Nouvelle génération : faut-il l’attendre ?",
+   "h": "Ce qu’ont fait les prix après le Cyber Monday 2026",
    "p": [
-    "Pour la vidéo, la lecture et le web, non : la génération en place suffit largement. L’arrivée d’un nouveau modèle a surtout un intérêt pour le prix de l’ancien, qui baisse tant qu’il reste du stock.",
-    "Attendez seulement si l’annonce est proche et que la nouveauté change votre usage, par exemple un stylet ou un clavier compatible."
+    "Nous avons comparé 70 références de tablettes et d’accessoires suivies chez Coolblue : 30 coûtent plus cher en décembre, 27 n’ont pas bougé et 13 ont baissé. La Galaxy Tab S10 FE 128 Go est passée de 399 à 550 €, tandis que l’iPad 2025 argent 128 Go est descendu de 497 à 449 €.",
+    "Méthode : mêmes références, même magasin, prix du 30 novembre 2026 (Cyber Monday) comparé à celui des 12 et 13 décembre. Un écart de 1 % ou moins compte comme stable. Une seule enseigne et une seule année : cela ne prédit pas les prochaines promotions."
    ]
   }
  ],
  "questions": [
   {
-   "q": "Quand une tablette est-elle la moins chère ?",
-   "r": "Les remises se concentrent à la rentrée et au Black Friday, mais certains modèles descendent plus bas à un autre moment. Comparez le prix du jour au plus bas prix connu de la fiche."
-  },
-  {
-   "q": "Faut-il attendre les soldes pour acheter un iPad ?",
-   "r": "Pas forcément. Les soldes portent surtout sur la mode et la maison. Un iPad baisse plutôt à la rentrée, en novembre, ou quand une nouvelle génération arrive."
+   "q": "Vaut-il mieux attendre ou acheter une tablette maintenant ?",
+   "r": "Achetez si la vôtre n’a plus de mises à jour. Sinon, attendez que le modèle visé repasse près de son plus bas prix connu, affiché sur sa fiche."
   }
  ],
- "sources": []
+ "sources": [
+  {
+   "name": "Apple, modèles compatibles avec iPadOS 27",
+   "url": "https://support.apple.com/fr-be/guide/ipad/ipad213a25b2/ipados"
+  },
+  {
+   "name": "Commission européenne, règles pour les smartphones et tablettes (en anglais)",
+   "url": "https://single-market-economy.ec.europa.eu/news/new-eu-rules-durable-energy-efficient-and-repairable-smartphones-and-tablets-start-applying-2025-06-20_en"
+  }
+ ],
+ "resume": [
+  "iPad : iPadOS 27 s’installe à partir de l’iPad Air 4 et de l’iPad mini 6.",
+  "Modèle récent : cinq ans de mises à jour au moins après la fin de sa vente dans l’Union européenne.",
+  "Prix : sur 70 références, 30 ont augmenté après le Cyber Monday 2026, 13 ont baissé."
+ ]
 },
 {
  "slug": "ordinateur-portable-black-friday-ou-rentree",
@@ -52,39 +62,36 @@ export const MORE: Guide[] = [
  "topic": "Ordinateurs et photo",
  "cat": "ordinateurs-portables",
  "updated": "2026-12-13",
- "description": "Le Black Friday pour le prix, la rentrée pour le choix et les offres étudiantes, janvier pour les fins de série. Comment choisir selon votre besoin.",
- "answer": "Visez le Black Friday si seul le prix compte, la rentrée si vous voulez du choix ou une offre étudiante, et janvier pour une fin de série. Entre ces périodes, un portable proche de son plus bas prix connu reste un bon achat.",
+ "description": "Faut-il attendre le Black Friday ? En 2026, plus de la moitié des 138 portables comparés coûtaient le même prix deux semaines après. Nos chiffres et quoi en faire.",
+ "answer": "Pour la plupart des portables, la date compte moins que le modèle. Après le Cyber Monday 2026, 76 références sur 138 n’ont pas changé de prix, 37 ont augmenté et 25 ont baissé. Les Chromebooks font partie de ceux qui ont le plus bougé.",
  "sections": [
   {
-   "h": "Les trois périodes comparées",
+   "h": "Ce qu’ont fait les prix après le Cyber Monday 2026",
    "p": [
-    "À la rentrée, de juillet à la mi-septembre, les magasins ont le plus de modèles pour les études et le bureau. Les marques y ajoutent des offres étudiantes, à comparer au prix normal des autres magasins.",
-    "Au Black Friday, les remises touchent plus de gammes, mais les bonnes configurations partent vite. Après les fêtes, il reste surtout des fins de série : intéressant si vous n’êtes pas difficile sur la couleur ou le stockage."
+    "Les plus fortes hausses touchent des Chromebooks Lenovo : un modèle est passé de 349 à 549 €, un autre de 329 à 499 €. À l’inverse, un Chromebook 2-en-1 de la même marque a baissé de 479 à 389 €.",
+    "Conclusion : « attendre le Black Friday » n’est pas une règle pour les portables. Il faut regarder le prix du modèle précis.",
+    "Méthode : mêmes références, même magasin, prix du 30 novembre 2026 (Cyber Monday) comparé à celui des 12 et 13 décembre. Un écart de 1 % ou moins compte comme stable. Une seule enseigne et une seule année : cela ne prédit pas les prochaines promotions."
    ]
   },
   {
-   "h": "Ce que disent nos relevés",
+   "h": "Black Friday, rentrée ou janvier : ce que nous savons",
    "p": [
-    "Au 13 décembre 2026, sur 15 portables suivis depuis six mois ou plus, 4 ont touché leur plus bas en novembre, 3 en octobre et 2 en août. Les autres se répartissent entre septembre et le printemps.",
-    "C’est peu de modèles, mais le constat est net : novembre aide, sans être la seule bonne période."
+    "Nous n’avons pas encore de relevés quotidiens pour une rentrée ou des soldes de janvier. Nous ne pouvons donc pas dire laquelle de ces périodes est la moins chère, et nous mettrons ce guide à jour quand nous le pourrons.",
+    "Une offre étudiante se vérifie tout de suite : comparez-la au prix public des autres magasins, pas au prix conseillé de la marque."
    ]
   },
   {
-   "h": "Faut-il attendre la prochaine génération ?",
+   "h": "Décider sans parier sur une date",
    "p": [
-    "Rarement. D’une année à l’autre, le gain se sent peu en bureautique. Attendez si vous visez la génération actuelle à prix réduit : elle baisse quand la suivante arrive en rayon.",
-    "Si votre ordinateur est en panne, n’attendez pas des mois pour une remise incertaine. Choisissez un modèle avec assez de mémoire et vérifiez qu’il n’a pas été moins cher récemment."
+    "Choisissez deux modèles qui conviennent, notez leur plus bas prix connu et fixez le prix auquel vous achetez. S’il est atteint, n’attendez pas la prochaine promotion.",
+    "Comparez la référence complète : deux portables au nom presque identique peuvent différer par la mémoire, l’écran ou le clavier."
    ]
   }
  ],
  "questions": [
   {
-   "q": "Vaut-il mieux acheter un ordinateur portable avant ou après les soldes ?",
-   "r": "Pendant ou juste après, pour une fin de série. Mais les soldes pèsent moins que la rentrée et le Black Friday sur l’informatique : un bon prix avant les soldes ne mérite pas d’attendre."
-  },
-  {
-   "q": "Quand acheter un ordinateur pour le payer moins cher ?",
-   "r": "En juillet, en août et en novembre le plus souvent. Choisissez le modèle à l’avance et suivez son prix pour reconnaître une vraie baisse."
+   "q": "Faut-il attendre le Black Friday pour acheter un ordinateur portable ?",
+   "r": "Pas systématiquement. En 2026, 101 références sur 138 étaient au même prix ou moins chères deux semaines après le Cyber Monday, chez Coolblue."
   }
  ],
  "sources": []
@@ -159,45 +166,41 @@ export const MORE: Guide[] = [
  "topic": "Prix et promos",
  "cat": null,
  "updated": "2026-12-13",
- "description": "Novembre pour presque tout, la rentrée pour les ordinateurs et tablettes, septembre pour les téléphones : le bon mois produit par produit.",
- "answer": "Novembre est le mois le plus sûr pour l’ensemble de l’électronique, grâce au Black Friday. Les ordinateurs et les tablettes baissent aussi à la rentrée, et les téléphones quand leur remplaçant arrive.",
+ "description": "Après le Cyber Monday 2026, 74 téléviseurs sur 83 ont augmenté, mais plus de smartphones ont baissé qu’augmenté. Le bon moment dépend du produit.",
+ "answer": "Il n’y a pas un seul bon mois. Pour un téléviseur ou un lave-linge, fin novembre a fait une vraie différence en 2026 : la plupart ont augmenté ensuite. Pour un smartphone, une montre ou des écouteurs, attendre quelques semaines de plus n’a souvent rien coûté.",
  "resume": [
-  "Téléviseurs : novembre, janvier et mars, avant les nouvelles gammes.",
-  "Smartphones : septembre, novembre et janvier.",
-  "Ordinateurs et tablettes : juillet, août et novembre.",
-  "Écouteurs, enceintes et maison connectée : juillet et novembre.",
-  "Consoles : novembre et décembre, surtout en pack avec un jeu."
+  "Téléviseurs : 74 sur 83 plus chers deux semaines après le Cyber Monday.",
+  "Lave-linge : 41 sur 65 plus chers, 10 moins chers.",
+  "Ordinateurs portables : 37 sur 138 plus chers, 76 au même prix.",
+  "Smartphones : 44 sur 141 plus chers, 49 moins chers.",
+  "Écouteurs et casques : 22 sur 101 plus chers, 35 moins chers."
  ],
  "sections": [
   {
-   "h": "Ce que disent nos relevés",
+   "h": "Téléviseurs et lave-linge : fin novembre compte vraiment",
    "p": [
-    "Au 13 décembre 2026, nous avons regardé les produits suivis depuis six mois ou plus. Leur prix le plus bas est tombé en novembre ou en décembre pour 20 téléviseurs sur 24, 28 montres connectées sur 39 et 28 smartphones sur 47.",
-    "Les tablettes font exception : 19 sur 36 ont touché leur plus bas en janvier ou en mars. Le suivi est encore jeune, donc ces chiffres donnent une tendance, pas une règle."
+    "La moitié des téléviseurs comparés ont pris plus de 12 % en deux semaines. Un Sony Bravia 6 65 pouces est passé de 1 599 à 1 799 €, un LG NU800 75 pouces de 699 à 949 €.",
+    "Même mouvement pour les lave-linge : un Bosch WGN25605FG est passé de 874 à 1 149 €. Si vous avez raté la promotion et que rien ne presse, suivez le prix au lieu d’acheter en décembre."
    ]
   },
   {
-   "h": "Pourquoi le mois change selon le produit",
+   "h": "Smartphones, montres et écouteurs : regardez le modèle",
    "p": [
-    "Deux choses font baisser un prix : une grande période de promotion et l’arrivée d’un remplaçant. Les téléviseurs changent de gamme au printemps, les iPhone en septembre et les Galaxy S en début d’année."
+    "Ici, les hausses et les baisses se compensent. Le Galaxy S26 blanc 256 Go est passé de 799 à 1 089 €, alors que le Pixel 10 Pro XL 256 Go est descendu de 999 à 849 €. Le calendrier ne dit rien d’utile sans la courbe du modèle."
    ]
   },
   {
-   "h": "Les mois à éviter",
+   "h": "D’où viennent ces chiffres",
    "p": [
-    "Évitez les semaines qui suivent une sortie : le prix est presque toujours plein. Méfiez-vous aussi de la mi-décembre pour un produit très demandé, car le stock devient rare.",
-    "Si votre appareil est en panne, le meilleur mois est celui où vous en avez besoin. Vérifiez seulement que le prix n’est pas au-dessus de son niveau habituel."
+    "Méthode : mêmes références, même magasin, prix du 30 novembre 2026 (Cyber Monday) comparé à celui des 12 et 13 décembre. Un écart de 1 % ou moins compte comme stable. Une seule enseigne et une seule année : cela ne prédit pas les prochaines promotions.",
+    "Les lave-linge sont suivis chez Vanden Borre, les autres produits chez Coolblue, en Belgique. Nous n’avons pas encore une année complète de relevés quotidiens : nous ne pouvons pas comparer novembre à janvier ou à juillet."
    ]
   }
  ],
  "questions": [
   {
-   "q": "Quelle est la meilleure période pour acheter un ordinateur et un téléphone ?",
-   "r": "Novembre, si vous voulez acheter les deux en même temps. Séparément, visez la rentrée pour l’ordinateur et septembre pour le téléphone de la génération précédente."
-  },
-  {
-   "q": "Les soldes de janvier sont-elles intéressantes pour l’électronique ?",
-   "r": "Pour un téléviseur ou une fin de série, oui. Pour le reste, les remises sont souvent plus faibles qu’en novembre : comparez avec le plus bas prix connu."
+   "q": "Les prix remontent-ils après le Black Friday ?",
+   "r": "Pour les téléviseurs, oui : 74 sur 83 coûtaient plus cher deux semaines après le Cyber Monday 2026. Pour les smartphones, non : 49 ont baissé et 44 ont augmenté, sur 141."
   }
  ],
  "sources": []
@@ -205,44 +208,39 @@ export const MORE: Guide[] = [
 {
  "slug": "appareil-connecte-ou-classique",
  "short": "Connecté ou classique",
- "title": "Appareil connecté ou classique : le surcoût vaut-il la peine ?",
+ "title": "Appareil connecté ou classique : combien coûte la différence ?",
  "topic": "Maison",
  "cat": "maison-connectee",
  "updated": "2026-12-13",
- "description": "Payez la connexion si elle vous sert chaque semaine : chauffage, éclairage, sécurité. Pour un lave-linge ou un four, elle justifie rarement le surcoût.",
- "answer": "Le surcoût se justifie quand la connexion sert chaque semaine : chauffage, éclairage, caméra. Sur un lave-linge, un four ou un frigo, elle reste un bonus. À prix égal, prenez-la ; sinon, mettez la différence dans la qualité de l’appareil.",
+ "description": "Pèse-personne : 5 € d’écart. Purificateur d’air : plus de 100 €. Nos prix relevés en décembre 2026, et quand la connexion sert vraiment.",
+ "answer": "L’écart va de presque rien à plus de 100 € selon l’appareil. Au 13 décembre 2026, le prix médian d’un pèse-personne connecté était de 35 €, contre 30 € pour les autres. Pour un purificateur d’air, il montait à 265 €, contre 158 €.",
  "sections": [
   {
-   "h": "Calculer le vrai surcoût",
+   "h": "Les écarts de prix relevés",
    "p": [
-    "Comparez deux modèles de même capacité et de même classe énergétique, l’un connecté, l’autre non. Beaucoup d’appareils connectés sont aussi mieux équipés : l’écart de prix ne vient pas seulement du Wi-Fi.",
-    "Ajoutez ce qui vient après l’achat : un abonnement pour l’enregistrement des caméras, un pont ou une box domotique, et des piles pour les capteurs.",
-    "La veille compte peu, mais elle existe. Un appareil qui consomme 2 W en permanence utilise environ 17,5 kWh par an."
+    "Pèse-personnes : 35 € connectés, 30 € sinon (39 et 221 modèles). Purificateurs d’air : 265 € contre 158 € (20 et 109 modèles).",
+    "Ce sont des prix médians de produits en stock en Belgique, triés selon la mention de la connexion dans leur nom : un modèle connecté qui ne l’indique pas compte parmi les autres. Les modèles connectés sont souvent plus grands ou mieux équipés : l’écart ne mesure pas le prix du Wi-Fi seul."
    ]
   },
   {
-   "h": "Là où la connexion sert vraiment",
+   "h": "Les frais après l’achat",
    "p": [
-    "Un thermostat se règle à distance et baisse le chauffage quand vous partez. Des ampoules suivent un horaire. Une caméra ou un détecteur prévient quand vous n’êtes pas là : sans connexion, l’intérêt disparaît.",
-    "Sur un lave-linge ou un four, l’application envoie surtout une notification de fin. Le départ différé, présent sur beaucoup de modèles classiques, couvre déjà l’essentiel."
+    "Cherchez deux lignes avant de payer : l’abonnement, fréquent pour garder les images d’une caméra, et le pont à acheter en plus pour certaines ampoules ou capteurs.",
+    "La veille pèse peu : un appareil qui consomme 2 W en permanence utilise environ 17,5 kWh par an."
    ]
   },
   {
-   "h": "Les vérifications avant d’acheter",
+   "h": "Trois questions pour décider",
    "p": [
-    "L’appareil doit rester utilisable sans application ni internet. Cherchez aussi la durée des mises à jour annoncée par la marque : un objet connecté qui n’en reçoit plus devient un risque sur votre réseau.",
-    "Vérifiez enfin la compatibilité avec ce que vous avez déjà. Matter permet à des marques différentes de fonctionner ensemble, mais toutes les fonctions ne passent pas toujours."
+    "Que ferez-vous avec l’application chaque semaine ? Si la réponse est « recevoir une notification de fin de lavage », gardez votre argent. Si c’est suivre une courbe de poids ou couper un chauffage à distance, la connexion a un usage.",
+    "L’appareil marche-t-il sans application ni internet ? Et jusqu’à quand la marque promet-elle des mises à jour ? Si la fiche ne répond pas, demandez au vendeur avant d’acheter."
    ]
   }
  ],
  "questions": [
   {
-   "q": "Quand les objets connectés baissent-ils le plus ?",
-   "r": "Surtout en juillet, au Prime Day, et en novembre, au Black Friday. Les soldes comptent moins pour ce rayon."
-  },
-  {
-   "q": "Un appareil connecté fonctionne-t-il sans internet ?",
-   "r": "Souvent pour les fonctions de base, mais pas toujours. Une caméra qui enregistre en ligne perd l’essentiel de son intérêt. Vérifiez la fiche ou la notice."
+   "q": "Combien coûtent les appareils connectés par rapport aux modèles classiques ?",
+   "r": "Selon nos prix médians du 13 décembre 2026 : 5 € de plus pour un pèse-personne et 107 € pour un purificateur d’air, à équipement différent."
   }
  ],
  "sources": []

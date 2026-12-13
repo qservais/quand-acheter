@@ -38,8 +38,8 @@ export function seen(ps: P[]) {
 }
 // Questions tapées dans Google (Search Console) pour un rayon précis, en plus des questions communes. Lues aussi par la page France.
 export const EN_PLUS: Record<string, { q: string; a: string }[]> = {
-  smartphones: [{ q: "Vaut-il mieux acheter un smartphone au Black Friday ou en septembre ?", a: "En septembre pour un iPhone de la génération précédente, au Black Friday pour un Android. Sur 47 smartphones suivis depuis six mois ou plus, 28 ont touché leur plus bas en novembre ou en décembre (relevé du 13 décembre 2026)." }],
-  televiseurs: [{ q: "Faut-il attendre les promos pour acheter une TV 4K ?", a: "Oui, si vous pouvez tenir jusqu’en novembre. Sur 24 téléviseurs suivis depuis six mois ou plus, 20 ont touché leur plus bas en novembre ou en décembre (relevé du 13 décembre 2026). En janvier et en mars, visez une fin de série." }],
+  smartphones: [{ q: "Faut-il attendre le Black Friday pour acheter un smartphone ?", a: "Pas forcément. Sur 141 références comparées chez Coolblue entre le Cyber Monday 2026 et la mi-décembre, 49 ont baissé, 48 n’ont pas bougé et 44 ont augmenté. Regardez la courbe du modèle visé." }],
+  televiseurs: [{ q: "Faut-il attendre les promos pour acheter une TV 4K ?", a: "Oui, si la vôtre fonctionne encore. Sur 83 téléviseurs comparés chez Coolblue, 74 coûtaient plus cher deux semaines après le Cyber Monday 2026, et la moitié avaient pris plus de 12 %." }],
 };
 export function questions(c: Category, ps: P[], day: string) {
   const here = ps.filter(inStock), pr = here.map((p) => best(p).price).sort((a, b) => a - b), low = here.filter((p) => p.v.tone === "good" && p.v.label !== "Meilleur prix").length, m = new Date().getMonth() + 1;

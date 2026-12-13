@@ -99,7 +99,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     {here.length > 0 && <Facts items={[{ l: "En stock", v: here.length }, { l: "Prix", v: prices[0] === prices.at(-1) ? rond(prices[0]) : <>{rond(prices[0])} à {rond(prices.at(-1)!)}</> }, ...(atLow.length ? [{ l: "Au plus bas connu", v: atLow.length }] : []), { l: "Prix du", v: <time dateTime={day}>{date(day)}</time> }]} />}
     <Remind id={f.slug} months={f.months} />
     </div>
-    {trois.length > 0 && <aside className="qa-3" aria-labelledby="qa-3-t"><h2 id="qa-3-t">Les moins chers en stock</h2>
+    {trois.length > 0 && <aside id="qa-prix" className="qa-3" aria-labelledby="qa-3-t"><h2 id="qa-3-t">Les moins chers en stock</h2>
       {/* Accès direct au magasin le moins cher (data-z="quand" : clics comptés dans le pilote) ; la carte mène toujours à la fiche et à son historique. */}
       <ol role="list">{trois.map(({ p, o }) => <li key={p.id}><a href={`/produit/${p.slug}/`}><img src={p.image!} srcSet={set(p.image!)} sizes="80px" alt="" width={80} height={80} /><span><b>{brief(p.name, 64)}</b><small><strong>{eur(o.price)}</strong> chez {o.name}</small></span></a><a className="qa-go" href={o.url} rel={`${o.aff ? "sponsored " : ""}nofollow noopener`} target="_blank" data-m={o.name} data-z="quand" aria-label={`Voir chez ${o.name}`}>Voir ↗</a></li>)}</ol>
       <p className="muted">Prix du <time dateTime={day}>{date(day)}</time>, en neuf.</p>
@@ -107,8 +107,9 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       {trois.some((x) => x.o.aff) && <p className="muted">Liens rémunérés : certains magasins nous versent une commission, sans changer votre prix.</p>}</aside>}
     </div>
     <h2>Les mois favorables</h2>
-    <ol className="year">{MONTHS.map((n, i) => { const on = f.months.includes(i + 1); return <li key={n} className={`${on ? "best" : ""}${m === i + 1 ? " now" : ""}`}><span>{n[0].toUpperCase() + n.slice(1)}</span>{on && <small>favorable</small>}{m === i + 1 && !on && <small>ce mois-ci</small>}</li>; })}</ol>
-    <h2>Prix par modèle</h2>
+    {/* Un mois favorable mène aux prix du jour de la page : les moins chers en stock, sinon le tableau par modèle. */}
+    <ol className="year">{MONTHS.map((n, i) => { const on = f.months.includes(i + 1), nom = n[0].toUpperCase() + n.slice(1); return <li key={n} className={`${on ? "best" : ""}${m === i + 1 ? " now" : ""}`}>{on ? <a href={trois.length > 0 ? "#qa-prix" : "#qa-modeles"} aria-label={`${nom}, mois favorable : voir les prix du moment`}><span>{nom}</span><small>favorable</small></a> : <><span>{nom}</span>{m === i + 1 && <small>ce mois-ci</small>}</>}</li>; })}</ol>
+    <h2 id="qa-modeles">Prix par modèle</h2>
     <div className="qa-wrap" tabIndex={0} role="group" aria-label={`Prix : ${f.name}`}><table className="qa-table"><thead><tr><th scope="col">Modèle</th><th scope="col">Aujourd’hui</th><th scope="col">Plus bas connu</th><th scope="col">Écart</th></tr></thead>
       {groups.map((g) => { const one = g.l.length === 1, br = g.l[0].p.brand, nom = br && !g.base.toLowerCase().startsWith(br.toLowerCase()) ? `${br} ${g.base}` : g.base, cache = g.lines.length > 5 ? g.lines.length - 4 : 0, img = g.l.find((x) => x.p.image)?.p.image, px = g.l.filter((x) => x.stock).map((x) => best(x.p).price), neuf = g.l.every((x) => !x.known);
         return <tbody key={g.base} className={one ? undefined : "qa-g"}>

@@ -9,6 +9,7 @@ import { blackFriday, cyberMonday, nextBlackFriday } from "@/lib/events";
 import { feteDesMeres, feteDesPeres, frenchDays, prochainsSoldesFr, soldesFr } from "@/lib/france";
 import { SITE_NAME, SITE_URL } from "../../../../../config/site.mjs";
 import { sansMarque } from "@/lib/titres";
+import { EN_PLUS } from "@/lib/when";
 import { PAYS } from "@/lib/pays";
 import { rayons, tousRayons, nomFr, imgRayonFr, cap, du, jourFr, Marchands, moisDe, NavFr, NOTE_LIENS, pageFr, universDe } from "../../commun";
 
@@ -62,6 +63,7 @@ export default async function Page({ params }: { params: Promise<{ cat: string }
   const faq = [
     { q: `Quel est le meilleur moment pour acheter ${c.one} en France ?`, a: `En général ${moisDe(c.bestMonths)}. ${why}` },
     { q: `Faut-il acheter ${c.one} en ${MONTHS[m - 1]} ?`, a: fav ? `Oui, ${MONTHS[m - 1]} fait partie des mois favorables.` : `Si rien ne presse, attendez ${MONTHS[next - 1]}, le prochain mois favorable.` },
+    ...(EN_PLUS[c.slug] ?? []),
     { q: "Quand ont lieu les prochains soldes en France ?", a: `${s.id === "hiver" ? "Soldes d’hiver" : "Soldes d’été"} : ${du(s.from, s.to)}.` },
     ...(c.bestMonths.includes(11) ? [{ q: "Quand a lieu le prochain Black Friday ?", a: `Le ${jourFr(nextBlackFriday())}. Les offres commencent souvent une semaine avant.` }] : []),
   ];

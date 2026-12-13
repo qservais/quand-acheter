@@ -1,8 +1,8 @@
 // Shorts YouTube du jour : lit /api/shorts.json du site, choisit la série (lundi, mercredi, vendredi « N'achète pas
-// maintenant » ; mardi, jeudi « Devine le prix » ; « Black Friday » à la main), écrit sa composition HyperFrames
+// maintenant » ; mardi, jeudi « Devine le prix » ; « Black Friday » à la main ; « Cadeaux » aux dates de shorts/cadeaux.mjs), écrit sa composition HyperFrames
 // (scripts/shorts/<série>.mjs) puis la rend en vidéo verticale 1080×1920 de 14 à 16 s.
 // Sortie dans REELS_OUT (défaut .reels/) : reel.mp4, titre.txt, legende.txt, choix.json ([{slug, url}], slug = clé de
-// déjà-vu : qa:<slug>, devine:<slug>, bf:<année>-<n>), projet/ (la composition). Sans données utilisables : l'autre série
+// déjà-vu : qa:<slug>, devine:<slug>, bf:<année>-<n>, cadeaux:<date>), projet/ (la composition). Sans données utilisables : l'autre série
 // quotidienne, sinon sortie 0 sans reel.mp4.
 // Usage : node scripts/reels.mjs   (SITE, SHORTS_JSON = fichier local, SERIE, DATE, REELS_OUT, DEJA, POLICE_TTF, RENDU=0)
 import { execFileSync } from "node:child_process";

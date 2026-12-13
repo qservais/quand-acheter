@@ -69,6 +69,12 @@ export function allProducts(): Product[] {
     .filter((p) => !SEULS_NL.has(p.merchant)).map((p) => calme(pending({ ...p, name: propre(p.merchant === "bol" ? nomBol(p) : p.name.replace(/\s+/g, " ")) })))
     .filter((p) => p.history?.length)
     .sort((a, b) => a.name.localeCompare(b.name, "fr"));
+  // Photo d'un partenaire affilié (bol, Coolblue…) plutôt que celle d'un magasin non partenaire, pour le même produit (même code EAN).
+  const ean = (g: string | null) => (g && /^\d{8,14}$/.test(g) ? g.padStart(14, "0") : null), photo = new Map<string, string>();
+  // Défini ici : allProducts() est appelé dès le chargement du module, avant `partenaire` plus bas.
+  const t = "https://exemple.be/p", aff = (id: string) => { const m = MERCHANTS.find((x) => x.id === id); return !!m && m.affiliate(t) !== t; };
+  for (const p of cache) { const k = ean(p.gtin); if (k && p.image && aff(p.merchant) && !photo.has(k)) photo.set(k, p.image); }
+  cache = cache.map((p) => { const k = aff(p.merchant) ? null : ean(p.gtin), im = k ? photo.get(k) : undefined; return im ? { ...p, image: im } : p; });
   return cache;
 }
 // Plus de prix depuis 10 jours : on n'affiche plus ce prix comme actuel.

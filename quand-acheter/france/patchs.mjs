@@ -2,6 +2,7 @@
 // Appliquées avant le préfixe /fr des adresses. Un texte introuvable (ou un correctif qui ne sert plus) bloque la construction.
 // Pour écrire un lien vers le site belge dans un fichier transformé : href={"/"} (une expression, pas un attribut texte, n'est pas préfixée).
 const FICHE = "src/app/produit/[slug]/page.tsx";
+const QUAND = "src/app/quand-acheter/[slug]/page.tsx";
 export const PATCHS = [
   // Sélections à petit prix : pas de « en Belgique » dans le titre français.
   ["src/lib/collections.ts", "`${c.name} à moins de ${mx} € : prix du jour en Belgique`", "`${c.name} à moins de ${mx} € : prix du jour`"],
@@ -99,6 +100,19 @@ export const PATCHS = [
   [FICHE, '<strong>{bo.stock ? eur(bo.price) : "Indisponible"}</strong>', '<strong>{!bo ? "Voir les boutiques" : bo.stock ? eur(bo.price) : "Indisponible"}</strong>'],
   [FICHE, "const a = offers(p)[0], z = offers(old.p)[0]; if (!a.stock || !z.stock || !old.same) return null;", "const a = offresPays(p)[0], z = offresPays(old.p)[0]; if (!a?.stock || !z?.stock || !old.same) return null;"],
   [FICHE, "p={(() => { const o = best(p); return o.stock ? o.price : 0; })()}", "p={(() => { const o = offresPays(p)[0]; return o?.stock ? o.price : 0; })()}"],
+  // Pages « Quand acheter <modèle> » : prix et boutons des seules offres livrables en France, boutiques françaises ; plus bas connus marqués « Belgique ».
+  [QUAND, 'import { best, offers, others } from "@/lib/offers";',
+    'import type { Product } from "@/lib/data";\nimport { aucune, offresPays } from "@/lib/fiche-pays";\nimport { livre, sansBoutiques, universDe } from "@/lib/pays";\nimport { Marchands, NOTE_LIENS } from "@/app/fr/commun";\nconst offers = (p: Product) => offresPays(p), best = (p: Product) => offers(p)[0] ?? aucune(p, p.history.at(-1)!.p), others = (p: Product) => offers(p).length;'],
+  [QUAND, "accroche(rows(f))", "accroche(rows(f).filter((x) => livre(x.p.merchant)))"],
+  [QUAND, "promos(members(f))[0]", "promos(members(f)).find((x) => livre(x.p.merchant))"],
+  [QUAND, "const atLow = all.filter((x) => x.stock &&", "const atLow = all.filter((x) => x.stock && livre(x.p.merchant) &&"],
+  [QUAND, "Le plus bas prix connu de la famille est", "Le plus bas prix relevé en Belgique pour la famille est"],
+  [QUAND, '<th scope="col">Plus bas connu</th>', '<th scope="col">Plus bas connu (Belgique)</th>'],
+  [QUAND, "px = g.l.filter((x) => x.stock)", "px = g.l.filter((x) => best(x.p).stock)"],
+  [QUAND, "!x.known || !x.stock ?", "!x.known || !best(x.p).stock ?"],
+  [QUAND, "<small>Indisponible</small>; })()", "<small>Voir les boutiques</small>; })()"],
+  [QUAND, '"indisponibles"', '"voir les boutiques"'],
+  [QUAND, "    <h2>Les mois favorables</h2>", '    {!sansBoutiques(f.cat) && <><h2>Où acheter en France</h2><Marchands requete={f.name} univers={universDe(f.cat)} zone="quand" /><p className="fr-note">{NOTE_LIENS}</p></>}\n    <h2>Les mois favorables</h2>'],
 ];
 // Fichiers ajoutés ou remplacés dans .france/ : [chemin, contenu].
 export const FICHIERS = [

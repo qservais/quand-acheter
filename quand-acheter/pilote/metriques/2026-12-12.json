@@ -1,0 +1,462 @@
+{
+ "jour": "2026-12-12",
+ "genere": "2026-12-13T05:50:41.811Z",
+ "visites": {
+  "total": 314,
+  "belgique": 87,
+  "pagesVues": 354,
+  "pagesVuesBE": 111,
+  "parSite": {
+   "jecuisinequoi.com": {
+    "total": 70,
+    "belgique": 0,
+    "pagesVues": 72,
+    "pagesVuesBE": 0
+   },
+   "quandacheter.com": {
+    "total": 173,
+    "belgique": 42,
+    "pagesVues": 208,
+    "pagesVuesBE": 64
+   },
+   "wanneerkopen.com": {
+    "total": 70,
+    "belgique": 45,
+    "pagesVues": 73,
+    "pagesVuesBE": 47
+   },
+   "quand-acheter.pages.dev": {
+    "total": 1,
+    "belgique": 0,
+    "pagesVues": 1,
+    "pagesVuesBE": 0
+   }
+  },
+  "parPays": {
+   "FR": 103,
+   "US": 87,
+   "BE": 87,
+   "NL": 14,
+   "GB": 7,
+   "CN": 5,
+   "MT": 3,
+   "IN": 2,
+   "KR": 2,
+   "SG": 1
+  },
+  "pagesBE": [
+   {
+    "site": "wanneerkopen.com",
+    "page": "/product/etna-vw540a-inbouw-vaatwasser-rvs-flexibele-derde-lade-led-display-8715393418166/",
+    "visites": 16
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/pilote",
+    "visites": 9
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/",
+    "visites": 7
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/smeg-klf04creu-9231378/",
+    "visites": 7
+   },
+   {
+    "site": "wanneerkopen.com",
+    "page": "/product/apple-tv-4k-128gb-wifi-ethernet-2022-3097532/",
+    "visites": 6
+   },
+   {
+    "site": "wanneerkopen.com",
+    "page": "/product/playstation-5-slim-digital-edition-941836/",
+    "visites": 6
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/smeg-klf04bleu-9231309/",
+    "visites": 3
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/samsung-galaxy-s26-512-go-bleu-clair-5g-975461/",
+    "visites": 2
+   },
+   {
+    "site": "wanneerkopen.com",
+    "page": "/beste/smartphones-tussen-1000-en-1500-euro/",
+    "visites": 2
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/quand-acheter/ps5/",
+    "visites": 2
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/jbl-partybox-stage-320-black-0008764/",
+    "visites": 2
+   },
+   {
+    "site": "wanneerkopen.com",
+    "page": "/product/msi-katana-15-hx-b14wfk-074be-gaming-laptop-core-i7-rtx-5060-16gb-512gb-4711377347488/",
+    "visites": 2
+   },
+   {
+    "site": "wanneerkopen.com",
+    "page": "/product/google-home-speaker-met-gemini-porcelain-3926158/",
+    "visites": 1
+   },
+   {
+    "site": "wanneerkopen.com",
+    "page": "/product/redmi-note-17-256gb-blauw-4g-984204/",
+    "visites": 1
+   },
+   {
+    "site": "wanneerkopen.com",
+    "page": "/product/tp-link-tl-wa1201-access-point-2608510/",
+    "visites": 1
+   }
+  ],
+  "sourcesBE": [
+   {
+    "source": "(direct)",
+    "visites": 75
+   },
+   {
+    "source": "www.google.com",
+    "visites": 4
+   },
+   {
+    "source": "chatgpt.com",
+    "visites": 4
+   },
+   {
+    "source": "quandacheter.com",
+    "visites": 2
+   },
+   {
+    "source": "www.google.be",
+    "visites": 1
+   },
+   {
+    "source": "wanneerkopen.com",
+    "visites": 1
+   }
+  ],
+  "appareilsBE": {
+   "desktop": 19,
+   "mobile": 68
+  }
+ },
+ "clics": {
+  "total": 79,
+  "payes": 54,
+  "parMarchand": {
+   "Bol": 28,
+   "Vanden Borre": 16,
+   "DreamLand": 12,
+   "Coolblue": 8,
+   "Amazon.com.be": 4,
+   "MediaMarkt": 3,
+   "Amazon.fr": 2,
+   "Cdiscount": 1,
+   "Gomibo": 1,
+   "Joybuy": 1,
+   "Maxi Zoo": 1,
+   "Mr Bricolage": 1,
+   "Zooplus": 1
+  },
+  "parZone": {
+   "autres": 10,
+   "barre": 16,
+   "liste": 46,
+   "quand": 6,
+   "phrase": 1
+  },
+  "parSite": {
+   "quandacheter.com": 52,
+   "wanneerkopen.com": 27
+  },
+  "pages": [
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/smeg-klf04creu-9231378/",
+    "n": 5
+   },
+   {
+    "site": "wanneerkopen.com",
+    "page": "/product/playstation-5-slim-digital-edition-941836/",
+    "n": 5
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/fr/quand-acheter/ps5/",
+    "n": 4
+   },
+   {
+    "site": "wanneerkopen.com",
+    "page": "/product/panasonic-bluray-4k-dp-ub150ef-k-3d-hdr10-2894918/",
+    "n": 4
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/oral-b-io5-brosse-a-dents-electrique-noire-batterie-longue-duree-4210201414803/",
+    "n": 3
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/smeg-klf04bleu-9231309/",
+    "n": 3
+   },
+   {
+    "site": "wanneerkopen.com",
+    "page": "/product/samsung-nq5b4553fbk-u1-4348415/",
+    "n": 3
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/apple-iphone-18-pro-max-512-go-bordeaux-986152/",
+    "n": 2
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/dyson-v16-piston-animal-968612/",
+    "n": 2
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/jura-e4-piano-white-ea-894855/",
+    "n": 2
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/pure-elan-connect-plus-charcoal-4484842/",
+    "n": 2
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/samsung-galaxy-s26-512-go-bleu-clair-5g-975461/",
+    "n": 2
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/siemens-sn87tx02ce-iq700-lave-vaisselle-encastrable-classe-energetique-a-4242003963302/",
+    "n": 2
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/smeg-klf03whmeu-9290719/",
+    "n": 2
+   },
+   {
+    "site": "wanneerkopen.com",
+    "page": "/product/apple-tv-4k-128gb-wifi-ethernet-2022-3097532/",
+    "n": 2
+   }
+  ],
+  "partPayee": 68.4,
+  "tauxClicBE": 90.8
+ },
+ "sections": {
+  "tcg": {
+   "visites": 0,
+   "belgique": 0,
+   "pages": []
+  },
+  "coffrets": {
+   "visites": 0,
+   "belgique": 0,
+   "pages": []
+  }
+ },
+ "awin": {
+  "rejoints": [
+   {
+    "id": 16159,
+    "nom": "DreamLand BE"
+   },
+   {
+    "id": 85165,
+    "nom": "Coolblue BE"
+   }
+  ],
+  "enAttente": [
+   {
+    "id": 8396,
+    "nom": "Cofidis BE"
+   },
+   {
+    "id": 8431,
+    "nom": "Mobile Vikings BE"
+   },
+   {
+    "id": 9226,
+    "nom": "Credafin BE"
+   },
+   {
+    "id": 12648,
+    "nom": "FNAC BE"
+   },
+   {
+    "id": 12878,
+    "nom": "Zooplus BE"
+   },
+   {
+    "id": 21992,
+    "nom": "Startselect BE"
+   },
+   {
+    "id": 22912,
+    "nom": "Kenwood BE"
+   },
+   {
+    "id": 22917,
+    "nom": "Delonghi BE"
+   },
+   {
+    "id": 25207,
+    "nom": "Back Market BE"
+   },
+   {
+    "id": 25798,
+    "nom": "KitchenAid BE"
+   },
+   {
+    "id": 26721,
+    "nom": "AEG BE"
+   },
+   {
+    "id": 26722,
+    "nom": "AEG Shop BE"
+   },
+   {
+    "id": 31173,
+    "nom": "Electro Depot BE"
+   },
+   {
+    "id": 67540,
+    "nom": "Sony BE"
+   },
+   {
+    "id": 68696,
+    "nom": "Maxi Zoo BE"
+   },
+   {
+    "id": 86417,
+    "nom": "tink BE"
+   },
+   {
+    "id": 125388,
+    "nom": "Pro Breeze (BE)"
+   }
+  ],
+  "ventes7j": {
+   "total": 5,
+   "parStatut": {
+    "pending": 5
+   },
+   "parProgramme": {
+    "Coolblue BE": 4,
+    "DreamLand BE": 1
+   }
+  }
+ },
+ "daisycon": {
+  "acceptes": [
+   "Lotana"
+  ],
+  "enAttente": 10,
+  "refuses": 1,
+  "ventes30j": {
+   "total": 0,
+   "enAttente": 0,
+   "acceptees": 0,
+   "refusees": 0,
+   "parProgramme": {}
+  }
+ },
+ "couverture": {
+  "bol": {
+   "fiches": 22648,
+   "avecOffrePayante": 0
+  },
+  "coolblue": {
+   "fiches": 3348,
+   "avecOffrePayante": 0
+  },
+  "costway": {
+   "fiches": 297,
+   "avecOffrePayante": 0
+  },
+  "dreamland": {
+   "fiches": 27,
+   "avecOffrePayante": 1
+  },
+  "ikea": {
+   "fiches": 540,
+   "avecOffrePayante": 0
+  },
+  "maxizoo": {
+   "fiches": 168,
+   "avecOffrePayante": 7
+  },
+  "mrbricolage": {
+   "fiches": 1374,
+   "avecOffrePayante": 583
+  },
+  "vandenborre": {
+   "fiches": 5856,
+   "avecOffrePayante": 3478
+  },
+  "zooplus": {
+   "fiches": 1255,
+   "avecOffrePayante": 297
+  },
+  "zooplusnl": {
+   "fiches": 1059,
+   "avecOffrePayante": 0
+  }
+ },
+ "manque": [],
+ "erreurs": [],
+ "versions": {
+  "nl": {
+   "visites": 70,
+   "belgique": 45,
+   "france": 0,
+   "paysBas": 14
+  },
+  "be": {
+   "visites": 234,
+   "belgique": 41,
+   "france": 96,
+   "paysBas": 0
+  },
+  "fr": {
+   "visites": 10,
+   "belgique": 1,
+   "france": 7,
+   "paysBas": 0
+  }
+ },
+ "bol": {
+  "periode": [
+   "2026-12-06",
+   "2026-12-12"
+  ],
+  "total": 9,
+  "parStatut": {
+   "Open": 9
+  },
+  "dernierImport": "2026-12-13T01:14:32.063Z",
+  "synchro": {
+   "quand": "2026-12-13T01:14:32.063Z",
+   "etat": "ok",
+   "lignes": 9
+  }
+ }
+}

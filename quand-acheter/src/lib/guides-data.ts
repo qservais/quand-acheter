@@ -19,7 +19,7 @@ export const MORE: Guide[] = [
    ]
   },
   {
-   "h": "Réparer plutôt que remplacer",
+   "h": "Faire réparer sa tablette",
    "p": [
     "Pour les modèles mis en vente dans l’Union européenne depuis le 20 juin 2025, la batterie doit garder au moins 80 % de sa capacité après 800 cycles de charge. Les pièces essentielles doivent rester disponibles sept ans après la fin de la vente.",
     "Ces règles ne couvrent pas les tablettes plus anciennes. Pour elles, demandez un devis : changer la batterie n’a de sens que si les mises à jour continuent."
@@ -69,19 +69,19 @@ export const MORE: Guide[] = [
    "h": "Ce qu’ont fait les prix après le Cyber Monday 2026",
    "p": [
     "Les plus fortes hausses touchent des Chromebooks Lenovo : un modèle est passé de 349 à 549 €, un autre de 329 à 499 €. À l’inverse, un Chromebook 2-en-1 de la même marque a baissé de 479 à 389 €.",
-    "Conclusion : « attendre le Black Friday » n’est pas une règle pour les portables. Il faut regarder le prix du modèle précis.",
+    "La date seule ne permet donc pas de savoir si un portable est au bon prix. Comparez le prix du jour à l’historique du modèle.",
     "Méthode : mêmes références, même magasin, prix du 30 novembre 2026 (Cyber Monday) comparé à celui des 12 et 13 décembre. Un écart de 1 % ou moins compte comme stable. Une seule enseigne et une seule année : cela ne prédit pas les prochaines promotions."
    ]
   },
   {
-   "h": "Black Friday, rentrée ou janvier : ce que nous savons",
+   "h": "Rentrée et soldes de janvier : pas encore de chiffres",
    "p": [
     "Nous n’avons pas encore de relevés quotidiens pour une rentrée ou des soldes de janvier. Nous ne pouvons donc pas dire laquelle de ces périodes est la moins chère, et nous mettrons ce guide à jour quand nous le pourrons.",
     "Une offre étudiante se vérifie tout de suite : comparez-la au prix public des autres magasins, pas au prix conseillé de la marque."
    ]
   },
   {
-   "h": "Décider sans parier sur une date",
+   "h": "Fixer son prix d’achat",
    "p": [
     "Choisissez deux modèles qui conviennent, notez leur plus bas prix connu et fixez le prix auquel vous achetez. S’il est atteint, n’attendez pas la prochaine promotion.",
     "Comparez la référence complète : deux portables au nom presque identique peuvent différer par la mémoire, l’écran ou le clavier."
@@ -130,7 +130,7 @@ export const MORE: Guide[] = [
    "h": "L’article a un défaut",
    "p": [
     "« Ni repris ni échangé » ne supprime pas la garantie légale. Pour un défaut de conformité, le vendeur doit d’abord réparer ou remplacer l’article, puis le rembourser si ce n’est pas possible.",
-    "Une exception logique : un défaut signalé clairement avant l’achat, et qui explique la remise, ne peut pas être invoqué ensuite."
+    "Exception : un défaut signalé clairement avant l’achat, et qui explique la remise, ne peut pas être invoqué ensuite."
    ]
   }
  ],
@@ -167,7 +167,7 @@ export const MORE: Guide[] = [
  "cat": null,
  "updated": "2026-12-13",
  "description": "Après le Cyber Monday 2026, 74 téléviseurs sur 83 ont augmenté, mais plus de smartphones ont baissé qu’augmenté. Le bon moment dépend du produit.",
- "answer": "Il n’y a pas un seul bon mois. Pour un téléviseur ou un lave-linge, fin novembre a fait une vraie différence en 2026 : la plupart ont augmenté ensuite. Pour un smartphone, une montre ou des écouteurs, attendre quelques semaines de plus n’a souvent rien coûté.",
+ "answer": "Le bon mois dépend du produit. Fin novembre 2026, les téléviseurs et les lave-linge étaient moins chers : la plupart ont augmenté dans les deux semaines suivantes. Les smartphones, les montres et les écouteurs ont baissé un peu plus souvent qu’ils n’ont augmenté.",
  "resume": [
   "Téléviseurs : 74 sur 83 plus chers deux semaines après le Cyber Monday.",
   "Lave-linge : 41 sur 65 plus chers, 10 moins chers.",
@@ -177,16 +177,16 @@ export const MORE: Guide[] = [
  ],
  "sections": [
   {
-   "h": "Téléviseurs et lave-linge : fin novembre compte vraiment",
+   "h": "Téléviseurs et lave-linge : des prix en hausse en décembre",
    "p": [
     "La moitié des téléviseurs comparés ont pris plus de 12 % en deux semaines. Un Sony Bravia 6 65 pouces est passé de 1 599 à 1 799 €, un LG NU800 75 pouces de 699 à 949 €.",
-    "Même mouvement pour les lave-linge : un Bosch WGN25605FG est passé de 874 à 1 149 €. Si vous avez raté la promotion et que rien ne presse, suivez le prix au lieu d’acheter en décembre."
+    "Les lave-linge ont augmenté aussi : un Bosch WGN25605FG est passé de 874 à 1 149 €. Si le vôtre fonctionne encore, suivez le prix au lieu d’acheter en décembre."
    ]
   },
   {
-   "h": "Smartphones, montres et écouteurs : regardez le modèle",
+   "h": "Smartphones, montres et écouteurs : des écarts d’un modèle à l’autre",
    "p": [
-    "Ici, les hausses et les baisses se compensent. Le Galaxy S26 blanc 256 Go est passé de 799 à 1 089 €, alors que le Pixel 10 Pro XL 256 Go est descendu de 999 à 849 €. Le calendrier ne dit rien d’utile sans la courbe du modèle."
+    "Le Galaxy S26 blanc 256 Go est passé de 799 à 1 089 €, alors que le Pixel 10 Pro XL 256 Go est descendu de 999 à 849 €. Consultez la courbe de prix du modèle avant d’acheter."
    ]
   },
   {
@@ -212,7 +212,7 @@ export const MORE: Guide[] = [
  "topic": "Maison",
  "cat": "maison-connectee",
  "updated": "2026-12-13",
- "description": "Pèse-personne : 5 € d’écart. Purificateur d’air : plus de 100 €. Nos prix relevés en décembre 2026, et quand la connexion sert vraiment.",
+ "description": "Pèse-personne : 5 € d’écart. Purificateur d’air : plus de 100 €. Nos prix relevés en décembre 2026, les frais après l’achat et les points à vérifier.",
  "answer": "L’écart va de presque rien à plus de 100 € selon l’appareil. Au 13 décembre 2026, le prix médian d’un pèse-personne connecté était de 35 €, contre 30 € pour les autres. Pour un purificateur d’air, il montait à 265 €, contre 158 €.",
  "sections": [
   {
@@ -225,15 +225,15 @@ export const MORE: Guide[] = [
   {
    "h": "Les frais après l’achat",
    "p": [
-    "Cherchez deux lignes avant de payer : l’abonnement, fréquent pour garder les images d’une caméra, et le pont à acheter en plus pour certaines ampoules ou capteurs.",
+    "Une caméra demande souvent un abonnement pour garder les images. Certaines ampoules et certains capteurs ont besoin d’un pont, vendu à part. Ajoutez ces frais au prix de l’appareil.",
     "La veille pèse peu : un appareil qui consomme 2 W en permanence utilise environ 17,5 kWh par an."
    ]
   },
   {
-   "h": "Trois questions pour décider",
+   "h": "À vérifier avant d’acheter",
    "p": [
-    "Que ferez-vous avec l’application chaque semaine ? Si la réponse est « recevoir une notification de fin de lavage », gardez votre argent. Si c’est suivre une courbe de poids ou couper un chauffage à distance, la connexion a un usage.",
-    "L’appareil marche-t-il sans application ni internet ? Et jusqu’à quand la marque promet-elle des mises à jour ? Si la fiche ne répond pas, demandez au vendeur avant d’acheter."
+    "Regardez ce que fait l’application. Sur un lave-linge, elle prévient surtout de la fin du cycle. Sur un chauffage, elle permet de l’éteindre à distance, et sur un pèse-personne de garder l’historique du poids.",
+    "Vérifiez aussi que l’appareil fonctionne sans application ni internet, et jusqu’à quand la marque promet des mises à jour. Si la fiche ne le dit pas, demandez au vendeur."
    ]
   }
  ],
@@ -266,7 +266,7 @@ export const MORE: Guide[] = [
    "h": "La taille en pratique",
    "p": [
     "Le 11 pouces mesure 24,8 sur 17,9 cm, le 13 pouces 28,1 sur 21,5 cm. Les deux font 6,1 mm d’épaisseur. Les 150 g de plus se sentent vite quand on lit au lit ou debout.",
-    "Posé sur une table, le rapport s’inverse : le 13 pouces affiche deux applications confortablement et laisse plus de place au dessin."
+    "Sur une table, le 13 pouces est plus confortable pour dessiner ou afficher deux applications côte à côte."
    ]
   },
   {
@@ -279,7 +279,7 @@ export const MORE: Guide[] = [
   {
    "h": "Taille ou stockage ?",
    "p": [
-    "À budget fixe, demandez-vous ce qui vous manquera. Le stockage ne s’ajoute pas après l’achat : un 11 pouces en 256 Go sert plus longtemps qu’un 13 pouces en 128 Go si vous gardez des vidéos ou des fichiers hors ligne."
+    "Le stockage ne s’ajoute pas après l’achat. Si vous gardez des vidéos ou des fichiers hors ligne, préférez un 11 pouces en 256 Go à un 13 pouces en 128 Go. Au 13 décembre 2026, il coûtait aussi moins cher : 829 € contre 899 € chez Coolblue."
    ]
   }
  ],
@@ -511,8 +511,8 @@ export const MORE: Guide[] = [
    {
     "h": "Haut de gamme : quand attendre la nouvelle génération ?",
     "p": [
-     "Attendez si vous achetez entre janvier et mars et que vous voulez le tout dernier modèle : les nouvelles séries arrivent au printemps. Comptez alors plusieurs mois avant les premières vraies remises.",
-     "Pour payer moins, faites l’inverse. Un Oled ou un Mini-LED haut de gamme de l’année en cours est plus intéressant en novembre, quand les remises sont larges et les tailles encore disponibles."
+     "Les nouvelles séries arrivent au printemps. Si vous voulez le tout dernier modèle et que vous achetez entre janvier et mars, attendez leur sortie.",
+     "Si le prix passe avant, visez fin novembre. Chez Coolblue, 74 téléviseurs sur 83 coûtaient plus cher deux semaines après le Cyber Monday 2026."
     ]
    }
   ],

@@ -18,7 +18,7 @@ const jour = (d: string) => new Date(d).toLocaleDateString("fr-BE", { weekday: "
 const s = nextSales(), open = new Date().toISOString().slice(0, 10) >= s.from, year = s.from.slice(0, 4);
 // « 2-31 janvier » : la forme courte pour le titre, qui doit tenir dans les 60 signes environ affichés par Google.
 const plage = (a: string, b: string) => { const m = (d: string) => new Date(d).toLocaleDateString("fr-BE", { month: "long", timeZone: "UTC" }), j = (d: string) => String(Number(d.slice(8, 10))); return m(a) === m(b) ? `${j(a)}-${j(b)} ${m(b)}` : `${j(a)} ${m(a)}-${j(b)} ${m(b)}`; };
-const titre = `${s.name} ${year} Belgique : ${plage(s.from, s.to)}, vrais prix`;
+const titre = `${s.name} ${year} Belgique : dates (${plage(s.from, s.to)}) et baisses du jour`;
 // Description courte (moins de 155 signes) : les dates d'abord, puis ce que la page montre en plus.
 export const metadata = share({ title: titre, absolute: sansMarque(titre, SITE_NAME), description: `${s.name} ${year} en Belgique ${court(s.from, s.to)} : dates légales, règles, et prix relevés chaque jour pour voir quelles baisses sont réelles.`, path: "/soldes/", img: "soldes" });
 export default function Page() { const run = meta().lastRun?.slice(0, 10) ?? "";

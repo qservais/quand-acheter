@@ -1,4 +1,5 @@
 import { Fragment } from "react";
+import RECETTES from "../../../../data/recettes-liees.json";
 import BonASavoir from "@/components/BonASavoir";
 import Banniere, { pourGrille } from "@/components/Banniere";
 import CaseGrille from "@/components/CaseGrille";
@@ -119,6 +120,7 @@ export default async function Page({ params }: { params: Promise<{ cat: string }
     {jeu(c.slug) && (() => { const j = jeu(c.slug)!, n = j.officiels[0]; return <><h2>Prochaines sorties</h2><div className="chips"><a href={j.path}>{n ? <>Nouvelle extension {j.nom} : {quand(n)}</> : <>Prochaines sorties {j.nom}</>}</a></div></>; })()}
     {GUIDES.some((g) => g.cat === c.slug) && <><h2>Bien choisir</h2><div className="gl">{GUIDES.filter((g) => g.cat === c.slug).map((g) => <a key={g.slug} href={`/guides/${g.slug}/`}><span><b>{fine(g.title)}</b><small>{fine(g.description)}</small></span></a>)}</div></>}
     {drops.length >= 3 && <section><h2>Les baisses déjà vues</h2><div className="dv-wrap" tabIndex={0} role="group" aria-label="Baisses déjà vues"><table className="dv"><thead><tr><th scope="col">Modèle</th><th scope="col">Plus haut connu</th><th scope="col">Aujourd’hui</th><th scope="col">Écart</th></tr></thead><tbody>{drops.map((x) => <tr key={x.p.id}><th scope="row"><a href={`/produit/${x.p.slug}/`}>{x.p.name}</a></th><td>{rond(x.hi)} <small>{x.hd}</small></td><td>{rond(x.now)}</td><td><b>−{Math.round(x.off * 100)} %</b></td></tr>)}</tbody></table></div></section>}
+    {c.slug in RECETTES && <section className="cat-recettes"><h2>À cuisiner avec</h2><p>Trois idées rapides de notre site ami <a href="https://jecuisinequoi.com/">Je cuisine quoi</a>{"\u00a0"}:</p><ul>{RECETTES[c.slug as keyof typeof RECETTES].map((r) => <li key={r.url}><a href={r.url}>{r.titre}</a> <small>({r.temps}{"\u00a0"}min)</small></li>)}</ul></section>}
     {faq.length > 0 && <section className="pp-faq qa-faq"><h2>Questions fréquentes</h2>{faq.map((x, i) => <details key={x.q} className="acc" open={i === 0}><summary>{fine(x.q)}</summary><p>{fine(x.a)}</p></details>)}</section>}
     <h2>Les mois les plus favorables</h2>
     <ol className="year">{MONTHS.map((m, i) => { const on = c.bestMonths.includes(i + 1), now = new Date().getMonth() === i; return <li key={m} className={`${on ? "best" : ""}${now ? " now" : ""}`}><span>{m[0].toUpperCase() + m.slice(1)}</span>{on && <small>favorable</small>}{now && !on && <small>ce mois-ci</small>}</li>; })}</ol>

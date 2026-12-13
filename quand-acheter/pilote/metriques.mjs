@@ -97,6 +97,10 @@ async function awin() {
   };
   const prog = async (rel) => (await get(`programmes?relationship=${rel}&countryCode=BE`)).map((p) => ({ id: p.id, nom: p.name }));
   const publics = { rejoints: await prog("joined"), enAttente: await prog("pending") };
+  // Programmes belges refusés ou jamais demandés : de quoi choisir où (re)postuler. Noms et secteurs seulement, aucun chiffre.
+  const autres = async (rel) => (await get(`programmes?relationship=${rel}&countryCode=BE`)).map((p) => ({ id: p.id, nom: p.name, secteur: p.primarySector?.name ?? p.primaryRegion?.name ?? null }));
+  publics.refuses = await autres("rejected").catch(() => null);
+  publics.nonRejoints = await autres("notjoined").catch(() => null);
   // Transactions des 7 derniers jours (les ventes arrivent avec retard), regroupées par statut.
   const debut = new Date(Date.parse(jour) - 6 * 864e5).toISOString().slice(0, 10);
   const tx = await get(`transactions/?startDate=${debut}T00:00:00&endDate=${jour}T23:59:59&timezone=UTC&dateType=transaction`);

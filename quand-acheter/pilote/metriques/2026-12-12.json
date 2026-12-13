@@ -1,6 +1,6 @@
 {
  "jour": "2026-12-12",
- "genere": "2026-12-13T05:50:41.811Z",
+ "genere": "2026-12-13T20:05:59.179Z",
  "visites": {
   "total": 314,
   "belgique": 87,
@@ -92,17 +92,17 @@
    },
    {
     "site": "quandacheter.com",
-    "page": "/quand-acheter/ps5/",
-    "visites": 2
-   },
-   {
-    "site": "quandacheter.com",
     "page": "/produit/jbl-partybox-stage-320-black-0008764/",
     "visites": 2
    },
    {
     "site": "wanneerkopen.com",
     "page": "/product/msi-katana-15-hx-b14wfk-074be-gaming-laptop-core-i7-rtx-5060-16gb-512gb-4711377347488/",
+    "visites": 2
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/quand-acheter/ps5/",
     "visites": 2
    },
    {
@@ -117,7 +117,7 @@
    },
    {
     "site": "wanneerkopen.com",
-    "page": "/product/tp-link-tl-wa1201-access-point-2608510/",
+    "page": "/product/dreame-x50-ultra-complete-white-959386/",
     "visites": 1
    }
   ],
@@ -326,6 +326,10 @@
     "nom": "KitchenAid BE"
    },
    {
+    "id": 26203,
+    "nom": "VidaXL BE"
+   },
+   {
     "id": 26721,
     "nom": "AEG BE"
    },
@@ -338,6 +342,14 @@
     "nom": "Electro Depot BE"
    },
    {
+    "id": 40178,
+    "nom": "Figopet BE"
+   },
+   {
+    "id": 63342,
+    "nom": "ACER BE"
+   },
+   {
     "id": 67540,
     "nom": "Sony BE"
    },
@@ -346,12 +358,745 @@
     "nom": "Maxi Zoo BE"
    },
    {
+    "id": 69684,
+    "nom": "Rowenta BE"
+   },
+   {
+    "id": 69688,
+    "nom": "Tefal BE"
+   },
+   {
+    "id": 72191,
+    "nom": "Harman Kardon BE"
+   },
+   {
+    "id": 72223,
+    "nom": "JBL BE"
+   },
+   {
+    "id": 78518,
+    "nom": "Moulinex BE"
+   },
+   {
+    "id": 81521,
+    "nom": "Medpets BE"
+   },
+   {
+    "id": 81675,
+    "nom": "SharkNinja BE"
+   },
+   {
     "id": 86417,
     "nom": "tink BE"
    },
    {
     "id": 125388,
     "nom": "Pro Breeze (BE)"
+   },
+   {
+    "id": 127983,
+    "nom": "Conrad BE"
+   },
+   {
+    "id": 129095,
+    "nom": "LG BE"
+   },
+   {
+    "id": 130001,
+    "nom": "Honor BENELUX"
+   },
+   {
+    "id": 132015,
+    "nom": "Brickworld - BNL"
+   }
+  ],
+  "refuses": [
+   {
+    "id": 8316,
+    "nom": "LaRedoute_BE_AW",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 9225,
+    "nom": "Samsung BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 12677,
+    "nom": "Vanden Borre BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 16756,
+    "nom": "Campusshop BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 46965,
+    "nom": "Action BE-NL",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 48733,
+    "nom": "Action BE-FR",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 114630,
+    "nom": "Xiaomi BE",
+    "secteur": "Belgium"
+   }
+  ],
+  "nonRejoints": [
+   {
+    "id": 8291,
+    "nom": "JBC BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 8298,
+    "nom": "Myprotein BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 8299,
+    "nom": "Spartoo BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 8319,
+    "nom": "JD Sports BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 8355,
+    "nom": "SuitableShop BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 8356,
+    "nom": "Medirectbank BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 8383,
+    "nom": "Lounge by Zalando BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 8399,
+    "nom": "Parship BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 8419,
+    "nom": "Buyway BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 8420,
+    "nom": "Europcar BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 8425,
+    "nom": "Rendez-vous BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 8500,
+    "nom": "Marley Spoon BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 8510,
+    "nom": "Tom Tailor BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 8521,
+    "nom": "Topvintage BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 8523,
+    "nom": "Santander Consumer Bank BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 8626,
+    "nom": "autobandenmarkt / 123pneus BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 8700,
+    "nom": "Tirendo BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 9273,
+    "nom": "Kees Smit BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 10152,
+    "nom": "Lampen24 BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 10871,
+    "nom": "Hunkemoller BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 10913,
+    "nom": "Zeb.be BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 12398,
+    "nom": "Takeaway.com BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 12883,
+    "nom": "Tennis-Point BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 13006,
+    "nom": "OTTO Office BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 13650,
+    "nom": "Holland & Barrett BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 14903,
+    "nom": "Europ -Assistance BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 15469,
+    "nom": "Vision Direct BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 16128,
+    "nom": "Blue Tomato BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 16320,
+    "nom": "ICI PARIS XL BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 16979,
+    "nom": "Babor BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 17101,
+    "nom": "Onlinetapijten BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 17936,
+    "nom": "Collect & Go BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 18373,
+    "nom": "Lentiamo BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 18641,
+    "nom": "Schäfer Shop BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 19133,
+    "nom": "EasyToys BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 19486,
+    "nom": "Kaspersky Benelux",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 20086,
+    "nom": "Skinnylove BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 20586,
+    "nom": "VBS-Hobby BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 20839,
+    "nom": "PrintAbout BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 21928,
+    "nom": "Van Kooten Tuin en Buiten Leven BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 22561,
+    "nom": "BioProphyl NL - BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 22608,
+    "nom": "Lusini  BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 22892,
+    "nom": "Yoin BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 23118,
+    "nom": "Samsonite BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 23330,
+    "nom": "Willie BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 23653,
+    "nom": "Emma BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 23872,
+    "nom": "Kaiser Kraft BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 24021,
+    "nom": "Energie BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 24310,
+    "nom": "Test-Aankoop BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 25299,
+    "nom": "Wifina BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 25584,
+    "nom": "Travelcard laadpas - Tankkaart BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 25632,
+    "nom": "Wondercruises BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 25833,
+    "nom": "Lampenlicht - BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 25848,
+    "nom": "Lampeetlumiere - BE FR",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 27022,
+    "nom": "Douglas_BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 27580,
+    "nom": "Gear 4 Music BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 28109,
+    "nom": "Home-Use Security en Business Software BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 28611,
+    "nom": "Sinful BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 30973,
+    "nom": "CKS Fashion BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 31111,
+    "nom": "HBM Machines BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 31437,
+    "nom": "Brax BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 31649,
+    "nom": "XXL Nutrition BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 31669,
+    "nom": "OfficeCity BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 31770,
+    "nom": "Ubuy - BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 33053,
+    "nom": "Loberon BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 34785,
+    "nom": "Mesfournisseurs BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 35355,
+    "nom": "Ekoi BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 37314,
+    "nom": "Andlight BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 38872,
+    "nom": "Bazta BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 39220,
+    "nom": "Tempur BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 39532,
+    "nom": "PointCarré BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 39928,
+    "nom": "Large BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 39950,
+    "nom": "Wanapix BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 41248,
+    "nom": "Body & Fit BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 42582,
+    "nom": "Hoedshop.be",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 43521,
+    "nom": "Ulla Popken BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 44077,
+    "nom": "The Fashion Store BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 44705,
+    "nom": "Vino - BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 47637,
+    "nom": "Corendon Airlines BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 49513,
+    "nom": "Bungalow.net NL BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 53945,
+    "nom": "Flibco Global",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 62475,
+    "nom": "Atelier Goldner BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 63036,
+    "nom": "Hallmark BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 65386,
+    "nom": "Knivesandtools BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 69420,
+    "nom": "Brandsaver BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 75332,
+    "nom": "DeubaXXL BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 75812,
+    "nom": "Dog Chef BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 77000,
+    "nom": "adidas BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 79716,
+    "nom": "BollyWolly BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 82533,
+    "nom": "Pneus - BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 84311,
+    "nom": "Parfumdreams BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 104791,
+    "nom": "Flaconi BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 105523,
+    "nom": "Verisure BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 105827,
+    "nom": "Albelli BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 110550,
+    "nom": "Farmaline BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 110892,
+    "nom": "Flixbus BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 111342,
+    "nom": "Milk Bar Babystore",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 111570,
+    "nom": "Vivara BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 116675,
+    "nom": "e-Boekhouden BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 117159,
+    "nom": "MS Mode BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 117595,
+    "nom": "Groupon BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 118357,
+    "nom": "DPT Antwerp",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 118445,
+    "nom": "Stronger BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 118803,
+    "nom": "Lyca Mobile BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 118873,
+    "nom": "Accountable BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 119091,
+    "nom": "Smallable HK",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 119165,
+    "nom": "Babubas BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 119397,
+    "nom": "Happy Size - BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 120133,
+    "nom": "Yves Rocher BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 120137,
+    "nom": "Autodoc BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 120185,
+    "nom": "Onderdelen24 BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 120187,
+    "nom": "pieces24 BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 120415,
+    "nom": "Autodoc LU",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 120926,
+    "nom": "Skisport BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 122348,
+    "nom": "Valege BE PRM",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 122394,
+    "nom": "BBODY EU",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 124100,
+    "nom": "MSC Cruises BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 125176,
+    "nom": "Watery BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 126091,
+    "nom": "NIBC BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 126247,
+    "nom": "DAZN Belgium",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 126273,
+    "nom": "DAZN Creators Belgium",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 127849,
+    "nom": "Tupperware (BE)",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 128669,
+    "nom": "Sunny Cars BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 128829,
+    "nom": "VIP Cars (BE)",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 129079,
+    "nom": "Just Russel Belgium",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 129669,
+    "nom": "Vonroc BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 129995,
+    "nom": "Transgroom",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 130043,
+    "nom": "SNCF Connect BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 130287,
+    "nom": "HUPSA Kindermode (BE)",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 131900,
+    "nom": "GSMnet BE",
+    "secteur": "Belgium"
    }
   ],
   "ventes7j": {
@@ -381,7 +1126,7 @@
  },
  "couverture": {
   "bol": {
-   "fiches": 22648,
+   "fiches": 22657,
    "avecOffrePayante": 0
   },
   "coolblue": {
@@ -397,7 +1142,7 @@
    "avecOffrePayante": 1
   },
   "ikea": {
-   "fiches": 540,
+   "fiches": 975,
    "avecOffrePayante": 0
   },
   "maxizoo": {
@@ -406,11 +1151,11 @@
   },
   "mrbricolage": {
    "fiches": 1374,
-   "avecOffrePayante": 583
+   "avecOffrePayante": 584
   },
   "vandenborre": {
    "fiches": 5856,
-   "avecOffrePayante": 3478
+   "avecOffrePayante": 3487
   },
   "zooplus": {
    "fiches": 1255,
@@ -452,9 +1197,9 @@
   "parStatut": {
    "Open": 9
   },
-  "dernierImport": "2026-12-13T01:14:32.063Z",
+  "dernierImport": "2026-12-13T15:50:35.337Z",
   "synchro": {
-   "quand": "2026-12-13T01:14:32.063Z",
+   "quand": "2026-12-13T15:50:35.337Z",
    "etat": "ok",
    "lignes": 9
   }

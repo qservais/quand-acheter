@@ -1,6 +1,6 @@
 {
  "jour": "2026-12-13",
- "genere": "2026-12-14T05:50:32.101Z",
+ "genere": "2026-12-14T22:58:20.953Z",
  "visites": {
   "total": 675,
   "belgique": 114,
@@ -1102,12 +1102,12 @@
    }
   ],
   "ventes7j": {
-   "total": 4,
+   "total": 5,
    "parStatut": {
-    "pending": 4
+    "pending": 5
    },
    "parProgramme": {
-    "Coolblue BE": 3,
+    "Coolblue BE": 4,
     "DreamLand BE": 1
    }
   }
@@ -1128,11 +1128,11 @@
  },
  "couverture": {
   "bol": {
-   "fiches": 22409,
+   "fiches": 22618,
    "avecOffrePayante": 0
   },
   "coolblue": {
-   "fiches": 3105,
+   "fiches": 3522,
    "avecOffrePayante": 0
   },
   "costway": {
@@ -1144,7 +1144,7 @@
    "avecOffrePayante": 1
   },
   "ikea": {
-   "fiches": 879,
+   "fiches": 1699,
    "avecOffrePayante": 0
   },
   "maxizoo": {
@@ -1156,15 +1156,15 @@
    "avecOffrePayante": 585
   },
   "vandenborre": {
-   "fiches": 5743,
-   "avecOffrePayante": 3395
+   "fiches": 5791,
+   "avecOffrePayante": 3455
   },
   "zooplus": {
-   "fiches": 1189,
-   "avecOffrePayante": 285
+   "fiches": 1262,
+   "avecOffrePayante": 293
   },
   "zooplusnl": {
-   "fiches": 1041,
+   "fiches": 1072,
    "avecOffrePayante": 0
   }
  },
@@ -1195,15 +1195,15 @@
    "2026-12-07",
    "2026-12-13"
   ],
-  "total": 9,
+  "total": 10,
   "parStatut": {
-   "Open": 9
+   "Open": 10
   },
-  "dernierImport": "2026-12-13T21:17:03.600Z",
+  "dernierImport": "2026-12-14T14:10:46.819Z",
   "synchro": {
-   "quand": "2026-12-13T21:17:03.600Z",
+   "quand": "2026-12-14T14:10:46.819Z",
    "etat": "ok",
-   "lignes": 9
+   "lignes": 10
   }
  }
 }

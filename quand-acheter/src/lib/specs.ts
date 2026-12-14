@@ -22,23 +22,23 @@ export function specs(p: Pick<Product, "gtin">): Specs | null {
 // Caractéristiques qui décident d'un achat, par rayon : motifs cherchés dans les noms de la fiche bol (français, sinon néerlandais),
 // dans l'ordre d'affichage. Le libellé affiché est le nôtre, court et constant d'une fiche à l'autre.
 type Cle = [libelle: string, motif: RegExp, exclu?: RegExp];
-const ECRAN: Cle = ["Écran", /^(taille (de l'|d'|de l’)?ecran|diagonale|schermdiagonaal|beeldschermdiagonaal|schermgrootte)/];
+const ECRAN: Cle = ["Écran", /^((taille|dimensions?) (de l'|d'|de l’)?ecran|diagonale|schermdiagonaal|beeldschermdiagonaal|schermgrootte)/];
 const RESOL: Cle = ["Résolution", /^(resolution|resolutie|beeldresolutie)( (de l'|d'|de l’)?ecran)?$/];
 const BATT: Cle = ["Batterie", /(capacite (de la )?batterie|batterijcapaciteit|accucapaciteit|capaciteit (van de )?(accu|batterij))/];
 const AUTO: Cle = ["Autonomie", /(autonomie|gebruiksduur|batterijduur|accuduur|speeltijd|looptijd)/, /veille|stand-?by|charge|opladen/];
 const STOCK: Cle = ["Stockage", /^(capacite (de )?(stockage|memoire interne)|memoire interne|stockage|opslagcapaciteit|intern geheugen|totale opslagcapaciteit|capaciteit ssd|ssd capaciteit|capacite ssd)/];
-const RAM: Cle = ["Mémoire vive", /^(memoire vive|ram|werkgeheugen|intern werkgeheugen|geheugen \(ram\)|ram-geheugen|capacite (de la )?ram)/];
+const RAM: Cle = ["Mémoire vive", /^(memoire vive|memoire ram|ram|werkgeheugen|intern werkgeheugen|geheugen \(ram\)|ram-geheugen|capacite (de la )?ram)/];
 const PROC: Cle = ["Processeur", /^(processeur|modele (du )?processeur|processor|processormodel|type processor|chipset)$/];
 const OS: Cle = ["Système", /^(systeme d'exploitation|systeme d’exploitation|besturingssysteem|os)$/];
 const POIDS: Cle = ["Poids", /^(poids( du produit| net)?|gewicht( van het product)?|productgewicht)$/];
-const DIM: Cle = ["Dimensions", /^(dimensions|afmetingen)( du produit| van het product)?/];
+const DIM: Cle = ["Dimensions", /^(dimensions|afmetingen)( du produit| van het product)?$/];
 const PUISS: Cle = ["Puissance", /^(puissance( maximale| nominale)?|vermogen|maximaal vermogen|opgenomen vermogen)$/];
 const ENERGIE: Cle = ["Classe énergétique", /(classe energetique|classe d'efficacite energetique|energieklasse|energielabel|energie-efficientieklasse)/];
 const BRUIT: Cle = ["Bruit", /(niveau sonore|niveau de bruit|geluidsniveau|geluidsproductie)/];
 const CAPA: Cle = ["Capacité", /^(capacite( de chargement| du tambour| nette| totale| utile)?|capaciteit|inhoud|netto inhoud|vulgewicht|laadvermogen)$/];
 const COUL: Cle = ["Couleur", /^(couleur|kleur)$/];
-const PHOTO: Cle = ["Appareil photo", /(resolution (de l'|de l’)?appareil photo (arriere|principal)|appareil photo arriere|camera ?resolutie|hoofdcamera|achtercamera)/];
-const RECH: Cle = ["Charge rapide", /(charge rapide|snelladen|snellaad)/];
+const PHOTO: Cle = ["Appareil photo", /(^megapixels$|resolution (de l'|de l’)?appareil photo (arriere|principal)|appareil photo arriere|camera ?resolutie|hoofdcamera|achtercamera)/];
+const RECH: Cle = ["Charge rapide", /(charge rapide|chargement rapide|snelladen|snellaad)/];
 const ANC: Cle = ["Réduction de bruit", /(reduction (active )?(du )?bruit|noise cancelling|ruisonderdrukking)/];
 const ASP: Cle = ["Aspiration", /(puissance d'aspiration|puissance d’aspiration|zuigkracht)/];
 const HZ: Cle = ["Fréquence", /(frequence de rafraichissement|taux de rafraichissement|verversingssnelheid|refresh rate)/];
@@ -77,6 +77,11 @@ const PAR: Record<string, Cle[]> = {
   powerbanks: [BATT, ["Puissance de sortie", /(puissance de sortie|uitgangsvermogen)/], CONNEX],
 };
 const COMMUNS: Cle[] = [PUISS, CAPA, ENERGIE, DIM, POIDS, COUL];
+// Valeurs de bol à la française : « 64 GB » → « 64 Go », « 4.7 in » → « 4,7″ », « 12 Megapixel » → « 12 Mpx ».
+export const joli = (v: string) => v
+  .replace(/(\d)\s*TB\b/g, "$1 To").replace(/(\d)\s*GB\b/g, "$1 Go").replace(/(\d)\s*MB\b/g, "$1 Mo")
+  .replace(/^(\d+(?:\.\d+)?)\s*(?:in|inch|")$/i, (_, n) => `${n.replace(".", ",")}″`)
+  .replace(/(\d)\s*Mega ?pixels?\b/gi, "$1 Mpx").replace(/^(\d+)\.(\d+)(\s|$)/, "$1,$2$3");
 const sans = (t: string) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
 // Les caractéristiques à montrer en premier : celles du rayon trouvées dans la fiche, puis les communes (puissance, poids…).
 export function cles(cat: string, s: Specs | null, n = 8): [string, string][] {
@@ -85,7 +90,7 @@ export function cles(cat: string, s: Specs | null, n = 8): [string, string][] {
   for (const [lib, re, ex] of [...(PAR[cat] ?? []), ...COMMUNS]) {
     if (out.length >= n || vus.has(lib)) continue;
     const t = tout.find(([k, v]) => re.test(k) && !ex?.test(k) && v.length <= 80);
-    if (t) { out.push([lib, t[1]]); vus.add(lib); }
+    if (t) { out.push([lib, joli(t[1])]); vus.add(lib); }
   }
   return out;
 }

@@ -43,7 +43,7 @@ const body = Hanken_Grotesk({ subsets: ["latin"], variable: "--body" });
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   // Icône iPhone en PNG avec extension : le serveur ajoute un « / » aux chemins sans extension (ancien /apple-icon en 404).
-  icons: { apple: "/icones/180.png" },
+  icons: { icon: [{ url: "/icones/180.png", type: "image/png", sizes: "180x180" }], apple: "/icones/180.png" },
   title: { default: `J’achète ou j’attends ? Prix high-tech en Belgique | ${SITE_NAME}`, template: `%s | ${SITE_NAME}` },
   openGraph: { type: "website", locale: "fr_BE", siteName: SITE_NAME, images: [{ url: "/partage/accueil.png", width: 1200, height: 630, alt: SITE_NAME }] },
   twitter: { card: "summary_large_image" },

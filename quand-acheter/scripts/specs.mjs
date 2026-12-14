@@ -34,7 +34,7 @@ for (let i = 0; i < file.length && Date.now() < FIN; i += 10) {
     const a = db[e]?.a ? { a: db[e].a } : {}; // description Awin gardée
     if (!x || (!x.d && !x.g?.length)) { db[e] = { t: JOUR, x: 1, ...a }; vides++; } else { db[e] = { t: JOUR, ...(x.d ? { d: x.d } : {}), ...(x.g?.length ? { g: x.g } : {}), ...a }; lus++; }
   }
-  await sleep(1500);
+  await sleep(500);
 }
 await ecrire();
 console.log(`[specs] ${lus} fiches techniques lues, ${vides} vides, ${[...eans.keys()].filter(vieux).length}/${eans.size} codes-barres restants`);

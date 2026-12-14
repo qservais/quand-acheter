@@ -1,0 +1,30 @@
+name: Fiches techniques bol
+# Caractéristiques des produits (scripts/specs.mjs) : chaque heure, nuit comprise, à :35 (loin des flux à :05 et des photos du serveur à :10).
+# Jusqu'à 600 codes-barres par passage ; le script s'arrête de lui-même au plafond d'appels bol (functions/api/bol.js), réserve des visiteurs gardée.
+# Enregistré sans publier : les fiches partent avec la prochaine publication.
+on:
+  schedule: [{ cron: "35 * * * *" }]
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: { group: collect, cancel-in-progress: false }
+jobs:
+  specs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults: { run: { working-directory: quand-acheter } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Caractéristiques des produits (catalogue bol)
+        timeout-minutes: 14
+        run: node scripts/specs.mjs
+        env: { BOL_SPECS: "600" }
+      - name: Enregistrer
+        run: |
+          git config user.name "quandacheter-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/specs
+          if git diff --cached --quiet; then echo "Aucune fiche neuve."; exit 0; fi
+          git commit -qm "[CF-Pages-Skip] Fiches techniques bol $(date -u +%FT%H:%MZ)"
+          for i in 1 2 3 4; do git pull -q --rebase --autostash && git push -q && break; sleep 15; done

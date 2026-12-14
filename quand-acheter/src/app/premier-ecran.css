@@ -12,6 +12,7 @@
 .rz :is(.u-k,.tcg-k,.lg-k,.jt-haut dl) dt{font-size:13px}
 /* Compteurs compacts : sans les décorations des grands compteurs d'univers (cote des meubles, vis, médaille), qui barraient le texte. */
 .rz.rz :is(.u-k,.tcg-k,.lg-k,.jt-haut dl)>div{padding:6px 12px}.rz :is(.u-k,.tcg-k,.lg-k,.jt-haut dl)>div::before,.rz :is(.u-k,.tcg-k,.lg-k,.jt-haut dl)>div::after{display:none}
+.rz.u-meubles-tete .u-k{margin-bottom:24px}.rz:is(.u-brico-tete,.u-cuisine-tete) .u-k{margin-bottom:12px}
 .rz :is(.u-k,.tcg-k,.lg-k,.jt-haut dl) dd{margin:0;font-size:16px;line-height:1.2}
 .rz .lg-k div::before{display:none}
 .rz :is(.u-haut,.lg-haut,.jt-haut){margin:0}

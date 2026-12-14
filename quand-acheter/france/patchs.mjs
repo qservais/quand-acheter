@@ -85,7 +85,7 @@ export const PATCHS = [
   [FICHE, "<Offres slug={p.slug}", "{list.length > 0 && <Offres slug={p.slug}"],
   [FICHE, "list={lignes} />", "list={lignes} />}"],
   [FICHE, '<ul className="pp-else" aria-label="Comparer aussi">',
-    '{!list.length && <p className="po-best">{autres.length ? <>Pas encore de prix relevé chez une boutique qui livre la France. Cherchez ce modèle chez :</> : <>Ce modèle n’est vendu que par un magasin belge qui ne livre pas la France.</>}</p>}<ul className="pp-else" aria-label="Boutiques qui livrent la France">'],
+    '{!list.length && <p className="po-best">{autres.length ? <>Pas encore de prix relevé chez une boutique qui livre la France. Cherchez ce modèle chez :</> : <>Ce modèle n’est vendu que par un magasin belge qui ne livre pas la France.</>}</p>}{!list.length && autres[0] && <p><a className="pp-buy" href={autres[0].url} rel={`${autres[0].aff ? "sponsored " : ""}nofollow noopener`} target="_blank" data-m={autres[0].name} data-z="fiche">Voir chez {autres[0].name} <span aria-hidden="true">↗</span></a></p>}<ul className="pp-else" aria-label="Boutiques qui livrent la France">'],
   [FICHE, '<h2 id="prix">Évolution du prix</h2>', '<h2 id="prix">Évolution du prix{releveFr(p) ? "" : " en Belgique"}</h2>'],
   [FICHE, '<p className="pp-lead"><LeadVif', '<p className="pp-lead">{!releveFr(p) && "Relevés faits en Belgique : un repère de tendance pour la France. "}<LeadVif'],
   [FICHE, "chez {lead.nom} au {lead.jour}.", "chez {lead.nom}{releveFr(p) ? \"\" : \" (Belgique)\"} au {lead.jour}."],

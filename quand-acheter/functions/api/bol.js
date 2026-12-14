@@ -150,8 +150,11 @@ async function specs(env, url, s) {
   for (const ean of l) {
     const k = new Request(`${url.origin}/api/bol-specs/${ean}`), hit = await c.match(k);
     if (hit) { out[ean] = await hit.json(); continue; }
-    const b = await bol(env, `/products/${ean}?country-code=BE&include-specifications=true`, { origin: url.origin, visiteur: false });
-    out[ean] = b ? caracteristiques(b) : null; await c.put(k, rep(200, out[ean], 2592000));
+    // Erreur de bol sur un seul produit (autre que limite, pause ou jeton) : ce produit seul est noté sans fiche, un jour, le lot continue.
+    let b, age = 2592000;
+    try { b = await bol(env, `/products/${ean}?country-code=BE&include-specifications=true`, { origin: url.origin, visiteur: false }); }
+    catch (e) { if (e instanceof Arret) throw e; console.error("bol specs", ean, String(e)); b = null; age = 86400; }
+    out[ean] = b ? caracteristiques(b) : null; await c.put(k, rep(200, out[ean], age));
   }
   return rep(200, out, 86400);
 }

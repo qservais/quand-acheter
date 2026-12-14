@@ -13,7 +13,7 @@ export default function Besoin({ cat, items }: { cat: string; items: Item[] }) {
   const lancer = (x: string) => { setT(x); setQ(x); };
   return (
     <section className="bs" aria-labelledby="bs-t">
-      <h2 id="bs-t">{b.titre}</h2>
+      <h2 id="bs-t"><label htmlFor="bs-q">{b.titre}</label></h2>
       <p className="bs-l">{fine("Écrivez ce qu’il vous faut avec vos mots : on choisit trois modèles en stock, au prix d’aujourd’hui.")}</p>
       <form className="bs-f" role="search" onSubmit={(ev) => { ev.preventDefault(); setQ(t); }}>
         <input id="bs-q" type="search" aria-label={b.titre} value={t} onChange={(ev) => setT(ev.target.value)} placeholder={b.ph} autoComplete="off" enterKeyHint="search" maxLength={200} />

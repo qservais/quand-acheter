@@ -150,3 +150,4 @@ h1+.lead{max-width:56ch}.stat{margin:12px 0 36px;color:var(--muted);max-width:62
 /* Mot de France dans le menu (« plaque » et non « taque ») : montré seulement sur les pages /fr/, voir fr/fr.css. */
 .mot-fr{display:none}
 @media (max-width:760px){.bandeau a span{white-space:normal;text-wrap:balance;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}}
+.product .shot .sans-photo{position:absolute;inset:0;margin:auto;width:38%;height:38%;opacity:.35}

@@ -113,6 +113,9 @@ export const PATCHS = [
   [QUAND, "<small>Indisponible</small>; })()", "<small>Voir les boutiques</small>; })()"],
   [QUAND, '"indisponibles"', '"voir les boutiques"'],
   [QUAND, "    <h2>Les mois favorables</h2>", '    {!sansBoutiques(f.cat) && <><h2>Où acheter en France</h2><Marchands requete={f.name} univers={universDe(f.cat)} zone="quand" /><p className="fr-note">{NOTE_LIENS}</p></>}\n    <h2>Les mois favorables</h2>'],
+  // Accueil France = accueil belge (mêmes sections), titres pour la France.
+  ["src/app/page.tsx", 'title: "J’achète ou j’attends ? Prix high-tech en Belgique | QuandAcheter", description: "Historique des prix et verdict « acheter maintenant ou attendre » pour les produits high-tech en Belgique."', 'title: "J’achète ou j’attends ? Historique des prix et boutiques en France | QuandAcheter", description: "Historique des prix, verdict « acheter maintenant ou attendre », soldes, French Days et Black Friday : le bon moment pour acheter en France."'],
+  ["src/app/page.tsx", '<span className="sr">{fine("J’achète ou j’attends ? Prix high-tech en Belgique")}</span>', '<span className="sr">{fine("J’achète ou j’attends ? Le bon moment pour acheter en France")}</span>'],
 ];
 // Fichiers ajoutés ou remplacés dans .france/ : [chemin, contenu].
 export const FICHIERS = [

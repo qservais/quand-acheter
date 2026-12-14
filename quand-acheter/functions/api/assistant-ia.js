@@ -42,7 +42,8 @@ const cache = new Map();
 // Site France (pays « FR ») : fichiers construits avec les données françaises sous /fr/api/, servis par le Worker France (même domaine).
 async function lire(env, base, chemin, fr = false) {
   const k = `${fr ? "/fr" : ""}${chemin}`, c = cache.get(k); if (c && Date.now() - c.t < 600_000) return c.v;
-  const r = fr ? await fetch(new URL(k, base)) : await env.ASSETS.fetch(new URL(chemin, base)); if (!r.ok) return null;
+  // Un fetch() vers la même zone saute les Workers et part à l'origine : la variante France passe par la liaison FRANCE.
+  const r = fr ? await (env.FRANCE ?? globalThis).fetch(new URL(k, base)) : await env.ASSETS.fetch(new URL(chemin, base)); if (!r.ok) return null;
   const v = await r.json().catch(() => null); cache.set(k, { t: Date.now(), v }); return v;
 }
 

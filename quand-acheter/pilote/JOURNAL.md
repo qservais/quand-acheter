@@ -24,6 +24,37 @@ Le bilan du lundi ajoute : les 5 chiffres sur 7 jours comparés à la semaine d'
 
 ---
 
+## 2026-12-14 — rodage
+
+**État** : ✅ tout tourne. Relevé complet ce matin (05:50 → 06:25 UTC, `lastRun` 14/12 05:51), second passage fait hier (`repasse` 13/12 19:36), flux bol et Awin appliqués (06:44), publication réussie (07:51), les deux sites en 200.
+**Chiffres d'hier (13/12)** : 114 visites BE dans Web Analytics ; 56 entrées belges selon notre compteur (32 FR, 24 NL) · **125 clics** (record) · 73,6 % payés (92 payés : bol 48, Coolblue 19, DreamLand 13, Zooplus 10, Amazon 2 ; Vanden Borre 12 non payés) · relevé ok · publication ok. Awin : 4 ventes en attente sur 7 jours (Coolblue 3, DreamLand 1). bol : 9 ventes ouvertes sur 7 jours, rapport importé hier soir. Daisycon : Lotana accepté, 10 en attente.
+**Contrôle des actions passées** :
+- #353 second passage — attendu : `repasse` du jour — constaté : 13/12 19:36 (tenu).
+- #185 pages soldes — attendu : au moins 6 rayons FR le 14/12 — constaté : 27 rayons sur `/soldes/` et 27 sur `/solden/` (tenu). Prochain contrôle : 5/01 (visites).
+- #395 mois favorables cliquables — fusionnée le 13/12 au soir ; contrôle le 20/12 (pas encore).
+- #184 Mr Bricolage — contrôle le 15/12 (pas encore).
+- #283 Lettre du jeudi — contrôle le 17/12 (pas encore).
+- #375 / #378 premier écran « Quand acheter » — contrôle le 18/12 (pas encore).
+**Fait aujourd'hui** :
+- #408 (proposition) — sur le bloc « Décrivez votre besoin », un clic sur le titre place le curseur dans le champ (2 lignes, 2 fichiers). Pourquoi : `#bs-t` reçoit 9 clics morts et 1 clic rageur en 7 jours sur `/meilleur-moment-pour-acheter/*` (117 vues). Construction complète réussie (77 189 pages). Effet attendu : clics morts sur `#bs-t` proches de 0, clics `.bs-ex button` / `#bs-q` en hausse. Contrôle : 7 jours après la fusion.
+- Une seule tâche : 15 PR ont été fusionnées hier (#393 à #407). Mieux vaut d'abord mesurer leur effet.
+**En attente du propriétaire** : « ok #408 ». Supprimer les branches déjà fusionnées `pilote/lettre-liste-vide` et `pilote/lastrun-sans-marchand`.
+**Réponses au propriétaire** : relevé Bing / Copilot du 13/12 (0 clic, 0 impression, rien de listé) : noté. On le relira quand Bing aura des données. Extension 1.1.0 publique : noté. Aucune décision ni demande sur la page pilote.
+**Usage** : sur téléphone, 26,3 % des clics des fiches produit se font dans le premier écran (20,1 % le 10/12, puis 22,5 %, 24,9 %) : la hausse continue. 51 % se font encore dans le deuxième écran.
+**Recherche** : « ikea belgique » monte à 186 affichages (position 7,5, `/marque/ikea/`, 0 clic). On n'agit pas : c'est une recherche de marque, IKEA ne paie rien, et le titre est déjà bon. `/soldes/` reste en position 9,2 (117 affichages).
+
+**Bilan de la semaine (7 au 13/12, comparé au 30/11–6/12)** :
+1. Visites belges : Web Analytics n'est pas fiable (0 du 8 au 10/12). Notre compteur donne 56 à 139 entrées belges par jour depuis le 10/12, environ 80 en moyenne. Cible au 4/01 : 450.
+2. Clics marchands : 600 en 7 jours (89 la semaine d'avant, quand la mesure a commencé le 4/12), soit environ 86 par jour.
+3. Part payée : 67,5 % (405 clics payés). La cible du 4/01 (60 %) est atteinte. Vanden Borre reste la principale fuite (≈ 12 clics par jour).
+4. Ventes : 13 en 7 jours (Awin 4, bol 9), contre environ 1 la semaine d'avant.
+5. Santé : publication 7 jours sur 7. Relevé 6 jours sur 7 en état normal (le 12/12, il tournait en boucle ; réparé par #390).
+Objectif ×3 (base du 10/12 : 56 clics payés par jour, 8 ventes par semaine) : 58 clics payés par jour en moyenne (×1,0 ; 92 hier, ×1,6) et 13 ventes (×1,6). C'est le nombre de ventes qui a le plus bougé.
+Ce qui a marché : les réparations du relevé (#353, #390), les pages soldes (27 rayons), et le premier écran des fiches sur téléphone, qui gagne des clics chaque jour.
+Ce qui coince : le trafic belge plafonne autour de 80 entrées par jour, et `/soldes/` reste à la position 9 sans clic.
+Priorités de la semaine : 1) soldes avant le 20/12 (contrôle des positions le 24/12) ; 2) brancher tout programme Awin accepté le jour même ; 3) mesurer les effets des PR du 13/12 avant de retoucher les pages.
+**Prochaine idée** : le verdict des fiches (`div.pp-call`, 13 clics morts) vers l'historique des prix, après une semaine de mesure (à partir du 17/12).
+
 ## 2026-12-13 — rodage
 
 **État** : ✅ tout tourne. #390 a réparé la boucle du relevé : un seul relevé complet ce matin (03:12 → 04:27 UTC), les autres passages s'arrêtent en 20 s, `lastRun` 13/12 03:13. Flux bol et Awin appliqués (06:45). Publication réussie (06:51). Les deux sites en 200. Reste : le second passage (IKEA, Bricolage) n'a pas tourné le 12/12 (`repasse` toujours au 11/12 19:33), car le relevé en boucle occupait la journée ; il devrait repartir aujourd'hui entre 9 h et 19 h.

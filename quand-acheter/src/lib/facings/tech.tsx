@@ -7,6 +7,7 @@ import TechGenerations from "@/components/facings/tech-generations";
 import { annee, capacite, clavier, cm, dalle, fmt, go, mm, pouces, systeme, tranche, TRANCHES } from "./tech/lire";
 import { ancienne, ecart, GEN_CATS, lignees, recente, suivant, variante, nomVariante } from "./tech/gen";
 import type { Facing, Opt, Repere } from "./types";
+import { mesure } from "@/lib/specs";
 // High-tech à générations : on choisit par la taille d'écran ou la capacité, et par la génération du modèle.
 // Rayons à écran : un gabarit des tailles à l'échelle. Téléphones et montres : la frise des générations.
 const ECRAN = new Set(["televiseurs", "ecrans", "tablettes", "ordinateurs-portables"]);
@@ -26,13 +27,18 @@ const gainMax = (cat: string) => Math.max(0, ...lignees(cat, 99).flatMap((l) => 
 const taille = (cat: string, p: Product) => cat === "montres-connectees" ? mm(p.name) : pouces(p.name, cat);
 const reperesDe = (cat: string): Repere[] => {
   const ecran = TRANCHES[cat] ? [{ id: "ecran", nom: "Écran", opts: TRANCHES[cat].map((t) => o(t.v, t.l, (p) => tranche(cat, pouces(p.name, cat)) === t)) }] : [];
-  const sto = { id: "go", nom: "Stockage", opts: [o("128", "128 Go et moins", (p) => (go(p.name, cat) ?? 1e9) <= 128), o("256", "256 Go", (p) => go(p.name, cat) === 256), o("512", "512 Go", (p) => go(p.name, cat) === 512), o("1024", "1 To et plus", (p) => (go(p.name, cat) ?? 0) >= 1024)] };
+  // Stockage : lu dans le nom, sinon dans la fiche technique (src/lib/specs.ts).
+  const sg = (p: Product) => go(p.name, cat) ?? mesure(p, "Stockage");
+  const sto = { id: "go", nom: "Stockage", opts: [o("128", "128 Go et moins", (p) => (sg(p) ?? 1e9) <= 128), o("256", "256 Go", (p) => sg(p) === 256), o("512", "512 Go", (p) => sg(p) === 512), o("1024", "1 To et plus", (p) => (sg(p) ?? 0) >= 1024)] };
+  // Fiche technique : mémoire vive et batterie. Un filtre n'apparaît qu'avec au moins trois modèles par choix (page du rayon).
+  const ram = (l: [string, string, (n: number) => boolean][]) => ({ id: "ram", nom: "Mémoire vive", opts: l.map(([v, n, t]) => o(v, n, (p) => { const x = mesure(p, "Mémoire vive"); return x != null && t(x); })) });
+  const batt = { id: "batt", nom: "Batterie", opts: [o("4000", "Moins de 4 000 mAh", (p) => (mesure(p, "Batterie") ?? 1e9) < 4000), o("4500", "4 000 à 4 999 mAh", (p) => { const x = mesure(p, "Batterie") ?? 0; return x >= 4000 && x < 5000; }), o("5000", "5 000 mAh et plus", (p) => (mesure(p, "Batterie") ?? 0) >= 5000)] };
   const gen = { id: "gen", nom: "Génération", opts: [o("neuve", "La plus récente", recente), o("avant", "Génération précédente", ancienne)] };
   const os = (l: [string, string][]) => ({ id: "os", nom: "Système", opts: l.map(([v, n]) => o(v, n, (p) => systeme(p.name, p.brand, cat) === v)) });
   switch (cat) {
-    case "smartphones": return [sto, gen, os([["ios", "iOS (iPhone)"], ["android", "Android"]])];
+    case "smartphones": return [sto, ram([["6", "6 Go et moins", (x) => x <= 6], ["8", "8 Go", (x) => x === 8], ["12", "12 Go et plus", (x) => x >= 12]]), batt, gen, os([["ios", "iOS (iPhone)"], ["android", "Android"]])];
     case "tablettes": return [...ecran, sto, os([["ios", "iPadOS (iPad)"], ["android", "Android"]])];
-    case "ordinateurs-portables": return [...ecran, os([["mac", "macOS (MacBook)"], ["win", "Windows et autres"], ["chrome", "ChromeOS (Chromebook)"]]), { id: "clavier", nom: "Clavier", opts: [o("azerty", "AZERTY", (p) => clavier(p.name) === "AZERTY"), o("qwerty", "QWERTY", (p) => clavier(p.name) === "QWERTY")] }];
+    case "ordinateurs-portables": return [...ecran, ram([["8", "8 Go et moins", (x) => x <= 8], ["16", "16 Go", (x) => x === 16], ["32", "24 Go et plus", (x) => x >= 24]]), { ...sto, opts: [o("256", "256 Go et moins", (p) => (sg(p) ?? 1e9) <= 256), o("512", "512 Go", (p) => sg(p) === 512), o("1024", "1 To et plus", (p) => (sg(p) ?? 0) >= 1024)] }, os([["mac", "macOS (MacBook)"], ["win", "Windows et autres"], ["chrome", "ChromeOS (Chromebook)"]]), { id: "clavier", nom: "Clavier", opts: [o("azerty", "AZERTY", (p) => clavier(p.name) === "AZERTY"), o("qwerty", "QWERTY", (p) => clavier(p.name) === "QWERTY")] }];
     case "montres-connectees": return [{ id: "boitier", nom: "Boîtier", opts: [o("41", "41 mm et moins", (p) => (mm(p.name) ?? 99) <= 41), o("44", "42 à 44 mm", (p) => { const x = mm(p.name) ?? 0; return x >= 42 && x <= 44; }), o("47", "45 à 47 mm", (p) => { const x = mm(p.name) ?? 0; return x >= 45 && x <= 47; }), o("49", "49 mm et plus", (p) => (mm(p.name) ?? 0) >= 48)] }, gen];
     case "televiseurs": { const y = derniere(byCategory(cat));
       return [...ecran, { id: "dalle", nom: "Dalle", opts: [o("oled", "OLED", (p) => dalle(p.name, cat) === "oled"), o("mini", "Mini-LED", (p) => dalle(p.name, cat) === "mini"), o("qled", "QLED ou QNED", (p) => dalle(p.name, cat) === "qled"), o("led", "LED", (p) => dalle(p.name, cat) === "led")] },

@@ -87,3 +87,12 @@ export function cles(cat: string, s: Specs | null, n = 8): [string, string][] {
   }
   return out;
 }
+
+// Valeur chiffrée d'une caractéristique clé (filtres des rayons) : Go pour la mémoire et le stockage (1 To = 1 024 Go), mAh pour la batterie.
+export function mesure(p: Pick<Product, "gtin" | "category">, lib: "Stockage" | "Mémoire vive" | "Batterie"): number | null {
+  const v = cles(p.category, specs(p), 12).find(([k]) => k === lib)?.[1]; if (!v) return null;
+  const m = v.replace(/\s/g, "").match(/^(\d+(?:[.,]\d+)?)(to|tb|go|gb|mo|mb|mah)?/i); if (!m) return null;
+  const n = Number(m[1].replace(",", ".")), u = (m[2] ?? "").toLowerCase();
+  if (lib === "Batterie") return u === "mah" || (!u && n >= 500) ? n : null;
+  return u === "to" || u === "tb" ? n * 1024 : u === "go" || u === "gb" ? n : null;
+}

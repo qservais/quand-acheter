@@ -3647,5 +3647,17 @@
 "src/lib/specs.ts::Vidéo": "Video",
 "src/lib/specs.ts::Étanche": "Waterdicht",
 "src/lib/specs.ts::Vitesse": "Snelheid",
-"src/lib/specs.ts::Puissance de sortie": "Uitgangsvermogen"
+"src/lib/specs.ts::Puissance de sortie": "Uitgangsvermogen",
+"src/lib/facings/tech.tsx::Mémoire vive": "Werkgeheugen",
+"src/lib/facings/tech.tsx::Batterie": "Batterij",
+"6 Go et moins": "6 GB en minder",
+"8 Go": "8 GB",
+"12 Go et plus": "12 GB en meer",
+"Moins de 4 000 mAh": "Minder dan 4.000 mAh",
+"4 000 à 4 999 mAh": "4.000 tot 4.999 mAh",
+"5 000 mAh et plus": "5.000 mAh en meer",
+"8 Go et moins": "8 GB en minder",
+"16 Go": "16 GB",
+"24 Go et plus": "24 GB en meer",
+"256 Go et moins": "256 GB en minder"
 }

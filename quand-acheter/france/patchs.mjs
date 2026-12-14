@@ -82,7 +82,7 @@ export const PATCHS = [
   [FICHE, "{ q: `Quel est le prix le plus bas de ${p.name} ?`, a: `Le plus bas prix connu chez ${m.name} est",
     "...(!inS.length && autres.length && !releveFr(p) ? [{ q: `Où acheter ${p.name} en France ?`, a: `Nous ne relevons pas encore de prix chez une boutique qui livre la France. Comparez chez ${autres.map((o) => o.name).join(\", \")}. Le prix relevé en Belgique (${eur(v.current)}) donne un repère.` }] : []),\n    { q: `Quel est le prix le plus bas de ${p.name} ?`, a: `Le plus bas prix relevé${releveFr(p) ? \"\" : \" en Belgique,\"} chez ${m.name}${releveFr(p) ? \"\" : \",\"} est"],
   [FICHE, "<span>Notre avis</span>", "<span>Notre avis{releveFr(p) ? \"\" : \", d’après les prix relevés en Belgique\"}</span>"],
-  [FICHE, "<Offres slug={p.slug}", "{list.length > 0 && <Offres slug={p.slug}"],
+  [FICHE, "<Offres slug={p.slug}", "{(() => { const a = !list.some((o) => o.aff) && (autres.find((o) => o.aff) ?? (!list.length ? autres[0] : undefined)); return a ? <p><a className=\"pp-buy\" href={a.url} rel={`${a.aff ? \"sponsored \" : \"\"}nofollow noopener`} target=\"_blank\" data-m={a.name} data-z=\"fiche\">Voir chez {a.name} <span aria-hidden=\"true\">↗</span></a></p> : null; })()}{list.length > 0 && <Offres slug={p.slug}"],
   [FICHE, "list={lignes} />", "list={lignes} />}"],
   [FICHE, '<ul className="pp-else" aria-label="Comparer aussi">',
     '{!list.length && <p className="po-best">{autres.length ? <>Pas encore de prix relevé chez une boutique qui livre la France. Cherchez ce modèle chez :</> : <>Ce modèle n’est vendu que par un magasin belge qui ne livre pas la France.</>}</p>}<ul className="pp-else" aria-label="Boutiques qui livrent la France">'],

@@ -97,7 +97,7 @@ export const PATCHS = [
   [FICHE, "chez {lead.nom} au {lead.jour}.", "chez {lead.nom}{releveFr(p) ? \"\" : \" (Belgique)\"} au {lead.jour}."],
   // Barre d'achat : sans offre livrable, pas de prix (jamais un prix de magasin belge) et la première boutique française.
   [FICHE, "<Barre list={lignes}><Share title={p.name} /></Barre>",
-    '{list.length > 0 ? <Barre list={lignes}><Share title={p.name} /></Barre> : <div className="buybar"><div><b>Pas de prix en France</b><small>Boutiques françaises</small></div>{autres[0] && <a className="pp-buy" href={autres[0].url} rel={`${autres[0].aff ? "sponsored " : ""}nofollow noopener`} target="_blank" data-m={autres[0].name} data-z="barre">Chercher chez {autres[0].name} <span aria-hidden="true">↗</span></a>}<Share title={p.name} /></div>}'],
+    '{list.length > 0 ? <Barre list={lignes}><Share title={p.name} /></Barre> : <div className="buybar"><div><b>En France</b><small>Pas encore de prix relevé</small></div>{(() => { const a = autres.find((o) => o.aff) ?? autres[0]; return a ? <a className="pp-buy" style={{ whiteSpace: "nowrap" }} href={a.url} rel={`${a.aff ? "sponsored " : ""}nofollow noopener`} target="_blank" data-m={a.name} data-z="barre">Voir chez {a.name} <span aria-hidden="true">↗</span></a> : null; })()}<Share title={p.name} /></div>}'],
   // Autres versions, modèle précédent, même budget, produit suivi : prix des seules offres livrables en France ; sinon pas de prix.
   [FICHE, "<small>{eur(offers(x)[0].price)}</small>", "{offresPays(x)[0]?.stock && <small>{eur(offresPays(x)[0].price)}</small>}"],
   [FICHE, '{vers.map((x) => { const o = offers(x)[0]; return', '{vers.map((x) => { const o = offresPays(x)[0]; return'],

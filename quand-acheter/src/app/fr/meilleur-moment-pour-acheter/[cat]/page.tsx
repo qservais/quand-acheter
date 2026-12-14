@@ -58,7 +58,7 @@ export async function generateMetadata({ params }: { params: Promise<{ cat: stri
 export default async function Page({ params }: { params: Promise<{ cat: string }> }) {
   const c = rayon((await params).cat); if (!c) notFound();
   const y = annee(), m = new Date().getMonth() + 1, fav = c.bestMonths.includes(m), next = [...c.bestMonths].sort((a, b) => ((a - m + 12) % 12) - ((b - m + 12) % 12)).find((x) => x !== m) ?? c.bestMonths[0];
-  const ps = byCategory(c.slug).sort((a, b) => rang(a) - rang(b)).map(withVerdict), fr = [...new Set(ps.filter(releveFr).map((x) => merchant(x.merchant).name))];
+  const ps = byCategory(c.slug).sort((a, b) => Number(!a.image) - Number(!b.image) || rang(a) - rang(b)).map(withVerdict), fr = [...new Set(ps.filter(releveFr).map((x) => merchant(x.merchant).name))];
   const why = whyFr(c.why, y), p = periodesFr(c), s = prochainsSoldesFr(), autres = (groups.find((g) => g.list.some((x) => x.slug === c.slug))?.list ?? []).filter((x) => x.slug !== c.slug && rayons().some((r) => r.slug === x.slug)).map(nomFr);
   const faq = [
     { q: `Quel est le meilleur moment pour acheter ${c.one} en France ?`, a: `En général ${moisDe(c.bestMonths)}. ${why}` },

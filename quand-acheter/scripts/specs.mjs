@@ -17,8 +17,8 @@ for (const f of await fs.readdir(path.join(DATA, "products"))) {
   const p = JSON.parse(await fs.readFile(path.join(DATA, "products", f), "utf8")), e = String(p.gtin ?? "").replace(/\D/g, "").padStart(13, "0");
   if (/^\d{13}$/.test(e) && !/^0{13}$/.test(e)) eans.set(e, (eans.get(e) ?? 0) + 1 + (p.merchant === "bol" ? 1 : 0));
 }
-const vieux = (e) => !db[e] || (Date.now() - Date.parse(db[e].t)) / 864e5 > 120;
-const file = [...eans].filter(([e]) => vieux(e)).sort((a, b) => Number(!!db[a[0]]) - Number(!!db[b[0]]) || b[1] - a[1]).map(([e]) => e).slice(0, BUDGET);
+const vieux = (e) => !db[e]?.t || (Date.now() - Date.parse(db[e].t)) / 864e5 > 120; // « a » seul : description Awin, fiche bol pas encore lue
+const file = [...eans].filter(([e]) => vieux(e)).sort((a, b) => Number(!!db[a[0]]?.t) - Number(!!db[b[0]]?.t) || b[1] - a[1]).map(([e]) => e).slice(0, BUDGET);
 // Un fichier par paquet, une ligne par produit (différences lisibles dans git).
 const ecrire = () => Promise.all(paquets.map((n) => { const l = Object.entries(db).filter(([e]) => e.endsWith(n)).sort(([a], [b]) => a.localeCompare(b)); return l.length ? fs.writeFile(path.join(DOSSIER, `${n}.json`), `{\n${l.map(([e, x]) => `${JSON.stringify(e)}:${JSON.stringify(x)}`).join(",\n")}\n}\n`) : null; }));
 let lus = 0, vides = 0;
@@ -31,7 +31,8 @@ for (let i = 0; i < file.length && Date.now() < FIN; i += 10) {
     if (!(e in b)) continue;
     const x = b[e];
     // Rien de bol (produit inconnu ou fiche vide) : noté pour ne pas redemander avant 120 jours.
-    if (!x || (!x.d && !x.g?.length)) { db[e] = { t: JOUR, x: 1 }; vides++; } else { db[e] = { t: JOUR, ...(x.d ? { d: x.d } : {}), ...(x.g?.length ? { g: x.g } : {}) }; lus++; }
+    const a = db[e]?.a ? { a: db[e].a } : {}; // description Awin gardée
+    if (!x || (!x.d && !x.g?.length)) { db[e] = { t: JOUR, x: 1, ...a }; vides++; } else { db[e] = { t: JOUR, ...(x.d ? { d: x.d } : {}), ...(x.g?.length ? { g: x.g } : {}), ...a }; lus++; }
   }
   await sleep(1500);
 }

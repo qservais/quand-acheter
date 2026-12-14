@@ -127,6 +127,18 @@ if (ageC < 26) {
   if (total) await fs.writeFile(NLF, JSON.stringify({ rayons: nl.rayons ?? {}, p: Object.fromEntries(Object.entries(nl.p ?? {}).sort(([a], [b]) => a.localeCompare(b))) }, null, 0).replace(/(\],|\{)"(?=[a-z]+-)/g, '$1\n"') + "\n");
   console.log(`[catalogue] relevé de ${cat.genere} : ${relies} fiches reliées par leur lien, ${prix} prix, ${codes} codes-barres ajoutés, ${total} nouvelles fiches${total ? ` (${Object.entries(crees).map(([k, v]) => `${k} ${v}`).join(", ")})` : ""}`);
 } else console.log(cat ? `[catalogue] relevé trop ancien (${cat.genere}), ignoré` : "[catalogue] pas encore de catalogue du serveur");
+// 5. Descriptions des marchands Awin (awin-desc.json) : champ « a » de data/specs/NN.json, montré quand bol n'a pas de description.
+{
+  const desc = await json(path.join(DOSSIER, "awin-desc.json"), null), paquets = new Map(); let n = 0;
+  for (const [e0, d] of Object.entries(desc ?? {})) {
+    const e = String(e0).replace(/\D/g, "").padStart(13, "0"); if (!/^\d{13}$/.test(e) || typeof d !== "string") continue;
+    const k = e.slice(-2), f = path.join(DATA, "specs", `${k}.json`); if (!paquets.has(k)) paquets.set(k, await json(f, {}));
+    const db = paquets.get(k); if (db[e]?.a === d) continue; db[e] = { ...db[e], a: d }; n++;
+  }
+  if (n) { await fs.mkdir(path.join(DATA, "specs"), { recursive: true });
+    for (const [k, db] of paquets) await fs.writeFile(path.join(DATA, "specs", `${k}.json`), `{\n${Object.entries(db).sort(([a], [b]) => a.localeCompare(b)).map(([e, x]) => `${JSON.stringify(e)}:${JSON.stringify(x)}`).join(",\n")}\n}\n`); }
+  console.log(desc ? `[descriptions] ${n} descriptions Awin ajoutées ou changées` : "[descriptions] pas encore de descriptions du serveur");
+}
 // Heure de lecture des flux appliqués (mesure de l'âge des prix en ligne ; un changement de meta.json seul ne republie pas).
 const MF = path.join(DATA, "meta.json"), meta = await json(MF, {});
 meta.flux = { ...meta.flux, ...(age < 26 ? { bol: flux.genere } : {}), ...(ageA < 26 && awin.v >= 2 ? { awin: awin.genere } : {}) };

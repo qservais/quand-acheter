@@ -4,7 +4,8 @@ import type { Product } from "@/lib/data";
 // Fiche technique d'un produit (catalogue bol, par code-barres) : data/specs/NN.json, rempli par scripts/specs.mjs.
 // Le même code-barres vendu ailleurs (Coolblue, MediaMarkt…) a la même fiche technique.
 export type Specs = { d?: string; g?: [string, [string, string][]][] };
-type Entree = Specs & { t: string; x?: 1 };
+// t : date de lecture bol, x : rien chez bol, a : description d’un marchand Awin (scripts/bol-flux-appliquer.mjs).
+type Entree = Specs & { t?: string; x?: 1; a?: string };
 const paquets = new Map<string, Record<string, Entree>>();
 const lire = (n: string) => {
   if (!paquets.has(n)) { let v: Record<string, Entree> = {}; try { v = JSON.parse(fs.readFileSync(path.join(process.cwd(), "data", "specs", `${n}.json`), "utf8")); } catch { /* pas encore lu */ } paquets.set(n, v); }
@@ -13,8 +14,9 @@ const lire = (n: string) => {
 const ean = (g?: string | null) => { const e = String(g ?? "").replace(/\D/g, "").padStart(13, "0"); return /^\d{13}$/.test(e) && !/^0+$/.test(e) ? e : null; };
 export function specs(p: Pick<Product, "gtin">): Specs | null {
   const e = ean(p.gtin); if (!e) return null;
-  const x = lire(e.slice(-2))[e]; if (!x || x.x) return null;
-  return x.d || x.g?.length ? { d: x.d, g: x.g } : null;
+  const x = lire(e.slice(-2))[e]; if (!x) return null;
+  const d = x.d || x.a, g = x.x ? undefined : x.g;
+  return d || g?.length ? { d, g } : null;
 }
 
 // Caractéristiques qui décident d'un achat, par rayon : motifs cherchés dans les noms de la fiche bol (français, sinon néerlandais),

@@ -193,7 +193,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     {tech && <section className="pp-sec pp-spec" aria-labelledby="carac"><h2 id="carac">Caractéristiques</h2>
       {tech.d && <div className="pp-desc">{tech.d.split("\n").filter(Boolean).map((l, i) => <p key={i}>{l}</p>)}</div>}
       {tech.g && <div className="pp-groups">{tech.g.map(([t, l], i) => <details key={t + i} className="acc" open={i < 3}><summary>{t}</summary><table className="pp-facts"><tbody>{l.map(([k, x], j) => <tr key={j}><th scope="row">{k}</th><td>{x}</td></tr>)}</tbody></table></details>)}</div>}
-      <p className="pp-note"><small>Fiche technique publiée par bol pour ce code-barres ({p.gtin}). Vérifiez chez le magasin avant d’acheter.</small></p></section>}
+      <p className="pp-note"><small>{tech.g?.length ? <>Fiche technique publiée par bol pour ce code-barres ({p.gtin}).</> : <>Description publiée par le magasin.</>} Vérifiez chez le magasin avant d’acheter.</small></p></section>}
     <Banniere emplacement="fiche" cat={p.category} produit={p.slug} />
     <NoterVue s={p.slug} c={p.category} p={(() => { const o = best(p); return o.stock ? o.price : 0; })()} />
     <div className="pp-two">

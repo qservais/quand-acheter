@@ -10,6 +10,8 @@
 .rz :is(.u-k,.tcg-k,.lg-k,.jt-haut dl){display:flex;flex-wrap:nowrap;gap:8px;margin:0;overflow-x:auto;scrollbar-width:none}
 .rz :is(.u-k,.tcg-k,.lg-k,.jt-haut dl)>div{flex:none;flex-direction:row;align-items:baseline;gap:6px;min-width:0;padding:6px 12px;margin:0}
 .rz :is(.u-k,.tcg-k,.lg-k,.jt-haut dl) dt{font-size:13px}
+/* Compteurs compacts : sans les décorations des grands compteurs d'univers (cote des meubles, vis, médaille), qui barraient le texte. */
+.rz.rz :is(.u-k,.tcg-k,.lg-k,.jt-haut dl)>div{padding:6px 12px}.rz :is(.u-k,.tcg-k,.lg-k,.jt-haut dl)>div::before,.rz :is(.u-k,.tcg-k,.lg-k,.jt-haut dl)>div::after{display:none}
 .rz :is(.u-k,.tcg-k,.lg-k,.jt-haut dl) dd{margin:0;font-size:16px;line-height:1.2}
 .rz .lg-k div::before{display:none}
 .rz :is(.u-haut,.lg-haut,.jt-haut){margin:0}
@@ -42,7 +44,7 @@
   .rz .tcg-jeux a{min-height:40px;font-size:14px}
   .rz .tcg-f a{min-height:36px}
   .rz :is(.u-k,.tcg-k,.lg-k,.jt-haut dl){margin-inline:calc(var(--g)*-1);padding-inline:var(--g)}
-  .rz :is(.u-k,.tcg-k,.lg-k,.jt-haut dl)>div{padding:5px 10px}
+  .rz.rz :is(.u-k,.tcg-k,.lg-k,.jt-haut dl)>div{padding:5px 10px}
   .rz :is(.u-k,.tcg-k,.lg-k,.jt-haut dl) dd{font-size:15px}
 }
 .products:is(:has(>.product[style*="order"]),[data-filtre])>.rz-b{order:2147483647}

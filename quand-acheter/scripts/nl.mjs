@@ -83,5 +83,5 @@ if (!fs.existsSync(path.join(DEST, "data"))) fs.symlinkSync(path.join("..", "dat
 if (!fs.existsSync(path.join(DEST, "extension"))) fs.symlinkSync(path.join("..", "extension"), path.join(DEST, "extension"));
 const oublies = [...manque].filter(([k]) => visible(k) || true);
 if (process.env.CLES) fs.writeFileSync(process.env.CLES, JSON.stringify(oublies, null, 1));
-console.log(`[nl] ${vus.size} textes traduits, ${oublies.length} manquants`); if (oublies.length) console.log(oublies.slice(0, 15).map(([k, f]) => `  ${f} : ${k.slice(0, 100)}`).join("\n"));
+console.log(`[nl] ${vus.size} textes traduits, ${oublies.length} manquants`); if (oublies.length) console.log(oublies.slice(0, Number(process.env.NL_TOUT) || 15).map(([k, f]) => `  ${f} : ${k.slice(0, 100)}`).join("\n"));
 if (process.env.STRICT && oublies.length) process.exit(1);

@@ -1,0 +1,26 @@
+# Audit des gabarits : fiches, rayons, haut de page (14 décembre 2026)
+
+Relevé automatique (Playwright, ordinateur 1440×900 et iPhone 13) sur 12 rayons et leur première fiche, pour BE et FR, et 8 rayons et fiches pour NL, plus des captures à la main.
+
+## Pourquoi la France avait d'autres gabarits
+`src/app/fr/page.tsx` et `src/app/fr/meilleur-moment-pour-acheter/[cat]/page.tsx` étaient des pages propres à la France. `scripts/france.mjs` les fait gagner sur leurs jumelles belges : l'accueil et les rayons France n'avaient ni grille en haut de page, ni filtres, ni habillage. Les deux pages sont supprimées (PR 415 et 417) : la France reprend les gabarits belges, avec les soldes françaises (`france/patchs.mjs`) et un bloc « Comparer les prix en France ».
+
+## Constats et corrections
+| Site | Page | Constat | Correction |
+|---|---|---|---|
+| FR | Accueil | Liste de textes, sans les sections | Accueil belge (PR 415) |
+| FR | Rayons | Grille hors écran sur les 12 rayons, ordinateur et mobile | Gabarit belge (PR 417) |
+| FR | Rayons | Jusqu'à 8 cartes sans photo (photos Costway bloquées hors de leur site) | Cartes avec photo d'abord, icône à la place de la case vide |
+| FR | Fiches sans prix | Aucun bouton en avant ; logo Amazon.fr absent ; bouton mobile sur trois lignes | Bouton vers une boutique rémunérée, logo, barre d'achat sur une ligne (PR 416, 417) |
+| FR | En-tête | Assistant d'achat masqué | Réactivé avec les données françaises (`/fr/api/`) |
+| BE, FR, NL | Rayons meubles, animaux, sport, brico | Décorations des compteurs qui barrent les chiffres | Décorations retirées du format compact (`premier-ecran.css`) |
+| BE, FR, NL | Rayons | « 240 produits » contre « Produits suivis 334 » | « 240 sur N modèles » quand la grille est plafonnée |
+| NL | Filtres | Textes restés en français (« Mémoire vive », « 18 à 24 Go »…) | 63 traductions ajoutées |
+
+## Voulu, à garder
+- Habillage du haut de rayon par univers (high-tech, meubles, animaux, cuisine…) : même structure partout (titre, avis, compteurs, filtres, grille), seul le décor change (`src/lib/facings/univers.tsx`).
+- Mobile : menu et recherche dans la barre du bas sur les rayons, dans l'en-tête sur les fiches ; barre d'achat fixée en bas des fiches.
+
+## Reste ouvert
+- Prix Amazon : aucune source (pas de PA-API, pas de Keepa) ; les liens Amazon restent sans prix.
+- Vérification complète des versions France et NL après publication (seuls des échantillons ont été construits).

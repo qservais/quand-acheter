@@ -113,6 +113,9 @@ const copier = (d) => { for (const e of fs.readdirSync(path.join(RACINE, d), { w
   else { fs.mkdirSync(path.dirname(path.join(DEST, cible)), { recursive: true }); fs.copyFileSync(de, path.join(DEST, cible)); }
 } };
 copier("");
+// Données de l'assistant d'achat construites avec les données françaises, servies sous /fr/api/ par le Worker France.
+const ASSISTANT = ["src/app/api/assistant.json/route.ts", "src/app/api/assistant-guides.json/route.ts", "src/app/api/assistant-rayon/[cat]/route.ts"];
+for (const r of ASSISTANT) ecrire(r.replace("src/app/api/", "src/app/fr/api/"), transformer(r, corriger(r, fs.readFileSync(path.join(RACINE, r), "utf8"))));
 for (const [f, c] of FICHIERS) ecrire(f, c);
 for (const l of ["data", "extension"]) if (!fs.existsSync(path.join(DEST, l))) fs.symlinkSync(path.join("..", l), path.join(DEST, l));
 const oublies = PATCHS.filter(([fi, a]) => !utilises.has(`${fi}::${a}`));

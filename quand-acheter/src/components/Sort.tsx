@@ -15,7 +15,8 @@ export type Repere = { id: string; nom: string; opts: Opt[] };
 // Tri et filtres d'un rayon. Sans JavaScript, la liste complète reste dans son ordre d'origine.
 // Les choix vivent dans l'adresse (?tri=prix&marque=Samsung&stock=1&max=300, plus un paramètre par repère) : un rayon filtré se partage,
 // se recharge et se retrouve tel quel au retour arrière depuis une fiche. replaceState : pas d'entrée d'historique en plus.
-export default function Sort({ brands, id, tri: premier, reperes = [] }: { brands: string[]; id: string; tri?: string; reperes?: Repere[] }) {
+// total : nombre de modèles du rayon quand la grille n'en montre qu'une partie (240 au plus), pour ne pas contredire les compteurs du haut.
+export default function Sort({ brands, id, tri: premier, reperes = [], total }: { brands: string[]; id: string; tri?: string; reperes?: Repere[]; total?: number }) {
   const [rep, setRep] = useState<Record<string, string>>({}), tri = premier ? [{ v: "", l: premier }, ...TRI.slice(1)] : TRI;
   const [ready, setReady] = useState(false), [by, setBy] = useState(""), [brand, setBrand] = useState(""), [stock, setStock] = useState(false), [max, setMax] = useState(0), [n, setN] = useState(0), [top, setTop] = useState(0), [lim, setLim] = useState(PAS), [plus, setPlus] = useState<HTMLElement | null>(null);
   useEffect(() => { const q = new URLSearchParams(location.search), t = q.get("tri") ?? "", m = q.get("marque") ?? "", x = Number(q.get("max")) || 0, r: Record<string, string> = {};
@@ -44,7 +45,7 @@ export default function Sort({ brands, id, tri: premier, reperes = [] }: { brand
   const marques: Opt[] = [{ v: "", l: "Toutes" }, ...brands.map((b) => ({ v: b, l: b }))], budgets: Opt[] = [{ v: "0", l: "Tous" }, ...steps.map((x) => ({ v: String(x), l: `Jusqu’à ${x.toLocaleString("fr-BE")} €` }))];
   const choisis = Object.values(rep).filter(Boolean).length, on = Number(!!by) + Number(!!brand) + Number(!!max) + Number(stock) + choisis, clear = () => { setBy(""); setBrand(""); setMax(0); setStock(false); setRep({}); };
   const opts = (r: Repere): Opt[] => [{ v: "", l: "Tous" }, ...r.opts], pose = (k: string) => (v: string) => setRep({ ...rep, [k]: v });
-  const count = `${n} produit${n > 1 ? "s" : ""}`;
+  const count = !on && total && total > n ? `${n} sur ${total.toLocaleString("fr-BE")} modèles` : `${n} produit${n > 1 ? "s" : ""}`;
   return (<>
     <div className="sort" role="group" aria-label="Trier et filtrer">
       <Select label="Trier" value={by} onChange={setBy} options={tri} />

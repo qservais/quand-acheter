@@ -136,12 +136,32 @@ async function medias(env, url, s) {
   }
   return rep(200, out, 86400);
 }
+// Caractéristiques d'un produit : /api/bol?specs=<ean>,<ean>… (10 au plus), lu par scripts/specs.mjs.
+// { ean: { d: description (texte, 1 500 caractères au plus), g: [[groupe, [[nom, valeur]]]] } | null si inconnu de bol }. Gardé 30 jours.
+const texte = (x, n) => String(x ?? "").replace(/<br\s*\/?>|<\/p>|<\/li>/gi, "\n").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/[ \t]+/g, " ").replace(/\s*\n\s*/g, "\n").trim().slice(0, n);
+const valeur = (s) => { const v = Array.isArray(s.values) ? s.values.map((x) => (typeof x === "object" ? x?.value ?? x?.name : x)) : [s.value]; return texte(v.filter((x) => x != null && x !== "").join(", ") + (s.unit && !/[a-z]$/i.test(String(v.at(-1) ?? "")) ? ` ${s.unit}` : ""), 200); };
+export const caracteristiques = (b) => ({
+  d: texte(b?.description, 1500),
+  g: (b?.specificationGroups ?? []).map((g) => [texte(g.title, 80), (g.specifications ?? []).map((s) => [texte(s.name ?? s.key, 80), valeur(s)]).filter(([n, v]) => n && v).slice(0, 40)]).filter(([, l]) => l.length).slice(0, 20),
+});
+async function specs(env, url, s) {
+  const l = [...new Set(s.split(","))].filter((e) => /^\d{13}$/.test(e)).slice(0, 10); if (!l.length) return rep(400, { erreur: "specs" });
+  const c = caches.default, out = {};
+  for (const ean of l) {
+    const k = new Request(`${url.origin}/api/bol-specs/${ean}`), hit = await c.match(k);
+    if (hit) { out[ean] = await hit.json(); continue; }
+    const b = await bol(env, `/products/${ean}?country-code=BE&include-specifications=true`, { origin: url.origin, visiteur: false });
+    out[ean] = b ? caracteristiques(b) : null; await c.put(k, rep(200, out[ean], 2592000));
+  }
+  return rep(200, out, 86400);
+}
 // 503 : limite, bol429, auth ou indisponible (autre panne de bol). Pour une fiche bloquée, gardé 5 min par le navigateur.
 const echec = (e, fiche) => { const c = e instanceof Arret ? e.message : "indisponible"; return rep(503, { erreur: c }, fiche && c !== "indisponible" ? 300 : 0); };
 export async function onRequestGet({ request, env }) {
   if (!env.BOL_CLIENT_ID || !env.BOL_CLIENT_SECRET) return rep(204);
   const url = new URL(request.url), r = url.searchParams.get("rayon");
-  const md = url.searchParams.get("media");
+  const md = url.searchParams.get("media"), sp = url.searchParams.get("specs");
+  if (sp !== null) { try { return await specs(env, url, sp); } catch (e) { console.error("bol specs", String(e)); return echec(e); } }
   if (md !== null) { try { return await medias(env, url, md); } catch (e) { console.error("bol media", String(e)); return echec(e); } }
   if (r !== null) { try { return await rayon(env, url, r); } catch (e) { console.error("bol rayon", String(e)); return echec(e); } }
   const slug = url.searchParams.get("fiche") ?? "";

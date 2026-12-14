@@ -20,6 +20,7 @@ import { brief, split } from "@/lib/title";
 import Galerie from "@/components/Galerie";
 import NoterVue from "@/components/NoterVue";
 import { photos } from "@/lib/photos";
+import { cles, specs } from "@/lib/specs";
 import { previous } from "@/lib/previous";
 import Share from "@/components/Share";
 import ProductCard from "@/components/ProductCard";
@@ -105,6 +106,8 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   // la phrase d'introduction et l'en-tête du graphique citent le même. Avis et jauge le suivent quand le prix bol arrive en direct.
   const act = prixActuel(list, { p: v.current, name: m.name, date: p.lastSeen });
   const vues = photos(p);
+  // Fiche technique (catalogue bol, même code-barres) : l'essentiel en haut de la fiche, le détail plus bas.
+  const tech = specs(p), essentiel = cles(p.category, tech);
   const kilo = AU_KILO.has(p.category), fc = facing(p.category);
   const parKg = (v: string, prix: number) => { const w = poids(v); return w ? `${eur(parKilo(prix, w))}/${unite(w)}` : ""; };
   const model = models().find((m) => m.list.some((x) => x.id === p.id)), gr = groupe(p), opts = choix(p), vers = gr ? [] : (model?.list ?? []).filter((x) => x.id !== p.id).slice(0, 24);
@@ -145,6 +148,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Accueil", item: `${SITE_URL}/` }, { "@type": "ListItem", position: 2, name: c.name, item: `${SITE_URL}/meilleur-moment-pour-acheter/${c.slug}/` }, { "@type": "ListItem", position: 3, name: p.name }] },
     ...(stale(p) ? [] : [{ "@context": "https://schema.org", "@type": "Product", name: p.name, image: vues.length ? vues : undefined, gtin13: p.gtin || undefined, mpn: mpn || undefined, category: c.name, url: `${SITE_URL}/produit/${p.slug}/`, description: `${p.name} : ${inS.length ? `${eur(inS[0].price)} chez ${inS[0].name}.` : "indisponible."}${inS[0]?.own ? ` ${sentence}` : ""} Plus bas prix connu : ${eur(lo)}.`,
       brand: p.brand ? { "@type": "Brand", name: p.brand } : undefined,
+      additionalProperty: tech?.g?.length ? tech.g.flatMap(([, l]) => l).slice(0, 40).map(([name, value]) => ({ "@type": "PropertyValue", name, value })) : undefined,
       // Les magasins qui l'ont en stock ; à défaut, le nôtre, indisponible. Toujours un AggregateOffer, même pour un seul magasin :
       // un comparateur ne vend rien, et une Offer seule fait réclamer à Google les champs d'un marchand (retours, livraison).
       offers: ((l) => ({ "@type": "AggregateOffer", lowPrice: Math.min(...l.map((o) => o.price)), highPrice: Math.max(...l.map((o) => o.price)), offerCount: l.length, priceCurrency: "EUR", offers: l }))((inS.length ? inS : [top]).map((o) => ({ "@type": "Offer", price: o.price, priceCurrency: "EUR", itemCondition: "https://schema.org/NewCondition", url: o.own ? p.url : o.url, seller: { "@type": "Organization", name: o.name }, availability: `https://schema.org/${o.stock ? "InStock" : "OutOfStock"}` }))) }]),
@@ -158,6 +162,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       <div className="pp-info">
         <h1 className="pp-name"><Name name={p.name} brand={p.brand} marque /></h1>
         {fc?.fiche?.(p)}
+        {essentiel.length > 0 && <dl className="pp-key" aria-label="L’essentiel">{essentiel.map(([k, x]) => <div key={k}><dt>{k}</dt><dd>{x}</dd></div>)}</dl>}
         {populaire(p) && <p className="pp-pop" title="D’après les visites des 7 derniers jours sur le site">Parmi les plus regardés du rayon cette semaine</p>}
         <Avis juge={{ v, h: p.history, cat: { bestMonths: c.bestMonths, name: c.name }, mag: m.name, actuel: act }} suite={suite} titre={<span>Notre avis</span>} icones={{ good: <Icon id="acheter" />, wait: <Icon id="attendre" /> }}
           fausse={<p><b>Fausse promo ?</b> le prix a d’abord été remonté ce mois-ci. Plus bas sur 3 mois : {eur(v.min90)}.</p>} />
@@ -185,6 +190,10 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     {old && <section className="pp-sec old" aria-labelledby="ancien"><h2 id="ancien">Et la génération précédente ?</h2>
       <div className="old-g">{[{ x: p, l: "Ce modèle" }, { x: old.p, l: "Modèle précédent" }].map(({ x, l }, i) => { const s0 = split(x.name, x.brand), bo = offers(x)[0]; return <a key={x.id} href={i ? `/produit/${x.slug}/` : undefined} className={i ? "" : "me"}><small>{l}</small>{x.image && <img src={x.image} srcSet={set(x.image)} sizes="160px" alt="" width={160} height={160} loading="lazy" />}<b>{s0.base}</b><span>{s0.specs.join(", ")}</span><strong>{bo.stock ? eur(bo.price) : "Indisponible"}</strong><dl><div><dt>Plus bas connu</dt><dd>{eur(Math.min(...x.history.map((h) => h.p)))}</dd></div><div><dt>Suivi depuis</dt><dd>{date(x.history[0].d)}</dd></div></dl></a>; })}</div>
       {(() => { const a = offers(p)[0], z = offers(old.p)[0]; if (!a.stock || !z.stock || !old.same) return null; const g = Math.round((a.price - z.price) * 100) / 100; return <p className="old-say">{g > 0 ? <>Le modèle précédent coûte <b>{eur(g)} de moins</b> ({Math.round((g / a.price) * 100)} %).</> : g < 0 ? <>Le modèle précédent coûte aujourd’hui <b>{eur(-g)} de plus</b> : le plus récent est le meilleur choix.</> : <>Les deux modèles sont au même prix : prenez le plus récent.</>}</p>; })()}</section>}
+    {tech && <section className="pp-sec pp-spec" aria-labelledby="carac"><h2 id="carac">Caractéristiques</h2>
+      {tech.d && <div className="pp-desc">{tech.d.split("\n").filter(Boolean).map((l, i) => <p key={i}>{l}</p>)}</div>}
+      {tech.g && <div className="pp-groups">{tech.g.map(([t, l], i) => <details key={t + i} className="acc" open={i < 3}><summary>{t}</summary><table className="pp-facts"><tbody>{l.map(([k, x], j) => <tr key={j}><th scope="row">{k}</th><td>{x}</td></tr>)}</tbody></table></details>)}</div>}
+      <p className="pp-note"><small>{tech.g?.length ? <>Fiche technique publiée par bol pour ce code-barres ({p.gtin}).</> : <>Description publiée par le magasin.</>} Vérifiez chez le magasin avant d’acheter.</small></p></section>}
     <Banniere emplacement="fiche" cat={p.category} produit={p.slug} />
     <NoterVue s={p.slug} c={p.category} p={(() => { const o = best(p); return o.stock ? o.price : 0; })()} />
     <div className="pp-two">

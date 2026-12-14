@@ -97,3 +97,6 @@ a.pp-gauge{color:inherit;text-decoration:none}.pp-gv{align-self:end;font-size:14
 @media (hover:hover){.pp-fl:hover{scale:1.08}.pp-big .pp-fl:hover{background:var(--fog)}}
 .pp-zoom{touch-action:pan-y}
 @media (max-width:760px){.pp-shot:has(.pp-thumbs) .pp-fl{top:calc(50% - 46px)}.pp-fl-g{left:8px}.pp-fl-d{right:8px}}
+/* Fiche technique : l'essentiel sous le nom, le détail par groupes (src/lib/specs.ts). */
+.pp-key{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin:18px 0 22px}.pp-key div{padding:10px 12px;border-radius:var(--r);background:var(--sand)}.pp-key dt{font-size:13px;color:var(--muted)}.pp-key dd{margin:2px 0 0;font-weight:600;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.pp-desc{max-width:72ch;margin-bottom:24px}.pp-desc p{margin:0 0 10px;line-height:1.55}.pp-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:0 clamp(20px,4vw,48px);align-items:start}.pp-groups details{margin-bottom:14px}.pp-groups .pp-facts{width:calc(100% - 48px);margin:0 24px 12px}

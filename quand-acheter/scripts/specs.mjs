@@ -1,0 +1,40 @@
+// Caractéristiques des produits (fiche technique et description), gardées dans data/specs/NN.json, NN = deux derniers chiffres du code-barres
+// (fichiers de taille raisonnable, lus par src/lib/specs.ts) :
+// { ean: { t: date de lecture, d: description, g: [[groupe, [[nom, valeur]]]] } | { t, x: 1 } si bol ne connaît pas le produit }.
+// Source : le catalogue bol (programme partenaire), par notre /api/bol?specs=… ; le code-barres relie la fiche technique à tous les magasins.
+// Chaque produit n'est lu qu'une fois, relu après 120 jours (fiches complétées par les marques). Les produits jamais lus d'abord,
+// ceux qui ont le plus de magasins en tête. Limité par passage (BOL_SPECS, 300 par défaut) : son API compte les appels.
+import fs from "node:fs/promises";
+import path from "node:path";
+import { DATA, json, sleep } from "./garder.mjs";
+const DOSSIER = path.join(DATA, "specs"), BASE = process.env.BOL_URL || "https://quandacheter.com/api/bol";
+const BUDGET = Number(process.env.BOL_SPECS ?? 300), FIN = Date.now() + 12 * 60e3, JOUR = new Date().toISOString().slice(0, 10);
+await fs.mkdir(DOSSIER, { recursive: true });
+const paquets = Array.from({ length: 100 }, (_, i) => String(i).padStart(2, "0")), db = {}, eans = new Map();
+for (const n of paquets) Object.assign(db, await json(path.join(DOSSIER, `${n}.json`), {}));
+for (const f of await fs.readdir(path.join(DATA, "products"))) {
+  if (!f.endsWith(".json")) continue;
+  const p = JSON.parse(await fs.readFile(path.join(DATA, "products", f), "utf8")), e = String(p.gtin ?? "").replace(/\D/g, "").padStart(13, "0");
+  if (/^\d{13}$/.test(e) && !/^0{13}$/.test(e)) eans.set(e, (eans.get(e) ?? 0) + 1 + (p.merchant === "bol" ? 1 : 0));
+}
+const vieux = (e) => !db[e]?.t || (Date.now() - Date.parse(db[e].t)) / 864e5 > 120; // « a » seul : description Awin, fiche bol pas encore lue
+const file = [...eans].filter(([e]) => vieux(e)).sort((a, b) => Number(!!db[a[0]]?.t) - Number(!!db[b[0]]?.t) || b[1] - a[1]).map(([e]) => e).slice(0, BUDGET);
+// Un fichier par paquet, une ligne par produit (différences lisibles dans git).
+const ecrire = () => Promise.all(paquets.map((n) => { const l = Object.entries(db).filter(([e]) => e.endsWith(n)).sort(([a], [b]) => a.localeCompare(b)); return l.length ? fs.writeFile(path.join(DOSSIER, `${n}.json`), `{\n${l.map(([e, x]) => `${JSON.stringify(e)}:${JSON.stringify(x)}`).join(",\n")}\n}\n`) : null; }));
+let lus = 0, vides = 0;
+for (let i = 0; i < file.length && Date.now() < FIN; i += 10) {
+  const l = file.slice(i, i + 10);
+  let r; try { r = await fetch(`${BASE}?specs=${l.join(",")}`, { signal: AbortSignal.timeout(60000) }); } catch (e) { console.log(`[specs] bol : ${e}`); break; }
+  if (r.status !== 200) { console.log(`[specs] bol : ${r.status}${r.status === 503 ? ` (${(await r.json().catch(() => null))?.erreur ?? "?"})` : ""}, arrêt`); break; }
+  const b = await r.json();
+  for (const e of l) {
+    if (!(e in b)) continue;
+    const x = b[e];
+    // Rien de bol (produit inconnu ou fiche vide) : noté pour ne pas redemander avant 120 jours.
+    const a = db[e]?.a ? { a: db[e].a } : {}; // description Awin gardée
+    if (!x || (!x.d && !x.g?.length)) { db[e] = { t: JOUR, x: 1, ...a }; vides++; } else { db[e] = { t: JOUR, ...(x.d ? { d: x.d } : {}), ...(x.g?.length ? { g: x.g } : {}), ...a }; lus++; }
+  }
+  await sleep(1500);
+}
+await ecrire();
+console.log(`[specs] ${lus} fiches techniques lues, ${vides} vides, ${[...eans.keys()].filter(vieux).length}/${eans.size} codes-barres restants`);

@@ -1,0 +1,100 @@
+import fs from "node:fs";
+import path from "node:path";
+import type { Product } from "@/lib/data";
+// Fiche technique d'un produit (catalogue bol, par code-barres) : data/specs/NN.json, rempli par scripts/specs.mjs.
+// Le même code-barres vendu ailleurs (Coolblue, MediaMarkt…) a la même fiche technique.
+export type Specs = { d?: string; g?: [string, [string, string][]][] };
+// t : date de lecture bol, x : rien chez bol, a : description d’un marchand Awin (scripts/bol-flux-appliquer.mjs).
+type Entree = Specs & { t?: string; x?: 1; a?: string };
+const paquets = new Map<string, Record<string, Entree>>();
+const lire = (n: string) => {
+  if (!paquets.has(n)) { let v: Record<string, Entree> = {}; try { v = JSON.parse(fs.readFileSync(path.join(process.cwd(), "data", "specs", `${n}.json`), "utf8")); } catch { /* pas encore lu */ } paquets.set(n, v); }
+  return paquets.get(n)!;
+};
+const ean = (g?: string | null) => { const e = String(g ?? "").replace(/\D/g, "").padStart(13, "0"); return /^\d{13}$/.test(e) && !/^0+$/.test(e) ? e : null; };
+export function specs(p: Pick<Product, "gtin">): Specs | null {
+  const e = ean(p.gtin); if (!e) return null;
+  const x = lire(e.slice(-2))[e]; if (!x) return null;
+  const d = x.d || x.a, g = x.x ? undefined : x.g;
+  return d || g?.length ? { d, g } : null;
+}
+
+// Caractéristiques qui décident d'un achat, par rayon : motifs cherchés dans les noms de la fiche bol (français, sinon néerlandais),
+// dans l'ordre d'affichage. Le libellé affiché est le nôtre, court et constant d'une fiche à l'autre.
+type Cle = [libelle: string, motif: RegExp, exclu?: RegExp];
+const ECRAN: Cle = ["Écran", /^(taille (de l'|d'|de l’)?ecran|diagonale|schermdiagonaal|beeldschermdiagonaal|schermgrootte)/];
+const RESOL: Cle = ["Résolution", /^(resolution|resolutie|beeldresolutie)( (de l'|d'|de l’)?ecran)?$/];
+const BATT: Cle = ["Batterie", /(capacite (de la )?batterie|batterijcapaciteit|accucapaciteit|capaciteit (van de )?(accu|batterij))/];
+const AUTO: Cle = ["Autonomie", /(autonomie|gebruiksduur|batterijduur|accuduur|speeltijd|looptijd)/, /veille|stand-?by|charge|opladen/];
+const STOCK: Cle = ["Stockage", /^(capacite (de )?(stockage|memoire interne)|memoire interne|stockage|opslagcapaciteit|intern geheugen|totale opslagcapaciteit|capaciteit ssd|ssd capaciteit|capacite ssd)/];
+const RAM: Cle = ["Mémoire vive", /^(memoire vive|ram|werkgeheugen|intern werkgeheugen|geheugen \(ram\)|ram-geheugen|capacite (de la )?ram)/];
+const PROC: Cle = ["Processeur", /^(processeur|modele (du )?processeur|processor|processormodel|type processor|chipset)$/];
+const OS: Cle = ["Système", /^(systeme d'exploitation|systeme d’exploitation|besturingssysteem|os)$/];
+const POIDS: Cle = ["Poids", /^(poids( du produit| net)?|gewicht( van het product)?|productgewicht)$/];
+const DIM: Cle = ["Dimensions", /^(dimensions|afmetingen)( du produit| van het product)?/];
+const PUISS: Cle = ["Puissance", /^(puissance( maximale| nominale)?|vermogen|maximaal vermogen|opgenomen vermogen)$/];
+const ENERGIE: Cle = ["Classe énergétique", /(classe energetique|classe d'efficacite energetique|energieklasse|energielabel|energie-efficientieklasse)/];
+const BRUIT: Cle = ["Bruit", /(niveau sonore|niveau de bruit|geluidsniveau|geluidsproductie)/];
+const CAPA: Cle = ["Capacité", /^(capacite( de chargement| du tambour| nette| totale| utile)?|capaciteit|inhoud|netto inhoud|vulgewicht|laadvermogen)$/];
+const COUL: Cle = ["Couleur", /^(couleur|kleur)$/];
+const PHOTO: Cle = ["Appareil photo", /(resolution (de l'|de l’)?appareil photo (arriere|principal)|appareil photo arriere|camera ?resolutie|hoofdcamera|achtercamera)/];
+const RECH: Cle = ["Charge rapide", /(charge rapide|snelladen|snellaad)/];
+const ANC: Cle = ["Réduction de bruit", /(reduction (active )?(du )?bruit|noise cancelling|ruisonderdrukking)/];
+const ASP: Cle = ["Aspiration", /(puissance d'aspiration|puissance d’aspiration|zuigkracht)/];
+const HZ: Cle = ["Fréquence", /(frequence de rafraichissement|taux de rafraichissement|verversingssnelheid|refresh rate)/];
+const DALLE: Cle = ["Dalle", /^(technologie (de l'|d'|de l’)?(ecran|affichage)|type (d'|de l’)?ecran|schermtype|displaytype|paneltype|beeldschermtechnologie)$/];
+const CONNEX: Cle = ["Connexion", /^(connectivite|type de connexion|connectiviteit|verbinding|aansluitingen)$/];
+const GPU: Cle = ["Carte graphique", /^(carte graphique|modele (de la )?carte graphique|videokaart|grafische kaart|gpu)/];
+const EAU: Cle = ["Résistance à l'eau", /(etanch|waterbesten|waterdicht|indice ip|ip-?(klasse|code))/];
+const PAR: Record<string, Cle[]> = {
+  smartphones: [STOCK, RAM, ECRAN, BATT, PHOTO, PROC, OS, RECH, POIDS],
+  tablettes: [STOCK, RAM, ECRAN, RESOL, BATT, PROC, OS, POIDS],
+  "ordinateurs-portables": [PROC, RAM, STOCK, ECRAN, RESOL, GPU, AUTO, OS, POIDS],
+  "pc-bureau": [PROC, RAM, STOCK, GPU, OS],
+  televiseurs: [ECRAN, RESOL, DALLE, HZ, ["HDR", /^(hdr|formats? hdr|hdr-formaat)/], ["Smart TV", /^(systeme smart tv|smart tv-platform|smart tv)/], ENERGIE],
+  ecrans: [ECRAN, RESOL, DALLE, HZ, ["Temps de réponse", /(temps de reponse|reactietijd|responstijd)/], CONNEX],
+  "ecouteurs-casques": [ANC, AUTO, CONNEX, EAU, POIDS, COUL],
+  "casques-gaming": [CONNEX, AUTO, ["Micro", /^(microphone|microfoon)/], POIDS],
+  "montres-connectees": [ECRAN, AUTO, ["GPS", /^gps/], EAU, OS],
+  "aspirateurs-robots": [ASP, AUTO, ["Lavage", /(fonction (de )?lavage|serpillere|dweilfunctie|dweil)/], ["Navigation", /(navigation|navigatie)/], BRUIT, CAPA],
+  "aspirateurs-balais": [ASP, AUTO, PUISS, POIDS, BRUIT, CAPA],
+  "aspirateurs-main": [ASP, AUTO, POIDS],
+  "aspirateurs-traineaux": [PUISS, ASP, ENERGIE, BRUIT, CAPA],
+  "lave-linge": [CAPA, ENERGIE, ["Essorage", /(vitesse (d'|d’)?essorage|centrifugetoerental|toerental)/], BRUIT, DIM],
+  "seche-linge": [CAPA, ENERGIE, ["Technologie", /(type de sechage|technologie de sechage|droogtechniek|type droger)/], BRUIT, DIM],
+  "lave-linge-sechants": [CAPA, ENERGIE, BRUIT, DIM],
+  "lave-vaisselle": [["Couverts", /(nombre de couverts|aantal couverts|couverts)/], ENERGIE, BRUIT, DIM],
+  refrigerateurs: [CAPA, ENERGIE, ["No Frost", /no ?frost/], BRUIT, DIM],
+  congelateurs: [CAPA, ENERGIE, BRUIT, DIM],
+  "machines-a-cafe": [["Pression", /^(pression( de la pompe)?|pompdruk|druk)$/], ["Broyeur", /(broyeur|moulin|maalwerk|bonenmaler)/], CAPA, PUISS],
+  "friteuses-air": [CAPA, PUISS, DIM],
+  enceintes: [AUTO, PUISS, CONNEX, EAU],
+  "barres-de-son": [PUISS, ["Canaux", /(nombre de canaux|audiokanalen|kanalen)/], ["Caisson", /(caisson|subwoofer)/], CONNEX],
+  consoles: [STOCK, RESOL, CONNEX],
+  "appareils-photo": [["Capteur", /^(resolution( du capteur)?|nombre de pixels|megapixels|effectieve resolutie|resolutie)$/], ["Vidéo", /(resolution video|videoresolutie)/], POIDS],
+  liseuses: [ECRAN, STOCK, EAU, AUTO],
+  stockage: [STOCK, ["Vitesse", /(vitesse de lecture|leessnelheid)/], CONNEX],
+  powerbanks: [BATT, ["Puissance de sortie", /(puissance de sortie|uitgangsvermogen)/], CONNEX],
+};
+const COMMUNS: Cle[] = [PUISS, CAPA, ENERGIE, DIM, POIDS, COUL];
+const sans = (t: string) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
+// Les caractéristiques à montrer en premier : celles du rayon trouvées dans la fiche, puis les communes (puissance, poids…).
+export function cles(cat: string, s: Specs | null, n = 8): [string, string][] {
+  if (!s?.g?.length) return [];
+  const tout = s.g.flatMap(([, l]) => l).map(([k, v]) => [sans(k), v] as const), out: [string, string][] = [], vus = new Set<string>();
+  for (const [lib, re, ex] of [...(PAR[cat] ?? []), ...COMMUNS]) {
+    if (out.length >= n || vus.has(lib)) continue;
+    const t = tout.find(([k, v]) => re.test(k) && !ex?.test(k) && v.length <= 80);
+    if (t) { out.push([lib, t[1]]); vus.add(lib); }
+  }
+  return out;
+}
+
+// Valeur chiffrée d'une caractéristique clé (filtres des rayons) : Go pour la mémoire et le stockage (1 To = 1 024 Go), mAh pour la batterie.
+export function mesure(p: Pick<Product, "gtin" | "category">, lib: "Stockage" | "Mémoire vive" | "Batterie"): number | null {
+  const v = cles(p.category, specs(p), 12).find(([k]) => k === lib)?.[1]; if (!v) return null;
+  const m = v.replace(/\s/g, "").match(/^(\d+(?:[.,]\d+)?)(to|tb|go|gb|mo|mb|mah)?/i); if (!m) return null;
+  const n = Number(m[1].replace(",", ".")), u = (m[2] ?? "").toLowerCase();
+  if (lib === "Batterie") return u === "mah" || (!u && n >= 500) ? n : null;
+  return u === "to" || u === "tb" ? n * 1024 : u === "go" || u === "gb" ? n : null;
+}

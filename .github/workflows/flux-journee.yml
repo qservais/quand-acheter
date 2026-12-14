@@ -45,6 +45,13 @@ jobs:
           git fetch -q --depth 1 origin donnees-photos || { echo "Pas de branche donnees-photos."; exit 0; }
           git worktree add -q --detach "$D" FETCH_HEAD
           node scripts/photos-fusion.mjs "$D"
+      # Fiches techniques (catalogue bol par code-barres) : 200 de plus chaque heure, par notre /api/bol?specs= (appels comptés, plafond partagé).
+      - name: Caractéristiques des produits (catalogue bol)
+        if: steps.pret.outputs.oui == '1'
+        continue-on-error: true
+        timeout-minutes: 14
+        run: node scripts/specs.mjs
+        env: { BOL_SPECS: "200" }
       # Filet de sécurité : si le relevé du matin n'a pas pu lire le prix du mazout, il est repris ici.
       - name: Prix maximum officiel du mazout (SPF Économie, Statbel)
         if: steps.pret.outputs.oui == '1'
@@ -60,9 +67,9 @@ jobs:
           git add data
           # meta.json seul (heure du flux lu) : rien de neuf à publier.
           if git diff --cached --quiet -- . ':!data/meta.json'; then echo "Aucun prix changé."; exit 0; fi
-          # Photos seules (150 de plus chaque heure) : enregistrées, publiées avec la prochaine publication, sans en lancer une.
-          PRIX=1; git diff --cached --quiet -- . ':!data/meta.json' ':!data/photos.json' && PRIX=""
-          git commit -qm "[CF-Pages-Skip] $([ -n "$PRIX" ] && echo "Prix des flux bol et Awin" || echo "Photos bol du serveur") $(date -u +%FT%H:%MZ)"
+          # Photos ou fiches techniques seules (150 et 200 de plus chaque heure) : enregistrées, publiées avec la prochaine publication, sans en lancer une.
+          PRIX=1; git diff --cached --quiet -- . ':!data/meta.json' ':!data/photos.json' ':!data/specs' && PRIX=""
+          git commit -qm "[CF-Pages-Skip] $([ -n "$PRIX" ] && echo "Prix des flux bol et Awin" || echo "Photos et fiches techniques bol") $(date -u +%FT%H:%MZ)"
           for i in 1 2 3 4; do git pull -q --rebase --autostash && git push -q && break; sleep 15; done
           [ -n "$PRIX" ] || exit 0
           # Publication tout de suite, sauf si une autre attend déjà son tour (elle prendra ces prix) ; publier.yml n'en fait qu'une à la fois.

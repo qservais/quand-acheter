@@ -106,6 +106,7 @@ const NOMS = {
   nom: ["product_name", "title", "g:title"], marque: ["brand_name", "brand", "g:brand"],
   image: ["merchant_image_url", "image_link", "g:image_link", "aw_image_url"], rayon: ["merchant_category", "category_name", "product_type", "g:product_type"],
   livraison: ["delivery_time"],
+  desc: ["description", "product_short_description", "g:description"],
 };
 const CACHE = process.env.AWIN_CACHE; let repris = 0;
 async function source(f) {
@@ -126,6 +127,8 @@ if (process.argv.includes("--colonnes")) {
 }
 
 const eans = new Map((await fs.readFile("eans.txt", "utf8")).split("\n").map((x) => x.trim()).filter(Boolean).map((x) => [cle(x), x]));
+// Descriptions des produits suivis (la plus longue, 1 500 caractères au plus) : awin-desc.json, reprise dans data/specs par scripts/bol-flux-appliquer.mjs.
+const desc = {}, propre = (t) => t.replace(/<br\s*\/?>|<\/p>|<\/li>/gi, "\n").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/[ \t]+/g, " ").replace(/\s*\n\s*/g, "\n").trim().slice(0, 1500);
 const p = {}, lus = {}, debut = Date.now(), cat = {}, eansCat = new Set(), nl = {};
 // Catalogue : flux belges en français (noms français) ; noms néerlandais : flux belges en néerlandais, lus après.
 const belge = (f) => /^be$/i.test(f.region), fr = (f) => f.langue.startsWith("fr"), neer = (f) => /^(dutch|nl)/.test(f.langue);
@@ -158,6 +161,7 @@ for (const f of actifs) {
       }
       if (!code) return;
       const g = eans.get(code), mid = v("mid")[0] || f.mid, ancien = p[g]?.[mid];
+      if (fr(f) || !f.langue) { const d = propre(v("desc").sort((a, b) => b.length - a.length)[0] ?? ""); if (d.length >= 40 && d.length > (desc[g]?.length ?? 0)) desc[g] = d; }
       // Plusieurs lignes pour le même code-barres : en stock d'abord, puis la moins chère.
       if (!ancien || (stock > ancien[1]) || (stock === ancien[1] && prix < ancien[0])) { (p[g] ||= {})[mid] = [prix, stock, v("lien")[0] ?? ""]; if (!ancien) gardees++; }
     });
@@ -191,6 +195,7 @@ for (const d of DAISYCON) {
 }
 // v : 2 = flux d'occasion écartés ; le site ignore les relevés plus anciens (scripts/bol-flux-appliquer.mjs).
 await fs.writeFile("awin-flux.json", JSON.stringify({ v: 2, genere: new Date().toISOString(), flux: lus, p }));
+await fs.writeFile("awin-desc.json", JSON.stringify(desc));
 await fs.writeFile("catalogue.json", JSON.stringify({ genere: new Date().toISOString(), c: Object.fromEntries(Object.entries(cat).filter(([, l]) => l.size).map(([m, l]) => [m, [...l.values()]])), nl }));
 console.log(`[flux awin] catalogue belge : ${Object.entries(cat).filter(([, l]) => l.size).map(([m, l]) => `annonceur ${m} ${l.size} produits`).join(", ") || "vide"}, ${Object.keys(nl).length} noms néerlandais`);
 console.log(`[flux awin] ${Object.keys(p).length}/${eans.size} codes-barres suivis trouvés, ${Math.round((Date.now() - debut) / 1000)} s${CACHE ? `, ${repris} flux inchangés relus sans téléchargement` : ""}`);

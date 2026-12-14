@@ -6,8 +6,12 @@ import { PROMOS } from "../../config/bannieres.mjs";
 import "./banniere.css";
 import Defil, { type Case } from "./Defil";
 import { codeGeneral, offresRayon } from "@/lib/offres-awin";
+import { PAYS } from "@/lib/pays-site";
+import { LANGUE } from "@/lib/langue";
 type Promo = { emplacements: string[]; du: string; au: string; lien: string; marchand?: string; pleine?: boolean; image: string; texte?: string;
-  accroche?: string; sous?: string; etiquette?: string; titre?: string; detail?: string; bouton?: string };
+  accroche?: string; sous?: string; etiquette?: string; titre?: string; detail?: string; bouton?: string;
+  // pays : variantes où l'offre s'affiche (marchand qui ne livre pas partout) ; nl : textes pour wanneerkopen.com.
+  pays?: string[]; nl?: Partial<Pick<Promo, "accroche" | "sous" | "etiquette" | "titre" | "detail" | "bouton">> };
 const N = 4;
 // Simbye : si son code général (ESIM15…) est actif chez Awin, la case l'annonce et le lien l'applique.
 const simbye = (x: Promo): Promo => { if (x.marchand !== "Simbye") return x; const c = codeGeneral("107814"); return c ? { ...x, accroche: `−${c.pct} %`, sous: `code ${c.code}`, lien: c.lien } : x; };
@@ -23,7 +27,8 @@ export function casesPour(emplacement: string, cat?: string) {
   return r;
 }
 function calculer(emplacement: string, cat: string | undefined, jour: string) {
-  const actives = (PROMOS as Promo[]).filter((x) => x.emplacements.includes(emplacement) && x.du <= jour && jour <= x.au);
+  const actives = (PROMOS as Promo[]).filter((x) => x.emplacements.includes(emplacement) && x.du <= jour && jour <= x.au && (!x.pays || x.pays.includes(PAYS)))
+    .map((x) => ((LANGUE as string) === "nl" && x.nl ? { ...x, ...x.nl } : x));
   const offres: Case[] = actives.filter((x) => !x.pleine).map(simbye).map((x) => ({ cle: x.lien, href: x.lien, ext: x.marchand, gauche: x.accroche ?? "", sous: x.sous ?? "", etiquette: x.etiquette ?? "Offre", titre: x.titre ?? "", bas: x.detail, image: x.image, bouton: x.bouton ?? "Voir l’offre" }));
   // Offres des annonceurs Awin qui concernent ce rayon (lib/offres-awin), avant les offres générales de config/bannieres.mjs.
   if (cat && emplacement !== "accueil") offres.unshift(...offresRayon(cat));

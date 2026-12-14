@@ -153,5 +153,5 @@ h1+.lead{max-width:56ch}.stat{margin:12px 0 36px;color:var(--muted);max-width:62
 .product .shot .sans-photo{position:absolute;inset:0;margin:auto;width:38%;height:38%;opacity:.35}
 
 /* Amazon mis en avant sous les offres (lien rémunéré, sans prix relevé : pas d’API ouverte). */
-.pp-amz{display:flex;align-items:center;gap:10px;margin:8px 0 0;padding:10px 14px;border:1px solid #e3e3e3;border-radius:14px;background:#fff;color:inherit;font-weight:500;font-size:15px;text-decoration:none}
-.pp-amz :is(img,svg){width:28px!important;height:28px!important;flex:none;border-radius:6px}.pp-amz span:nth-child(2){flex:1}.pp-amz b{font-weight:800}.pp-amz:hover{border-color:#ff9900}
+
+.pp-amz{margin-top:8px}

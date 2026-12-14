@@ -53,7 +53,8 @@ export default async function Page({ params }: { params: Promise<{ cat: string }
   const ps = byCategory(c.slug).map(withVerdict);
   const order = { good: 0, ok: 1, wait: 2, none: 3 } as const;
   const f = facing(c.slug), rang = f?.rang;
-  ps.sort(rang ? (a, b) => rang(a) - rang(b) : (a, b) => Number(inStock(b)) - Number(inStock(a)) || order[a.v.tone] - order[b.v.tone]);
+  // Cartes avec photo d'abord (photos Costway bloquées hors de leur site).
+  ps.sort(rang ? (a, b) => Number(!a.image) - Number(!b.image) || rang(a) - rang(b) : (a, b) => Number(!a.image) - Number(!b.image) || Number(inStock(b)) - Number(inStock(a)) || order[a.v.tone] - order[b.v.tone]);
   // « En stock » compte les cartes de la grille (un modèle par carte, versions réunies), comme le compteur du tri et le filtre « En stock ».
   const cartes = rang ? chefs(ps, rang) : chefs(ps), here = ps.filter(inStock), prices = here.map((p) => p.v.current).sort((a, b) => a - b), day = ps.map((p) => p.lastSeen).sort().at(-1)!;
   // Filtres du rayon : seulement ceux qui trient vraiment (au moins trois modèles).

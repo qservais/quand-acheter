@@ -2,12 +2,18 @@
 // Appliquées avant le préfixe /fr des adresses. Un texte introuvable (ou un correctif qui ne sert plus) bloque la construction.
 // Pour écrire un lien vers le site belge dans un fichier transformé : href={"/"} (une expression, pas un attribut texte, n'est pas préfixée).
 const FICHE = "src/app/produit/[slug]/page.tsx";
+const RAYON = "src/app/meilleur-moment-pour-acheter/[cat]/page.tsx";
 const QUAND = "src/app/quand-acheter/[slug]/page.tsx";
 export const PATCHS = [
   // Sélections à petit prix : pas de « en Belgique » dans le titre français.
   ["src/lib/collections.ts", "`${c.name} à moins de ${mx} € : prix du jour en Belgique`", "`${c.name} à moins de ${mx} € : prix du jour`"],
-  // Assistant d'achat masqué en France pour l'instant : il répond avec les dates de soldes et les marchands belges (conception assistant v2).
-  ["src/app/layout.tsx", '<nav aria-label="Outils" className="tools"><AssistantPlein /><Suivis /></nav>', '<nav aria-label="Outils" className="tools"><Suivis /></nav>'],
+  // Assistant d'achat en France : données construites ici sous /fr/api/ (scripts/france.mjs, ASSISTANT), offres livrables en France, pays envoyé au serveur.
+  ["src/components/Assistant.tsx", "fetch(`/api/assistant-rayon/${s}.json`)", "fetch(`/fr/api/assistant-rayon/${s}.json`)"],
+  ["src/components/Assistant.tsx", 'fetch("/api/assistant.json")', 'fetch("/fr/api/assistant.json")'],
+  ["src/components/Assistant.tsx", 'fetch("/api/assistant-guides.json")', 'fetch("/fr/api/assistant-guides.json")'],
+  ["src/components/Assistant.tsx", "body: JSON.stringify(corps)", 'body: JSON.stringify({ ...corps, pays: "FR" })'],
+  ["src/lib/assistant.ts", "offers(p).find((o) => o.stock && o.aff && !/amazon/i.test(o.id + o.url))", "offresPays(p).find((o) => o.stock && o.aff && !/amazon/i.test(o.id + o.url))"],
+  ["src/lib/assistant.ts", 'import { offers } from "./offers";', 'import { offers } from "./offers";\nimport { offresPays } from "./fiche-pays";'],
   // Pays des pages : offres des magasins qui livrent la France, boutiques françaises, fiches France seulement (src/lib/pays-site.ts, src/lib/data.ts, src/lib/fiche-pays.ts).
   ["src/lib/pays-site.ts", 'export const PAYS: Pays = "BE";', 'export const PAYS: Pays = "FR";'],
   // France en ligne par définition dans la variante : toutes les jumelles sous /fr/ (src/lib/france.ts, EN_LIGNE).
@@ -116,6 +122,10 @@ export const PATCHS = [
   // Accueil France = accueil belge (mêmes sections), titres pour la France.
   ["src/app/page.tsx", 'title: "J’achète ou j’attends ? Prix high-tech en Belgique | QuandAcheter", description: "Historique des prix et verdict « acheter maintenant ou attendre » pour les produits high-tech en Belgique."', 'title: "J’achète ou j’attends ? Historique des prix et boutiques en France | QuandAcheter", description: "Historique des prix, verdict « acheter maintenant ou attendre », soldes, French Days et Black Friday : le bon moment pour acheter en France."'],
   ["src/app/page.tsx", '<span className="sr">{fine("J’achète ou j’attends ? Prix high-tech en Belgique")}</span>', '<span className="sr">{fine("J’achète ou j’attends ? Le bon moment pour acheter en France")}</span>'],
+  // Rayons France : gabarit belge (grille, filtres, habillage), plus les boutiques françaises et des questions françaises.
+  [RAYON, 'import { verdictMois } from "@/lib/verdict-mois";', 'import { verdictMois } from "@/lib/verdict-mois";\nimport { Marchands, NOTE_LIENS, universDe } from "@/app/fr/commun";\nimport { nomCourt } from "@/lib/pays";'],
+  [RAYON, '{faq.length > 0 && <section className="pp-faq qa-faq">', '<section aria-labelledby="fr-comparer"><h2 id="fr-comparer">Comparer les prix en France</h2><Marchands requete={nomCourt(c.one.replace(/^(un|une|des|le|la|les) /, ""))} univers={universDe(c.slug)} zone="fr-rayon" /><p className="fr-note">{NOTE_LIENS}</p></section>\n    {faq.length > 0 && <section className="pp-faq qa-faq">'],
+  ["src/lib/when.ts", "Combien coûte ${c.one} en Belgique ?", "Combien coûte ${c.one} ?"],
 ];
 // Fichiers ajoutés ou remplacés dans .france/ : [chemin, contenu].
 export const FICHIERS = [

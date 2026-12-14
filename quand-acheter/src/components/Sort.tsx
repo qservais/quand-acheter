@@ -33,6 +33,8 @@ export default function Sort({ brands, id, tri: premier, reperes = [] }: { brand
     els.forEach((e, i) => { const p = Number(e.dataset.p), f = (e.dataset.f ?? "").split(" "), ok = (!brand || e.dataset.b === brand) && (!stock || e.dataset.s === "1") && (!max || p <= max) && Object.entries(rep).every(([k, v]) => !v || f.includes(`${k}:${v}`)), o = by === "prix" ? p : by === "cher" ? -p : by === "baisse" ? Number(e.dataset.d) : i; if (ok) keep.push({ e, i }); else e.hidden = true; vals.push(o); });
     const rg = rangs(vals); els.forEach((e, i) => { e.style.order = by ? String(rg[i]) : ""; });
     keep.sort((a, b) => rg[a.i] - rg[b.i]).forEach(({ e }, i) => { e.hidden = i >= lim; });
+    // Filtre actif : le bloc du rayon (gabarit, besoin) passe après la liste, pour ne pas laisser croire qu'il ne reste que deux produits.
+    document.getElementById(id)?.toggleAttribute("data-filtre", !!(brand || stock || max || Object.values(rep).some(Boolean)));
     setN(keep.length); }, [ready, by, brand, stock, max, id, lim, rep]);
   const pan = useRef<HTMLDivElement>(null);
   // Le panneau lui-même prend le focus à l'ouverture : pas d'anneau sur « Fermer ».

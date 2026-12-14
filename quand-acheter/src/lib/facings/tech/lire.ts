@@ -64,3 +64,18 @@ export const TRANCHES: Record<string, Tranche[]> = {
 export const tranche = (cat: string, d: number | null) => d == null ? undefined : TRANCHES[cat]?.find((x) => d >= x.min && d <= x.max);
 // « 10,9 », « 65 ».
 export const fmt = (n: number) => n.toLocaleString("fr-BE", { maximumFractionDigits: 1 });
+// Portables : mémoire vive en Go (« 16 Go RAM », « 24 Go/1 To », « 16GB, 1TB SSD »), quand le nom la donne.
+export function ram(name: string): number | null {
+  const x = name.match(/\b(\d{1,3}) ?(?:Go|GB)\b(?= ?(?:de )?(?:RAM|LPDDR|DDR|\/ ?\d|,? ?\d+ ?(?:Go|GB|To|TB)))/i) ?? name.match(/\b(?:RAM|mémoire)\s*:?\s*(\d{1,3}) ?(?:Go|GB)\b/i);
+  const n = x ? Number(x[1]) : NaN; return n >= 4 && n <= 128 ? n : null;
+}
+// Portables : famille de processeur.
+export function puce(name: string): string | null {
+  if (/\bmacbook\b/i.test(name)) return "apple";
+  if (/\bsnapdragon\b|\bX2? (?:Plus|Elite)\b|\bX1[EP]\b/i.test(name)) return "arm";
+  if (/\b(?:ryzen|amd)\b/i.test(name)) return "amd";
+  if (/\b(?:intel|core|celeron|pentium|i[3579]-\d|ultra [579])\b|\bN\d{3}\b/i.test(name)) return "intel";
+  return null;
+}
+// Portables pensés pour le jeu : carte graphique dédiée ou gamme gaming.
+export const gaming = (name: string) => /\b(?:RTX|GTX|gaming|gamer|ROG|legion|predator|nitro|omen|alienware|katana|cyborg|crosshair|TUF|victus|LOQ|raider|stealth|vector|strix)\b/i.test(name);

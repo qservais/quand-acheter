@@ -13,6 +13,11 @@
 // Awin n’a pas de bannière Simbye en français (seulement anglais et allemand) : on garde notre case en français.
 // Page mazout et offres hors shopping (énergie, crédit…) : config/partenaires.mjs (carte « Bon à savoir »).
 export const PROMOS = [
+  // Joybuy (Awin 123930) : campagne de Noël, coupons −10 € dès 59 € et −40 € dès 199 € sur une sélection, du 1er au 24 décembre 2026 (mail Awin du 14/12).
+  { emplacements: ["accueil", "rayon", "fiche", "grille"], du: "2026-12-14", au: "2026-12-24",
+    accroche: "jusqu’à −40 €", sous: "coupons de Noël", etiquette: "Partenaire · jusqu’au 24 déc.", titre: "Joybuy : −10 € dès 59 €, −40 € dès 199 €",
+    detail: "Sur une sélection high-tech, jouets, beauté, électroménager", image: "/bannieres/cadeau.svg",
+    lien: "https://www.awin1.com/cread.php?awinmid=123930&awinaffid=3171293&ued=https%3A%2F%2Fwww.joybuy.nl%2Fcampaign%2Factive%2F2kjmE7bfrcXeqLk9WdC9ec9EwN6s", marchand: "Joybuy", bouton: "Voir les coupons" },
   { emplacements: ["accueil", "rayon", "fiche", "grille"], du: "2026-12-07", au: "2027-12-31",
     accroche: "dès 1,95 €", sous: "sans contrat, prépayé", etiquette: "Partenaire · eSIM voyage", titre: "Internet à l’étranger, dans plus de 190 pays",
     detail: "Code QR reçu tout de suite, sans frais d’itinérance", image: "/bannieres/esim.svg",

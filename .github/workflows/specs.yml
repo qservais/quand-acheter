@@ -1,12 +1,14 @@
 name: Fiches techniques bol
-# Caractéristiques des produits (scripts/specs.mjs) : chaque heure, nuit comprise, à :35 (loin des flux à :05 et des photos du serveur à :10).
+# Caractéristiques des produits (scripts/specs.mjs) : chaque heure, nuit comprise. Horaire :25 et non plus :35 : l'horloge de secours
+# (scripts/horloge.mjs, chaque heure à :50) laisse à GitHub les horaires de moins de 20 minutes ; un horaire à :35 n'était donc lancé
+# qu'à l'heure suivante, une heure sur deux (journal de l'horloge du 15 décembre 2026 : « déjà passé »).
 # Jusqu'à 700 codes-barres par passage (850 appels de scripts par heure, dont 150 pour les photos du serveur) ; le script s'arrête de lui-même
 # au plafond d'appels bol (functions/api/bol.js), réserve des visiteurs gardée. Seules les fiches affichées (prix de moins de 10 jours) sont lues.
-# File à part (« specs ») : dans la file « collect », derrière le relevé et les flux, la plupart des passages horaires étaient remplacés avant
-# d'avoir tourné (un passage toutes les deux à trois heures le 15 décembre 2026). Ce workflow n'écrit que data/specs.
+# File à part (« specs ») : un passage n'attend plus le relevé ni les flux (file « collect »), qui le retardaient ou le remplaçaient
+# (16:50 du 15 décembre 2026 annulé). Ce workflow n'écrit que data/specs.
 # Enregistré sans publier : les fiches partent avec la prochaine publication.
 on:
-  schedule: [{ cron: "35 * * * *" }]
+  schedule: [{ cron: "25 * * * *" }]
   workflow_dispatch:
 permissions: { contents: write }
 concurrency: { group: specs, cancel-in-progress: false }

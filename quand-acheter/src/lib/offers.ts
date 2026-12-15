@@ -20,6 +20,8 @@ function calculer(p: Product): Offer[] {
   const rest = Object.entries(load()[p.id] ?? {}).filter(([id, o]) => Date.now() - Date.parse(o.d) < 8 * 864e5 && surCeSite(id) && estRemunere(id)).map(([id, o]): Offer => ({ id, name: name(id), url: lien(id, o.u), price: o.p, stock: o.s === 1, store: o.s === 2, date: o.d, own: false, aff: !!lien(id, o.u), pts: [...anciens(`${p.id}|${id}`).map(([d, x]): Pt => [d, x, 1]), ...(o.h?.length ? o.h : [[o.d, o.p] as Pt])].filter((x, i, t) => i === 0 || x[0] > t[i - 1][0]) }));
   return [mine, ...rest.filter((o) => o.aff)].sort((a, b) => Number(b.aff) - Number(a.aff) || Number(b.stock) - Number(a.stock) || Number(!!b.store) - Number(!!a.store) || a.price - b.price || Number(b.own) - Number(a.own));
 }
+// Plus bas prix en stock chez un magasin suivi mais non montré (non rémunéré) : tant qu'il est sous nos offres, la fiche ne dit pas « le moins cher ».
+export const prixCache = (p: Product): number | null => { const l = Object.entries(load()[p.id] ?? {}).filter(([id, o]) => Date.now() - Date.parse(o.d) < 8 * 864e5 && surCeSite(id) && o.s === 1 && !lien(id, o.u)).map(([, o]) => o.p); return l.length ? Math.min(...l) : null; };
 export const best = (p: Product) => offers(p)[0];
 export const others = (p: Product) => Object.keys(load()[p.id] ?? {}).length;
 export type Priced = ReturnType<typeof withVerdict>;

@@ -17,7 +17,7 @@ export function energie(cat: string, n: string): Energie | null {
     return null;
   }
   if (cat === "poeles") return /pellet|granul/i.test(n) ? "pellets" : /\bbois\b|\bhout\b/i.test(n) ? "bois" : /p[ée]trole|petroleum/i.test(n) ? "petrole" : /\bgaz\b|\bgas\b/i.test(n) ? "gaz" : /électrique|elektrisch|\d{3,4}\s?W\b/i.test(n) ? "secteur" : null;
-  // Chauffages : au gaz quand le nom le dit ; les autres sont électriques (les noms courts de Vanden Borre ne le disent pas).
+  // Chauffages : au gaz quand le nom le dit ; les autres sont électriques (les noms courts ne le disent pas toujours).
   if (cat === "chauffages") return /\bgaz\b|\bgas\b|p[ée]trole/i.test(n) ? "gaz" : "secteur";
   if (/thermique|benzine|essence|\d\s?cc\b/i.test(n)) return "thermique";
   if (/batterie|\baccu\b|sans fil|\d\s?V\b/i.test(n)) return "batterie";

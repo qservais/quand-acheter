@@ -11,14 +11,14 @@ import { DATA, json, sleep } from "./garder.mjs";
 const DOSSIER = path.join(DATA, "specs"), BASE = process.env.BOL_URL || "https://quandacheter.com/api/bol";
 const BUDGET = Number(process.env.BOL_SPECS ?? 300), FIN = Date.now() + 12 * 60e3, JOUR = new Date().toISOString().slice(0, 10);
 await fs.mkdir(DOSSIER, { recursive: true });
-const paquets = Array.from({ length: 100 }, (_, i) => String(i).padStart(2, "0")), db = {}, eans = new Map();
+const paquets = Array.from({ length: 100 }, (_, i) => String(i).padStart(2, "0")), db = {}, eans = new Map(), sansMarque = new Set();
 for (const n of paquets) Object.assign(db, await json(path.join(DOSSIER, `${n}.json`), {}));
 for (const f of await fs.readdir(path.join(DATA, "products"))) {
   if (!f.endsWith(".json")) continue;
   const p = JSON.parse(await fs.readFile(path.join(DATA, "products", f), "utf8")), e = String(p.gtin ?? "").replace(/\D/g, "").padStart(13, "0");
   // Fiche plus affichée (aucun prix depuis 10 jours, src/lib/data.ts) : sa fiche technique attend qu'elle revienne.
   if (!p.lastSeen || (Date.now() - Date.parse(p.lastSeen)) / 864e5 > 10) continue;
-  if (/^\d{13}$/.test(e) && !/^0{13}$/.test(e)) eans.set(e, (eans.get(e) ?? 0) + 1 + (p.merchant === "bol" ? 1 : 0));
+  if (/^\d{13}$/.test(e) && !/^0{13}$/.test(e)) { eans.set(e, (eans.get(e) ?? 0) + 1 + (p.merchant === "bol" ? 1 : 0)); if (!p.brand) sansMarque.add(e); }
 }
 // Ce qui n'aide pas à choisir n'est pas gardé (≈ 5 Ko par produit sinon, 180 Mo pour tout le site) : emballage, données personnelles,
 // marquage CE, codes, fabricant, livraison… La description est ramenée à 800 caractères, coupée à la fin d'une phrase.
@@ -33,7 +33,9 @@ const marque = (x) => { for (const [, l] of x.g ?? []) for (const [k, v] of l) i
 const autres = (x) => Object.fromEntries(Object.entries(x ?? {}).filter(([k]) => !["t", "d", "g", "x", "m"].includes(k)));
 // Fiches déjà gardées : même tri (règles revues).
 for (const [e, x] of Object.entries(db)) if (x.t && !x.x) db[e] = { t: x.t, ...tri(x), ...(x.m ? { m: x.m } : {}), ...autres(x) };
-const vieux = (e) => !db[e]?.t || (Date.now() - Date.parse(db[e].t)) / 864e5 > 120; // « a » seul : description Awin, fiche bol pas encore lue
+// Fiches lues avant le 16 décembre 2026 : la marque de bol était jetée. Relues une fois (après les jamais lues) si une fiche de ce code-barres n'a pas de marque.
+const sansM = (e) => sansMarque.has(e) && !db[e]?.x && !db[e]?.m && db[e]?.t < "2026-12-16";
+const vieux = (e) => !db[e]?.t || (Date.now() - Date.parse(db[e].t)) / 864e5 > 120 || sansM(e); // « a » seul : description Awin, fiche bol pas encore lue
 const file = [...eans].filter(([e]) => vieux(e)).sort((a, b) => Number(!!db[a[0]]?.t) - Number(!!db[b[0]]?.t) || b[1] - a[1]).map(([e]) => e).slice(0, BUDGET);
 // Un fichier par paquet, une ligne par produit (différences lisibles dans git).
 const ecrire = () => Promise.all(paquets.map((n) => { const l = Object.entries(db).filter(([e]) => e.endsWith(n)).sort(([a], [b]) => a.localeCompare(b)); return l.length ? fs.writeFile(path.join(DOSSIER, `${n}.json`), `{\n${l.map(([e, x]) => `${JSON.stringify(e)}:${JSON.stringify(x)}`).join(",\n")}\n}\n`) : null; }));

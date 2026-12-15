@@ -8,7 +8,6 @@ export const MAGASINS = [
   { id: "coolblue", nom: "Coolblue", hotes: ["www.coolblue.be"], cle: (p) => p.match(/\/(?:produit|product)\/(\d+)/)?.[1] },
   // Pas de bol.com (comme Amazon) : les conditions d’affiliation bol (art. 3.8 u) interdisent un logiciel côté navigateur
   // qui pourrait s’attribuer des clics, or notre fiche porte des liens partenaires bol. bol reste comparé depuis les autres magasins.
-  { id: "vandenborre", nom: "Vanden Borre", hotes: ["www.vandenborre.be"], cle: (p) => p.match(/^\/(?:fr|nl)\/[^/]+\/([^/]+)\/?$/)?.[1] },
   { id: "dreamland", nom: "DreamLand", hotes: ["www.dreamland.be"], cle: (p) => p.match(/\/(?:produits|producten)\/[^/]+\/(\d{6,})/)?.[1] },
   { id: "gomibo", nom: "Gomibo", hotes: ["www.gomibo.be"], cle: (p) => p.match(/^\/(?:fr|nl)\/([^/]+(?:\/[^/]+)?)\/?$/)?.[1] },
   { id: "alternate", nom: "Alternate", hotes: ["fr.alternate.be", "www.alternate.be"], cle: (p) => p.match(/\/html\/product\/(\d+)/)?.[1] },

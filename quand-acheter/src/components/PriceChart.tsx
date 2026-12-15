@@ -7,7 +7,7 @@ type Dom = [x0: number, x1: number, y0: number, y1: number];
 const DAY = 864e5, ALL = 1e5;
 const RANGES = [["7 j", 7], ["1 mois", 30], ["3 mois", 91], ["6 mois", 183], ["1 an", 365], ["2 ans", 730], ["Tout", ALL]] as const;
 // Une couleur fixe par magasin, distinctes deux à deux, daltonisme compris.
-const HUE: Record<string, string> = { coolblue: "#e8190c", gomibo: "#2468e0", alternate: "#782bab", electrodepot: "#eb47a9", artcraft: "#950448", bol: "#0f8a79", vandenborre: "#c98a00" };
+const HUE: Record<string, string> = { coolblue: "#e8190c", gomibo: "#2468e0", alternate: "#782bab", electrodepot: "#eb47a9", artcraft: "#950448", bol: "#0f8a79" };
 const hue = (id: string) => HUE[id] ?? "#5c5c63";
 // Formateurs créés une seule fois (un par jeu d'options) : toLocaleString en recrée un à chaque appel.
 const EUR = new Intl.NumberFormat("fr-BE", { style: "currency", currency: "EUR" }), N2 = new Intl.NumberFormat("fr-BE", { maximumFractionDigits: 2 }), N0 = new Intl.NumberFormat("fr-BE", { maximumFractionDigits: 0 }), N1 = new Intl.NumberFormat("fr-BE", { maximumFractionDigits: 1 });

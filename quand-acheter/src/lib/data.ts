@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { CATEGORIES } from "../../config/categories.mjs";
-import { MERCHANTS, PAS_EN_FRANCE, SEULS_FR } from "../../config/merchants.mjs";
+import { estRemunere, lienRemunere, MERCHANTS, PAS_EN_FRANCE, SEULS_FR } from "../../config/merchants.mjs";
 import { SELLERS } from "../../config/sellers.mjs";
 import { SEULS_NL } from "../../config/langues.mjs";
 import { couleursFr, motsFr, propre, virguleTete } from "../../config/noms-nl.mjs";
@@ -72,9 +72,12 @@ export function allProducts(): Product[] {
   // Photo d'un partenaire affilié (bol, Coolblue…) plutôt que celle d'un magasin non partenaire, pour le même produit (même code EAN).
   const ean = (g: string | null) => (g && /^\d{8,14}$/.test(g) ? g.padStart(14, "0") : null), photo = new Map<string, string>();
   // Défini ici : allProducts() est appelé dès le chargement du module, avant `partenaire` plus bas.
-  const t = "https://exemple.be/p", aff = (id: string) => { const m = MERCHANTS.find((x) => x.id === id); return !!m && m.affiliate(t) !== t; };
+  const aff = estRemunere;
   for (const p of cache) { const k = ean(p.gtin); if (k && p.image && aff(p.merchant) && !photo.has(k)) photo.set(k, p.image); }
   cache = cache.map((p) => { const k = aff(p.merchant) ? null : ean(p.gtin), im = k ? photo.get(k) : undefined; return im ? { ...p, image: im } : p; });
+  // Fiche sans photo (fiche reprise d'un magasin retiré, en attente de sa photo) : la première de data/photos.json (scripts/photos.mjs), si elle y est.
+  if (cache.some((p) => !p.image)) { let ph: Record<string, unknown> = {}; try { ph = JSON.parse(fs.readFileSync(path.join(process.cwd(), "data", "photos.json"), "utf8")); } catch { /* sans photos */ }
+    cache = cache.map((p) => { const l = p.image || IMAGES_BLOQUEES.test(p.url) ? null : ph[p.id]; return Array.isArray(l) && typeof l[0] === "string" ? { ...p, image: l[0] } : p; }); }
   return cache;
 }
 // Plus de prix depuis 10 jours : on n'affiche plus ce prix comme actuel.
@@ -114,10 +117,10 @@ export const category = (slug: string) => (CATEGORIES as unknown as Category[]).
 export const product = (slug: string) => (parSlug ??= new Map(allProducts().toReversed().map((p) => [p.slug, p]))).get(slug);
 export const byCategory = (slug: string) => [...rayon(slug)];
 export function merchant(id: string) { return MERCHANTS.find((m) => m.id === id)!; }
-export const buyUrl = (p: Product) => merchant(p.merchant).affiliate(p.url);
-// Partenaire : son lien porte notre identifiant d'affiliation (le lien construit diffère du lien d'origine).
-const TEST = "https://exemple.be/p";
-export const partenaire = (id: string) => { const m = MERCHANTS.find((x) => x.id === id); return !!m && m.affiliate(TEST) !== TEST; };
+// Lien rémunéré vers la fiche du magasin, ou null : aucun lien sortant vers un magasin qui ne nous rémunère pas (règle unique : config/merchants.mjs, lienRemunere).
+export const buyUrl = (p: Product): string | null => lienRemunere(p.merchant, p.url);
+// Partenaire : son lien est un vrai lien de suivi rémunéré.
+export const partenaire = (id: string) => estRemunere(id);
 // Mêmes produits, ceux des partenaires d'abord (ordre conservé dans chaque groupe).
 export const partenairesDabord = <T extends { merchant: string }>(l: T[]) => [...l.filter((p) => partenaire(p.merchant)), ...l.filter((p) => !partenaire(p.merchant))];
 // Position du prix actuel par rapport aux prix connus, archives comprises : au moins 3 prix antérieurs, sur 2 mois différents.
@@ -149,14 +152,14 @@ const nomMagasin = (id: string) => (SELLERS as { id: string; name: string }[]).f
 const livreFr = (id: string) => !!([...MERCHANTS, ...SELLERS] as { id: string; livre?: string[] }[]).find((m) => m.id === id && m.livre)?.livre?.includes("FR");
 const vendIci = (id: string) => surCeSite(id) && (PAYS !== "FR" || livreFr(id));
 function moinsCher(p: Product): { price: number; name: string } | null {
-  const a = bruts(), l = Object.entries(a.o[p.id] ?? {}).filter(([id, o]) => o.s === 1 && o.p > 0 && frais(o.d) && vendIci(id)).map(([id, o]) => ({ price: o.p, name: nomMagasin(id) }));
+  const a = bruts(), l = Object.entries(a.o[p.id] ?? {}).filter(([id, o]) => o.s === 1 && o.p > 0 && frais(o.d) && vendIci(id) && estRemunere(id)).map(([id, o]) => ({ price: o.p, name: nomMagasin(id) }));
   const b = a.b[p.id], bp = b?.h?.at(-1)?.[1]; if (bp && frais(b?.v) && vendIci("bol")) l.push({ price: bp, name: "Bol" });
   return l.sort((a, b) => a.price - b.price)[0] ?? null;
 }
 // Offre en stock la moins chère des autres magasins, avec les règles de la liste « Où l'acheter » de la fiche (src/lib/offers.ts : relevée depuis moins de 8 jours).
 // C'est elle que la fiche montre en premier quand le magasin de la fiche est plus cher ou en rupture : l'avis la juge, pour ne pas contredire la page.
 function enStockAilleurs(p: Product): { price: number; name: string } | null {
-  const l = Object.entries(bruts().o[p.id] ?? {}).filter(([id, o]) => id !== p.merchant && o.s === 1 && o.p > 0 && Date.now() - Date.parse(o.d) < 8 * 864e5 && vendIci(id)).sort((x, y) => x[1].p - y[1].p);
+  const l = Object.entries(bruts().o[p.id] ?? {}).filter(([id, o]) => id !== p.merchant && o.s === 1 && o.p > 0 && Date.now() - Date.parse(o.d) < 8 * 864e5 && vendIci(id) && estRemunere(id)).sort((x, y) => x[1].p - y[1].p);
   return l.length ? { price: l[0][1].p, name: nomMagasin(l[0][0]) } : null;
 }
 // Moins de 14 jours de relevés : les prix du jour des autres magasins suffisent à situer celui-ci.

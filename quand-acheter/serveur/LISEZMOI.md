@@ -19,7 +19,7 @@ Awin limite ses flux à 5 téléchargements simultanés et 5 fois le même flux 
 4. Le relevé du matin (collect-prices.yml) applique ces prix s'ils ont moins de 26 heures. Il remet ensuite dans la branche la liste des codes-barres et la dernière version du lecteur.
 5. En journée, `flux-journee.yml` (chaque heure à :05 UTC, de 5 h à 22 h) applique les prix des passages suivants s'ils ont changé et lance aussitôt la publication.
 
-Le relevé des pages de ces boutiques reste sur GitHub : depuis le serveur, bol, Fnac et IKEA répondent 403, Coolblue une page anti-robot et Vanden Borre ne répond pas (essais des 7 et 8 décembre 2026). Les autres relevés passent la nuit par le serveur (« Relevés de nuit » plus bas).
+Le relevé des pages de ces boutiques reste sur GitHub : depuis le serveur, bol, Fnac et IKEA répondent 403 et Coolblue une page anti-robot (essais des 7 et 8 décembre 2026). Les autres relevés passent la nuit par le serveur (« Relevés de nuit » plus bas).
 
 ## Installation (une fois)
 
@@ -62,7 +62,7 @@ le réunissent à `data/photos.json` (`scripts/photos-fusion.mjs`). Les nouvelle
 
 Chaque nuit à 04:30, `releve.sh` lance sur une copie de `main` (`~/releve`) les relevés qui fonctionnent depuis ce serveur : Steam, rayons animaux (Zooplus, Maxi Zoo), prix des autres marchands (Alternate, Gomibo, Electro Depot) et historique bol. Il dépose les fichiers de `data/` qu'ils ont changés dans la branche `donnees-releve`, avec `etat.json` (relevés réussis ou ratés).
 Le relevé du matin sur GitHub les réunit aux données du site (`scripts/releve-fusion.mjs` : prix réunis par date, rien n'est perdu) et saute ces étapes. Un relevé raté ici, ou un dépôt de plus de 20 heures, est refait sur GitHub comme avant.
-IKEA, Coolblue (pages), Vanden Borre et Mr Bricolage refusent l'adresse de ce serveur : ils restent sur GitHub (Mr Bricolage refuse aussi GitHub depuis le 4 décembre 2026).
+IKEA, Coolblue (pages) et Mr Bricolage refusent l'adresse de ce serveur : ils restent sur GitHub (Mr Bricolage refuse aussi GitHub depuis le 4 décembre 2026).
 À 14:40, `releve.sh indexnow` prévient les moteurs IndexNow (Bing…) des pages dont le prix a bougé, une fois la publication de la matinée en ligne.
 Suivi : `/home/bolflux/releve.log`. Essai à la main : `sudo -u bolflux -i env FORCER=1 ./releve.sh` (sinon, un seul passage par 12 heures).
 Les scripts `bol-flux.sh`, `archives.sh`, `releve.sh`, `photos.sh`, `alertes.sh`, `gsc.sh` et `horloge.sh` sont des copies : après les avoir changés dans le dépôt, les réinstaller (copie dans un nouveau fichier puis `mv`, un passage peut être en cours).

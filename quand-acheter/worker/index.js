@@ -27,13 +27,21 @@ import retires from "./retires.json";
 
 const ROUTES = { "/api/alerte": alerte, "/api/assistant-ia": assistantIa, "/api/clic": clic, "/api/bol": bol, "/api/demande": demande, "/api/newsletter": newsletter, "/api/rappel": rappel, "/api/usage": usage, "/api/push": push, "/api/push/lot": pushLot, "/pilote": pilote, "/pilote/stats": stats, "/pilote/admin": admin, "/pilote/awin": awinPilote, "/pilote/abonnes": abonnesPilote, "/pilote/amazon": amazonPilote, "/pilote/decision": decision, "/pilote/bol": ventesBol, "/pilote/usage": usagePilote, "/pilote/daisycon": daisycon, "/pilote/message": message };
 // Comme Pages Functions : onRequestGet, onRequestPost… sinon onRequest ; HEAD se sert du GET.
-// Fiches retirées (worker/retires.json : les jeux PC Steam, qui ne rémunèrent pas les liens) et leur ancien rayon : redirection permanente
-// vers le rayon jeux vidéo, dans la langue et la variante du site. Seules les adresses sans fichier arrivent ici.
-const RETIRES = new Set(retires.slugs);
+// Fiches retirées (worker/retires.json) : redirection permanente, dans la langue et la variante du site. Seules les adresses sans fichier arrivent ici.
+// - slugs : les jeux PC Steam (Steam ne rémunère pas les liens) et leur ancien rayon, vers le rayon jeux vidéo ;
+// - fiches : fiches d'un magasin non partenaire, retirées le 15 décembre 2026. Par site (be : quandacheter.com, nl : wanneerkopen.com,
+//   france : exceptions de la variante /fr/, sinon be) : texte = adresse de la fiche du même produit chez un partenaire, nombre = rang du rayon
+//   dans rayons (rayonsNl pour wanneerkopen.com ; rayon vide : tous les produits).
+const RETIRES = new Set(retires.slugs), F = retires.fiches ?? { be: {}, nl: {}, france: {}, rayons: [], rayonsNl: [] };
 const retire = (p, env) => {
   const nl = env.LANGUE === "nl", fr = env.PAYS === "FR" ? "/fr" : "", rayon = nl ? "/beste-moment-om-te-kopen/videogames/" : `${fr}/meilleur-moment-pour-acheter/jeux-video/`;
   const m = p.match(/^(?:\/fr)?\/(?:produit|product)\/([^/]+)\/?$/);
   if (m && RETIRES.has(m[1])) return rayon;
+  if (m) {
+    const c = nl ? F.nl[m[1]] : (fr && m[1] in F.france ? F.france[m[1]] : F.be[m[1]]);
+    if (typeof c === "string") return nl ? `/product/${c}/` : `${fr}/produit/${c}/`;
+    if (typeof c === "number") { const r = (nl ? F.rayonsNl : F.rayons)[c]; return nl ? (r ? `/beste-moment-om-te-kopen/${r}/` : "/producten/") : r ? `${fr}/meilleur-moment-pour-acheter/${r}/` : `${fr}/produits/`; }
+  }
   return /^(?:\/fr)?\/(?:meilleur-moment-pour-acheter\/jeux-pc|beste-moment-om-te-kopen\/pc-games)\/?$/.test(p) ? rayon : null;
 };
 const gestion = (m, mod) => mod[`onRequest${m[0]}${m.slice(1).toLowerCase()}`] ?? (m === "HEAD" ? mod.onRequestGet : undefined) ?? mod.onRequest;

@@ -3,7 +3,7 @@ import { crumbs, ldJson } from "@/lib/market";
 import LogoMarchand from "@/components/LogoMarchand";
 import { magasins } from "@/lib/magasins";
 import { page as share } from "@/lib/share";
-export const metadata = share({ title: "Magasins : vrais prix et promos du jour en Belgique", description: "Coolblue, Vanden Borre, bol, DreamLand, IKEA… Les prix relevés chaque jour, magasin par magasin, et qui est le moins cher.", path: "/magasin/", img: "magasins" });
+export const metadata = share({ title: "Magasins : vrais prix et promos du jour en Belgique", description: "Coolblue, bol, DreamLand, Joybuy… Les prix relevés chaque jour, magasin par magasin, et qui est le moins cher.", path: "/magasin/", img: "magasins" });
 export default function Page() {
   const l = magasins().filter((m) => m.ok);
   return (<><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(crumbs(["Magasins"])) }} />

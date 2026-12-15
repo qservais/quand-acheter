@@ -30,8 +30,8 @@ Relevés chaque jour dans `pilote/metriques/AAAA-MM-JJ.json`. Le bilan de la sem
 
 Marchands qui paient aujourd'hui : **Coolblue** (Awin 85165), **bol** (partenaire 1565503), **Amazon.com.be** (tag `quandacheter-21`, lien de recherche dans `src/lib/market.ts`).
 En attente chez Awin (liste à jour chaque matin dans `metriques/<jour>.json`, champ `awin`) : La Redoute, Fnac, Zooplus BE, DreamLand, Startselect, Kenwood, De'Longhi, Back Market, KitchenAid, AEG, AEG Shop, Electro Depot, Sony, Maxi Zoo, tink, Pro Breeze.
-**Refusé** : Vanden Borre (refus constaté le 7 décembre 2026, « pour l'instant »). C'est près de la moitié des fiches : ses clics ne rapportent rien.
-Sans commission : Vanden Borre, IKEA, Steam, Mr Bricolage, Maxi Zoo, Zooplus FR, Gomibo, Alternate.
+**Refusé** (7 décembre 2026) : le magasin d'électroménager dont les fiches ont été retirées du site le 15 décembre 2026 (redirigées vers la fiche partenaire du même produit, sinon vers le rayon : `worker/retires.json`).
+Sans commission (aucun lien sortant émis, règle `lienRemunere` de `config/merchants.mjs`) : IKEA, Steam, Mr Bricolage, Maxi Zoo, Zooplus FR, Gomibo, Alternate.
 
 Commissions Amazon BE : 14 % mode, montres, bagagerie ; 10 % maison, jouets, animaux, bricolage, beauté, sport, bébé ; 6 % électronique et le reste.
 
@@ -51,7 +51,7 @@ Commissions Amazon BE : 14 % mode, montres, bagagerie ; 10 % maison, jouets, ani
 
 1. **Que rien ne casse.** Relevé quotidien, publication, flux bol (branche `donnees-bol`), compteur de clics. Une panne passe avant tout le reste.
 2. **Faire payer les clics.** Dès qu'un programme Awin ou Daisycon est accepté (visible dans les métriques : `awin.rejoints`, `daisycon.acceptes`), brancher son lien. Pour Daisycon, `data/daisycon.json` donne le lien de suivi : `daisycon(<id du programme>)` dans `config/merchants.mjs` (Alternate l'est déjà), puis ajouter le marchand aux listes des marchands payants. Montrer bol ou Amazon en repli quand le marchand principal ne paie pas, toujours trié par prix. Préférer les rayons à 10–14 %.
-   Premier chantier : les fiches Vanden Borre. Quand le même produit (même code-barres) existe chez Coolblue, bol ou un autre marchand qui paie, l'afficher à côté, toujours trié par prix. Une nouvelle candidature Vanden Borre revient au propriétaire : le pilote peut la proposer (ticket `à décider`) quand le trafic et les clics auront monté, avec les chiffres à l'appui.
+   Fait le 15 décembre 2026 : les fiches du magasin refusé sont retirées ; celles dont un marchand payant (bol, Coolblue) vendait le même produit sont devenues des fiches de ce marchand, à la même adresse. Une nouvelle candidature revient au propriétaire.
 3. **Soldes d'hiver (2–31 janvier 2027).** Pages « vraies remises » par grand rayon, en français et en néerlandais, en ligne **avant le 20 décembre**, avec la règle des 30 jours.
 4. **Fiche produit qui donne envie de cliquer, sans tricher.** Verdict, prix du jour et bouton marchand visibles sans défiler sur téléphone ; autres marchands du même code-barres triés par prix.
 5. **Faire revenir le visiteur.** Alerte de prix par e-mail (double confirmation, désinscription en un clic, données dans l'UE). Le choix et l'ouverture d'un service d'envoi reviennent au propriétaire.

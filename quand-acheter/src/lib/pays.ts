@@ -1,7 +1,7 @@
 // Pays des pages et pays de livraison des magasins. Principe : on achète le moins cher qu'on peut se faire livrer.
 // Une offre n'apparaît sur une fiche que si le magasin livre le pays de la fiche (champ « livre » des fichiers config/merchants.mjs,
 // config/sellers.mjs et config/marchands-fr.mjs ; sources : france/LISEZMOI.md).
-import { MERCHANTS } from "../../config/merchants.mjs";
+import { estSuivi, MERCHANTS } from "../../config/merchants.mjs";
 import { SELLERS } from "../../config/sellers.mjs";
 import { lienFr, MARCHANDS_FR, PAR_UNIVERS } from "../../config/marchands-fr.mjs";
 import { groupe } from "./data";
@@ -33,5 +33,5 @@ export const nomCourt = (name: string) => name.replace(/\([^)]*\)/g, " ").replac
 export const liensBoutiques = (name: string, gtin: string | null | undefined, cat: string, pays: Pays = PAYS) => {
   // Amazon cherche mal par code-barres (souvent aucun résultat) : on lui donne le nom du produit.
   const q = ean(gtin) ?? nomCourt(name), nom = nomCourt(name);
-  return boutiques(cat, pays).map((m) => { const x = lienFr(m, /^amazon/.test(m.id) ? nom : q); return { name: m.nom, aff: x.rel.startsWith("sponsored"), url: x.url, livre: m.livre as string[] }; });
+  return boutiques(cat, pays).map((m) => { const x = lienFr(m, /^amazon/.test(m.id) ? nom : q); return { name: m.nom, aff: estSuivi(x.url), url: x.url, livre: m.livre as string[] }; }).filter((x) => x.aff);
 };

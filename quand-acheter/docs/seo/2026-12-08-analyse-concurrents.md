@@ -35,7 +35,7 @@ Sources :
 - **Pages d'information** : `/smartphone/informatie`.
 
 **supersales.be** : 42 461 mots-clés en NL, 3 292 en FR.
-- **Pages magasin** : `/alles?winkel=bol`, `coolblue`, `vanden-borre`.
+- **Pages magasin** : `/alles?winkel=bol`, `coolblue`, et autres magasins.
 - **Pages marque** et filtres par modèle : « playstation 5 », « new balance 530 ».
 - Il domine « airfryer promo » et « airfryer aanbieding » avec une page par sous-type (XXL, double, Philips…).
 
@@ -68,7 +68,7 @@ Personne n'y fait de contenu belge sérieux.
    - Aujourd'hui : « Téléviseurs : prix par taille d'écran et meilleur moment pour acheter ».
    - Proposé : « Meilleur moment pour acheter une TV en 2027 (mois par mois) ».
    - Idem pour smartphones (« Quand acheter un téléphone… »), ordinateurs portables et lave-linge. Version NL : « Beste moment om een tv te kopen ».
-3. **Pages magasin** : « Krëfel : vrais prix et promos », « Coolblue », « Vanden Borre », « MediaMarkt », « bol ». Ce sont nos données marchand, avec les plus bas connus et les vraies baisses du moment. C'est le premier moteur de trafic de kieskeurig et supersales.
+3. **Pages magasin** : « Krëfel : vrais prix et promos », « Coolblue », « MediaMarkt », « bol ». Ce sont nos données marchand, avec les plus bas connus et les vraies baisses du moment. C'est le premier moteur de trafic de kieskeurig et supersales.
 4. **Pages « soldes / promo + produit »**. Search Console montre déjà « soldes odyssey g8 », « soldes sonos move », « promo aspirateur balai ». Ce sont des pages produit ou sélection qui portent le mot « soldes » ou « promo » dans le titre en période de soldes.
 5. **Classements « meilleur X pas cher »** par catégorie, sur le modèle `/top-10` et `/goedkope` de kieskeurig, avec nos prix réels.
 6. **Black Friday 2027** : pages « Black Friday + magasin ou marque » prêtes dès octobre.

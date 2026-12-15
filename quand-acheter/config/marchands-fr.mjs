@@ -31,7 +31,8 @@ export const PAR_UNIVERS = {
   meubles: ["amazonfr", "conforama", "costway", "cdiscount"], sport: ["amazonfr", "decathlon", "costway", "cdiscount"], jeux: ["amazonfr", "fnac", "cdiscount"],
   animaux: ["amazonfr", "costway", "cdiscount"], autre: ["amazonfr", "cdiscount", "fnac"],
 };
-// Lien de sortie : affilié si le programme est actif, sinon la recherche telle quelle.
+// Lien de sortie : affilié si le programme est actif, sinon la recherche telle quelle. Le site n'affiche que les liens affiliés
+// (estSuivi de config/merchants.mjs : src/lib/pays.ts, src/app/fr/commun.tsx).
 // Sans requête : la page d'accueil du marchand.
 export function lienFr(m, requete) {
   const u = requete ? m.recherche(encodeURIComponent(requete).replace(/%20/g, "+")) : m.site;

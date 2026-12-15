@@ -35,9 +35,6 @@ export const MERCHANTS = [
       return mid && aff ? `https://www.awin1.com/cread.php?awinmid=${mid}&awinaffid=${aff}&ued=${encodeURIComponent(url)}` : url;
     },
   },
-  // Lu par scripts/listes.mjs (pages de rayon), pas par la collecte fiche par fiche.
-  { id: "vandenborre", livre: ["BE"], name: "Vanden Borre", country: "BE", origin: "https://www.vandenborre.be", listOnly: true, productUrl: /vandenborre\.be\/fr\//,
-    affiliate: (url) => { const mid = process.env.AWIN_VANDENBORRE_MID, aff = process.env.AWIN_AFFID || "3171293"; return mid ? `https://www.awin1.com/cread.php?awinmid=${mid}&awinaffid=${aff}&ued=${encodeURIComponent(url)}` : url; } },
   // Suivis seulement à la demande d'un visiteur (pas de découverte de catalogue).
   { id: "gomibo", livre: ["BE", "FR"], name: "Gomibo", country: "BE", origin: "https://www.gomibo.be", requestOnly: true, productUrl: /gomibo\.be\/fr\//, affiliate: (u) => u },
   // Alternate passe par Daisycon (programme 12698) : lien de suivi dès que l'inscription est acceptée.
@@ -89,6 +86,18 @@ export const MERCHANTS = [
     },
   },
 ];
+// Liens rémunérés : règle unique du site. Un lien vers un magasin n'est émis que s'il est réellement un lien de suivi
+// (Awin, bol partenaires, Daisycon accepté, Effinity, Amazon avec notre tag, Sovrn). Sinon : aucun lien sortant (le prix peut rester en texte).
+export const SUIVI = /^https:\/\/(?:www\.awin1\.com\/cread\.php\?(?=.*awinmid=\d)(?=.*awinaffid=\d)|partner\.bol\.com\/click\/|jdt8\.net\/c\/\?(?=.*si=\d)|track\.effiliation\.com\/servlet\/effi\.redir\?id_compteur=\d|www\.amazon\.(?:com\.be|fr|nl|de)\/[^#]*[?&]tag=[\w-]+|sovrn\.co\/)/;
+export const estSuivi = (u) => typeof u === "string" && SUIVI.test(u);
+// Lien rémunéré vers la page `url` d'un marchand suivi (config ci-dessus), ou null s'il n'y en a pas (marchand inconnu, non partenaire, programme pas encore accepté).
+export const lienRemunere = (id, url) => {
+  if (!url) return null; if (estSuivi(url)) return url;
+  const m = MERCHANTS.find((x) => x.id === id), u = m && !m.disabled ? m.affiliate(url) : null;
+  return estSuivi(u) ? u : null;
+};
+// Marchand rémunéré : son lien sortant est un lien de suivi.
+export const estRemunere = (id) => !!lienRemunere(id, `${MERCHANTS.find((x) => x.id === id)?.origin ?? "https://exemple.be"}/p`);
 // Fiches France seulement : celles des magasins qui ne livrent pas la Belgique (Costway). Elles ne vont que sur la variante France (/fr/) :
 // ni sur quandacheter.com ni sur wanneerkopen.com (src/lib/data.ts, src/lib/offers.ts), jamais reliées par code-barres aux fiches belges (scripts/garder.mjs).
 export const SEULS_FR = new Set(MERCHANTS.filter((m) => m.livre && !m.livre.includes("BE")).map((m) => m.id));

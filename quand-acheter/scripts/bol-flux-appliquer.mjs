@@ -90,7 +90,7 @@ if (ageC < 26) {
   const NLF = path.join(DATA, "nl.json"), nl = await json(NLF, { rayons: {}, p: {} }), crees = {};
   // Plafond par jour (l'étape repasse dans la journée, flux-journee.yml) : les fiches de ces marchands nées aujourd'hui comptent déjà.
   const marchands = new Set(Object.values(PAR_MID)), deja = [...TOUT.values()].filter((r) => r.firstSeen === today && marchands.has(r.merchant)).length;
-  let relies = 0, codes = 0, prix = 0, total = 0;
+  let relies = 0, codes = 0, prix = 0, total = 0, marques = 0;
   for (const [mid, lignes] of Object.entries(cat.c)) {
     const m = MERCHANTS.find((x) => x.id === PAR_MID[mid]); if (!m || m.requestOnly || m.sansCreation && !m.creerDans || !m.productUrl) continue;
     const attente = {};
@@ -100,6 +100,10 @@ if (ageC < 26) {
       if (rec) {
         relies++; let ecrire = false;
         if (!rec.gtin && ean && !pris.has(code(ean))) { rec.gtin = ean; pris.add(code(ean)); codes++; ecrire = true; }
+        // Fiche sans photo (reprise le 15 décembre 2026 d'un magasin retiré) : la photo du flux du marchand.
+        if (!rec.image && image) { rec.image = image.replace(/\/max\/\d+x\d+\//, "/500x500/"); ecrire = true; }
+        // Marque du flux pour une fiche qui n'en a pas (lue jusqu'ici puis jetée).
+        if (!rec.brand && marque) { rec.brand = marque; marques++; ecrire = true; }
         if (!aJour(rec, p, stock ? 1 : 0, cat.genere)) { if (noter(rec, { price: p, inStock: !!stock })) prix++; ecrire = true; }
         if (ecrire) await fs.writeFile(path.join(DIR, `${id}.json`), JSON.stringify(rec));
         continue;
@@ -125,16 +129,37 @@ if (ageC < 26) {
   }
   await fermer();
   if (total) await fs.writeFile(NLF, JSON.stringify({ rayons: nl.rayons ?? {}, p: Object.fromEntries(Object.entries(nl.p ?? {}).sort(([a], [b]) => a.localeCompare(b))) }, null, 0).replace(/(\],|\{)"(?=[a-z]+-)/g, '$1\n"') + "\n");
-  console.log(`[catalogue] relevé de ${cat.genere} : ${relies} fiches reliées par leur lien, ${prix} prix, ${codes} codes-barres ajoutés, ${total} nouvelles fiches${total ? ` (${Object.entries(crees).map(([k, v]) => `${k} ${v}`).join(", ")})` : ""}`);
+  console.log(`[catalogue] relevé de ${cat.genere} : ${relies} fiches reliées par leur lien, ${prix} prix, ${codes} codes-barres ajoutés, ${marques} marques ajoutées, ${total} nouvelles fiches${total ? ` (${Object.entries(crees).map(([k, v]) => `${k} ${v}`).join(", ")})` : ""}`);
 } else console.log(cat ? `[catalogue] relevé trop ancien (${cat.genere}), ignoré` : "[catalogue] pas encore de catalogue du serveur");
 // 5. Descriptions des marchands Awin (awin-desc.json) : champ « a » de data/specs/NN.json, montré quand bol n'a pas de description.
+//    Puis (6) le reste de la fiche produit des flux (awin-infos.json).
 {
   const desc = await json(path.join(DOSSIER, "awin-desc.json"), null), paquets = new Map(); let n = 0;
+  const treize = (e0) => { const e = String(e0).replace(/\D/g, "").padStart(13, "0"); return /^\d{13}$/.test(e) && !/^0+$/.test(e) ? e : null; };
+  const paquet = async (e) => { const k = e.slice(-2); if (!paquets.has(k)) paquets.set(k, await json(path.join(DATA, "specs", `${k}.json`), {})); return paquets.get(k); };
   for (const [e0, d] of Object.entries(desc ?? {})) {
-    const e = String(e0).replace(/\D/g, "").padStart(13, "0"); if (!/^\d{13}$/.test(e) || typeof d !== "string") continue;
-    const k = e.slice(-2), f = path.join(DATA, "specs", `${k}.json`); if (!paquets.has(k)) paquets.set(k, await json(f, {}));
-    const db = paquets.get(k); if (db[e]?.a === d) continue; db[e] = { ...db[e], a: d }; n++;
+    const e = treize(e0); if (!e || typeof d !== "string") continue;
+    const db = await paquet(e); if (db[e]?.a === d) continue; db[e] = { ...db[e], a: d }; n++;
   }
+  // 6. Fiche produit des flux (awin-infos.json, scripts/awin-flux.mjs) : champ « w » de data/specs/NN.json (marque, couleur, dimensions,
+  //    caractéristiques, modèle, note, et par magasin du site délai et frais de livraison), montré sur la fiche (src/lib/specs.ts).
+  //    Photos supplémentaires d'un magasin : galerie de sa propre fiche (data/photos.json), si elle n'en a pas déjà une.
+  const infos = await json(path.join(DOSSIER, "awin-infos.json"), null), PF = path.join(DATA, "photos.json"), galeries = infos ? await json(PF, {}) : {};
+  const parCode = new Map(); for (const r of P) { const e = treize(r.gtin); if (e) (parCode.get(e) ?? parCode.set(e, []).get(e)).push(r); }
+  let w = 0, g = 0;
+  for (const [e0, x] of Object.entries(infos ?? {})) {
+    const e = treize(e0); if (!e || !x || typeof x !== "object") continue;
+    // Délai et frais : seulement pour un magasin qui a une fiche de ce code-barres (montrés sur sa fiche).
+    const o = {}; for (const [mid, y] of Object.entries(x.o ?? {})) { const m = PAR_MID[mid]; if (!m || !(parCode.get(e) ?? []).some((r) => r.merchant === m)) continue;
+      if (y.l || y.f) o[m] = { ...(y.l ? { l: y.l } : {}), ...(y.f ? { f: y.f } : {}) };
+      const i = (y.i ?? []).filter((u) => typeof u === "string" && /^https:\/\//.test(u));
+      for (const r of parCode.get(e) ?? []) if (r.merchant === m && r.image && !Array.isArray(galeries[r.id])) { const l = [...new Set([r.image, ...i])]; if (l.length > 1) { galeries[r.id] = l.slice(0, 8); g++; } } }
+    const v = Object.fromEntries(Object.entries({ m: x.m, c: x.c, co: x.co, dim: x.dim, s: x.s, mo: x.mo, mpn: x.mpn, n: x.n, r: x.r }).filter(([, y]) => typeof y === "string" && y));
+    if (Object.keys(o).length) v.o = o; if (!Object.keys(v).length) continue;
+    const db = await paquet(e); if (JSON.stringify(db[e]?.w) === JSON.stringify(v)) continue; db[e] = { ...db[e], w: v }; w++; n++;
+  }
+  if (g) await fs.writeFile(PF, JSON.stringify(Object.fromEntries(Object.entries(galeries).sort(([a], [b]) => a.localeCompare(b)))) + "\n");
+  console.log(infos ? `[fiches des flux] ${w} fiches produit des magasins ajoutées ou changées, ${g} galeries de photos` : "[fiches des flux] pas encore d'awin-infos.json du serveur");
   if (n) { await fs.mkdir(path.join(DATA, "specs"), { recursive: true });
     for (const [k, db] of paquets) await fs.writeFile(path.join(DATA, "specs", `${k}.json`), `{\n${Object.entries(db).sort(([a], [b]) => a.localeCompare(b)).map(([e, x]) => `${JSON.stringify(e)}:${JSON.stringify(x)}`).join(",\n")}\n}\n`); }
   console.log(desc ? `[descriptions] ${n} descriptions Awin ajoutées ou changées` : "[descriptions] pas encore de descriptions du serveur");

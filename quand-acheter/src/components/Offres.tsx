@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { vitrine } from "@/lib/vitrine";
 import LogoMarchand from "./LogoMarchand";
-// Magasins d'une fiche, du moins cher au plus cher, partenaires proches du meilleur prix en tête (voir vitrine). bol s'y ajoute avec son prix en direct ; sans prix, sa ligne mène à la recherche.
+// Magasins d'une fiche : offres rémunérées d'abord, puis par prix (voir vitrine). Une ligne sans url (magasin qui ne nous rémunère pas) reste en texte, sans lien. bol s'y ajoute avec son prix en direct ; sans prix, sa ligne mène à la recherche.
 export type Ligne = { id: string; name: string; url: string; rel: string; info: string; price: number; label: string; stock: boolean; store?: boolean; aff?: boolean };
 type Bol = { prix: number; url: string; vendeur?: string };
 const eur = (n: number) => n.toLocaleString("fr-BE", { style: "currency", currency: "EUR" });
@@ -23,7 +23,7 @@ export default function Offres({ slug, list, bol }: { slug: string; list: Ligne[
   const moins = rows.length > 1 ? ici.find((o) => o.price === lo) : undefined; // « Le moins cher » reste sur le vrai moins cher
   return (<>
     <ul className="po" aria-label="Offres" ref={ref}>
-      {rows.map((o, i) => <li key={o.id} className={i === 0 && o.stock ? "top" : undefined}><a href={o.url} rel={o.rel} target="_blank" data-m={o.name} data-z="liste"><LogoMarchand nom={o.name} /><span><b>{o.name}{o === moins && <em>{rows.some((x) => x.store && x.price < o.price) ? "Le moins cher en stock" : "Le moins cher"}</em>}</b><small>{o.info}</small></span><strong>{o.label}</strong><i aria-hidden="true">↗</i></a></li>)}
+      {rows.map((o, i) => <li key={o.id} className={i === 0 && o.stock && o.url ? "top" : undefined}><a {...(o.url ? { href: o.url, rel: o.rel, target: "_blank", "data-m": o.name, "data-z": "liste" } : {})}><LogoMarchand nom={o.name} /><span><b>{o.name}{o === moins && <em>{rows.some((x) => x.store && x.price < o.price) ? "Le moins cher en stock" : "Le moins cher"}</em>}</b><small>{o.info}</small></span><strong>{o.label}</strong>{o.url && <i aria-hidden="true">↗</i>}</a></li>)}
       {bol && !b && <li key="bol"><a href={bol} rel="sponsored nofollow noopener" target="_blank" data-m="Bol" data-z="liste"><LogoMarchand nom="Bol" /><span><b>Bol</b><small>Voir le prix chez Bol</small></span><i aria-hidden="true">↗</i></a></li>}
     </ul>
     {gap > 0 && <p className="po-gap">{eur(gap)} d’écart entre le moins cher et le plus cher.</p>}
@@ -37,5 +37,7 @@ export function Barre({ list, children }: { list: Ligne[]; children?: ReactNode 
   const rows = b ? [...list.filter((o) => o.id !== "bol"), b] : list, top = vitrine(rows)[0];
   const cheap = [...rows].sort((a, c) => Number(c.stock) - Number(a.stock) || Number(!!c.store) - Number(!!a.store) || a.price - c.price)[0];
   if (!top) return null;
+  // Aucune offre rémunérée : pas de lien vers un magasin, le bouton mène à l'alerte prix de la fiche (section « Où l'acheter »).
+  if (!top.url) return (<div className="buybar"><div><b>{top.label}</b><small>{top.stock ? "En stock" : "Indisponible"}</small></div><a className="pp-buy" href="#ou" data-z="barre-alerte">Créer une alerte prix</a>{children}</div>);
   return (<div className="buybar"><div><b>{top.label}</b><small>{top.stock ? (rows.length < 2 || top.price > cheap.price ? "En stock" : rows.some((x) => x.store && x.price < top.price) ? "Le moins cher en stock" : "Le moins cher") : "Indisponible"}</small></div><a className="pp-buy" href={top.url} rel={top.rel} target="_blank" data-m={top.name} data-z="barre">{top.stock ? "Voir" : "Vérifier"} chez {top.name} <span aria-hidden="true">↗</span></a>{children}</div>);
 }

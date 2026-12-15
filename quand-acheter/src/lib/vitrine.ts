@@ -1,10 +1,8 @@
-// Ordre d'affichage des magasins d'une fiche. Un partenaire (lien affilié) en stock passe en tête
-// s'il coûte au plus 5 % de plus que le moins cher ; au-delà, l'ordre des prix reste.
+// Ordre d'affichage des magasins d'une fiche : les offres rémunérées (lien de suivi, voir config/merchants.mjs, lienRemunere) d'abord,
+// en stock d'abord, de la moins chère à la plus chère ; puis les autres (sans lien). Le premier est le bouton d'achat principal.
 export const ECART = 0.05;
-type O = { price: number; stock: boolean; store?: boolean; aff?: boolean };
+type O = { price: number; stock: boolean; store?: boolean; aff?: boolean; url?: string };
+const paye = (o: O) => !!o.aff && o.url !== "";
 export function vitrine<T extends O>(l: T[]): T[] {
-  const tri = [...l].sort((a, b) => Number(b.stock) - Number(a.stock) || Number(!!b.store) - Number(!!a.store) || a.price - b.price || Number(!!b.aff) - Number(!!a.aff));
-  const min = tri.find((o) => o.stock)?.price; if (min == null) return tri;
-  const avant = (o: T) => o.stock && !!o.aff && o.price <= min * (1 + ECART) + 0.005;
-  return [...tri.filter(avant), ...tri.filter((o) => !avant(o))];
+  return [...l].sort((a, b) => Number(paye(b)) - Number(paye(a)) || Number(b.stock) - Number(a.stock) || Number(!!b.store) - Number(!!a.store) || a.price - b.price);
 }

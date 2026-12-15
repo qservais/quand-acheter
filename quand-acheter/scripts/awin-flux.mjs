@@ -209,8 +209,10 @@ for (const d of DAISYCON) {
       const g = eans.get(code), ancien = p[g]?.[mid];
       if (!ancien || stock > ancien[1] || (stock === ancien[1] && prix < ancien[0])) { (p[g] ||= {})[mid] = [prix, stock, url]; if (!ancien) gardees++; }
       // Fiche produit : marque et photos (le flux est en néerlandais : ses textes ne vont pas sur le site en français).
-      const im = (Array.isArray(x.images) ? x.images : []).map((y) => (typeof y === "string" ? y : y?.location ?? y?.url)).filter((y) => typeof y === "string");
-      noterInfos(g, mid, d.langue === "fr", { m: x.brand, co: x.color_primary, i: im, l: x.delivery_time ?? x.delivery_description, f: x.price_shipping != null ? String(x.price_shipping) : "" });
+      // images : [{ size: small | medium | large, location }] (flux du 15 décembre 2026) : la plus grande de chaque photo.
+      const l0 = Array.isArray(x.images) ? x.images : [], grandes = l0.filter((y) => y?.size === "large"), im = (grandes.length ? grandes : l0).map((y) => (typeof y === "string" ? y : y?.location ?? y?.url)).filter((y) => typeof y === "string");
+      // delivery_time : un nombre seul (« 2 »), sans unité dans le flux : pas repris. price_shipping : frais de port en euros.
+      noterInfos(g, mid, d.langue === "fr", { m: x.brand, c: x.category_path, co: x.color_primary, i: im, l: x.delivery_description, f: x.price_shipping != null ? String(x.price_shipping) : "" });
     }
     lus[mid] = { mid, nom: d.nom, lignes, gardees };
     console.log(`[flux daisycon] ${d.nom} (${d.programme}) : ${lignes} produits, ${gardees} suivis`);

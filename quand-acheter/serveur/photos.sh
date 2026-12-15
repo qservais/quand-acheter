@@ -15,7 +15,7 @@ cd quand-acheter
 rm -rf "$B"
 git clone -q --depth 1 --branch donnees-photos "$DEPOT" "$B" 2>/dev/null && node scripts/photos-fusion.mjs "$B" || mkdir -p "$B"
 avant=$(sha1sum data/photos.json | cut -d' ' -f1)
-PHOTOS_VDB=0 BOL_PHOTOS="${BOL_PHOTOS:-150}" node scripts/photos.mjs
+BOL_PHOTOS="${BOL_PHOTOS:-150}" node scripts/photos.mjs
 [ "$(sha1sum data/photos.json | cut -d' ' -f1)" = "$avant" ] && [ -f "$B/photos.json" ] && { echo "[photos] rien de neuf"; exit 0; }
 rm -rf "$B" && mkdir -p "$B" && cp data/photos.json "$B/photos.json"
 cd "$B" && git init -q -b donnees-photos

@@ -34,3 +34,12 @@ Pages : tous les rayons des trois sites (BE 144, FR 132, NL 144) et 60 fiches ti
 - Hauts spécialisés voulus, identiques sur les trois sites : cartes à collectionner (`tcg-haut`), LEGO (`lg-haut`), jeux et puzzles (`jt-haut`, pas en France faute de prix français).
 - Un produit visible au-dessus du pli sur tous les rayons.
 - Défaut corrigé : la barre de tri (ordinateur) et le bouton Filtres (téléphone) n'apparaissaient qu'après chargement du script et poussaient la grille de 80 à 153 px sous le premier écran. Une réserve de même hauteur est maintenant rendue d'emblée.
+
+### Fiches France : les 480 (15 décembre)
+Toutes les fiches du plan du site France, en ligne sur iPhone simulé : 480 sur 480 répondent, titre visible, même gabarit que la Belgique (bloc produit, offres, barre d'achat), aucun débordement, aucune image cassée au-dessus du pli.
+
+### Pourquoi la France n'avait pas le gabarit belge
+La variante France (`scripts/france.mjs`) reprend le code belge, mais l'ancienne section `/fr/` d'avant le site France avait ses propres pages : `src/app/fr/page.tsx` (accueil en liste de textes) et une page rayon `fr/…/[cat]/page.tsx` avec sa grille à elle. Le script les gardait au lieu de servir les pages belges. #417 les a supprimées : accueil, rayons et fiches France passent par les mêmes composants que la Belgique, seuls les textes et les prix changent (`france/patchs.mjs`).
+
+### Limites
+Fiches belges et néerlandaises : 60 tirées au hasard par site (sur environ 35 000 chacune), toutes sur le même gabarit. Un passage sur toutes prendrait plusieurs heures de rendu ; à lancer après la prochaine publication si besoin.

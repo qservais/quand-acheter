@@ -24,6 +24,23 @@ Le bilan du lundi ajoute : les 5 chiffres sur 7 jours comparés à la semaine d'
 
 ---
 
+## 2026-12-15 — rodage
+
+**État** : ✅ tout tourne. Relevé du matin fait (`lastRun` 15/12 05:51 ; fiches vues aujourd'hui : bol 20 555, Vanden Borre 5 719, Coolblue 3 587), second passage fait hier (`repasse` 14/12 16:41), flux bol et Awin appliqués (06:44), publication réussie à 05:18, une autre en cours (08:17), les deux sites en 200. Un échec de publication à 07:06 (construction NL : `nl/patchs.mjs` ne trouvait plus le lien Amazon changé par #424) a déjà été réparé par #425 : rien à faire.
+**Chiffres d'hier (14/12)** : 140 visites BE dans Web Analytics ; 81 entrées belges selon notre compteur (48 FR, 33 NL) · **145 clics** (record) · 83,4 % payés (121 payés : bol 47, DreamLand 25, Amazon.fr 22, Coolblue 18, Amazon BE 8 ; Vanden Borre 11 non payés) · relevé ok · publication ok. Awin : 5 ventes en attente sur 7 jours (Coolblue 4, DreamLand 1). bol : 9 ventes ouvertes sur 7 jours, rapport importé hier. Daisycon : Lotana accepté, 10 en attente. Objectif ×3 : 121 clics payés hier (base 56 : ×2,2 ; cible 170) ; 14 ventes sur 7 jours (base 8 : ×1,75 ; cible 24).
+**Contrôle des actions passées** :
+- #184 Mr Bricolage — attendu : fiches hors du site vers le 14/12 — constaté : le relevé passe de nouveau, 1 373 fiches vues le 14/12, dont 585 avec un prix chez un marchand qui paie. Les fiches restent, c'est mieux que prévu (tenu, sans objet).
+- #395 mois favorables cliquables — contrôle le 20/12 (pas encore). `li.best` : encore 10 clics morts sur la semaine du 8 au 14/12, qui compte surtout des jours d'avant la fusion.
+- #283 Lettre du jeudi — contrôle le 17/12 (pas encore).
+- #375 / #378 premier écran « Quand acheter » — contrôle le 18/12 (pas encore).
+- #185 pages soldes — positions le 24/12, visites le 5/01 (pas encore).
+**Fait aujourd'hui** : rien. #424 et #426 ont changé les fiches ce matin (offres, Joybuy, téléphone) : on mesure leur effet avant d'y toucher.
+**En attente du propriétaire** : « ok #408 ». Supprimer les branches déjà fusionnées `pilote/lettre-liste-vide` et `pilote/lastrun-sans-marchand`.
+**Réponses au propriétaire** : rien (aucun nouveau commentaire, aucune décision, aucune demande).
+**Usage** : sur les fiches produit, les clics morts sur le verdict (`div.pp-call`) passent de 13 à 23 en 7 jours (plus 1 clic rageur). Sur téléphone, 25,3 % des clics des fiches se font dans le premier écran (26,3 % hier).
+**Recherche** : « ikea belgique » monte à 276 affichages (position 7,5, maintenant sur `/magasin/ikea/`, 0 clic). On n'agit toujours pas : IKEA ne paie rien. `/soldes/` stable en position 9,2 (123 affichages), titre déjà bon.
+**Prochaine idée** : le 17/12, rendre le verdict des fiches (`div.pp-call`, 23 clics morts) utile au clic, par exemple vers l'historique des prix (proposition).
+
 ## 2026-12-14 — rodage
 
 **État** : ✅ tout tourne. Relevé complet ce matin (05:50 → 06:25 UTC, `lastRun` 14/12 05:51), second passage fait hier (`repasse` 13/12 19:36), flux bol et Awin appliqués (06:44), publication réussie (07:51), les deux sites en 200.

@@ -17,7 +17,8 @@ type Promo = { emplacements: string[]; du: string; au: string; lien: string; mar
   accroche?: string; sous?: string; etiquette?: string; titre?: string; detail?: string; bouton?: string;
   // pays : variantes où l'offre s'affiche (marchand qui ne livre pas partout) ; nl : textes pour wanneerkopen.com.
   pays?: string[]; test?: TestPromo; nl?: Partial<Pick<Promo, "accroche" | "sous" | "etiquette" | "titre" | "detail" | "bouton" | "lien" | "test">> };
-export type TestPromo = { titre: string; logo: string; icone: string; fin: string; coupons: [string, string][]; produits?: { n: string; i: string; p: number }[] };
+// Textes a, b, c : titre, sous-titre, étiquette ou mention, bouton. b[1] reçoit le montant du coupon ({0}).
+export type TestPromo = { logo: string; fin: string; coupons: [string, string][]; paliers: [number, number][]; vitrine: string[]; a: string[]; b: string[]; c: string[]; produits?: { n: string; i: string; p: number }[] };
 const N = 4;
 // Simbye : si son code général (ESIM15…) est actif chez Awin, la case l'annonce et le lien l'applique.
 const simbye = (x: Promo): Promo => { if (x.marchand !== "Simbye") return x; const c = codeGeneral("107814"); return c ? { ...x, accroche: `−${c.pct} %`, sous: `code ${c.code}`, lien: c.lien } : x; };

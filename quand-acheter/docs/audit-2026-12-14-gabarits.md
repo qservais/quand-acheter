@@ -70,3 +70,7 @@ Rendu en ligne de toutes les pages catégories (BE 144, FR 132, NL 144), ordinat
 - Au-dessus de la ligne de flottaison : la première carte produit est toujours visible, mais sa position varie de 421 à 670 px sur ordinateur et de 410 à 591 px sur téléphone selon les blocs présents.
 - Aucune erreur, aucun rayon sans carte visible au premier écran.
 - Cause des écarts de position (ordinateur, Belgique) : 81 rayons à 562 px ; +12 px pour l'univers cuisine et +24 px pour l'univers meubles (habillage d'en-tête propre à l'univers, voulu) ; cartes à collectionner à 618-670 px (en-tête spécifique, voulu) ; ordinateurs portables à 620 px car ses 10 filtres passent sur deux lignes. Forcer les filtres sur une ligne rend leurs valeurs illisibles (« T… ») : non retenu.
+
+## Pourquoi la France n'avait pas le gabarit belge
+
+L'ancienne section `/fr/` avait ses propres pages d'accueil et de rayon (`src/app/fr/page.tsx` et son propre gabarit de rayon), écrites à part et déjà présentes avant le 12 décembre. Les optimisations du gabarit belge (en-tête d'univers, barre de tri, grille, encarts) ont été faites dans les pages belges uniquement. Ces copies françaises ne les recevaient donc pas. Le 14 décembre, #417 les a supprimées : la version France est maintenant construite à partir des pages belges (`scripts/france.mjs`), ce qui rend un nouvel écart impossible sans modifier le gabarit commun.

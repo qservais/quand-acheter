@@ -19,11 +19,14 @@ export const PROMOS = [
     accroche: "−49 €", sous: "coupon de Noël, jusqu’au 24 déc.", etiquette: "Partenaire Joybuy", titre: "−10 € dès 49 €, −49 € dès 199 €",
     detail: "Sur une sélection high-tech, jouets, beauté, électroménager", image: "/bannieres/joybuy.png",
     lien: "https://www.awin1.com/cread.php?awinmid=123930&awinaffid=3171293&ued=https%3A%2F%2Fwww.joybuy.nl%2Fcampaign%2Factive%2F2kjmE7bfrcXeqLk9WdC9ec9EwN6s%3Flanguage%3Dfr_FR", marchand: "Joybuy", bouton: "Voir les coupons", pays: ["BE"],
-    // Test A/B/C dans la grille des rayons (CaseGrille) : coupons rouges, produits Joybuy, bon blanc. Clics : data-z « grille-joybuy-A|B|C ».
-    test: { titre: "Vos coupons de Noël", logo: "/bannieres/joybuy-logo.png", icone: "/marchands/joybuy.png", fin: "jusqu’au 24 déc.", coupons: [["−10 €", "dès 49 € d’achat"], ["−49 €", "dès 199 € d’achat"]] },
+    // Test A/B/C dans la grille des rayons (CaseGrille). Clics : data-z « grille-joybuy-A|B|C ».
+    // A vitrine (produits Joybuy en photo), B deal du jour (un produit Joybuy en stock, coupon déduit), C coupons géants.
+    test: { logo: "/bannieres/joybuy-logo.png", fin: "jusqu’au 24 déc.", coupons: [["−10 €", "dès 49 € d’achat"], ["−49 €", "dès 199 € d’achat"]], paliers: [[49, 10], [199, 49]], vitrine: ["https://image.coolblue.nl/500x500/products/2158047", "https://image.coolblue.nl/500x500/products/507813307", "https://image.coolblue.nl/500x500/products/2213106"],
+      a: ["Noël chez Joybuy", "Les coupons sont tombés.", "Jusqu’à −49 €", "Je découvre"], b: ["Deal de Noël", "Le coupon −{0} € fait le reste.", "J’en profite", "Coupon appliqué au panier"], c: ["Coupons de Noël", "Jusqu’au 24 décembre.", "Appliqués au panier", "Voir les coupons"] },
     nl: { accroche: "−49 €", sous: "kerstcoupon, tot 24 dec.", etiquette: "Partner Joybuy", titre: "−10 € vanaf 49 €, −49 € vanaf 199 €",
       detail: "Op geselecteerde elektronica, speelgoed, beauty en huishouden", bouton: "Bekijk de coupons",
-      test: { titre: "Je kerstcoupons", logo: "/bannieres/joybuy-logo.png", icone: "/marchands/joybuy.png", fin: "tot 24 dec.", coupons: [["−10 €", "vanaf 49 € aankoop"], ["−49 €", "vanaf 199 € aankoop"]] },
+      test: { logo: "/bannieres/joybuy-logo.png", fin: "tot 24 dec.", coupons: [["−10 €", "vanaf 49 € aankoop"], ["−49 €", "vanaf 199 € aankoop"]], paliers: [[49, 10], [199, 49]], vitrine: ["https://image.coolblue.nl/500x500/products/2158047", "https://image.coolblue.nl/500x500/products/507813307", "https://image.coolblue.nl/500x500/products/2213106"],
+        a: ["Kerst bij Joybuy", "De coupons zijn er.", "Tot −49 €", "Ontdek"], b: ["Kerstdeal", "De coupon van −{0} € doet de rest.", "Profiteer nu", "Coupon toegepast in je winkelmand"], c: ["Kerstcoupons", "Tot 24 december.", "Toegepast in je winkelmand", "Bekijk de coupons"] },
       lien: "https://www.awin1.com/cread.php?awinmid=123930&awinaffid=3171293&ued=https%3A%2F%2Fwww.joybuy.nl%2Fcampaign%2Factive%2F2kjmE7bfrcXeqLk9WdC9ec9EwN6s%3Flanguage%3Dnl_NL" } },
   // Moins mise en avant à la demande du propriétaire (14/12/2026) : plus dans les fiches ni dans les grilles de produits.
   { emplacements: ["accueil", "rayon"], du: "2026-12-07", au: "2027-12-31",

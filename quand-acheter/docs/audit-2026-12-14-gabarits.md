@@ -43,3 +43,10 @@ La variante France (`scripts/france.mjs`) reprend le code belge, mais l'ancienne
 
 ### Limites
 Fiches belges et néerlandaises : 60 tirées au hasard par site (sur environ 35 000 chacune), toutes sur le même gabarit. Un passage sur toutes prendrait plusieurs heures de rendu ; à lancer après la prochaine publication si besoin.
+
+### Contenu de toutes les fiches (15 décembre)
+Contrôle des 69 500 fiches belges et néerlandaises et des 480 fiches France : prix de la jauge égal au prix le plus bas, badge « Le moins cher » sur l'offre la moins chère et en stock, photo présente, pas de français sur wanneerkopen.com.
+- « indisponible » en français dans la légende du graphique de prix sur 2 200 fiches néerlandaises : traduit (« niet op voorraad »).
+- 296 fiches France sur 480 sans photo (images Costway bloquées hors de leur site) : bandeau compact avec l'icône du rayon (#431). 62 fiches BE/NL sans photo, même traitement.
+- Badge « Le moins cher » : aucune erreur.
+- 5 fiches belges dont la jauge diffère du prix le plus bas : leur seule offre est épuisée (la jauge garde le dernier prix en stock). Pas de correction.

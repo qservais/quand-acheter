@@ -40,7 +40,8 @@ export default function Sort({ brands, id, tri: premier, reperes = [], total }: 
   const pan = useRef<HTMLDivElement>(null);
   // Le panneau lui-même prend le focus à l'ouverture : pas d'anneau sur « Fermer ».
   useEffect(() => { pan.current?.setAttribute("autofocus", ""); }, [ready]);
-  if (!ready) return null;
+  // Avant hydratation : une réserve de la hauteur de la barre, pour que la grille ne saute pas sous le premier écran.
+  if (!ready) return <div className="sort-attente" aria-hidden="true" />;
   const steps = top > 0 ? [0.1, 0.2, 0.35, 0.5, 0.75].map((x) => Math.round((top * x) / 50) * 50).filter((x, i, a) => x > 0 && a.indexOf(x) === i) : [];
   const marques: Opt[] = [{ v: "", l: "Toutes" }, ...brands.map((b) => ({ v: b, l: b }))], budgets: Opt[] = [{ v: "0", l: "Tous" }, ...steps.map((x) => ({ v: String(x), l: `Jusqu’à ${x.toLocaleString("fr-BE")} €` }))];
   const choisis = Object.values(rep).filter(Boolean).length, on = Number(!!by) + Number(!!brand) + Number(!!max) + Number(stock) + choisis, clear = () => { setBy(""); setBrand(""); setMax(0); setStock(false); setRep({}); };

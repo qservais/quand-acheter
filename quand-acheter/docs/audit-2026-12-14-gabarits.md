@@ -24,3 +24,13 @@ Relevé automatique (Playwright, ordinateur 1440×900 et iPhone 13) sur 12 rayon
 ## Reste ouvert
 - Prix Amazon : aucune source (pas de PA-API, pas de Keepa) ; les liens Amazon restent sans prix.
 - Vérification complète des versions France et NL après publication (seuls des échantillons ont été construits).
+
+## Audit complet en ligne (15 décembre 2026, iPhone 13 simulé)
+
+Pages : tous les rayons des trois sites (BE 144, FR 132, NL 144) et 60 fiches tirées au hasard par site (600 pages).
+
+- Aucune erreur : toutes les pages répondent 200, ont un titre visible en haut d'écran, pas de débordement horizontal, pas d'image cassée au-dessus du pli, pas de français sur wanneerkopen.com.
+- Même gabarit partout : chaque rayon commence par fil d'Ariane, titre, sous-titre, bloc du haut, puis la grille ; chaque fiche par fil d'Ariane, bloc produit, offres, barre d'achat. Les écarts relevés viennent des données (filtres A-Z, puces, FAQ présents ou non), pas d'un autre gabarit.
+- Hauts spécialisés voulus, identiques sur les trois sites : cartes à collectionner (`tcg-haut`), LEGO (`lg-haut`), jeux et puzzles (`jt-haut`, pas en France faute de prix français).
+- Un produit visible au-dessus du pli sur tous les rayons.
+- Défaut corrigé : la barre de tri (ordinateur) et le bouton Filtres (téléphone) n'apparaissaient qu'après chargement du script et poussaient la grille de 80 à 153 px sous le premier écran. Une réserve de même hauteur est maintenant rendue d'emblée.

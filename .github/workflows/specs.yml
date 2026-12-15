@@ -1,12 +1,15 @@
 name: Fiches techniques bol
 # Caractéristiques des produits (scripts/specs.mjs) : chaque heure, nuit comprise, à :35 (loin des flux à :05 et des photos du serveur à :10).
-# Jusqu'à 600 codes-barres par passage ; le script s'arrête de lui-même au plafond d'appels bol (functions/api/bol.js), réserve des visiteurs gardée.
+# Jusqu'à 700 codes-barres par passage (850 appels de scripts par heure, dont 150 pour les photos du serveur) ; le script s'arrête de lui-même
+# au plafond d'appels bol (functions/api/bol.js), réserve des visiteurs gardée. Seules les fiches affichées (prix de moins de 10 jours) sont lues.
+# File à part (« specs ») : dans la file « collect », derrière le relevé et les flux, la plupart des passages horaires étaient remplacés avant
+# d'avoir tourné (un passage toutes les deux à trois heures le 15 décembre 2026). Ce workflow n'écrit que data/specs.
 # Enregistré sans publier : les fiches partent avec la prochaine publication.
 on:
   schedule: [{ cron: "35 * * * *" }]
   workflow_dispatch:
 permissions: { contents: write }
-concurrency: { group: collect, cancel-in-progress: false }
+concurrency: { group: specs, cancel-in-progress: false }
 jobs:
   specs:
     runs-on: ubuntu-latest
@@ -19,7 +22,7 @@ jobs:
       - name: Caractéristiques des produits (catalogue bol)
         timeout-minutes: 14
         run: node scripts/specs.mjs
-        env: { BOL_SPECS: "600" }
+        env: { BOL_SPECS: "700" }
       - name: Enregistrer
         run: |
           git config user.name "quandacheter-bot"
@@ -27,4 +30,6 @@ jobs:
           git add data/specs
           if git diff --cached --quiet; then echo "Aucune fiche neuve."; exit 0; fi
           git commit -qm "[CF-Pages-Skip] Fiches techniques bol $(date -u +%FT%H:%MZ)"
-          for i in 1 2 3 4; do git pull -q --rebase --autostash && git push -q && break; sleep 15; done
+          # Les flux (bol-flux-appliquer.mjs) écrivent aussi dans data/specs (descriptions et infos des magasins) : en cas de conflit sur une même ligne,
+          # la version de ce passage est gardée (elle reprend ces champs tels qu'ils étaient lus ; le passage suivant des flux les remet à jour).
+          for i in 1 2 3 4; do { git pull -q --rebase --autostash || { git rebase --abort 2>/dev/null; git pull -q --rebase -X theirs --autostash; }; } && git push -q && break; sleep 15; done

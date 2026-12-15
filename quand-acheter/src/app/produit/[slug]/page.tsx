@@ -26,7 +26,7 @@ import Share from "@/components/Share";
 import ProductCard from "@/components/ProductCard";
 import { SITE_URL } from "../../../../config/site.mjs";
 import PriceChart from "@/components/PriceChart";
-import Icon from "@/components/Icon";
+import Icon, { hasIcon } from "@/components/Icon";
 import Follow from "@/components/Follow";
 import Offres, { Barre, type Ligne } from "@/components/Offres";
 import { Avis, Jauge, LeadVif } from "@/components/Avis";
@@ -158,7 +158,8 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(ld) }} />
     <nav className="pp-crumb" aria-label="Fil d’Ariane"><a href="/">Accueil</a><span aria-hidden="true">/</span><a href={`/meilleur-moment-pour-acheter/${c.slug}/`}>{c.name}</a></nav>
     <div className="pp">
-      <div className="pp-shot">{p.image ? <Galerie list={vues} alt={p.name} /> : <b className="noimg" aria-hidden="true">{p.brand ?? m.name}</b>}</div>
+      {/* Sans photo (Costway bloque ses images hors de son site) : bandeau compact avec l’icône du rayon, pour garder le prix au-dessus du pli. */}
+      {p.image ? <div className="pp-shot"><Galerie list={vues} alt={p.name} /></div> : <div className="pp-shot pp-sans" aria-hidden="true">{hasIcon(p.category) ? <Icon id={p.category} className="pp-ic" /> : <b className="noimg">{p.brand ?? m.name}</b>}</div>}
       <div className="pp-info">
         <h1 className="pp-name"><Name name={p.name} brand={p.brand} marque /></h1>
         {fc?.fiche?.(p)}

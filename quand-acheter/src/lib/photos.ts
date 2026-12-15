@@ -15,7 +15,5 @@ export function photos(p: Product): string[] {
   if (!p.image) return [];
   const x = lire()[p.id];
   if (Array.isArray(x) && x.length) return x;
-  // Vanden Borre : « superzoom » (1 200 px) seulement quand elle existe, sinon « zoom » (450 px), toujours présente.
-  if (p.image.includes("image.vandenborre.be/WEB/images/products/300/")) return [p.image.replace("/300/", x === 1 ? "/superzoom/" : "/zoom/")];
   return [grand(p.image)];
 }

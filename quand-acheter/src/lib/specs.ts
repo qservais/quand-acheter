@@ -1,23 +1,45 @@
 import fs from "node:fs";
 import path from "node:path";
 import type { Product } from "@/lib/data";
+import { PAYS } from "./pays-site";
 // Fiche technique d'un produit (catalogue bol, par code-barres) : data/specs/NN.json, rempli par scripts/specs.mjs.
 // Le même code-barres vendu ailleurs (Coolblue, MediaMarkt…) a la même fiche technique.
-export type Specs = { d?: string; g?: [string, [string, string][]][] };
-// t : date de lecture bol, x : rien chez bol, a : description d’un marchand Awin (scripts/bol-flux-appliquer.mjs).
-type Entree = Specs & { t?: string; x?: 1; a?: string };
+// src : « bol » (fiche technique de bol) ou « magasin » (flux produits d'un magasin : Coolblue, DreamLand, Costway…).
+export type Specs = { d?: string; g?: [string, [string, string][]][]; src?: "bol" | "magasin" };
+// Fiche produit des flux des magasins (scripts/awin-flux.mjs → scripts/bol-flux-appliquer.mjs) : marque, rayon du magasin, couleur, dimensions,
+// caractéristiques (texte du flux), modèle, référence fabricant, note et nombre d'avis, et par magasin du site délai (l) et frais (f) de livraison.
+type Flux = { m?: string; c?: string; co?: string; dim?: string; s?: string; mo?: string; mpn?: string; n?: string; r?: string; o?: Record<string, { l?: string; f?: string }> };
+// t : date de lecture bol, x : rien chez bol, m : marque publiée par bol, a : description d’un magasin (flux Awin ou Effinity), w : fiche produit des flux.
+type Entree = Specs & { t?: string; x?: 1; a?: string; m?: string; w?: Flux };
+// Contenus de bol (description, fiche technique, marque) : jamais sur la variante France, où bol ne livre pas (PAS_EN_FRANCE, config/merchants.mjs).
+const BOL_ICI = PAYS !== "FR";
 const paquets = new Map<string, Record<string, Entree>>();
 const lire = (n: string) => {
   if (!paquets.has(n)) { let v: Record<string, Entree> = {}; try { v = JSON.parse(fs.readFileSync(path.join(process.cwd(), "data", "specs", `${n}.json`), "utf8")); } catch { /* pas encore lu */ } paquets.set(n, v); }
   return paquets.get(n)!;
 };
 const ean = (g?: string | null) => { const e = String(g ?? "").replace(/\D/g, "").padStart(13, "0"); return /^\d{13}$/.test(e) && !/^0+$/.test(e) ? e : null; };
-export function specs(p: Pick<Product, "gtin">): Specs | null {
-  const e = ean(p.gtin); if (!e) return null;
-  const x = lire(e.slice(-2))[e]; if (!x) return null;
-  const d = x.d || x.a, g = x.x ? undefined : x.g;
-  return d || g?.length ? { d, g } : null;
+const entree = (gtin?: string | null): Entree | null => { const e = ean(gtin); return e ? lire(e.slice(-2))[e] ?? null : null; };
+// « Couleur : noir | Poids : 2 kg » (colonne specifications des flux) : paires nom / valeur ; un texte sans paires n'est pas repris.
+const paires = (t?: string): [string, string][] => (t ?? "").split(/\s*[|;\n]\s*/).map((l) => l.match(/^([^:]{2,60}?)\s*:\s*(.{1,200})$/)).filter((m) => !!m).map((m) => [m![1].trim(), m![2].trim()] as [string, string]);
+// Caractéristiques des flux des magasins, quand bol n'a pas de fiche technique pour ce code-barres.
+function duFlux(w?: Flux): Specs["g"] {
+  if (!w) return undefined;
+  // La marque est dans la fiche produit (marqueCode), pas répétée ici.
+  const l: [string, string][] = [["Modèle", w.mo ?? ""], ["Référence fabricant", w.mpn ?? ""], ["Couleur", w.co ?? ""], ["Dimensions", w.dim ?? ""], ...paires(w.s)];
+  const vus = new Set<string>(), out = l.filter(([k, v]) => v && !vus.has(k.toLowerCase()) && vus.add(k.toLowerCase()));
+  return out.length ? [["Caractéristiques du magasin", out]] : undefined;
 }
+export function specs(p: Pick<Product, "gtin">): Specs | null {
+  const x = entree(p.gtin); if (!x) return null;
+  const gb = BOL_ICI && !x.x && x.g?.length ? x.g : undefined, g = gb ?? duFlux(x.w);
+  const d = (BOL_ICI ? x.d : undefined) || x.a;
+  return d || g?.length ? { d, g, src: gb ? "bol" : "magasin" } : null;
+}
+// Marque connue par le code-barres (bol, sinon un flux de magasin), pour les fiches qui n'en ont pas (fiches bol).
+export const marqueCode = (gtin?: string | null): string | null => { const x = entree(gtin); return (BOL_ICI ? x?.m : undefined) || x?.w?.m || null; };
+// Délai et frais de livraison annoncés par le flux du magasin de la fiche.
+export const livraison = (p: Pick<Product, "gtin" | "merchant">): { l?: string; f?: string } | null => entree(p.gtin)?.w?.o?.[p.merchant] ?? null;
 
 // Caractéristiques qui décident d'un achat, par rayon : motifs cherchés dans les noms de la fiche bol (français, sinon néerlandais),
 // dans l'ordre d'affichage. Le libellé affiché est le nôtre, court et constant d'une fiche à l'autre.

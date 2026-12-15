@@ -193,7 +193,7 @@ export const MORE: Guide[] = [
    "h": "D’où viennent ces chiffres",
    "p": [
     "Méthode : mêmes références, même magasin, prix du 30 novembre 2026 (Cyber Monday) comparé à celui des 12 et 13 décembre. Un écart de 1 % ou moins compte comme stable. Une seule enseigne et une seule année : cela ne prédit pas les prochaines promotions.",
-    "Les lave-linge sont suivis chez Vanden Borre, les autres produits chez Coolblue, en Belgique. Nous n’avons pas encore une année complète de relevés quotidiens : nous ne pouvons pas comparer novembre à janvier ou à juillet."
+    "Les lave-linge étaient suivis chez un autre magasin belge, les autres produits chez Coolblue. Nous n’avons pas encore une année complète de relevés quotidiens : nous ne pouvons pas comparer novembre à janvier ou à juillet."
    ]
   }
  ],

@@ -1,24 +1,27 @@
 import fs from "node:fs";
 import path from "node:path";
 import { SELLERS } from "../../config/sellers.mjs";
-import { MERCHANTS } from "../../config/merchants.mjs";
-import { allProducts, anciens, buyUrl, indexable, inStock, merchant, partenaire, stale, surCeSite, withVerdict, type Product } from "./data";
+import { estRemunere, lienRemunere } from "../../config/merchants.mjs";
+import { allProducts, anciens, buyUrl, indexable, inStock, merchant, stale, surCeSite, withVerdict, type Product } from "./data";
 export type Pt = [string, number, 1?]; // 1 : ancien prix
 export type Offer = { id: string; name: string; url: string; price: number; stock: boolean; store?: boolean; date: string; at?: string; own: boolean; aff: boolean; pts?: Pt[] };
 type Raw = { u: string; p: number; s: number; d: string; h?: [string, number][] };
 let db: Record<string, Record<string, Raw>> | null = null;
 const load = (): Record<string, Record<string, Raw>> => db ??= (() => { try { return JSON.parse(fs.readFileSync(path.join(process.cwd(), "data", "offers.json"), "utf8")).offers ?? {}; } catch { return {}; } })();
-// Lien avec notre identifiant d'affilié quand le marchand est partenaire (bol, Coolblue…), sinon le lien du marchand.
-const lien = (id: string, u: string) => { const m = MERCHANTS.find((x) => x.id === id); return m && !/^https:\/\/(partner\.bol\.com|www\.awin1\.com)\//.test(u) ? m.affiliate(u) : u; };
+// Règle unique des liens sortants (config/merchants.mjs, lienRemunere) : url = lien de suivi rémunéré, sinon "" (aucun lien, le prix reste en texte).
+// Les offres des autres magasins non rémunérés ne sont pas montrées ; celle du magasin de la fiche reste (son prix fait l'historique), sans lien.
+const lien = (id: string, u: string) => lienRemunere(id, u) ?? "";
 const name = (id: string) => (SELLERS as { id: string; name: string }[]).find((s) => s.id === id)?.name ?? merchant(id)?.name ?? id;
-// Offres récentes, en stock d'abord, de la moins chère à la plus chère ; à prix égal, le partenaire d'abord.
+// Offres récentes : les rémunérées d'abord (le bouton principal mène toujours à l'une d'elles quand il y en a), puis en stock d'abord, de la moins chère à la plus chère.
 const memo = new WeakMap<Product, Offer[]>();
 export function offers(p: Product): Offer[] { let l = memo.get(p); if (!l) memo.set(p, l = calculer(p)); return [...l]; }
 function calculer(p: Product): Offer[] {
-  const mine: Offer = { id: p.merchant, name: merchant(p.merchant).name, url: buyUrl(p), price: p.history.at(-1)!.p, stock: inStock(p) && !stale(p), date: p.lastSeen, at: p.seenAt, own: true, aff: partenaire(p.merchant) };
-  const rest = Object.entries(load()[p.id] ?? {}).filter(([id, o]) => Date.now() - Date.parse(o.d) < 8 * 864e5 && surCeSite(id)).map(([id, o]): Offer => ({ id, name: name(id), url: lien(id, o.u), price: o.p, stock: o.s === 1, store: o.s === 2, date: o.d, own: false, aff: partenaire(id), pts: [...anciens(`${p.id}|${id}`).map(([d, x]): Pt => [d, x, 1]), ...(o.h?.length ? o.h : [[o.d, o.p] as Pt])].filter((x, i, t) => i === 0 || x[0] > t[i - 1][0]) }));
-  return [mine, ...rest].sort((a, b) => Number(b.stock) - Number(a.stock) || Number(!!b.store) - Number(!!a.store) || a.price - b.price || Number(b.aff) - Number(a.aff) || Number(b.own) - Number(a.own));
+  const u = buyUrl(p) ?? "", mine: Offer = { id: p.merchant, name: merchant(p.merchant).name, url: u, price: p.history.at(-1)!.p, stock: inStock(p) && !stale(p), date: p.lastSeen, at: p.seenAt, own: true, aff: !!u };
+  const rest = Object.entries(load()[p.id] ?? {}).filter(([id, o]) => Date.now() - Date.parse(o.d) < 8 * 864e5 && surCeSite(id) && estRemunere(id)).map(([id, o]): Offer => ({ id, name: name(id), url: lien(id, o.u), price: o.p, stock: o.s === 1, store: o.s === 2, date: o.d, own: false, aff: !!lien(id, o.u), pts: [...anciens(`${p.id}|${id}`).map(([d, x]): Pt => [d, x, 1]), ...(o.h?.length ? o.h : [[o.d, o.p] as Pt])].filter((x, i, t) => i === 0 || x[0] > t[i - 1][0]) }));
+  return [mine, ...rest.filter((o) => o.aff)].sort((a, b) => Number(b.aff) - Number(a.aff) || Number(b.stock) - Number(a.stock) || Number(!!b.store) - Number(!!a.store) || a.price - b.price || Number(b.own) - Number(a.own));
 }
+// Plus bas prix en stock chez un magasin suivi mais non montré (non rémunéré) : tant qu'il est sous nos offres, la fiche ne dit pas « le moins cher ».
+export const prixCache = (p: Product): number | null => { const l = Object.entries(load()[p.id] ?? {}).filter(([id, o]) => Date.now() - Date.parse(o.d) < 8 * 864e5 && surCeSite(id) && o.s === 1 && !lien(id, o.u)).map(([, o]) => o.p); return l.length ? Math.min(...l) : null; };
 export const best = (p: Product) => offers(p)[0];
 export const others = (p: Product) => Object.keys(load()[p.id] ?? {}).length;
 export type Priced = ReturnType<typeof withVerdict>;

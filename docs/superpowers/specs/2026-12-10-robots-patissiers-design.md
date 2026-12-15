@@ -20,7 +20,6 @@ Pourquoi les robots pâtissiers :
 
 - **Un seul rayon « Robots de cuisine »** (`robots-cuisine`, 184 fiches) mélange tout : robots pâtissiers, robots chauffants (type Monsieur Cuisine) et robots multifonctions. Kenwood (37 fiches) et KitchenAid (38) y dominent, devant Bosch, Magimix, Smeg et Moulinex.
 - **Sources** :
-  - Vanden Borre, par trois listes dans `config/listes.mjs` ; l'une d'elles est déjà `robot-patissier` ;
   - bol, par la catégorie 10815 dans `config/bol-rayons/maison.mjs`.
 - **Pages qui existent déjà** :
   - les pages marque (`/marque/kenwood/`, `/marque/kitchenaid/`) ;
@@ -88,7 +87,7 @@ Pourquoi les robots pâtissiers :
 - Mes choix :
   - adresse `robots-patissiers`. `robots-cuisine` garde les robots chauffants et multifonctions ;
   - les sources du nouveau rayon :
-    - la liste Vanden Borre `robot-patissier`, retirée de `robots-cuisine` ;
+    - (liste de rayon d'un magasin retiré depuis) ;
     - la catégorie bol des robots pâtissiers, à trouver (bol.com/be/fr/l/…) ;
     - les marchands des flux (Coolblue…) par le classement par mots-clés ;
   - meilleurs mois : novembre et décembre, comme les robots de cuisine aujourd'hui ;

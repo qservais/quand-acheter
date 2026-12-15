@@ -12,8 +12,8 @@
 **Nom** (manifeste, `_locales`) : FR « QuandAcheter : moins cher ailleurs ? » · NL « WanneerKopen: ergens anders goedkoper? »
 
 **Description courte** (manifeste, `_locales`)
-- FR : Sur la page d’un produit chez Coolblue, Vanden Borre et d’autres magasins belges, signale s’il est moins cher ailleurs.
-- NL : Op de productpagina bij Coolblue, Vanden Borre en andere Belgische winkels zie je of het ergens anders goedkoper is.
+- FR : Sur la page d’un produit chez Coolblue, DreamLand et d’autres magasins belges, signale s’il est moins cher ailleurs.
+- NL : Op de productpagina bij Coolblue, DreamLand en andere Belgische winkels zie je of het ergens anders goedkoper is.
 
 **Catégorie** : Shopping · **Langue principale** : français (traduction néerlandaise fournie)
 
@@ -59,7 +59,7 @@ Goed om te weten: wanneerkopen.com is gratis. De site kan een commissie krijgen 
 
 Privacy: https://wanneerkopen.com/privacy/#extension
 
-**Visuels** (dans `extension/store/`) : icône 128 px (générée dans le zip), captures 1280×800 `1-electrodepot.png`, `2-vandenborre.png`, petite tuile 440×280 `tuile-440x280.png`, tuile marquee 1400×560 `tuile-1400x560.png`.
+**Visuels** (dans `extension/store/`) : icône 128 px (générée dans le zip), capture 1280×800 `1-electrodepot.png` (la seconde capture, sur un magasin retiré, a été supprimée le 15 décembre 2026 : à refaire sur un magasin partenaire), petite tuile 440×280 `tuile-440x280.png`, tuile marquee 1400×560 `tuile-1400x560.png`.
 
 **Site officiel** : https://quandacheter.com/extension/ · **Assistance** : https://quandacheter.com/contact/
 
@@ -70,7 +70,7 @@ Privacy: https://wanneerkopen.com/privacy/#extension
 **Justification des autorisations**
 - `storage` : garder dans le navigateur la liste des sites où l’utilisateur a choisi « Ne plus montrer sur ce site », et, pour la session seulement, le résultat de l’onglet ouvert affiché dans la fenêtre de l’icône.
 - Autorisation d’hôte `https://quandacheter.com/api/ext/*` : télécharger les fichiers de prix partagés (statiques, identiques pour tous les utilisateurs) avec lesquels la comparaison est faite dans le navigateur. Aucune donnée n’est envoyée à ce serveur.
-- Scripts de contenu sur coolblue.be, vandenborre.be, dreamland.be, gomibo.be, alternate.be, electrodepot.be, maxizoo.be, mr-bricolage.be, zooplus.be, mediamarkt.be, krefel.be, fnac.be : lire, sur la page produit ouverte, le code EAN et le prix publiés dans les données structurées de la page, et afficher la petite carte. Limité aux magasins comparés, aucun autre site.
+- Scripts de contenu sur coolblue.be, dreamland.be, gomibo.be, alternate.be, electrodepot.be, maxizoo.be, mr-bricolage.be, zooplus.be, mediamarkt.be, krefel.be, fnac.be : lire, sur la page produit ouverte, le code EAN et le prix publiés dans les données structurées de la page, et afficher la petite carte. Limité aux magasins comparés, aucun autre site.
 - `externally_connectable` (quandacheter.com, wanneerkopen.com) : le site demande seulement si l’extension est installée, pour ne plus proposer son encart. Rien d’autre n’est échangé.
 
 **Code distant** : non. Tout le code est dans le paquet ; seuls des fichiers de données JSON sont téléchargés.

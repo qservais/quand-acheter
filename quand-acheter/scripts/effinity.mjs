@@ -86,6 +86,9 @@ else {
 
 const { P: TOUT, garder, fermer, n, db, trouver } = await ouvrir(flux.map((f) => f.marchand));
 const RANG = Object.fromEntries(CATEGORIES.map((c) => [c.slug, c]));
+// Description du produit (colonne description du flux, lue jusqu'ici puis jetée) : champ « a » de data/specs/NN.json pour les codes-barres
+// des fiches du marchand, si aucun autre magasin n'en a déjà donné une (src/lib/specs.ts la montre quand bol n'en a pas).
+const descs = new Map(), texte = (t) => String(t ?? "").replace(/<br\s*\/?>|<\/p>|<\/li>/gi, "\n").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/[ \t]+/g, " ").replace(/\s*\n\s*/g, "\n").trim().slice(0, 1500);
 let lus = 0;
 for (const f of flux) {
   const m = MERCHANTS.find((x) => x.id === f.marchand), conf = EFFINITY[m.id];
@@ -97,6 +100,7 @@ for (const f of flux) {
       const ref = String(x.id ?? "").trim(); if (!ref || vus.has(ref)) continue; // le flux répète chaque produit (une ligne par pays livré)
       vus.add(ref); produits++;
       const p = prix(x.price), stock = enStock(x.availability), url = page(x.link ?? ""), id = `${m.id}-${slugify(ref)}`;
+      { const d = texte(x.description), e = /^\d{8,14}$/.test(x.gtin ?? "") ? x.gtin : null; if (e && d.length >= 40) descs.set(e, d); }
       if (!p || !m.productUrl.test(url)) { ecartes++; continue; }
       const rec = TOUT.get(id);
       // 2. Fiche suivie : prix du jour.
@@ -137,5 +141,17 @@ for (const f of flux) {
   console.log(`[effinity] ${m.id} (${f.nom}) : ${produits} produits lus en ${Math.round((Date.now() - debut) / 1000)} s, ${prixDuJour} prix du jour, ${offres} prix sur d'autres fiches, ${ecartes} écartés (sans prix ou autre site), ${crees} nouvelles fiches${crees ? ` (${Object.entries(parModele).map(([k, v]) => `${k} ${v}`).join(", ")})` : ""} ; ${vifs.length + crees} fiches relevées`);
 }
 await fermer();
+{
+  const paquets = new Map(); let n = 0;
+  for (const r of TOUT.values()) {
+    const d = r.gtin && flux.some((f) => f.marchand === r.merchant) ? descs.get(r.gtin) : null, e = String(r.gtin ?? "").replace(/\D/g, "").padStart(13, "0");
+    if (!d || !/^\d{13}$/.test(e)) continue;
+    const k = e.slice(-2); if (!paquets.has(k)) paquets.set(k, await json(path.join(DATA, "specs", `${k}.json`), {}));
+    const db = paquets.get(k); if (db[e]?.a) continue; db[e] = { ...db[e], a: d }; n++;
+  }
+  if (n) { await fs.mkdir(path.join(DATA, "specs"), { recursive: true });
+    for (const [k, db] of paquets) await fs.writeFile(path.join(DATA, "specs", `${k}.json`), `{\n${Object.entries(db).sort(([a], [b]) => a.localeCompare(b)).map(([e, x]) => `${JSON.stringify(e)}:${JSON.stringify(x)}`).join(",\n")}\n}\n`); }
+  console.log(`[effinity] ${n} descriptions ajoutées aux fiches techniques`);
+}
 // Heure de lecture (EFFINITY_SI_ABSENT : un passage par jour) ; un essai sur fichier ne compte pas.
 if (lus && !FICHIER) { const m2 = await json(MF, {}); m2.flux = { ...m2.flux, effinity: new Date().toISOString() }; await fs.writeFile(MF, JSON.stringify(m2, null, 1)); }

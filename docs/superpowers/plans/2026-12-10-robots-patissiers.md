@@ -4,7 +4,7 @@
 
 **Goal:** Un rayon « Robots pâtissiers » avec sept gammes, quatre duels entre gammes et un guide de choix, sur quandacheter.com et wanneerkopen.com.
 
-**Architecture:** Nouveau rayon déclaré comme les autres (configs + listes Vanden Borre + catégorie bol). Fiches existantes déplacées une fois. Gammes dans `config/families.mjs`. Duels entre gammes : une gamme devient un `Model` (mêmes champs), si bien que `/comparer/[slug]` les affiche sans changement. Guide dans `guides-data` avec un tableau des gammes calculé.
+**Architecture:** Nouveau rayon déclaré comme les autres (configs + catégorie bol). Fiches existantes déplacées une fois. Gammes dans `config/families.mjs`. Duels entre gammes : une gamme devient un `Model` (mêmes champs), si bien que `/comparer/[slug]` les affiche sans changement. Guide dans `guides-data` avec un tableau des gammes calculé.
 
 **Tech Stack:** Next.js (export statique), modules `.mjs` de configuration, TypeScript, GitHub Actions.
 

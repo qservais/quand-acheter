@@ -6,6 +6,7 @@ import { blackFriday, cyberMonday } from "@/lib/events";
 import { feteDesMeres, feteDesPeres, frenchDays, rayonsFr, soldesFr } from "@/lib/france";
 import { nomFr } from "./partage";
 import { lienFr, MARCHANDS_FR, PAR_UNIVERS } from "../../../config/marchands-fr.mjs";
+import { estSuivi } from "../../../config/merchants.mjs";
 import "./fr.css";
 
 // Métadonnées : celles du site, en français de France.
@@ -58,7 +59,8 @@ export function NavFr({ ici }: { ici?: string }) {
 // Où chercher le produit en France. Les liens deviennent affiliés quand le programme du marchand est accepté.
 export { universDe } from "@/lib/pays";
 export function Marchands({ requete, univers, zone }: { requete?: string; univers: keyof typeof PAR_UNIVERS; zone: string }) {
-  const l = PAR_UNIVERS[univers].map((id) => MARCHANDS_FR.find((m) => m.id === id)!).filter(Boolean);
+  // Seulement les marchands dont le lien est un lien de suivi rémunéré (config/merchants.mjs, estSuivi).
+  const l = PAR_UNIVERS[univers].map((id) => MARCHANDS_FR.find((m) => m.id === id)!).filter((m) => m && estSuivi(lienFr(m, requete).url));
   return (<ul className="po fr-po" aria-label={requete ? `Chercher ${requete} chez un marchand français` : "Marchands français"}>{l.map((m) => { const x = lienFr(m, requete); return (
     <li key={m.id}><a href={x.url} rel={x.rel} target="_blank" data-m={m.nom} data-z={zone}><LogoMarchand nom={m.nom.replace(/\.fr$/, "")} /><span><b>{m.nom}</b><small>{requete ? `Voir les prix chez ${m.nom}` : "Voir les offres du moment"}</small></span><i aria-hidden="true">↗</i></a></li>); })}</ul>);
 }

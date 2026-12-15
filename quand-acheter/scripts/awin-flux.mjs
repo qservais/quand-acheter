@@ -21,7 +21,9 @@ const CLE = process.env.AWIN_FEED_KEY, EDITEUR = process.env.AWIN_PUBLISHER || "
 if (!CLE) { console.log("[flux awin] AWIN_FEED_KEY absente (fichier .env) : rien à lire."); process.exit(0); }
 // Liste des flux (help.awin.com, « Product Feed List Download ») ; l'ancienne adresse sert de secours.
 const LISTES = [`https://ui.awin.com/productdata-darwin-download/publisher/${EDITEUR}/${CLE}/1/feedList`, `https://productdata.awin.com/datafeed/list/apikey/${CLE}`];
-const COLONNES = "aw_product_id,merchant_id,merchant_name,product_name,merchant_deep_link,aw_deep_link,search_price,currency,in_stock,stock_status,ean,product_GTIN,upc,condition";
+// Colonnes du lien de secours (flux sans lien dans la liste) : prix et stock, plus la fiche produit (marque, photos, rayon, description, délai et frais
+// de livraison, couleur, dimensions, caractéristiques, modèle, note) reprise par awin-infos.json.
+const COLONNES = "aw_product_id,merchant_id,merchant_name,product_name,merchant_deep_link,aw_deep_link,search_price,currency,in_stock,stock_status,ean,product_GTIN,upc,condition,brand_name,merchant_image_url,aw_image_url,large_image,alternate_image,merchant_category,description,delivery_time,delivery_cost,colour,dimensions,specifications,product_model,mpn,average_rating,reviews";
 const cle = (e) => String(e).replace(/\D/g, "").replace(/^0+/, "");
 
 // L'adresse contient la clé : curl la lit dans sa configuration, sur l'entrée standard.
@@ -107,6 +109,10 @@ const NOMS = {
   image: ["merchant_image_url", "image_link", "g:image_link", "aw_image_url"], rayon: ["merchant_category", "category_name", "product_type", "g:product_type"],
   livraison: ["delivery_time"],
   desc: ["description", "product_short_description", "g:description"],
+  // Fiche produit (awin-infos.json) : lues si le flux les a ; un flux créé dans Awin (Create-a-Feed) n'a que les colonnes choisies à sa création.
+  photos: ["large_image", "merchant_image_url", "image_link", "g:image_link", "alternate_image", "alternate_image_two", "alternate_image_three", "alternate_image_four", "additional_image_link", "g:additional_image_link"],
+  port: ["delivery_cost", "shipping", "g:shipping"], couleur: ["colour", "color", "g:color"], dimensions: ["dimensions"], carac: ["specifications"],
+  modele: ["product_model", "model_number"], mpn: ["mpn", "g:mpn"], note: ["average_rating", "rating"], avis: ["reviews", "number_of_reviews"],
 };
 const CACHE = process.env.AWIN_CACHE; let repris = 0;
 async function source(f) {
@@ -130,6 +136,18 @@ const eans = new Map((await fs.readFile("eans.txt", "utf8")).split("\n").map((x)
 // Descriptions des produits suivis (la plus longue, 1 500 caractères au plus) : awin-desc.json, reprise dans data/specs par scripts/bol-flux-appliquer.mjs.
 const desc = {}, propre = (t) => t.replace(/<br\s*\/?>|<\/p>|<\/li>/gi, "\n").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/[ \t]+/g, " ").replace(/\s*\n\s*/g, "\n").trim().slice(0, 1500);
 const p = {}, lus = {}, debut = Date.now(), cat = {}, eansCat = new Set(), nl = {};
+// Fiche produit des codes-barres suivis, telle que les flux la donnent (awin-infos.json, reprise dans data/specs par scripts/bol-flux-appliquer.mjs) :
+// { ean: { m: marque, c: rayon du marchand, co: couleur, dim: dimensions, s: caractéristiques (texte du flux), mo: modèle, mpn, n: note, r: avis,
+//   o: { mid: { i: [photos], l: délai de livraison, f: frais de port } } } }. Textes : flux en français (ou sans langue) seulement.
+const infos = {}, court = (t, n) => String(t ?? "").replace(/\s+/g, " ").trim().slice(0, n);
+const photo = (u) => /^https:\/\/[^\s"<>]+$/.test(u) ? u : null;
+function noterInfos(g, mid, texte, x) {
+  const o = (infos[g] ||= {}), m = ((o.o ||= {})[mid] ||= {});
+  for (const [k, v, n] of [["m", x.m, 60], ["mo", x.mo, 80], ["mpn", x.mpn, 60], ["n", x.n, 10], ["r", x.r, 10]]) if (!o[k] && court(v, n)) o[k] = court(v, n);
+  if (texte) for (const [k, v, n] of [["c", x.c, 200], ["co", x.co, 80], ["dim", x.dim, 120], ["s", x.s, 1500]]) if (!o[k] && court(v, n)) o[k] = court(v, n);
+  const i = [...new Set([...(m.i ?? []), ...(x.i ?? []).map(photo).filter(Boolean)])].slice(0, 8); if (i.length) m.i = i;
+  if (!m.l && court(x.l, 80)) m.l = court(x.l, 80); if (!m.f && court(x.f, 40)) m.f = court(x.f, 40);
+}
 // Catalogue : flux belges en français (noms français) ; noms néerlandais : flux belges en néerlandais, lus après.
 const belge = (f) => /^be$/i.test(f.region), fr = (f) => f.langue.startsWith("fr"), neer = (f) => /^(dutch|nl)/.test(f.langue);
 for (const f of actifs) {
@@ -162,6 +180,8 @@ for (const f of actifs) {
       if (!code) return;
       const g = eans.get(code), mid = v("mid")[0] || f.mid, ancien = p[g]?.[mid];
       if (fr(f) || !f.langue) { const d = propre(v("desc").sort((a, b) => b.length - a.length)[0] ?? ""); if (d.length >= 40 && d.length > (desc[g]?.length ?? 0)) desc[g] = d; }
+      noterInfos(g, mid, fr(f) || !f.langue, { m: v("marque")[0], c: v("rayon")[0], co: v("couleur")[0], dim: v("dimensions")[0], s: propre(v("carac")[0] ?? ""), mo: v("modele")[0], mpn: v("mpn")[0],
+        n: v("note")[0], r: v("avis")[0], i: v("photos").flatMap((u) => u.split(/[,\s]+/)), l: liv, f: v("port")[0] });
       // Plusieurs lignes pour le même code-barres : en stock d'abord, puis la moins chère.
       if (!ancien || (stock > ancien[1]) || (stock === ancien[1] && prix < ancien[0])) { (p[g] ||= {})[mid] = [prix, stock, v("lien")[0] ?? ""]; if (!ancien) gardees++; }
     });
@@ -188,6 +208,11 @@ for (const d of DAISYCON) {
       let url = ""; try { const dl = new URL(x.link).searchParams.get("dl"); if (dl) url = new URL(d.fr(decodeURIComponent(dl).replace(/^\//, "")), d.site).href; } catch {}
       const g = eans.get(code), ancien = p[g]?.[mid];
       if (!ancien || stock > ancien[1] || (stock === ancien[1] && prix < ancien[0])) { (p[g] ||= {})[mid] = [prix, stock, url]; if (!ancien) gardees++; }
+      // Fiche produit : marque et photos (le flux est en néerlandais : ses textes ne vont pas sur le site en français).
+      // images : [{ size: small | medium | large, location }] (flux du 15 décembre 2026) : la plus grande de chaque photo.
+      const l0 = Array.isArray(x.images) ? x.images : [], grandes = l0.filter((y) => y?.size === "large"), im = (grandes.length ? grandes : l0).map((y) => (typeof y === "string" ? y : y?.location ?? y?.url)).filter((y) => typeof y === "string");
+      // delivery_time : un nombre seul (« 2 »), sans unité dans le flux : pas repris. price_shipping : frais de port en euros.
+      noterInfos(g, mid, d.langue === "fr", { m: x.brand, c: x.category_path, co: x.color_primary, i: im, l: x.delivery_description, f: x.price_shipping != null ? String(x.price_shipping) : "" });
     }
     lus[mid] = { mid, nom: d.nom, lignes, gardees };
     console.log(`[flux daisycon] ${d.nom} (${d.programme}) : ${lignes} produits, ${gardees} suivis`);
@@ -196,6 +221,7 @@ for (const d of DAISYCON) {
 // v : 2 = flux d'occasion écartés ; le site ignore les relevés plus anciens (scripts/bol-flux-appliquer.mjs).
 await fs.writeFile("awin-flux.json", JSON.stringify({ v: 2, genere: new Date().toISOString(), flux: lus, p }));
 await fs.writeFile("awin-desc.json", JSON.stringify(desc));
+await fs.writeFile("awin-infos.json", JSON.stringify(infos));
 await fs.writeFile("catalogue.json", JSON.stringify({ genere: new Date().toISOString(), c: Object.fromEntries(Object.entries(cat).filter(([, l]) => l.size).map(([m, l]) => [m, [...l.values()]])), nl }));
 console.log(`[flux awin] catalogue belge : ${Object.entries(cat).filter(([, l]) => l.size).map(([m, l]) => `annonceur ${m} ${l.size} produits`).join(", ") || "vide"}, ${Object.keys(nl).length} noms néerlandais`);
 console.log(`[flux awin] ${Object.keys(p).length}/${eans.size} codes-barres suivis trouvés, ${Math.round((Date.now() - debut) / 1000)} s${CACHE ? `, ${repris} flux inchangés relus sans téléchargement` : ""}`);

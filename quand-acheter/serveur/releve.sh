@@ -1,6 +1,6 @@
 #!/bin/bash
 # Lancé chaque nuit par cron (04:30, heure belge) : les relevés qui fonctionnent depuis ce serveur (rayons animaux,
-# prix des autres marchands, historique bol). IKEA, Coolblue, Vanden Borre et Mr Bricolage refusent ce serveur : ils restent sur GitHub.
+# prix des autres marchands, historique bol). IKEA, Coolblue et Mr Bricolage refusent ce serveur : ils restent sur GitHub.
 # Lit une copie de main (lecture seule) et dépose les fichiers de data/ qu'ils ont changés dans la branche donnees-releve.
 # Le relevé du matin (collect-prices.yml) les réunit aux données du site (scripts/releve-fusion.mjs) et saute ces étapes ;
 # un relevé qui a échoué ici, ou un dépôt de plus de 20 heures, est refait sur GitHub.

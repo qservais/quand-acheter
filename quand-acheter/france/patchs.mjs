@@ -60,7 +60,7 @@ export const PATCHS = [
   ["src/components/TabBar.tsx", 'h === "/" ? p === "/"', 'h === "/fr/" ? p === "/fr/"'],
   // Noms de rayons à la française partout (pas seulement sur les pages qui chargent fr.css).
   ["src/components/Menu.tsx", "const Nom = ({ t }: { t: string }) => { const f = motFr(t); return f === t ? t : <><span className=\"mot-be\">{t}</span><span className=\"mot-fr\">{f}</span></>; };", "const Nom = ({ t }: { t: string }) => motFr(t);"],
-  // Cartes produit : prix de la meilleure offre livrable en France ; sans elle, pas de prix (jamais Bol, Vanden Borre ou Coolblue).
+  // Cartes produit : prix de la meilleure offre livrable en France ; sans elle, pas de prix (jamais Bol ni Coolblue).
   ["src/components/ProductCard.tsx", 'import { best } from "@/lib/offers";', 'import { best } from "@/lib/offers";\nimport { offresPays } from "@/lib/fiche-pays";'],
   ["src/components/ProductCard.tsx", "const q = quote(p), bo = best(p),", "const q = quote(p), fr = offresPays(p)[0], bo = fr ?? { ...best(p), stock: false, own: true },"],
   ["src/components/ProductCard.tsx", "const prix = bo.stock ? bo.price : p.v.current,", "const prix = bo.stock ? bo.price : fr ? fr.price : p.v.current,"],

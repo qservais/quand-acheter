@@ -10,7 +10,7 @@ Chaque page produit répond à une seule question : « J'achète maintenant ou j
 
 ## Marché cible (v1)
 Belgique + France. Marchands prioritaires : Amazon.fr/.nl/.com.be, Bol.com, Coolblue,
-MediaMarkt, Fnac, Vanden Borre, Krëfel, Darty, Boulanger, Cdiscount.
+MediaMarkt, Fnac, Krëfel, Darty, Boulanger, Cdiscount.
 Catégories v1 (forte saisonnalité, prix élevé) : TV, smartphones, laptops, consoles,
 électroménager, aspirateurs robots, écouteurs.
 

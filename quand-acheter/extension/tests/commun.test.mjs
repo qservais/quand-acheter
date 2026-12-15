@@ -40,7 +40,7 @@ test("seuil : au moins 1 % ET 1 €, en stock, relevé récent", () => {
   assert.equal(comparer(E(["bol", 300, 1, "2026-12-05"]), "coolblue", 500, J).etat, "moins-cher");
 });
 test("le magasin de la page n'est jamais comparé à lui-même ; le moins cher l'emporte", () => {
-  const r = comparer(E(["coolblue", 400, 1, auj], ["vandenborre", 480, 1, auj], ["bol", 470, 1, auj]), "coolblue", 500, J);
+  const r = comparer(E(["coolblue", 400, 1, auj], ["dreamland", 480, 1, auj], ["bol", 470, 1, auj]), "coolblue", 500, J);
   assert.equal(r.offre[0], "bol"); assert.equal(r.ecart, 30);
 });
 test("sans prix lisible sur la page : notre relevé du jour pour ce magasin, sinon rien", () => {

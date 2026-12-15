@@ -60,3 +60,17 @@ Comparaison des blocs de chaque rayon France avec le même rayon belge :
 - 59 sans le dépliant « Tous les modèles suivis » en France : il n'apparaît qu'au-delà de 240 modèles, seuil que les rayons France n'atteignent pas (voulu).
 - 3 sans les liens « Par modèle », « Par budget » ou « Comparer » en France : la version France ne publie aucune page de modèle, de budget ou de comparaison pour ces trois rayons (elle en publie 47, 64 et 136 pour les autres).
 Aucun rayon France ne s'écarte autrement du gabarit belge.
+
+## Gabarit des pages catégories, toutes pages (15 décembre)
+
+Rendu en ligne de toutes les pages catégories (BE 144, FR 132, NL 144), ordinateur 1366×800 et iPhone 390×844.
+
+- Squelette identique sur les trois sites : en-tête, bandeau, grille, puis questions, FAQ, calendrier annuel, rail.
+- Les « gabarits différents » viennent de blocs optionnels qui dépendent des données du rayon : index « Tous les modèles » (plus de 240 modèles), puces de filtres rapides, guide, liens Par modèle / budget / Comparer, saison (France), recettes. BE a 31 combinaisons, NL 26, FR 19.
+- Au-dessus de la ligne de flottaison : la première carte produit est toujours visible, mais sa position varie de 421 à 670 px sur ordinateur et de 410 à 591 px sur téléphone selon les blocs présents.
+- Aucune erreur, aucun rayon sans carte visible au premier écran.
+- Cause des écarts de position (ordinateur, Belgique) : 81 rayons à 562 px ; +12 px pour l'univers cuisine et +24 px pour l'univers meubles (habillage d'en-tête propre à l'univers, voulu) ; cartes à collectionner à 618-670 px (en-tête spécifique, voulu) ; ordinateurs portables à 620 px car ses 10 filtres passent sur deux lignes. Forcer les filtres sur une ligne rend leurs valeurs illisibles (« T… ») : non retenu.
+
+## Pourquoi la France n'avait pas le gabarit belge
+
+L'ancienne section `/fr/` avait ses propres pages d'accueil et de rayon (`src/app/fr/page.tsx` et son propre gabarit de rayon), écrites à part et déjà présentes avant le 12 décembre. Les optimisations du gabarit belge (en-tête d'univers, barre de tri, grille, encarts) ont été faites dans les pages belges uniquement. Ces copies françaises ne les recevaient donc pas. Le 14 décembre, #417 les a supprimées : la version France est maintenant construite à partir des pages belges (`scripts/france.mjs`), ce qui rend un nouvel écart impossible sans modifier le gabarit commun.

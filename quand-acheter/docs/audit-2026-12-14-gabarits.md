@@ -58,5 +58,5 @@ Comparaison des blocs de chaque rayon France avec le même rayon belge :
 - 26 identiques.
 - 64 avec un bloc en plus en France : « Comparer les prix en France » (voulu).
 - 59 sans le dépliant « Tous les modèles suivis » en France : il n'apparaît qu'au-delà de 240 modèles, seuil que les rayons France n'atteignent pas (voulu).
-- 3 sans les liens « Par modèle », « Par budget » ou « Comparer » en France : ces pages (familles, sélections par budget, duels) ne sont pas publiées dans la version France.
+- 3 sans les liens « Par modèle », « Par budget » ou « Comparer » en France : la version France ne publie aucune page de modèle, de budget ou de comparaison pour ces trois rayons (elle en publie 47, 64 et 136 pour les autres).
 Aucun rayon France ne s'écarte autrement du gabarit belge.

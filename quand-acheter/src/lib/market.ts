@@ -16,7 +16,7 @@ export const sansBol = (cat: string) => cat === "jeux-pc";
 // livre : pays livrés (france/LISEZMOI.md). Amazon.com.be ne livre pas la France. Puis les boutiques françaises qui livrent la Belgique (src/lib/pays.ts).
 export const elsewhere = (name: string, gtin?: string | null, cat = "") => { if (cat === "jeux-pc" || IKEA.has(cat)) return []; const q = encodeURIComponent(ean(gtin) ?? nomCourt(name)); return [
   { name: "Bol", aff: true, url: `https://partner.bol.com/click/click?p=2&t=url&s=1565503&f=TXL&url=${encodeURIComponent(`https://www.bol.com/be/fr/s/?searchtext=${q}`)}&name=fiche`, livre: ["BE"] },
-  { name: "Amazon.com.be", aff: true, url: `https://www.amazon.com.be/s?k=${q}&tag=quandacheter-21`, livre: ["BE"] },
+  { name: "Amazon.com.be", aff: true, url: `https://www.amazon.com.be/s?k=${encodeURIComponent(nomCourt(name))}&tag=quandacheter-21`, livre: ["BE"] },
   { name: "MediaMarkt", aff: false, url: `https://www.mediamarkt.be/fr/search.html?query=${q}`, livre: ["BE"] },
   { name: "Alternate", aff: false, url: `https://www.alternate.be/listing.xhtml?q=${q}`, livre: ["BE"] },
   ...liensBoutiques(name, gtin, cat, "BE"),

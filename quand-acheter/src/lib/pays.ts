@@ -31,6 +31,7 @@ export const ean = (gtin?: string | null) => gtin && /^\d{13}$/.test(gtin) ? gti
 export const nomCourt = (name: string) => name.replace(/\([^)]*\)/g, " ").replace(/\bPROLED\b/gi, " ").replace(/\b(QWERTY|AZERTY|QWERTZ)\b/gi, " ")
   .replace(/(\d+(?:[.,]\d+)?)\s*(?:pouces|inch|″|")/gi, "$1").replace(/\s*\/\s*/g, " ").replace(/\s+/g, " ").trim();
 export const liensBoutiques = (name: string, gtin: string | null | undefined, cat: string, pays: Pays = PAYS) => {
-  const q = ean(gtin) ?? nomCourt(name);
-  return boutiques(cat, pays).map((m) => { const x = lienFr(m, q); return { name: m.nom, aff: x.rel.startsWith("sponsored"), url: x.url, livre: m.livre as string[] }; });
+  // Amazon cherche mal par code-barres (souvent aucun résultat) : on lui donne le nom du produit.
+  const q = ean(gtin) ?? nomCourt(name), nom = nomCourt(name);
+  return boutiques(cat, pays).map((m) => { const x = lienFr(m, /^amazon/.test(m.id) ? nom : q); return { name: m.nom, aff: x.rel.startsWith("sponsored"), url: x.url, livre: m.livre as string[] }; });
 };

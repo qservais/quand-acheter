@@ -13,13 +13,15 @@
 // Awin n’a pas de bannière Simbye en français (seulement anglais et allemand) : on garde notre case en français.
 // Page mazout et offres hors shopping (énergie, crédit…) : config/partenaires.mjs (carte « Bon à savoir »).
 export const PROMOS = [
-  // Joybuy (Awin 123930) : campagne de Noël, coupons −10 € dès 59 € et −40 € dès 199 € sur une sélection, du 1er au 24 décembre 2026 (mail Awin du 14/12).
+  // Joybuy (Awin 123930) : campagne de Noël, coupons −10 € dès 49 € et −49 € dès 199 € sur une sélection, jusqu'au 24 décembre 2026
+  // (montants relevés sur la page de la campagne le 15/12). joybuy.nl sert aussi la Belgique : ?language=fr_FR l'ouvre en français.
   { emplacements: ["accueil", "rayon", "fiche", "grille"], du: "2026-12-14", au: "2026-12-24",
-    accroche: "jusqu’à −40 €", sous: "coupons de Noël", etiquette: "Partenaire · jusqu’au 24 déc.", titre: "Joybuy : −10 € dès 59 €, −40 € dès 199 €",
-    detail: "Sur une sélection high-tech, jouets, beauté, électroménager", image: "/bannieres/cadeau.svg",
-    lien: "https://www.awin1.com/cread.php?awinmid=123930&awinaffid=3171293&ued=https%3A%2F%2Fwww.joybuy.nl%2Fcampaign%2Factive%2F2kjmE7bfrcXeqLk9WdC9ec9EwN6s", marchand: "Joybuy", bouton: "Voir les coupons", pays: ["BE"],
-    nl: { accroche: "tot −40 €", sous: "kerstcoupons", etiquette: "Partner · tot 24 dec.", titre: "Joybuy: −10 € vanaf 59 €, −40 € vanaf 199 €",
-      detail: "Op geselecteerde elektronica, speelgoed, beauty en huishouden", bouton: "Bekijk de coupons" } },
+    accroche: "−49 €", sous: "coupon de Noël, jusqu’au 24 déc.", etiquette: "Partenaire Joybuy", titre: "−10 € dès 49 €, −49 € dès 199 €",
+    detail: "Sur une sélection high-tech, jouets, beauté, électroménager", image: "/bannieres/joybuy.png",
+    lien: "https://www.awin1.com/cread.php?awinmid=123930&awinaffid=3171293&ued=https%3A%2F%2Fwww.joybuy.nl%2Fcampaign%2Factive%2F2kjmE7bfrcXeqLk9WdC9ec9EwN6s%3Flanguage%3Dfr_FR", marchand: "Joybuy", bouton: "Voir les coupons", pays: ["BE"],
+    nl: { accroche: "−49 €", sous: "kerstcoupon, tot 24 dec.", etiquette: "Partner Joybuy", titre: "−10 € vanaf 49 €, −49 € vanaf 199 €",
+      detail: "Op geselecteerde elektronica, speelgoed, beauty en huishouden", bouton: "Bekijk de coupons",
+      lien: "https://www.awin1.com/cread.php?awinmid=123930&awinaffid=3171293&ued=https%3A%2F%2Fwww.joybuy.nl%2Fcampaign%2Factive%2F2kjmE7bfrcXeqLk9WdC9ec9EwN6s%3Flanguage%3Dnl_NL" } },
   // Moins mise en avant à la demande du propriétaire (14/12/2026) : plus dans les fiches ni dans les grilles de produits.
   { emplacements: ["accueil", "rayon"], du: "2026-12-07", au: "2027-12-31",
     accroche: "dès 1,95 €", sous: "sans contrat, prépayé", etiquette: "Partenaire · eSIM voyage", titre: "Internet à l’étranger, dans plus de 190 pays",

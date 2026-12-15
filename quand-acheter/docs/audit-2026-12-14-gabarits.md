@@ -60,3 +60,12 @@ Comparaison des blocs de chaque rayon France avec le même rayon belge :
 - 59 sans le dépliant « Tous les modèles suivis » en France : il n'apparaît qu'au-delà de 240 modèles, seuil que les rayons France n'atteignent pas (voulu).
 - 3 sans les liens « Par modèle », « Par budget » ou « Comparer » en France : la version France ne publie aucune page de modèle, de budget ou de comparaison pour ces trois rayons (elle en publie 47, 64 et 136 pour les autres).
 Aucun rayon France ne s'écarte autrement du gabarit belge.
+
+## Gabarit des pages catégories, toutes pages (15 décembre)
+
+Rendu en ligne de toutes les pages catégories (BE 144, FR 132, NL 144), ordinateur 1366×800 et iPhone 390×844.
+
+- Squelette identique sur les trois sites : en-tête, bandeau, grille, puis questions, FAQ, calendrier annuel, rail.
+- Les « gabarits différents » viennent de blocs optionnels qui dépendent des données du rayon : index « Tous les modèles » (plus de 240 modèles), puces de filtres rapides, guide, liens Par modèle / budget / Comparer, saison (France), recettes. BE a 31 combinaisons, NL 26, FR 19.
+- Au-dessus de la ligne de flottaison : la première carte produit est toujours visible, mais sa position varie de 421 à 670 px sur ordinateur et de 410 à 591 px sur téléphone selon les blocs présents.
+- Aucune erreur, aucun rayon sans carte visible au premier écran.

@@ -43,3 +43,20 @@ La variante France (`scripts/france.mjs`) reprend le code belge, mais l'ancienne
 
 ### Limites
 Fiches belges et néerlandaises : 60 tirées au hasard par site (sur environ 35 000 chacune), toutes sur le même gabarit. Un passage sur toutes prendrait plusieurs heures de rendu ; à lancer après la prochaine publication si besoin.
+
+### Contenu de toutes les fiches (15 décembre)
+Contrôle des 69 500 fiches belges et néerlandaises et des 480 fiches France : prix de la jauge égal au prix le plus bas, badge « Le moins cher » sur l'offre la moins chère et en stock, photo présente, pas de français sur wanneerkopen.com.
+- « indisponible » en français dans la légende du graphique de prix sur 2 200 fiches néerlandaises : traduit (« niet op voorraad »).
+- 296 fiches France sur 480 sans photo (images Costway bloquées hors de leur site) : bandeau compact avec l'icône du rayon (#431). 62 fiches BE/NL sans photo, même traitement.
+- Badge « Le moins cher » : aucune erreur.
+- « versions » en français sur les cartes groupées de tous les rayons néerlandais : traduit (« versies »).
+- Rayons France sans photo (Costway) : déshumidificateurs, massage, dessertes, fitness, poussettes, pianos ; cartes avec icône du rayon (#415).
+- 5 fiches belges dont la jauge diffère du prix le plus bas : leur seule offre est épuisée (la jauge garde le dernier prix en stock). Pas de correction.
+
+### Rayons France contre Belgique, rayon par rayon (132 rayons communs)
+Comparaison des blocs de chaque rayon France avec le même rayon belge :
+- 26 identiques.
+- 64 avec un bloc en plus en France : « Comparer les prix en France » (voulu).
+- 59 sans le dépliant « Tous les modèles suivis » en France : il n'apparaît qu'au-delà de 240 modèles, seuil que les rayons France n'atteignent pas (voulu).
+- 3 sans les liens « Par modèle », « Par budget » ou « Comparer » en France : la version France ne publie aucune page de modèle, de budget ou de comparaison pour ces trois rayons (elle en publie 47, 64 et 136 pour les autres).
+Aucun rayon France ne s'écarte autrement du gabarit belge.

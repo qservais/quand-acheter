@@ -301,3 +301,6 @@ html .site-head .bande a.bd-s{flex:none;min-height:30px;margin-inline:0 2px;padd
 /* Bulle des outils sur grand écran (marge de 45 px) : un rond de 40 px logé dans la marge de droite, qui ne recouvre plus le bord des cartes
    quand la page défile sous elle (il en couvrait 35 × 56 px à 1440 px). Au survol, elle s'allonge toujours pour afficher « Outils ». */
 @media (min-width:901px){.dock-b{right:4px;bottom:16px;width:40px;min-height:40px;height:40px;padding-left:9px;gap:14px}}
+/* Réserve de la barre de tri avant hydratation (barre 93 px + marges 36/24 ; sur téléphone, bouton 64 px + marges). */
+.sort-attente{height:153px}
+@media (max-width:760px){.sort-attente{height:96px}.rz~.rayon-w .sort-attente{height:80px}}

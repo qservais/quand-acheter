@@ -24,7 +24,7 @@ export const PATCHS = [
   ["src/lib/axes.ts", "const FR: Record<string, string> = { black: \"noir\", white: \"blanc\", grey: \"gris\", gray: \"gris\", silver: \"argent\", blue: \"bleu\", green: \"vert\", gold: \"or\", red: \"rouge\", pink: \"rose\", cream: \"crème\", mint: \"menthe\", navy: \"marine\", purple: \"violet\", yellow: \"jaune\", sand: \"sable\", copper: \"cuivre\", zwart: \"noir\", wit: \"blanc\", grijs: \"gris\", titanium: \"titane\" };", "const FR: Record<string, string> = { black: \"zwart\", white: \"wit\", grey: \"grijs\", gray: \"grijs\", silver: \"zilver\", blue: \"blauw\", green: \"groen\", gold: \"goud\", red: \"rood\", pink: \"roze\", cream: \"crème\", purple: \"paars\", yellow: \"geel\", sand: \"zand\", copper: \"koper\" };"],
   ["src/lib/axes.ts", "!/^lumière$/i", "!/^sterrenlicht$/i"],
   ["src/lib/market.ts", "https://www.bol.com/be/fr/s/", "https://www.bol.com/be/nl/s/"],
-  ["src/lib/market.ts", "https://www.amazon.com.be/s?k=${q}&tag=quandacheter-21", "https://www.amazon.com.be/s?k=${q}&language=nl_BE&tag=quandacheter-21"],
+  ["src/lib/market.ts", "https://www.amazon.com.be/s?k=${encodeURIComponent(nomCourt(name))}&tag=quandacheter-21", "https://www.amazon.com.be/s?k=${encodeURIComponent(nomCourt(name))}&language=nl_BE&tag=quandacheter-21"],
   ["src/lib/market.ts", "https://www.mediamarkt.be/fr/search", "https://www.mediamarkt.be/nl/search"],
   ["src/lib/offers.ts", "url: lien(id, o.u), price", "url: lien(id, offreNl(o.u)), price"],
   ["src/lib/offers.ts", "import { SELLERS } from", "import { offreNl } from \"../../config/langues.mjs\";\nimport { SELLERS } from"],

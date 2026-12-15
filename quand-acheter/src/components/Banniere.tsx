@@ -11,7 +11,7 @@ import { LANGUE } from "@/lib/langue";
 type Promo = { emplacements: string[]; du: string; au: string; lien: string; marchand?: string; pleine?: boolean; image: string; texte?: string;
   accroche?: string; sous?: string; etiquette?: string; titre?: string; detail?: string; bouton?: string;
   // pays : variantes où l'offre s'affiche (marchand qui ne livre pas partout) ; nl : textes pour wanneerkopen.com.
-  pays?: string[]; nl?: Partial<Pick<Promo, "accroche" | "sous" | "etiquette" | "titre" | "detail" | "bouton">> };
+  pays?: string[]; nl?: Partial<Pick<Promo, "accroche" | "sous" | "etiquette" | "titre" | "detail" | "bouton" | "lien">> };
 const N = 4;
 // Simbye : si son code général (ESIM15…) est actif chez Awin, la case l'annonce et le lien l'applique.
 const simbye = (x: Promo): Promo => { if (x.marchand !== "Simbye") return x; const c = codeGeneral("107814"); return c ? { ...x, accroche: `−${c.pct} %`, sous: `code ${c.code}`, lien: c.lien } : x; };

@@ -8,10 +8,16 @@ import Defil, { type Case } from "./Defil";
 import { codeGeneral, offresRayon } from "@/lib/offres-awin";
 import { PAYS } from "@/lib/pays-site";
 import { LANGUE } from "@/lib/langue";
+import { live } from "@/lib/data";
+import { offers } from "@/lib/offers";
+// Concept B du test : trois produits que le marchand a en stock, de préférence dans le rayon, avec leur photo et son prix.
+const chez = (m: string, cat?: string) => { const l = live().flatMap((p) => { const o = p.image ? offers(p).find((x) => x.name === m && x.stock) : undefined; return o ? [{ n: brief(p.name, 32), i: p.image!, p: o.price, c: p.category }] : []; });
+  const vu = new Set<string>(); return [...l.filter((x) => x.c === cat), ...l.filter((x) => x.c !== cat)].filter((x) => !vu.has(x.i) && !vu.has(x.n) && !!vu.add(x.i).add(x.n)).slice(0, 3).map(({ n, i, p }) => ({ n, i, p })); };
 type Promo = { emplacements: string[]; du: string; au: string; lien: string; marchand?: string; pleine?: boolean; image: string; texte?: string;
   accroche?: string; sous?: string; etiquette?: string; titre?: string; detail?: string; bouton?: string;
   // pays : variantes où l'offre s'affiche (marchand qui ne livre pas partout) ; nl : textes pour wanneerkopen.com.
-  pays?: string[]; nl?: Partial<Pick<Promo, "accroche" | "sous" | "etiquette" | "titre" | "detail" | "bouton" | "lien">> };
+  pays?: string[]; test?: TestPromo; nl?: Partial<Pick<Promo, "accroche" | "sous" | "etiquette" | "titre" | "detail" | "bouton" | "lien" | "test">> };
+export type TestPromo = { titre: string; logo: string; icone: string; fin: string; coupons: [string, string][]; produits?: { n: string; i: string; p: number }[] };
 const N = 4;
 // Simbye : si son code général (ESIM15…) est actif chez Awin, la case l'annonce et le lien l'applique.
 const simbye = (x: Promo): Promo => { if (x.marchand !== "Simbye") return x; const c = codeGeneral("107814"); return c ? { ...x, accroche: `−${c.pct} %`, sous: `code ${c.code}`, lien: c.lien } : x; };
@@ -29,7 +35,7 @@ export function casesPour(emplacement: string, cat?: string) {
 function calculer(emplacement: string, cat: string | undefined, jour: string) {
   const actives = (PROMOS as Promo[]).filter((x) => x.emplacements.includes(emplacement) && x.du <= jour && jour <= x.au && (!x.pays || x.pays.includes(PAYS)))
     .map((x) => ((LANGUE as string) === "nl" && x.nl ? { ...x, ...x.nl } : x));
-  const offres: Case[] = actives.filter((x) => !x.pleine).map(simbye).map((x) => ({ cle: x.lien, href: x.lien, ext: x.marchand, gauche: x.accroche ?? "", sous: x.sous ?? "", etiquette: x.etiquette ?? "Offre", titre: x.titre ?? "", bas: x.detail, image: x.image, bouton: x.bouton ?? "Voir l’offre" }));
+  const offres: Case[] = actives.filter((x) => !x.pleine).map(simbye).map((x) => ({ cle: x.lien, href: x.lien, ext: x.marchand, gauche: x.accroche ?? "", sous: x.sous ?? "", etiquette: x.etiquette ?? "Offre", titre: x.titre ?? "", bas: x.detail, image: x.image, test: x.test ? { ...x.test, produits: chez(x.marchand ?? "", cat) } : undefined, bouton: x.bouton ?? "Voir l’offre" }));
   // Offres des annonceurs Awin qui concernent ce rayon (lib/offres-awin), avant les offres générales de config/bannieres.mjs.
   if (cat && emplacement !== "accueil") offres.unshift(...offresRayon(cat));
   const g = cat ? groupe(cat) : null, ici = cat ? deals.filter((x) => x.p.category === cat) : [], famille = g ? deals.filter((x) => groupe(x.p.category) === g) : [];

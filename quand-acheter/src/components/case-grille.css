@@ -45,7 +45,7 @@
 /* A : vitrine, produits posés sur un sol blanc */
 .ab-sol{position:absolute;left:-15%;right:-15%;bottom:-38%;height:80%;background:#fff;border-radius:50%;z-index:0}
 .ab-pv{position:absolute;z-index:1;bottom:58px;object-fit:contain;mix-blend-mode:multiply;width:34%;height:auto}
-.ab-pv:nth-of-type(1){left:0;width:46%}.ab-pv:nth-of-type(2){left:46%;width:28%;bottom:50px}.ab-pv:nth-of-type(3){right:2%;width:24%}
+.ab-pv:nth-of-type(1){left:2%;width:44%}.ab-pv:nth-of-type(2){left:46%;width:28%;bottom:50px}.ab-pv:nth-of-type(3){right:2%;width:24%}
 .ab-dc{position:absolute;left:24px;bottom:20px;z-index:2;color:#111;font-weight:700;font-size:16px}
 /* B : deal du jour, fond noir, produit sur carte blanche, bulle de prix */
 .ab-b{background:#111}.ab-b .ab-ti span{color:#e5241b}.ab-b .ab-so{color:#cfcfd4;font-size:16px}
@@ -58,7 +58,8 @@
 /* C : coupons géants */
 .ab-tk{display:block;position:relative;height:190px;margin-top:14px}
 .ab-t{position:absolute;display:block;background:#fff;color:#e5241b;border-radius:18px;text-align:center;padding:16px 0;width:48%;box-shadow:0 16px 34px rgba(0,0,0,.25);transform:rotate(-4deg)}
-.ab-t:nth-child(1){left:0;top:10px}.ab-t:nth-child(2){right:0;top:80px;transform:rotate(5deg)}
+.ab-t:nth-child(1){left:0;top:6px}.ab-t:nth-child(2){right:0;top:70px;transform:rotate(5deg)}
+.ab-pd .ab-tag{display:none}
 .ab-t::before,.ab-t::after{content:"";position:absolute;top:50%;width:26px;height:26px;margin-top:-13px;border-radius:50%;background:#c5170f}.ab-t::before{left:-13px}.ab-t::after{right:-13px}
 .ab-t b{display:block;font-size:42px;font-weight:900;letter-spacing:-.04em;line-height:1;white-space:nowrap}.ab-t small{display:block;color:#333;font-weight:600;font-size:13px;margin-top:4px}
 .ab-pd{position:absolute;left:24px;right:24px;bottom:22px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.ab-pd .ab-tag{margin:0;font-size:14px}
@@ -66,11 +67,11 @@
 /* Case large (ordinateur, deux colonnes) : mise en page de bannière. */
 @container (min-width:560px){
 .ab>a{padding:34px}.ab-ti{font-size:60px;max-width:none}.ab-so{font-size:24px}.ab-tag{font-size:21px}.ab-lg img{height:28px}
-.ab-a .ab-lg{position:absolute;right:0;top:-4px}.ab-sol{bottom:-60%;height:110%}
+.ab-sol{bottom:-60%;height:110%}
 .ab-pv{bottom:40px}.ab-pv:nth-of-type(1){left:34%;width:34%}.ab-pv:nth-of-type(2){left:64%;width:20%;bottom:32px}.ab-pv:nth-of-type(3){left:auto;right:2%;width:17%}
 .ab-dc{left:34px;bottom:34px;font-size:19px}
 .ab-b .ab-tx{position:absolute;left:34px;top:34px;bottom:34px;width:44%}.ab-sc{position:absolute;right:24px;top:24px;bottom:24px;width:46%;height:auto;margin:0}.ab-sc img{inset:60px 20px 20px}
 .ab-bu{right:auto;left:-60px;top:24px;width:150px;height:150px}.ab-bu s{font-size:17px}.ab-bu b{font-size:30px}
 .ab-c .ab-tx{max-width:46%}.ab-tk{position:absolute;right:30px;top:110px;width:52%;height:280px;margin:0}.ab-t{width:62%;padding:26px 0}.ab-t b{font-size:68px}.ab-t small{font-size:16px}
 .ab-t:nth-child(1){top:90px}.ab-t:nth-child(2){top:0}
-.ab-pd{left:34px;right:34px;bottom:34px}.ab-pd .ab-tag{font-size:18px}}
+.ab-pd{left:34px;right:34px;bottom:34px}.ab-pd .ab-tag{display:inline-block;font-size:18px}}

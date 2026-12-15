@@ -49,4 +49,6 @@ Contrôle des 69 500 fiches belges et néerlandaises et des 480 fiches France : 
 - « indisponible » en français dans la légende du graphique de prix sur 2 200 fiches néerlandaises : traduit (« niet op voorraad »).
 - 296 fiches France sur 480 sans photo (images Costway bloquées hors de leur site) : bandeau compact avec l'icône du rayon (#431). 62 fiches BE/NL sans photo, même traitement.
 - Badge « Le moins cher » : aucune erreur.
+- « versions » en français sur les cartes groupées de tous les rayons néerlandais : traduit (« versies »).
+- Rayons France sans photo (Costway) : déshumidificateurs, massage, dessertes, fitness, poussettes, pianos ; cartes avec icône du rayon (#415).
 - 5 fiches belges dont la jauge diffère du prix le plus bas : leur seule offre est épuisée (la jauge garde le dernier prix en stock). Pas de correction.

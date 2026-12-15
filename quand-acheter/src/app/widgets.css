@@ -171,8 +171,12 @@ body:has(.fb) .rail{margin-bottom:0}
 @media (max-width:760px){
   .menu{padding-bottom:32px}
   .menu-x{grid-column:3;grid-row:1;justify-self:end;min-height:44px;padding:0 14px 0 12px}
-  body:has(.buybar) .menu-x{position:static;min-height:44px;box-shadow:none}
-  body:has(.buybar) .menu .menu-x{display:inline-flex}
+  /* Fiche (barre d'achat, pas de barre du bas) : le menu recouvre tout l'écran, barre d'achat comprise, et la croix prend la place exacte du bouton ≡ de l'en-tête (.hd-m : 48 px, à 8 px du bord, 4 px du haut). */
+  body:has(.buybar) .menu{bottom:0;padding-bottom:calc(32px + env(safe-area-inset-bottom))}
+  body:has(.buybar) .menu .menu-x{display:grid;position:absolute;grid-column:1/-1;grid-row:1;left:calc(8px - var(--g));top:4px;place-items:center;width:48px;height:48px;min-height:0;padding:0;gap:0;border-radius:50%;background:none;color:inherit;box-shadow:none}
+  body:has(.buybar) .menu .menu-x svg{width:26px;height:26px;stroke-width:1.8}
+  body:has(.buybar) .menu .menu-x span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  body:has(.buybar) .menu .menu-x:active{background:var(--sand)}
 }
 /* Barre du haut, deux lignes (comme Coolblue) : Menu, logo, grand champ de recherche (ouvre le panneau de recherche) et Mes produits ;
    puis la bande de rayons, le rendez-vous du moment et les baisses du jour en tête. Téléphone : mobile.css (onglets en bas). */
@@ -279,6 +283,10 @@ html .site-head .bande a.bd-s{flex:none;min-height:30px;margin-inline:0 2px;padd
   .menu:not(:popover-open){clip-path:circle(24px at calc(100% - var(--mx)) calc(100% - var(--my)));transition-timing-function:cubic-bezier(.5,0,.8,.4);transition-duration:.3s}
   @starting-style{.menu:popover-open{clip-path:circle(24px at calc(100% - var(--mx)) calc(100% - var(--my)))}}
   .menu-x2 svg{animation:mx-t .42s cubic-bezier(.3,1.6,.5,1) backwards .12s}
+  /* Fiche : le cercle part du bouton ≡ en haut à gauche, pas de la barre du bas. */
+  body:has(.buybar) .menu{clip-path:circle(150% at 32px 28px)}
+  body:has(.buybar) .menu:not(:popover-open){clip-path:circle(24px at 32px 28px)}
+  @starting-style{body:has(.buybar) .menu:popover-open{clip-path:circle(24px at 32px 28px)}}
 }
 @keyframes mx-t{from{rotate:-90deg;scale:.4;opacity:0}}
 @media (hover:hover){.foot-d>summary:hover{background:var(--fog)}}

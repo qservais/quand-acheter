@@ -52,3 +52,11 @@ Contrôle des 69 500 fiches belges et néerlandaises et des 480 fiches France : 
 - « versions » en français sur les cartes groupées de tous les rayons néerlandais : traduit (« versies »).
 - Rayons France sans photo (Costway) : déshumidificateurs, massage, dessertes, fitness, poussettes, pianos ; cartes avec icône du rayon (#415).
 - 5 fiches belges dont la jauge diffère du prix le plus bas : leur seule offre est épuisée (la jauge garde le dernier prix en stock). Pas de correction.
+
+### Rayons France contre Belgique, rayon par rayon (132 rayons communs)
+Comparaison des blocs de chaque rayon France avec le même rayon belge :
+- 26 identiques.
+- 64 avec un bloc en plus en France : « Comparer les prix en France » (voulu).
+- 59 sans le dépliant « Tous les modèles suivis » en France : il n'apparaît qu'au-delà de 240 modèles, seuil que les rayons France n'atteignent pas (voulu).
+- 3 sans les puces de filtre rapide en France : trop peu de produits français pour en proposer.
+Aucun rayon France ne s'écarte autrement du gabarit belge.

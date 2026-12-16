@@ -13,7 +13,7 @@ export default function BesoinTout({ items, faces, marques, exemples, ph }: { it
   const lancer = (x: string) => { setT(x); setQ(x); };
   return (
     <section className="bs" aria-labelledby="bs-t">
-      <h2 id="bs-t">Décrivez votre besoin</h2>
+      <h2 id="bs-t"><label htmlFor="bs-q">Décrivez votre besoin</label></h2>
       <p className="bs-l">{fine("Écrivez ce qu’il vous faut avec vos mots : on choisit trois modèles en stock, au prix d’aujourd’hui.")}</p>
       <form className="bs-f" role="search" onSubmit={(ev) => { ev.preventDefault(); setQ(t); }}>
         <input id="bs-q" type="search" aria-label="Décrivez votre besoin" value={t} onChange={(ev) => setT(ev.target.value)} placeholder={fine(ph)} autoComplete="off" enterKeyHint="search" maxLength={200} />

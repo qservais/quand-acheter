@@ -9,6 +9,7 @@ import { notFound } from "next/navigation";
 import { families } from "@/lib/families";
 import Remind from "@/components/Remind";
 import Name from "@/components/Name";
+import { ficheOuverte } from "@/lib/fiche-ouverte";
 import { best, bolPts, listed, memeCode, offers, prixCache, shops } from "@/lib/offers";
 import { vitrine } from "@/lib/vitrine";
 import { all as models } from "@/lib/models";
@@ -85,7 +86,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       : `${brief(p.name, 44)} : indisponible. Prix le plus bas : ${rond(v.minAll)}. Historique des prix et bons mois pour acheter.`,
     path: `/produit/${p.slug}/`, img: listed(p) ? `produit-${p.slug}` : `rayon-${p.category}` }),
     title: { absolute: title },
-    robots: { index: listed(p), follow: true }, // 2 magasins en stock, ou 7 dates de prix et un vrai changement de prix
+    robots: { index: ficheOuverte(p), follow: true }, // 2 magasins en stock, ou 7 dates de prix et un vrai changement de prix
   };
 }
 

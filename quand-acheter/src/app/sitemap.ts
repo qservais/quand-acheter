@@ -1,5 +1,5 @@
 // Plan du site, régénéré à chaque relevé. « lastmod » est le jour du dernier vrai changement, pas celui du relevé.
-import { listed } from "@/lib/offers";
+import { ficheOuverte } from "@/lib/fiche-ouverte";
 export const dynamic = "force-static";
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "../../config/site.mjs";
@@ -44,5 +44,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...pagesTcg().filter((x) => x.ok).map((x) => ({ url: SITE_URL + x.path, lastModified: latest(x.items) })),
     ...duels().map((d) => ({ url: u(`/comparer/${d.slug}`), lastModified: latest([...d.a.list, ...d.b.list]) })),
     ...GUIDES.filter((g) => blocOk(g.bloc)).map((g) => ({ url: u(`/guides/${g.slug}`), lastModified: g.updated })),
-    ...allProducts().filter(listed).map((p) => ({ url: u(`/produit/${p.slug}`), lastModified: changed(p) }))];
+    ...allProducts().filter(ficheOuverte).map((p) => ({ url: u(`/produit/${p.slug}`), lastModified: changed(p) }))];
 }

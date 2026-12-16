@@ -16,7 +16,7 @@ const chez = (m: string, cat?: string) => { const l = live().flatMap((p) => { co
 type Promo = { emplacements: string[]; du: string; au: string; lien: string; marchand?: string; pleine?: boolean; image: string; texte?: string;
   accroche?: string; sous?: string; etiquette?: string; titre?: string; detail?: string; bouton?: string;
   // pays : variantes où l'offre s'affiche (marchand qui ne livre pas partout) ; nl : textes pour wanneerkopen.com.
-  pays?: string[]; test?: TestPromo; nl?: Partial<Pick<Promo, "accroche" | "sous" | "etiquette" | "titre" | "detail" | "bouton" | "lien" | "test">> };
+  pays?: string[]; test?: TestPromo; nl?: Partial<Pick<Promo, "accroche" | "sous" | "etiquette" | "titre" | "detail" | "bouton" | "lien" | "test" | "image">> };
 // Textes a, b, c : titre, sous-titre, étiquette ou mention, bouton. b[1] reçoit le montant du coupon ({0}).
 export type TestPromo = { logo: string; fin: string; coupons: [string, string][]; paliers: [number, number][]; vitrine: string[]; a: string[]; b: string[]; c: string[]; produits?: { n: string; i: string; p: number }[] };
 const N = 4;

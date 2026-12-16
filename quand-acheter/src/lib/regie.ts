@@ -36,8 +36,9 @@ export const EMPLACEMENTS: Record<Page, { f: Format; e: Ecran }[]> = {
 export const dims = (f: string): [number, number] => f.split("x").map(Number) as [number, number];
 // Emplacement du défilement (config/bannieres.mjs, PROMOS) dont l'espace reprend les promotions.
 const DEFIL: Record<Page, string> = { accueil: "accueil", rayon: "rayon", selection: "rayon", fiche: "fiche", guide: "fiche" };
-// Format de visuel accepté quand l'annonceur n'a pas le format exact (320 × 50 : la bannière mobile de 300 × 50).
-const PROCHE: Partial<Record<Format, string>> = { "320x50": "300x50" };
+// Visuel pris pour un format, dans l'ordre. Bandeau du téléphone (320 × 50) : le visuel 728 × 90, affiché sur la largeur de l'écran, reste net
+// sur un écran à haute densité (le 300 × 50 des annonceurs n'existe qu'en simple résolution, flou sur téléphone) ; sinon le 300 × 50.
+const PROCHE: Partial<Record<Format, string[]>> = { "320x50": ["728x90", "300x50"] };
 
 // Pas de littéral "fr" ici : scripts/nl.mjs le traduirait en "nl".
 type Visuel = { fr: [number, string]; nl: [number, string] };
@@ -92,9 +93,9 @@ export function creation(page: Page, format: Format, x: Contexte = {}, j = jour(
   // 1. Campagne : accueil, ou page d'un rayon ciblé ; sur une fiche, de la marque ou sans offre rémunérée ; visuel au format (ou au format proche).
   for (const c of campagnes(j)) {
     if (!c.pages.includes(page) || (page !== "accueil" && !(cat && c.rayons.includes(cat))) || !marqueOk(c, produit) || vu.marchands.has(c.marchand)) continue;
-    const v = c.visuels[format] ?? (PROCHE[format] ? c.visuels[PROCHE[format]!] : undefined); if (!v) continue;
+    const pris = [...(PROCHE[format] ?? []), format].find((f) => c.visuels[f]), v = pris ? c.visuels[pris] : undefined; if (!v || !pris) continue;
     const [id, src] = nl() ? v.nl : v.fr;
-    return { k: "visuel", id: c.id, campagne: c.id, marchand: c.marchand, href: c.lien.replace("{id}", String(id)), src, format: c.visuels[format] ? format : PROCHE[format]!, alt: c.alt, mention: c.mention };
+    return { k: "visuel", id: c.id, campagne: c.id, marchand: c.marchand, href: c.lien.replace("{id}", String(id)), src, format: pris, alt: c.alt, mention: c.mention };
   }
   // Hors de leur cible, les annonceurs d'une campagne ne passent pas en création maison.
   const exclus = new Set(LISTE.map((c) => c.marchand));

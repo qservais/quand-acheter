@@ -32,10 +32,15 @@ export default function Sort({ brands, id, tri: premier, reperes = [], total }: 
   useEffect(() => { if (!ready) return;
     const els = [...document.querySelectorAll<HTMLElement>(`#${id} .product`)], keep: { e: HTMLElement; i: number }[] = [], vals: number[] = [];
     els.forEach((e, i) => { const p = Number(e.dataset.p), f = (e.dataset.f ?? "").split(" "), ok = (!brand || e.dataset.b === brand) && (!stock || e.dataset.s === "1") && (!max || p <= max) && Object.entries(rep).every(([k, v]) => !v || f.includes(`${k}:${v}`)), o = by === "prix" ? p : by === "cher" ? -p : by === "baisse" ? Number(e.dataset.d) : i; if (ok) keep.push({ e, i }); else e.hidden = true; vals.push(o); });
-    const rg = rangs(vals); els.forEach((e, i) => { e.style.order = by ? String(rg[i]) : ""; });
+    // Rangs doublés : un espace publicitaire glissé dans la grille (EspacePub, data-n) se place juste après la n-ième carte montrée.
+    const rg = rangs(vals); els.forEach((e, i) => { e.style.order = by ? String(2 * rg[i]) : ""; });
     keep.sort((a, b) => rg[a.i] - rg[b.i]).forEach(({ e }, i) => { e.hidden = i >= lim; });
+    // Filtré sans tri : il garde sa place s'il suit encore n cartes montrées, sinon il passe après la liste.
+    const filtre = !!(brand || stock || max || Object.values(rep).some(Boolean));
+    document.querySelectorAll<HTMLElement>(`#${id}>.pub[data-n]`).forEach((e) => { const n = Number(e.dataset.n), k = keep[n - 1];
+      e.style.order = by ? String(k ? 2 * rg[k.i] + 1 : 2 * els.length + 1) : filtre && keep.filter((x) => !x.e.hidden && x.e.compareDocumentPosition(e) & Node.DOCUMENT_POSITION_FOLLOWING).length < n ? "3" : ""; });
     // Filtre actif : le bloc du rayon (gabarit, besoin) passe après la liste, pour ne pas laisser croire qu'il ne reste que deux produits.
-    document.getElementById(id)?.toggleAttribute("data-filtre", !!(brand || stock || max || Object.values(rep).some(Boolean)));
+    document.getElementById(id)?.toggleAttribute("data-filtre", filtre);
     setN(keep.length); }, [ready, by, brand, stock, max, id, lim, rep]);
   const pan = useRef<HTMLDivElement>(null);
   // Le panneau lui-même prend le focus à l'ouverture : pas d'anneau sur « Fermer ».

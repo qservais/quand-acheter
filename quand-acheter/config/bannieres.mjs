@@ -8,6 +8,10 @@
 // Offre « pleine » (image: une bannière 1200 × 200 prête à l'emploi) : avec pleine: true, elle remplace tout le défilement.
 // marchand renseigné = lien affilié : rel « sponsored », clics comptés dans le pilote.
 // Plus tard, un emplacement publicitaire (AdSense…) demandera aussi le bandeau de consentement et la politique de confidentialité.
+// Ciblage : rayons (slugs) et/ou univers (noms de lib/data, groupe) où l'offre passe, dans le défilement, les cases de grille et les espaces
+// publicitaires (lib/regie). Une offre sans rayons ni univers passe partout ; l'accueil (pas de rayon) accepte toutes les offres.
+// Un annonceur n'apparaît qu'une fois par page (grille, puis défilement, puis espace publicitaire).
+// LG n'est pas ici : sa campagne de Noël passe seulement par les espaces publicitaires (CAMPAGNES ci-dessous), ciblée par rayon et par fiche.
 // Simbye (Awin 107814, inscrit le 7 décembre 2026) : eSIM de voyage. Prix « dès 1,95 € » repris du site Simbye (titre de simbye.com/fr).
 // Visuel eSIM maison (public/bannieres/esim.svg), préféré au logo Simbye par le propriétaire (10/12/2026).
 // Awin n’a pas de bannière Simbye en français (seulement anglais et allemand) : on garde notre case en français.
@@ -15,7 +19,9 @@
 export const PROMOS = [
   // Joybuy (Awin 123930) : campagne de Noël, coupons −10 € dès 49 € et −49 € dès 199 € sur une sélection, jusqu'au 24 décembre 2026
   // (montants relevés sur la page de la campagne le 15/12). joybuy.nl sert aussi la Belgique : ?language=fr_FR l'ouvre en français.
+  // Ciblage : les univers que cite l'offre (high-tech, jouets, beauté, électroménager).
   { emplacements: ["accueil", "rayon", "fiche", "grille"], du: "2026-12-14", au: "2026-12-24",
+    univers: ["High-tech", "Jouets", "Soin et beauté", "Gros électroménager", "Maison et cuisine"],
     accroche: "−49 €", sous: "coupon de Noël, jusqu’au 24 déc.", etiquette: "Partenaire Joybuy", titre: "−10 € dès 49 €, −49 € dès 199 €",
     detail: "Sur une sélection high-tech, jouets, beauté, électroménager", image: "/bannieres/joybuy.png",
     lien: "https://www.awin1.com/cread.php?awinmid=123930&awinaffid=3171293&ued=https%3A%2F%2Fwww.joybuy.nl%2Fcampaign%2Factive%2F2kjmE7bfrcXeqLk9WdC9ec9EwN6s%3Flanguage%3Dfr_FR", marchand: "Joybuy", bouton: "Voir les coupons", pays: ["BE"],
@@ -28,18 +34,10 @@ export const PROMOS = [
       test: { logo: "/bannieres/joybuy-logo.png", fin: "tot 24 dec.", coupons: [["−10 €", "vanaf 49 € aankoop"], ["−49 €", "vanaf 199 € aankoop"]], paliers: [[49, 10], [199, 49]], vitrine: ["https://image.coolblue.nl/500x500/products/2158047", "https://image.coolblue.nl/500x500/products/507813307", "https://image.coolblue.nl/500x500/products/2213106"],
         a: ["Kerst bij Joybuy", "De coupons zijn er.", "Tot −49 €", "Ontdek"], b: ["Kerstdeal", "De coupon van −{0} € doet de rest.", "Profiteer nu", "Coupon toegepast in je winkelmand"], c: ["Kerstcoupons", "Tot 24 december.", "Toegepast in je winkelmand", "Bekijk de coupons"] },
       lien: "https://www.awin1.com/cread.php?awinmid=123930&awinaffid=3171293&ued=https%3A%2F%2Fwww.joybuy.nl%2Fcampaign%2Factive%2F2kjmE7bfrcXeqLk9WdC9ec9EwN6s%3Flanguage%3Dnl_NL" } },
-  // LG BE (Awin 129095, accepté le 16 décembre 2026) : campagne de Noël « LG Membres », jusqu'au 25 décembre 2026. Textes repris des visuels Awin
-  // (« Inscrivez-vous et profitez de 10 % de réduction, plus 5 % supplémentaires avec notre offre de reprise » ; en néerlandais « tot 10 % »).
-  // Visuels officiels 336 × 280 (Awin 5033296 en français, 5033274 en néerlandais), copiés dans public/bannieres/ ; le lien porte le numéro du visuel.
-  { emplacements: ["accueil", "rayon", "fiche"], du: "2026-12-16", au: "2026-12-25",
-    accroche: "−10 %", sous: "membres LG, jusqu’au 25 déc.", etiquette: "Partenaire LG", titre: "Fêtez Noël avec LG : jusqu’à −10 % en vous inscrivant",
-    detail: "+5 % avec l’offre de reprise", image: "/bannieres/lg-noel-fr.png",
-    lien: "https://www.awin1.com/cread.php?s=5033296&v=129095&q=626856&r=3171293", marchand: "LG", bouton: "Voir l’offre", pays: ["BE"],
-    nl: { accroche: "−10 %", sous: "LG Members, tot 25 dec.", etiquette: "Partner LG", titre: "Vier kerst met LG: tot −10 % als je lid wordt",
-      detail: "+5 % extra inruilkorting", image: "/bannieres/lg-noel-nl.png", bouton: "Bekijk de actie",
-      lien: "https://www.awin1.com/cread.php?s=5033274&v=129095&q=626856&r=3171293" } },
   // Moins mise en avant à la demande du propriétaire (14/12/2026) : plus dans les fiches ni dans les grilles de produits.
+  // Ciblage : les rayons de l'équipement de voyage (téléphone, tablette, montre, batterie, routeur, GPS, valise).
   { emplacements: ["accueil", "rayon"], du: "2026-12-07", au: "2027-12-31",
+    rayons: ["smartphones", "tablettes", "montres-connectees", "powerbanks", "routeurs", "gps", "valises"],
     accroche: "dès 1,95 €", sous: "sans contrat, prépayé", etiquette: "Partenaire · eSIM voyage", titre: "Internet à l’étranger, dans plus de 190 pays",
     detail: "Code QR reçu tout de suite, sans frais d’itinérance", image: "/bannieres/esim.svg",
     lien: "https://www.awin1.com/cread.php?awinmid=107814&awinaffid=3171293&ued=https%3A%2F%2Fsimbye.com%2Ffr", marchand: "Simbye", bouton: "Voir les forfaits" },
@@ -48,23 +46,24 @@ export const PROMOS = [
 // Campagnes des espaces publicitaires (src/lib/regie.ts, src/components/EspacePub.tsx) : visuels officiels d'un annonceur, aux formats standard,
 // prioritaires sur les créations maison entre leurs dates incluses (date de la publication : le site est republié plusieurs fois par jour).
 // pages : types de page où la campagne passe ; rayons : rayons ciblés (fiches et pages de ces rayons) ; l'accueil n'a pas de rayon.
+// marque : sur une fiche, le visuel passe seulement si la fiche est de cette marque, ou si elle n'a aucune offre rémunérée en stock
+// (le visuel ne doit pas détourner le clic d'achat d'une autre marque vers une page d'inscription).
 // visuels : par format, [numéro du visuel Awin, image copiée dans public/bannieres/] en français et en néerlandais ; lien : {id} = numéro du visuel.
 // mention : rappel court des conditions, sous les formats où le visuel ne les porte pas (le 300 × 600 les porte, il n'est pas utilisé faute de colonne latérale).
 // Un format sans visuel (320 × 50 : on prend le 300 × 50) ou une page hors cible reçoit une création maison (promotions des partenaires, puis baisses).
 export const CAMPAGNES = [
   // LG BE (Awin 129095) : campagne de Noël « LG Membres », visuels relevés chez Awin le 16 décembre 2026 (dimensions vérifiées).
-  // Rayons : ceux où LG vend (téléviseurs, écrans, audio, gros électroménager, aspirateurs) ; les fiches LG du site sont surtout télés, écrans, frigos, barres de son et lave-linge.
-  { id: "lg-noel", marchand: "LG", du: "2026-12-16", au: "2026-12-25", pays: ["BE"],
+  // Rayons : ceux où le site a réellement des fiches LG (relevé du 16/12/2026 : téléviseurs 80, écrans 37, réfrigérateurs 30, barres de son 13,
+  // lave-linge 10, sèche-linge 6, lave-linge séchants 3), plus l'accueil.
+  { id: "lg-noel", marchand: "LG", marque: "LG", du: "2026-12-16", au: "2026-12-25", pays: ["BE"],
     pages: ["accueil", "rayon", "selection", "fiche", "guide"],
-    rayons: ["televiseurs", "ecrans", "projecteurs", "barres-de-son", "enceintes", "chaines-hifi", "lave-linge", "seche-linge", "lave-linge-sechants",
-      "lave-vaisselle", "refrigerateurs", "congelateurs", "micro-ondes", "aspirateurs-balais", "aspirateurs-robots"],
+    rayons: ["televiseurs", "ecrans", "refrigerateurs", "barres-de-son", "lave-linge", "seche-linge", "lave-linge-sechants"],
     lien: "https://www.awin1.com/cread.php?s={id}&v=129095&q=626856&r=3171293",
     alt: "LG Membres : fêtez Noël avec LG, jusqu’à −10 % en vous inscrivant", mention: "Offre valable jusqu’au 25 décembre 2026, conditions sur lg.com",
     visuels: {
-      "970x250": { fr: [5033299, "/bannieres/lg-noel-970x250-fr.jpg"], nl: [5033277, "/bannieres/lg-noel-970x250-nl.jpg"] },
       "970x90": { fr: [5033298, "/bannieres/lg-noel-970x90-fr.jpg"], nl: [5033276, "/bannieres/lg-noel-970x90-nl.jpg"] },
       "728x90": { fr: [5033297, "/bannieres/lg-noel-728x90-fr.jpg"], nl: [5033275, "/bannieres/lg-noel-728x90-nl.jpg"] },
-      "336x280": { fr: [5033296, "/bannieres/lg-noel-fr.png"], nl: [5033274, "/bannieres/lg-noel-nl.png"] },
+      "336x280": { fr: [5033296, "/bannieres/lg-noel-336x280-fr.jpg"], nl: [5033274, "/bannieres/lg-noel-336x280-nl.jpg"] },
       "300x250": { fr: [5033293, "/bannieres/lg-noel-300x250-fr.jpg"], nl: [5033271, "/bannieres/lg-noel-300x250-nl.jpg"] },
       "300x50": { fr: [5033292, "/bannieres/lg-noel-300x50-fr.jpg"], nl: [5033270, "/bannieres/lg-noel-300x50-nl.jpg"] },
     } },

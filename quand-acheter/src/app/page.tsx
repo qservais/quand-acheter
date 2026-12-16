@@ -76,7 +76,7 @@ export default function Home() {
       </h1>
       <Search />
     </Hero>
-    {/* Espace publicitaire sous le haut de page (970 × 250 ; 728 × 90 sur tablette, 320 × 50 sur téléphone) : lib/regie. */}
+    {/* Espace publicitaire sous le haut de page (970 × 90 ; 728 × 90 sur tablette, 320 × 50 sur téléphone) : lib/regie. Une bande basse, pour ne pas repousser « À la une ». */}
     <EspacePub page="accueil" />
     {/* « À la une » est sous la ligne de flottaison : images chargées tard, à la taille affichée (100 px dans .vt-i, 200 px au plus dans .vt-c), pour laisser la bande passante au hero. */}
     <section className="vt" aria-label="À la une">

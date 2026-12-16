@@ -10,7 +10,7 @@ import { photos } from "./photos";
 import { LANGUE } from "./langue";
 
 type Offre = { id: number; mid: string; marchand: string; type: string; code: string; titre: string; description: string; du: string; au: string; url: string; lien: string };
-export type CaseOffre = { cle: string; href: string; ext: string; gauche: string; sous: string; etiquette: string; titre: string; bas: string; image: string; bouton: string };
+export type CaseOffre = { cle: string; href: string; ext: string; fin: string; gauche: string; sous: string; etiquette: string; titre: string; bas: string; image: string; bouton: string };
 
 let lu: Offre[] | null = null;
 const offres = (): Offre[] => lu ??= (() => { try { return JSON.parse(fs.readFileSync(path.join(process.cwd(), "data", "awin-offres.json"), "utf8")).offres ?? []; } catch { return []; } })();
@@ -75,7 +75,7 @@ export function offresRayon(cat: string): CaseOffre[] {
     l.push(c);
   }
   const titres = new Set<string>();
-  return l.filter((c) => !titres.has(c.titre) && !!titres.add(c.titre)).sort((a, b) => b.poids - a.poids || a.fin.localeCompare(b.fin)).map(({ poids, fin, cle2, themes, ...c }) => { void poids; void fin; void cle2; void themes; return c; });
+  return l.filter((c) => !titres.has(c.titre) && !!titres.add(c.titre)).sort((a, b) => b.poids - a.poids || a.fin.localeCompare(b.fin)).map(({ poids, fin, cle2, themes, ...c }) => { void poids; void cle2; void themes; return { ...c, fin: fin.slice(0, 10) }; });
 }
 
 // Code promo général d'un marchand (ex. Simbye ESIM15), s'il est actif aujourd'hui.

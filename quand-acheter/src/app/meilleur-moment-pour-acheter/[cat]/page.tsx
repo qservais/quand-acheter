@@ -93,7 +93,12 @@ export default async function Page({ params }: { params: Promise<{ cat: string }
   // Sous la première rangée de produits : l'accroche du rayon, ses repères visuels (tailles, gabarits) et « Décrivez votre besoin ».
   const suite = <>{f?.lead && <p className={`lead kg-lead fc-lead fc-${f.id}`}>{f.lead(c, ps)}</p>}{f?.Haut && !f.habille && <f.Haut c={c} ps={ps} cartes={cartes} />}{besoin.length > 2 && <Besoin cat={c.slug} items={besoin} />}{tout && <BesoinTout {...tout} />}</>;
   const premiers = cartes.slice(0, 4), reste = cartes.slice(4, 240);
-  const tuiles = pourGrille(c.slug); // cases grand format après la 12e et la 36e carte
+  // Cases grand format après la 12e et la 36e carte, seulement celles que la grille montre (leurs annonceurs ne reviennent pas ailleurs sur la page).
+  const tuiles = pourGrille(c.slug, reste.length >= 32 ? 2 : reste.length >= 8 ? 1 : 0);
+  // Espace publicitaire dans la grille, toute la largeur d'une rangée : après 4 cartes sur téléphone, 6 en 3 colonnes, 8 en 4 colonnes (2e rangée).
+  // Jamais entre l'en-tête et les produits. Pas d'espace sans au moins une rangée après lui là où le défilement (.bn) suit la grille
+  // (deux publicités à la suite) ; rayon de moins de 4 modèles : pas d'espace.
+  const pub = (n: number, ecrans: ("o" | "t" | "m")[]) => <EspacePub page="rayon" cat={c.slug} grille={tuiles} n={n} ecrans={ecrans} />;
   return (<>
     {(f?.habille && f.Haut || hab) && ps.length ? <div className={hab ? `fc-tete u-tete u-${hab}-tete rz full` : `fc-tete fc-${f!.id}-tete rz full`}>
       <Ariane l={fil} /><h1 className="h-ic"><Icon id={c.slug} className="ic-xl" /><span>{f?.h1 ? fine(f.h1(c)) : <>Quand acheter {c.one} ?</>}</span></h1>
@@ -103,12 +108,10 @@ export default async function Page({ params }: { params: Promise<{ cat: string }
     <Ariane l={fil} /><h1 className="h-ic"><Icon id={c.slug} className="ic-xl" /><span>{f?.h1 ? fine(f.h1(c)) : <>Quand acheter {c.one} ?</>}</span></h1>
     {ligne}
     </>}
-    {/* Haut de rayon : espace publicitaire (970 × 90 ; 728 × 90 sur tablette, 320 × 50 sur téléphone), lib/regie. */}
-    <EspacePub page="rayon" cat={c.slug} />
     {!ps.length && suite}
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson([crumbs(...fil, [c.name]), { "@context": "https://schema.org", "@type": "FAQPage", dateModified: day, mainEntity: faq.map((x) => ({ "@type": "Question", name: x.q, acceptedAnswer: { "@type": "Answer", text: x.a } })) }, { "@context": "https://schema.org", "@type": "ItemList", name: c.name, numberOfItems: Math.min(240, cartes.length), itemListElement: cartes.slice(0, 240).map((p, i) => ({ "@type": "ListItem", position: i + 1, name: p.name, url: `${SITE_URL}/produit/${p.slug}/` })) }]) }} />
-    {ps.length ? <div className={`rayon-w${f ? ` fc-${f.id}` : ""}${hab ? ` u-${hab}` : ""}`}><Sort id="rayon" total={cartes.length} tri={typeof f?.tri === "function" ? f.tri(c.slug) : f?.tri} reperes={faces} brands={[...new Set(ps.map((p) => p.brand ?? "").filter(Boolean))].sort((a, b) => a.localeCompare(b, "fr"))} /><div id="rayon" className="products edge full">{premiers.map((p, i) => <ProductCard key={p.id} p={p} lead={i < 2} data modele facing={f?.id} />)}<div className="rz-b">{suite}</div>{reste.map((p, k) => <Fragment key={p.id}><ProductCard p={p} data modele facing={f?.id} />{k === 7 && tuiles[0] && <CaseGrille x={tuiles[0]} n={1} />}{k === 31 && tuiles[1] && <CaseGrille x={tuiles[1]} n={2} />}</Fragment>)}</div><div id="rayon-plus" />{cartes.length > 240 && <p className="all"><a className="btn" href={`/produits/?q=${encodeURIComponent(c.one.replace(/^une? /, ""))}`}>Chercher parmi les {ps.length} produits</a></p>}</div> : <p className="muted">Les premiers produits arrivent avec le prochain relevé.</p>}
-    <Banniere emplacement="rayon" cat={c.slug} />
+    {ps.length ? <div className={`rayon-w${f ? ` fc-${f.id}` : ""}${hab ? ` u-${hab}` : ""}`}><Sort id="rayon" total={cartes.length} tri={typeof f?.tri === "function" ? f.tri(c.slug) : f?.tri} reperes={faces} brands={[...new Set(ps.map((p) => p.brand ?? "").filter(Boolean))].sort((a, b) => a.localeCompare(b, "fr"))} /><div id="rayon" className="products edge full">{premiers.map((p, i) => <ProductCard key={p.id} p={p} lead={i < 2} data modele facing={f?.id} />)}<div className="rz-b">{suite}</div>{cartes.length >= 4 && pub(4, ["m"])}{reste.map((p, k) => <Fragment key={p.id}><ProductCard p={p} data modele facing={f?.id} />{k === 1 && cartes.length >= 9 && pub(6, ["t"])}{k === 3 && cartes.length >= 12 && pub(8, ["o", "t"])}{k === 7 && tuiles[0] && <CaseGrille x={tuiles[0]} n={1} />}{k === 31 && tuiles[1] && <CaseGrille x={tuiles[1]} n={2} />}</Fragment>)}</div><div id="rayon-plus" />{cartes.length > 240 && <p className="all"><a className="btn" href={`/produits/?q=${encodeURIComponent(c.one.replace(/^une? /, ""))}`}>Chercher parmi les {ps.length} produits</a></p>}</div> : <p className="muted">Les premiers produits arrivent avec le prochain relevé.</p>}
+    <Banniere emplacement="rayon" cat={c.slug} grille={tuiles} />
     {cartes.length > 240 && <details className="az"><summary>Tous les modèles suivis ({cartes.length})</summary>
       {Object.entries(cartes.slice(240).reduce<Record<string, typeof cartes>>((g, p) => { (g[p.brand || "Autres"] ??= []).push(p); return g; }, {})).sort(([a], [b]) => a.localeCompare(b, "fr")).map(([m, xs]) => <div key={m}><h3>{m}</h3><ul>{xs.map((p) => <li key={p.id}><a href={`/produit/${p.slug}/`}>{p.name}</a></li>)}</ul></div>)}</details>}
     <section id="quand" className="cat-q"><h2>Quel est le meilleur moment pour acheter {c.one}{"\u00a0"}?</h2>

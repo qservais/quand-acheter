@@ -40,7 +40,7 @@ export default function TcgPage({ x }: { x: PageTcg }) {
   const links = [{ title: `Autres formats ${x.jeu.nom}`, list: formats.map((p) => ({ href: p.path, label: p.short })) },
     { title: `Extensions ${x.jeu.nom}`, list: exts.map((p) => ({ href: p.path, label: p.short })) },
     { title: "Voir aussi", list: [{ href: `/meilleur-moment-pour-acheter/${x.cat}/`, label: `${c.name} : tous les produits` }, ...(cf ? [{ href: cf.path, label: "Coffrets de cartes à collectionner" }] : [])] }];
-  return <Listing h1={x.h1} crumb={[{ href: "/", label: "Accueil" }, { href: `/meilleur-moment-pour-acheter/${x.cat}/`, label: c.name }]} items={x.items} faq={faq} links={links} what={x.fmt ? mot(x) : "produits"}>
+  return <Listing pub={{ cat: x.cat }} h1={x.h1} crumb={[{ href: "/", label: "Accueil" }, { href: `/meilleur-moment-pour-acheter/${x.cat}/`, label: c.name }]} items={x.items} faq={faq} links={links} what={x.fmt ? mot(x) : "produits"}>
     <p className="lead">{reponse}</p>
     {parFormat.length > 1 && <section><h2>Par format</h2><div className="dv-wrap" tabIndex={0} role="group" aria-label="Par format"><table className="dv"><thead><tr><th scope="col">Format</th><th scope="col">En stock</th><th scope="col">Dès</th></tr></thead><tbody>
       {parFormat.map((r) => <tr key={r.k.id}><th scope="row">{r.page ? <a href={r.page.path}>{r.k.court}</a> : r.k.court}</th><td>{r.l.length}</td><td>{rond(price(moinsCher(r.l)))}</td></tr>)}</tbody></table></div></section>}

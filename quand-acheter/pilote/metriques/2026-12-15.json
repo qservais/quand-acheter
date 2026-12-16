@@ -1,6 +1,6 @@
 {
  "jour": "2026-12-15",
- "genere": "2026-12-16T05:50:46.547Z",
+ "genere": "2026-12-16T16:08:57.135Z",
  "visites": {
   "total": 3769,
   "belgique": 119,
@@ -324,6 +324,10 @@
    {
     "id": 127983,
     "nom": "Conrad BE"
+   },
+   {
+    "id": 129095,
+    "nom": "LG BE"
    }
   ],
   "enAttente": [
@@ -426,10 +430,6 @@
    {
     "id": 125388,
     "nom": "Pro Breeze (BE)"
-   },
-   {
-    "id": 129095,
-    "nom": "LG BE"
    },
    {
     "id": 130001,
@@ -1152,9 +1152,10 @@
  },
  "daisycon": {
   "acceptes": [
+   "LEGO (EU)",
    "Lotana"
   ],
-  "enAttente": 10,
+  "enAttente": 9,
   "refuses": 1,
   "ventes30j": {
    "total": 0,
@@ -1166,11 +1167,11 @@
  },
  "couverture": {
   "bol": {
-   "fiches": 24807,
+   "fiches": 24878,
    "avecOffrePayante": 0
   },
   "coolblue": {
-   "fiches": 4640,
+   "fiches": 4661,
    "avecOffrePayante": 0
   },
   "costway": {
@@ -1182,7 +1183,7 @@
    "avecOffrePayante": 1
   },
   "ikea": {
-   "fiches": 1693,
+   "fiches": 1699,
    "avecOffrePayante": 0
   },
   "maxizoo": {
@@ -1190,12 +1191,12 @@
    "avecOffrePayante": 9
   },
   "mrbricolage": {
-   "fiches": 1382,
-   "avecOffrePayante": 588
+   "fiches": 1383,
+   "avecOffrePayante": 589
   },
   "zooplus": {
    "fiches": 1252,
-   "avecOffrePayante": 292
+   "avecOffrePayante": 296
   },
   "zooplusnl": {
    "fiches": 1137,
@@ -1233,11 +1234,11 @@
   "parStatut": {
    "Open": 10
   },
-  "dernierImport": "2026-12-15T14:10:46.625Z",
+  "dernierImport": "2026-12-16T14:10:46.747Z",
   "synchro": {
-   "quand": "2026-12-15T14:10:46.625Z",
+   "quand": "2026-12-16T14:10:46.747Z",
    "etat": "ok",
-   "lignes": 13
+   "lignes": 15
   }
  }
 }

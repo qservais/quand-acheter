@@ -49,7 +49,14 @@ const gestion = (m, mod) => mod[`onRequest${m[0]}${m.slice(1).toLowerCase()}`] ?
 export default {
   async fetch(request, env, ctx) {
     const u = new URL(request.url), chemin = u.pathname.replace(/\/+$/, "") || "/", mod = ROUTES[chemin];
-    if (!mod) { const r = retire(u.pathname, env); return r ? Response.redirect(new URL(r, u).href, 301) : env.ASSETS.fetch(request); }
+    if (!mod) {
+      const r = retire(u.pathname, env); if (r) return Response.redirect(new URL(r, u).href, 301);
+      // Aucun fichier à cette adresse (wrangler.jsonc : pas de not_found_handling, sinon Cloudflare sert la page 404 sans appeler ce script,
+      // et les redirections ci-dessus ne partent jamais) : notre page 404 (celle de /fr/ sur la variante France), avec le code 404.
+      const rep = await env.ASSETS.fetch(request); if (rep.status !== 404) return rep;
+      for (const f of [...(u.pathname.startsWith("/fr/") ? ["/fr/404"] : []), "/404"]) { const p404 = await env.ASSETS.fetch(new Request(new URL(f, u), { headers: request.headers })); if (p404.status === 200) return new Response(request.method === "HEAD" ? null : p404.body, { status: 404, headers: p404.headers }); }
+      return rep;
+    }
     const h = gestion(request.method, mod);
     const contexte = { request, env, params: {}, data: {}, waitUntil: (p) => ctx.waitUntil(p), passThroughOnException: () => {},
       next: async () => (h ? h(contexte) : new Response("Méthode non permise.", { status: 405, headers: { Allow: "GET, POST" } })) };

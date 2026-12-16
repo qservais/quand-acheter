@@ -89,15 +89,15 @@ export const PATCHS = [
     "...(!inS.length && autres.length && !releveFr(p) ? [{ q: `Où acheter ${p.name} en France ?`, a: `Nous ne relevons pas encore de prix chez une boutique qui livre la France. Comparez chez ${autres.map((o) => o.name).join(\", \")}. Le prix relevé en Belgique (${eur(v.current)}) donne un repère.` }] : []),\n    { q: `Quel est le prix le plus bas de ${p.name} ?`, a: `Le plus bas prix relevé${releveFr(p) ? \"\" : \" en Belgique,\"} chez ${m.name}${releveFr(p) ? \"\" : \",\"} est"],
   [FICHE, "<span>Notre avis</span>", "<span>Notre avis{releveFr(p) ? \"\" : \", d’après les prix relevés en Belgique\"}</span>"],
   [FICHE, "<Offres slug={p.slug}", "{(() => { const a = !list.some((o) => o.aff) && (autres.find((o) => o.aff && !/amazon/i.test(o.name)) ?? (!list.length ? autres.find((o) => !/amazon/i.test(o.name)) : undefined)); return a ? <p><a className=\"pp-buy\" href={a.url} rel={`${a.aff ? \"sponsored \" : \"\"}nofollow noopener`} target=\"_blank\" data-m={a.name} data-z=\"fiche\">Voir chez {a.name} <span aria-hidden=\"true\">↗</span></a></p> : null; })()}{list.length > 0 && <Offres slug={p.slug}"],
-  [FICHE, "list={lignes} />", "list={lignes} />}"],
+  [FICHE, "list={lignes} sous={sous} />", "list={lignes} sous={sous} />}"],
   [FICHE, '<ul className="pp-else" aria-label="Comparer aussi">',
     '{!list.length && <p className="po-best">{autres.length ? <>Pas encore de prix relevé chez une boutique qui livre la France. Cherchez ce modèle chez :</> : <>Ce modèle n’est vendu que par un magasin belge qui ne livre pas la France.</>}</p>}<ul className="pp-else" aria-label="Boutiques qui livrent la France">'],
   [FICHE, '<h2 id="prix">Évolution du prix</h2>', '<h2 id="prix">Évolution du prix{releveFr(p) ? "" : " en Belgique"}</h2>'],
   [FICHE, '<p className="pp-lead"><LeadVif', '<p className="pp-lead">{!releveFr(p) && "Relevés faits en Belgique : un repère de tendance pour la France. "}<LeadVif'],
   [FICHE, "chez {lead.nom} au {lead.jour}.", "chez {lead.nom}{releveFr(p) ? \"\" : \" (Belgique)\"} au {lead.jour}."],
   // Barre d'achat : sans offre livrable, pas de prix (jamais un prix de magasin belge) et la première boutique française.
-  [FICHE, "<Barre list={lignes}><Share title={p.name} /></Barre>",
-    '{list.length > 0 ? <Barre list={lignes}><Share title={p.name} /></Barre> : <div className="buybar"><div><b>En France</b><small>Pas encore de prix relevé</small></div>{(() => { const a = autres.find((o) => o.aff) ?? autres[0]; return a ? <a className="pp-buy" style={{ whiteSpace: "nowrap" }} href={a.url} rel={`${a.aff ? "sponsored " : ""}nofollow noopener`} target="_blank" data-m={a.name} data-z="barre">Voir chez {a.name} <span aria-hidden="true">↗</span></a> : null; })()}<Share title={p.name} /></div>}'],
+  [FICHE, "<Barre list={lignes} sous={sous}><Share title={p.name} /></Barre>",
+    '{list.length > 0 ? <Barre list={lignes} sous={sous}><Share title={p.name} /></Barre> : <div className="buybar"><div><b>En France</b><small>Pas encore de prix relevé</small></div>{(() => { const a = autres.find((o) => o.aff) ?? autres[0]; return a ? <a className="pp-buy" style={{ whiteSpace: "nowrap" }} href={a.url} rel={`${a.aff ? "sponsored " : ""}nofollow noopener`} target="_blank" data-m={a.name} data-z="barre">Voir chez {a.name} <span aria-hidden="true">↗</span></a> : null; })()}<Share title={p.name} /></div>}'],
   // Autres versions, modèle précédent, même budget, produit suivi : prix des seules offres livrables en France ; sinon pas de prix.
   [FICHE, "<small>{eur(offers(x)[0].price)}</small>", "{offresPays(x)[0]?.stock && <small>{eur(offresPays(x)[0].price)}</small>}"],
   [FICHE, '{vers.map((x) => { const o = offers(x)[0]; return', '{vers.map((x) => { const o = offresPays(x)[0]; return'],

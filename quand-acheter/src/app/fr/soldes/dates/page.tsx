@@ -1,4 +1,5 @@
 import Icon from "@/components/Icon";
+import Frise from "@/components/Frise";
 import { ldJson } from "@/lib/market";
 import { prochainsSoldesFr, soldesFr } from "@/lib/france";
 import { exceptionsFr } from "@/app/fr/soldes/exceptions";
@@ -13,6 +14,7 @@ const titre = `Dates des soldes ${sa} ${y} en France : ${court(s.from, s.to)}`;
 export const metadata = pageFr({ path: "/fr/soldes/dates/", img: "fr-soldes", title: titre, absolute: sansMarque(titre, SITE_NAME), description: `Soldes ${sa} ${y} en France ${du(s.from, s.to)}. Les quatre prochaines éditions, la règle de calcul, les départements à part et la fin des soldes.` });
 export default function Page() {
   const t = new Date().toISOString().slice(0, 10), open = t >= s.from, k = Math.round((Date.parse(open ? s.to : s.from) - Date.parse(t)) / 864e5) + (open ? 1 : 0), n = Number(y);
+  const debut = [t, new Date(Date.parse(s.from) - 21 * 864e5).toISOString().slice(0, 10)].sort()[t < s.from ? 0 : 1], ecart = (d: string) => Math.round((Date.parse(d) - Date.parse(s.from)) / 864e5);
   const suite = [...soldesFr(n), ...soldesFr(n + 1), ...soldesFr(n + 2)].filter((x) => x.to >= s.from).slice(0, 4), ex = exceptionsFr(s);
   const h = suite.find((x) => x.id === "hiver")!, hy = Number(h.from.slice(0, 4)), h2 = soldesFr(hy + 1)[0], e = suite.find((x) => x.id === "ete")!;
   const faq = [{ q: `Quand commencent les soldes d’hiver ${hy} ?`, a: `Le ${jour(h.from)} à 8 heures, partout en France métropolitaine sauf quelques départements, en magasin comme sur internet.` },
@@ -27,6 +29,7 @@ export default function Page() {
     <h1 className="h-ic"><Icon id="soldes" className="ic-xl" /><span>Dates des soldes {sa} {y} en France</span></h1>
     <div className="sd-top"><p className="sd-n"><b>{k}</b><span>{open ? (k === 1 ? "dernier jour des soldes" : "jours de soldes restants") : k === 1 ? "jour avant les soldes" : "jours avant les soldes"}</span></p>
       <p className="lead">{`Les soldes ${sa} ${y} commencent le ${jour(s.from)} à 8 heures et se terminent le ${jour(s.to)}, en magasin comme sur internet.`}{open && ` En cours jusqu’au ${jour(s.to)}.`}</p></div>
+    <Frise etapes={[{ nom: "Avant les soldes", from: debut, to: new Date(Date.parse(s.from) - 864e5).toISOString().slice(0, 10), ton: "neutre" }, { nom: `${nom(s.id)} ${y}`, from: s.from, to: s.to, ton: "soldes" }]} reperes={(ex?.l ?? []).map((x) => ({ d: x.from, nom: x.lieux.split(",")[0].replace(/ et .*/, "") }))} label={`${nom(s.id)} ${y} en France, à l’échelle des jours${ex ? ", avec les débuts décalés publiés pour cette édition" : ""}.`} />
     <NavFr ici="/fr/soldes/" />
     <h2>Les quatre prochaines éditions</h2>
     <ul className="dates">{suite.map((x) => <li key={x.from}><b>{nom(x.id)} {x.from.slice(0, 4)}</b><span>{du(x.from, x.to)}</span></li>)}</ul>
@@ -34,7 +37,8 @@ export default function Page() {
     <p>L’arrêté du 27 mai 2019 fixe les soldes à deux périodes de quatre semaines. Les soldes d’hiver commencent le deuxième mercredi de janvier à 8 heures, ou le premier si le deuxième tombe après le 12. Les soldes d’été commencent le dernier mercredi de juin, ou l’avant-dernier s’il tombe après le 28. Les ventes en ligne suivent les mêmes dates, où que soit le siège du vendeur.</p>
     <h2>Les dates à part</h2>
     {ex ? <><p className="stat">{nom(s.id)} {y} : dates de début publiées par l’administration.</p>
-      <ul className="dates">{ex.l.map((x) => <li key={x.lieux}><b>{x.lieux}</b><span>à partir du {jour(x.from)}{x.note ? ` ; ${x.note}` : ""}</span></li>)}</ul>
+      <div className="qa-wrap" tabIndex={0} role="group" aria-label="Dates à part"><table className="qa-table sd-c sd-t"><thead><tr><th scope="col">Territoire</th><th scope="col">Début</th><th scope="col">Par rapport à la date nationale</th></tr></thead><tbody>
+        {ex.l.map((x) => { const e = ecart(x.from); return <tr key={x.lieux}><th scope="row">{x.lieux}{x.note && <small>{x.note}</small>}</th><td>{jour(x.from)}</td><td className={e < 0 ? "sd-ok" : "sd-mt"}>{e < 0 ? `${-e} jour${e < -1 ? "s" : ""} plus tôt` : `${e} jours plus tard`}</td></tr>; })}</tbody></table></div>
       <p className="fr-note">Source : <a href={ex.source} rel="noopener">service-public.gouv.fr</a>, mis à jour le {jourFr(ex.maj)}.</p></>
       : <p>Quelques départements de l’Est et d’outre-mer ont leurs propres dates, fixées par arrêté et publiées chaque année avant les soldes. Vérifiez auprès de la préfecture de votre département.</p>}
     <section className="pp-faq qa-faq"><h2>Questions fréquentes</h2>{faq.map((x, i) => <details key={x.q} className="acc" open={i === 0}><summary>{x.q.replace(/ \?$/, " ?")}</summary><p>{x.a}</p></details>)}</section>

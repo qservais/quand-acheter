@@ -1,6 +1,7 @@
 import Ariane from "@/components/Ariane";
 import Icon from "@/components/Icon";
 import SoldesSilo from "@/components/SoldesSilo";
+import Frise from "@/components/Frise";
 import { meta } from "@/lib/data";
 import { joursJusqua, nextSales, sales } from "@/lib/events";
 import { crumbs, ldJson } from "@/lib/market";
@@ -31,18 +32,19 @@ export default function Page() {
     <h1 className="h-ic"><Icon id="soldes" className="ic-xl" /><span>Dates des soldes en Belgique {y}</span></h1>
     <div className="sd-top"><p className="sd-n"><b>{n}</b><span>{open ? (n === 1 ? "dernier jour des soldes" : "jours de soldes restants") : n === 1 ? "jour avant les soldes" : "jours avant les soldes"}</span></p>
       <p className="lead">{`Les ${s.name.toLowerCase()} ${y} commencent le ${jourLong(s.from)} et se terminent le ${jourLong(s.to)}.`}{l[0].veille && ` Un jour plus tôt que d’habitude : le ${le(new Date(Date.parse(s.from) + 864e5).toISOString().slice(0, 10))} tombe un dimanche.`}{!open && t >= at.from && ` La période d’attente est en cours jusqu’au ${le(at.to)}.`}</p></div>
+    <Frise etapes={[{ nom: "Période d’attente", from: at.from, to: at.to, ton: "attente" }, { nom: `${s.name} ${y}`, from: s.from, to: s.to, ton: "soldes" }]} reperes={[{ d: fr(l[0]).from, nom: "Début en France" }]} label={`Période d’attente et ${s.name.toLowerCase()} ${y} en Belgique, à l’échelle des jours.`} />
     <div className="g-sum"><h2>L’essentiel</h2><ul>
       <li><b>{s.name} {y}</b>{" "}: du {jourLong(s.from)} au {jourLong(s.to)} inclus.</li>
       <li><b>Période d’attente</b>{" "}: du {le(at.from)} au {le(at.to)}, pas d’annonce de réduction sur les vêtements, les chaussures et la maroquinerie. <a href="/soldes/periode-d-attente/">Ce qui est permis</a>.</li>
       <li><b>{e.name} {e.an}</b>{" "}: du {jourLong(e.from)} au {jourLong(e.to)}.</li></ul></div>
     <h2>Les quatre prochaines éditions</h2>
-    <div className="qa-wrap" tabIndex={0} role="group" aria-label="Prochaines soldes en Belgique"><table className="qa-table sd-c"><thead><tr><th scope="col">Édition</th><th scope="col">Soldes</th><th scope="col">Période d’attente</th></tr></thead><tbody>
+    <div className="qa-wrap" tabIndex={0} role="group" aria-label="Prochaines soldes en Belgique"><table className="qa-table sd-c sd-t"><thead><tr><th scope="col">Édition</th><th scope="col">Soldes</th><th scope="col">Période d’attente</th></tr></thead><tbody>
       {l.map((x) => <tr key={x.from}><th scope="row">{x.name} {x.an}</th><td>du {le(x.from)}<small>au {le(x.to)}</small></td><td>du {le(x.attente.from)}<small>au {le(x.attente.to)}</small></td></tr>)}</tbody></table></div>
     <h2>La règle légale</h2>
     <p>En Belgique, les dates des soldes sont fixées par la loi (Code de droit économique, article VI.25)&nbsp;: les soldes d’hiver vont du 3 au 31 janvier, les soldes d’été du 1er au 31 juillet. Quand le premier jour tombe un dimanche, les soldes commencent la veille&nbsp;: le 2 janvier ou le 30 juin. Ces dates valent pour tous les magasins et pour la vente en ligne aux consommateurs belges.</p>
     <p>Le mois qui précède est la <a href="/soldes/periode-d-attente/">période d’attente</a>&nbsp;: les vendeurs de vêtements, de chaussures et de maroquinerie ne peuvent pas y annoncer de réductions. Pendant les soldes, le prix « avant » affiché doit être le plus bas des 30 jours précédents&nbsp;: <a href="/soldes/vraies-promos/">comment repérer une fausse promo</a>.</p>
     <h2>Belgique et France</h2><p className="stat">Mêmes saisons, autres règles. En France, les dates sont calculées selon l’arrêté du 27 mai 2019.</p>
-    <div className="qa-wrap" tabIndex={0} role="group" aria-label="Soldes en Belgique et en France"><table className="qa-table sd-c"><thead><tr><th scope="col">Édition</th><th scope="col">Belgique</th><th scope="col">France</th></tr></thead><tbody>
+    <div className="qa-wrap" tabIndex={0} role="group" aria-label="Soldes en Belgique et en France"><table className="qa-table sd-c sd-t"><thead><tr><th scope="col">Édition</th><th scope="col">Belgique</th><th scope="col">France</th></tr></thead><tbody>
       {l.slice(0, 2).map((x) => { const f = fr(x); return <tr key={x.from}><th scope="row">{x.name} {x.an}</th><td>du {le(x.from)}<small>au {le(x.to)}</small></td><td>du {le(f.from)}<small>au {le(f.to)}</small></td></tr>; })}
       <tr><th scope="row">Début</th><td>3 janvier, 1er juillet<small>la veille si c’est un dimanche</small></td><td>un mercredi à 8 h<small>janvier et fin juin</small></td></tr>
       <tr><th scope="row">Durée</th><td>un mois<small>jusqu’au 31</small></td><td>quatre semaines<small>dates à part dans quelques départements</small></td></tr></tbody></table></div>

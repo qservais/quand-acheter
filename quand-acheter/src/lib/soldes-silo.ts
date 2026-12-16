@@ -40,3 +40,31 @@ export const soldesMagasins = (): SoldesMagasin[] => sm ??= (() => {
   }).filter((x) => x.suivis.length > 0);
 })();
 export const soldesMagasin = (slug: string) => soldesMagasins().find((x) => x.m.slug === slug);
+// Chiffres propres à une page (rayon, magasin, tout le site) : prix du jour contre plus bas des 30 jours précédents (lib/soldes, remise).
+// sous : au moins 1 % sous ce plus bas ; auPlusBas : à 0,5 % près ou dessous ; mediane : baisse médiane des produits « sous » ; meilleure : la plus forte.
+export type Stats30 = { n: number; sous: number; auPlusBas: number; mediane: number | null; meilleure: Remise | null; ecart: number | null; top: Remise[] };
+const med = (l: number[]) => { const a = l.toSorted((x, y) => x - y), k = a.length >> 1; return a.length ? (a.length % 2 ? a[k] : (a[k - 1] + a[k]) / 2) : null; };
+export function stats30(ps: Product[]): Stats30 {
+  const l = ps.map(remise).filter((x): x is Remise => !!x), s = l.filter((x) => x.off >= 0.01);
+  return { n: l.length, sous: s.length, auPlusBas: l.filter((x) => x.off > -0.005).length, mediane: med(s.map((x) => x.off)), meilleure: s.toSorted((a, b) => b.off - a.off)[0] ?? null, ecart: med(l.map((x) => x.prix / x.bas - 1)), top: uniques(s.toSorted((a, b) => b.off - a.off).map((x) => ({ ...x, id: x.p.id }))).slice(0, 12) };
+}
+let tout: Stats30 | null = null;
+export const statsSite = () => tout ??= stats30(live().filter((p) => inStock(p) && jours(p) >= 14));
+// Exemple pour la courbe « vraie ou fausse promo » : le produit le plus suivi (au moins 30 jours relevés) dont le prix du jour est le plus bas
+// par rapport à son plus bas des 30 jours précédents ; et, s'il en existe, un produit « hausse puis baisse » (score.ts, fakePromo).
+export const exemples = () => {
+  const l = live().filter((p) => inStock(p) && jours(p) >= 30).map(remise).filter((x): x is Remise => !!x);
+  const vraie = l.toSorted((a, b) => b.off - a.off || b.p.history.length - a.p.history.length)[0] ?? null;
+  const fausse = l.filter((x) => x.p.v.fakePromo).toSorted((a, b) => b.p.history.length - a.p.history.length)[0] ?? null;
+  return { vraie, fausse };
+};
+// Décembre ou soldes de janvier : sur la dernière édition d'hiver terminée, plus bas relevé en stock en décembre précédent contre plus bas pendant les soldes,
+// pour chaque produit relevé (par nous, pas d'archive) dans les deux périodes. En dessous de DJ_MIN produits : pas de chiffre (n seul), la page le dit.
+export const DJ_MIN = 20;
+export function decembreJanvier(now = new Date()) {
+  const t = iso(now), y = now.getUTCFullYear(), h = [sales(y)[0], sales(y - 1)[0]].find((x) => x.to < t)!, dy = Number(h.from.slice(0, 4)) - 1, de = `${dy}-12-01`, a = `${dy}-12-31`;
+  const ecarts: number[] = []; let moins = 0;
+  for (const p of live()) { const own = p.history.filter((x) => x.s && !x.a), d = own.filter((x) => x.d >= de && x.d <= a), j = own.filter((x) => x.d >= h.from && x.d <= h.to);
+    if (!d.length || !j.length) continue; const md = Math.min(...d.map((x) => x.p)), mj = Math.min(...j.map((x) => x.p)); ecarts.push(mj / md - 1); if (mj <= md * 0.99) moins++; }
+  return { edition: h, decembre: [de, a] as [string, string], n: ecarts.length, moins, mediane: med(ecarts), ok: ecarts.length >= DJ_MIN };
+}

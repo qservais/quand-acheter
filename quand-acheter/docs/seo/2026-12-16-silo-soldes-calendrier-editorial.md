@@ -21,7 +21,29 @@ But : que /soldes/ (et /fr/soldes/) gagnent en visibilité à chaque édition, s
 | /fr/soldes/ | Mère FR | soldes d’hiver {année} | toujours |
 | /fr/soldes/dates/ | Fille FR | date soldes hiver {année}, fin des soldes, soldes {département} | toujours |
 
-Maillage : chaque fille a le fil d’Ariane vers la mère et le bloc « Tout sur les soldes » (`src/components/SoldesSilo.tsx`) vers ses sœurs indexables. /soldes/dates/ et /fr/soldes/dates/ sont jumelles hreflang (fr-BE / fr-FR). Le reste est belge : absent de la variante France et du site néerlandais.
+**Règle : un visuel + une donnée unique par page.** Pas de paragraphe générique : chaque bloc porte un fait vérifiable, un chiffre des relevés, une règle sourcée ou un conseil actionnable. Une page sans donnée propre reste hors index (ou n’est pas créée).
+
+| Page | Visuel | Donnée unique |
+|---|---|---|
+| /soldes/dates/ | frise attente → soldes, « Aujourd’hui », compte à rebours (`Frise`) | 4 éditions calculées + dates France en regard |
+| /soldes/periode-d-attente/ | frise attente → soldes | chiffres du jour sur tout le site (au plus bas 30 j, sous ce plus bas) + produits qui baissent pendant l’attente |
+| /soldes/vraies-promos/ | courbe d’un vrai produit + ligne du plus bas 30 j (`Courbe30`) | nombre de produits qui passent le test, chiffres du jour |
+| /soldes/magasins/{m}/ | chiffres clés (`Facts`) + cartes produit | suivis, au plus bas 30 j, baisse médiane, meilleure baisse chez ce magasin |
+| /soldes/{rayon}/ | chiffres clés + cartes produit | idem pour le rayon |
+| /fr/soldes/dates/ | frise France + repères des débuts décalés, tableau des territoires (écart en jours) | dates calculées + dates à part de l’édition (`exceptions.ts`) |
+
+## Articles reliés (système de guides, `src/lib/guides.ts`, chiffres dans `src/components/BlocSoldes.tsx`)
+
+| Article | Angle (sans viser les mots-clés des filles) | Donnée et visuel |
+|---|---|---|
+| /guides/acheter-decembre-ou-attendre-soldes/ | acheter en décembre ou attendre | décembre précédent contre soldes de janvier (s’affiche dès 20 produits mesurés dans les deux périodes ; sinon la page le dit), tableau par rayon : part au plus bas des 30 j |
+| /guides/soldes-ou-black-friday/ | Black Friday contre soldes | bilan du dernier Black Friday et produits repassés sous ce prix jusqu’à la fin des soldes d’hiver (`lib/black-friday`) |
+| /guides/quoi-acheter-soldes-hiver/ (annuel, {an}) | quoi acheter en janvier, quoi attendre | tableau des rayons : meilleurs mois (`config/categories.mjs`) |
+| /guides/vraie-promo/ (existant, enrichi) | reconnaître une vraie promo, toute l’année | courbe d’un vrai produit + chiffres du jour |
+
+Pas de nouvel article « fausse promo pendant les soldes » : il aurait doublé le guide existant /guides/vraie-promo/ et la fille /soldes/vraies-promos/ ; le guide existant reçoit la courbe et les chiffres.
+
+Maillage : chaque fille a le fil d’Ariane vers la mère et le bloc « Tout sur les soldes » (`src/components/SoldesSilo.tsx`) vers ses sœurs indexables et les articles ; les articles ont le même bloc. /soldes/dates/ et /fr/soldes/dates/ sont jumelles hreflang (fr-BE / fr-FR). Le reste est belge : absent de la variante France et du site néerlandais.
 
 Données : dates (`src/lib/events.ts`, `src/lib/soldes-fr.ts`), dates à part en France par édition (`src/app/fr/soldes/exceptions.ts`, à compléter à chaque annonce), vraies promos (`src/lib/soldes.ts`, `promo`), magasins (`src/lib/soldes-silo.ts`).
 
@@ -41,7 +63,7 @@ Krëfel, MediaMarkt, Fnac et Vanden Borre ne sont pas relevés (MediaMarkt est d
 | J+12 environ | France : « 2e démarque » ; relance /fr/soldes/. |
 | Dernière semaine | « fin des soldes » : relance /soldes/dates/ et /fr/soldes/dates/. |
 | J+29 / J+31 | Fin BE (31 janvier, 31 juillet), puis fin France. |
-| J+35 | Bilan chiffré de l’édition (future page fille) ; noter dans GSC positions et CTR de chaque fille. |
+| J+35 | Bilan chiffré de l’édition (future page fille) ; relire les articles (leurs blocs se mettent à jour seuls) ; noter dans GSC positions et CTR de chaque fille. |
 
 ## Jalons datés
 
@@ -65,6 +87,7 @@ Krëfel, MediaMarkt, Fnac et Vanden Borre ne sont pas relevés (MediaMarkt est d
 
 ## Filles à créer plus tard
 
+- Article « décembre ou janvier » : il devient chiffré tout seul après les soldes d’hiver 2027 (relevés quotidiens commencés en novembre-décembre 2026).
 - Bilan d’édition (« soldes d’hiver {année} : ce qui a vraiment baissé ») : à publier en février / août, à partir des relevés (modèle : bilans du Black Friday, `src/lib/black-friday.ts`).
 - « Soldes + produit phare » (iPhone, PS5, TV OLED, Dyson…) : les fiches et familles qui ont des recherches « soldes {produit} » dans GSC.
 - « Soldes {magasin} » pour Krëfel, MediaMarkt, Fnac, Vanden Borre, dès que leurs prix sont relevés.

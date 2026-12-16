@@ -25,6 +25,9 @@ const RACINE = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..
 const { PATCHS, FICHIERS } = await import("../france/patchs.mjs");
 // Servis par le Worker belge, jamais construits ici.
 const RETIRES = new Set(["api", "partage", "icones", "pilote", ".well-known", "llms.txt", "llms-full.txt", "robots.ts", "manifest.ts"]);
+// Pages belges sans équivalent français, pas construites ici (règles belges : période d'attente, prix de référence ; magasins belges).
+// Les liens vers elles sont réservés au site belge (src/components/SoldesSilo.tsx, PAYS). Les dates (src/app/soldes/dates) ont leur page France (src/app/fr/soldes/dates).
+const BELGES_SEULES = new Set(["src/app/soldes/periode-d-attente", "src/app/soldes/vraies-promos", "src/app/soldes/magasins"]);
 // Dossiers de routes déplacés sous src/app/fr/ (tous sauf les retirés et fr lui-même).
 const DEPLACES = new Set(fs.readdirSync(APP, { withFileTypes: true }).filter((e) => e.isDirectory() && !RETIRES.has(e.name) && e.name !== "fr").map((e) => e.name));
 const noms = [...new Set([...DEPLACES].map((n) => n.replace(/\.xml$/, "")))].sort((a, b) => b.length - a.length).map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
@@ -103,7 +106,7 @@ let n = 0;
 const copier = (d) => { for (const e of fs.readdirSync(path.join(RACINE, d), { withFileTypes: true })) {
   const r = path.posix.join(d, e.name);
   if (!d && (IGNORES.has(e.name) || /\.(png|tsbuildinfo)$/.test(e.name) || !/^(src|config|public|functions|worker|scripts|package\.json|tsconfig\.json|next\.config\.ts|next-env\.d\.ts)$/.test(e.name))) continue;
-  if (r === "src/app/fr" || d === "src/app" && RETIRES.has(e.name) || r === "public/_redirects") continue;
+  if (r === "src/app/fr" || d === "src/app" && RETIRES.has(e.name) || r === "public/_redirects" || BELGES_SEULES.has(r)) continue;
   if (e.isDirectory()) { copier(r); continue; }
   const cible = deplacer(r); if (propres.has(cible)) continue;
   const de = path.join(RACINE, r);

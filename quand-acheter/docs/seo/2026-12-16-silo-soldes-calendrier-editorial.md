@@ -1,0 +1,71 @@
+# Silo « soldes » et calendrier éditorial — 16 décembre 2026
+
+But : que /soldes/ (et /fr/soldes/) gagnent en visibilité à chaque édition, sans rien réécrire. Les URL ne portent jamais d'année ; titres, textes et FAQ prennent l'année et les dates de la prochaine édition (`nextSales()`, `prochainsSoldesFr()`). Hiver 2027, été 2027 et hiver 2028 se génèrent seuls.
+
+## Point de départ
+
+- GSC, 3 derniers mois : /soldes/ 1 504 impressions, 5 clics, position 9,1. Objectif : top 3, puis le CTR (titre et extrait).
+- Belgique : « soldes belgique » 3 600 recherches/mois, « soldes krëfel » 390, « soldes mediamarkt » 170.
+- France : « soldes d’hiver {année} » monte dès septembre (1 900 en août, 5 400 en octobre, 9 900 en novembre) ; pic en janvier (~90 500 pour « soldes d’hiver »). « fin des soldes » pique en janvier-février et en juillet.
+
+## Schéma du silo
+
+| Page | Rôle | Mot-clé cible | Indexée si |
+|---|---|---|---|
+| /soldes/ | Mère BE | soldes belgique, soldes d’hiver {année} (titre « Soldes d’hiver {année} Belgique » en hiver) | toujours |
+| /soldes/dates/ | Fille | dates soldes belgique {année}, date soldes hiver {année}, fin des soldes | toujours |
+| /soldes/periode-d-attente/ | Fille | période d’attente soldes, présoldes {année} | toujours |
+| /soldes/vraies-promos/ | Fille | soldes vraie ou fausse promo, prix de référence 30 jours | ≥ 8 vraies promos (`VP_MIN`) |
+| /soldes/magasins/{magasin}/ | Fille | soldes {magasin} {année} | magasin `ok` et ≥ 20 fiches suivies (`MAG_MIN`) |
+| /soldes/{rayon}/ | Fille (existante) | soldes {rayon} {année} | ≥ 8 produits suivis (`rayonsSoldes`) |
+| /fr/soldes/ | Mère FR | soldes d’hiver {année} | toujours |
+| /fr/soldes/dates/ | Fille FR | date soldes hiver {année}, fin des soldes, soldes {département} | toujours |
+
+Maillage : chaque fille a le fil d’Ariane vers la mère et le bloc « Tout sur les soldes » (`src/components/SoldesSilo.tsx`) vers ses sœurs indexables. /soldes/dates/ et /fr/soldes/dates/ sont jumelles hreflang (fr-BE / fr-FR). Le reste est belge : absent de la variante France et du site néerlandais.
+
+Données : dates (`src/lib/events.ts`, `src/lib/soldes-fr.ts`), dates à part en France par édition (`src/app/fr/soldes/exceptions.ts`, à compléter à chaque annonce), vraies promos (`src/lib/soldes.ts`, `promo`), magasins (`src/lib/soldes-silo.ts`).
+
+Krëfel, MediaMarkt, Fnac et Vanden Borre ne sont pas relevés (MediaMarkt est désactivé dans `config/merchants.mjs`) : pas de page « soldes {magasin} » pour eux tant que leurs prix ne sont pas suivis.
+
+## Calendrier récurrent, par édition (J = premier jour des soldes belges)
+
+| Quand | Action |
+|---|---|
+| J-120 (fin août / début mars) | France : rafraîchir /fr/soldes/ et /fr/soldes/dates/ (la demande « soldes d’hiver {année} » démarre en septembre). Vérifier les titres de l’édition suivante. |
+| J-90 à J-60 | Belgique : relire /soldes/ et /soldes/dates/ ; vérifier dans GSC les requêtes « soldes {année} », ajuster l’extrait. |
+| J-31 | Début de la période d’attente (hiver : 2-3 décembre ; été : 31 mai-1er juin). Pousser /soldes/periode-d-attente/ (réseaux, lettre). |
+| J-25 (≈ début décembre / fin mai) | France : saisir les dates à part de l’édition dans `exceptions.ts` dès leur publication par service-public.gouv.fr. |
+| J-10 | Bandeau et bande du site passent aux soldes (automatique). Lettre « prix à viser ». |
+| J | Ouverture BE. Bandeau : « Vraie ou fausse promo ? ». Partage de /soldes/vraies-promos/ et des pages magasin. |
+| J+2 à J+4 | Ouverture France (hiver : mercredi de la 2e semaine ; été : fin juin, avant la BE). |
+| J+12 environ | France : « 2e démarque » ; relance /fr/soldes/. |
+| Dernière semaine | « fin des soldes » : relance /soldes/dates/ et /fr/soldes/dates/. |
+| J+29 / J+31 | Fin BE (31 janvier, 31 juillet), puis fin France. |
+| J+35 | Bilan chiffré de l’édition (future page fille) ; noter dans GSC positions et CTR de chaque fille. |
+
+## Jalons datés
+
+**Hiver 2027**
+- 16 décembre 2026 : période d’attente en cours (2 décembre 2026 - 1er janvier 2027). Silo en ligne.
+- Samedi 2 janvier 2027 : ouverture BE (le 3 est un dimanche). Guadeloupe aussi.
+- Lundi 4 janvier : Meurthe-et-Moselle, Meuse, Moselle, Vosges.
+- Mercredi 6 janvier, 8 h : ouverture France.
+- Mi-janvier : 2e démarque en France.
+- Dimanche 31 janvier : fin BE. Mardi 2 février : fin France.
+- Février : bilan de l’édition.
+
+**Été 2027**
+- 1er au 30 juin : période d’attente BE.
+- Mercredi 23 juin : ouverture France (jusqu’au 20 juillet).
+- 1er au 31 juillet : soldes BE.
+
+**Hiver 2028** (déduit de la règle, à confirmer)
+- BE : lundi 3 au lundi 31 janvier 2028 (attente du 3 décembre 2027 au 2 janvier 2028).
+- France : mercredi 12 janvier au mardi 8 février 2028.
+
+## Filles à créer plus tard
+
+- Bilan d’édition (« soldes d’hiver {année} : ce qui a vraiment baissé ») : à publier en février / août, à partir des relevés (modèle : bilans du Black Friday, `src/lib/black-friday.ts`).
+- « Soldes + produit phare » (iPhone, PS5, TV OLED, Dyson…) : les fiches et familles qui ont des recherches « soldes {produit} » dans GSC.
+- « Soldes {magasin} » pour Krëfel, MediaMarkt, Fnac, Vanden Borre, dès que leurs prix sont relevés.
+- Version néerlandaise des filles (wanneerkopen.com /solden/…) : textes à traduire (`nl/textes-soldes.json`), puis retirer `PAS_NL` dans `scripts/nl.mjs`.

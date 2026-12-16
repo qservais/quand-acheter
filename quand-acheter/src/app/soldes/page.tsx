@@ -12,13 +12,17 @@ import { page as share } from "@/lib/share";
 import { sansMarque } from "@/lib/titres";
 import { SITE_NAME } from "../../../config/site.mjs";
 import { rayonsSoldes } from "@/lib/soldes";
+import SoldesSilo from "@/components/SoldesSilo";
+import { LANGUE } from "@/lib/langue";
+import { PAYS } from "@/lib/pays-site";
 // « du 2 au 31 janvier » : la période dans le titre, comme dans les recherches (« soldes hiver 2027 belgique »).
 const court = (a: string, b: string) => { const m = (d: string) => new Date(d).toLocaleDateString("fr-BE", { month: "long", timeZone: "UTC" }), j = (d: string) => Number(d.slice(8, 10)) === 1 ? "1er" : String(Number(d.slice(8, 10))); return m(a) === m(b) ? `du ${j(a)} au ${j(b)} ${m(b)}` : `du ${j(a)} ${m(a)} au ${j(b)} ${m(b)}`; };
 const jour = (d: string) => new Date(d).toLocaleDateString("fr-BE", { weekday: "long", timeZone: "UTC" });
 const s = nextSales(), open = new Date().toISOString().slice(0, 10) >= s.from, year = s.from.slice(0, 4);
 // « 2-31 janvier » : la forme courte pour le titre, qui doit tenir dans les 60 signes environ affichés par Google.
 const plage = (a: string, b: string) => { const m = (d: string) => new Date(d).toLocaleDateString("fr-BE", { month: "long", timeZone: "UTC" }), j = (d: string) => String(Number(d.slice(8, 10))); return m(a) === m(b) ? `${j(a)}-${j(b)} ${m(b)}` : `${j(a)} ${m(a)}-${j(b)} ${m(b)}`; };
-const titre = `Soldes Belgique ${year} : dates (${plage(s.from, s.to)}) et baisses du jour`;
+// Hiver : « soldes d’hiver <année> » en tête (« soldes d’hiver 2027 », « date soldes hiver 2027 », « soldes janvier 2027 ») ; été : le titre qui marche.
+const titre = s.from.slice(5, 7) === "01" ? `Soldes d’hiver ${year} Belgique : dates (${plage(s.from, s.to)}) et baisses` : `Soldes Belgique ${year} : dates (${plage(s.from, s.to)}) et baisses du jour`;
 // Description courte (moins de 155 signes) : les dates d'abord, puis ce que la page montre en plus.
 export const metadata = share({ title: titre, absolute: sansMarque(titre, SITE_NAME), description: `${s.name} ${year} en Belgique ${court(s.from, s.to)} : dates légales, règles, et prix relevés chaque jour pour voir quelles baisses sont réelles.`, path: "/soldes/", img: "soldes" });
 export default function Page() { const run = meta().lastRun?.slice(0, 10) ?? "";
@@ -62,5 +66,7 @@ export default function Page() { const run = meta().lastRun?.slice(0, 10) ?? "";
     {rayonsSoldes().length > 0 && <><h2>Les vraies remises par rayon</h2><div className="chips">{rayonsSoldes().map((c) => <a key={c.slug} href={`/soldes/${c.slug}/`}>{c.name}</a>)}</div></>}
     <section className="pp-faq qa-faq"><h2>Questions fréquentes</h2>{faq.map((x, i) => <details key={x.q} className="acc" open={i === 0}><summary>{x.q.replace(/ \?/g, " ?")}</summary><p>{x.a}</p></details>)}</section>
     <h2>Les prochaines dates</h2><ul className="dates">{[...sales(Number(year)), ...sales(Number(year) + 1)].filter((x) => x.from >= s.from).slice(0, 4).map((x) => <li key={x.from}><b>{x.name}</b><span>du {date(x.from)} au {date(x.to)}</span></li>)}</ul>
+    {LANGUE === "fr" && PAYS === "BE" && <p><a href="/soldes/dates/">Toutes les dates des soldes et la règle légale</a>.</p>}
+    <SoldesSilo ici="/soldes/" rayons={false} />
     <section className="sources"><h2>Source</h2><ul role="list"><li><a href="https://economie.fgov.be/fr/themes/ventes/formes-de-vente/ventes-en-soldes" rel="noopener">SPF Économie : ventes en soldes</a></li></ul></section>
     <div className="chips"><a href="/baisses/">Les baisses du jour</a><a href="/cyber-monday/">Cyber Monday</a><a href="/calendrier/">Calendrier des achats</a></div></>); }

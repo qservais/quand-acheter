@@ -23,7 +23,8 @@ export function frenchDays(y: number) {
 // Rayons qui ont leur page France : ceux du menu (assez de produits suivis pour connaître leurs bons mois).
 export const rayonsFr = () => navCategories;
 // Pages belges sans jumelle France ouverte aux moteurs : elles parlent des magasins ou des prix belges (noindex sur /fr/).
-const BELGES = [/^\/magasin\//, /^\/black-friday\/[^/]+\/$/, /^\/quand-acheter\/mazout\/$/, /^\/barometre\/$/, /^\/moins-cher\/$/, /^\/baisses\/$/, /^\/newsletter\/$/, /^\/mes-produits\/$/, /^\/soldes\/[^/]+\/$/];
+// Silo soldes : seules les dates (/soldes/dates/ <-> /fr/soldes/dates/) ont une jumelle ; rayons, magasins, période d’attente et vraies promos sont belges.
+const BELGES = [/^\/magasin\//, /^\/black-friday\/[^/]+\/$/, /^\/quand-acheter\/mazout\/$/, /^\/barometre\/$/, /^\/moins-cher\/$/, /^\/baisses\/$/, /^\/newsletter\/$/, /^\/mes-produits\/$/, /^\/soldes\/(?!dates\/$).+\/$/];
 // Pages propres à la France, sans jumelle belge.
 export const SEULES_FR = new Set(["/fr/french-days/"]);
 // La variante France (scripts/france.mjs, Worker sur quandacheter.com/fr/*) est-elle en ligne ? Le job « neuf » de publier.yml
@@ -32,7 +33,7 @@ export const SEULES_FR = new Set(["/fr/french-days/"]);
 // La variante force true (france/patchs.mjs).
 const EN_LIGNE = process.env.FRANCE_EN_LIGNE === "1";
 const RAYON = "/meilleur-moment-pour-acheter/";
-const FIXES = new Set(["/", "/soldes/", "/calendrier/", "/black-friday/"]);
+const FIXES = new Set(["/", "/soldes/", "/soldes/dates/", "/calendrier/", "/black-friday/"]);
 // Page belge -> page France jumelle ouverte aux moteurs, ou null.
 // France en ligne : toutes les pages du site ont leur jumelle sous /fr/ ; une fiche ne compte que si elle est indexable en France
 // (offre chiffrée livrable en France, lib/fiche-pays). Sinon : accueil, soldes, calendrier, Black Friday et rayons du menu, comme avant.

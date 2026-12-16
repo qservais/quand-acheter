@@ -173,6 +173,8 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         {populaire(p) && <p className="pp-pop" title="D’après les visites des 7 derniers jours sur le site">Parmi les plus regardés du rayon cette semaine</p>}
         <Avis juge={{ v, h: p.history, cat: { bestMonths: c.bestMonths, name: c.name }, mag: m.name, actuel: act }} suite={suite} titre={<span>Notre avis</span>} icones={{ good: <Icon id="acheter" />, wait: <Icon id="attendre" /> }}
           fausse={<p><b>Fausse promo ?</b> le prix a d’abord été remonté ce mois-ci. Plus bas sur 3 mois : {eur(v.min90)}.</p>} />
+        {/* Preuve juste sous l’avis (audit CRO, déc. 2026) : ce qui le rend crédible, sans aller chercher la courbe plus bas. */}
+        {p.history.length >= 2 && <p className="pp-preuve">Avis calculé sur {p.history.length} prix relevés depuis le {date(first.d)}. <a href="/methodologie/">Notre méthode</a></p>}
         {opts.length > 0 && <nav className="pp-opt" aria-label="Versions">{opts.map((o) => <div key={o.axe}><p id={`axe-${o.axe.replace(/ /g, "-")}`}>{o.axe}</p><ul aria-labelledby={`axe-${o.axe.replace(/ /g, "-")}`}>{o.list.map((x) => <li key={x.v}><a href={x.href} aria-current={x.on ? "true" : undefined} className={x.stock ? undefined : "nul"}><span>{x.v}</span>{kilo && o.axe === "Conditionnement" && x.stock ? <small>{!x.on && <>{rond(x.prix)} · </>}{parKg(x.v, x.prix)}</small> : !x.on && <small>{x.stock ? rond(x.prix) : "Indisponible"}</small>}</a></li>)}</ul></div>)}</nav>}
         {/* La jauge est très cliquée (carte de chaleur, décembre 2026) : elle mène à l’évolution du prix. */}
         <Jauge actuel={act} ici={`${date(act.date)}, chez ${act.name}`} bas={{ p: lo, l: date(low.d) }} haut={{ p: high.p, l: date(high.d) }} />

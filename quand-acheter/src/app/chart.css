@@ -104,3 +104,6 @@ a.pp-gauge{color:inherit;text-decoration:none}.pp-gv{align-self:end;font-size:14
 /* Fiche sans photo : bandeau compact, icône du rayon. */
 .pp-shot.pp-sans{aspect-ratio:auto;height:360px}.pp-ic{width:120px;height:120px;color:var(--mute,#8a8a90)}
 @media (max-width:760px){.pp-shot.pp-sans{height:120px}.pp-ic{width:64px;height:64px}}
+/* Mobile : photo plus basse pour que « Notre avis » apparaisse dès l’ouverture de la fiche (audit CRO, déc. 2026). */
+@media (max-width:760px){.pp-shot:has(.pp-thumbs){height:min(30svh,250px)}.pp-shot:has(.pp-thumbs)>img{height:calc(100% - 76px)}.pp-thumbs button{width:40px;height:40px}.pp-shot:has(.pp-thumbs) .pp-fl{top:calc(50% - 24px)}}
+.pp-preuve{margin:8px 0 0;font-size:13px;color:var(--mute,#6b6b70)}.pp-preuve a{color:inherit;text-decoration:underline}

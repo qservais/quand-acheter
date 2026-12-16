@@ -50,7 +50,7 @@
 .pub-f336x280 .pub-l,.pub-f300x250 .pub-l{font-size:13px}
 /* 320 × 50 : bandeau de téléphone (le visuel d'annonceur 300 × 50 aussi). */
 .pub-f320x50{grid-template-columns:40px auto minmax(0,1fr);gap:10px;padding:0 12px 0 5px;border-radius:var(--r-s)}
-.pub-i300x50{border-radius:var(--r-s)}
+.pub-i300x50{border-radius:var(--r-s)}.pub-sur-m .pub-i728x90{border-radius:var(--r-s)}
 .pub-f320x50 .pub-ph{width:40px;height:40px;border-radius:8px}.pub-f320x50 .pub-g b{font-size:18px}.pub-f320x50 .pub-g small,.pub-f320x50 .pub-t>small,.pub-f320x50 .pub-go,.pub-f320x50 .pub-d{display:none}
 .pub-f320x50 .pub-t strong{-webkit-line-clamp:1;font-size:13px}.pub-f320x50 .pub-x{font-size:12px;gap:0 6px}.pub-f320x50 .pub-x span{display:none}.pub-f320x50 .pub-l{font-size:12px}
 /* Fiche (colonne d'informations, après « Où l'acheter ») et guide : à gauche de la colonne dès la tablette, centré sur téléphone. */

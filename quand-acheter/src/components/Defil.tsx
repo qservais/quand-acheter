@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { suggestions } from "@/lib/suggestions";
 import { brief } from "@/lib/title";
-export type Case = { cle: string; href: string; ext?: string; gauche: string; sous: string; etiquette: string; titre: string; bas: React.ReactNode; image: string; bouton: string; test?: import("./Banniere").TestPromo };
+export type Case = { cle: string; href: string; ext?: string; gauche: string; sous: string; etiquette: string; titre: string; bas: React.ReactNode; image: string; bouton: string; test?: import("./Banniere").TestPromo; pr?: [number, number]; mag?: string };
 const eur = (n: number) => n.toLocaleString("fr-BE", { style: "currency", currency: "EUR" });
 const prix = (avant: number, maintenant: number) => <span className="bn-p"><s>{eur(avant)}</s><b>{eur(maintenant)}</b></span>;
 // Défilement de la bannière (Banniere fournit les cases). Avec un historique (lib/vus), les offres partenaires gardent leur place et :

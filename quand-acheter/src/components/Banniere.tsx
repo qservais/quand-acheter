@@ -42,7 +42,9 @@ function calculer(emplacement: string, cat: string | undefined, jour: string) {
   const g = cat ? groupe(cat) : null, ici = cat ? deals.filter((x) => x.p.category === cat) : [], famille = g ? deals.filter((x) => groupe(x.p.category) === g) : [];
   // Au-delà de 70 % sous le prix habituel, c'est presque toujours un prix de référence erroné : écarté.
   const vu = new Set<string>(), baisses: Case[] = [...ici, ...famille, ...deals].filter((x) => x.d.off < 0.7 && !vu.has(x.p.id) && !!vu.add(x.p.id)).slice(0, 12)
-    .map((x) => ({ cle: x.p.id, href: `/produit/${x.p.slug}/`, gauche: `−${Math.round(x.d.off * 100)} %`, sous: "sous le prix habituel", etiquette: "Au plus bas connu", titre: brief(x.p.name, 54), bas: <span className="bn-p"><s>{eur(x.d.median)}</s><b>{eur(x.p.v.current)}</b></span>, image: photos(x.p)[0], bouton: "Voir le prix" }));
+    .map((x) => ({ cle: x.p.id, href: `/produit/${x.p.slug}/`, gauche: `−${Math.round(x.d.off * 100)} %`, sous: "sous le prix habituel", etiquette: "Au plus bas connu", titre: brief(x.p.name, 54), bas: <span className="bn-p"><s>{eur(x.d.median)}</s><b>{eur(x.p.v.current)}</b></span>, image: photos(x.p)[0], bouton: "Voir le prix",
+      // Pour les espaces publicitaires (lib/regie) : prix habituel et prix du jour, magasin le moins cher en stock.
+      pr: [x.d.median, x.p.v.current] as [number, number], mag: ((o) => o?.stock ? o.name : undefined)(offers(x.p)[0]) }));
   return { actives, offres, baisses };
 }
 // Cases grand format dans la grille d'un rayon (CaseGrille) : les offres partenaires d'abord, sinon des baisses que la bannière ne montre pas.

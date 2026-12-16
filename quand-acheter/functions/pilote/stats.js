@@ -95,6 +95,8 @@ export async function onRequestGet({ env }) {
   ]);
   const [bol, fidelite] = await Promise.all([ventesBol(db, d7, d30), retour(db, d7, d30)]);
   // Sections suivies (cartes à collectionner, coffrets cadeaux) : clics des 7 derniers jours d'après l'adresse de la page, visites des métriques du matin.
+  // Clics par espace publicitaire (zone pub-<page>-<format>, src/components/EspacePub.tsx), bannières qui défilent (banniere-…) et cases de grille (grille-…).
+  const espaces = await db.prepare("SELECT zone, SUM(jour >= ?) AS j7, COUNT(*) AS j30 FROM clics WHERE jour >= ? AND (zone LIKE 'pub-%' OR zone LIKE 'banniere-%' OR zone LIKE 'grille-%') GROUP BY 1 ORDER BY j30 DESC").bind(d7, d30).all().then((r) => r.results ?? []).catch(() => []);
   const parPage = await db.prepare("SELECT page, marchand, COUNT(*) AS n FROM clics WHERE jour >= ? GROUP BY 1, 2").bind(d7).all().then((r) => r.results ?? []).catch(() => []);
   const jours = {};
   for (const { jour, marchand, n } of parJour.results) { const j = (jours[jour] ??= { clics: 0, payes: 0 }); j.clics += n; if (paye(marchand)) j.payes += n; }
@@ -106,7 +108,7 @@ export async function onRequestGet({ env }) {
   return new Response(JSON.stringify({
     genere: new Date().toISOString(),
     clics: { auj: { total: somme("auj"), payes: payes("auj") }, j7: { total: somme("j7"), payes: payes("j7") }, j30: { total: somme("j30"), payes: payes("j30") },
-      marchands: marchands.results.map((x) => ({ ...x, paye: paye(x.marchand) })), pages: pages.results, sites: sites.results },
+      marchands: marchands.results.map((x) => ({ ...x, paye: paye(x.marchand) })), pages: pages.results, sites: sites.results, espaces },
     jours: Array.from({ length: 14 }, (_, i) => jourMoins(i)).map((j) => { const x = m.find((y) => y.jour === j);
       return { jour: j, clics: jours[j]?.clics ?? 0, payes: jours[j]?.payes ?? 0, ventesBol: bol.parJour[j] ?? 0, visites: x?.visites?.total ?? null, belgique: x?.visites?.belgique ?? null, versions: x?.versions ?? null }; }),
     hier: m[0] ? { jour: m[0].jour, sources: m[0].visites?.sourcesBE ?? [], pages: m[0].visites?.pagesBE ?? [], appareils: m[0].visites?.appareilsBE ?? {}, parSite: m[0].visites?.parSite ?? {} } : null,

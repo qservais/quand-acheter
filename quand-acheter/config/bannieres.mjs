@@ -44,3 +44,28 @@ export const PROMOS = [
     detail: "Code QR reçu tout de suite, sans frais d’itinérance", image: "/bannieres/esim.svg",
     lien: "https://www.awin1.com/cread.php?awinmid=107814&awinaffid=3171293&ued=https%3A%2F%2Fsimbye.com%2Ffr", marchand: "Simbye", bouton: "Voir les forfaits" },
 ];
+
+// Campagnes des espaces publicitaires (src/lib/regie.ts, src/components/EspacePub.tsx) : visuels officiels d'un annonceur, aux formats standard,
+// prioritaires sur les créations maison entre leurs dates incluses (date de la publication : le site est republié plusieurs fois par jour).
+// pages : types de page où la campagne passe ; rayons : rayons ciblés (fiches et pages de ces rayons) ; l'accueil n'a pas de rayon.
+// visuels : par format, [numéro du visuel Awin, image copiée dans public/bannieres/] en français et en néerlandais ; lien : {id} = numéro du visuel.
+// mention : rappel court des conditions, sous les formats où le visuel ne les porte pas (le 300 × 600 les porte, il n'est pas utilisé faute de colonne latérale).
+// Un format sans visuel (320 × 50 : on prend le 300 × 50) ou une page hors cible reçoit une création maison (promotions des partenaires, puis baisses).
+export const CAMPAGNES = [
+  // LG BE (Awin 129095) : campagne de Noël « LG Membres », visuels relevés chez Awin le 16 décembre 2026 (dimensions vérifiées).
+  // Rayons : ceux où LG vend (téléviseurs, écrans, audio, gros électroménager, aspirateurs) ; les fiches LG du site sont surtout télés, écrans, frigos, barres de son et lave-linge.
+  { id: "lg-noel", marchand: "LG", du: "2026-12-16", au: "2026-12-25", pays: ["BE"],
+    pages: ["accueil", "rayon", "selection", "fiche", "guide"],
+    rayons: ["televiseurs", "ecrans", "projecteurs", "barres-de-son", "enceintes", "chaines-hifi", "lave-linge", "seche-linge", "lave-linge-sechants",
+      "lave-vaisselle", "refrigerateurs", "congelateurs", "micro-ondes", "aspirateurs-balais", "aspirateurs-robots"],
+    lien: "https://www.awin1.com/cread.php?s={id}&v=129095&q=626856&r=3171293",
+    alt: "LG Membres : fêtez Noël avec LG, jusqu’à −10 % en vous inscrivant", mention: "Offre valable jusqu’au 25 décembre 2026, conditions sur lg.com",
+    visuels: {
+      "970x250": { fr: [5033299, "/bannieres/lg-noel-970x250-fr.jpg"], nl: [5033277, "/bannieres/lg-noel-970x250-nl.jpg"] },
+      "970x90": { fr: [5033298, "/bannieres/lg-noel-970x90-fr.jpg"], nl: [5033276, "/bannieres/lg-noel-970x90-nl.jpg"] },
+      "728x90": { fr: [5033297, "/bannieres/lg-noel-728x90-fr.jpg"], nl: [5033275, "/bannieres/lg-noel-728x90-nl.jpg"] },
+      "336x280": { fr: [5033296, "/bannieres/lg-noel-fr.png"], nl: [5033274, "/bannieres/lg-noel-nl.png"] },
+      "300x250": { fr: [5033293, "/bannieres/lg-noel-300x250-fr.jpg"], nl: [5033271, "/bannieres/lg-noel-300x250-nl.jpg"] },
+      "300x50": { fr: [5033292, "/bannieres/lg-noel-300x50-fr.jpg"], nl: [5033270, "/bannieres/lg-noel-300x50-nl.jpg"] },
+    } },
+];

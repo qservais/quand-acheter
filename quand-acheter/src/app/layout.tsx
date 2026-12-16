@@ -15,6 +15,7 @@ import Menu, { Burger, PiedRayons } from "@/components/Menu";
 import Bande from "@/components/Bande";
 import Espace from "@/components/Espace";
 import { VUE } from "@/lib/vue";
+import { meta } from "@/lib/data";
 import "./globals.css";
 import "./mobile.css";
 import "./pages.css";
@@ -47,6 +48,8 @@ export const metadata: Metadata = {
   title: { default: `J’achète ou j’attends ? Prix high-tech en Belgique | ${SITE_NAME}`, template: `%s | ${SITE_NAME}` },
   openGraph: { type: "website", locale: "fr_BE", siteName: SITE_NAME, images: [{ url: "/partage/accueil.png", width: 1200, height: 630, alt: SITE_NAME }] },
   twitter: { card: "summary_large_image" },
+  // Auteur et date lisibles par les moteurs (Google « qui a créé ce contenu », date de mise à jour) : les prix sont relevés par nous, chaque jour.
+  authors: [{ name: SITE_NAME, url: `${SITE_URL}/a-propos/` }],
   description: "Historique des prix et verdict « acheter maintenant ou attendre » pour les produits high-tech en Belgique.",
 };
 export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#e8190c" };
@@ -55,6 +58,7 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1, view
 // Les moteurs de recherche et les navigateurs dans une autre langue ne sont jamais redirigés.
 const SUIVRE = `(function(){try{var d=document,s=localStorage,u=new URL(location.href),k="langue";if(u.searchParams.has(k)||u.hash==="#"+k){s.setItem(k,"1");u.searchParams.delete(k);if(u.hash==="#"+k)u.hash="";history.replaceState(null,"",u.pathname+u.search+u.hash)}function go(){var a=d.querySelector('link[rel="alternate"][hreflang="${LANGUE === "fr" ? "nl" : "fr"}-BE"]');return a&&a.href}if(!s.getItem(k)){var l=(navigator.languages||[navigator.language]).map(function(x){return x.slice(0,2).toLowerCase()}).filter(function(x){return x==="fr"||x==="nl"})[0];if(l==="${LANGUE === "fr" ? "nl" : "fr"}"&&!/bot|crawl|spider|lighthouse/i.test(navigator.userAgent)){var h=go();if(h){location.replace(h+location.hash);return}}}addEventListener("DOMContentLoaded",function(){var h=go();d.querySelectorAll("a[data-langue]").forEach(function(a){if(h)a.href=h+"#langue"})})}catch(e){}})()`;
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  const run = meta().lastRun, maj = run?.slice(0, 10);
   return (
     <html lang="fr-BE" suppressHydrationWarning className={body.variable}>
       <body>
@@ -66,7 +70,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: 'document.documentElement.dataset.scrolled=scrollY>60?"1":"0";addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.qaInstall=e})' }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@graph": [
           { "@type": "Organization", "@id": `${SITE_URL}/#org`, name: SITE_NAME, url: `${SITE_URL}/`, logo: `${SITE_URL}/icones/512.png`, description: "Prix high-tech relevés chaque jour en Belgique et historique des prix.", areaServed: "BE", publishingPrinciples: `${SITE_URL}/methodologie/`, contactPoint: { "@type": "ContactPoint", contactType: "customer support", url: `${SITE_URL}/contact/` } },
-          { "@type": "WebSite", "@id": `${SITE_URL}/#site`, name: SITE_NAME, url: `${SITE_URL}/`, inLanguage: "fr-BE", potentialAction: { "@type": "SearchAction", target: `${SITE_URL}/produits/?q={search_term_string}`, "query-input": "required name=search_term_string" }, publisher: { "@id": `${SITE_URL}/#org` } }] }) }} />
+          { "@type": "WebSite", "@id": `${SITE_URL}/#site`, name: SITE_NAME, url: `${SITE_URL}/`, inLanguage: "fr-BE", potentialAction: { "@type": "SearchAction", target: `${SITE_URL}/produits/?q={search_term_string}`, "query-input": "required name=search_term_string" }, publisher: { "@id": `${SITE_URL}/#org` }, ...(maj ? { dateModified: maj } : {}) }] }) }} />
         <Bandeau />
         <header className="site-head">
           <a className="skip" href="#contenu">Aller au contenu</a>
@@ -89,6 +93,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <PiedRayons />
           </div>
           <p className="foot-aff">Certains liens, dont ceux vers Coolblue (réseau Awin), Bol et Amazon, sont affiliés et nous rapportent une commission. En tant que Partenaire Amazon, nous réalisons un bénéfice sur les achats remplissant les conditions requises.</p>
+          {run && <p className="foot-aff">Prix relevés par {SITE_NAME}, mis à jour le <time dateTime={maj}>{new Date(run).toLocaleDateString("fr-BE", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Brussels" })}</time>.</p>}
           <Wordmark className="foot-mark" />
         </footer>
         <TabBar />

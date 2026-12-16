@@ -28,6 +28,16 @@ export const PROMOS = [
       test: { logo: "/bannieres/joybuy-logo.png", fin: "tot 24 dec.", coupons: [["−10 €", "vanaf 49 € aankoop"], ["−49 €", "vanaf 199 € aankoop"]], paliers: [[49, 10], [199, 49]], vitrine: ["https://image.coolblue.nl/500x500/products/2158047", "https://image.coolblue.nl/500x500/products/507813307", "https://image.coolblue.nl/500x500/products/2213106"],
         a: ["Kerst bij Joybuy", "De coupons zijn er.", "Tot −49 €", "Ontdek"], b: ["Kerstdeal", "De coupon van −{0} € doet de rest.", "Profiteer nu", "Coupon toegepast in je winkelmand"], c: ["Kerstcoupons", "Tot 24 december.", "Toegepast in je winkelmand", "Bekijk de coupons"] },
       lien: "https://www.awin1.com/cread.php?awinmid=123930&awinaffid=3171293&ued=https%3A%2F%2Fwww.joybuy.nl%2Fcampaign%2Factive%2F2kjmE7bfrcXeqLk9WdC9ec9EwN6s%3Flanguage%3Dnl_NL" } },
+  // LG BE (Awin 129095, accepté le 16 décembre 2026) : campagne de Noël « LG Membres », jusqu'au 25 décembre 2026. Textes repris des visuels Awin
+  // (« Inscrivez-vous et profitez de 10 % de réduction, plus 5 % supplémentaires avec notre offre de reprise » ; en néerlandais « tot 10 % »).
+  // Visuels officiels 336 × 280 (Awin 5033296 en français, 5033274 en néerlandais), copiés dans public/bannieres/ ; le lien porte le numéro du visuel.
+  { emplacements: ["accueil", "rayon", "fiche"], du: "2026-12-16", au: "2026-12-25",
+    accroche: "−10 %", sous: "membres LG, jusqu’au 25 déc.", etiquette: "Partenaire LG", titre: "Fêtez Noël avec LG : jusqu’à −10 % en vous inscrivant",
+    detail: "+5 % avec l’offre de reprise", image: "/bannieres/lg-noel-fr.png",
+    lien: "https://www.awin1.com/cread.php?s=5033296&v=129095&q=626856&r=3171293", marchand: "LG", bouton: "Voir l’offre", pays: ["BE"],
+    nl: { accroche: "−10 %", sous: "LG Members, tot 25 dec.", etiquette: "Partner LG", titre: "Vier kerst met LG: tot −10 % als je lid wordt",
+      detail: "+5 % extra inruilkorting", image: "/bannieres/lg-noel-nl.png", bouton: "Bekijk de actie",
+      lien: "https://www.awin1.com/cread.php?s=5033274&v=129095&q=626856&r=3171293" } },
   // Moins mise en avant à la demande du propriétaire (14/12/2026) : plus dans les fiches ni dans les grilles de produits.
   { emplacements: ["accueil", "rayon"], du: "2026-12-07", au: "2027-12-31",
     accroche: "dès 1,95 €", sous: "sans contrat, prépayé", etiquette: "Partenaire · eSIM voyage", titre: "Internet à l’étranger, dans plus de 190 pays",

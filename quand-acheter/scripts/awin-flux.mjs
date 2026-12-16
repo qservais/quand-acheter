@@ -219,7 +219,11 @@ for (const d of DAISYCON) {
   } catch (e) { lus[mid] = null; console.log(`[flux daisycon] ${d.nom} (${d.programme}) : ${e.message}`); }
 }
 // v : 2 = flux d'occasion écartés ; le site ignore les relevés plus anciens (scripts/bol-flux-appliquer.mjs).
-await fs.writeFile("awin-flux.json", JSON.stringify({ v: 2, genere: new Date().toISOString(), flux: lus, p }));
+// Tous les annonceurs de la liste des flux, acceptés ou non : { mid: [nom, statuts, nombre de flux, produits] }. Sert à voir d'ici si un nouvel annonceur
+// (LG BE…) publie un flux produits, sans la clé Awin.
+const annonceurs = {};
+for (const f of flux) { const a = annonceurs[f.mid] ??= [f.nom, "", 0, 0]; if (!a[1].split(",").includes(f.statut)) a[1] = [a[1], f.statut].filter(Boolean).join(","); a[2]++; a[3] += f.produits || 0; }
+await fs.writeFile("awin-flux.json", JSON.stringify({ v: 2, genere: new Date().toISOString(), flux: lus, annonceurs, p }));
 await fs.writeFile("awin-desc.json", JSON.stringify(desc));
 await fs.writeFile("awin-infos.json", JSON.stringify(infos));
 await fs.writeFile("catalogue.json", JSON.stringify({ genere: new Date().toISOString(), c: Object.fromEntries(Object.entries(cat).filter(([, l]) => l.size).map(([m, l]) => [m, [...l.values()]])), nl }));

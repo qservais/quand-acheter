@@ -186,8 +186,10 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
           <ExtensionEncart />
           {near.some(inStock) && <nav className="pp-near" aria-label="Dans le même budget, en stock"><p>Dans le même budget</p><div className="chips">{near.filter(inStock).slice(0, 3).map((x) => <a key={x.id} href={`/produit/${x.slug}/`}>{brief(x.name, 34)}<small>{eur(offers(x)[0].price)}</small></a>)}</div></nav>}
         </section>
-        {/* Espace publicitaire après « Où l’acheter » (jamais avant les boutons d’achat) : 336 × 280, 300 × 250 sur téléphone (lib/regie). */}
-        <EspacePub page="fiche" cat={p.category} />
+        {/* Espace publicitaire après « Où l’acheter » (jamais avant les boutons d’achat) : 336 × 280, 300 × 250 sur téléphone (lib/regie).
+            Fiche sans caractéristiques ni génération précédente : seule l’évolution du prix sépare l’espace du défilement (.bn, dès 901 px), pas assez :
+            l’espace reste alors au téléphone, où le défilement n’est pas montré. */}
+        <EspacePub page="fiche" cat={p.category} produit={p0} ecrans={tech || old ? undefined : ["m"]} />
         <BonASavoir page="fiche" rayon={p.category} />
         {GUIDES.some((g) => g.cat === p.category) && <nav className="pp-gd" aria-label="Guides du rayon"><p>Avant d’acheter</p><ul>{GUIDES.filter((g) => g.cat === p.category).slice(0, 3).map((g) => <li key={g.slug}><a href={`/guides/${g.slug}/`}>{g.title}</a></li>)}</ul></nav>}
       </div>

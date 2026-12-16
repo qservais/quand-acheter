@@ -20,9 +20,9 @@ export default function Listing({ logo, h1, crumb, items: tous, faq, links, what
     <nav className="pp-crumb" aria-label="Fil d’Ariane">{crumb.map((c, i) => <Fragment key={c.href}>{i > 0 && <span aria-hidden="true">/</span>}<a href={c.href}>{c.label}</a></Fragment>)}</nav>
     <h1 className="qa-h1" data-logo={logo ? "" : undefined}>{logo}{nb(h1)}</h1>
     {f.here.length > 0 && <Facts items={[{ l: "En stock", v: <>{f.here.length} {what}</> }, { l: "Prix", v: f.min === f.max ? rond(f.min!) : <>{rond(f.min!)} à {rond(f.max!)}</> }, ...(f.low.length ? [{ l: "Au plus bas prix connu", v: f.low.length }] : []), ...(day ? [{ l: "Prix du", v: <time dateTime={day}>{date(day)}</time> }] : [])]} />}
+    {/* Pages de sélection et classements : espace publicitaire sous les repères, avant le texte et la liste (jamais entre un titre et ses cartes), lib/regie. */}
+    {pub && <EspacePub page="selection" cat={pub.cat} exclure={items.slice(0, max).map((p) => p.id)} />}
     {children}
-    {/* Pages de sélection : espace publicitaire en haut de liste (lib/regie), si la page le demande. */}
-    {pub && <EspacePub page="selection" cat={pub.cat} />}
     <div className="rayon-w">
     {items.length > 12 && <Sort id="rayon" brands={[...new Set(items.slice(0, max).map((p) => p.brand ?? "").filter(Boolean))].sort((a, b) => a.localeCompare(b, "fr"))} />}
     <div id="rayon" className="products edge full">{items.slice(0, max).map((p, i) => <ProductCard key={p.id} p={p} lead={i < 2} data modele />)}</div><div id="rayon-plus" /></div>

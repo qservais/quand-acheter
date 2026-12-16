@@ -26,7 +26,7 @@ export default function PasCherPage({ x }: { x: PasCher }) {
     { q: "Comment ce classement est-il fait ?", a: methode }];
   const links = [{ title: "Par budget", list: [...duRayon(x.cat).map((t) => ({ href: t.path, label: t.short })), ...kind("budget").filter((b) => b.cat === x.cat).map((b) => ({ href: b.path, label: b.short }))] },
     { title: "Voir aussi", list: [{ href: `/meilleur-moment-pour-acheter/${x.cat}/`, label: `Quand acheter ${c.one} ?` }, ...(rayonsSoldes().some((r) => r.slug === x.cat) ? [{ href: `/soldes/${x.cat}/`, label: `Soldes : ${c.name.toLowerCase()}` }] : []), { href: "/meilleur/", label: "Tous les budgets" }] }];
-  return <Listing h1={x.h1} crumb={[{ href: "/", label: "Accueil" }, { href: `/meilleur-moment-pour-acheter/${x.cat}/`, label: c.name }]} items={x.items} faq={faq} links={links} what={c.name.toLowerCase()}>
+  return <Listing pub={{ cat: x.cat }} h1={x.h1} crumb={[{ href: "/", label: "Accueil" }, { href: `/meilleur-moment-pour-acheter/${x.cat}/`, label: c.name }]} items={x.items} faq={faq} links={links} what={c.name.toLowerCase()}>
     <p className="lead">{reponse}</p>
     <section className="choix"><h2>Le classement</h2><div className="gl">{x.top.map((k, i) => <a key={k.p.id} href={`/produit/${k.p.slug}/`}>{k.p.image ? <img src={k.p.image} alt="" loading="lazy" width={84} height={84} /> : <i>{k.p.name[0]}</i>}<span><em>{`N° ${i + 1}`}</em><b>{k.p.name}</b><small>{rond(price(k.p))} chez {k.chez} : {k.raisons.join(", ")}.</small></span></a>)}</div></section>
     {rep.length > 0 && <section><h2>Ce que l’on trouve à moins de {euros(x.max)} €</h2>{rep.map((t) => <p key={t}>{t}</p>)}<p className="muted">Repères généraux ; les prix du classement sont ceux du jour.</p></section>}

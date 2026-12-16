@@ -273,6 +273,7 @@ const page = (nonce) => `<!doctype html>
           <div class="carte"><div class="tete"><h2>Pages qui font cliquer · 7 jours</h2></div><div class="defile" id="ch-pages"></div></div>
           <div class="carte"><div class="tete"><h2 id="ch-sources-t">Sources des visiteurs belges</h2></div><div class="defile" id="ch-sources"></div></div>
         </div>
+        <div class="carte"><div class="tete"><h2>Espaces publicitaires · 30 jours</h2><span class="plus faible">pub-page-format, bannières, cases de grille</span></div><div class="defile" id="ch-espaces"></div></div>
         <div class="carte"><div class="tete"><h2>Sections suivies · 7 jours</h2><span class="plus faible">cartes à collectionner, coffrets cadeaux · pages les plus vues hier</span></div><div class="defile" id="ch-sections"></div></div>
         <div class="carte"><div class="tete"><h2>Jour par jour</h2></div><div class="defile" id="ch-jours"></div></div>
         <h2 class="sous-titre">Retour des visiteurs</h2>
@@ -667,6 +668,7 @@ async function chiffres() {
       el("b", { texte: m.marchand }), m.paye ? el("span", { classe: "pastille ok" }, "Oui") : el("span", { classe: "pastille neutre" }, "Non"), nb(m.auj), nb(m.j7), jauge(m.j30, max, !m.paye)])));
     const page_ = (x) => lien("https://" + x.site + x.page, el("span", { classe: "coupe", texte: (x.site.startsWith("wanneer") ? "NL · " : "") + decodeURIComponent(x.page) }));
     $("#ch-pages").replaceChildren(tableau([["Page"], ["Clics", "n"]], c.pages.map((x) => [page_(x), nb(x.n)])));
+    $("#ch-espaces").replaceChildren(tableau([["Espace"], ["7 jours", "n"], ["30 jours", "n"]], (c.espaces ?? []).map((x) => [el("b", { texte: x.zone }), nb(x.j7), nb(x.j30)]), "Pas encore de clic."));
     const h = s.hier;
     if (h) $("#ch-sources-t").textContent = "Sources des visiteurs belges · " + jj(h.jour);
     $("#ch-sources").replaceChildren(tableau([["Source"], ["Visites", "n"]], (h?.sources ?? []).map((x) => [x.source || "Direct", nb(x.visites)]), "Pas encore relevé."));

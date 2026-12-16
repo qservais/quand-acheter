@@ -1,0 +1,67 @@
+/* Espaces publicitaires (EspacePub.tsx). Un format par écran : pub-sur-o ordinateur (≥ 1060 px), pub-sur-t tablette (761 à 1059 px),
+   pub-sur-ot les deux, pub-sur-m téléphone (≤ 760 px). Un format masqué (display:none) ne charge pas ses images (loading="lazy").
+   Hauteur fixée : rien ne bouge au chargement. Créations maison au dessin des bannières (fond noir, chiffre fort, bouton blanc), sans animation.
+   Bandes 970 × 90 et 728 × 90 maison : toute la largeur du contenu (mêmes gouttières) ; visuels d'annonceur centrés à leur taille. */
+.pub{margin:calc(var(--sec)*.6) 0}
+.pub-v{display:none;flex-direction:column;align-items:center;gap:6px;min-width:0}
+@media (min-width:1060px){.pub-sur-o,.pub-sur-ot{display:flex}}
+@media (min-width:761px) and (max-width:1059px){.pub-sur-t,.pub-sur-ot{display:flex}}
+@media (max-width:760px){.pub-sur-m{display:flex}}
+.pub-e{align-self:stretch;max-width:100%;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:center}
+.pub-mention{max-width:100%;font-size:12px;line-height:1.3;color:var(--muted);text-align:center}
+.pub-img{display:block;width:100%;border-radius:var(--r);overflow:hidden;background:var(--soft)}
+.pub-img img{display:block;width:100%;height:100%;object-fit:cover}
+/* Création maison : grille selon le format. Focus : l'anneau du site (:focus-visible, globals.css) ; le bouton s'allume comme celui des bannières. */
+.pub-c{position:relative;display:grid;align-items:center;width:100%;box-sizing:border-box;overflow:hidden;border-radius:var(--r);background:var(--ink);color:var(--paper);text-decoration:none;line-height:1.2}
+.pub-ph{position:relative;display:block;border-radius:12px;background:var(--paper);overflow:hidden}
+.pub-ph img{position:absolute;inset:7%;width:86%;height:86%;object-fit:contain}
+.pub-p .pub-ph{background:none}.pub-p .pub-ph img{inset:0;width:100%;height:100%}
+.pub-g{min-width:0}.pub-g b{display:block;font-weight:700;letter-spacing:-.03em;white-space:nowrap}.pub-g small{display:block;color:#c9c9ce}
+.pub-t{min-width:0}.pub-t small{display:inline-block;padding:3px 10px;border-radius:var(--pill);background:var(--good);font-size:12px;font-weight:500;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.pub-p .pub-t small{background:var(--red)}
+.pub-t strong{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-weight:600}
+.pub-x{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;font-variant-numeric:tabular-nums}.pub-x b{font-weight:700}.pub-x span{color:#c9c9ce;font-size:13px}
+/* Prix habituel barré du trait rouge des bannières (.bn-p s). */
+.pub-x s{position:relative;color:#c9c9ce;text-decoration:none}.pub-x s::after{content:"";position:absolute;left:-2px;right:-2px;top:52%;height:2px;background:var(--red)}
+.pub-l{display:block;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#c9c9ce;font-size:14px}
+.pub-fin{color:var(--paper);font-weight:500}.pub-fin+.pub-d::before{content:" · "}
+.pub-go{justify-self:end;padding:10px 18px;border-radius:var(--pill);background:var(--paper);color:var(--ink);font-weight:600;font-size:14px;white-space:nowrap;transition:background-color .2s,color .2s}
+.pub-c:focus-visible .pub-go{background:var(--red);color:var(--paper)}
+@media (hover:hover){.pub-c:hover .pub-go{background:var(--red);color:var(--paper)}}
+/* 970 × 90 et 728 × 90 : une ligne. Le sous-titre du chiffre tient sur deux lignes (970 × 90). */
+.pub-f970x90,.pub-f728x90{grid-template-columns:70px auto minmax(0,1fr) auto;gap:18px;padding:0 18px 0 10px}
+.pub-f970x90 .pub-ph,.pub-f728x90 .pub-ph{width:70px;height:70px}
+.pub-f970x90 .pub-g b,.pub-f728x90 .pub-g b{font-size:28px}
+.pub-f970x90 .pub-g small{max-width:170px;font-size:12px;line-height:1.25;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.pub-f970x90 .pub-t strong,.pub-f728x90 .pub-t strong{-webkit-line-clamp:1;margin-top:4px;font-size:16px}.pub-f970x90 .pub-t>small,.pub-f728x90 .pub-t>small{display:none}
+.pub-f970x90 .pub-x,.pub-f728x90 .pub-x{font-size:15px}
+.pub-f970x90 .pub-fin-s{display:none}.pub-f970x90 .pub-fin-s+.pub-d::before{content:none}
+.pub-f728x90 .pub-g small{display:none}
+/* 336 × 280 et 300 × 250 : rectangle, photo en haut, bouton en bas. */
+.pub-f336x280,.pub-f300x250{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr) auto auto;align-items:start;gap:8px 12px;padding:16px}
+.pub-f336x280 .pub-t,.pub-f300x250 .pub-t{display:block;grid-column:1/-1;grid-row:3}
+.pub-f336x280 .pub-t>small,.pub-f300x250 .pub-t>small{position:absolute;top:16px;left:16px}
+.pub-f336x280 .pub-g,.pub-f300x250 .pub-g{grid-column:2;grid-row:1;text-align:right}.pub-f336x280 .pub-g b{font-size:30px}.pub-f300x250 .pub-g b{font-size:26px}.pub-f336x280 .pub-g small,.pub-f300x250 .pub-g small{display:none}
+.pub-f336x280 .pub-ph,.pub-f300x250 .pub-ph{grid-column:1/-1;grid-row:2;align-self:stretch;width:100%;min-height:0;background:var(--paper)}
+.pub-p.pub-f336x280 .pub-ph,.pub-p.pub-f300x250 .pub-ph{background:none}
+.pub-f336x280 .pub-t strong,.pub-f300x250 .pub-t strong{margin:0 0 4px;font-size:16px}.pub-f300x250 .pub-t strong{font-size:15px;-webkit-line-clamp:1}
+.pub-f336x280 .pub-x b,.pub-f300x250 .pub-x b{font-size:18px}
+.pub-f336x280 .pub-go,.pub-f300x250 .pub-go{grid-column:1/-1;grid-row:4;justify-self:stretch;text-align:center;padding:9px 14px}
+.pub-f336x280 .pub-l,.pub-f300x250 .pub-l{font-size:13px}
+/* 320 × 50 : bandeau de téléphone (le visuel d'annonceur 300 × 50 aussi). */
+.pub-f320x50{grid-template-columns:40px auto minmax(0,1fr);gap:10px;padding:0 12px 0 5px;border-radius:var(--r-s)}
+.pub-i300x50{border-radius:var(--r-s)}
+.pub-f320x50 .pub-ph{width:40px;height:40px;border-radius:8px}.pub-f320x50 .pub-g b{font-size:18px}.pub-f320x50 .pub-g small,.pub-f320x50 .pub-t>small,.pub-f320x50 .pub-go,.pub-f320x50 .pub-d{display:none}
+.pub-f320x50 .pub-t strong{-webkit-line-clamp:1;font-size:13px}.pub-f320x50 .pub-x{font-size:12px;gap:0 6px}.pub-f320x50 .pub-x span{display:none}.pub-f320x50 .pub-l{font-size:12px}
+/* Fiche (colonne d'informations, après « Où l'acheter ») et guide : à gauche de la colonne dès la tablette, centré sur téléphone. */
+.pp .pub-fiche{margin:34px 0}
+.guide .pub-guide{margin:40px 0}
+@media (min-width:761px){.pub-fiche .pub-v,.pub-guide .pub-v{align-items:flex-start}.pub-fiche :is(.pub-e,.pub-mention),.pub-guide :is(.pub-e,.pub-mention){text-align:left}}
+/* Grille d'un rayon : toute la largeur d'une rangée, après la 2e rangée (4 colonnes, ≥ 1001 px : 8 cartes ; 3 colonnes : 6 cartes),
+   après 4 cartes sur téléphone. Un exemplaire par disposition ; trié, components/Sort le garde après la même carte. */
+.products>.pub-rg{grid-column:1/-1;order:2;margin:8px 0 12px;min-width:0}
+.products>.pub-rg-8,.products>.pub-rg-6,.products>.pub-rg-4{display:none}
+@media (min-width:1001px){.products>.pub-rg-8{display:block}}
+@media (min-width:761px) and (max-width:1000px){.products>.pub-rg-6{display:block}}
+@media (max-width:760px){.products>.pub-rg-4{display:block}}
+@media (prefers-reduced-motion:reduce){.pub-go{transition:none}}

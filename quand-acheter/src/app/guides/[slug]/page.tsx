@@ -1,5 +1,6 @@
 import { Fragment } from "react";
 import BonASavoir from "@/components/BonASavoir";
+import EspacePub from "@/components/EspacePub";
 import Facts from "@/components/Facts";
 import { kind, slugify } from "@/lib/collections";
 import { duels } from "@/lib/versus";
@@ -48,13 +49,19 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   for (const p of vieux) { const lo = Math.min(...p.history.map((h) => h.p)), d = p.history.findLast((h) => h.p === lo)!.d; const m = Number(d.slice(5, 7)); basMois.set(m, (basMois.get(m) ?? 0) + 1); }
   const topMois = vieux.length >= 10 ? [...basMois].sort((a, b) => b[1] - a[1]).slice(0, 3) : [];
   const nomMois = (m: number) => new Date(Date.UTC(2026, m - 1, 15)).toLocaleDateString((LANGUE as string) === "nl" ? "nl-BE" : "fr-BE", { month: "long", timeZone: "UTC" });
+  // Espace publicitaire (336 × 280, 300 × 250 sur téléphone) après la 5e partie, sinon la dernière ; loin de « Bon à savoir » (2e) et des baisses (3e) : après les parties d’un guide court.
+  const iPub = g.sections.length > 4 ? 4 : g.sections.length - 1 >= 3 ? g.sections.length - 1 : -1;
   const near = [...new Set([...kin.slice(0, 2), ...peer, ...kin, ...turn])].slice(0, 4);
+  // Une baisse que le guide montre déjà (« En baisse en ce moment », prix du rayon) ne revient pas dans l’espace.
+  const pubGuide = <EspacePub page="guide" cat={g.cat ?? undefined} exclure={[...mid.map((x) => x.p.id), ...picks.map((p) => p.id)]} />;
   return (<article className="guide"><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson([crumbs(["Guides", "/guides/"], [g.title]), ld, ...(g.questions?.length ? [{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: g.questions.map((x) => ({ "@type": "Question", name: x.q, acceptedAnswer: { "@type": "Answer", text: x.r } })) }] : [])]) }} />
     <nav className="pp-crumb" aria-label="Fil d’Ariane"><a href="/">Accueil</a><span aria-hidden="true">/</span><a href="/guides/">Guides</a></nav><h1>{g.title}</h1><p className="muted">Mis à jour le <time dateTime={g.updated}>{new Date(g.updated).toLocaleDateString("fr-BE", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}</time>{prixDu && <>, prix vérifiés le <time dateTime={prixDu}>{new Date(prixDu).toLocaleDateString("fr-BE", { day: "numeric", month: "long", timeZone: "UTC" })}</time></>}</p><p className="lead">{g.answer}</p>
     <div className="g-sum"><h2>L’essentiel</h2><ul>{sum.map(([b, t]) => <li key={t}>{b && <><b>{b}</b>{DP}</>}{t}</li>)}</ul>{g.sections.length > 1 && <nav aria-label="Sommaire"><span>Dans ce guide</span>{g.sections.map((s) => <a key={s.h} href={`#${slugify(s.h)}`}>{s.h}</a>)}</nav>}</div>
     {g.sections.map((s, i) => <Fragment key={s.h}><section id={slugify(s.h)}><h2>{s.h}</h2>{s.p.map((t) => <p key={t}>{t}</p>)}</section>
       {i === Math.min(1, g.sections.length - 1) && <div className="bas-g"><BonASavoir page="guide" guide={g.slug} rayon={g.cat ?? undefined} /></div>}
-      {i === Math.min(2, g.sections.length - 1) && mid.length >= 2 && <aside className="g-mid" aria-label="En baisse en ce moment"><h2>En baisse en ce moment</h2><div className="products">{mid.map((x) => <div key={x.p.id} className="deal"><ProductCard p={x.p} /><p><b>−{Math.round(x.d.off * 100)} %</b> sous son prix habituel ({eur(x.d.median)})</p></div>)}</div></aside>}</Fragment>)}
+      {i === Math.min(2, g.sections.length - 1) && mid.length >= 2 && <aside className="g-mid" aria-label="En baisse en ce moment"><h2>En baisse en ce moment</h2><div className="products">{mid.map((x) => <div key={x.p.id} className="deal"><ProductCard p={x.p} /><p><b>−{Math.round(x.d.off * 100)} %</b> sous son prix habituel ({eur(x.d.median)})</p></div>)}</div></aside>}
+      {i === iPub && pubGuide}</Fragment>)}
+    {iPub < 0 && pubGuide}
     {/* Questions telles qu’on les tape dans Google (Search Console, recherches de 4 mots ou plus) : la réponse en première ligne. */}
     {(g.questions?.length ?? 0) > 0 && <section id="questions" className="g-faq"><h2>Questions fréquentes</h2>{g.questions!.map((x) => <Fragment key={x.q}><h3>{x.q}</h3><p>{x.r}</p></Fragment>)}</section>}
     {gammes.length > 1 && <><h2>Les gammes au prix d’aujourd’hui</h2><div className="qa-wrap" tabIndex={0} role="group" aria-label="Les gammes au prix d’aujourd’hui"><table className="qa-table"><thead><tr><th scope="col">Gamme</th><th scope="col">Dès aujourd’hui</th><th scope="col">Plus bas relevé</th></tr></thead><tbody>{gammes.map(({ f, m }) => <tr key={f.slug}><th scope="row"><a href={`/quand-acheter/${f.slug}/`}>{f.name}</a></th><td>{m.on ? <a href={`/produit/${m.list[0].slug}/`}>{eur(m.min)}</a> : "Indisponible"}</td><td>{eur(m.low)}</td></tr>)}</tbody></table></div></>}

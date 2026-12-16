@@ -6,6 +6,7 @@ import { chefs, uniques } from "@/lib/variantes";
 import { saison } from "@/components/Bande";
 import { rayonsSoldes } from "@/lib/soldes";
 import Banniere from "@/components/Banniere";
+import EspacePub from "@/components/EspacePub";
 import PourVous from "@/components/PourVous";
 import "./accueil.css";
 import Search from "@/components/Search";
@@ -75,6 +76,8 @@ export default function Home() {
       </h1>
       <Search />
     </Hero>
+    {/* Espace publicitaire sous le haut de page (970 × 90 ; 728 × 90 sur tablette, 320 × 50 sur téléphone) : lib/regie. Une bande basse, pour ne pas repousser « À la une ». */}
+    <EspacePub page="accueil" />
     {/* « À la une » est sous la ligne de flottaison : images chargées tard, à la taille affichée (100 px dans .vt-i, 200 px au plus dans .vt-c), pour laisser la bande passante au hero. */}
     <section className="vt" aria-label="À la une">
       <div className={`vt-g${camp.href === "/calendrier/" ? " vt-n" : ""}`}><span className="vt-e">{camp.e}</span><a className="vt-t" href={camp.href}>{camp.t}</a>{camp.s && <p>{camp.s}</p>}

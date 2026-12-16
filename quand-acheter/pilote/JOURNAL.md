@@ -24,6 +24,24 @@ Le bilan du lundi ajoute : les 5 chiffres sur 7 jours comparés à la semaine d'
 
 ---
 
+## 2026-12-16 — rodage
+
+**État** : ✅ tout tourne. Relevé du matin fait (`lastRun` 16/12 03:06), flux bol de 07:45, flux bol et Awin appliqués (07:51), publications réussies à 06:26, 06:52 et 07:52, les deux sites en 200. Une publication a échoué à 02:14 (construction de la variante France, `scripts/france.mjs`), déjà réparée par #435 du propriétaire. Le ticket de veille #436 qu'elle a ouvert se fermera de lui-même au prochain passage de la veille.
+**Chiffres d'hier (15/12)** : 119 visites BE dans Web Analytics (76 FR, 43 NL) · **146 clics** (record) · 77,4 % payés (113 payés : bol 37, Amazon.fr 23, Coolblue 22, DreamLand 21, Amazon BE 10 ; Vanden Borre 6 non payés, retiré du site par #434 hier soir) · relevé ok · publication ok. Awin : 5 ventes en attente sur 7 jours (Coolblue 4, DreamLand 1). bol : 10 ventes ouvertes sur 7 jours, rapport importé hier. Daisycon : Lotana accepté, 10 en attente. **Nouveau : Conrad BE accepté chez Awin.** Objectif ×3 : 113 clics payés hier (base 56 : ×2,0 ; cible 170) ; 15 ventes sur 7 jours (base 8 : ×1,9 ; cible 24).
+**Contrôle des actions passées** :
+- #283 Lettre du jeudi — contrôle le 17/12 (pas encore).
+- #375 / #378 premier écran « Quand acheter » — contrôle le 18/12 (pas encore).
+- #395 mois favorables cliquables — contrôle le 20/12 (pas encore). `li.best` : 7 clics morts sur 7 jours (10 la veille).
+- #185 pages soldes — positions le 24/12, visites le 5/01 (pas encore).
+**Fait aujourd'hui** :
+- #437 (proposition) — Conrad BE branché par son flux Awin (2 fichiers, 5 lignes) : ses prix s'ajoutent aux fiches existantes par code-barres, avec un lien de suivi Awin, sans créer de fiche. Pourquoi : priorité 2, brancher un programme accepté le jour même ; le flux est déjà lu chaque nuit par le serveur. Test : 1 934 fiches reçoivent une offre Conrad (0 avant). Construction arrêtée à 25 min, à 69 785 pages sur 74 505, sans erreur. Limite : le flux ne donne que des pages en néerlandais (conrad.be refuse les robots, la version française n'a pas pu être vérifiée). Effet attendu : des clics `Conrad` dans le compteur dès le lendemain de la fusion, au moins 3 par jour après 7 jours. Contrôle : 7 jours après la fusion.
+- Une seule tâche : #434 et #435 ont changé les fiches hier soir (retrait de Vanden Borre, menu mobile). On mesure d'abord.
+**En attente du propriétaire** : « ok #437 » (Conrad), « ok #408 ». Supprimer les branches déjà fusionnées `pilote/lettre-liste-vide` et `pilote/lastrun-sans-marchand`.
+**Réponses au propriétaire** : rien (aucun nouveau commentaire, aucune décision, aucune demande).
+**Usage** : sur les fiches produit, les clics morts sur le verdict (`div.pp-call`) passent à 28 en 7 jours (23 hier), plus 1 clic rageur. Sur téléphone, 26,9 % des clics des fiches se font dans le premier écran (25,3 % hier).
+**Recherche** : « ikea belgique » à 288 affichages (position 7,5, 0 clic) : toujours rien à faire, IKEA ne paie pas. `/soldes/` en position 8,8 à 9,2 sur trois recherches « soldes … 2027 belgique » (347 affichages en tout, 0 clic).
+**Prochaine idée** : demain 17/12, rendre le verdict des fiches (`div.pp-call`, 28 clics morts) utile au clic, vers l'historique des prix (proposition).
+
 ## 2026-12-15 — rodage
 
 **État** : ✅ tout tourne. Relevé du matin fait (`lastRun` 15/12 05:51 ; fiches vues aujourd'hui : bol 20 555, Vanden Borre 5 719, Coolblue 3 587), second passage fait hier (`repasse` 14/12 16:41), flux bol et Awin appliqués (06:44), publication réussie à 05:18, une autre en cours (08:17), les deux sites en 200. Un échec de publication à 07:06 (construction NL : `nl/patchs.mjs` ne trouvait plus le lien Amazon changé par #424) a déjà été réparé par #425 : rien à faire.

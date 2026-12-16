@@ -15,8 +15,6 @@ export default function Page() {
   const t = new Date().toISOString().slice(0, 10), open = t >= s.from, k = Math.round((Date.parse(open ? s.to : s.from) - Date.parse(t)) / 864e5) + (open ? 1 : 0), n = Number(y), suite = [...soldesFr(n), ...soldesFr(n + 1)].filter((x) => x.from >= s.from).slice(0, 4);
   const faq = [
     { q: `Quand commencent les ${nom.toLowerCase()} ${y} ?`, a: `Le ${jourFr(s.from)} à 8 heures, jusqu’au ${jourFr(s.to)} inclus, en magasin comme sur internet.` },
-    { q: "Comment sont fixées les dates des soldes ?", a: "Par l’arrêté du 27 mai 2019. Les soldes d’hiver commencent le deuxième mercredi de janvier (le premier si le deuxième tombe après le 12), les soldes d’été le dernier mercredi de juin (l’avant-dernier s’il tombe après le 28). Chaque période dure quatre semaines." },
-    { q: "Les dates sont-elles les mêmes partout en France ?", a: ex ? `Non. Pour les ${nom.toLowerCase()} ${y}, ${ex.l.map((x) => `${x.lieux} : à partir du ${jourFr(x.from).replace(/^1 /, "1er ")}`).join(" ; ")}.` : "Non. Quelques départements de l’Est (Meurthe-et-Moselle, Meuse, Moselle, Vosges) et d’outre-mer ont leurs propres dates, publiées chaque année par l’administration." },
     { q: "Un article soldé peut-il être un article neuf ?", a: "Non : seuls les produits proposés à la vente et payés depuis au moins un mois avant le début des soldes peuvent être soldés. Le prix barré doit être le prix le plus bas pratiqué dans les 30 jours précédents." },
     { q: "Les garanties s’appliquent-elles aux articles soldés ?", a: "Oui. La garantie légale de conformité de deux ans et la garantie des vices cachés s’appliquent comme d’habitude. Sur internet, le droit de rétractation de 14 jours reste valable." },
     { q: "Le high-tech baisse-t-il pendant les soldes ?", a: "Surtout les fins de série : téléviseurs de l’année précédente, smartphones remplacés, petit électroménager. Les nouveautés baissent peu. Comparez avec le Black Friday, souvent plus généreux en high-tech." },
@@ -34,11 +32,11 @@ export default function Page() {
       {ex ? ex.l.map((x) => <li key={x.lieux}><b>{x.lieux}</b><span>{nom} {y} à partir du {jourFr(x.from).replace(/^1 /, "1er ")}{x.note ? ` ; ${x.note}` : ""}.</span></li>)
         : <li><b>Est et outre-mer</b><span>Meurthe-et-Moselle, Meuse, Moselle, Vosges et plusieurs territoires d’outre-mer ont leurs propres dates, publiées chaque année.</span></li>}
     </ul>
-    <p><a href="/fr/soldes/dates/">Toutes les dates des soldes {y} et des éditions suivantes</a>.</p>
+    <p><a href="/fr/soldes/dates/">Calendrier des soldes, règle de calcul et fin des soldes</a>.</p>
     <h2>Ce qui baisse vraiment</h2>
     <p>Pendant les soldes, la mode et la maison sont les plus remisées. En high-tech et en électroménager, les vraies promos portent sur les modèles en fin de vie : <a href="/fr/meilleur-moment-pour-acheter/televiseurs/">téléviseurs</a> de l’année précédente, <a href="/fr/meilleur-moment-pour-acheter/smartphones/">smartphones</a> remplacés par un nouveau modèle, <a href="/fr/meilleur-moment-pour-acheter/aspirateurs-robots/">aspirateurs robots</a> et petit électroménager. Pour le reste, le <a href="/fr/black-friday/">Black Friday</a> est souvent plus intéressant.</p>
     <section className="pp-faq qa-faq"><h2>Questions fréquentes</h2>{faq.map((x, i) => <details key={x.q} className="acc" open={i === 0}><summary>{x.q.replace(/ \?$/, " ?")}</summary><p>{x.a}</p></details>)}</section>
-    <section aria-labelledby="fr-silo"><h2 id="fr-silo">Tout sur les soldes</h2><div className="chips"><a href="/fr/soldes/dates/">Dates des soldes {y}</a><a href="/fr/black-friday/">Black Friday</a><a href="/fr/french-days/">French Days</a><a href="/fr/calendrier/">Calendrier des achats</a><a href={"/soldes/"} hrefLang="fr-BE">Soldes en Belgique</a></div></section>
+    <section aria-labelledby="fr-silo"><h2 id="fr-silo">Tout sur les soldes</h2><div className="chips"><a href="/fr/soldes/dates/">Calendrier des soldes</a><a href="/fr/black-friday/">Black Friday</a><a href="/fr/french-days/">French Days</a><a href="/fr/calendrier/">Calendrier des achats</a><a href={"/soldes/"} hrefLang="fr-BE">Soldes en Belgique</a></div></section>
     <p className="fr-note">Dates calculées selon l’arrêté du 27 mai 2019 relatif aux soldes ; vérifiez les dates des départements à part auprès de leur préfecture. Vous êtes en Belgique ? <a href="/soldes/">Les soldes belges</a>.</p>
   </>);
 }

@@ -29,8 +29,6 @@
 "Soldes {0}": "Solden {0}",
 "Dates et règle légale": "Data en wettelijke regel",
 "Vraie ou fausse promo ?": "Echte of valse promo?",
-"Soldes d’hiver {0} Belgique : dates ({1}) et baisses": "Wintersolden {0} België: data ({1}) en prijsdalingen",
-"Toutes les dates des soldes et la règle légale": "Alle data van de solden en de wettelijke regel",
 "Vraie ou fausse promo ? Le test des 30 jours": "Echte of valse promo? De 30-dagentest",
 "Dates des soldes {0}": "Data van de solden {0}",
 "Période d’attente": "Sperperiode",
@@ -38,5 +36,9 @@
 "Les soldes par magasin": "De solden per winkel",
 "Les soldes par rayon": "De solden per categorie",
 "src/lib/soldes-silo.ts::d’hiver": "winter",
-"src/lib/soldes-silo.ts::d’été": "zomer"
+"src/lib/soldes-silo.ts::d’été": "zomer",
+"Soldes d’hiver {0} Belgique : dates et vraies baisses": "Wintersolden {0} België: data en echte prijsdalingen",
+"Les mois où les prix de chaque rayon sont habituellement les plus bas, selon notre calendrier d’achat.": "De maanden waarin de prijzen per categorie gewoonlijk het laagst zijn, volgens onze aankoopkalender.",
+"src/lib/soldes-silo.ts::1er": "1",
+"src/lib/soldes-silo.ts::1er ": "1 "
 }

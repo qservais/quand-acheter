@@ -1,4 +1,5 @@
-import { anAchat } from "./events";
+import { anAchat, sales } from "./events";
+import { GUIDES_FR } from "../../config/langues.mjs";
 import { MORE } from "./guides-data";
 import { LANGUE } from "./langue";
 import { PAYS } from "./pays-site";
@@ -24,7 +25,7 @@ const SOLDES: Guide[] = [
       { h: "Comment nous comparons", p: ["Pour chaque produit, nous prenons le plus bas prix relevé en stock du lundi au Cyber Monday, et le comparons au plus bas des trois mois précédents. Puis nous regardons s’il repasse encore plus bas après le Cyber Monday, jusqu’à la fin des soldes d’hiver."] },
       { h: "Que faire de ces chiffres", p: ["Vous avez raté le Black Friday ? Regardez la courbe du produit sur sa fiche. Si son prix du Black Friday n’a pas été battu depuis, créez une alerte à ce prix : vous serez prévenu s’il y revient pendant les soldes."] }],
     sources: [SPF] },
-  { slug: "quoi-acheter-soldes-hiver", topic: "Prix et promos", short: "Quoi acheter aux soldes d’hiver", title: "Quoi acheter pendant les soldes d’hiver {an}, et quoi attendre", updated: "2026-12-16", annuel: true, bloc: "quoi",
+  { slug: "quoi-acheter-soldes-hiver", topic: "Prix et promos", short: "Quoi acheter aux soldes d’hiver", title: "Quoi acheter pendant les soldes d’hiver {hiver}, et quoi attendre", updated: "2026-12-16", annuel: true, bloc: "quoi",
     description: "Rayon par rayon, les mois où les prix sont habituellement les plus bas : ce qui vaut la peine en janvier et ce qu’il vaut mieux acheter plus tard.",
     answer: "Janvier vaut la peine pour les rayons dont les meilleurs mois l’incluent ; pour les autres, comparez le prix soldé avec le plus bas des 30 jours précédents, ou attendez leur bon mois.",
     sections: [
@@ -54,9 +55,13 @@ const FIRST: Guide[] = [
 ];
 // Guides « annuels » : {an} dans le titre et la description devient l'année d'achat (en décembre, déjà l'année suivante),
 // comme sur les pages « Quand acheter ». Seuls les guides marqués « annuel » (contenu revu) en profitent ; les autres gardent leur année écrite.
-const annee = (g: Guide): Guide => !g.annuel ? g : { ...g, title: g.title.replaceAll("{an}", String(anAchat())), description: g.description.replaceAll("{an}", String(anAchat())) };
+// {hiver} : l'année des prochaines soldes d'hiver (de février à décembre, déjà l'année suivante).
+const hiver = () => { const n = new Date(), t = n.toISOString().slice(0, 10), y = n.getUTCFullYear(); return (sales(y)[0].to >= t ? y : y + 1).toString(); };
+const remplir = (t: string) => t.replaceAll("{an}", String(anAchat())).replaceAll("{hiver}", hiver());
+const annee = (g: Guide): Guide => !g.annuel ? g : { ...g, title: remplir(g.title), description: remplir(g.description) };
 export const GUIDES: Guide[] = [...FIRST, ...MORE, ...(LANGUE === "fr" && PAYS === "BE" ? SOLDES : [])].map(annee);
 // Articles du silo soldes, liés depuis ses pages (src/components/SoldesSilo.tsx).
+if (LANGUE === "fr") for (const g of SOLDES) if (!GUIDES_FR.has(g.slug)) throw new Error(`Guide « ${g.slug} » : à ajouter à GUIDES_FR (config/langues.mjs), il n’a pas de jumelle.`);
 export const GUIDES_SOLDES = ["acheter-decembre-ou-attendre-soldes", "soldes-ou-black-friday", "quoi-acheter-soldes-hiver", "vraie-promo"];
 // Contrôle à la publication : un guide annuel dont le titre affiche une année passée bloque ; les autres sont seulement signalés.
 // On juge la plus petite année du titre : un titre qui cite aussi une année future (« PS6 en 2028 ») est jugé sur l'autre.

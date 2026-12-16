@@ -11,7 +11,7 @@ import { nextSales } from "@/lib/events";
 import { magasinBF } from "@/lib/black-friday";
 import { crumbs, ldJson } from "@/lib/market";
 import { page as share } from "@/lib/share";
-import { jourLong, le, saison, soldesMagasin, soldesMagasins, stats30 } from "@/lib/soldes-silo";
+import { fenetreCourte, jourLong, le, saison, soldesMagasin, soldesMagasins, stats30, vraiesPromosOk } from "@/lib/soldes-silo";
 import { brief } from "@/lib/title";
 // Fille du silo soldes : les soldes d'un magasin suivi (lib/soldes-silo), calquée sur /black-friday/<magasin>/.
 // Ses propres fiches : vraies promos (au moins 5 % sous le plus bas des 30 jours précédents), sinon les prix à viser.
@@ -23,25 +23,25 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const x = soldesMagasin((await params).slug); if (!x) return {};
   const m = x.m, pr = x.baisses[0], title = [`Soldes ${m.name} ${y} : vraies remises et prix à viser`, `Soldes ${m.name} ${y} : vraies remises`].find((t) => t.length <= 60) ?? `Soldes ${m.name} ${y}`;
   const ref = pr ? `En promo aujourd’hui : ${brief(pr.p.name, 40)}, −${Math.round(pr.off * 100)} % sous son plus bas des 30 jours (${eur(pr.bas)}). ` : "";
-  return { ...share({ title, description: `${ref}Soldes ${sa} ${y} chez ${m.name} du ${le(s.from)} au ${le(s.to)} : ${x.suivis.length} produits suivis chaque jour, comparés au plus bas des 30 jours.`, path: x.path, img: `magasin-${m.slug}` }), robots: { index: x.ok, follow: true } };
+  return { ...share({ title, description: `${ref}Soldes ${sa} ${y} chez ${m.name} du ${le(s.from)} au ${le(s.to)} : ${x.suivis.length} produit${x.suivis.length > 1 ? "s" : ""} suivi${x.suivis.length > 1 ? "s" : ""} chaque jour, comparés à leur plus bas récent.`, path: x.path, img: `magasin-${m.slug}` }), robots: { index: x.ok, follow: true } };
 }
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const x = soldesMagasin((await params).slug); if (!x) notFound();
   const m = x.m, run = meta().lastRun?.slice(0, 10) ?? "", open = run >= s.from && run <= s.to, bf = magasinBF(m.slug);
-  const faq = [{ q: `Quand commencent les soldes chez ${m.name} en ${y} ?`, a: `${m.name} suit les dates légales belges : les ${s.name.toLowerCase()} ${y} vont du ${jourLong(s.from)} au ${jourLong(s.to)}, en magasin comme en ligne.` },
+  const faq = [{ q: `Quand commencent les soldes chez ${m.name} en ${y} ?`, a: `${m.name} suit les dates légales belges : les ${s.name.toLowerCase()} ${y} vont du ${jourLong(s.from)} au ${jourLong(s.to)}.` },
     { q: `Les soldes ${m.name} sont-ils de vraies promos ?`, a: x.baisses.length ? `Aujourd’hui, ${x.baisses.length} produit${x.baisses.length > 1 ? "s" : ""} ${m.name} ${x.baisses.length > 1 ? "sont" : "est"} au moins 5 % sous leur plus bas prix des 30 jours précédents, sur ${x.suivis.length} suivis chaque jour.` : `Aujourd’hui, aucun des ${x.suivis.length} produits ${m.name} suivis chaque jour n’est au moins 5 % sous son plus bas prix des 30 jours précédents. Le tableau donne le prix à viser.` },
     { q: `Comment vérifier un prix soldé chez ${m.name} ?`, a: `Le prix barré doit être le plus bas pratiqué par ${m.name} pendant les 30 jours précédents. Ouvrez la fiche du produit : sa courbe montre chaque prix relevé et son plus bas connu.` }];
   return (<><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson([crumbs(["Soldes", "/soldes/"], [`Soldes ${m.name}`, x.path]), { "@context": "https://schema.org", "@type": "FAQPage", ...(run ? { dateModified: run } : {}), mainEntity: faq.map((q) => ({ "@type": "Question", name: q.q, acceptedAnswer: { "@type": "Answer", text: q.a } })) }]) }} />
     <Ariane l={[["Soldes", "/soldes/"], [`Soldes ${m.name}`, x.path]]} />
     <h1 className="qa-h1" data-logo=""><LogoMarchand nom={m.name} />{`Soldes ${m.name} ${y}`}</h1>
-    <p className="lead">{open ? `Les ${s.name.toLowerCase()} ${y} sont en cours jusqu’au ${jourLong(s.to)}.` : `Les ${s.name.toLowerCase()} ${y} ont lieu du ${jourLong(s.from)} au ${jourLong(s.to)}.`} Nous relevons chaque jour le prix de {x.suivis.length} produits {m.name} et le comparons au plus bas des 30 jours précédents, la référence légale des réductions.</p>
+    <p className="lead">{open ? `Les ${s.name.toLowerCase()} ${y} sont en cours jusqu’au ${jourLong(s.to)}.` : `Les ${s.name.toLowerCase()} ${y} ont lieu du ${jourLong(s.from)} au ${jourLong(s.to)}.`} {`Nous relevons chaque jour le prix de ${x.suivis.length} produit${x.suivis.length > 1 ? "s" : ""} ${m.name} et le comparons à son plus bas des 30 jours précédents (la référence légale des réductions) ou, tant que nos relevés sont plus courts, à son plus bas relevé.`}</p>
     <p className="stat">Prix du <time dateTime={run}>{le(run)}</time>.</p>
     <Chiffres30 s={stats30(x.suivis)} />
     {x.baisses.length > 0 ? <section><h2>Les vraies promos {m.name} aujourd’hui</h2><div className="products">{x.baisses.slice(0, 24).map((r) => <div key={r.p.id} className="deal"><ProductCard p={r.p} /><p><b>−{Math.round(r.off * 100)} %</b> sous le plus bas relevé depuis le {le(r.depuis)} ({eur(r.bas)})</p></div>)}</div></section>
       : <section><h2>Pas de vraie promo {m.name} aujourd’hui</h2><p>Aucun produit {m.name} suivi n’est aujourd’hui au moins 5 % sous son plus bas prix des 30 jours précédents. Voici le prix à viser pour les produits les plus suivis.</p></section>}
-    {x.reperes.length > 0 && <><h2>Le prix à viser</h2><div className="qa-wrap" tabIndex={0} role="group" aria-label={`Prix à viser chez ${m.name}`}><table className="qa-table sd-t"><thead><tr><th scope="col">Produit</th><th scope="col">Aujourd’hui</th><th scope="col">Plus bas des 30 jours</th></tr></thead><tbody>
+    {x.reperes.length > 0 && <><h2>Le prix à viser</h2><div className="qa-wrap" tabIndex={0} role="group" aria-label={`Prix à viser chez ${m.name}`}><table className="qa-table sd-t"><thead><tr><th scope="col">Produit</th><th scope="col">Aujourd’hui</th><th scope="col">{x.reperes[0] && fenetreCourte(x.reperes[0].depuis, run) ? "Plus bas relevé" : "Plus bas des 30 jours"}</th></tr></thead><tbody>
       {x.reperes.map((r) => <tr key={r.p.id}><th scope="row"><a href={`/produit/${r.p.slug}/`}><Name name={r.p.name} /></a></th><td><b>{eur(r.prix)}</b></td><td>{eur(r.bas)}<small>depuis le {le(r.depuis)}</small></td></tr>)}</tbody></table></div></>}
     <section className="pp-faq qa-faq"><h2>Questions fréquentes</h2>{faq.map((q, i) => <details key={q.q} className="acc" open={i === 0}><summary>{q.q.replace(/ \?/g, " ?")}</summary><p>{q.a}</p></details>)}</section>
-    <section><h2>À voir aussi</h2><div className="chips"><a href={m.path}>Tous les prix {m.name}</a>{bf?.ok && <a href={bf.path}>Black Friday chez {m.name}</a>}<a href="/soldes/vraies-promos/">Vraie ou fausse promo ?</a></div></section>
+    <section><h2>À voir aussi</h2><div className="chips"><a href={m.path}>Tous les prix {m.name}</a>{bf?.ok && <a href={bf.path}>Black Friday chez {m.name}</a>}{vraiesPromosOk() && <a href="/soldes/vraies-promos/">Vraie ou fausse promo ?</a>}</div></section>
     <SoldesSilo ici={x.path} /></>);
 }

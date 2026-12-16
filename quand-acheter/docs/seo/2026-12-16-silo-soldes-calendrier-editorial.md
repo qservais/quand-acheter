@@ -13,13 +13,13 @@ But : que /soldes/ (et /fr/soldes/) gagnent en visibilité à chaque édition, s
 | Page | Rôle | Mot-clé cible | Indexée si |
 |---|---|---|---|
 | /soldes/ | Mère BE | soldes belgique, soldes d’hiver {année} (titre « Soldes d’hiver {année} Belgique » en hiver) | toujours |
-| /soldes/dates/ | Fille | dates soldes belgique {année}, date soldes hiver {année}, fin des soldes | toujours |
+| /soldes/dates/ | Fille | calendrier des soldes {année} et {année+1}, fin des soldes, prochaines soldes, soldes {année+1}, règle de calcul (la mère garde « soldes d’hiver {année} ») | toujours |
 | /soldes/periode-d-attente/ | Fille | période d’attente soldes, présoldes {année} | toujours |
 | /soldes/vraies-promos/ | Fille | soldes vraie ou fausse promo, prix de référence 30 jours | ≥ 8 vraies promos (`VP_MIN`) |
 | /soldes/magasins/{magasin}/ | Fille | soldes {magasin} {année} | magasin `ok` et ≥ 20 fiches suivies (`MAG_MIN`) |
 | /soldes/{rayon}/ | Fille (existante) | soldes {rayon} {année} | ≥ 8 produits suivis (`rayonsSoldes`) |
 | /fr/soldes/ | Mère FR | soldes d’hiver {année} | toujours |
-| /fr/soldes/dates/ | Fille FR | date soldes hiver {année}, fin des soldes, soldes {département} | toujours |
+| /fr/soldes/dates/ | Fille FR | calendrier des soldes {année} et {année+1}, fin des soldes, règle de calcul, soldes {département} | toujours |
 
 **Règle : un visuel + une donnée unique par page.** Pas de paragraphe générique : chaque bloc porte un fait vérifiable, un chiffre des relevés, une règle sourcée ou un conseil actionnable. Une page sans donnée propre reste hors index (ou n’est pas créée).
 
@@ -36,9 +36,9 @@ But : que /soldes/ (et /fr/soldes/) gagnent en visibilité à chaque édition, s
 
 | Article | Angle (sans viser les mots-clés des filles) | Donnée et visuel |
 |---|---|---|
-| /guides/acheter-decembre-ou-attendre-soldes/ | acheter en décembre ou attendre | décembre précédent contre soldes de janvier (s’affiche dès 20 produits mesurés dans les deux périodes ; sinon la page le dit), tableau par rayon : part au plus bas des 30 j |
+| /guides/acheter-decembre-ou-attendre-soldes/ | acheter en décembre ou attendre (hors index et hors plan du site tant que la comparaison n’est pas chiffrée) | décembre précédent contre soldes de janvier (s’affiche dès 20 produits mesurés dans les deux périodes ; sinon la page le dit), tableau par rayon : part au plus bas des 30 j |
 | /guides/soldes-ou-black-friday/ | Black Friday contre soldes | bilan du dernier Black Friday et produits repassés sous ce prix jusqu’à la fin des soldes d’hiver (`lib/black-friday`) |
-| /guides/quoi-acheter-soldes-hiver/ (annuel, {an}) | quoi acheter en janvier, quoi attendre | tableau des rayons : meilleurs mois (`config/categories.mjs`) |
+| /guides/quoi-acheter-soldes-hiver/ (annuel, {hiver} = année des prochaines soldes d’hiver) | quoi acheter en janvier, quoi attendre | tableau des rayons : meilleurs mois (`config/categories.mjs`) |
 | /guides/vraie-promo/ (existant, enrichi) | reconnaître une vraie promo, toute l’année | courbe d’un vrai produit + chiffres du jour |
 
 Pas de nouvel article « fausse promo pendant les soldes » : il aurait doublé le guide existant /guides/vraie-promo/ et la fille /soldes/vraies-promos/ ; le guide existant reçoit la courbe et les chiffres.
@@ -53,17 +53,22 @@ Krëfel, MediaMarkt, Fnac et Vanden Borre ne sont pas relevés (MediaMarkt est d
 
 | Quand | Action |
 |---|---|
-| J-120 (fin août / début mars) | France : rafraîchir /fr/soldes/ et /fr/soldes/dates/ (la demande « soldes d’hiver {année} » démarre en septembre). Vérifier les titres de l’édition suivante. |
+| J-120 (fin août / début mars ; F-120 environ pour la France) | France : rafraîchir /fr/soldes/ et /fr/soldes/dates/ (la demande « soldes d’hiver {année} » démarre en septembre). Vérifier les titres de l’édition suivante. |
 | J-90 à J-60 | Belgique : relire /soldes/ et /soldes/dates/ ; vérifier dans GSC les requêtes « soldes {année} », ajuster l’extrait. |
-| J-31 | Début de la période d’attente (hiver : 2-3 décembre ; été : 31 mai-1er juin). Pousser /soldes/periode-d-attente/ (réseaux, lettre). |
-| J-25 (≈ début décembre / fin mai) | France : saisir les dates à part de l’édition dans `exceptions.ts` dès leur publication par service-public.gouv.fr. |
+| J-31 / J-30 | Début de la période d’attente (hiver : 2 ou 3 décembre ; été : 1er juin). Pousser /soldes/periode-d-attente/ (réseaux, lettre). |
 | J-10 | Bandeau et bande du site passent aux soldes (automatique). Lettre « prix à viser ». |
-| J | Ouverture BE. Bandeau : « Vraie ou fausse promo ? ». Partage de /soldes/vraies-promos/ et des pages magasin. |
-| J+2 à J+4 | Ouverture France (hiver : mercredi de la 2e semaine ; été : fin juin, avant la BE). |
-| J+12 environ | France : « 2e démarque » ; relance /fr/soldes/. |
-| Dernière semaine | « fin des soldes » : relance /soldes/dates/ et /fr/soldes/dates/. |
-| J+29 / J+31 | Fin BE (31 janvier, 31 juillet), puis fin France. |
+| J | Ouverture BE. Bandeau : « Vraie ou fausse promo ? » (seulement si au moins 8 vraies promos). Partage de /soldes/vraies-promos/ et des pages magasin. |
+| J+28 à J+30 | Fin BE : 31 janvier ou 31 juillet (J+29 en hiver 2027, qui ouvre le 2 ; J+28 en hiver 2028, qui ouvre le 3 ; J+30 en été). Relance /soldes/dates/ (« fin des soldes ») la dernière semaine. |
 | J+35 | Bilan chiffré de l’édition (future page fille) ; relire les articles (leurs blocs se mettent à jour seuls) ; noter dans GSC positions et CTR de chaque fille. |
+
+Jalons France, ancrés sur F = premier jour des soldes français (mercredi, 8 h), pas sur la date belge : l’écart varie (hiver 2027 : F = J+4 ; hiver 2028 : F = J+9 ; été : F tombe avant J, fin juin).
+
+| Quand | Action |
+|---|---|
+| F-25 environ | Saisir les dates à part de l’édition dans `exceptions.ts` dès leur publication (service-public.gouv.fr). |
+| F | Ouverture France : relance /fr/soldes/ et /fr/soldes/dates/. |
+| F+7 à F+14 | « 2e démarque » ; relance /fr/soldes/. |
+| F+21 à F+27 | « fin des soldes » : relance /fr/soldes/dates/ ; fin le mardi F+27. |
 
 ## Jalons datés
 

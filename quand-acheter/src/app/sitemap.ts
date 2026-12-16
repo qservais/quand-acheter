@@ -12,7 +12,7 @@ import { duels } from "@/lib/versus";
 import { magasins } from "@/lib/magasins";
 import { GUIDES } from "@/lib/guides";
 import { rayonsSoldes } from "@/lib/soldes";
-import { soldesMagasins, vraiesPromos, vraiesPromosOk } from "@/lib/soldes-silo";
+import { blocOk, soldesMagasins, vraiesPromos, vraiesPromosOk } from "@/lib/soldes-silo";
 import { LANGUE } from "@/lib/langue";
 import { ADRESSE, mazout } from "@/lib/mazout";
 import { changed, latest, latestAll } from "@/lib/changed";
@@ -43,6 +43,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...pasChers().filter((x) => x.ok).map((x) => ({ url: SITE_URL + x.path, lastModified: latest(x.items) })),
     ...pagesTcg().filter((x) => x.ok).map((x) => ({ url: SITE_URL + x.path, lastModified: latest(x.items) })),
     ...duels().map((d) => ({ url: u(`/comparer/${d.slug}`), lastModified: latest([...d.a.list, ...d.b.list]) })),
-    ...GUIDES.map((g) => ({ url: u(`/guides/${g.slug}`), lastModified: g.updated })),
+    ...GUIDES.filter((g) => blocOk(g.bloc)).map((g) => ({ url: u(`/guides/${g.slug}`), lastModified: g.updated })),
     ...allProducts().filter(listed).map((p) => ({ url: u(`/produit/${p.slug}`), lastModified: changed(p) }))];
 }

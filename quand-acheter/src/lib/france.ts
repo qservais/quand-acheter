@@ -4,6 +4,7 @@ import { category, navCategories, product } from "./data";
 import { indexableFr, releveFr } from "./fiche-pays";
 import { duels } from "./versus";
 import { PAS_EN_FRANCE } from "../../config/merchants.mjs";
+import { GUIDES_FR } from "../../config/langues.mjs";
 const iso = (d: Date) => d.toISOString().slice(0, 10), at = (y: number, m: number, d: number) => new Date(Date.UTC(y, m - 1, d));
 const plus = (d: Date, j: number) => new Date(+d + j * 864e5);
 import { mercredis, soldesFr } from "./soldes-fr";
@@ -24,7 +25,7 @@ export function frenchDays(y: number) {
 export const rayonsFr = () => navCategories;
 // Pages belges sans jumelle France ouverte aux moteurs : elles parlent des magasins ou des prix belges (noindex sur /fr/).
 // Silo soldes : seules les dates (/soldes/dates/ <-> /fr/soldes/dates/) ont une jumelle ; rayons, magasins, période d’attente et vraies promos sont belges.
-const BELGES = [/^\/magasin\//, /^\/black-friday\/[^/]+\/$/, /^\/quand-acheter\/mazout\/$/, /^\/barometre\/$/, /^\/moins-cher\/$/, /^\/baisses\/$/, /^\/newsletter\/$/, /^\/mes-produits\/$/, /^\/soldes\/(?!dates\/$).+\/$/];
+const BELGES = [/^\/magasin\//, /^\/black-friday\/[^/]+\/$/, /^\/quand-acheter\/mazout\/$/, /^\/barometre\/$/, /^\/moins-cher\/$/, /^\/baisses\/$/, /^\/newsletter\/$/, /^\/mes-produits\/$/, /^\/soldes\/(?!dates\/$).+\/$/, (c: string) => { const g = /^\/guides\/([^/]+)\/$/.exec(c); return !!g && GUIDES_FR.has(g[1]); }];
 // Pages propres à la France, sans jumelle belge.
 export const SEULES_FR = new Set(["/fr/french-days/"]);
 // La variante France (scripts/france.mjs, Worker sur quandacheter.com/fr/*) est-elle en ligne ? Le job « neuf » de publier.yml
@@ -43,7 +44,7 @@ export function versFr(chemin: string): string | null {
     if (chemin.startsWith(RAYON)) { const s = chemin.slice(RAYON.length).replace(/\/$/, ""); return rayonsFr().some((c) => c.slug === s) ? `/fr${RAYON}${s}/` : null; }
     return null;
   }
-  if (!chemin.startsWith("/") || chemin.startsWith("/fr/") || /^\/(api|pilote|partage)\//.test(chemin) || BELGES.some((r) => r.test(chemin))) return null;
+  if (!chemin.startsWith("/") || chemin.startsWith("/fr/") || /^\/(api|pilote|partage)\//.test(chemin) || BELGES.some((r) => typeof r === "function" ? r(chemin) : r.test(chemin))) return null;
   const f = /^\/produit\/([^/]+)\/$/.exec(chemin); if (f) { const p = product(f[1]); return p && indexableFr(p) ? `/fr${chemin}` : null; }
   // Comparatif : la variante France forme ses duels sur ses propres fiches, sans les magasins qui ne livrent pas la France (bol…).
   // Un modèle qui n'a que de ces fiches n'y existe pas, ni le duel : pas de lien vers une page absente.
@@ -55,7 +56,7 @@ export function versFr(chemin: string): string | null {
 // fiche lue sur le site néerlandais (mêmes offres, même calcul indexableFr). Vrai si la jumelle belge de cette page a une jumelle France ouverte aux moteurs.
 export function jumelleFrOuverte(chemin: string): boolean {
   if (FIXES.has(chemin)) return true;
-  if (!EN_LIGNE || /^\/(api|pilote|partage)\//.test(chemin) || BELGES.some((r) => r.test(chemin))) return false;
+  if (!EN_LIGNE || /^\/(api|pilote|partage)\//.test(chemin) || BELGES.some((r) => typeof r === "function" ? r(chemin) : r.test(chemin))) return false;
   const f = /^\/produit\/([^/]+)\/$/.exec(chemin); if (f) { const p = product(f[1]); return !!p && indexableFr(p); }
   return true;
 }

@@ -1,6 +1,6 @@
 {
  "jour": "2026-12-15",
- "genere": "2026-12-16T01:23:56.859Z",
+ "genere": "2026-12-16T05:50:46.547Z",
  "visites": {
   "total": 3769,
   "belgique": 119,
@@ -1166,11 +1166,11 @@
  },
  "couverture": {
   "bol": {
-   "fiches": 24533,
+   "fiches": 24807,
    "avecOffrePayante": 0
   },
   "coolblue": {
-   "fiches": 4240,
+   "fiches": 4640,
    "avecOffrePayante": 0
   },
   "costway": {
@@ -1194,11 +1194,11 @@
    "avecOffrePayante": 588
   },
   "zooplus": {
-   "fiches": 1222,
-   "avecOffrePayante": 291
+   "fiches": 1252,
+   "avecOffrePayante": 292
   },
   "zooplusnl": {
-   "fiches": 1121,
+   "fiches": 1137,
    "avecOffrePayante": 0
   }
  },

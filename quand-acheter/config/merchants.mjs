@@ -64,6 +64,10 @@ export const MERCHANTS = [
   // Ses prix s'ajoutent, par code-barres, aux fiches existantes ; aucune fiche créée (flux en anglais et en néerlandais). Livre la Belgique et les Pays-Bas.
   { id: "joybuy", livre: ["BE"], name: "Joybuy", country: "BE", origin: "https://www.joybuy.nl", listOnly: true, sansCreation: true, awin: "123930", productUrl: /joybuy\.nl\//,
     affiliate: (url) => `https://www.awin1.com/cread.php?awinmid=123930&awinaffid=${process.env.AWIN_AFFID || "3171293"}&ued=${encodeURIComponent(url)}` },
+  // Conrad BE (annonceur Awin 127983, accepté le 15 décembre 2026) : seulement par son flux Awin, aucune lecture de son site.
+  // Ses prix s'ajoutent, par code-barres, aux fiches existantes ; aucune fiche créée. Le flux donne la page néerlandaise, gardée telle quelle.
+  { id: "conrad", livre: ["BE"], name: "Conrad", country: "BE", origin: "https://www.conrad.be", listOnly: true, sansCreation: true, awin: "127983", productUrl: /conrad\.be\/(fr|nl)\/p\//,
+    affiliate: (url) => `https://www.awin1.com/cread.php?awinmid=127983&awinaffid=${process.env.AWIN_AFFID || "3171293"}&ued=${encodeURIComponent(url)}` },
   { id: "steam", livre: ["BE", "FR"], name: "Steam", country: "BE", origin: "https://store.steampowered.com", listOnly: true, productUrl: /store\.steampowered\.com\/app\//, affiliate: (u) => u },
   // Costway (meubles, jardin, jouets, puériculture, animalerie ; Effinity, programme « Costway - Standard & Network », accepté le 10 décembre 2026) : livre la France, pas la Belgique.
   // Fiches France seulement (SEULS_FR) : sur quandacheter.com/fr/ uniquement. Prix et nouvelles fiches par son flux produits Effinity

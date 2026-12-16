@@ -10,6 +10,11 @@ import { crumbs, date, ldJson } from "@/lib/market";
 import { page as share } from "@/lib/share";
 import { enSoldes, promos, rayonsSoldes, soldesRayon, suivis } from "@/lib/soldes";
 import { brief } from "@/lib/title";
+import { LANGUE } from "@/lib/langue";
+import SoldesSilo from "@/components/SoldesSilo";
+import { Chiffres30 } from "@/components/BlocSoldes";
+import { stats30, vraiesPromosOk } from "@/lib/soldes-silo";
+import { PAYS } from "@/lib/pays-site";
 // Vraies remises des soldes, rayon par rayon : prix du jour contre plus bas relevé des 30 jours précédents.
 const s = nextSales(), year = s.from.slice(0, 4);
 // « Aspirateurs balais » → « aspirateurs balais » ; « LEGO » et « GPS » gardent leurs majuscules.
@@ -32,10 +37,12 @@ export default async function Page({ params }: { params: Promise<{ rayon: string
     <Ariane l={[["Soldes", "/soldes/"], [c.name, `/soldes/${c.slug}/`]]} />
     <h1 className="h-ic"><Icon id="soldes" className="ic-xl" /><span>{open ? `Soldes ${minuscule(c.name)} ${year} : vraies remises` : `Soldes ${minuscule(c.name)} ${year} : les prix à viser`}</span></h1>
     <p className="stat">Prix du <time dateTime={run}>{date(run)}</time>.</p>
+    {LANGUE === "fr" && PAYS === "BE" && <Chiffres30 s={stats30(suivis(c.slug))} />}
     {baisses.length > 0 ? <section><h2>Sous leur plus bas des 30 jours</h2><div className="products">{baisses.slice(0, 24).map((x) => <div key={x.p.id} className="deal"><ProductCard p={x.p} /><p><b>−{Math.round(x.off * 100)} %</b> sous le plus bas relevé depuis le {date(x.depuis)} ({eur(x.bas)})</p></div>)}</div></section>
       : <section><h2>Pas de vraie promo aujourd’hui</h2><p>Aucun produit de ce rayon n’est aujourd’hui moins cher que son plus bas prix des 30 jours précédents. Voici le prix à viser pour les produits les plus suivis.</p>
-        <div className="qa-wrap" tabIndex={0} role="group" aria-label="Prix à viser"><table className="qa-table"><thead><tr><th scope="col">Produit</th><th scope="col">Aujourd’hui</th><th scope="col">Plus bas des 30 jours</th></tr></thead><tbody>{reperes.map((x) => <tr key={x.p.id}><th scope="row"><a href={`/produit/${x.p.slug}/`}><Name name={x.p.name} /></a></th><td><b>{eur(x.prix)}</b></td><td>{eur(x.bas)}<small>depuis le {date(x.depuis)}</small></td></tr>)}</tbody></table></div></section>}
+        <div className="qa-wrap" tabIndex={0} role="group" aria-label="Prix à viser"><table className="qa-table sd-t"><thead><tr><th scope="col">Produit</th><th scope="col">Aujourd’hui</th><th scope="col">Plus bas des 30 jours</th></tr></thead><tbody>{reperes.map((x) => <tr key={x.p.id}><th scope="row"><a href={`/produit/${x.p.slug}/`}><Name name={x.p.name} /></a></th><td><b>{eur(x.prix)}</b></td><td>{eur(x.bas)}<small>depuis le {date(x.depuis)}</small></td></tr>)}</tbody></table></div></section>}
     {/* Dates des soldes et règle de calcul : sous les produits, les remises d'abord. */}
     <p className="lead ls-apres">{open ? `${s.name} ${year} en cours jusqu’au ${date(s.to)}.` : `${s.name} ${year} du ${date(s.from)} au ${date(s.to)}.`} En Belgique, une réduction annoncée se calcule sur le prix le plus bas des 30 jours précédents : c’est cette comparaison que nous faisons ici.</p>
-    <div className="chips"><a href="/soldes/">Toutes les dates des soldes</a><a href={`/meilleur-moment-pour-acheter/${c.slug}/`}>Quand acheter {c.one} ?</a><a href="/baisses/">Les vraies promos du jour</a></div></>);
+    <div className="chips"><a href="/soldes/">Toutes les dates des soldes</a>{LANGUE === "fr" && <a href="/soldes/dates/">Dates et règle légale</a>}{LANGUE === "fr" && PAYS === "BE" && vraiesPromosOk() && <a href="/soldes/vraies-promos/">Vraie ou fausse promo ?</a>}<a href={`/meilleur-moment-pour-acheter/${c.slug}/`}>Quand acheter {c.one} ?</a><a href="/baisses/">Les vraies promos du jour</a></div>
+    <SoldesSilo ici={`/soldes/${c.slug}/`} /></>);
 }

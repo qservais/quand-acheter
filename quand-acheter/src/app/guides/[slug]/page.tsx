@@ -2,6 +2,9 @@ import { Fragment } from "react";
 import BonASavoir from "@/components/BonASavoir";
 import EspacePub from "@/components/EspacePub";
 import Facts from "@/components/Facts";
+import BlocSoldes, { chapeau } from "@/components/BlocSoldes";
+import { blocOk } from "@/lib/soldes-silo";
+import SoldesSilo from "@/components/SoldesSilo";
 import { kind, slugify } from "@/lib/collections";
 import { duels } from "@/lib/versus";
 import { fromFamily } from "@/lib/models";
@@ -27,7 +30,8 @@ const coupe = (t: string): [string, string] => { const m = t.match(/^(.{2,48}?)\
 const points = (g: NonNullable<ReturnType<typeof get>>): [string, string][] => g.resume?.map(coupe) ?? g.sections.map((s) => [s.h, phrase(s.p[0])]);
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const g = get((await params).slug); if (!g) return {};
-  return share({ title: g.title, description: g.description, path: `/guides/${g.slug}/`, img: `guide-${g.slug}` });
+  // Guide du silo soldes sans données suffisantes (lib/soldes-silo, blocOk) : en ligne, hors index et hors plan du site.
+  return { ...share({ title: g.title, description: g.description, path: `/guides/${g.slug}/`, img: `guide-${g.slug}` }), ...(blocOk(g.bloc) ? {} : { robots: { index: false, follow: true } }) };
 }
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const g = get((await params).slug); if (!g) notFound();
@@ -55,9 +59,11 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   // Une baisse que le guide montre déjà (« En baisse en ce moment », prix du rayon) ne revient pas dans l’espace.
   const pubGuide = <EspacePub page="guide" cat={g.cat ?? undefined} exclure={[...mid.map((x) => x.p.id), ...picks.map((p) => p.id)]} />;
   return (<article className="guide"><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson([crumbs(["Guides", "/guides/"], [g.title]), ld, ...(g.questions?.length ? [{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: g.questions.map((x) => ({ "@type": "Question", name: x.q, acceptedAnswer: { "@type": "Answer", text: x.r } })) }] : [])]) }} />
-    <nav className="pp-crumb" aria-label="Fil d’Ariane"><a href="/">Accueil</a><span aria-hidden="true">/</span><a href="/guides/">Guides</a></nav><h1>{g.title}</h1><p className="muted">Mis à jour le <time dateTime={g.updated}>{new Date(g.updated).toLocaleDateString("fr-BE", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}</time>{prixDu && <>, prix vérifiés le <time dateTime={prixDu}>{new Date(prixDu).toLocaleDateString("fr-BE", { day: "numeric", month: "long", timeZone: "UTC" })}</time></>}</p><p className="lead">{g.answer}</p>
+    <nav className="pp-crumb" aria-label="Fil d’Ariane"><a href="/">Accueil</a><span aria-hidden="true">/</span><a href="/guides/">Guides</a></nav><h1>{g.title}</h1><p className="muted">Mis à jour le <time dateTime={g.updated}>{new Date(g.updated).toLocaleDateString("fr-BE", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}</time>{prixDu && <>, prix vérifiés le <time dateTime={prixDu}>{new Date(prixDu).toLocaleDateString("fr-BE", { day: "numeric", month: "long", timeZone: "UTC" })}</time></>}</p><p className="lead">{chapeau(g) ?? g.answer}</p>
     <div className="g-sum"><h2>L’essentiel</h2><ul>{sum.map(([b, t]) => <li key={t}>{b && <><b>{b}</b>{DP}</>}{t}</li>)}</ul>{g.sections.length > 1 && <nav aria-label="Sommaire"><span>Dans ce guide</span>{g.sections.map((s) => <a key={s.h} href={`#${slugify(s.h)}`}>{s.h}</a>)}</nav>}</div>
     {g.sections.map((s, i) => <Fragment key={s.h}><section id={slugify(s.h)}><h2>{s.h}</h2>{s.p.map((t) => <p key={t}>{t}</p>)}</section>
+      {/* Articles du silo soldes : leurs chiffres (calculés à chaque publication) après la première partie. */}
+      {i === 0 && g.bloc && <BlocSoldes id={g.bloc} />}
       {i === Math.min(1, g.sections.length - 1) && <div className="bas-g"><BonASavoir page="guide" guide={g.slug} rayon={g.cat ?? undefined} /></div>}
       {i === Math.min(2, g.sections.length - 1) && mid.length >= 2 && <aside className="g-mid" aria-label="En baisse en ce moment"><h2>En baisse en ce moment</h2><div className="products">{mid.map((x) => <div key={x.p.id} className="deal"><ProductCard p={x.p} /><p><b>−{Math.round(x.d.off * 100)} %</b> sous son prix habituel ({eur(x.d.median)})</p></div>)}</div></aside>}
       {i === iPub && pubGuide}</Fragment>)}
@@ -71,6 +77,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     {c && <><h2>Par budget et par modèle</h2><div className="chips">{kind("budget").filter((x) => x.cat === c.slug).map((x) => <a key={x.slug} href={x.path}>{x.h1}</a>)}{duels().filter((d) => d.a.cat === c.slug).slice(0, 6).map((d) => <a key={d.slug} href={`/comparer/${d.slug}/`}>{d.a.full} ou {d.b.full}</a>)}<a href={`/meilleur-moment-pour-acheter/${c.slug}/`}>Quand acheter {c.one}</a></div></>}
     {/* Lien vers la méthode : d’où viennent les prix et le verdict cités dans le guide. */}
     {c && <p className="muted">Comment les prix de ce guide sont relevés et jugés : <a href="/methodologie/">notre méthode</a>.</p>}
+    {g.bloc && <SoldesSilo ici={`/guides/${g.slug}/`} rayons={false} />}
     <h2>À lire aussi</h2><div className="gl two">{near.map((x) => <a key={x.slug} href={`/guides/${x.slug}/`}><span><b>{x.title}</b><small>{x.description}</small></span></a>)}</div>
     {!c && <><h2>Par catégorie</h2><div className="chips">{navCategories.map((x) => <a key={x.slug} href={`/meilleur-moment-pour-acheter/${x.slug}/`}>{x.name}</a>)}</div></>}
   </article>);

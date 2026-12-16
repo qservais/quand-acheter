@@ -66,9 +66,11 @@ const estAxe = (n) => ts.isStringLiteral(n.literal) && (Object.hasOwn(TEXTES, n.
 const IGNORES = new Set(["node_modules", ".next", "out", ".nl", ".france", "data", "nl", "france", "extension"]);
 fs.rmSync(path.join(DEST, "src"), { recursive: true, force: true }); fs.rmSync(path.join(DEST, "config"), { recursive: true, force: true }); fs.rmSync(path.join(DEST, "functions"), { recursive: true, force: true }); fs.mkdirSync(DEST, { recursive: true });
 const LANGUE = /^(src\/|config\/(categories|families|icons|site|merchants|sellers|bannieres|partenaires|consommations)\.mjs$)/;
+// Filles du silo soldes pas encore traduites : absentes du site néerlandais, liens réservés au français (LANGUE, src/components/SoldesSilo.tsx), hors sitemap.
+const PAS_NL = new Set(["src/app/soldes/dates", "src/app/soldes/periode-d-attente", "src/app/soldes/vraies-promos", "src/app/soldes/magasins"]);
 const copier = (d) => { for (const e of fs.readdirSync(path.join(RACINE, d), { withFileTypes: true })) {
   const r = path.posix.join(d, e.name); if (!d && (IGNORES.has(e.name) || /\.(png|tsbuildinfo)$/.test(e.name) || !/^(src|config|public|functions|worker|scripts|package\.json|tsconfig\.json|next\.config\.ts|next-env\.d\.ts)$/.test(e.name))) continue;
-  if (r === "src/app/fr") continue; // Section France : seulement sur quandacheter.com (config/marchands-fr.mjs est copié : src/lib/pays.ts le lit, sans rien afficher ici).
+  if (r === "src/app/fr" || PAS_NL.has(r)) continue; // Section France : seulement sur quandacheter.com (config/marchands-fr.mjs est copié : src/lib/pays.ts le lit, sans rien afficher ici).
   if (e.isDirectory()) { copier(r); continue; }
   let cible = r; if (r.startsWith("src/app/")) cible = r.split("/").map((s) => { const x = s.replace(/\.xml$/, ""); return Object.hasOwn(SEGMENTS, x) ? s.replace(x, SEGMENTS[x]) : s; }).join("/");
   const de = path.join(RACINE, r), a = path.join(DEST, cible); fs.mkdirSync(path.dirname(a), { recursive: true });

@@ -12,6 +12,8 @@ import { duels } from "@/lib/versus";
 import { magasins } from "@/lib/magasins";
 import { GUIDES } from "@/lib/guides";
 import { rayonsSoldes } from "@/lib/soldes";
+import { blocOk, soldesMagasins, vraiesPromos, vraiesPromosOk } from "@/lib/soldes-silo";
+import { LANGUE } from "@/lib/langue";
 import { ADRESSE, mazout } from "@/lib/mazout";
 import { changed, latest, latestAll } from "@/lib/changed";
 import { magasinsBF } from "@/lib/black-friday";
@@ -25,6 +27,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...["/calendrier", "/ajouter", "/contact", "/a-propos", "/methodologie", "/mentions-legales", "/confidentialite", "/robot", ...(STORE ? ["/extension"] : [])].map((x) => ({ url: u(x) })), { url: u("/guides"), lastModified: guides },
     ...categories.map((c) => ({ url: u(`/meilleur-moment-pour-acheter/${c.slug}`), lastModified: latest(byCategory(c.slug)) })),
     ...rayonsSoldes().map((c) => ({ url: u(`/soldes/${c.slug}`), lastModified: latest(byCategory(c.slug)) })),
+    // Filles du silo soldes (lib/soldes-silo) : en français seulement (absentes du site néerlandais), indexables seulement.
+    ...(LANGUE === "fr" ? [{ url: u("/soldes/dates"), lastModified: all }, { url: u("/soldes/periode-d-attente"), lastModified: all },
+      ...(vraiesPromosOk() ? [{ url: u("/soldes/vraies-promos"), lastModified: latest(vraiesPromos().map((x) => x.p)) }] : []),
+      ...soldesMagasins().filter((x) => x.ok).map((x) => ({ url: SITE_URL + x.path, lastModified: latest(x.suivis) }))] : []),
     ...families.map((x) => ({ url: u(`/quand-acheter/${x.slug}`), lastModified: latest(members(x)) })),
     ...(mazout() ? [{ url: SITE_URL + ADRESSE, lastModified: mazout()!.jour }] : []),
     ...collections().filter((c) => c.ok).map((c) => ({ url: SITE_URL + c.path, lastModified: latest(c.items) })),
@@ -37,6 +43,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...pasChers().filter((x) => x.ok).map((x) => ({ url: SITE_URL + x.path, lastModified: latest(x.items) })),
     ...pagesTcg().filter((x) => x.ok).map((x) => ({ url: SITE_URL + x.path, lastModified: latest(x.items) })),
     ...duels().map((d) => ({ url: u(`/comparer/${d.slug}`), lastModified: latest([...d.a.list, ...d.b.list]) })),
-    ...GUIDES.map((g) => ({ url: u(`/guides/${g.slug}`), lastModified: g.updated })),
+    ...GUIDES.filter((g) => blocOk(g.bloc)).map((g) => ({ url: u(`/guides/${g.slug}`), lastModified: g.updated })),
     ...allProducts().filter(listed).map((p) => ({ url: u(`/produit/${p.slug}`), lastModified: changed(p) }))];
 }

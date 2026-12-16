@@ -12,13 +12,17 @@ import { page as share } from "@/lib/share";
 import { sansMarque } from "@/lib/titres";
 import { SITE_NAME } from "../../../config/site.mjs";
 import { rayonsSoldes } from "@/lib/soldes";
+import { plage } from "@/lib/soldes-silo";
+import SoldesSilo from "@/components/SoldesSilo";
+import { LANGUE } from "@/lib/langue";
+import { PAYS } from "@/lib/pays-site";
 // « du 2 au 31 janvier » : la période dans le titre, comme dans les recherches (« soldes hiver 2027 belgique »).
 const court = (a: string, b: string) => { const m = (d: string) => new Date(d).toLocaleDateString("fr-BE", { month: "long", timeZone: "UTC" }), j = (d: string) => Number(d.slice(8, 10)) === 1 ? "1er" : String(Number(d.slice(8, 10))); return m(a) === m(b) ? `du ${j(a)} au ${j(b)} ${m(b)}` : `du ${j(a)} ${m(a)} au ${j(b)} ${m(b)}`; };
 const jour = (d: string) => new Date(d).toLocaleDateString("fr-BE", { weekday: "long", timeZone: "UTC" });
 const s = nextSales(), open = new Date().toISOString().slice(0, 10) >= s.from, year = s.from.slice(0, 4);
-// « 2-31 janvier » : la forme courte pour le titre, qui doit tenir dans les 60 signes environ affichés par Google.
-const plage = (a: string, b: string) => { const m = (d: string) => new Date(d).toLocaleDateString("fr-BE", { month: "long", timeZone: "UTC" }), j = (d: string) => String(Number(d.slice(8, 10))); return m(a) === m(b) ? `${j(a)}-${j(b)} ${m(b)}` : `${j(a)} ${m(a)}-${j(b)} ${m(b)}`; };
-const titre = `Soldes Belgique ${year} : dates (${plage(s.from, s.to)}) et baisses du jour`;
+// Mère du silo (docs/seo/2026-12-16-silo-soldes-calendrier-editorial.md) : « soldes d’hiver <année> Belgique », dates et vraies baisses ;
+// le calendrier détaillé (début, fin, règle, éditions suivantes) est sur /soldes/dates/. Été : le titre qui marche, avec ses dates (« 1er-31 juillet »).
+const titre = s.from.slice(5, 7) === "01" ? `Soldes d’hiver ${year} Belgique : dates et vraies baisses` : `Soldes Belgique ${year} : dates (${plage(s.from, s.to)}) et baisses du jour`;
 // Description courte (moins de 155 signes) : les dates d'abord, puis ce que la page montre en plus.
 export const metadata = share({ title: titre, absolute: sansMarque(titre, SITE_NAME), description: `${s.name} ${year} en Belgique ${court(s.from, s.to)} : dates légales, règles, et prix relevés chaque jour pour voir quelles baisses sont réelles.`, path: "/soldes/", img: "soldes" });
 export default function Page() { const run = meta().lastRun?.slice(0, 10) ?? "";
@@ -41,10 +45,12 @@ export default function Page() { const run = meta().lastRun?.slice(0, 10) ?? "";
     ["Prix barré", "le prix « avant » affiché doit être le plus bas pratiqué pendant les 30 jours qui précèdent la réduction."],
     ["High-tech et électroménager", "peu de vraies soldes : comparez avec le plus bas prix connu, ci-dessous, relevé chaque jour."],
     [`${autre.name} ${autreAn}`, `du ${long(autre.from)} au ${long(autre.to)}.`]];
+  const silo = LANGUE === "fr" && PAYS === "BE";
   const faq = [{ q: `Quand commencent les ${s.name.toLowerCase()} ${year} en Belgique ?`, a: `Le ${long(s.from)}. Ils durent jusqu’au ${long(s.to)} inclus.` },
-    { q: "Quand commencent les soldes en Belgique ?", a: "La loi fixe leurs dates : du 3 au 31 janvier et du 1er au 31 juillet. Si le premier jour tombe un dimanche, les soldes commencent la veille." },
+    // Silo (français, Belgique) : ces trois questions ont leur page, /soldes/dates/ et /soldes/periode-d-attente/, liées plus bas.
+    ...(silo ? [] : [{ q: "Quand commencent les soldes en Belgique ?", a: "La loi fixe leurs dates : du 3 au 31 janvier et du 1er au 31 juillet. Si le premier jour tombe un dimanche, les soldes commencent la veille." },
     { q: `Quand commencent et se terminent les ${autre.name.toLowerCase()} ${autreAn} ?`, a: `Du ${long(autre.from)} au ${long(autre.to)} inclus.` },
-    { q: "Qu’est-ce que la période d’attente avant les soldes ?", a: `C’est le mois qui précède les soldes, cette fois du ${date(at.from)} au ${date(at.to)}. Les magasins de vêtements, de chaussures et de maroquinerie ne peuvent alors ni annoncer de réductions ni distribuer de bons de réduction, sauf pendant une braderie locale de quatre jours au plus.` },
+    { q: "Qu’est-ce que la période d’attente avant les soldes ?", a: `C’est le mois qui précède les soldes, cette fois du ${date(at.from)} au ${date(at.to)}. Les magasins de vêtements, de chaussures et de maroquinerie ne peuvent alors ni annoncer de réductions ni distribuer de bons de réduction, sauf pendant une braderie locale de quatre jours au plus.` }]),
     { q: "Un magasin peut-il solder n’importe quel produit ?", a: "Non. Le produit doit avoir été proposé à la vente pendant au moins 30 jours avant les soldes et être encore en stock à leur début." },
     { q: "Le high-tech est-il soldé ?", a: "Les soldes concernent surtout la mode. En high-tech, les baisses visent plutôt les fins de série : comparez avec le plus bas prix connu." }];
   const rows = navCategories.map((c) => ({ c, l: live().map(withVerdict).filter((p) => p.category === c.slug && inStock(p) && new Set(p.history.map((h) => h.d)).size >= 3).sort((a, b) => b.history.length - a.history.length).slice(0, 5) })).filter((x) => x.l.length >= 2);
@@ -53,14 +59,16 @@ export default function Page() { const run = meta().lastRun?.slice(0, 10) ?? "";
     <h1 className="h-ic"><Icon id="soldes" className="ic-xl" /><span>{s.name} {year} en Belgique</span></h1><div className="sd-top"><p className="sd-n"><b>{n}</b><span>{open ? (n === 1 ? "dernier jour des soldes" : "jours de soldes restants") : n === 1 ? "jour avant les soldes" : "jours avant les soldes"}</span></p>
       <p className="lead">{reponse}{veille && ` C’est un jour plus tôt que d’habitude : le ${date(lendemain)} tombe un dimanche.`}{open && ` ${etat}`}</p></div>
     <div className="g-sum"><h2>L’essentiel</h2><ul>{essentiel.map(([b, t]) => <li key={b}><b>{b}</b>{"\u00a0"}: {t}</li>)}</ul></div>
-    {conseils.length > 0 && <><h2>Attendre les soldes ou acheter maintenant ?</h2><p className="stat">Les meilleurs mois de chaque rayon, d’après les prix relevés chaque jour.</p>
-      <div className="qa-wrap" tabIndex={0} role="group" aria-label="Attendre les soldes ou acheter maintenant"><table className="qa-table sd-c"><thead><tr><th scope="col">Rayon</th><th scope="col">Meilleurs mois</th><th scope="col">Notre conseil</th></tr></thead><tbody>
+    {conseils.length > 0 && <><h2>Attendre les soldes ou acheter maintenant ?</h2><p className="stat">Les mois où les prix de chaque rayon sont habituellement les plus bas, selon notre calendrier d’achat.</p>
+      <div className="qa-wrap" tabIndex={0} role="group" aria-label="Attendre les soldes ou acheter maintenant"><table className="qa-table sd-c sd-t"><thead><tr><th scope="col">Rayon</th><th scope="col">Meilleurs mois</th><th scope="col">Notre conseil</th></tr></thead><tbody>
         {conseils.map(({ c, bon, now, proche }) => <tr key={c.slug}><th scope="row"><a href={`/soldes/${c.slug}/`}>{c.name}</a></th><td>{liste(c.bestMonths)}</td><td className={bon ? "sd-ok" : now ? "sd-mt" : undefined}>{bon ? "Attendre les soldes" : now ? "Acheter maintenant" : `Attendre ${MONTHS[proche - 1]}`}</td></tr>)}</tbody></table></div></>}
     {chez.length > 0 && <><h2>Les vraies promos par magasin</h2><p className="stat">Aujourd’hui, sous le prix habituel du produit.</p><div className="chips">{chez.map((m) => <a key={m.slug} href={m.path}>{m.name} · {m.baisses.length}</a>)}</div></>}
     <h2>{open ? "Le bon prix à viser" : "Les prix avant les soldes"}</h2><p className="stat">Prix du <time dateTime={run}>{date(run)}</time>.</p>
-    <div className="qa-wrap" tabIndex={0} role="group" aria-label="Prix avant les soldes"><table className="qa-table"><thead><tr><th scope="col">Produit</th><th scope="col">Aujourd’hui</th><th scope="col">Plus bas connu</th></tr></thead><tbody>{rows.flatMap(({ l }) => l.map((p) => { const lo = p.history.reduce((a, b) => (b.p < a.p ? b : a)), o = best(p); return <tr key={p.id}><th scope="row"><a href={`/produit/${p.slug}/`}><Name name={p.name} /></a></th><td><b>{eur(o.price)}</b>{!o.own && <small>{o.name}</small>}</td><td>{eur(lo.p)}<small>{date(lo.d)}</small></td></tr>; }))}</tbody></table></div>
+    <div className="qa-wrap" tabIndex={0} role="group" aria-label="Prix avant les soldes"><table className="qa-table sd-t"><thead><tr><th scope="col">Produit</th><th scope="col">Aujourd’hui</th><th scope="col">Plus bas connu</th></tr></thead><tbody>{rows.flatMap(({ l }) => l.map((p) => { const lo = p.history.reduce((a, b) => (b.p < a.p ? b : a)), o = best(p); return <tr key={p.id}><th scope="row"><a href={`/produit/${p.slug}/`}><Name name={p.name} /></a></th><td><b>{eur(o.price)}</b>{!o.own && <small>{o.name}</small>}</td><td>{eur(lo.p)}<small>{date(lo.d)}</small></td></tr>; }))}</tbody></table></div>
     {rayonsSoldes().length > 0 && <><h2>Les vraies remises par rayon</h2><div className="chips">{rayonsSoldes().map((c) => <a key={c.slug} href={`/soldes/${c.slug}/`}>{c.name}</a>)}</div></>}
     <section className="pp-faq qa-faq"><h2>Questions fréquentes</h2>{faq.map((x, i) => <details key={x.q} className="acc" open={i === 0}><summary>{x.q.replace(/ \?/g, " ?")}</summary><p>{x.a}</p></details>)}</section>
     <h2>Les prochaines dates</h2><ul className="dates">{[...sales(Number(year)), ...sales(Number(year) + 1)].filter((x) => x.from >= s.from).slice(0, 4).map((x) => <li key={x.from}><b>{x.name}</b><span>du {date(x.from)} au {date(x.to)}</span></li>)}</ul>
+    {silo && <p><a href="/soldes/dates/">Calendrier des soldes, fin des soldes et règle légale</a> ; <a href="/soldes/periode-d-attente/">la période d’attente</a>.</p>}
+    <SoldesSilo ici="/soldes/" rayons={false} />
     <section className="sources"><h2>Source</h2><ul role="list"><li><a href="https://economie.fgov.be/fr/themes/ventes/formes-de-vente/ventes-en-soldes" rel="noopener">SPF Économie : ventes en soldes</a></li></ul></section>
     <div className="chips"><a href="/baisses/">Les baisses du jour</a><a href="/cyber-monday/">Cyber Monday</a><a href="/calendrier/">Calendrier des achats</a></div></>); }

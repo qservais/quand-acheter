@@ -1,6 +1,26 @@
 {
- "dernier": 6,
+ "dernier": 8,
  "liste": [
+  {
+   "id": 8,
+   "cree": "2026-12-16T13:58:52.383Z",
+   "numero": 408,
+   "type": "pr",
+   "choix": "ok",
+   "texte": "",
+   "resultat": "acceptée et fusionnée, publication lancée",
+   "transmis": "2026-12-16T14:50:56.431Z"
+  },
+  {
+   "id": 7,
+   "cree": "2026-12-16T13:58:43.605Z",
+   "numero": 437,
+   "type": "pr",
+   "choix": "ok",
+   "texte": "",
+   "resultat": "acceptée, fusion impossible (Pull Request has merge conflicts)",
+   "transmis": "2026-12-16T14:50:49.567Z"
+  },
   {
    "id": 6,
    "cree": "2026-12-13T21:17:18.348Z",

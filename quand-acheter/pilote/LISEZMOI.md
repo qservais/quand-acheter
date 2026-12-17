@@ -15,8 +15,8 @@ Un agent Claude tourne chaque jour vers 9 h 30 (heure belge) dans le cloud. Il l
 | `metriques/` | Un fichier par jour. Les montants sont chiffrés (`.enc`) car le dépôt est public |
 
 Pour l'arrêter : désactiver la tâche sur https://claude.ai/code/routines.
-Pour lui parler : bouton **« Écrire au pilote »** sur quandacheter.com/pilote (le message devient un ticket `demande` dans l'heure, traité au passage suivant), commenter le ticket « Journal du pilote », ou répondre dans un ticket `à décider`.
-Pour valider d'un clic : **https://quandacheter.com/pilote** (mot de passe : secret Cloudflare Pages `PILOTE_MOT_DE_PASSE`, choisi par le propriétaire). Tableau de bord : aperçu, propositions, questions et alertes à valider, chiffres (clics en direct, visites), ventes (bol lu automatiquement par l'API de rapports, Awin, Daisycon) et journal ; les choix sont transmis à GitHub dans l'heure par `pilote-decisions.yml` et gardés dans `decisions.json`. Le dépôt est public : ce que vous écrivez là devient public aussi. Après 30 mots de passe faux dans la journée, la page se ferme jusqu'au lendemain.
+Pour lui parler : bouton **« Écrire au pilote »** sur quandacheter.com/pilote/admin (le message devient un ticket `demande` dans l'heure, traité au passage suivant), commenter le ticket « Journal du pilote », ou répondre dans un ticket `à décider`.
+Pour valider d'un clic : **https://quandacheter.com/pilote/admin** (l’ancienne adresse /pilote y renvoie) (mot de passe : secret Cloudflare Pages `PILOTE_MOT_DE_PASSE`, choisi par le propriétaire). Un seul espace : en haut l’argent (une ligne par partenaire : Amazon BE et FR, bol, annonceurs Awin, programmes Daisycon, Costway via Effinity pas encore branché), les clics et le trafic ; dans les onglets, propositions, questions et alertes à valider, chiffres (clics en direct, visites), ventes (bol lu automatiquement par l'API de rapports, Awin, Daisycon) et journal ; les choix sont transmis à GitHub dans l'heure par `pilote-decisions.yml` et gardés dans `decisions.json`. Le dépôt est public : ce que vous écrivez là devient public aussi. Après 30 mots de passe faux dans la journée, la page se ferme jusqu'au lendemain.
 
 ## Les clés (créées par le propriétaire le 7 décembre 2026)
 
@@ -28,7 +28,7 @@ Le pilote ne crée et ne touche aucune clé. Rangez-les vous-même dans GitHub :
 | `CLOUDFLARE_ACCOUNT_ID` | dash.cloudflare.com → *Workers & Pages* → colonne de droite, « ID de compte » | — | Dire à l'API quel compte lire |
 | `AWIN_API_TOKEN` | ui.awin.com → menu de votre profil (en haut à droite) → *API Credentials* → afficher le jeton | Lecture seule (c'est le seul type) | Programmes acceptés ou en attente, ventes et commissions |
 | `DAISYCON_CLIENT_ID` | my.daisycon.com → *Developer* → application « QuandAcheter pilote » → *Client ID* | Lecture des données de l'éditeur | Connexion OAuth de la page pilote. Recopié dans les Workers par le workflow « Secrets des Workers » |
-| `DAISYCON_CLIENT_SECRET` | Même page, *Client secret* (affiché une seule fois à la création) | — | Idem. Ensuite, bouton « Connecter Daisycon » sur quandacheter.com/pilote (onglet Ventes) : les jetons restent dans la base D1 du site |
+| `DAISYCON_CLIENT_SECRET` | Même page, *Client secret* (affiché une seule fois à la création) | — | Idem. Ensuite, bouton « Connecter Daisycon » sur quandacheter.com/pilote/admin (onglet Ventes) : les jetons restent dans la base D1 du site |
 
 `PILOTE_CLE` (facultative, pas mise en place) : une phrase au hasard, à mettre à l'identique dans les secrets GitHub et dans les variables de l'environnement cloud du pilote. Avec elle, le pilote lirait aussi les montants des commissions, chiffrés. Sans elle, il voit le nombre de ventes par marchand, ce qui suffit pour décider ; les montants restent dans Awin.
 

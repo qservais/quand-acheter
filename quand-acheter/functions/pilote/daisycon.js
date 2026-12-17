@@ -3,7 +3,7 @@
 // (DAISYCON_CLIENT_ID, DAISYCON_CLIENT_SECRET, copiés par le workflow « Secrets des Workers »).
 // Les jetons d'accès ne passent jamais par GitHub : Daisycon les renvoie ici, ils restent dans la base D1 privée « clics ».
 // Le jeton de renouvellement doit servir au moins une fois tous les 30 jours : le relevé du matin s'en charge.
-//   GET ?connecter=1          → part chez Daisycon pour autoriser l'accès (bouton de la page pilote)
+//   GET ?connecter=1          → part chez Daisycon pour autoriser l'accès (bouton de l’admin, onglet Ventes)
 //   GET ?code=…&state=…       → retour de Daisycon : échange le code contre les jetons, puis revient au pilote
 //   GET (sans paramètre)      → programmes et ventes des 30 derniers jours (JSON, gardé 30 minutes ; ?frais=1 pour relire)
 const EDITEUR = 501549, MEDIA = 458049;
@@ -22,7 +22,7 @@ const b64url = (octets) => btoa(String.fromCharCode(...octets)).replace(/\+/g, "
 const hasard = (n) => b64url(crypto.getRandomValues(new Uint8Array(n)));
 const defi = async (v) => b64url(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(v))));
 const retour = (u) => `${u.origin}/pilote/daisycon`;
-const versPilote = (u, etat) => Response.redirect(`${u.origin}/pilote?daisycon=${etat}#ventes`, 303);
+const versPilote = (u, etat) => Response.redirect(`${u.origin}/pilote/admin?daisycon=${etat}#ventes`, 303);
 const tables = (db) => db.batch(TABLES.map((t) => db.prepare(t)));
 
 async function demanderJetons(env, corps) {

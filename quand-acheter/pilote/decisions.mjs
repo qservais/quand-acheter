@@ -1,4 +1,4 @@
-// Transmet à GitHub les décisions prises sur la page pilote (quandacheter.com/pilote, protégée par mot de passe).
+// Transmet à GitHub les décisions prises sur la page pilote (quandacheter.com/pilote/admin, protégée par mot de passe).
 // Lit les nouvelles lignes de la table D1 « decisions », puis pour chacune :
 //   PR « ok »  → commentaire, fusion, suppression de la branche, publication du site ;
 //   PR « non » → commentaire, fermeture ;

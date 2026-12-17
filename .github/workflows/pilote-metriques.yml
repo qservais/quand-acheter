@@ -1,6 +1,6 @@
 name: Pilote — métriques du matin
 # Chaque matin, avant le passage du pilote : visites et clics de la veille, usage des 7 derniers jours (<jour>.usage.json) et Search Console relevée par Francky (<jour>.gsc.json), dans quand-acheter/pilote/metriques/.
-# Daisycon est lu par la page pilote du site (PILOTE_MOT_DE_PASSE) ; ses programmes acceptés vont dans data/daisycon.json.
+# Daisycon est lu par l’admin du pilote (/pilote/admin) (PILOTE_MOT_DE_PASSE) ; ses programmes acceptés vont dans data/daisycon.json.
 # Les montants des commissions sont chiffrés (PILOTE_CLE) : le dépôt est public.
 # Vérifie aussi que le pilote a écrit dans son journal ces deux derniers jours.
 on:

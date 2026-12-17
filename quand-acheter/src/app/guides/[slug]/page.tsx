@@ -5,6 +5,8 @@ import Facts from "@/components/Facts";
 import BlocSoldes, { chapeau } from "@/components/BlocSoldes";
 import { blocOk } from "@/lib/soldes-silo";
 import SoldesSilo from "@/components/SoldesSilo";
+import { EcouteursGuide } from "@/components/EcouteursSilo";
+import { GUIDE as GUIDE_ECOUTEURS } from "@/lib/ecouteurs-silo";
 import { kind, slugify } from "@/lib/collections";
 import { duels } from "@/lib/versus";
 import { fromFamily } from "@/lib/models";
@@ -64,6 +66,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     {g.sections.map((s, i) => <Fragment key={s.h}><section id={slugify(s.h)}><h2>{s.h}</h2>{s.p.map((t) => <p key={t}>{t}</p>)}</section>
       {/* Articles du silo soldes : leurs chiffres (calculés à chaque publication) après la première partie. */}
       {i === 0 && g.bloc && <BlocSoldes id={g.bloc} />}
+      {i === 0 && g.slug === GUIDE_ECOUTEURS && <EcouteursGuide />}
       {i === Math.min(1, g.sections.length - 1) && <div className="bas-g"><BonASavoir page="guide" guide={g.slug} rayon={g.cat ?? undefined} /></div>}
       {i === Math.min(2, g.sections.length - 1) && mid.length >= 2 && <aside className="g-mid" aria-label="En baisse en ce moment"><h2>En baisse en ce moment</h2><div className="products">{mid.map((x) => <div key={x.p.id} className="deal"><ProductCard p={x.p} /><p><b>−{Math.round(x.d.off * 100)} %</b> sous son prix habituel ({eur(x.d.median)})</p></div>)}</div></aside>}
       {i === iPub && pubGuide}</Fragment>)}

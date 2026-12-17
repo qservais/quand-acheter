@@ -3,6 +3,7 @@ import { GUIDES_FR } from "../../config/langues.mjs";
 import { MORE } from "./guides-data";
 import { LANGUE } from "./langue";
 import { PAYS } from "./pays-site";
+import { GUIDE, guideOk } from "./ecouteurs-silo";
 export type Guide = { slug: string; topic: string; cat?: string | null; short: string; title: string; description: string; updated: string; answer: string; resume?: string[]; sections: { h: string; p: string[] }[]; sources: { name: string; url: string }[]; familles?: string[]; questions?: { q: string; r: string }[]; annuel?: boolean; bloc?: "decembre" | "courbe" | "bf" | "quoi" };
 // Articles reliés au silo soldes (docs/seo/2026-12-16-silo-soldes-calendrier-editorial.md) : règles sourcées et conseils dans le texte,
 // chiffres seulement dans leur bloc de données (src/components/BlocSoldes.tsx), recalculés à chaque publication.
@@ -33,6 +34,18 @@ const SOLDES: Guide[] = [
       { h: "Comment s’en servir", p: ["Rayon marqué « bon moment » : comparez le prix soldé avec le plus bas des 30 jours précédents, puis achetez.", "Autre rayon : un prix soldé peut rester plus haut que celui de son bon mois. Notez ce mois et créez une alerte de prix sur la fiche du produit."] }],
     sources: [SPF] },
 ];
+// Article du silo écouteurs (src/lib/ecouteurs-silo.ts) : ses chiffres dans son bloc (src/components/EcouteursSilo.tsx), recalculés à chaque publication.
+// Créé seulement quand les relevés le rendent vrai (guideOk) ; site belge en français seulement, comme le silo soldes.
+const ECOUTEURS: Guide[] = [
+  { slug: GUIDE, topic: "Son", cat: "ecouteurs-casques", short: "Génération d’avant ou nouvelle ?", title: "Écouteurs et casques : la génération d’avant est-elle moins chère ?", updated: "2026-12-17",
+    description: "AirPods, Sony, Bose, Galaxy Buds, JBL : chaque jour, nous comparons l’ancienne et la nouvelle génération au prix le plus bas en stock.",
+    answer: "Pas toujours. L’ancienne génération reste en vente après l’arrivée de la nouvelle, mais son prix ne suit pas forcément : comparez les deux au prix du jour, en stock, avant de choisir.",
+    sections: [
+      { h: "Ce que nous comparons", p: ["Pour chaque gamme numérotée par sa marque (WH-1000XM5 puis XM6, AirPods Pro 2 puis 3, Galaxy Buds3 puis Buds4…), nous prenons l’offre en stock la moins chère de chaque génération, tous magasins suivis confondus, le même jour.", "La date donnée pour la plus récente est celle de son premier prix connu sur le site, pas une date de sortie officielle."] },
+      { h: "Pourquoi l’ancienne n’est pas toujours moins chère", p: ["Quand le stock d’une génération s’épuise, il peut ne rester que quelques offres, parfois au-dessus du prix de la nouvelle. Une couleur peu vendue peut aussi coûter plus cher que les autres."] },
+      { h: "Comment choisir", p: ["Si l’écart avec la plus récente est faible, prenez la plus récente : elle sera mise à jour plus longtemps.", "Si l’ancienne est nettement moins chère et déjà à son plus bas connu, c’est le bon moment. Sinon, suivez son prix sur sa fiche : vous serez prévenu dès qu’elle baisse."] }],
+    sources: [] },
+];
 // « soldes-belgique » est fusionné dans /soldes/ (redirection 301) : une seule page sur les soldes.
 const FIRST: Guide[] = [
   { slug: "vraie-promo", topic: "Prix et promos", short: "Reconnaître une vraie promo", title: "Comment reconnaître une vraie promotion ?", updated: "2026-12-16", bloc: "courbe",
@@ -59,7 +72,7 @@ const FIRST: Guide[] = [
 const hiver = () => { const n = new Date(), t = n.toISOString().slice(0, 10), y = n.getUTCFullYear(); return (sales(y)[0].to >= t ? y : y + 1).toString(); };
 const remplir = (t: string) => t.replaceAll("{an}", String(anAchat())).replaceAll("{hiver}", hiver());
 const annee = (g: Guide): Guide => !g.annuel ? g : { ...g, title: remplir(g.title), description: remplir(g.description) };
-export const GUIDES: Guide[] = [...FIRST, ...MORE, ...(LANGUE === "fr" && PAYS === "BE" ? SOLDES : [])].map(annee);
+export const GUIDES: Guide[] = [...FIRST, ...MORE, ...(LANGUE === "fr" && PAYS === "BE" ? SOLDES : []), ...(LANGUE === "fr" && PAYS === "BE" && guideOk() ? ECOUTEURS : [])].map(annee);
 // Articles du silo soldes, liés depuis ses pages (src/components/SoldesSilo.tsx).
 if (LANGUE === "fr") for (const g of SOLDES) if (!GUIDES_FR.has(g.slug)) throw new Error(`Guide « ${g.slug} » : à ajouter à GUIDES_FR (config/langues.mjs), il n’a pas de jumelle.`);
 export const GUIDES_SOLDES = ["acheter-decembre-ou-attendre-soldes", "soldes-ou-black-friday", "quoi-acheter-soldes-hiver", "vraie-promo"];

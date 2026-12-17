@@ -2477,7 +2477,7 @@ export const MORE: Guide[] = [
   "annuel": true,
   "topic": "Jeux",
   "cat": "consoles",
-  "updated": "2026-12-11",
+  "updated": "2026-12-17",
   "description": "Achetez une PS5 si vous voulez jouer dans l’année : Sony n’a annoncé ni date ni prix pour la PS6, attendue fin 2027 ou en 2028 selon les fuites et les analystes.",
   "answer": "Achetez une PS5 si vous voulez jouer dans l’année : Sony n’a annoncé ni date ni prix pour la PS6, attendue fin 2027 ou en 2028 selon les fuites et les analystes. Visez une promotion, car le prix conseillé a encore augmenté en avril 2026.",
   "resume": [
@@ -2514,7 +2514,7 @@ export const MORE: Guide[] = [
     ]
    }
   ],
-  "questions": [{"q": "Quand la PS5 devient-elle moins chère ?", "r": "Autour du Black Friday et des fêtes de fin d’année : c’est là que se concentrent les promotions. Le prix conseillé, lui, a augmenté le 2 avril 2026."}],
+  "questions": [{"q": "Faut-il attendre la PS6 pour acheter une PS5 ?", "r": "Pas si vous voulez jouer dans l’année : Sony n’a annoncé ni date ni prix pour la PS6. Les dates qui circulent (fin 2027, 2028) sont des rumeurs, non confirmées. Le prix conseillé de la PS5, lui, a augmenté le 2 avril 2026."}],
   "sources": [
    {
     "name": "PlayStation Blog",

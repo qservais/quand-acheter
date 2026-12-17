@@ -5,6 +5,7 @@ import type { MetadataRoute } from "next";
 import { SITE_URL } from "../../config/site.mjs";
 import { allProducts, byCategory, categories } from "@/lib/data";
 import { families, members } from "@/lib/families";
+import { filleOk } from "@/lib/consoles-silo";
 import { collections } from "@/lib/collections";
 import { tranches } from "@/lib/tranches";
 import { pasChers } from "@/lib/pas-cher";
@@ -31,7 +32,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...(LANGUE === "fr" ? [{ url: u("/soldes/dates"), lastModified: all }, { url: u("/soldes/periode-d-attente"), lastModified: all },
       ...(vraiesPromosOk() ? [{ url: u("/soldes/vraies-promos"), lastModified: latest(vraiesPromos().map((x) => x.p)) }] : []),
       ...soldesMagasins().filter((x) => x.ok).map((x) => ({ url: SITE_URL + x.path, lastModified: latest(x.suivis) }))] : []),
-    ...families.map((x) => ({ url: u(`/quand-acheter/${x.slug}`), lastModified: latest(members(x)) })),
+    ...families.filter(filleOk).map((x) => ({ url: u(`/quand-acheter/${x.slug}`), lastModified: latest(members(x)) })),
     ...(mazout() ? [{ url: SITE_URL + ADRESSE, lastModified: mazout()!.jour }] : []),
     ...collections().filter((c) => c.ok).map((c) => ({ url: SITE_URL + c.path, lastModified: latest(c.items) })),
     ...magasins().filter((m) => m.ok).map((m) => ({ url: SITE_URL + m.path, lastModified: latest(m.items) })),

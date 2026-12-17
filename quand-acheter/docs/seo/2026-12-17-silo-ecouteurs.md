@@ -22,33 +22,41 @@ Tout est recalculé à chaque publication ; aucune date ni aucun prix écrit en 
 
 Fil d'Ariane des filles : Accueil / Quand acheter / Écouteurs & casques. Sœurs liées par « Voir aussi » (même rayon) ; la mère les liste sous « Par modèle ».
 
-## Requête cible, donnée et visuel par URL
+## Requête cible, donnée et visuel par URL (relevés du 16 décembre 2026)
 
-| URL | Requête cible | Donnée propre | Visuel |
-|---|---|---|---|
-| mère | quand acheter des écouteurs / un casque | modèles uniques en stock ; génération d'avant moins chère (n cas sur N) ; prix du Cyber Monday contre aujourd'hui, même fiche | chiffres clés + frise des générations (une lignée par fille) |
-| airpods | quand acheter des AirPods | AirPods 3 → 4 → 5, Pro 2 → 3, Max → Max 2 au prix du jour | frise |
-| airpods-pro | quand acheter des AirPods Pro | Pro 2 contre Pro 3 (aujourd'hui, la Pro 2 coûte plus cher) | frise |
-| airpods-max | quand acheter des AirPods Max | Max contre Max 2 | frise |
-| casque-sony | quand acheter un casque Sony | WH-1000XM4 → XM5 → XM6, WF-1000XM5 → XM6 | frise |
-| bose | quand acheter un produit Bose | QC Ultra Headphones 1re → 2e gén., QC Headphones 1re → 2e gén. | frise |
-| bose-quietcomfort | quand acheter un Bose QuietComfort | mêmes lignées, gamme QuietComfort seule | frise |
-| galaxy-buds | quand acheter des Galaxy Buds | Buds3 → Buds4, Buds3 Pro → Buds4 Pro | frise |
-| ecouteurs-jbl | quand acheter des écouteurs JBL | 6 lignées Live et Endurance | frise |
-| casque-sennheiser | quand acheter un casque Sennheiser | Momentum 4 → 5, Momentum True Wireless 4 → 5 | frise |
-| soundcore | quand acheter des écouteurs Soundcore | 3 lignées + Cyber Monday contre aujourd'hui (19 modèles) | chiffres + frise |
-| guide | la génération d'avant est-elle moins chère ? | bilan de toutes les lignées, plus grand écart | chiffres + frise complète |
+| URL | Requête cible | Donnée propre | Visuel | Indexée |
+|---|---|---|---|---|
+| mère | quand acheter des écouteurs / un casque | 18 gammes, 38 générations ; générations antérieures moins chères que la plus récente : 14 sur 20 ; Cyber Monday contre aujourd'hui (60 modèles, même fiche) | chiffres + frise (une gamme par fille) | oui |
+| airpods | quand acheter des AirPods | AirPods 3 → 4 → 5 ; lie AirPods Pro, AirPods Max et le hub Apple | frise | oui |
+| airpods-pro | quand acheter des AirPods Pro | Pro 2 contre Pro 3 (la Pro 2 coûte plus cher) | frise | oui |
+| airpods-max | quand acheter des AirPods Max | Max contre Max 2 | frise | oui |
+| casque-sony | quand acheter un casque Sony | WH-1000XM4/5/6, WF-1000XM5/6 | frise | oui |
+| bose | quand acheter un produit Bose | Cyber Monday contre aujourd'hui (10 modèles) ; lie QuietComfort | chiffres | oui |
+| bose-quietcomfort | quand acheter un Bose QuietComfort | aucune aujourd'hui (QC Ultra 1re gén. en rupture) | – | non (noindex, hors plan) |
+| galaxy-buds | quand acheter des Galaxy Buds | Buds3/4, Buds3 Pro/4 Pro | frise | oui |
+| ecouteurs-jbl | quand acheter des écouteurs JBL | 6 gammes Live et Endurance | frise | oui |
+| casque-sennheiser | quand acheter un casque Sennheiser | Momentum 4/5, True Wireless 4/5 | frise | oui |
+| soundcore | quand acheter des écouteurs Soundcore | 3 gammes + Cyber Monday (19 modèles) | chiffres + frise | oui |
+| guide | la génération d'avant est-elle moins chère ? | bilan des 18 gammes, plus grand écart | chiffres + frise | oui |
 
-Chaque génération : l'offre en stock la moins chère (tous magasins), son plus bas connu et sa date ; pour la plus récente, son premier prix connu sur le site
-(relevé ou archive), jamais une date de sortie. Aucune rumeur publiée.
+Prix d'une génération : le prix en stock relevé chez le magasin de la fiche, au plus 2 jours avant le dernier relevé du rayon ; jamais l'offre d'un autre
+magasin posée sur la fiche (lib/offers, own: false), jamais une fiche au titre étranger ; à prix égal, magasin partenaire d'abord. Une fiche sans génération
+dans le nom la prend par son code-barres (ex. bol « QuietComfort Ultra, Casque, Violet » = EAN de la 2e génération chez Coolblue). Une génération plus
+ancienne de deux crans est marquée « 2 générations avant ». Pour la plus récente, la date est son premier prix connu sur le site, jamais une date de sortie.
+Chaque gamme n'apparaît que sur une page (la plus précise) ; les mères de marque (airpods, bose) lient leurs gammes.
+Lignée Bose QuietComfort Headphones retirée : la 1re génération ne se prouve ni par le nom ni par le code-barres.
+Pas de chiffre « modèles en stock » : les fiches bol et Coolblue d'un même modèle ne se regroupent pas de façon sûre.
+Mois favorables des 7 nouvelles familles : libellés « repère habituel, pas encore mesuré par nos relevés ».
 
 ## Règles de publication
 
-- Fille ouverte aux moteurs (`filleOk`) : au moins 3 modèles uniques en stock, ou une lignée de deux générations en stock. Sinon noindex et hors plan du site.
-- « Cyber Monday contre aujourd'hui » : seulement à partir de 8 modèles (16 sur la mère). Les relevés quotidiens du rayon commencent le 29 novembre 2026,
-  après le Black Friday : l'effet du Black Friday lui-même n'est pas mesuré, la page le dit.
-- Article créé seulement avec au moins 4 lignées comparables, dont une où l'ancienne génération n'est pas moins chère (sa réponse « pas toujours » doit rester vraie).
-- wanneerkopen.com : les 7 nouvelles familles et l'article sont absents (FAMILLES_FR, GUIDES_FR, nl/patchs.mjs), sans hreflang. Variante France : seuils recalculés sans bol.
+- Fille ouverte aux moteurs (`filleOk`) : une gamme de deux générations en stock, ou au moins 8 modèles comparés au Cyber Monday. Sinon noindex et hors plan du site.
+- « Cyber Monday contre aujourd'hui » : même fiche, relevé frais, à partir de 8 modèles (16 sur la mère). Les relevés quotidiens du rayon commencent le 29 novembre 2026,
+  après le Black Friday : son effet propre n'est pas mesuré, la page le dit.
+- Article créé seulement avec au moins 4 gammes comparables, dont une où l'ancienne génération n'est pas moins chère.
+- wanneerkopen.com : les 7 nouvelles familles sont ajoutées à part (`FAMILIES.push(...ECOUTEURS)`, dernière ligne de config/families.mjs) ; nl/patchs.mjs ne retouche
+  que cette ligne pour retirer les slugs de FAMILLES_FR (config/langues.mjs). L'article est dans GUIDES_FR. Pas de hreflang vers une page absente.
+- Variante France : seuils recalculés sans bol.
 
 ## Calendrier éditorial du rayon
 
@@ -63,6 +71,6 @@ Chaque génération : l'offre en stock la moins chère (tous magasins), son plus
 
 ## Points ouverts
 
-- AirPods Pro et AirPods Max : 4 « modèles » comptés par lib/variantes alors qu'il n'y a que 2 générations (fiches bol nommées autrement).
+- Vendeurs tiers bol : aucune donnée ne les distingue dans les fiches bol (pas de champ vendeur) ; le prix d'une fiche bol est pris tel quel.
 - « Casque à réduction de bruit » : pas encore de page. Le critère existe (fiche technique « Réduction de bruit » : 704 fiches sur 816, dont 456 « oui »),
   mais une famille se définit par le nom du produit : il faut un autre type de page (lib/collections ou lib/tranches) et un titre distinct du guide « casque-ou-intra ».

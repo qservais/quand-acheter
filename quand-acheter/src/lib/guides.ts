@@ -41,10 +41,10 @@ const ECOUTEURS: Guide[] = [
     description: "AirPods, Sony, Bose, Galaxy Buds, JBL : chaque jour, nous comparons l’ancienne et la nouvelle génération au prix le plus bas en stock.",
     answer: "Pas toujours. L’ancienne génération reste en vente après l’arrivée de la nouvelle, mais son prix ne suit pas forcément : comparez les deux au prix du jour, en stock, avant de choisir.",
     sections: [
-      { h: "Ce que nous comparons", p: ["Pour chaque gamme numérotée par sa marque (WH-1000XM5 puis XM6, AirPods Pro 2 puis 3, Galaxy Buds3 puis Buds4…), nous prenons l’offre en stock la moins chère de chaque génération, tous magasins suivis confondus, le même jour.", "La date donnée pour la plus récente est celle de son premier prix connu sur le site, pas une date de sortie officielle."] },
-      { h: "Pourquoi l’ancienne n’est pas toujours moins chère", p: ["Quand le stock d’une génération s’épuise, il peut ne rester que quelques offres, parfois au-dessus du prix de la nouvelle. Une couleur peu vendue peut aussi coûter plus cher que les autres."] },
-      { h: "Comment choisir", p: ["Si l’écart avec la plus récente est faible, prenez la plus récente : elle sera mise à jour plus longtemps.", "Si l’ancienne est nettement moins chère et déjà à son plus bas connu, c’est le bon moment. Sinon, suivez son prix sur sa fiche : vous serez prévenu dès qu’elle baisse."] }],
-    sources: [] },
+      { h: "Ce que nous comparons", p: ["Pour chaque gamme numérotée par sa marque (WH-1000XM5 puis XM6, AirPods Pro 2 puis 3, Galaxy Buds3 puis Buds4…), nous prenons le prix en stock le plus bas de chaque génération, relevé chez le magasin de chaque fiche dans les deux derniers jours. L’offre d’un autre magasin affichée sur une fiche n’entre pas dans la comparaison.", "La date donnée pour la plus récente est celle de son premier prix connu sur le site, pas une date de sortie officielle."] },
+      { h: "Lire l’écart", p: ["Chaque génération antérieure est comparée à la plus récente de sa gamme, pas à celle qui la suit directement : quand une gamme compte trois générations, la plus ancienne est marquée « 2 générations avant ».", "Le plus bas connu de chaque génération montre si son prix du jour a déjà été plus bas."] },
+      { h: "Comment choisir", p: ["Si l’ancienne est nettement moins chère et déjà à son plus bas connu, c’est le bon moment. Sinon, suivez son prix sur sa fiche : vous serez prévenu dès qu’elle baisse."] }],
+    sources: [{ name: "Comment nous relevons les prix", url: "/methodologie/" }] },
 ];
 // « soldes-belgique » est fusionné dans /soldes/ (redirection 301) : une seule page sur les soldes.
 const FIRST: Guide[] = [

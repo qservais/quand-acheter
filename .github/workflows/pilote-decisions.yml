@@ -1,5 +1,5 @@
 name: Pilote — décisions du propriétaire
-# Transmet à GitHub les choix faits sur quandacheter.com/pilote (fusionner, fermer, répondre),
+# Transmet à GitHub les choix faits sur quandacheter.com/pilote/admin (fusionner, fermer, répondre),
 # puis les note dans quand-acheter/pilote/decisions.json pour le pilote.
 # Lancé chaque heure (quand GitHub y pense) et par la chaîne « Relance du relevé » (toutes les 3 heures).
 on:

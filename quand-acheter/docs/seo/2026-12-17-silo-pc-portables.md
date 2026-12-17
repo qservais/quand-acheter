@@ -28,7 +28,7 @@ et le tableau « Par usage et par marque » de la mère.
 
 | URL | Requête cible | Donnée unique | Visuel |
 |---|---|---|---|
-| mère | quand acheter un ordinateur portable / un pc portable | Prix du jour contre le plus bas relevé pendant le dernier mois favorable (même magasin, modèles uniques ; aujourd’hui : relevés du 29-30 novembre 2026) ; rentrée contre novembre (chiffre seulement à partir de 20 modèles relevés dans les deux périodes) ; tableau des familles (stock, prix médian, en baisse ou au plus bas) | Tableau des familles, barres de prix par budget reliées aux pages `/meilleur/…`, chiffres clés 30 jours |
+| mère | quand acheter un ordinateur portable / un pc portable | Prix du jour contre le plus bas relevé pendant le dernier mois favorable (même magasin, modèles uniques ; aujourd’hui : relevés des 29-30 novembre 2026, titre « Depuis nos relevés du 29-30 novembre 2026 », Black Friday du 27 non relevé) ; rentrée contre novembre (bloc masqué sous 20 modèles relevés dans les deux périodes) ; tableau des familles (stock, prix médian, sous leur référence, revenus à leur plus bas) | Tableau des familles, barres de prix par budget reliées aux pages `/meilleur/…`, chiffres clés 30 jours |
 | pc-portable-gamer | quand acheter un pc portable gamer | Prix médian face au rayon, répartition par budget face au rayon, mois favorable contre aujourd’hui | Barres par budget (famille contre rayon) |
 | ultrabook | quand acheter un ultrabook | idem, sur les gammes fines et légères | idem |
 | chromebook | quand acheter un chromebook | idem | idem |
@@ -39,16 +39,19 @@ Les familles se recoupent (un Chromebook Lenovo est aussi un PC portable Lenovo)
 
 ## Seuils (honnêteté des chiffres)
 
+- Familles : ordinateurs tout-en-un exclus (AIO, Modern AM) ; ultrabook inclut OmniBook Ultra (y compris « UltraNGAI ») et ThinkPad X9.
+- Mois favorables des familles : libellés « repère habituel, pas encore mesuré par nos relevés » tant que les relevés quotidiens ne couvrent pas ces mois.
+
 - Modèles comptés une fois (`uniques`), prix d’un modèle = sa version en stock la moins chère tous magasins confondus.
 - Chiffres des 30 jours (`stats30`) : dès 8 modèles suivis depuis 14 jours ; « plus bas relevé depuis le … » tant que la fenêtre fait moins de 25 jours.
-- Mois favorable contre aujourd’hui : relevés propres au magasin, en stock ; dès 20 modèles (mère) ou 10 (fille), sinon une phrase avec le nombre.
+- Mois favorable contre aujourd’hui : relevés propres au magasin, en stock ; dès 20 modèles (mère) ou 10 (fille), sinon bloc masqué (gamer 8, MSI 3 au 17/12/2026).
 - Rentrée contre novembre : dès 20 modèles relevés dans les deux périodes. Au 17/12/2026 : 0 (pas de relevé quotidien en juillet-août 2026) ;
-  la page l’écrit et annonce la comparaison après novembre 2027.
+  le bloc reste masqué jusqu’à ce que le seuil soit atteint.
 - Courbe d’une vraie baisse (Courbe30) : seulement si un modèle est au moins 3 % sous sa référence. Aucun cas au 17/12/2026.
 
 ## Non fait, et pourquoi
 
-- Écart de prix par génération de processeur ou de carte graphique : les noms ne le permettent pas (7 fiches sur 715 nomment une RTX, toutes série 50 ;
+- Écart de prix par génération de processeur ou de carte graphique : les noms ne le permettent pas (12 fiches sur 715 nomment une RTX, dont 6 « RTX Spark » de portables créateurs, exclues du motif gamer ; les 6 autres sont toutes série 50 ;
   la génération de processeur apparaît sur une vingtaine de fiches bol suivies depuis moins de 10 jours).
 - PC portable étudiant : aucun critère fiable dans les noms ; le budget est couvert par les pages `/meilleur/` et `/selection/` existantes.
 - Dell (8 fiches, toutes bol, absentes de la variante France) et Galaxy Book (2 fiches hors bol) : trop peu.

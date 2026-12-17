@@ -4,7 +4,7 @@ import { rond } from "@/lib/data";
 import { GUIDES } from "@/lib/guides";
 import { members, type Family } from "@/lib/families";
 import { fenetreCourte, le, plage } from "@/lib/soldes-silo";
-import { chiffresFamille, chiffresRayon, DEP_FILLE, DEP_MERE, depuisMois, duRayon, estFille, filles, nomMois, rentreeNovembre, RN_MIN, S30_MIN, type Bande, type Chiffres, type Depuis } from "@/lib/pc-silo";
+import { chiffresFamille, chiffresRayon, DEP_FILLE, DEP_MERE, depuisMois, duRayon, estFille, filles, nomMois, rentreeNovembre, S30_MIN, type Bande, type Chiffres, type Depuis } from "@/lib/pc-silo";
 // Silo « PC portables » (lib/pc-silo) : bloc de données de la page mère (rayon) et de chaque fille (famille), chiffres recalculés à chaque publication.
 const GUIDE = "ordinateur-portable-black-friday-ou-rentree";
 const pc = (x: number, n: number) => `${n ? Math.round((x / n) * 100) : 0} %`;
@@ -19,11 +19,12 @@ function Bandes({ c, r, nom }: { c: Chiffres; r?: Chiffres; nom: string }) {
       <td><span aria-hidden="true" style={{ display: "inline-block", height: 10, width: `${Math.round((b.n / max) * 120)}px`, marginRight: 10, borderRadius: 5, background: "var(--good)", verticalAlign: "middle" }} />{b.n} <small>({pc(b.n, c.stock)})</small></td>
       {r && <td><small>{pc(r.bandes[i]?.n ?? 0, r.stock)}</small></td>}</tr>)}</tbody></table></div>);
 }
-// Plus bas relevé pendant le dernier mois favorable contre le prix du jour (même magasin) : seulement au-delà du seuil, sinon une phrase avec le nombre.
-function Mois({ d, min }: { d: Depuis; min: number }) {
+// Plus bas relevé pendant le dernier mois favorable contre le prix du jour (même magasin) : rien sous le seuil. Titre fidèle à la fenêtre réellement relevée.
+function Mois({ d, fille }: { d: Depuis; fille?: boolean }) {
   const m = `${nomMois(d.mois)} ${d.an}`, plein = d.debut.endsWith("-01");
-  if (!d.ok) return <p>{`Nos relevés quotidiens ne couvrent encore que ${d.n} modèle${d.n > 1 ? "s" : ""} relevé${d.n > 1 ? "s" : ""} en ${m} et encore en stock aujourd’hui : trop peu (moins de ${min}) pour comparer.`}</p>;
-  return (<><Facts items={[{ l: "Modèles comparés", v: nb(d.n) }, { l: "Moins chers aujourd’hui", v: `${nb(d.moins)} (${pc(d.moins, d.n)})` }, { l: "Au même prix (à 1 % près)", v: `${nb(d.egal)} (${pc(d.egal, d.n)})` }, { l: "Plus chers aujourd’hui", v: `${nb(d.plus)} (${pc(d.plus, d.n)})` }]} />
+  if (!d.ok) return null;
+  const titre = plein ? `Depuis ${m}, ${fille ? "un de ses mois favorables" : "un mois favorable"}` : d.debut === d.fin ? `Depuis notre relevé du ${le(d.fin)}` : `Depuis nos relevés du ${plage(d.debut, d.fin)} ${d.an}`;
+  return (<><h3>{titre}</h3><Facts items={[{ l: "Modèles comparés", v: nb(d.n) }, { l: "Moins chers aujourd’hui", v: `${nb(d.moins)} (${pc(d.moins, d.n)})` }, { l: "Au même prix (à 1 % près)", v: `${nb(d.egal)} (${pc(d.egal, d.n)})` }, { l: "Plus chers aujourd’hui", v: `${nb(d.plus)} (${pc(d.plus, d.n)})` }]} />
     <p className="muted">{plein ? `Même magasin : prix du ${le(d.jour)} comparé au plus bas relevé en ${m}.` : `Même magasin : prix du ${le(d.jour)} comparé au plus bas relevé du ${d.debut === d.fin ? le(d.fin) : `${plage(d.debut, d.fin)} ${d.an}`} (nos relevés quotidiens de ${m} commencent le ${le(d.debut)}).`}</p></>);
 }
 // Chiffres des 30 jours (lib/soldes-silo, stats30), avec la vraie fenêtre de référence tant que nos relevés couvrent moins de 25 jours.
@@ -38,14 +39,12 @@ export function MerePc({ mois }: { mois: number[] }) {
   const r = chiffresRayon(), d = depuisMois(duRayon(), mois, DEP_MERE), rn = rentreeNovembre(duRayon()), g = guide();
   const l = filles().map((f) => ({ f, c: chiffresFamille(f, members(f)) })).filter((x) => x.c.stock > 0);
   if (!r.stock) return null;
-  return (<section aria-labelledby="pc-silo"><h2 id="pc-silo">PC portable : rentrée, Black Friday ou maintenant{"\u00a0"}?</h2>
-    {d && <><h3>{`Depuis ${nomMois(d.mois)} ${d.an}, un mois favorable`}</h3><Mois d={d} min={DEP_MERE} /></>}
-    <h3>Rentrée ou novembre</h3>
-    {rn.ok ? <Facts items={[{ l: `Modèles relevés à la rentrée ${rn.an} et en novembre`, v: nb(rn.n) }, { l: "Moins chers en novembre", v: `${nb(rn.novembre)} (${pc(rn.novembre, rn.n)})` }, { l: "Moins chers à la rentrée", v: `${nb(rn.rentree)} (${pc(rn.rentree, rn.n)})` }, ...(rn.mediane !== null ? [{ l: "Écart médian de novembre", v: signe(rn.mediane) }] : [])]} />
-      : <p>{`Nos relevés quotidiens couvrent ${rn.n} portable${rn.n > 1 ? "s" : ""} à la fois pendant la rentrée ${rn.an} (juillet et août) et en novembre ${rn.an} : trop peu (moins de ${RN_MIN}) pour dire laquelle des deux périodes est la moins chère. La comparaison s’affichera ici après novembre ${rn.an + 1}.`}</p>}
-    {l.length > 0 && <><h3>Par usage et par marque</h3><div className="qa-wrap" tabIndex={0} role="group" aria-label="PC portables par usage et par marque"><table className="qa-table sd-c sd-t"><thead><tr><th scope="col">Famille</th><th scope="col">Modèles en stock</th><th scope="col">Prix médian</th><th scope="col">En baisse ou au plus bas</th></tr></thead><tbody>
-      {l.map(({ f, c }) => <tr key={f.slug}><th scope="row"><a href={`/quand-acheter/${f.slug}/`}>{f.name}</a></th><td>{c.stock}<small>{`dès ${rond(c.min!)}`}</small></td><td>{rond(c.mediane!)}</td><td>{c.s30.n >= S30_MIN ? <>{c.s30.sous + c.s30.apresBaisse}<small>{`sur ${c.s30.n} suivis`}</small></> : "–"}</td></tr>)}</tbody></table></div>
-      <p className="muted">{`Un modèle compté une fois, à son prix le plus bas en stock tous magasins confondus. En baisse ou au plus bas : au moins 1 % sous son plus bas relevé dans les 30 jours précédents (ou depuis le début de nos relevés, s’ils sont plus récents), ou revenu à ce plus bas après un prix plus haut. Une famille peut en recouper une autre (un Chromebook Lenovo est aussi un PC portable Lenovo).`}</p></>}
+  return (<section aria-labelledby="pc-silo"><h2 id="pc-silo">PC portable : acheter maintenant ou attendre{"\u00a0"}?</h2>
+    {d && <Mois d={d} />}
+    {rn.ok && <><h3>Rentrée ou novembre</h3><Facts items={[{ l: `Modèles relevés à la rentrée ${rn.an} et en novembre`, v: nb(rn.n) }, { l: "Moins chers en novembre", v: `${nb(rn.novembre)} (${pc(rn.novembre, rn.n)})` }, { l: "Moins chers à la rentrée", v: `${nb(rn.rentree)} (${pc(rn.rentree, rn.n)})` }, ...(rn.mediane !== null ? [{ l: "Écart médian de novembre", v: signe(rn.mediane) }] : [])]} /></>}
+    {l.length > 0 && <><h3>Par usage et par marque</h3><div className="qa-wrap" tabIndex={0} role="group" aria-label="PC portables par usage et par marque"><table className="qa-table sd-c sd-t"><thead><tr><th scope="col">Famille</th><th scope="col">Modèles en stock</th><th scope="col">Prix médian</th><th scope="col">Sous leur référence</th><th scope="col">Revenus à leur plus bas</th></tr></thead><tbody>
+      {l.map(({ f, c }) => <tr key={f.slug}><th scope="row"><a href={`/quand-acheter/${f.slug}/`}>{f.name}</a></th><td>{c.stock}<small>{`dès ${rond(c.min!)}`}</small></td><td>{rond(c.mediane!)}</td>{c.s30.n >= S30_MIN ? <><td>{c.s30.sous}<small>{`sur ${c.s30.n} suivis`}</small></td><td>{c.s30.apresBaisse}</td></> : <><td>–</td><td>–</td></>}</tr>)}</tbody></table></div>
+      <p className="muted">{`Un modèle compté une fois, à son prix le plus bas en stock tous magasins confondus. Référence : plus bas relevé dans les 30 jours précédents, ou depuis le début de nos relevés s’ils sont plus récents. Sous leur référence : au moins 1 % en dessous. Revenus à leur plus bas : à ce niveau après un prix plus haut. Une famille peut en recouper une autre (un Chromebook Lenovo est aussi un PC portable Lenovo).`}</p></>}
     <h3>Les prix du jour, par budget</h3><Bandes c={r} nom="ordinateurs portables" />
     <Trente c={r} />
     {g && <div className="chips"><a href={`/guides/${g.slug}/`}>{g.short}</a></div>}</section>);
@@ -59,7 +58,7 @@ export function FillePc({ f }: { f: Family }) {
     <Facts items={[{ l: "Modèles suivis", v: nb(c.modeles) }, { l: "En stock aujourd’hui", v: nb(c.stock) }, ...(c.mediane !== null ? [{ l: "Prix médian en stock", v: rond(c.mediane) }] : []), ...(ecart !== null ? [{ l: "Face à tous les portables", v: Math.abs(ecart) < 0.01 ? "même prix médian" : `${signe(ecart)} sur le prix médian` }] : [])]} />
     <h3>{`Prix du jour : ${f.name} face à tous les portables`}</h3><Bandes c={c} r={r} nom={f.name} />
     <Trente c={c} />
-    {d && <><h3>{`Depuis ${nomMois(d.mois)} ${d.an}, un de ses mois favorables`}</h3><Mois d={d} min={DEP_FILLE} /></>}
+    {d && <Mois d={d} fille />}
     {c.exemple && <Courbe30 r={c.exemple} cas="vraie" />}
     {g && <div className="chips"><a href={`/guides/${g.slug}/`}>{g.short}</a></div>}</section>);
 }

@@ -18,6 +18,8 @@ const court = (d?: string) => d ? new Date(d).toLocaleDateString("fr-BE", { day:
 import { ldJson, set } from "@/lib/market";
 import { verdictMois } from "@/lib/verdict-mois";
 import { SITE_URL } from "../../../../config/site.mjs";
+import { SmartphonesFille } from "@/components/SmartphonesSilo";
+import { filleOk } from "@/lib/smartphones-silo";
 export const dynamicParams = false;
 export const generateStaticParams = () => families.map((f) => ({ slug: f.slug }));
 const get = (s: string) => families.find((f) => f.slug === s);
@@ -38,8 +40,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const pr = promos(members(f))[0], x = pr ? Math.round(pr.off * 100) : 0, t0 = min ? `Quand acheter ${f.one} en ${an} ? Meilleur moment, dès ${rond(min)}` : `Quand acheter ${f.one} en ${an} ? Meilleur moment pour acheter`;
   const enPromo = !pr ? [] : pr.mot === "soldes" ? [`Quand acheter ${f.one} en ${an} ? En soldes : −${x} % aujourd’hui`, `Quand acheter ${f.one} en ${an} ? En soldes : −${x} %`] : [`Quand acheter ${f.one} en ${an} ? En promo : −${x} % aujourd’hui`, `Quand acheter ${f.one} en ${an} ? En promo : −${x} %`];
   const ref = !pr ? "" : pr.mot === "soldes" ? `En soldes : ${brief(pr.p.name, 44)} à ${rond(pr.prix)} chez ${merchant(pr.p.merchant).name}, −${x} % par rapport au plus bas des 30 jours précédents (${rond(pr.bas)}). ` : `En promo : ${brief(pr.p.name, 44)} à ${rond(pr.prix)} chez ${merchant(pr.p.merchant).name}, −${x} % par rapport au plus bas des 30 jours précédents (${rond(pr.bas)}). `;
-  return share({ title: enPromo.find((t) => t.length <= 70) ?? t0,
-    description: ref + `Meilleur moment pour acheter ${f.one} : ${mois}.${min ? ` Prix du ${jour} dès ${rond(min)}${bas ? `, ${bas} au plus bas connu` : ""}.` : ""} Courbe de prix de chaque modèle.`, path: `/quand-acheter/${f.slug}/`, img: `quand-${f.slug}` });
+  // Fille du silo smartphones sans assez de modèles suivis (lib/smartphones-silo) : hors index.
+  return { ...share({ title: enPromo.find((t) => t.length <= 70) ?? t0,
+    description: ref + `Meilleur moment pour acheter ${f.one} : ${mois}.${min ? ` Prix du ${jour} dès ${rond(min)}${bas ? `, ${bas} au plus bas connu` : ""}.` : ""} Courbe de prix de chaque modèle.`, path: `/quand-acheter/${f.slug}/`, img: `quand-${f.slug}` }), ...(filleOk(f.slug) ? {} : { robots: { index: false, follow: true } }) };
 }
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const f = get((await params).slug); if (!f) notFound();
@@ -106,6 +109,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       {isolee && <p className="muted">D’abord les modèles vendus par plusieurs magasins.</p>}
       {trois.some((x) => x.o.aff) && <p className="muted">Liens rémunérés : certains magasins nous versent une commission, sans changer votre prix.</p>}</aside>}
     </div>
+    <SmartphonesFille f={f} />
     <h2>Les mois favorables</h2>
     {/* Un mois favorable mène aux prix du jour de la page : les moins chers en stock, sinon le tableau par modèle. */}
     <ol className="year">{MONTHS.map((n, i) => { const on = f.months.includes(i + 1), nom = n[0].toUpperCase() + n.slice(1); return <li key={n} className={`${on ? "best" : ""}${m === i + 1 ? " now" : ""}`}>{on ? <a href={trois.length > 0 ? "#qa-prix" : "#qa-modeles"} aria-label={`${nom}, mois favorable : voir les prix du moment`}><span>{nom}</span><small>favorable</small></a> : <><span>{nom}</span>{m === i + 1 && <small>ce mois-ci</small>}</>}</li>; })}</ol>

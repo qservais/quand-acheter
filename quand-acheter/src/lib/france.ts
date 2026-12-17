@@ -5,6 +5,7 @@ import { indexableFr, releveFr } from "./fiche-pays";
 import { duels } from "./versus";
 import { PAS_EN_FRANCE } from "../../config/merchants.mjs";
 import { GUIDES_FR } from "../../config/langues.mjs";
+import { filleOuverteFr } from "./smartphones-silo";
 const iso = (d: Date) => d.toISOString().slice(0, 10), at = (y: number, m: number, d: number) => new Date(Date.UTC(y, m - 1, d));
 const plus = (d: Date, j: number) => new Date(+d + j * 864e5);
 import { mercredis, soldesFr } from "./soldes-fr";
@@ -50,6 +51,8 @@ export function versFr(chemin: string): string | null {
   // Un modèle qui n'a que de ces fiches n'y existe pas, ni le duel : pas de lien vers une page absente.
   const d = /^\/comparer\/([^/]+)\/$/.exec(chemin); if (d) { const x = duels().find((y) => y.slug === d[1]); return x && [x.a, x.b].every((m) => m.list.some((p) => !PAS_EN_FRANCE.has(p.merchant))) ? `/fr${chemin}` : null; }
   if (chemin.startsWith(RAYON)) return category(chemin.slice(RAYON.length).replace(/\/$/, "")) ? `/fr${chemin}` : null;
+  // Filles du silo smartphones : jumelle France seulement si elle passe le seuil sur les fiches livrables en France (lib/smartphones-silo).
+  const q = /^\/quand-acheter\/([^/]+)\/$/.exec(chemin); if (q && !filleOuverteFr(q[1])) return null;
   return `/fr${chemin}`;
 }
 // La même règle vue du site néerlandais (src/lib/langue.ts) : chemin = adresse néerlandaise de la page (scripts/nl.mjs traduit ces motifs comme elle),

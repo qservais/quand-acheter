@@ -26,6 +26,8 @@ const court = (d?: string) => d ? new Date(d).toLocaleDateString("fr-BE", { day:
 import { ldJson, set } from "@/lib/market";
 import { verdictMois } from "@/lib/verdict-mois";
 import { SITE_URL } from "../../../../config/site.mjs";
+import { ConsolesFille } from "@/components/ConsolesSilo";
+import { filleOk } from "@/lib/consoles-silo";
 export const dynamicParams = false;
 export const generateStaticParams = () => families.map((f) => ({ slug: f.slug }));
 const get = (s: string) => families.find((f) => f.slug === s);
@@ -52,8 +54,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const ref = !pr ? "" : pr.mot === "soldes" ? `En soldes : ${brief(pr.p.name, 44)} à ${rond(pr.prix)} chez ${merchant(pr.p.merchant).name}, −${x} % par rapport au plus bas des 30 jours précédents (${rond(pr.bas)}). ` : `En promo : ${brief(pr.p.name, 44)} à ${rond(pr.prix)} chez ${merchant(pr.p.merchant).name}, −${x} % par rapport au plus bas des 30 jours précédents (${rond(pr.bas)}). `;
   const m = share({ title: enPromo.find((t) => t.length <= 70) ?? t0,
     description: ref + `Meilleur moment pour acheter ${f.one} : ${mois}.${min ? ` Prix du ${jour} dès ${rond(min)}${bas ? `, ${bas} au plus bas connu` : ""}.` : ""} Courbe de prix de chaque modèle.`, path: `/quand-acheter/${f.slug}/`, img: `quand-${f.slug}` });
-  // Silos TV et Apple : historique trop court (lib/families, ouverture) : en ligne, hors index et hors plan du site.
-  return ouverte(f) ? m : { ...m, robots: { index: false, follow: true } };
+  // Silos TV et Apple : historique trop court (lib/families, ouverture) ; silo consoles : pas assez de consoles en stock ni de relevés (lib/consoles-silo, filleOk) : en ligne, hors index et hors plan du site.
+  return ouverte(f) && filleOk(f) ? m : { ...m, robots: { index: false, follow: true } };
 }
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const f = get((await params).slug); if (!f) notFound();
@@ -133,6 +135,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
           {(one ? [{ label: "", x: g.l[0], fin: "" }] : g.lines).map(({ label, x, fin }, i) => <tr key={x.p.id} className={one ? undefined : `qa-v${neuf ? " qa-n" : ""}${cache && i >= 4 ? " qa-x" : ""}`}><th scope="row"><a href={`/produit/${x.p.slug}/`}>{one ? <>{x.p.image ? <img className="qa-img" src={x.p.image} alt="" width={56} height={56} loading="lazy" decoding="async" /> : <span className="qa-img" aria-hidden="true" />}<Name name={x.p.name} /></> : <span className="nm"><span className="sr">{nom}, </span><span className="nm-b">{label || fin}</span>{label && fin && <small>{fin}</small>}</span>}</a></th><td>{(() => { const o = best(x.p); return o.stock ? <><b>{eur(o.price)}</b>{others(x.p) > 0 && <small>{o.name}</small>}</> : <small>Indisponible</small>; })()}</td><td className="qa-low">{x.known ? <><small className="qa-lb">{one ? "Plus bas connu" : "Plus\u00a0bas"}</small>{" "}{eur(x.lo)}{" "}<small>{one ? date(x.low.d) : `le\u00a0${court(x.low.d).replace(" ", "\u00a0")}`}</small></> : neuf && !one ? "–" : <small>Suivi depuis le {one ? date(x.p.history[0].d) : court(x.p.history[0].d)}</small>}</td><td className={!x.known || !x.stock ? "qa-nil" : undefined}>{!x.known || !x.stock ? "–" : x.gap < 0.005 ? <span className="lowtag">Au plus bas</span> : `+${Math.round(x.gap * 100)} %`}</td></tr>)}
           {cache > 0 && <tr className="qa-mr"><td colSpan={4}><Plus n={cache} /></td></tr>}
         </tbody>; })}</table></div>
+    <ConsolesFille f={f} />
     <section className="pp-faq qa-faq"><h2>Questions fréquentes</h2>{faq.map((x, i) => <details key={x.q} className="acc" open={i === 0}><summary>{nb(x.q)}</summary><p>{x.a}</p></details>)}</section>
     {here.length > 1 && <><h2>Modèles en stock</h2><div className="products">{here.filter((x) => x.p.image).slice(0, 8).map((x) => <ProductCard key={x.p.id} p={x.p} />)}</div></>}
     {guides.length > 0 && <><h2>Bien choisir</h2><div className="gl">{guides.map((g) => <a key={g.slug} href={`/guides/${g.slug}/`}><span><b>{g.title}</b><small>{g.description}</small></span></a>)}</div></>}

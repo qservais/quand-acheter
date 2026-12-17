@@ -8,6 +8,7 @@ import { families, members, ouverte } from "@/lib/families";
 import { HUB } from "@/lib/apple";
 import { guideOk } from "@/lib/guides-silos";
 import { PAYS } from "@/lib/pays-site";
+import { filleOk } from "@/lib/consoles-silo";
 import { collections } from "@/lib/collections";
 import { tranches } from "@/lib/tranches";
 import { pasChers } from "@/lib/pas-cher";
@@ -35,7 +36,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ...(vraiesPromosOk() ? [{ url: u("/soldes/vraies-promos"), lastModified: latest(vraiesPromos().map((x) => x.p)) }] : []),
       ...soldesMagasins().filter((x) => x.ok).map((x) => ({ url: SITE_URL + x.path, lastModified: latest(x.suivis) }))] : []),
     // Silos TV et Apple : familles ouvertes aux moteurs seulement (lib/families, ouverture) ; hub Apple sur le site belge en français seulement.
-    ...families.filter(ouverte).map((x) => ({ url: u(`/quand-acheter/${x.slug}`), lastModified: latest(members(x)) })),
+    ...families.filter((x) => ouverte(x) && filleOk(x)).map((x) => ({ url: u(`/quand-acheter/${x.slug}`), lastModified: latest(members(x)) })),
     ...(LANGUE === "fr" && PAYS === "BE" ? [{ url: SITE_URL + HUB, lastModified: all }] : []),
     ...(mazout() ? [{ url: SITE_URL + ADRESSE, lastModified: mazout()!.jour }] : []),
     ...collections().filter((c) => c.ok).map((c) => ({ url: SITE_URL + c.path, lastModified: latest(c.items) })),

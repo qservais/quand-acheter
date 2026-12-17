@@ -2514,7 +2514,7 @@ export const MORE: Guide[] = [
     ]
    }
   ],
-  "questions": [{"q": "Faut-il attendre la PS6 pour acheter une PS5 ?", "r": "Pas si vous voulez jouer dans l’année : Sony n’a annoncé ni date ni prix pour la PS6. Les dates qui circulent (fin 2027, 2028) sont des rumeurs, non confirmées. Le prix conseillé de la PS5, lui, a augmenté le 2 avril 2026."}],
+  "questions": [{"q": "Faut-il attendre la PS6 pour acheter une PS5 ?", "r": "Pas si vous voulez jouer dans l’année : Sony n’a annoncé ni date ni prix pour la PS6. Le prix conseillé de la PS5, lui, a augmenté le 2 avril 2026."}],
   "sources": [
    {
     "name": "PlayStation Blog",

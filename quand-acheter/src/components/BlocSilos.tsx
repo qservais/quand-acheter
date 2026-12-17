@@ -8,6 +8,7 @@ import { PAYS } from "@/lib/pays-site";
 import { nextBlackFriday, nextSales, sales } from "@/lib/events";
 import { members, ouverture, OUVERTURE, type Family } from "@/lib/families";
 import { auPlusBas, BAISSE, ces, chiffres, estTv, paires, PHASES, rayonTv, type GroupePaires } from "@/lib/tv-silo";
+import { offreFiable } from "@/lib/prix-fiable";
 import { estApple, generations, generationsIphone, lignesDe, pairesMac, rumeurs, RYTHME, suivies, type Vue } from "@/lib/apple";
 import { go } from "@/lib/facings/tech/lire";
 // Blocs de données des silos « quand acheter » TV et Apple (docs/seo/2026-12-17-silos-quand-acheter.md) : un visuel et des chiffres propres à chaque page,
@@ -19,10 +20,10 @@ const p100 = (x: number) => `${Math.round(Math.abs(x) * 100)} %`;
 const fr = () => LANGUE === "fr";
 const nb = (n: number, s: string, pl = `${s}s`) => `${n} ${n > 1 ? pl : s}`;
 
-// Fourchette du jour : un point par fiche en stock, à l'échelle du prix ; en vert, les modèles au plus bas relevé après une baisse ; le trait, la médiane.
+// Fourchette du jour : un point par fiche en stock à prix fiable (lib/prix-fiable), à l'échelle du prix ; en vert, les modèles au plus bas relevé après une baisse ; le trait, la médiane.
 // Toujours sur l'ensemble qui fait les chiffres de la page (TV : chiffres().ps ; Apple : générations suivies), pour que les bornes et les chiffres clés concordent.
 function Fourchette({ ps, label }: { ps: Product[]; label: string }) {
-  const l = ps.filter((p) => best(p).stock).map((p) => ({ p, x: best(p).price, bas: auPlusBas(p) })); if (l.length < 4) return null;
+  const l = ps.filter((p) => offreFiable(p)).map((p) => ({ p, x: best(p).price, bas: auPlusBas(p) })); if (l.length < 4) return null;
   const a = Math.min(...l.map((y) => y.x)), b = Math.max(...l.map((y) => y.x)), w = (x: number) => `${b > a ? ((x - a) / (b - a)) * 96 + 2 : 50}%`, m = l.map((y) => y.x).sort((x, y) => x - y)[l.length >> 1];
   return (<figure className="fq" aria-label={label}><div className="fq-bar">{l.map((y) => <i key={y.p.id} className={y.bas ? "bas" : undefined} style={{ left: w(y.x) }} />)}<u style={{ left: w(m) }} /></div>
     <div className="fq-ech"><span>{eur(a)}</span><span>médiane {eur(m)}</span><span>{eur(b)}</span></div><figcaption className="muted">{label}. En vert : au plus bas relevé, après une baisse d’au moins {p100(BAISSE)}.</figcaption></figure>);
@@ -66,7 +67,7 @@ function TvFille({ f }: { f: Family }) {
   const c = chiffres(members(f)), pr = paires().l.filter((x) => f.pouces ? x.taille === f.pouces : f.slug === "tv-oled" ? /OLED/.test(x.serie) || /oled/i.test(x.nouveau.p.name) : new RegExp(`^${x.marque}$`, "i").test(f.name.replace(/^TV /, "")));
   if (!c.n) return null;
   return (<section aria-labelledby="qa-tv"><h2 id="qa-tv">{f.name} : ce que montrent nos relevés</h2>
-    <Facts items={[{ l: "En stock", v: c.n }, { l: "Prix du jour", v: <>{eur(c.min!)} à {eur(c.max!)}</> }, { l: "Prix médian", v: eur(c.mediane!) },
+    <Facts items={[{ l: "En stock", v: c.n }, ...(c.min != null ? [{ l: "Prix du jour", v: <>{eur(c.min)} à {eur(c.max!)}</> }, { l: "Prix médian", v: eur(c.mediane!) }] : []),
       ...(c.plusBas ? [{ l: "Plus bas relevé", v: <><a href={`/produit/${c.plusBas.f.slug}/`}>{eur(c.plusBas.prix)}</a> <small>le {le(c.plusBas.d)}</small></> }] : []), { l: "Au plus bas après une baisse", v: `${c.bas.length} sur ${c.suivis} suivis depuis 14 jours` }, ...(c.stables ? [{ l: "Prix stable, sans baisse", v: c.stables }] : [])]} />
     <Fourchette ps={c.ps} label={`Prix du jour des ${f.name} en stock, du moins cher au plus cher`} />
     {!f.pouces && <TechTailles cat="televiseurs" ps={c.ps} />}

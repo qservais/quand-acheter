@@ -5,6 +5,7 @@ import { inStock, live, merchant, type Product } from "./data";
 import { FAMILIES } from "../../config/families.mjs";
 import { capacite } from "./facings/tech/lire";
 import { mesure } from "./specs";
+import { BAISSE, frais } from "./prix-fiable";
 export const GS_MERE = "samsung-galaxy-s";
 // Filles : les familles « samsung-galaxy-s{n} » (et « -ultra ») de config/families.mjs. Une fille ne passe à l'index qu'avec GS_MIN versions en stock (gsOk).
 export const GS_FILLE = /^samsung-galaxy-s(\d{2})(-ultra)?$/;
@@ -26,6 +27,7 @@ export const nomLigne = (g: number, l: Ligne) => `Galaxy S${g}${l === "S" ? "" :
 // Une fiche Galaxy S neuve : génération, ligne (S, S+, Ultra, Edge, FE) et capacité lue dans le nom.
 // Prix : celui de la fiche elle-même (son magasin), jamais une offre d'un autre magasin posée sur la fiche (offers.ts, own: false).
 // Une fiche relevée sur moins de FIABLE_MIN jours (offre isolée, souvent un vendeur tiers de bol) ne compte pas : ni prix d'accroche, ni plus bas, ni écart.
+// « En stock » : seulement une fiche vue dans les deux jours du dernier relevé (lib/prix-fiable, frais), comme le « dès … » de toutes les pages.
 export const FIABLE_MIN = 7;
 export type Tel = { p: Product; g: number; l: Ligne; go: number | null; prix: number; stock: boolean; chez: string };
 const jours = (p: Product) => new Set(p.history.filter((h) => !h.a).map((h) => h.d)).size;
@@ -33,7 +35,7 @@ const jours = (p: Product) => new Set(p.history.filter((h) => !h.a).map((h) => h
 const connue = (p: Product) => Date.parse(p.history.at(-1)!.d) - Date.parse(p.history[0].d) >= 14 * 864e5;
 let cache: Tel[] | null = null;
 export const tels = (): Tel[] => cache ??= live().filter((p) => p.category === "smartphones" && GEN.test(p.name) && !USAGE.test(p.name) && !/\bz (?:fold|flip)/i.test(p.name) && jours(p) >= FIABLE_MIN && connue(p))
-  .map((p) => ({ p, g: Number(p.name.match(GEN)![1]), l: ligne(p.name), go: cap(p), prix: p.history.at(-1)!.p, stock: inStock(p), chez: merchant(p.merchant).name }));
+  .map((p) => ({ p, g: Number(p.name.match(GEN)![1]), l: ligne(p.name), go: cap(p), prix: p.history.at(-1)!.p, stock: inStock(p) && frais(p), chez: merchant(p.merchant).name }));
 // Lignes d'une page : mère, toutes ; fille Ultra, l'Ultra ; fille de génération, S, S+ et Edge, plus l'Ultra s'il n'a pas sa propre page. Le FE n'a pas de page.
 export const lignesDe = (slug: string): Ligne[] => { const g = genDe(slug); if (g == null) return LIGNES; if (ultraDe(slug)) return ["Ultra"];
   return ["S", "S+", "Edge", ...((FAMILIES as { slug: string }[]).some((f) => f.slug === `samsung-galaxy-s${g}-ultra`) ? [] : ["Ultra" as Ligne])]; };
@@ -49,19 +51,20 @@ export const generations = (): Gen[] => [...Map.groupBy(tels(), (x) => x.g)].sor
   return { g, fiches: l.length, modeles: [...new Set(l.map((x) => x.l))], des: min(on.map((x) => x.prix)), depuis: debut(l), releve: debutReleve(l), lignes };
 });
 // Une version : génération, ligne et capacité. Le plus bas prix relevé en stock (archives comprises, marquées), le prix du jour et l'écart.
-// fenetre : jours entre le premier prix connu et le dernier relevé ; sous 25 jours, on écrit « plus bas relevé depuis le … », jamais « des 30 jours ».
-// État du prix du jour : « recent » (moins de ETAT_MIN jours de relevés, pas de verdict), « stable » (jamais vu plus haut ni plus bas),
-// « bas » (au plus bas relevé, après un prix plus haut), « au-dessus » (au-dessus de son plus bas relevé).
+// fenetre : jours entre notre premier relevé (sans archive) et le dernier ; sous 25 jours, on écrit « plus bas relevé depuis le … », jamais « des 30 jours ».
+// basLe : la première date à ce plus bas prix. État du prix du jour (définition commune, lib/prix-fiable) : « recent » (moins de ETAT_MIN jours de nos relevés,
+// pas de verdict), « bas » (au plus bas relevé, au moins BAISSE sous le plus haut de nos relevés), « stable » (au plus bas sans vraie baisse),
+// « au-dessus » (au-dessus de son plus bas relevé).
 export const ETAT_MIN = 14;
 export type Version = { g: number; l: Ligne; go: number | null; nom: string; fiches: number; prix: number | null; chez: string; slug: string; bas: number; basLe: string; archive: boolean; haut: number; depuis: string; fenetre: number; ecart: number | null; etat: "recent" | "stable" | "bas" | "au-dessus" };
 export function versions(g?: number, ls: Ligne[] = LIGNES): Version[] {
   const l = tels().filter((x) => x.go && (g == null || x.g === g) && ls.includes(x.l));
   return [...Map.groupBy(l, (x) => `${x.g}|${x.l}|${x.go ?? ""}`).values()].map((v) => {
     const pts = v.flatMap((x) => x.p.history.filter((h) => h.s)), on = v.filter((x) => x.stock).sort((a, b) => a.prix - b.prix)[0], ref = on ?? v[0];
-    const lo = pts.length ? pts.reduce((a, b) => b.p < a.p || (b.p === a.p && b.d > a.d) ? b : a) : null, d0 = debut(v), fin = v.map((x) => x.p.history.at(-1)!.d).sort().at(-1)!;
+    const lo = pts.length ? pts.reduce((a, b) => b.p < a.p || (b.p === a.p && b.d < a.d) ? b : a) : null, propre = pts.filter((h) => !h.a), d1 = propre.map((h) => h.d).sort()[0] ?? "", d0 = debut(v), fin = v.map((x) => x.p.history.at(-1)!.d).sort().at(-1)!;
     return { g: v[0].g, l: v[0].l, go: v[0].go, nom: `${nomLigne(v[0].g, v[0].l)}${v[0].go ? ` ${capacite(v[0].go)}` : ""}`, fiches: v.length, prix: on?.prix ?? null, chez: on?.chez ?? "", slug: ref.p.slug,
-      bas: lo?.p ?? 0, basLe: lo?.d ?? "", archive: !!lo?.a, haut: Math.max(0, ...pts.map((h) => h.p)), depuis: d0, fenetre: Math.round((Date.parse(fin) - Date.parse(d0)) / 864e5), ecart: on && lo ? on.prix / lo.p - 1 : null, etat: "recent" as Version["etat"] };
-  }).map((v) => ({ ...v, etat: v.fenetre < ETAT_MIN ? "recent" as const : v.prix == null || v.prix > v.bas * 1.005 ? "au-dessus" as const : Math.max(v.haut, v.prix) <= Math.min(v.bas, v.prix) * 1.005 ? "stable" as const : "bas" as const })).filter((x) => x.bas > 0).sort((a, b) => b.g - a.g || LIGNES.indexOf(a.l) - LIGNES.indexOf(b.l) || (a.go ?? 0) - (b.go ?? 0));
+      bas: lo?.p ?? 0, basLe: lo?.d ?? "", archive: !!lo?.a, haut: Math.max(0, ...propre.map((h) => h.p)), depuis: d0, fenetre: d1 ? Math.round((Date.parse(fin) - Date.parse(d1)) / 864e5) : 0, ecart: on && lo ? on.prix / lo.p - 1 : null, etat: "recent" as Version["etat"] };
+  }).map((v) => ({ ...v, etat: v.fenetre < ETAT_MIN ? "recent" as const : v.prix == null || v.prix > v.bas * 1.005 ? "au-dessus" as const : v.prix <= v.haut * (1 - BAISSE) ? "bas" as const : "stable" as const })).filter((x) => x.bas > 0).sort((a, b) => b.g - a.g || LIGNES.indexOf(a.l) - LIGNES.indexOf(b.l) || (a.go ?? 0) - (b.go ?? 0));
 }
 // Écart S / S+ / Ultra d'une génération, à capacité égale (la plus petite que les trois lignes ont en stock), au prix le plus bas du jour.
 export type Ecart = { g: number; go: number; prix: { l: Ligne; nom: string; prix: number; slug: string }[] };

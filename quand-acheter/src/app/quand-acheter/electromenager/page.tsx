@@ -1,4 +1,5 @@
 import Ariane from "@/components/Ariane";
+import { indexee } from "@/lib/indexee";
 import Facts from "@/components/Facts";
 import Icon from "@/components/Icon";
 import { Generations } from "@/components/SiloElectro";
@@ -47,7 +48,7 @@ export default function Page() {
     {r.map((x) => { const mq = marques(x.c.slug).slice(0, 5);
       return <section key={x.c.slug} className="se-rz" aria-labelledby={`se-${x.c.slug}`}><h2 id={`se-${x.c.slug}`}><a href={`/meilleur-moment-pour-acheter/${x.c.slug}/`}>Quand acheter {x.c.one}{"\u00a0"}?</a></h2>
         <p>{x.fiches} modèles relevés, {x.n} depuis 14 jours ou plus. Bons mois (repère habituel, non mesuré) : {mois(x.c.bestMonths)}.{mq.length > 0 && ` Marques les plus suivies : ${mq.map((y) => `${y.nom} (${y.n}, médiane ${rond(y.med)})`).join(", ")}.`}</p>
-        {x.filles.length > 0 && <div className="chips">{x.filles.map((f) => <a key={f.slug} href={`/quand-acheter/${f.slug}/`}>Quand acheter {f.one} <small>{modeles(members(f))}</small></a>)}</div>}</section>; })}
+        {x.filles.some(indexee) && <div className="chips">{x.filles.filter(indexee).map((f) => <a key={f.slug} href={`/quand-acheter/${f.slug}/`}>Quand acheter {f.one} <small>{modeles(members(f))}</small></a>)}</div>}</section>; })}
     {gens.length > 0 && <><h2>Ancienne ou nouvelle génération : l’écart du jour</h2><Generations l={gens} /></>}
     {bf.ok && <><h2>Black Friday {bf.an} sur ces rayons</h2><Facts items={[{ l: "Modèles mesurés", v: bf.n }, { l: "Moins chers que leur plus bas des 3 mois précédents", v: `${bf.moins} (${p100(bf.moins / bf.n)})` }]} /><p className="all"><a href="/black-friday/">Le Black Friday et ses magasins</a></p></>}
     {recents.length > 0 && <><h2>Gros électroménager : relevés trop récents</h2><p>{fine("Ces rayons sont relevés chaque jour depuis trop peu de temps pour comparer un prix à son historique. Leurs pages donnent déjà le prix du jour, par gabarit.")}</p>

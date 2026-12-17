@@ -22,3 +22,11 @@ test("pas de lien de suivi : programme absent, sans liens profonds, marqueur inc
   for (const p of [undefined, { lien: "//bdt9.net/c/?si=1&ws=#SUB_ID#", liensProfonds: false }, { lien: "//bdt9.net/c/?si=1&ws=#AUTRE#", liensProfonds: true },
     { lien: "http://bdt9.net/c/?si=1", liensProfonds: true }, { lien: null, liensProfonds: true }]) assert.equal(suiviDaisycon(p)(u), u);
 });
+test("LEGO.com : pas de lien de secours hors flux, offres du flux gardées", async () => {
+  const { lienRemunere, estRemunere, MERCHANTS } = await import("../config/merchants.mjs");
+  const lego = MERCHANTS.find((m) => m.id === "lego");
+  assert.equal(lienRemunere("lego", "https://www.lego.com/fr-be/product/x-1"), null);
+  const flux = "https://bdt9.net/c/?si=18488&li=1798470&wi=458049&ws=&dl=link%3Fid%3Da%26offerid%3D1.2%26type%3D15%26murl%3Dhttps%253A%252F%252Fwww.lego.com%252Ffr-be%252Fproduct%252Fx-1";
+  assert.equal(lienRemunere("lego", flux), flux);
+  assert.equal(estRemunere("lego"), !lego.disabled);
+});

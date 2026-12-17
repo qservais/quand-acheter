@@ -11,6 +11,7 @@ import { members, type Family } from "./families";
 import { modele, nomModele, type Lignee, type Noeud } from "./facings/tech/gen";
 import { capacite, go } from "./facings/tech/lire";
 import { remise } from "./soldes";
+import { BAISSE, frais } from "./prix-fiable";
 export const CAT = "smartphones";
 // Filles du silo, dans l'ordre des liens.
 export const FILLES = ["google-pixel", "samsung-galaxy-a", "xiaomi"];
@@ -29,8 +30,8 @@ const cle = (k: string) => k.replace(/\s+/g, "");
 // « Samsung S26 » (bol) et « Galaxy S26 » : « galaxy » n’entre pas dans la clé.
 const cleDe = (p: Product) => `${marque(p)}|${cle(nomCle(p).replace(/^galaxy\s+/, ""))}`;
 const ownJours = (p: Product) => new Set(p.history.filter((h) => !h.a).map((h) => h.d)).size;
-// Prix fiable d'une fiche : son dernier prix relevé, en stock, après au moins 7 jours de relevés ; sinon aucun.
-export const prix = (p: Product) => inStock(p) && ownJours(p) >= 7 ? p.history.at(-1)!.p : null;
+// Prix fiable d'une fiche : son dernier prix relevé, en stock, vu dans les deux jours du dernier relevé (lib/prix-fiable, frais), après au moins 7 jours de relevés ; sinon aucun.
+export const prix = (p: Product) => inStock(p) && frais(p) && ownJours(p) >= 7 ? p.history.at(-1)!.p : null;
 // Gabarit des pages « Quand acheter » (prix d'accroche du titre, moins chers, tableau) pour une fille du silo : une fiche n'y entre que si son offre
 // affichée est la sienne (pas celle d'un autre vendeur posée sur la fiche) avec un prix fiable, ou si elle est indisponible partout.
 export const ligneFiable = (p: Product) => { const o = best(p); return !o.stock || (o.own && prix(p) != null); };
@@ -47,16 +48,16 @@ const aSuivante = (p: Product) => suivante(p) != null;
 // Nom montré : sans ce qui suit une virgule (« iPhone 15 Pro, Super Retina OLED… »).
 const nom = (p: Product) => nomModele(p).replace(/,.*$/, "");
 // État du prix, un modèle compté une fois : sa fiche en stock la moins chère parmi celles suivies depuis au moins 14 jours, comparée au plus bas des 30 jours
-// précédents (lib/soldes, remise). sous : au moins 1 % sous ce plus bas ; apresBaisse : à ce plus bas, après un prix plus haut ; stables : prix inchangé (0,5 % près) ;
-// dessus : plus cher que ce plus bas. depuis : début médian de la fenêtre (la plupart des relevés quotidiens commencent fin novembre 2026).
+// précédents (lib/soldes, remise). Au plus bas seulement après une vraie baisse (définition commune, lib/prix-fiable : au moins BAISSE sous le plus haut
+// de nos relevés) : sous, au moins 1 % sous ce plus bas ; apresBaisse, à ce plus bas ; stables : à ce plus bas sans vraie baisse ; dessus : plus cher que ce plus bas. depuis : début médian de la fenêtre (la plupart des relevés quotidiens commencent fin novembre 2026).
 export type Etat = { modeles: number; suivis: number; sous: number; apresBaisse: number; stables: number; dessus: number; depuis: string; jour: string };
 export function etat(ps: Product[]): Etat {
-  const g = Map.groupBy(ps.filter((p) => inStock(p) && marque(p)), cleDe), deps: string[] = [], jrs: string[] = []; let sous = 0, apresBaisse = 0, stables = 0, dessus = 0;
+  const g = Map.groupBy(ps.filter((p) => inStock(p) && frais(p) && marque(p)), cleDe), deps: string[] = [], jrs: string[] = []; let sous = 0, apresBaisse = 0, stables = 0, dessus = 0;
   for (const l of g.values()) {
     const f = l.filter((p) => ownJours(p) >= 14).toSorted((a, b) => a.history.at(-1)!.p - b.history.at(-1)!.p)[0], r = f && remise(f); if (!r) continue;
     deps.push(r.depuis); jrs.push(f.history.at(-1)!.d);
-    const haut = Math.max(...f.history.filter((h) => h.d >= r.depuis).map((h) => h.p));
-    if (r.off >= 0.01) sous++; else if (r.off > -0.005) { if (haut <= r.bas * 1.005) stables++; else apresBaisse++; } else dessus++;
+    const haut = Math.max(...f.history.filter((h) => !h.a).map((h) => h.p)), baisse = f.history.at(-1)!.p <= haut * (1 - BAISSE);
+    if (r.off > -0.005) { if (!baisse) stables++; else if (r.off >= 0.01) sous++; else apresBaisse++; } else dessus++;
   }
   return { modeles: g.size, suivis: deps.length, sous, apresBaisse, stables, dessus, depuis: deps.sort()[deps.length >> 1] ?? "", jour: jrs.sort().at(-1) ?? "" };
 }

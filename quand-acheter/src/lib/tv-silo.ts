@@ -5,6 +5,9 @@ import { byCategory, inStock, type Product } from "./data";
 import { best } from "./offers";
 import { annee, pouces } from "./facings/tech/lire";
 import { families, members, type Family } from "./families";
+// « Au plus bas » après une vraie baisse et « prix stable » : définition commune à tous les silos (lib/prix-fiable).
+import { auPlusBas, BAISSE, etat, offreFiable, propres, suivi } from "./prix-fiable";
+export { auPlusBas, BAISSE, etat };
 export { PHASES };
 export const MERE = "/meilleur-moment-pour-acheter/televiseurs/";
 export const estTv = (f: Family) => f.cat === "televiseurs";
@@ -12,27 +15,14 @@ export const fillesTv = () => families.filter(estTv);
 // Dates du CES d'une année, si l'organisateur les a publiées (config/tv-cycle.mjs).
 export const ces = (y: number): [string, string] | null => (CES as unknown as Record<string, [string, string]>)[String(y)] ?? null;
 const med = (l: number[]) => { const a = l.toSorted((x, y) => x - y), k = a.length >> 1; return a.length ? (a.length % 2 ? a[k] : (a[k - 1] + a[k]) / 2) : null; };
-const J = 864e5;
-// Nos propres relevés (sans les prix d'archive) : l'ancienneté de suivi se compte sur eux seuls, pas sur un prix d'archive isolé.
-const propres = (p: Product) => p.history.filter((h) => !h.a);
-const suivi = (p: Product) => { const l = propres(p); return l.length > 0 && (Date.parse(l.at(-1)!.d) - Date.parse(l[0].d)) / J >= 14; };
-// Au plus bas relevé après une vraie baisse : en stock, suivie depuis au moins 14 jours de nos relevés, prix du jour au niveau (0,5 % près) du plus bas prix connu
-// de la fiche ET au moins BAISSE sous le plus haut de nos relevés. Un prix qui n'a jamais bougé n'est pas « au plus bas » : il est « stable ».
-export const BAISSE = 0.02;
-export const etat = (p: Product): "bas" | "stable" | null => {
-  const o = best(p); if (!o.stock || !suivi(p)) return null;
-  const l = propres(p).map((h) => h.p), hi = Math.max(...l), lo = Math.min(...l);
-  if (o.price <= Math.min(...p.history.map((h) => h.p)) * 1.005 && o.price <= hi * (1 - BAISSE)) return "bas";
-  return hi <= lo * (1 + BAISSE) && Math.abs(o.price / hi - 1) < BAISSE ? "stable" : null;
-};
-export const auPlusBas = (p: Product) => etat(p) === "bas";
 // Chiffres d'une liste de téléviseurs : fourchette du jour, plus bas relevé et sa date, modèles au plus bas, prix stables. Tous sur le même ensemble :
 // seulement les fiches dont la diagonale se lit (un support mural ou un câble rangé avec les téléviseurs ne fait ni le prix d'entrée ni le plus bas).
 export function chiffres(tous: Product[]) {
   const ps = tous.filter((p) => p.category === "televiseurs" && pouces(p.name, "televiseurs") != null);
-  const st = ps.filter((p) => best(p).stock), prix = st.map((p) => best(p).price).sort((a, b) => a - b), suivis = st.filter(suivi), bas = suivis.filter(auPlusBas).sort((a, b) => best(a).price - best(b).price);
-  // Plus bas relevé : le prix le plus bas jamais vu sur ces fiches (archives comprises) ou aujourd'hui (meilleur magasin en stock), avec sa date et sa fiche.
-  const pb = [...ps.flatMap((f) => f.history.map((h) => ({ f, d: h.d, prix: h.p }))), ...st.map((f) => ({ f, d: f.lastSeen.slice(0, 10), prix: best(f).price }))].sort((a, b) => a.prix - b.prix || b.d.localeCompare(a.d))[0];
+  const st = ps.filter((p) => best(p).stock), prix = st.filter((p) => offreFiable(p)).map((p) => best(p).price).sort((a, b) => a - b), suivis = st.filter(suivi), bas = suivis.filter(auPlusBas).sort((a, b) => best(a).price - best(b).price);
+  // Plus bas relevé : le prix le plus bas jamais vu sur ces fiches (archives comprises) ou aujourd'hui (offre fiable en stock), avec sa fiche
+  // et la PREMIÈRE date à ce prix (un prix resté au même niveau plusieurs jours est daté du jour où il a été atteint).
+  const pb = [...ps.flatMap((f) => f.history.map((h) => ({ f, d: h.d, prix: h.p }))), ...st.filter((p) => offreFiable(p)).map((f) => ({ f, d: f.lastSeen.slice(0, 10), prix: best(f).price }))].sort((a, b) => a.prix - b.prix || a.d.localeCompare(b.d))[0];
   return { ps, n: st.length, min: prix[0] ?? null, mediane: med(prix), max: prix.at(-1) ?? null, suivis: suivis.length, bas, stables: suivis.filter((p) => etat(p) === "stable").length, plusBas: pb ?? null, depuis: ps.flatMap((p) => propres(p).map((h) => h.d)).sort()[0] ?? "" };
 }
 // Écart entre générations, à série et taille égales (LG C5 contre C6 en 55″, Samsung S90F contre S90H…), les deux en stock aujourd'hui.

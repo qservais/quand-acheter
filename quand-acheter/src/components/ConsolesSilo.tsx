@@ -1,4 +1,5 @@
 import Facts from "@/components/Facts";
+import { indexee } from "@/lib/indexee";
 import { byCategory, merchant, rond as eur } from "@/lib/data";
 import { members, type Family } from "@/lib/families";
 import { LANGUE } from "@/lib/langue";
@@ -68,7 +69,7 @@ export function ConsolesMere() {
   if (!fs.length) return null;
   return (<section aria-labelledby="cs-m"><h2 id="cs-m">Chaque console, son prix aujourd’hui</h2>
     <div className="qa-wrap" tabIndex={0} role="group" aria-label="Prix du jour par console"><table className="qa-table sd-c sd-t"><thead><tr><th scope="col">Console</th><th scope="col">Console seule</th><th scope="col">En pack</th></tr></thead><tbody>
-      {fs.map((x) => <tr key={x.f.slug}><th scope="row"><a href={x.href}>Quand acheter {x.f.one}</a><small>{x.seules} console{x.seules > 1 ? "s" : ""} seule{x.seules > 1 ? "s" : ""}, {x.packs} pack{x.packs > 1 ? "s" : ""}</small></th>
+      {fs.map((x) => <tr key={x.f.slug}><th scope="row">{indexee(x.f) ? <a href={x.href}>Quand acheter {x.f.one}</a> : <>Quand acheter {x.f.one}</>}<small>{x.seules} console{x.seules > 1 ? "s" : ""} seule{x.seules > 1 ? "s" : ""}, {x.packs} pack{x.packs > 1 ? "s" : ""}</small></th>
         <td>{x.seule ? <>dès {eur(x.seule.prix!)}<small>{x.seule.chez}{!x.seule.fiable && ", offre isolée"}</small></> : <small>Pas en stock</small>}</td><td className={x.seule && x.pack && x.pack.prix! < x.seule.prix! ? "sd-ok" : undefined}>{x.pack ? <>dès {eur(x.pack.prix!)}<small>{x.pack.chez}</small></> : <small>–</small>}</td></tr>)}
       {pc.n > 0 && <tr><th scope="row">Consoles PC portables<small>Steam Deck, ROG Ally, Legion Go, Claw&nbsp;: {pc.n} modèle{pc.n > 1 ? "s" : ""}</small></th><td>{pc.des ? <><a href={`/produit/${pc.des.p.slug}/`}>dès {eur(pc.des.prix)}</a><small>{pc.des.chez}</small></> : <small>Pas en stock</small>}</td><td><small>–</small></td></tr>}</tbody></table></div>
     <p className="muted">Meilleur prix en stock, en neuf, au dernier relevé. Le rayon compte {inv.fiches} fiches magasin pour {inv.consoles} consoles et {inv.packs} packs différents{inv.flous > 0 ? `, ${inv.flous} pack${inv.flous > 1 ? "s" : ""} au contenu non précisé` : ""} et {inv.autres} autres articles (lecteurs à distance, manettes, PC rangés ici par les magasins), qui ne comptent pas dans ces prix.</p>

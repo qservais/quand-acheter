@@ -31,7 +31,9 @@ const get = (s: string) => GUIDES.find((g) => g.slug === s);
 // « L’essentiel » : les points écrits pour le guide, sinon chaque partie résumée par sa première phrase.
 // Un point « Titre : texte » met le titre en gras, quand il est court.
 const DP = (LANGUE as string) === "nl" ? ": " : "\u00a0: ";
-const phrase = (t: string) => { const f = t.match(/^.+?[.!?](?=\s|$)/)?.[0] ?? t; return /^\p{Lu}[\p{Ll}’]/u.test(f) ? f[0].toLowerCase() + f.slice(1) : f; };
+// Première phrase d'une section, en minuscule après « titre : » ; un nom propre (marque, magasin, fête) garde sa majuscule (« Apple a présenté… »).
+const PROPRE = /^(Apple|Samsung|Sony|Nintendo|Microsoft|Google|Xiaomi|Huawei|LG|TCL|Philips|Panasonic|Bose|Dyson|Lego|Coolblue|Bol|Amazon|Black|Cyber|Prime|Noël|Pâques|Belgique|France|Europe)\b/u;
+const phrase = (t: string) => { const f = t.match(/^.+?[.!?](?=\s|$)/)?.[0] ?? t; return /^\p{Lu}[\p{Ll}’]/u.test(f) && !PROPRE.test(f) ? f[0].toLowerCase() + f.slice(1) : f; };
 const coupe = (t: string): [string, string] => { const m = t.match(/^(.{2,48}?)\s?:\s(.+)$/); return m ? [m[1], m[2]] : ["", t]; };
 const points = (g: NonNullable<ReturnType<typeof get>>): [string, string][] => g.resume?.map(coupe) ?? g.sections.map((s) => [s.h, phrase(s.p[0])]);
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
@@ -61,7 +63,8 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const nomMois = (m: number) => new Date(Date.UTC(2026, m - 1, 15)).toLocaleDateString((LANGUE as string) === "nl" ? "nl-BE" : "fr-BE", { month: "long", timeZone: "UTC" });
   // Espace publicitaire (336 × 280, 300 × 250 sur téléphone) après la 5e partie, sinon la dernière ; loin de « Bon à savoir » (2e) et des baisses (3e) : après les parties d’un guide court.
   const iPub = g.sections.length > 4 ? 4 : g.sections.length - 1 >= 3 ? g.sections.length - 1 : -1;
-  const near = [...new Set([...kin.slice(0, 2), ...peer, ...kin, ...turn])].slice(0, 4);
+  // Liens seulement vers des guides ouverts aux moteurs (lib/guides-silos, guideOk).
+  const near = [...new Set([...kin.slice(0, 2), ...peer, ...kin, ...turn])].filter(guideOk).slice(0, 4);
   // Une baisse que le guide montre déjà (« En baisse en ce moment », prix du rayon) ne revient pas dans l’espace.
   const pubGuide = <EspacePub page="guide" cat={g.cat ?? undefined} exclure={[...mid.map((x) => x.p.id), ...picks.map((p) => p.id)]} />;
   return (<article className="guide"><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson([crumbs(["Guides", "/guides/"], [g.title]), ld, ...(g.questions?.length ? [{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: g.questions.map((x) => ({ "@type": "Question", name: x.q, acceptedAnswer: { "@type": "Answer", text: x.r } })) }] : [])]) }} />

@@ -1,6 +1,7 @@
 // Silo « électroménager » (docs/seo/2026-12-17-silo-electromenager.md) : page d'entrée /quand-acheter/electromenager/, mères /meilleur-moment-pour-acheter/{rayon}/
 // et filles /quand-acheter/{famille}/ (config/families.mjs). Tout est calculé à chaque publication : aucun rayon, prix ni date écrit ici.
 // Un rayon entre dans le silo s'il compte au moins SUIVIS_MIN modèles suivis depuis 14 jours (même seuil que les soldes par rayon, lib/soldes) : les 5 mieux fournis.
+import { offreFiable } from "./prix-fiable";
 import { byCategory, category, groupe, inStock, live, MONTHS, type Category, type Product } from "./data";
 import { best } from "./offers";
 import { blackFriday, cyberMonday } from "./events";
@@ -38,7 +39,7 @@ export function marques(cat: string): Marque[] {
   const ps = byCategory(cat), noms = new Map<string, Map<string, number>>();
   for (const p of ps) if (p.brand) { const k = cle(p.brand), m = noms.get(k) ?? noms.set(k, new Map()).get(k)!; m.set(p.brand, (m.get(p.brand) ?? 0) + 1); }
   const de = (p: Product) => { if (p.brand) return cle(p.brand); const mots = new Set(p.name.split(/[\s,–\-/()]+/).map(cle)); return [...noms.keys()].find((k) => k.length > 2 && mots.has(k)); };
-  const g = Map.groupBy(uniques(ps.filter((p) => best(p).stock && !ACCESSOIRE.test(p.name))), (p) => de(p) ?? "");
+  const g = Map.groupBy(uniques(ps.filter((p) => offreFiable(p) && !ACCESSOIRE.test(p.name))), (p) => de(p) ?? "");
   // Fille de la marque : celle dont le motif reconnaît le nom de la marque (« De’Longhi », « Dyson »), sinon celle qui réunit au moins la moitié de ses modèles, sinon aucune.
   const fille = (k: string, l: Product[]) => { const fs = families.filter((f) => f.cat === cat), ids = new Set(l.map((p) => p.id));
     const parNom = fs.find((f) => [...noms.get(k)!.keys()].some((b) => f.match.test(b) || f.match.test(`${b} `)));
@@ -64,7 +65,7 @@ const lire = (re: RegExp, name: string) => { const m = re.exec(name); return m ?
 export function generations(f: Family): Lignee[] {
   return (GENS[f.slug] ?? []).map((x) => {
     const g = Map.groupBy(members(f).filter((p) => lire(x.re, p.name) !== null), (p) => lire(x.re, p.name)!);
-    const gens = [...g].map(([n, l]) => { const st = l.filter((p) => best(p).stock).map((p) => ({ p, x: best(p).price })).sort((a, b) => a.x - b.x);
+    const gens = [...g].map(([n, l]) => { const st = l.filter((p) => offreFiable(p)).map((p) => ({ p, x: best(p).price })).sort((a, b) => a.x - b.x);
       return st.length ? { g: n, nom: x.nom(n), n: modeles(l), des: st[0].x, p: st[0].p, vu: l.map((p) => p.history[0]?.d ?? p.firstSeen).sort()[0] } : null; }).filter((y): y is Gen => !!y).sort((a, b) => a.g - b.g);
     return { l: x.l, gens, ecart: gens.length > 1 ? gens.at(-1)!.des / gens[0].des - 1 : 0, cat: f.cat, fille: f };
   }).filter((x) => x.gens.length >= 2);

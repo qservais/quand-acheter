@@ -9,6 +9,7 @@ import { annee, capacite, clavier, cm, dalle, fmt, gaming, go, mm, pouces, puce,
 import { ancienne, ecart, GEN_CATS, lignees, recente, suivant, variante, nomVariante } from "./tech/gen";
 import type { Facing, Opt, Repere } from "./types";
 import { mesure } from "@/lib/specs";
+import { des } from "@/lib/prix-fiable";
 // High-tech à générations : on choisit par la taille d'écran ou la capacité, et par la génération du modèle.
 // Rayons à écran : un gabarit des tailles à l'échelle. Téléphones et montres : la frise des générations.
 const ECRAN = new Set(["televiseurs", "ecrans", "tablettes", "ordinateurs-portables"]);
@@ -78,10 +79,11 @@ export const tech: Facing = {
     if (!ECRAN.has(c.slug) && !GEN_CATS.has(c.slug)) return null;
     const st = stock(c), n = st.length, g = GEN_CATS.has(c.slug) ? gainMax(c.slug) : 0;
     const t = ECRAN.has(c.slug) ? TRANCHES[c.slug].map((x) => ({ x, l: st.filter((p) => tranche(c.slug, pouces(p.name, c.slug)) === x && best(p).stock) })).sort((a, b) => b.l.length - a.l.length)[0] : null;
-    const plus = t && t.l.length ? ` Premier prix en ${t.x.l} : ${eur(Math.min(...t.l.map((p) => best(p).price)))}.` : g > 0 ? ` Génération précédente : jusqu’à ${eur(g)} de moins.` : "";
+    // Premier prix : offres fiables seulement (lib/prix-fiable, des), comme le « dès … » des pages famille.
+    const pp = t ? des(t.l) : null, plus = pp != null ? ` Premier prix en ${t!.x.l} : ${eur(pp)}.` : g > 0 ? ` Génération précédente : jusqu’à ${eur(g)} de moins.` : "";
     return { title: ECRAN.has(c.slug) ? titreQuand(c, "Prix par taille d’écran") : titreQuand(c, "Prix par génération"),
       // Téléviseurs : chaque taille est une fiche, donc pas des « modèles » (la page compte les modèles, tailles réunies, à part).
-      description: `Meilleurs mois pour acheter ${c.one} : ${mois(c.bestMonths)}. ${n} ${c.slug === "televiseurs" ? "téléviseurs en stock (chaque taille compte)" : "modèles en stock"}, prix relevés chaque jour en Belgique.${plus}` };
+      description: `Mois habituellement favorables pour acheter ${c.one} : ${mois(c.bestMonths)} (repère habituel, pas encore mesuré). ${n} ${c.slug === "televiseurs" ? "téléviseurs en stock (chaque taille compte)" : "modèles en stock"}, prix relevés chaque jour en Belgique.${plus}` };
   },
   reperes: reperesDe,
   carte: (p) => {

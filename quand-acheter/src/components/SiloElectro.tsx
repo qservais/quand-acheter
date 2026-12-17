@@ -1,4 +1,5 @@
 import { Chiffres30 } from "@/components/BlocSoldes";
+import { indexee } from "@/lib/indexee";
 import { rond } from "@/lib/data";
 import type { Family } from "@/lib/families";
 import { LANGUE } from "@/lib/langue";
@@ -41,7 +42,7 @@ export default function SiloElectro({ cat, famille }: { cat: string; famille?: F
   return (<section className="se" aria-labelledby="se-m">
     {m.length >= 2 && <><h2 id="se-m">{c.name} : le prix du jour, marque par marque</h2>
       <div className="qa-wrap" tabIndex={0} role="group" aria-label={`Prix par marque : ${c.name}`}><table className="qa-table se-m"><thead><tr><th scope="col">Marque</th><th scope="col">En stock</th><th scope="col">Prix médian</th><th scope="col">Le moins cher</th></tr></thead><tbody>
-        {m.slice(0, 12).map((x) => <tr key={x.nom}><th scope="row">{x.fille ? <a href={`/quand-acheter/${x.fille.slug}/`}>{x.nom}</a> : x.nom}</th><td>{x.n} modèles</td><td><span className="se-bar"><i style={{ width: `${Math.max(6, (x.med / max) * 100)}%` }} /></span>{rond(x.med)}</td><td><a href={`/produit/${x.p.slug}/`}>{rond(x.min)}</a></td></tr>)}</tbody></table></div>
+        {m.slice(0, 12).map((x) => <tr key={x.nom}><th scope="row">{x.fille && indexee(x.fille) ? <a href={`/quand-acheter/${x.fille.slug}/`}>{x.nom}</a> : x.nom}</th><td>{x.n} modèles</td><td><span className="se-bar"><i style={{ width: `${Math.max(6, (x.med / max) * 100)}%` }} /></span>{rond(x.med)}</td><td><a href={`/produit/${x.p.slug}/`}>{rond(x.min)}</a></td></tr>)}</tbody></table></div>
       <p className="muted">Un modèle compté une fois, toutes couleurs et versions réunies ; marques d’au moins 3 modèles en stock.</p></>}
     {g.length > 0 && <><h2>Ancienne ou nouvelle génération : l’écart du jour</h2><Generations l={g} /></>}
     <Maillage cat={cat} ici={`/meilleur-moment-pour-acheter/${cat}/`} /></section>);

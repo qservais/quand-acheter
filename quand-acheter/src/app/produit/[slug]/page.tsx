@@ -6,7 +6,9 @@ import { page as share } from "@/lib/share";
 import type { Metadata } from "next";
 import "../../chart.css";
 import { notFound } from "next/navigation";
-import { appartient, ouvertes } from "@/lib/families";
+import { appartient } from "@/lib/families";
+import { indexees } from "@/lib/indexee";
+import { guideOk } from "@/lib/guides-silos";
 import Remind from "@/components/Remind";
 import Name from "@/components/Name";
 import { ficheOuverte } from "@/lib/fiche-ouverte";
@@ -117,7 +119,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const vs = model ? duels().filter((d) => d.a === model || d.b === model).slice(0, 6) : [], brand = kind("marque").find((x) => x.items.some((y) => y.id === p.id) || x.h1.toLowerCase() === (p.brand ?? marqueCode(p.gtin) ?? "").toLowerCase()), bud = kind("budget").find((x) => x.cat === p.category && cheap.stock && cheap.price <= x.max!);
   // Famille du modèle (lien « Quand acheter », FAQ, rappel) : la plus précise dans l'ordre de config/families.mjs, hors familles de taille d'écran
   // (la TV LG reste sous « TV LG », pas « TV 55 pouces ») et hors pages pas encore ouvertes aux moteurs.
-  const fam = ouvertes().filter((x) => !x.pouces && x.cat === p.category && appartient(x, p)).at(-1);
+  const fam = indexees().filter((x) => !x.pouces && x.cat === p.category && appartient(x, p)).at(-1);
   // Jours restants avant l'avis : le même nombre sert au texte et à l'accord du pluriel.
   const reste = Math.max(1, 14 - v.days);
   // Un mois avant les soldes et pendant : le prix à battre, c'est-à-dire le plus bas prix des 30 derniers jours chez ce magasin, recalculé à chaque publication.
@@ -196,7 +198,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
             l’espace reste alors au téléphone, où le défilement n’est pas montré. */}
         <EspacePub page="fiche" cat={p.category} produit={p0} ecrans={tech || old ? undefined : ["m"]} />
         <BonASavoir page="fiche" rayon={p.category} />
-        {GUIDES.some((g) => g.cat === p.category) && <nav className="pp-gd" aria-label="Guides du rayon"><p>Avant d’acheter</p><ul>{GUIDES.filter((g) => g.cat === p.category).slice(0, 3).map((g) => <li key={g.slug}><a href={`/guides/${g.slug}/`}>{g.title}</a></li>)}</ul></nav>}
+        {GUIDES.some((g) => g.cat === p.category && guideOk(g)) && <nav className="pp-gd" aria-label="Guides du rayon"><p>Avant d’acheter</p><ul>{GUIDES.filter((g) => g.cat === p.category && guideOk(g)).slice(0, 3).map((g) => <li key={g.slug}><a href={`/guides/${g.slug}/`}>{g.title}</a></li>)}</ul></nav>}
       </div>
     </div>
     {vers.length > 0 && <section className="pp-sec" aria-labelledby="versions"><h2 id="versions">Autres versions</h2><div className="vers">{vers.map((x) => { const o = offers(x)[0]; return <a key={x.id} href={`/produit/${x.slug}/`}><span>{split(x.name, x.brand).specs.join(", ") || x.name}</span><b>{o.stock ? eur(o.price) : "Indisponible"}</b></a>; })}</div></section>}

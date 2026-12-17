@@ -1,4 +1,5 @@
 import Courbe30 from "@/components/Courbe30";
+import { indexee } from "@/lib/indexee";
 import Facts from "@/components/Facts";
 import { rond } from "@/lib/data";
 import { GUIDES } from "@/lib/guides";
@@ -43,7 +44,7 @@ export function MerePc({ mois }: { mois: number[] }) {
     {d && <Mois d={d} />}
     {rn.ok && <><h3>Rentrée ou novembre</h3><Facts items={[{ l: `Modèles relevés à la rentrée ${rn.an} et en novembre`, v: nb(rn.n) }, { l: "Moins chers en novembre", v: `${nb(rn.novembre)} (${pc(rn.novembre, rn.n)})` }, { l: "Moins chers à la rentrée", v: `${nb(rn.rentree)} (${pc(rn.rentree, rn.n)})` }, ...(rn.mediane !== null ? [{ l: "Écart médian de novembre", v: signe(rn.mediane) }] : [])]} /></>}
     {l.length > 0 && <><h3>Par usage et par marque</h3><div className="qa-wrap" tabIndex={0} role="group" aria-label="PC portables par usage et par marque"><table className="qa-table sd-c sd-t"><thead><tr><th scope="col">Famille</th><th scope="col">Modèles en stock</th><th scope="col">Prix médian</th><th scope="col">Sous leur référence</th><th scope="col">Revenus à leur plus bas</th></tr></thead><tbody>
-      {l.map(({ f, c }) => <tr key={f.slug}><th scope="row"><a href={`/quand-acheter/${f.slug}/`}>{f.name}</a></th><td>{c.stock}<small>{`dès ${rond(c.min!)}`}</small></td><td>{rond(c.mediane!)}</td>{c.s30.n >= S30_MIN ? <><td>{c.s30.sous}<small>{`sur ${c.s30.n} suivis`}</small></td><td>{c.s30.apresBaisse}</td></> : <><td>–</td><td>–</td></>}</tr>)}</tbody></table></div>
+      {l.map(({ f, c }) => <tr key={f.slug}><th scope="row">{indexee(f) ? <a href={`/quand-acheter/${f.slug}/`}>{f.name}</a> : f.name}</th><td>{c.stock}{c.min != null && <small>{`dès ${rond(c.min)}`}</small>}</td><td>{c.mediane != null ? rond(c.mediane) : "–"}</td>{c.s30.n >= S30_MIN ? <><td>{c.s30.sous}<small>{`sur ${c.s30.n} suivis`}</small></td><td>{c.s30.apresBaisse}</td></> : <><td>–</td><td>–</td></>}</tr>)}</tbody></table></div>
       <p className="muted">{`Un modèle compté une fois, à son prix le plus bas en stock tous magasins confondus. Référence : plus bas relevé dans les 30 jours précédents, ou depuis le début de nos relevés s’ils sont plus récents. Sous leur référence : au moins 1 % en dessous. Revenus à leur plus bas : à ce niveau après un prix plus haut. Une famille peut en recouper une autre (un Chromebook Lenovo est aussi un PC portable Lenovo).`}</p></>}
     <h3>Les prix du jour, par budget</h3><Bandes c={r} nom="ordinateurs portables" />
     <Trente c={r} />

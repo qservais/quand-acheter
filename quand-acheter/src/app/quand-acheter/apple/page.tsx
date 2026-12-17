@@ -9,6 +9,7 @@ import { eur, meta, MONTHS } from "@/lib/data";
 import { verdictMois } from "@/lib/verdict-mois";
 import { HUB, hub, rumeurs, RYTHME, LIGNES_HUB } from "@/lib/apple";
 import { REPERE } from "@/components/BlocSilos";
+import { indexee } from "@/lib/indexee";
 // « Quand acheter un produit Apple ? » : hub du silo Apple (docs/seo/2026-12-17-silos-quand-acheter.md). Une ligne par gamme suivie : verdict du mois, prix du jour,
 // génération la plus récente vue dans nos relevés. Les rumeurs (config/apple-cycle.mjs) à part, libellées. Site belge en français seulement (scripts/nl.mjs, scripts/france.mjs).
 const JOUR = new Intl.DateTimeFormat("fr-BE", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
@@ -32,7 +33,7 @@ export default function Page() {
     <h2>Gamme par gamme</h2>
     {/* Prix d'entrée : dans les générations suivies seulement (lib/apple, suivies). Lien seulement vers les pages ouvertes aux moteurs (lib/families, ouverture). */}
     <div className="qa-wrap" tabIndex={0} role="group" aria-label="Gammes Apple"><table className="qa-table sd-t"><thead><tr><th scope="col">Gamme</th><th scope="col">Ce mois-ci</th><th scope="col">Prix du jour</th><th scope="col">Génération la plus récente</th></tr></thead><tbody>
-      {l.map((x) => { const v = verdictMois(x.f.months); return <tr key={x.f.slug}><th scope="row">{x.ok ? <a href={`/quand-acheter/${x.f.slug}/`}>{x.nom}</a> : x.nom}<small>{x.rythme}</small></th><td>{v ? <span>{v.texte}</span> : "–"}<small>meilleurs mois : {x.f.months.toSorted((a, b) => a - b).map((n) => MONTHS[n - 1]).join(", ")} ({REPERE})</small></td>
+      {l.map((x) => { const v = verdictMois(x.f.months); return <tr key={x.f.slug}><th scope="row">{indexee(x.f) ? <a href={`/quand-acheter/${x.f.slug}/`}>{x.nom}</a> : x.nom}<small>{x.rythme}</small></th><td>{v ? <span>{v.texte}</span> : "–"}<small>mois habituellement favorables : {x.f.months.toSorted((a, b) => a - b).map((n) => MONTHS[n - 1]).join(", ")} ({REPERE})</small></td>
         <td>{x.des != null ? <>dès <b>{eur(x.des)}</b></> : "indisponible"}<small>{x.gens.join(", ")} : {x.stock} en stock{x.ok ? "" : `, relevés depuis le ${le(x.releves)}`}</small></td><td>{x.derniere ? <>{x.derniere.nom}{x.derniere.des != null && <> dès {eur(x.derniere.des)}</>}<small>vu sur le site depuis le {le(x.derniere.depuis)}</small></> : "–"}</td></tr>; })}</tbody></table></div>
     {r.length > 0 && <><h2>Ce qui est attendu</h2><div className="rum" role="note">{r.map((x) => <p key={x.texte}><em>Rumeur, non confirmé par Apple</em> ({x.quand}){" "}: {x.texte} <small>Source{" "}: {x.source}, noté le {le(x.saisie)}.</small></p>)}</div></>}
     <section className="pp-faq qa-faq"><h2>Questions fréquentes</h2>{faq.map((x, i) => <details key={x.q} className="acc" open={i === 0}><summary>{nb(x.q)}</summary><p>{x.a}</p></details>)}</section>

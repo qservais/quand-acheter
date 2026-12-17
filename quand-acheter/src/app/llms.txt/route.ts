@@ -1,10 +1,11 @@
 // Plan du site lisible par les assistants, régénéré à chaque relevé.
 import { navCategories, byCategory, live, meta } from "@/lib/data";
-import { ouvertes } from "@/lib/families";
-const families = ouvertes();
+import { indexees } from "@/lib/indexee";
+const families = indexees();
 import { kind, price } from "@/lib/collections";
 import { choix, tranches } from "@/lib/tranches";
 import { duels, ready, verdict } from "@/lib/versus";
+import { guideOk } from "@/lib/guides-silos";
 import { GUIDES } from "@/lib/guides";
 import { deals } from "@/lib/deals";
 import { rond } from "@/lib/data";
@@ -48,7 +49,7 @@ ${kind("marque").map((c) => `- [${c.h1}](${SITE_URL}${c.path}): ${c.items.length
 
 ## Guides
 
-${GUIDES.map((g) => `- [${g.title}](${SITE_URL}/guides/${g.slug}/): ${g.answer} (texte : ${SITE_URL}/md/guides/${g.slug}.md)`).join("\n")}
+${GUIDES.filter(guideOk).map((g) => `- [${g.title}](${SITE_URL}/guides/${g.slug}/): ${g.answer} (texte : ${SITE_URL}/md/guides/${g.slug}.md)`).join("\n")}
 - [Calendrier des achats](${SITE_URL}/calendrier/): mois favorables par catégorie
 
 ## Données

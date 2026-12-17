@@ -1,5 +1,6 @@
 // Silo « écouteurs et casques » (docs/seo/2026-12-17-silo-ecouteurs.md) : page mère /meilleur-moment-pour-acheter/ecouteurs-casques/,
 // filles /quand-acheter/{famille}/ (config/families.mjs) et un article. Tout est calculé à chaque publication : aucune date, aucun prix écrit ici.
+import { propres, RELEVES_MIN } from "./prix-fiable";
 import { inStock, live, merchant, partenaire, type Product } from "./data";
 import { blackFriday, cyberMonday } from "./events";
 import { members, type Family } from "./families";
@@ -47,7 +48,8 @@ const jour = (d: string, n: number) => new Date(Date.parse(d) + n * 864e5).toISO
 let dr: string | null = null;
 export const dernier = () => dr ??= live().filter((p) => p.category === RAYON).map((p) => p.history.at(-1)!.d).sort().at(-1) ?? "";
 // Prix du jour d'une fiche : le sien (relevé chez son magasin, en stock, frais), jamais l'offre d'un autre magasin posée sur la fiche (lib/offers, own: false).
-const duJour = (p: Product) => { const h = p.history.at(-1)!; return h.s && !h.a && h.d >= jour(dernier(), -2) ? h.p : null; };
+// Prix du jour : relevé dans les deux jours du dernier relevé, sur une fiche relevée au moins trois fois (lib/prix-fiable, RELEVES_MIN), comme tout « dès … ».
+const duJour = (p: Product) => { const h = p.history.at(-1)!; return h.s && !h.a && h.d >= jour(dernier(), -2) && new Set(propres(p).map((x) => x.d)).size >= RELEVES_MIN ? h.p : null; };
 export type Noeud = { nom: string; slug: string; prix: number; chez: string; depuis: string; bas: number; basD: string; fiches: number; moins: number | null; neuf: boolean; rang: number };
 export type Lignee = { nom: string; fam: string; noeuds: Noeud[] };
 let ls: Lignee[] | null = null;
@@ -63,7 +65,7 @@ export const lignees = (): Lignee[] => ls ??= (() => {
       const on = l.filter((p) => !ETRANGER.test(p.name)).map((p) => ({ p, x: duJour(p) })).filter((y): y is { p: Product; x: number } => y.x !== null)
         .sort((a, b) => a.x - b.x || Number(partenaire(b.p.merchant)) - Number(partenaire(a.p.merchant)) || a.p.name.length - b.p.name.length);
       if (!on.length) return null; const h = l.flatMap((p) => p.history), bas = Math.min(...h.map((x) => x.p));
-      return { nom, slug: on[0].p.slug, prix: on[0].x, chez: merchant(on[0].p.merchant).name, depuis: h.map((x) => x.d).sort()[0], bas, basD: h.filter((x) => x.p === bas).map((x) => x.d).sort().at(-1)!, fiches: l.length, moins: null, neuf: false, rang: 0 } as Noeud; })
+      return { nom, slug: on[0].p.slug, prix: on[0].x, chez: merchant(on[0].p.merchant).name, depuis: h.map((x) => x.d).sort()[0], bas, basD: h.filter((x) => x.p === bas).map((x) => x.d).sort()[0], fiches: l.length, moins: null, neuf: false, rang: 0 } as Noeud; })
       .filter((x): x is Noeud => !!x).slice(-3);
     const neuf = noeuds.at(-1); if (neuf) { neuf.neuf = true; noeuds.forEach((x, i) => { if (x !== neuf) { x.moins = Math.round((neuf.prix - x.prix) * 100) / 100; x.rang = noeuds.length - 1 - i; } }); }
     return { nom: d.nom, fam: d.fam, noeuds };

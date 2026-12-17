@@ -7,6 +7,7 @@ import { magasins, type Magasin } from "./magasins";
 import { slugify } from "./collections";
 import { promos, remise, type Promo, type Remise } from "./soldes";
 import { uniques } from "./variantes";
+import { BAISSE, propres } from "./prix-fiable";
 const iso = (d: Date) => d.toISOString().slice(0, 10);
 // « 1er janvier 2027 », « samedi 2 janvier 2027 », « 2-31 janvier » (titres courts).
 const DATE = new Intl.DateTimeFormat("fr-BE", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }), JOUR = new Intl.DateTimeFormat("fr-BE", { weekday: "long", timeZone: "UTC" }), MOIS = new Intl.DateTimeFormat("fr-BE", { month: "long", timeZone: "UTC" });
@@ -46,14 +47,14 @@ export const fenetreCourte = (depuis: string, jour: string) => Date.parse(jour) 
 export const reference = (depuis: string, jour: string) => fenetreCourte(depuis, jour) ? `plus bas relevé depuis le ${le(depuis)}` : "plus bas des 30 jours précédents";
 // Chiffres propres à une page (rayon, magasin, tout le site), un modèle compté une fois (lib/variantes, uniques) :
 // depuis : début médian de la fenêtre de référence (la plupart des relevés quotidiens commencent fin novembre 2026) ;
-// stables : prix inchangé (à 0,5 % près) sur toute la fenêtre, ce n'est pas un signal ; apresBaisse : au plus bas, après un prix plus haut dans la fenêtre ;
+// au plus bas de la fenêtre (à 0,5 % près, sans être 1 % dessous) : apresBaisse seulement après une vraie baisse (définition commune, lib/prix-fiable : prix du jour
+// au moins BAISSE sous le plus haut de nos relevés), sinon stables (ce n'est pas un signal) ;
 // sous : au moins 1 % sous ce plus bas (les vraies baisses du jour) ; mediane et meilleure : sur ces seules baisses.
 export type Stats30 = { n: number; stables: number; apresBaisse: number; sous: number; mediane: number | null; meilleure: Remise | null; top: Remise[]; depuis: string; jour: string };
 const med = (l: number[]) => { const a = l.toSorted((x, y) => x - y), k = a.length >> 1; return a.length ? (a.length % 2 ? a[k] : (a[k - 1] + a[k]) / 2) : null; };
-const haut = (r: Remise) => { const cur = r.p.history.at(-1)!; return Math.max(...r.p.history.filter((h) => h.d >= r.depuis && h.d < cur.d).map((h) => h.p)); };
 export function stats30(ps: Product[]): Stats30 {
   const l = uniques(ps.map(remise).filter((x): x is Remise => !!x).map((x) => ({ ...x, id: x.p.id }))), s = l.filter((x) => x.off >= 0.01).sort((a, b) => b.off - a.off);
-  const stable = (x: Remise) => x.off > -0.005 && x.off < 0.01 && haut(x) <= x.bas * 1.005;
+  const stable = (x: Remise) => x.off > -0.005 && x.off < 0.01 && x.prix > Math.max(...propres(x.p).map((h) => h.p)) * (1 - BAISSE);
   return { n: l.length, stables: l.filter(stable).length, apresBaisse: l.filter((x) => x.off > -0.005 && x.off < 0.01 && !stable(x)).length, sous: s.length, mediane: med(s.map((x) => x.off)), meilleure: s[0] ?? null, top: s.slice(0, 12),
     depuis: l.map((x) => x.depuis).sort()[l.length >> 1] ?? "", jour: l.map((x) => x.p.history.at(-1)!.d).sort().at(-1) ?? "" };
 }

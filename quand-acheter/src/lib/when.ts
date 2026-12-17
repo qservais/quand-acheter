@@ -1,6 +1,7 @@
 // Réponses « quand acheter » d'un rayon, tirées de nos relevés et des dates connues.
 import { inStock, MONTHS, rond, withVerdict, type Category, type Product } from "./data";
 import { best } from "./offers";
+import { offreFiable } from "./prix-fiable";
 import { nextBlackFriday, nextSales, sales } from "./events";
 import { split } from "./title";
 type P = Product & { v: ReturnType<typeof withVerdict>["v"] };
@@ -42,14 +43,17 @@ export const EN_PLUS: Record<string, { q: string; a: string }[]> = {
   televiseurs: [{ q: "Faut-il attendre les promos pour acheter une TV 4K ?", a: "Oui, si la vôtre fonctionne encore. Sur 83 téléviseurs comparés chez Coolblue, 74 coûtaient plus cher deux semaines après le Cyber Monday 2026, et la moitié avaient pris plus de 12 %." }],
 };
 export function questions(c: Category, ps: P[], day: string) {
-  const here = ps.filter(inStock), pr = here.map((p) => best(p).price).sort((a, b) => a - b), low = here.filter((p) => p.v.tone === "good" && p.v.label !== "Meilleur prix").length, m = new Date().getMonth() + 1;
+  const here = ps.filter(inStock), pr = here.filter((p) => offreFiable(p)).map((p) => best(p).price).sort((a, b) => a - b), low = here.filter((p) => p.v.tone === "good" && p.v.label !== "Meilleur prix").length, m = new Date().getMonth() + 1;
   const next = [...c.bestMonths].sort((a, b) => ((a - m + 12) % 12) - ((b - m + 12) % 12)).find((x) => x !== m) ?? c.bestMonths[0], fav = c.bestMonths.includes(m), list = c.bestMonths.map((x) => MONTHS[x - 1]), words = list.length > 1 ? `${list.slice(0, -1).join(", ")} et ${list.at(-1)}` : list[0];
-  const q = [{ q: `Quel est le meilleur moment pour acheter ${c.one} ?`, a: `En général ${words}. ${c.why}` },
-    { q: `Faut-il acheter ${c.one} en ${MONTHS[m - 1]} ?`, a: `${fav ? `Oui, ${MONTHS[m - 1]} est un mois favorable.` : `Si rien ne presse, ${MONTHS[next - 1]} est le prochain mois favorable.`}${low ? ` Aujourd’hui, ${low} modèle${low > 1 ? "s" : ""} en stock sur ${here.length} ${low > 1 ? "sont" : "est"} déjà à un prix bas.` : ""}` }];
+  // Mois favorables saisis à la main (config/categories.mjs) : libellés « repère habituel », jamais présentés comme un constat ni comme une injonction.
+  const cap = (t: string) => t[0].toUpperCase() + t.slice(1);
+  const q = [{ q: `Quel est le meilleur moment pour acheter ${c.one} ?`, a: `Repère habituel, pas encore mesuré par nos relevés : ${words}. ${c.why}` },
+    { q: `Faut-il acheter ${c.one} en ${MONTHS[m - 1]} ?`, a: `${fav ? `${cap(MONTHS[m - 1])} est un mois habituellement favorable (repère habituel, pas encore mesuré par nos relevés).` : `${cap(MONTHS[m - 1])} n’est pas un mois habituellement favorable ; le prochain est ${MONTHS[next - 1]} (repère habituel, pas encore mesuré par nos relevés).`}${low ? ` Aujourd’hui, ${low} modèle${low > 1 ? "s" : ""} en stock sur ${here.length} ${low > 1 ? "sont" : "est"} déjà à un prix bas.` : ""}` }];
   q.push(...(EN_PLUS[c.slug] ?? []));
-  const bon = here.map((p) => ({ p, b: best(p) })).sort((x, y) => x.b.price - y.b.price)[0];
-  q.push({ q: `Quand le prix des ${c.name.toLowerCase()} baisse-t-il ?`, a: `Surtout ${words}. ${low > 1 ? `Nos relevés : ${low} modèles sont aujourd’hui sous leur prix habituel.` : low ? "Nos relevés : un modèle est aujourd’hui sous son prix habituel." : "Aujourd’hui, aucun modèle n’est nettement sous son prix habituel."}` });
-  if (bon) q.push({ q: `Comment acheter ${c.one} moins cher ?`, a: `Visez ${words}, comparez les magasins et suivez le prix du modèle choisi : vous êtes prévenu dès qu’il baisse. Aujourd’hui, le moins cher en stock est ${bon.p.name} à ${rond(bon.b.price)}.` });
+  // Le moins cher du jour : une offre fiable seulement (lib/prix-fiable), comme tout « dès … ».
+  const bon = here.filter((p) => offreFiable(p)).map((p) => ({ p, b: best(p) })).sort((x, y) => x.b.price - y.b.price)[0];
+  q.push({ q: `Quand le prix des ${c.name.toLowerCase()} baisse-t-il ?`, a: `Repère habituel, pas encore mesuré par nos relevés : ${words}. ${low > 1 ? `Nos relevés : ${low} modèles sont aujourd’hui sous leur prix habituel.` : low ? "Nos relevés : un modèle est aujourd’hui sous son prix habituel." : "Aujourd’hui, aucun modèle n’est nettement sous son prix habituel."}` });
+  if (bon) q.push({ q: `Comment acheter ${c.one} moins cher ?`, a: `Comparez les magasins et suivez le prix du modèle choisi : vous êtes prévenu dès qu’il baisse (mois habituellement favorables : ${words}, repère habituel). Aujourd’hui, le moins cher en stock est ${bon.p.name} à ${rond(bon.b.price)}.` });
   if (pr.length > 3) q.push({ q: `Combien coûte ${c.one} en Belgique ?`, a: `De ${rond(pr[0])} à ${rond(pr.at(-1)!)} parmi ${pr.length} modèles en stock le ${jour(day)}. La moitié coûte moins de ${rond(pr[Math.floor(pr.length / 2)])}.` });
   if (c.bestMonths.includes(11)) q.push({ q: "Quand a lieu le prochain Black Friday ?", a: `Le ${jour(nextBlackFriday())}, le lendemain de Thanksgiving. Les offres commencent souvent une à deux semaines avant.` });
   if (c.bestMonths.includes(1) || c.bestMonths.includes(7)) { const s = nextSales(); q.push({ q: "Quand ont lieu les prochains soldes en Belgique ?", a: `${s.name} : ${duree(s.from, s.to)}.` }); }

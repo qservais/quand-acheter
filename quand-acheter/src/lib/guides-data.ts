@@ -2442,7 +2442,7 @@ export const MORE: Guide[] = [
     ]
    },
    {
-    "h": "Ce qu’on sait au 11 décembre 2026",
+    "h": "Ce qu’on sait au 17 décembre 2026",
     "p": [
      "Officiel : l’iPhone 17 reste le modèle standard de la gamme, à côté des iPhone 18 Pro présentés le 9 septembre 2026."
     ]

@@ -3,7 +3,8 @@
 import { GAMMES, RUMEURS, RUMEUR_JOURS, RYTHME } from "../../config/apple-cycle.mjs";
 import { inStock, type Product } from "./data";
 import { best } from "./offers";
-import { families, members, ouverture, type Family } from "./families";
+import { appartient, families, members, ouverture, type Family } from "./families";
+import { des } from "./prix-fiable";
 import { lignees } from "./facings/tech/gen";
 import { go, pouces } from "./facings/tech/lire";
 export { RYTHME };
@@ -15,13 +16,14 @@ export const famille = (slug: string) => families.find((f) => f.slug === slug);
 type Gen = { nom: string; re: RegExp };
 type Gamme = { famille: string; nom: string; rythme: string; generations: Gen[] };
 const J = 864e5;
-// Générations d'une gamme vues dans nos données : premier prix connu (archives comprises), fiches en stock et prix d'entrée du jour.
+// Générations d'une gamme vues dans nos données : premier prix connu (archives comprises), fiches en stock et prix d'entrée du jour
+// (offres fiables seulement, lib/prix-fiable : une offre isolée ne fait pas le « dès … »).
 export type Vue = { nom: string; depuis: string; n: number; stock: number; des: number | null; fiches: Product[] };
 export function generations(slug: string): Vue[] {
   const g = (GAMMES as Gamme[]).find((x) => x.famille === slug), f = famille(slug); if (!g || !f) return [];
   const ms = members(f);
   return g.generations.map((x) => { const l = ms.filter((p) => x.re.test(p.name)), st = l.filter((p) => best(p).stock);
-    return { nom: x.nom, depuis: l.map((p) => p.history[0].d).sort()[0] ?? "", n: l.length, stock: st.length, des: st.length ? Math.min(...st.map((p) => best(p).price)) : null, fiches: l }; }).filter((x) => x.n > 0);
+    return { nom: x.nom, depuis: l.map((p) => p.history[0].d).sort()[0] ?? "", n: l.length, stock: st.length, des: des(st), fiches: l }; }).filter((x) => x.n > 0);
 }
 // Générations de l'iPhone (mère) : celles des pages filles iPhone 16, 17, 18.
 export const generationsIphone = () => generations("iphone");
@@ -47,14 +49,17 @@ export function pairesMac(f: Family): PaireMac[] {
   return out.sort((x, y) => y.ecart - x.ecart);
 }
 // Fiches d'une gamme qui appartiennent à ses générations suivies (config/apple-cycle.mjs) : un iPhone SE, un iPad Air 2 ou un MacBook Pro M1
-// d'un vendeur tiers ne fait ni le prix d'entrée (hub, titre, description) ni la fourchette. Sans générations déclarées (pages iPhone 16, 17, 18…), toutes.
-export const suivies = (slug: string, ps: Product[]) => { const g = (GAMMES as Gamme[]).find((x) => x.famille === slug); return g ? ps.filter((p) => g.generations.some((x) => x.re.test(p.name))) : ps; };
+// d'un vendeur tiers ne fait ni le prix d'entrée (hub, titre, description) ni la fourchette. Mère sans générations à elle (iPad, MacBook) : les générations
+// suivies de ses filles, sur les fiches qui appartiennent à la fille (un étui « iPad Pro M5/M4 » n'en fait pas partie). Sinon (pages iPhone 16, 17, 18…), toutes.
+export const suivies = (slug: string, ps: Product[]) => { const g = (GAMMES as Gamme[]).find((x) => x.famille === slug); if (g) return ps.filter((p) => g.generations.some((x) => x.re.test(p.name)));
+  const l = (GAMMES as Gamme[]).filter((x) => PARENT[x.famille] === slug).map((x) => ({ x, f: famille(x.famille) })).filter((y): y is { x: Gamme; f: Family } => !!y.f);
+  return l.length ? ps.filter((p) => l.some(({ x, f }) => appartient(f, p) && x.generations.some((y) => y.re.test(p.name)))) : ps; };
 // Une ligne du hub par gamme publiée : verdict du mois, prix d'entrée dans les générations suivies, génération la plus récente vue et depuis quand.
 export const LIGNES_HUB = ["iphone", "macbook-air", "macbook-pro", "imac", "mac-mini", "ipad-air", "ipad-pro", "ipad-mini"];
 export function hub() {
   return LIGNES_HUB.map((s) => famille(s)).filter((f): f is Family => !!f).map((f) => {
     const ms = members(f), st = suivies(f.slug, ms).filter((p) => best(p).stock), o = ouverture(f), gens = generations(f.slug), g = (GAMMES as Gamme[]).find((x) => x.famille === f.slug);
-    return { f, n: ms.length, stock: st.length, des: st.length ? Math.min(...st.map((p) => best(p).price)) : null, gens: gens.map((x) => x.nom), derniere: gens.at(-1) ?? null, rythme: g?.rythme ?? "", ok: o.ok, releves: o.releves, nom: g?.nom ?? f.name };
+    return { f, n: ms.length, stock: st.length, des: des(st), gens: gens.map((x) => x.nom), derniere: gens.at(-1) ?? null, rythme: g?.rythme ?? "", ok: o.ok, releves: o.releves, nom: g?.nom ?? f.name };
   });
 }
 // Les mères du silo et leurs filles publiées, pour le maillage (src/components/QuandSilo.tsx).

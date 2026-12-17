@@ -1,7 +1,8 @@
 import type { CSSProperties } from "react";
+import { indexee } from "@/lib/indexee";
 import Facts from "@/components/Facts";
 import { byCategory, eur } from "@/lib/data";
-import { bilanGen, CM_MIN, depuisCyber, dernier, filleOk, FILLES, GAMMES, generations, GUIDE, guideOk, lignees, ligneesDe, RAYON, type Cyber, type Lignee } from "@/lib/ecouteurs-silo";
+import { bilanGen, CM_MIN, depuisCyber, dernier, FILLES, GAMMES, generations, GUIDE, guideOk, lignees, ligneesDe, RAYON, type Cyber, type Lignee } from "@/lib/ecouteurs-silo";
 import { families, members, type Family } from "@/lib/families";
 import { LANGUE } from "@/lib/langue";
 import { PAYS } from "@/lib/pays-site";
@@ -54,7 +55,7 @@ export function EcouteursMere({ cat }: { cat: string }) {
 // Page fille : sa propre donnée seulement (ses lignées, le Cyber Monday de ses fiches) ; une mère de marque (AirPods, Bose) lie en plus ses gammes.
 export function EcouteursFille({ f }: { f: Family }) {
   if (!FILLES.includes(f.slug) || !ici()) return null;
-  const l = ligneesDe(f.slug), c = depuisCyber(members(f)), b = bilanGen(l), gs = families.filter((x) => GAMMES[f.slug]?.includes(x.slug) && filleOk(x));
+  const l = ligneesDe(f.slug), c = depuisCyber(members(f)), b = bilanGen(l), gs = families.filter((x) => GAMMES[f.slug]?.includes(x.slug) && indexee(x));
   const liens = <>{gs.map((x) => <a key={x.slug} href={`/quand-acheter/${x.slug}/`}>Quand acheter {x.one}</a>)}{/^airpods/.test(f.slug) && lienApple()}{guide() && <a href={`/guides/${GUIDE}/`}>La génération d’avant est-elle moins chère ?</a>}</>;
   const lie = gs.length > 0 || /^airpods/.test(f.slug) && !!apple() || guide();
   if (!l.length && c.n < CM_MIN) return lie ? <div className="chips">{liens}</div> : null;

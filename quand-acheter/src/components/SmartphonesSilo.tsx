@@ -1,5 +1,6 @@
 // Silo « smartphones » (docs/seo/2026-12-17-silo-smartphones.md) : réponse directe et chiffres de la page mère, bloc de données des filles par marque.
 // Chiffres : src/lib/smartphones-silo.ts, recalculés à chaque publication. Textes en français seulement : rien sur wanneerkopen.com (LANGUE).
+import { indexee } from "@/lib/indexee";
 import { anAchat } from "@/lib/events";
 import { category, meta, MONTHS, rond, type Category } from "@/lib/data";
 import { families, type Family } from "@/lib/families";
@@ -9,22 +10,22 @@ import { reference, le } from "@/lib/soldes-silo";
 import { verdictMois } from "@/lib/verdict-mois";
 import { CAT, donneesFille, donneesMere, ECART_MIN, ecarts, estFille, type Decote, type Etat } from "@/lib/smartphones-silo";
 import Facts from "@/components/Facts";
+import { REPERE } from "@/components/BlocSilos";
 import TechGenerations from "@/components/facings/tech-generations";
 const mois = (l: number[]) => l.toSorted((a, b) => a - b).map((x) => MONTHS[x - 1]).join(", ").replace(/, ([^,]+)$/, " et $1");
 const pc = (x: number) => `${Math.round(Math.abs(x) * 100)} %`;
 const court = (d: string) => new Date(d).toLocaleDateString("fr-BE", { day: "numeric", month: "short", timeZone: "UTC" });
 // Familles « marque ou gamme » du rayon (sans numéro de génération), filles de ce silo comme des silos iPhone et Galaxy.
-const gammes = () => families.filter((f) => f.cat === CAT && !/\d/.test(f.slug));
+const gammes = () => families.filter((f) => f.cat === CAT && !/\d/.test(f.slug) && indexee(f));
 const auBas = (e: Etat) => e.sous + e.apresBaisse;
-// Mois des pages (config) : repères habituels, pas encore mesurés sur nos relevés (quotidiens depuis fin novembre 2026). Toujours libellés ainsi.
-export const REPERE = "repère habituel, pas encore mesuré";
+// Mois des pages (config) : repères habituels, pas encore mesurés sur nos relevés. Toujours libellés ainsi, avec le libellé commun des silos (BlocSilos, REPERE).
 // Titre et description de la mère : la question telle qu'on la tape, l'année d'achat, ce que la page mesure (les prix suivis par marque) ; description chiffrée et datée.
 // L'écart entre générations n'y figure qu'en médiane, avec au moins ECART_MIN comparaisons à prix fiable.
 export function metaSmartphones(c: Category) {
   if (LANGUE !== "fr") return null;
   const m = donneesMere(), j = meta().lastRun, jour = j ? court(j) : "";
   return { title: `Quand acheter un smartphone en ${anAchat()} ? Prix suivis par marque`,
-    description: `Meilleur moment pour acheter un smartphone, repères habituels : ${mois(c.bestMonths)}.${jour && m.e.suivis ? ` Au ${jour}, ${auBas(m.e)} modèles sur ${m.e.suivis} au plus bas relevé` : ""}${m.ecart != null && m.ecart > 0 && m.paires >= ECART_MIN ? `, génération précédente ${pc(m.ecart)} moins chère en médiane` : ""}. iPhone, Galaxy, Pixel, Xiaomi.` };
+    description: `Mois habituellement favorables pour acheter un smartphone : ${mois(c.bestMonths)} (repère habituel, pas encore mesuré).${jour && m.e.suivis ? ` Au ${jour}, ${auBas(m.e)} modèles sur ${m.e.suivis} au plus bas après une baisse` : ""}${m.ecart != null && m.ecart > 0 && m.paires >= ECART_MIN ? `, génération précédente ${pc(m.ecart)} moins chère en médiane` : ""}. iPhone, Galaxy, Pixel, Xiaomi.` };
 }
 // Phrase sur l'état des prix, avec sa vraie fenêtre de référence (« plus bas relevé depuis le … » tant qu'elle fait moins de 25 jours).
 const phraseEtat = (e: Etat) => <>{auBas(e)} modèle{auBas(e) > 1 ? "s" : ""} sur {e.suivis} {auBas(e) > 1 ? "sont à leur" : "est à son"} {reference(e.depuis, e.jour)} après une baisse{e.stables > 0 && <>, {e.stables} à prix stable</>}{e.dessus > 0 && <>, {e.dessus} au-dessus de ce plus bas</>}.</>;
@@ -33,8 +34,8 @@ export function SmartphonesTete({ c }: { c: Category }) {
   if (LANGUE !== "fr" || c.slug !== CAT) return null;
   const m = donneesMere(), v = verdictMois(c.bestMonths), j = m.e.jour, g = gammes();
   return (<section className="sp-rep" aria-labelledby="sp-rep-t"><h2 id="sp-rep-t" className="sr">Réponse rapide</h2>
-    <p className="lead"><b>{v ? v.texte : "Meilleur moment"}{j && <> (prix du <time dateTime={j}>{le(j)}</time>)</>}.</b> Repères habituels pour acheter un smartphone : {mois(c.bestMonths)} <small>({REPERE})</small>.
-      {m.e.suivis > 0 && <> Aujourd’hui, {phraseEtat(m.e)}</>}{m.ecart != null && m.paires >= ECART_MIN && <> À stockage égal, l’ancienne génération coûte en médiane {pc(m.ecart)} {m.ecart >= 0 ? "de moins" : "de plus"} que la nouvelle ({ecarts(m.gens).length} modèles comparés).</>}</p>
+    <p className="lead">{v && <b>{v.texte}. </b>}Mois habituellement favorables pour acheter un smartphone : {mois(c.bestMonths)} <small>({REPERE})</small>.
+      {m.e.suivis > 0 && <> {j ? <>Prix du <time dateTime={j}>{le(j)}</time> : </> : <>Aujourd’hui, </>}{phraseEtat(m.e)}</>}{m.ecart != null && m.paires >= ECART_MIN && <> À stockage égal, l’ancienne génération coûte en médiane {pc(m.ecart)} {m.ecart >= 0 ? "de moins" : "de plus"} que la nouvelle ({ecarts(m.gens).length} modèles comparés).</>}</p>
     {g.length > 1 && <><p>Mois habituels par marque ({REPERE}){"\u00a0"}:</p><div className="chips" aria-label="Mois habituels par marque">{g.map((f) => <a key={f.slug} href={`/quand-acheter/${f.slug}/`}>{f.name}{"\u00a0"}: {mois(f.months)}</a>)}</div></>}
   </section>);
 }
@@ -61,7 +62,7 @@ export function SmartphonesFille({ f }: { f: Family }) {
   const d = donneesFille(f), c = category(CAT)!, soeurs = gammes().filter((x) => x.slug !== f.slug), budgets = collections().filter((x) => x.kind === "budget" && x.cat === CAT && x.ok && [300, 500].includes(x.max ?? 0));
   return (<section aria-labelledby="sp-f-t"><h2 id="sp-f-t">{f.name} : ce que montrent nos relevés</h2>
     {d.e.suivis > 0 && <Facts items={[{ l: "Modèles en stock", v: d.e.modeles }, { l: "Au plus bas après une baisse", v: <>{auBas(d.e)} sur {d.e.suivis}</> }, { l: "Prix stable", v: d.e.stables }, ...(d.ecart != null && d.paires >= 2 ? [{ l: "Génération d’avant", v: <>{d.ecart >= 0 ? "−" : "+"}{pc(d.ecart)} <small>médiane, {d.paires} modèles</small></> }] : [])]} />}
-    {d.e.suivis > 0 && <p>Parmi les modèles {f.name} suivis depuis au moins 14 jours, {phraseEtat(d.e)} Les mois favorables indiqués sur cette page sont un {REPERE} sur nos relevés.</p>}
+    {d.e.suivis > 0 && <p>Parmi les modèles {f.name} suivis depuis au moins 14 jours, {phraseEtat(d.e)} Les mois favorables indiqués sur cette page sont un {REPERE}.</p>}
     {d.gens.length > 0 && <TechGenerations cat={CAT} ls={d.gens} />}
     {d.decotes.length > 0 && <><h3>La génération précédente depuis son premier prix connu</h3><ul className="sp-dec">{d.decotes.map((x) => <li key={x.p.id}><Ligne d={x} /></li>)}</ul></>}
     <nav aria-label="Smartphones : autres pages" className="chips"><a href={`/meilleur-moment-pour-acheter/${CAT}/`}>Quand acheter {c.one}</a>{soeurs.map((x) => <a key={x.slug} href={`/quand-acheter/${x.slug}/`}>Quand acheter {x.one}</a>)}{budgets.map((x) => <a key={x.slug} href={x.path}>{c.name} à moins de {x.max} €</a>)}</nav>

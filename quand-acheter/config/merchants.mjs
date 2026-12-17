@@ -70,9 +70,10 @@ export const MERCHANTS = [
   // lego.com refuse notre robot (403) : aucune lecture de son site. Ses prix s'ajoutent, par code-barres, aux fiches existantes ; aucune fiche créée.
   // Désactivé tant que le programme n'est pas dans data/daisycon.json (ni prix, ni lien). Les offres gardent le lien produit du flux (déjà suivi).
   // Programme Rakuten revendu par Daisycon : dl n'est pas le chemin sur lego.com mais un lien Rakuten (link?id=…&offerid=…&murl=<adresse lego.com>),
-  // comme dans le flux. Ci-dessous, lien de secours pour une page lego.com sans lien du flux (offerid sans produit : non vérifié).
+  // comme dans le flux. Pas de lien de secours construit pour une page lego.com absente du flux (offerid sans produit : format non vérifié) :
+  // une telle page n'a pas de lien de suivi, donc aucun lien sortant (règle unique, lienRemunere). fluxSuivi : rémunéré par les seuls liens du flux.
   { id: "lego", disabled: !daisyconAccepte(18488), livre: ["BE"], name: "LEGO.com", country: "BE", origin: "https://www.lego.com", listOnly: true, sansCreation: true, awin: "d18488", productUrl: /lego\.com\/fr-be\/product\//,
-    affiliate: (url) => /^https:\/\/www\.lego\.com\//.test(url) ? daisycon(18488, (u) => `link?id=p5Zs8TJlngw&offerid=1539136&type=15&murl=${encodeURIComponent(u)}`)(url) : url },
+    fluxSuivi: true, affiliate: (url) => url },
   // Joybuy BNL (JD.com au Benelux, annonceur Awin 123930, accepté le 11 décembre 2026) : seulement par son flux Awin (son site refuse les robots).
   // Ses prix s'ajoutent, par code-barres, aux fiches existantes ; aucune fiche créée (flux en anglais et en néerlandais). Livre la Belgique et les Pays-Bas.
   { id: "joybuy", livre: ["BE"], name: "Joybuy", country: "BE", origin: "https://www.joybuy.nl", listOnly: true, sansCreation: true, awin: "123930", productUrl: /joybuy\.nl\//,
@@ -118,7 +119,8 @@ export const lienRemunere = (id, url) => {
   return estSuivi(u) ? u : null;
 };
 // Marchand rémunéré : son lien sortant est un lien de suivi.
-export const estRemunere = (id) => !!lienRemunere(id, `${MERCHANTS.find((x) => x.id === id)?.origin ?? "https://exemple.be"}/p`);
+// Un marchand rémunéré par les seuls liens de son flux (fluxSuivi, LEGO.com) l'est tant qu'il est actif : ses offres gardent le lien du flux, déjà suivi.
+export const estRemunere = (id) => { const m = MERCHANTS.find((x) => x.id === id); return m?.fluxSuivi ? !m.disabled : !!lienRemunere(id, `${m?.origin ?? "https://exemple.be"}/p`); };
 // Fiches France seulement : celles des magasins qui ne livrent pas la Belgique (Costway). Elles ne vont que sur la variante France (/fr/) :
 // ni sur quandacheter.com ni sur wanneerkopen.com (src/lib/data.ts, src/lib/offers.ts), jamais reliées par code-barres aux fiches belges (scripts/garder.mjs).
 export const SEULS_FR = new Set(MERCHANTS.filter((m) => m.livre && !m.livre.includes("BE")).map((m) => m.id));

@@ -7,6 +7,7 @@ import { best, offers } from "./offers";
 import { families, members, type Family } from "./families";
 import { blackFriday, cyberMonday } from "./events";
 import { uniques } from "./variantes";
+import { offreFiable } from "./prix-fiable";
 export type Genre = "console" | "pack" | "flou" | "autre";
 const AUTRE = /\b(portal|lecteur à distance|remote player|manettes?|controller|casques?|headset|stick|lunettes)\b|predator atlas|\blegion (5|pro|t\d)\b|pc de bureau/i;
 const PACK = /\s\+\s|\binclut\b|\bcode in (a|the) box\b|\bpack\b\s*:?\s*(?!(sony|nintendo|microsoft|playstation|xbox)\b)[\p{L}\d]/iu;
@@ -24,14 +25,16 @@ const own = (p: Product) => p.history.filter((h) => !h.a);
 const jours = (p: Product) => new Set(own(p).map((h) => h.d)).size;
 // Une fiche, son genre, sa version et son meilleur prix en stock tous magasins confondus (lib/offers, best).
 // fiable : la fiche est relevée depuis au moins 14 jours, ou au moins deux magasins l'ont en stock ; sinon c'est une offre isolée (souvent un vendeur tiers),
-// montrée mais jamais comparée. dernier : son dernier prix relevé par nous, même en rupture.
-export type Ligne = { p: Product; genre: Genre; version: string; prix: number | null; chez: string; fiable: boolean; dernier: { prix: number; d: string } | null };
+// montrée mais jamais comparée. sure : l'offre affichée peut porter un « dès … » (lib/prix-fiable : vue dans les deux jours du dernier relevé, trois relevés au moins).
+// dernier : son dernier prix relevé par nous, même en rupture.
+export type Ligne = { p: Product; genre: Genre; version: string; prix: number | null; chez: string; fiable: boolean; sure: boolean; dernier: { prix: number; d: string } | null };
 export const lignes = (f: Family): Ligne[] => members(f).map((p) => { const o = best(p), h = own(p).at(-1);
-  return { p, genre: genre(p.name), version: version(f, p.name), prix: o.stock ? o.price : null, chez: o.stock ? o.name : "", fiable: jours(p) >= 14 || offers(p).filter((x) => x.stock).length > 1, dernier: h ? { prix: h.p, d: h.d } : null }; });
+  return { p, genre: genre(p.name), version: version(f, p.name), prix: o.stock ? o.price : null, chez: o.stock ? o.name : "", fiable: jours(p) >= 14 || offers(p).filter((x) => x.stock).length > 1, sure: offreFiable(p, o), dernier: h ? { prix: h.p, d: h.d } : null }; });
 // Prix d'accroche honnête : une offre en stock plus de 1,5 fois au-dessus du prix le plus bas de sa version (en stock, ou dernier prix relevé d'une fiche en rupture)
 // n'est pas retenue. Une PS5 Pro à 2 079 € chez un vendeur tiers ne passe pas quand Coolblue l'affichait à 875 €, même en rupture.
+// Une offre isolée (pas vue dans les deux jours du dernier relevé, ou moins de trois relevés : lib/prix-fiable) n'est pas retenue non plus.
 const sains = (l: Ligne[]) => { const k = l.filter((x) => x.genre !== "autre"), lo = Math.min(...k.flatMap((x) => [x.prix, x.dernier?.prix].filter((v): v is number => v != null)));
-  return l.filter((x) => x.prix !== null && x.prix <= lo * 1.5); };
+  return l.filter((x) => x.prix !== null && x.sure && x.prix <= lo * 1.5); };
 // Dernier prix connu d'une version en rupture partout : la fiche au prix le plus bas parmi les derniers relevés.
 const rupture = (l: Ligne[]) => { const x = l.filter((y) => y.genre === "console" && y.dernier).toSorted((a, b) => a.dernier!.prix - b.dernier!.prix)[0]; return x ? { prix: x.dernier!.prix, d: x.dernier!.d, chez: merchant(x.p.merchant).name } : null; };
 const des = (l: Ligne[]) => l.toSorted((a, b) => a.prix! - b.prix!)[0] ?? null;
@@ -86,7 +89,7 @@ export const PC = /steam deck|rog (xbox )?ally|legion go|\bclaw\b/i;
 export function plateformes() {
   const fs = families.filter((f) => f.cat === "consoles" && SILO.includes(f.slug)).map((f) => { const v = versions(f), l = lignes(f).filter((x) => x.genre !== "autre"), ok = sains(l);
     return { f, nom: f.name, href: `/quand-acheter/${f.slug}/`, ok: filleOk(f), seules: v.reduce((s, x) => s + x.seules, 0), packs: v.reduce((s, x) => s + x.packs, 0), seule: des(ok.filter((x) => x.genre === "console")), pack: des(ok.filter((x) => x.genre === "pack")) }; });
-  const pc = byCategory("consoles").filter((p) => PC.test(p.name) && genre(p.name) !== "autre" && inStock(p)), o = pc.map((p) => ({ p, o: best(p) })).filter((x) => x.o.stock).sort((a, b) => a.o.price - b.o.price)[0];
+  const pc = byCategory("consoles").filter((p) => PC.test(p.name) && genre(p.name) !== "autre" && inStock(p)), o = pc.map((p) => ({ p, o: best(p) })).filter((x) => x.o.stock && offreFiable(x.p, x.o)).sort((a, b) => a.o.price - b.o.price)[0];
   return { fs, pc: { n: uniques(pc).length, des: o ? { prix: o.o.price, chez: o.o.name, p: o.p } : null } };
 }
 // Toutes les fiches du rayon rangées : le nombre de fiches n'est pas le nombre de consoles (un modèle par couleur, par pack, par magasin).

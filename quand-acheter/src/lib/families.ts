@@ -29,14 +29,12 @@ export function ouverture(f: Family, ps = members(f)) {
   return { debut, releves, jour, stock, longs, jours, ok: !f.seuil || (stock >= OUVERTURE.stock && jours >= OUVERTURE.jours && longs >= OUVERTURE.longs) };
 }
 export const ouverte = (f: Family) => ouverture(f).ok;
-// Familles ouvertes aux moteurs : les seules qui reçoivent des liens (menu, accueil, fiches, marques, recherche), comme le plan du site.
-let ouv: Family[] | null = null;
-export const ouvertes = () => ouv ??= families.filter(ouverte);
+// Familles qui reçoivent des liens (menu, accueil, fiches, marques, recherche…) : lib/indexee (indexees), seuils de tous les silos, comme le plan du site.
 // Au plus bas connu d'abord, puis les modèles les plus récents.
 const num = (id: string) => Number(id.match(/\d+$/)?.[0] ?? 0);
 // Modèles récents d'abord ; à modèle égal, du moins cher au plus cher.
 export const rows = (f: Family) => { const ms = members(f), base = (n: string) => n.replace(/ \d+ (Go|To|mm).*$/i, ""), top = (p: { name: string }) => Math.max(...ms.filter((x) => base(x.name) === base(p.name)).map((x) => num(x.id)));
   // « Au plus bas » n'a de sens qu'après deux semaines de relevés : avant, le plus bas connu est le prix du jour.
-  return ms.map(withVerdict).map((p) => { const all = p.history, lo = Math.min(...all.map((h) => h.p)), low = all.findLast((h) => h.p === lo)!; return { p, lo, low, stock: inStock(p), gap: lo ? p.v.current / lo - 1 : 0, known: Date.parse(all.at(-1)!.d) - Date.parse(all[0].d) >= 14 * 864e5 }; })
+  return ms.map(withVerdict).map((p) => { const all = p.history, lo = Math.min(...all.map((h) => h.p)), low = all.find((h) => h.p === lo)!; return { p, lo, low, stock: inStock(p), gap: lo ? p.v.current / lo - 1 : 0, known: Date.parse(all.at(-1)!.d) - Date.parse(all[0].d) >= 14 * 864e5 }; })
   .sort((a, b) => Number(b.stock) - Number(a.stock) || Number(b.known && b.gap < 0.005) - Number(a.known && a.gap < 0.005) || top(b.p) - top(a.p) || a.p.v.current - b.p.v.current); };
 export type Row = ReturnType<typeof rows>[number]; export type { Product };

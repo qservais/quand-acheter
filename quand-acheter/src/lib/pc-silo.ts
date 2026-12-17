@@ -1,6 +1,7 @@
 // Silo « PC portables » (docs/seo/2026-12-17-silo-pc-portables.md) : la page mère /meilleur-moment-pour-acheter/ordinateurs-portables/
 // et ses filles /quand-acheter/{famille}/ (config/families.mjs), chiffres calculés à chaque publication. Aucune date ni année écrite ici.
 // Les MacBook relèvent du silo Apple : pas de bloc sur leur page, un lien depuis la mère seulement.
+import { offreFiable } from "./prix-fiable";
 import { inStock, live, MONTHS, type Product } from "./data";
 import { best } from "./offers";
 import { chefs, uniques } from "./variantes";
@@ -50,7 +51,7 @@ export function rentreeNovembre(ps: Product[], now = new Date()) {
 // bandes de prix, chiffres des 30 jours (lib/soldes-silo, stats30 : fiches en stock suivies depuis 14 jours) et une vraie baisse d'au moins 3 % pour la courbe.
 export type Chiffres = { modeles: number; stock: number; min: number | null; mediane: number | null; prix: number[]; bandes: Bande[]; s30: Stats30; exemple: Remise | null };
 export function chiffres(ps: Product[]): Chiffres {
-  const cartes = chefs(ps).filter((p) => best(p).stock), prix = cartes.map((p) => best(p).price).sort((a, b) => a - b), s30 = stats30(ps.filter((p) => inStock(p) && jours(p) >= 14));
+  const cartes = chefs(ps).filter((p) => best(p).stock), prix = cartes.filter((p) => offreFiable(p)).map((p) => best(p).price).sort((a, b) => a - b), s30 = stats30(ps.filter((p) => inStock(p) && jours(p) >= 14));
   const exemple = s30.top.find((x) => x.off >= 0.03 && !x.p.v.fakePromo) ?? null;
   return { modeles: uniques(ps).length, stock: cartes.length, min: prix[0] ?? null, mediane: med(prix), prix, bandes: bandes(prix), s30, exemple };
 }

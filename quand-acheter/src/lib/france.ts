@@ -8,6 +8,7 @@ import { duels } from "./versus";
 import { PAS_EN_FRANCE } from "../../config/merchants.mjs";
 import { GUIDES_FR, QA_FR } from "../../config/langues.mjs";
 import { filleOuverteFr } from "./smartphones-silo";
+import { indexee } from "./indexee";
 const iso = (d: Date) => d.toISOString().slice(0, 10), at = (y: number, m: number, d: number) => new Date(Date.UTC(y, m - 1, d));
 const plus = (d: Date, j: number) => new Date(+d + j * 864e5);
 import { mercredis, soldesFr } from "./soldes-fr";
@@ -57,9 +58,10 @@ export function versFr(chemin: string): string | null {
   if (chemin.startsWith(RAYON)) return category(chemin.slice(RAYON.length).replace(/\/$/, "")) ? `/fr${chemin}` : null;
   // Filles du silo smartphones : même seuil sur les fiches livrables en France (lib/smartphones-silo, filleOuverteFr).
   // « Quand acheter » d'une famille : la variante France la construit avec ses fiches (sans bol) ; jumelle seulement si elle y existe (3 fiches au moins)
-  // et y est ouverte aux moteurs (lib/families, ouverture : même calcul sur les seules fiches livrables en France).
+  // et y est ouverte aux moteurs (lib/families, ouverture : même calcul sur les seules fiches livrables en France), et la page belge passe les seuils
+  // de tous les silos (lib/indexee : une famille fermée en Belgique ne reçoit pas de lien vers sa jumelle).
   const q = /^\/quand-acheter\/([^/]+)\/$/.exec(chemin); if (q) { if (!filleOuverteFr(q[1])) return null; const f = (FAMILIES as unknown as Family[]).find((x) => x.slug === q[1]); if (!f) return null;
-    const ps = membresDans(f, live().filter((p) => !PAS_EN_FRANCE.has(p.merchant))); return ps.length >= 3 && ouverture(f, ps).ok ? `/fr${chemin}` : null; }
+    const ps = membresDans(f, live().filter((p) => !PAS_EN_FRANCE.has(p.merchant))); return ps.length >= 3 && ouverture(f, ps).ok && indexee(f) ? `/fr${chemin}` : null; }
   return `/fr${chemin}`;
 }
 // La même règle vue du site néerlandais (src/lib/langue.ts) : chemin = adresse néerlandaise de la page (scripts/nl.mjs traduit ces motifs comme elle),

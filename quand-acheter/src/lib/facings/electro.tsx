@@ -18,7 +18,7 @@ export const electro: Facing = {
   },
   meta: (c) => {
     const ps = byCategory(c.slug), n = ps.filter(inStock).length, l = parCase(c.slug, ps).map((x) => x.c.l.toLowerCase()).join(", ");
-    return { title: titreQuand(c, "Prix du jour par taille"), description: `Meilleurs mois pour acheter ${c.one} : ${mois(c.bestMonths)}. ${n} modèles en stock en Belgique, rangés par gabarit${l ? ` (${l})` : ""}, prix relevés chaque jour.` };
+    return { title: titreQuand(c, "Prix du jour par taille"), description: `Mois habituellement favorables pour acheter ${c.one} : ${mois(c.bestMonths)} (repère habituel, pas encore mesuré). ${n} modèles en stock en Belgique, rangés par gabarit${l ? ` (${l})` : ""}, prix relevés chaque jour.` };
   },
   rang: rangDe,
   tri: "Moins chers par gabarit",

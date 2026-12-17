@@ -30,11 +30,16 @@ function duFlux(w?: Flux): Specs["g"] {
   const vus = new Set<string>(), out = l.filter(([k, v]) => v && !vus.has(k.toLowerCase()) && vus.add(k.toLowerCase()));
   return out.length ? [["Caractéristiques du magasin", out]] : undefined;
 }
+// Lignes qui n’apprennent rien à l’acheteur (catalogue bol) : valeur « Non applicable », tiret, ou absence d’une chose sans rapport avec le produit ;
+// « Sex » et l’âge maximal (99 ans). Les autres « Pas de… » restent : « Pas de Bluetooth » décide d’un achat. « 6 an » s’écrit « 6 ans ».
+const VIDE = /^(non applicable|n\/?a|niet van toepassing|-+|pas de (type d.alimentation|plateforme|th[èe]me sp[ée]cifique)|pas d.options|geen caract[ée]ristique produit sp[ée]cifique)$/i;
+const SANS_INTERET = /^(sexe?|geslacht|[âa]ge maximal recommand[ée])$/i;
+const utiles = (g: Specs["g"]): Specs["g"] => g?.map(([t, l]) => [t, l.filter(([k, v]) => !SANS_INTERET.test(k.trim()) && !VIDE.test(String(v).trim())).map(([k, v]) => [k, String(v).replace(/^(\d+) an$/, (m, n) => (Number(n) > 1 ? `${n} ans` : m))])] as [string, [string, string][]]).filter(([, l]) => l.length);
 export function specs(p: Pick<Product, "gtin">): Specs | null {
   const x = entree(p.gtin); if (!x) return null;
-  const gb = BOL_ICI && !x.x && x.g?.length ? x.g : undefined, g = gb ?? duFlux(x.w);
+  const gb = BOL_ICI && !x.x && x.g?.length ? utiles(x.g) : undefined, g = gb?.length ? gb : utiles(duFlux(x.w));
   const d = (BOL_ICI ? x.d : undefined) || x.a;
-  return d || g?.length ? { d, g, src: gb ? "bol" : "magasin" } : null;
+  return d || g?.length ? { d, g, src: gb?.length ? "bol" : "magasin" } : null;
 }
 // Marque connue par le code-barres (bol, sinon un flux de magasin), pour les fiches qui n'en ont pas (fiches bol).
 export const marqueCode = (gtin?: string | null): string | null => { const x = entree(gtin); return (BOL_ICI ? x?.m : undefined) || x?.w?.m || null; };

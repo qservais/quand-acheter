@@ -24,6 +24,26 @@ Le bilan du lundi ajoute : les 5 chiffres sur 7 jours comparés à la semaine d'
 
 ---
 
+## 2026-12-17 — rodage
+
+**État** : ⚠️ publication en panne pendant 10 h, réparée ce matin. Relevé du matin fait (`lastRun` 17/12 04:51), flux bol de 07:45 et flux bol/Awin appliqués (07:50), les deux sites en 200 (ancienne version). **Panne** : « Publier le site » échouait depuis le 16/12 à 22:21 UTC (9 échecs) : #444 (fiches NL indexées seulement avec 14 jours de prix) a renommé `listed` en `ficheOuverte` dans la fiche et le plan du site, et `france/patchs.mjs` cherchait encore l'ancien texte. Réparé par #450 (fusionnée). La veille a ouvert #447, qui se fermera seul.
+**Chiffres d'hier (16/12)** : 107 visites BE dans Web Analytics ; 72 entrées belges selon notre compteur (37 FR, 35 NL) · 140 clics · **97,1 % payés** (136 payés : bol 46, DreamLand 31, Amazon.fr 30, Coolblue 18, Amazon BE 11 ; Joybuy 4 non payés) · relevé ok · publication en échec depuis 22:21. Awin : 3 ventes en attente sur 7 jours (Coolblue 3). bol : 11 ventes ouvertes sur 7 jours, rapport importé hier soir. Daisycon : LEGO et Lotana acceptés, 9 en attente. Awin : LG BE et Conrad BE rejoints, déjà branchés (#437, #438). Objectif ×3 : 136 clics payés hier (base 56 : ×2,4 ; cible 170) ; 14 ventes sur 7 jours (base 8 : ×1,75 ; cible 24).
+**Contrôle des actions passées** :
+- #283 Lettre du jeudi — attendu : envoi du 17/12 en vert — constaté : exécution de 05:50 réussie (tenu).
+- #437 Conrad BE — fusionnée ce matin à 06:50, pas encore en ligne à cause de la panne. Contrôle : 24/12 (clics `Conrad`, au moins 3 par jour).
+- #408 titre « Décrivez votre besoin » — fusionnée le 16/12. Contrôle : 23/12.
+- #375 / #378 premier écran « Quand acheter » — contrôle le 18/12 (pas encore).
+- #395 mois favorables cliquables — contrôle le 20/12 (pas encore). `li.best` : 7 clics morts, 1 rageur sur 7 jours.
+- #185 pages soldes — positions le 24/12, visites le 5/01 (pas encore).
+**Fait aujourd'hui** :
+- #450 (fusionnée, correction) — 3 lignes de `france/patchs.mjs` alignées sur `ficheOuverte`. Pourquoi : erreur « robots: { index: listed(p) … } introuvable » dans l'exécution 50004521065. Vérifié : la variante France s'applique (89 correctifs) et `tsc` passe. Effet attendu : publication verte au prochain passage, et #437, #444, #446 en ligne. Contrôle : demain. Le brouillon #449 du propriétaire contient les mêmes trois lignes : pas de conflit. La branche n'a pas pu être supprimée (refus du proxy).
+- Pas d'autre tâche : #444, #446 (avis de la fiche sur téléphone) et #437 arrivent en ligne seulement maintenant. On mesure avant de retoucher la fiche.
+**En attente du propriétaire** : rien de neuf. Supprimer les branches déjà fusionnées `pilote/lettre-liste-vide`, `pilote/lastrun-sans-marchand` et `pilote/france-fiche-ouverte`. Quand une PR renomme un texte du site, penser à `france/patchs.mjs` et `nl/patchs.mjs` (c'est la 3ᵉ panne de ce type en 3 jours).
+**Réponses au propriétaire** : #437 et #408 acceptées sur la page pilote, fusionnées par le relais. Aucune demande, aucun nouveau commentaire.
+**Usage** : sur téléphone, 33,1 % des clics des fiches produit se font dans le premier écran (26,9 % hier). Les clics morts sur le verdict (`div.pp-call`) montent à 37 en 7 jours (28 hier), plus 3 rageurs : #446 touche cette zone, à relire après sa mise en ligne.
+**Recherche** : rien de notable (Search Console toujours arrêtée au 13/12). `/soldes/` en position 8,5 à 9,2 sur trois recherches « soldes … 2027 belgique » (434 affichages, 0 clic).
+**Prochaine idée** : le 20/12, relire `div.pp-call` après une semaine de #446 en ligne ; s'il reste des clics morts, en faire un lien vers l'historique des prix (proposition).
+
 ## 2026-12-16 — rodage
 
 **État** : ✅ tout tourne. Relevé du matin fait (`lastRun` 16/12 03:06), flux bol de 07:45, flux bol et Awin appliqués (07:51), publications réussies à 06:26, 06:52 et 07:52, les deux sites en 200. Une publication a échoué à 02:14 (construction de la variante France, `scripts/france.mjs`), déjà réparée par #435 du propriétaire. Le ticket de veille #436 qu'elle a ouvert se fermera de lui-même au prochain passage de la veille.

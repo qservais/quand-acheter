@@ -1,6 +1,6 @@
 {
  "jour": "2026-12-16",
- "genere": "2026-12-17T05:50:39.390Z",
+ "genere": "2026-12-17T11:48:10.916Z",
  "visites": {
   "total": 489,
   "belgique": 107,
@@ -36,7 +36,7 @@
    "DE": 2,
    "JP": 2,
    "BR": 2,
-   "SI": 1
+   "CH": 1
   },
   "pagesBE": [
    {
@@ -1130,7 +1130,7 @@
  },
  "couverture": {
   "bol": {
-   "fiches": 24515,
+   "fiches": 24520,
    "avecOffrePayante": 0
   },
   "coolblue": {
@@ -1159,7 +1159,7 @@
   },
   "zooplus": {
    "fiches": 1248,
-   "avecOffrePayante": 287
+   "avecOffrePayante": 290
   },
   "zooplusnl": {
    "fiches": 1124,
@@ -1197,11 +1197,11 @@
   "parStatut": {
    "Open": 11
   },
-  "dernierImport": "2026-12-16T22:07:35.329Z",
+  "dernierImport": "2026-12-17T06:10:57.322Z",
   "synchro": {
-   "quand": "2026-12-16T22:07:35.329Z",
+   "quand": "2026-12-17T06:10:57.322Z",
    "etat": "ok",
-   "lignes": 16
+   "lignes": 17
   }
  }
 }

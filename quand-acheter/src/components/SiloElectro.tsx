@@ -1,17 +1,13 @@
 import { Chiffres30 } from "@/components/BlocSoldes";
-import { inStock, rond } from "@/lib/data";
+import { rond } from "@/lib/data";
 import type { Family } from "@/lib/families";
-import { members } from "@/lib/families";
 import { LANGUE } from "@/lib/langue";
 import { PAYS } from "@/lib/pays-site";
-import { estElectro, generations, generationsRayon, HUB, hubOk, marques, rayonsElectro, type Lignee } from "@/lib/silo-electro";
-import { le, stats30 } from "@/lib/soldes-silo";
+import { estElectro, FILLE_MIN, generations, statsFille, generationsRayon, HUB, hubOk, marques, rayonsElectro, type Lignee } from "@/lib/silo-electro";
+import { le } from "@/lib/soldes-silo";
 import "./silo-electro.css";
 // Silo électroménager (lib/silo-electro) : bloc de données et maillage, sur les mères (/meilleur-moment-pour-acheter/{rayon}/) et les filles (/quand-acheter/{famille}/).
 // Site belge en français seulement (comme SoldesSilo) : rien sur wanneerkopen.com ni sur la variante France.
-// En dessous de MIN modèles suivis depuis 14 jours, pas de chiffres pour une famille.
-const MIN = 5;
-const jours = (p: { history: { d: string }[] }) => new Set(p.history.map((h) => h.d)).size;
 // Frise des générations d'une gamme : le prix du jour le plus bas de chaque numéro, à l'échelle, et le premier prix que nos données connaissent.
 export function Generations({ l }: { l: Lignee[] }) {
   if (!l.length) return null;
@@ -33,11 +29,11 @@ export default function SiloElectro({ cat, famille }: { cat: string; famille?: F
   if (LANGUE !== "fr" || PAYS !== "BE" || !estElectro(cat)) return null;
   const c = rayonsElectro().find((y) => y.c.slug === cat)!.c;
   if (famille) {
-    const s = stats30(members(famille).filter((p) => inStock(p) && jours(p) >= 14)), g = generations(famille);
-    return (<section className="se" aria-labelledby="se-f">
-      <h2 id="se-f">{famille.name[0].toUpperCase() + famille.name.slice(1)} : ce que montrent nos relevés</h2>
-      {s.n >= MIN ? <><p className="stat">Prix du jour comparé au plus bas relevé de chaque modèle, sur les {s.n} modèles suivis depuis au moins 14 jours.</p><Chiffres30 s={s} /></>
-        : <p className="stat">Moins de {MIN} modèles suivis depuis 14 jours : la comparaison avec leur plus bas relevé s’affichera ici dès qu’elle sera fiable.</p>}
+    // Données propres à la famille seulement si elles existent : sinon le seul maillage, sans texte d'attente.
+    const s = statsFille(famille), g = generations(famille), ok = s.n >= FILLE_MIN;
+    return (<section className="se" aria-labelledby={ok || g.length ? "se-f" : undefined}>
+      {(ok || g.length > 0) && <h2 id="se-f">{famille.name[0].toUpperCase() + famille.name.slice(1)} : ce que montrent nos relevés</h2>}
+      {ok && <><p className="stat">Prix du jour comparé au plus bas relevé de chaque modèle, sur les {s.n} modèles suivis depuis au moins 14 jours.</p><Chiffres30 s={s} /></>}
       {g.length > 0 && <><h3>Ancienne ou nouvelle génération</h3><Generations l={g} /></>}
       <Maillage cat={cat} ici={`/quand-acheter/${famille.slug}/`} /></section>);
   }

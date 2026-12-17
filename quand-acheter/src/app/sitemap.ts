@@ -15,7 +15,7 @@ import { rayonsSoldes } from "@/lib/soldes";
 import { blocOk, soldesMagasins, vraiesPromos, vraiesPromosOk } from "@/lib/soldes-silo";
 import { LANGUE } from "@/lib/langue";
 import { PAYS } from "@/lib/pays-site";
-import { HUB as ELECTRO, hubOk } from "@/lib/silo-electro";
+import { filleOk, HUB as ELECTRO, hubOk } from "@/lib/silo-electro";
 import { ADRESSE, mazout } from "@/lib/mazout";
 import { changed, latest, latestAll } from "@/lib/changed";
 import { magasinsBF } from "@/lib/black-friday";
@@ -33,7 +33,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...(LANGUE === "fr" ? [{ url: u("/soldes/dates"), lastModified: all }, { url: u("/soldes/periode-d-attente"), lastModified: all },
       ...(vraiesPromosOk() ? [{ url: u("/soldes/vraies-promos"), lastModified: latest(vraiesPromos().map((x) => x.p)) }] : []),
       ...soldesMagasins().filter((x) => x.ok).map((x) => ({ url: SITE_URL + x.path, lastModified: latest(x.suivis) }))] : []),
-    ...families.map((x) => ({ url: u(`/quand-acheter/${x.slug}`), lastModified: latest(members(x)) })),
+    ...families.filter(filleOk).map((x) => ({ url: u(`/quand-acheter/${x.slug}`), lastModified: latest(members(x)) })),
     // Page d'entrée du silo électroménager (lib/silo-electro) : site belge en français, indexable seulement.
     ...(LANGUE === "fr" && PAYS === "BE" && hubOk() ? [{ url: SITE_URL + ELECTRO, lastModified: all }] : []),
     ...(mazout() ? [{ url: SITE_URL + ADRESSE, lastModified: mazout()!.jour }] : []),

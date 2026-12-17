@@ -1,7 +1,7 @@
 // Silo « électroménager » (docs/seo/2026-12-17-silo-electromenager.md) : page d'entrée /quand-acheter/electromenager/, mères /meilleur-moment-pour-acheter/{rayon}/
 // et filles /quand-acheter/{famille}/ (config/families.mjs). Tout est calculé à chaque publication : aucun rayon, prix ni date écrit ici.
 // Un rayon entre dans le silo s'il compte au moins SUIVIS_MIN modèles suivis depuis 14 jours (même seuil que les soldes par rayon, lib/soldes) : les 5 mieux fournis.
-import { byCategory, category, groupe, live, MONTHS, type Category, type Product } from "./data";
+import { byCategory, category, groupe, inStock, live, MONTHS, type Category, type Product } from "./data";
 import { best } from "./offers";
 import { blackFriday, cyberMonday } from "./events";
 import { MIN as BF_MIN } from "./black-friday";
@@ -9,6 +9,7 @@ import { families, members, type Family } from "./families";
 import { rayonsSoldes, suivis } from "./soldes";
 import { stats30, type Stats30 } from "./soldes-silo";
 import { uniques } from "./variantes";
+import { QA_FR } from "../../config/langues.mjs";
 export const HUB = "/quand-acheter/electromenager/";
 export const SUIVIS_MIN = 8;
 // Rayons d'électroménager : gros électroménager et appareils de « Maison et cuisine » (pas la vaisselle, les meubles ni les coffrets).
@@ -30,14 +31,22 @@ const jour1 = (ps: Product[]) => { const l = ps.map((p) => p.history.find((h) =>
 export const rayonsRecents = () => rayonsCandidats().filter((c) => !estElectro(c.slug) && groupe(c.slug) === "Gros électroménager").map((c) => ({ c, fiches: modeles(byCategory(c.slug)), depuis: jour1(byCategory(c.slug)) })).filter((x) => x.fiches >= 20).sort((a, b) => b.fiches - a.fiches);
 // Marques d'un rayon : la marque de la fiche, sinon la première marque connue du rayon citée dans le nom (« Aspirateur robot iRobot Roomba… »).
 const cle = (b: string) => b.toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g, "");
+// Accessoires et consommables rangés dans le rayon (packs d’entretien, filtres, sacs…) : hors des prix par marque.
+export const ACCESSOIRE = /^(?:\d+\s*x?\s*)?(?:sacs?|filtres?|brosses?|kit|pack|lot|set de|pi[èe]ces?|d[ée]tartrant|nettoyant|pastilles)\b|\bpack d.entretien|\bd[ée]tartrant|\b(?:filtres?|brosses?|pi[èe]ces?) de rechange|\bsacs? (?:d.aspirateur|pour)\b|\bpastilles? de nettoyage/i;
 export type Marque = { nom: string; n: number; med: number; min: number; p: Product; fille?: Family };
 export function marques(cat: string): Marque[] {
   const ps = byCategory(cat), noms = new Map<string, Map<string, number>>();
   for (const p of ps) if (p.brand) { const k = cle(p.brand), m = noms.get(k) ?? noms.set(k, new Map()).get(k)!; m.set(p.brand, (m.get(p.brand) ?? 0) + 1); }
   const de = (p: Product) => { if (p.brand) return cle(p.brand); const mots = new Set(p.name.split(/[\s,–\-/()]+/).map(cle)); return [...noms.keys()].find((k) => k.length > 2 && mots.has(k)); };
-  const g = Map.groupBy(uniques(ps.filter((p) => best(p).stock)), (p) => de(p) ?? "");
+  const g = Map.groupBy(uniques(ps.filter((p) => best(p).stock && !ACCESSOIRE.test(p.name))), (p) => de(p) ?? "");
+  // Fille de la marque : celle dont le motif reconnaît le nom de la marque (« De’Longhi », « Dyson »), sinon celle qui réunit au moins la moitié de ses modèles, sinon aucune.
+  const fille = (k: string, l: Product[]) => { const fs = families.filter((f) => f.cat === cat), ids = new Set(l.map((p) => p.id));
+    const parNom = fs.find((f) => [...noms.get(k)!.keys()].some((b) => f.match.test(b) || f.match.test(`${b} `)));
+    if (parNom) return parNom;
+    const commun = fs.map((f) => ({ f, n: uniques(members(f)).filter((m) => ids.has(m.id)).length })).sort((a, b) => b.n - a.n)[0];
+    return commun && commun.n >= l.length / 2 ? commun.f : undefined; };
   return [...g].filter(([k, l]) => k && l.length >= 3).map(([k, l]) => { const px = l.map((p) => ({ p, x: best(p).price })).sort((a, b) => a.x - b.x), nom = [...noms.get(k)!].sort((a, b) => b[1] - a[1])[0][0];
-    return { nom: nom === nom.toUpperCase() && nom.length > 3 ? nom[0] + nom.slice(1).toLowerCase() : nom, n: l.length, med: px[px.length >> 1].x, min: px[0].x, p: px[0].p, fille: families.find((f) => f.cat === cat && members(f).some((m) => l.some((q) => q.id === m.id))) }; })
+    return { nom: nom === nom.toUpperCase() && nom.length > 3 ? nom[0] + nom.slice(1).toLowerCase() : nom, n: l.length, med: px[px.length >> 1].x, min: px[0].x, p: px[0].p, fille: fille(k, l) }; })
     .sort((a, b) => b.n - a.n || a.med - b.med);
 }
 // Générations : le numéro que le fabricant donne à une gamme (Dyson V8 → V16, Roborock Saros 10 → 20, Dreame X40 → X60…).
@@ -74,6 +83,12 @@ export function bfElectro(an: number, cat?: string) {
 // « novembre, décembre et janvier »
 export const mois = (l: number[]) => l.toSorted((a, b) => a - b).map((x) => MONTHS[x - 1]).join(", ").replace(/, ([^,]+)$/, " et $1");
 // Mois le plus souvent favorable parmi les rayons du silo (config/categories.mjs, bestMonths) : [mois, nombre de rayons].
+// Mois favorables : repères habituels écrits à la main (config/categories.mjs, bestMonths), pas encore mesurés par nos relevés.
 export const moisCommun = () => { const k = new Map<number, number>(); for (const x of rayonsElectro()) for (const m of x.c.bestMonths) k.set(m, (k.get(m) ?? 0) + 1); return [...k].sort((a, b) => b[1] - a[1] || a[0] - b[0])[0] ?? null; };
 // Part des modèles suivis au plus bas aujourd'hui (sous leur plus bas de la fenêtre, ou à ce plus bas après une baisse).
 export const basPart = (s: Stats30) => s.n ? (s.sous + s.apresBaisse) / s.n : 0;
+// Nouvelles filles du silo (QA_FR) : ouvertes aux moteurs seulement avec une donnée propre (au moins FILLE_MIN modèles suivis depuis 14 jours, ou une frise de générations).
+export const FILLE_MIN = 5;
+const jours = (p: Product) => new Set(p.history.map((h) => h.d)).size;
+export const statsFille = (f: Family) => stats30(members(f).filter((p) => inStock(p) && jours(p) >= 14));
+export const filleOk = (f: Family) => !QA_FR.has(f.slug) || statsFille(f).n >= FILLE_MIN || generations(f).length > 0;

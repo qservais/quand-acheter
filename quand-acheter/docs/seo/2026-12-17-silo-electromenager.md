@@ -44,6 +44,8 @@ Chaque mère et chaque fille porte le bloc « Quand acheter son électroménager
 | /meilleur-moment-pour-acheter/{rayon}/ | quand acheter {rayon} (inchangé) | prix médian et moins cher par marque (modèles uniques en stock) ; écart entre générations du rayon | barres de prix médian, frises de générations | inchangé |
 | /quand-acheter/{famille}/ | quand acheter {une machine Krups…} | prix du jour contre plus bas relevé sur les modèles de la famille (`stats30`, au moins 5 modèles suivis) | chiffres clés ; frise de générations (Dyson V, Roborock Saros et Qrevo Edge, Dreame X et L, Ecovacs Deebot T et X) | inchangé (familles : 3 fiches au moins) |
 
+Mois favorables (calendrier, FAQ, filles) : repères habituels écrits à la main (`bestMonths`, `months`), libellés « pas encore mesurés » ; seuls les prix sont relevés.
+Nouvelles filles (QA_FR) : hors index et hors plan du site sans donnée propre (moins de 5 modèles suivis 14 jours et pas de frise) : `filleOk`. Aujourd’hui : Philips café.
 Générations : seul le numéro du fabricant est lu ; la date montrée est le premier prix connu dans nos données, jamais une date de sortie.
 Black Friday : mesuré sur les rayons du silo (même règle que `lib/black-friday`), affiché seulement avec 20 modèles mesurés ou plus. Édition 2026 : 9 modèles, rien d’affiché.
 
@@ -58,8 +60,7 @@ Black Friday : mesuré sur les rayons du silo (même règle que `lib/black-frida
 |---|---|
 | Fin décembre 2026 | Le gros électroménager atteint 14 jours de relevés : vérifier qu’il entre dans le silo (5 rayons au plus) et créer ses filles (Bosch, Miele, Samsung, AEG, Liebherr) si 20 modèles ou plus. |
 | 3-31 janvier 2027 | Soldes d’hiver : le bloc « au plus bas » de la page d’entrée et les pages `/soldes/{rayon}/` font le travail ; relire les frises de générations. |
-| Mars 2027 | Nouvelles générations de robots (mois favorable du rayon) : contrôler les regex de générations (`GENS`, `lib/silo-electro.ts`). |
-| Juillet 2027 | Soldes d’été et Prime Day : premier vrai test des mois favorables des aspirateurs et airfryers. |
+| Juillet 2027 | Soldes d’été : premier test, sur nos relevés, des mois favorables (aujourd’hui repères habituels, non mesurés) des aspirateurs et airfryers. |
 | Novembre 2027 | Black Friday : le bloc Black Friday de la page d’entrée s’ouvre seul si 20 modèles sont mesurés. Envisager alors un guide « Black Friday électroménager », chiffres à l’appui. |
 
 Pas de guide pour l’instant : trois semaines de relevés quotidiens ne suffisent pas à un article vrai.

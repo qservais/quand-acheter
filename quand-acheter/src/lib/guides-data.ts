@@ -2536,6 +2536,7 @@ export const MORE: Guide[] = [
   "title": "Acheter le Galaxy S26 maintenant ou attendre le S27 ?",
   "topic": "Mobile",
   "cat": "smartphones",
+  "familles": ["samsung-galaxy-s26", "samsung-galaxy-s26-ultra", "samsung-galaxy-s25"],
   "updated": "2026-12-11",
   "description": "Selon la presse, le Galaxy S27 serait présenté en janvier ou février 2027. Samsung ne l’a pas encore annoncé.",
   "answer": "Selon la presse, le Galaxy S27 serait présenté en janvier ou février 2027. Si vous pouvez patienter deux mois, attendez : l’arrivée d’un nouveau modèle fait souvent baisser le précédent. Le S26 est toutefois déjà souvent en promotion.",

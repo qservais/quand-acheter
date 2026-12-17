@@ -18,6 +18,8 @@ const court = (d?: string) => d ? new Date(d).toLocaleDateString("fr-BE", { day:
 import { ldJson, set } from "@/lib/market";
 import { verdictMois } from "@/lib/verdict-mois";
 import { SITE_URL } from "../../../../config/site.mjs";
+import GalaxySilo from "@/components/GalaxySilo";
+import { gsOk, mereGs } from "@/lib/galaxy-s";
 export const dynamicParams = false;
 export const generateStaticParams = () => families.map((f) => ({ slug: f.slug }));
 const get = (s: string) => families.find((f) => f.slug === s);
@@ -38,8 +40,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const pr = promos(members(f))[0], x = pr ? Math.round(pr.off * 100) : 0, t0 = min ? `Quand acheter ${f.one} en ${an} ? Meilleur moment, dès ${rond(min)}` : `Quand acheter ${f.one} en ${an} ? Meilleur moment pour acheter`;
   const enPromo = !pr ? [] : pr.mot === "soldes" ? [`Quand acheter ${f.one} en ${an} ? En soldes : −${x} % aujourd’hui`, `Quand acheter ${f.one} en ${an} ? En soldes : −${x} %`] : [`Quand acheter ${f.one} en ${an} ? En promo : −${x} % aujourd’hui`, `Quand acheter ${f.one} en ${an} ? En promo : −${x} %`];
   const ref = !pr ? "" : pr.mot === "soldes" ? `En soldes : ${brief(pr.p.name, 44)} à ${rond(pr.prix)} chez ${merchant(pr.p.merchant).name}, −${x} % par rapport au plus bas des 30 jours précédents (${rond(pr.bas)}). ` : `En promo : ${brief(pr.p.name, 44)} à ${rond(pr.prix)} chez ${merchant(pr.p.merchant).name}, −${x} % par rapport au plus bas des 30 jours précédents (${rond(pr.bas)}). `;
-  return share({ title: enPromo.find((t) => t.length <= 70) ?? t0,
-    description: ref + `Meilleur moment pour acheter ${f.one} : ${mois}.${min ? ` Prix du ${jour} dès ${rond(min)}${bas ? `, ${bas} au plus bas connu` : ""}.` : ""} Courbe de prix de chaque modèle.`, path: `/quand-acheter/${f.slug}/`, img: `quand-${f.slug}` });
+  const gsIndex = gsOk(f.slug) ? {} : { robots: { index: false, follow: true } };
+  return { ...gsIndex, ...share({ title: enPromo.find((t) => t.length <= 70) ?? t0,
+    description: ref + `Meilleur moment pour acheter ${f.one} : ${mois}.${min ? ` Prix du ${jour} dès ${rond(min)}${bas ? `, ${bas} au plus bas connu` : ""}.` : ""} Courbe de prix de chaque modèle.`, path: `/quand-acheter/${f.slug}/`, img: `quand-${f.slug}` }) };
 }
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const f = get((await params).slug); if (!f) notFound();
@@ -84,12 +87,12 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const trois = (() => { const vus = new Set<string>(); return suivisDabord.filter((y) => y.p.image)
     .filter((y) => { const k = split(y.p.name, y.p.brand).base.toLowerCase(); return !vus.has(k) && !!vus.add(k); }).slice(0, 3); })();
   const sib = families.filter((x) => x.cat === f.cat && x.slug !== f.slug), guides = GUIDES.filter((g) => g.cat === f.cat).slice(0, 4);
-  const ld = [{ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Accueil", item: `${SITE_URL}/` }, { "@type": "ListItem", position: 2, name: "Quand acheter", item: `${SITE_URL}/quand-acheter/` }, { "@type": "ListItem", position: 3, name: f.name }] },
+  const ld = [{ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Accueil", item: `${SITE_URL}/` }, { "@type": "ListItem", position: 2, name: "Quand acheter", item: `${SITE_URL}/quand-acheter/` }, ...(mereGs(f.slug) ? [{ "@type": "ListItem", position: 3, name: mereGs(f.slug)!.name, item: `${SITE_URL}/quand-acheter/${mereGs(f.slug)!.slug}/` }] : []), { "@type": "ListItem", position: mereGs(f.slug) ? 4 : 3, name: f.name }] },
     { "@context": "https://schema.org", "@type": "FAQPage", dateModified: day, mainEntity: faq.map((x) => ({ "@type": "Question", name: x.q, acceptedAnswer: { "@type": "Answer", text: x.a } })) },
     { "@context": "https://schema.org", "@type": "ItemList", name: f.name, itemListElement: all.slice(0, 30).map((x, i) => ({ "@type": "ListItem", position: i + 1, name: x.p.name, url: `${SITE_URL}/produit/${x.p.slug}/` })) }];
   return (<>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(ld) }} />
-    <nav className="pp-crumb" aria-label="Fil d’Ariane"><a href="/">Accueil</a><span aria-hidden="true">/</span><a href="/quand-acheter/">Quand acheter</a><span aria-hidden="true">/</span><a href={`/meilleur-moment-pour-acheter/${c.slug}/`}>{c.name}</a></nav>
+    <nav className="pp-crumb" aria-label="Fil d’Ariane"><a href="/">Accueil</a><span aria-hidden="true">/</span><a href="/quand-acheter/">Quand acheter</a><span aria-hidden="true">/</span><a href={`/meilleur-moment-pour-acheter/${c.slug}/`}>{c.name}</a>{mereGs(f.slug) && <><span aria-hidden="true">/</span><a href={`/quand-acheter/${mereGs(f.slug)!.slug}/`}>{mereGs(f.slug)!.name}</a></>}</nav>
     <div className="qa-top"><div className="qa-l">
     <h1 className="qa-h1">Quand acheter {f.one}{"\u00a0"}?</h1>
     {v && <p className="qa-vd"><em className={v.bon ? undefined : "rz-att"}>{v.texte}</em></p>}
@@ -117,6 +120,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
           {(one ? [{ label: "", x: g.l[0], fin: "" }] : g.lines).map(({ label, x, fin }, i) => <tr key={x.p.id} className={one ? undefined : `qa-v${neuf ? " qa-n" : ""}${cache && i >= 4 ? " qa-x" : ""}`}><th scope="row"><a href={`/produit/${x.p.slug}/`}>{one ? <>{x.p.image ? <img className="qa-img" src={x.p.image} alt="" width={56} height={56} loading="lazy" decoding="async" /> : <span className="qa-img" aria-hidden="true" />}<Name name={x.p.name} /></> : <span className="nm"><span className="sr">{nom}, </span><span className="nm-b">{label || fin}</span>{label && fin && <small>{fin}</small>}</span>}</a></th><td>{(() => { const o = best(x.p); return o.stock ? <><b>{eur(o.price)}</b>{others(x.p) > 0 && <small>{o.name}</small>}</> : <small>Indisponible</small>; })()}</td><td className="qa-low">{x.known ? <><small className="qa-lb">{one ? "Plus bas connu" : "Plus\u00a0bas"}</small>{" "}{eur(x.lo)}{" "}<small>{one ? date(x.low.d) : `le\u00a0${court(x.low.d).replace(" ", "\u00a0")}`}</small></> : neuf && !one ? "–" : <small>Suivi depuis le {one ? date(x.p.history[0].d) : court(x.p.history[0].d)}</small>}</td><td className={!x.known || !x.stock ? "qa-nil" : undefined}>{!x.known || !x.stock ? "–" : x.gap < 0.005 ? <span className="lowtag">Au plus bas</span> : `+${Math.round(x.gap * 100)} %`}</td></tr>)}
           {cache > 0 && <tr className="qa-mr"><td colSpan={4}><Plus n={cache} /></td></tr>}
         </tbody>; })}</table></div>
+    <GalaxySilo slug={f.slug} />
     <section className="pp-faq qa-faq"><h2>Questions fréquentes</h2>{faq.map((x, i) => <details key={x.q} className="acc" open={i === 0}><summary>{nb(x.q)}</summary><p>{x.a}</p></details>)}</section>
     {here.length > 1 && <><h2>Modèles en stock</h2><div className="products">{here.filter((x) => x.p.image).slice(0, 8).map((x) => <ProductCard key={x.p.id} p={x.p} />)}</div></>}
     {guides.length > 0 && <><h2>Bien choisir</h2><div className="gl">{guides.map((g) => <a key={g.slug} href={`/guides/${g.slug}/`}><span><b>{g.title}</b><small>{g.description}</small></span></a>)}</div></>}

@@ -6,7 +6,7 @@ import { page as share } from "@/lib/share";
 import type { Metadata } from "next";
 import "../../chart.css";
 import { notFound } from "next/navigation";
-import { families } from "@/lib/families";
+import { appartient, ouvertes } from "@/lib/families";
 import Remind from "@/components/Remind";
 import Name from "@/components/Name";
 import { ficheOuverte } from "@/lib/fiche-ouverte";
@@ -115,7 +115,9 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const parKg = (v: string, prix: number) => { const w = poids(v); return w ? `${eur(parKilo(prix, w))}/${unite(w)}` : ""; };
   const model = models().find((m) => m.list.some((x) => x.id === p.id)), gr = groupe(p), opts = choix(p), vers = gr ? [] : (model?.list ?? []).filter((x) => x.id !== p.id).slice(0, 24);
   const vs = model ? duels().filter((d) => d.a === model || d.b === model).slice(0, 6) : [], brand = kind("marque").find((x) => x.items.some((y) => y.id === p.id) || x.h1.toLowerCase() === (p.brand ?? marqueCode(p.gtin) ?? "").toLowerCase()), bud = kind("budget").find((x) => x.cat === p.category && cheap.stock && cheap.price <= x.max!);
-  const fam = families.filter((x) => x.cat === p.category && x.match.test(p.name)).at(-1);
+  // Famille du modèle (lien « Quand acheter », FAQ, rappel) : la plus précise dans l'ordre de config/families.mjs, hors familles de taille d'écran
+  // (la TV LG reste sous « TV LG », pas « TV 55 pouces ») et hors pages pas encore ouvertes aux moteurs.
+  const fam = ouvertes().filter((x) => !x.pouces && x.cat === p.category && appartient(x, p)).at(-1);
   // Jours restants avant l'avis : le même nombre sert au texte et à l'accord du pluriel.
   const reste = Math.max(1, 14 - v.days);
   // Un mois avant les soldes et pendant : le prix à battre, c'est-à-dire le plus bas prix des 30 derniers jours chez ce magasin, recalculé à chaque publication.

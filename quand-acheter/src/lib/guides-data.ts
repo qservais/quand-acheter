@@ -2425,14 +2425,14 @@ export const MORE: Guide[] = [
   "cat": "smartphones",
  "silo": "apple",
  "donnees": "iphone",
-  "updated": "2026-12-11",
-  "description": "Si votre téléphone tient jusqu’au printemps, attendez : l’iPhone 18 est attendu au printemps 2027, en mars selon les derniers rapports.",
-  "answer": "Si votre téléphone tient jusqu’au printemps, attendez : l’iPhone 18 est attendu au printemps 2027, en mars selon les derniers rapports. Si vous devez changer maintenant, suivez le prix de l’iPhone 17, qu’Apple a relevé en septembre 2026.",
+  "updated": "2026-12-17",
+  "description": "Seuls les iPhone 18 Pro sont sortis : Apple n’a annoncé aucune date pour l’iPhone 18 de base. Attendre ou prendre l’iPhone 17 dès maintenant ?",
+  "answer": "Si votre téléphone tient encore quelques mois, vous pouvez attendre : Apple n’a pas annoncé la date de l’iPhone 18 de base (les dates de la presse sont des rumeurs, non confirmées). Si vous devez changer maintenant, suivez le prix de l’iPhone 17, qu’Apple a relevé en septembre 2026.",
   "sections": [
    {
     "h": "Où en est l’iPhone 18 ?",
     "p": [
-     "Apple a présenté l’iPhone 18 Pro et l’iPhone 18 Pro Max le 9 septembre 2026, mais pas le modèle de base. Selon la presse, l’iPhone 18 et l’iPhone Air 2 sortiraient début 2027 ; les derniers rapports, en novembre 2026, parlent de mars. Apple ne l’a pas confirmé."
+     "Apple a présenté l’iPhone 18 Pro et l’iPhone 18 Pro Max le 9 septembre 2026, mais pas le modèle de base, et n’a annoncé aucune date pour celui-ci. Les dates que donne la presse sont des rumeurs, non confirmées par Apple."
     ]
    },
    {
@@ -2444,8 +2444,7 @@ export const MORE: Guide[] = [
    {
     "h": "Ce qu’on sait au 11 décembre 2026",
     "p": [
-     "Officiel : l’iPhone 17 reste le modèle standard de la gamme, à côté des iPhone 18 Pro présentés le 9 septembre 2026.",
-     "Pas encore officiel : l’iPhone 18 et l’iPhone Air 2 sont annoncés par la presse pour le début de 2027. Selon ETNews, les fournisseurs d’écrans se préparent pour un lancement en mars 2027."
+     "Officiel : l’iPhone 17 reste le modèle standard de la gamme, à côté des iPhone 18 Pro présentés le 9 septembre 2026."
     ]
    },
    {
@@ -2522,6 +2521,7 @@ export const MORE: Guide[] = [
     ]
    }
   ],
+  "questions": [{"q": "Quand la PS5 devient-elle moins chère ?", "r": "Autour du Black Friday et des fêtes de fin d’année : c’est là que se concentrent les promotions. Le prix conseillé, lui, a augmenté le 2 avril 2026."}],
   "sources": [
    {
     "name": "PlayStation Blog",

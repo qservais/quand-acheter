@@ -9,12 +9,13 @@ import { finition, split } from "@/lib/title";
 import { best, offers, others } from "@/lib/offers";
 import Remind from "@/components/Remind";
 import ProductCard from "@/components/ProductCard";
-import { families, members, ouverte, rows, type Family } from "@/lib/families";
+import { families, members, ouverte, rows, type Family, type Row } from "@/lib/families";
 import Ariane from "@/components/Ariane";
-import BlocSilos, { faqSilo } from "@/components/BlocSilos";
+import BlocSilos, { faqSilo, REPERE } from "@/components/BlocSilos";
 import QuandSilo from "@/components/QuandSilo";
-import { estApple, HUB, PARENT } from "@/lib/apple";
-import { estTv } from "@/lib/tv-silo";
+import { estApple, HUB, PARENT, suivies } from "@/lib/apple";
+import { auPlusBas, estTv } from "@/lib/tv-silo";
+import { pouces } from "@/lib/facings/tech/lire";
 import { LANGUE } from "@/lib/langue";
 import { PAYS } from "@/lib/pays-site";
 import { crumbs } from "@/lib/market";
@@ -36,6 +37,12 @@ const USAGE = /traces d.utilisation|refurb|reconditionn|occasion|seconde? ?(main
 const accroche = (all: ReturnType<typeof rows>) => { const neuf = all.filter((x) => x.stock && !USAGE.test(x.p.name)), lo = Math.min(...all.filter((x) => x.known && !USAGE.test(x.p.name)).map((x) => x.lo));
   return neuf.filter((x) => !Number.isFinite(lo) || x.p.v.current <= lo * 1.5); };
 const nb = (t: string) => t.replace(/ ([?!:;])/g, "\u00a0$1");
+// Silos TV et Apple : l'ensemble qui fait les chiffres de tête (titre, description, « En stock », prix, au plus bas), le même que les blocs du silo (BlocSilos) :
+// TV, les fiches dont la diagonale se lit (un support mural rangé avec les OLED n'en fait pas le prix d'entrée) ; Apple, les générations suivies (lib/apple, suivies).
+const cadre = (f: Family, l: Row[]) => { if (estTv(f)) return l.filter((x) => x.p.category === "televiseurs" && pouces(x.p.name, "televiseurs") != null);
+  if (!estApple(f.slug)) return l; const ok = new Set(suivies(f.slug, l.map((x) => x.p)).map((p) => p.id)); return l.filter((x) => ok.has(x.p.id)); };
+// « Au plus bas » des silos : après une vraie baisse (lib/tv-silo, auPlusBas), pas un prix qui n'a jamais bougé ; ailleurs, la règle commune du site.
+const auPlusBasDe = (f: Family, l: Row[]) => estTv(f) || estApple(f.slug) ? l.filter((x) => auPlusBas(x.p)) : l.filter((x) => x.stock && x.known && x.gap < 0.01);
 // Fil d'Ariane : la mère du silo (lib/apple, PARENT ; hub Apple sur le site belge), sinon le rayon (silo TV : la mère /meilleur-moment-pour-acheter/televiseurs/).
 const fil = (f: Family): [string, string][] => { const c = category(f.cat)!, m = PARENT[f.slug] ? families.find((x) => x.slug === PARENT[f.slug]) : undefined;
   if (LANGUE === "fr" && estApple(f.slug)) return [["Quand acheter", "/quand-acheter/"], ...(PAYS === "BE" ? [["Apple", HUB]] as [string, string][] : []), ...(m ? [[m.name, `/quand-acheter/${m.slug}/`]] as [string, string][] : [])];
@@ -43,11 +50,12 @@ const fil = (f: Family): [string, string][] => { const c = category(f.cat)!, m =
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const f = get((await params).slug); if (!f) return {};
   // Titre : l'année et le prix du jour ; description : les mois, le prix daté et ce que la page montre en plus.
-  const r = accroche(rows(f)), min = r.length ? Math.min(...r.map((x) => x.p.v.current)) : 0, bas = rows(f).filter((x) => x.stock && x.known && x.gap < 0.01).length;
+  // Silos : le prix d'entrée est le meilleur prix en stock du jour (comme les blocs du silo et « Prix »), pas le prix de la fiche d'origine.
+  const silo = estTv(f) || estApple(f.slug), rs = cadre(f, rows(f)), r = accroche(rs), min = r.length ? Math.min(...r.map((x) => silo ? best(x.p).price : x.p.v.current)) : 0, bas = auPlusBasDe(f, rs).length;
   const an = new Date().getMonth() === 11 ? new Date().getFullYear() + 1 : new Date().getFullYear(), jour = court(meta().lastRun);
   const mois = f.months.toSorted((a, b) => a - b).map((x) => MONTHS[x - 1]).join(", ").replace(/, ([^,]+)$/, " et $1");
   // Un modèle en vraie promo (au moins 5 % sous son plus bas des 30 jours précédents) : le titre le dit, la description donne la référence.
-  const pr = promos(members(f))[0], x = pr ? Math.round(pr.off * 100) : 0, t0 = min ? `Quand acheter ${f.one} en ${an} ? Meilleur moment, dès ${rond(min)}` : `Quand acheter ${f.one} en ${an} ? Meilleur moment pour acheter`;
+  const pr = promos(estTv(f) || estApple(f.slug) ? rs.map((y) => y.p) : members(f))[0], x = pr ? Math.round(pr.off * 100) : 0, t0 = min ? `Quand acheter ${f.one} en ${an} ? Meilleur moment, dès ${rond(min)}` : `Quand acheter ${f.one} en ${an} ? Meilleur moment pour acheter`;
   const enPromo = !pr ? [] : pr.mot === "soldes" ? [`Quand acheter ${f.one} en ${an} ? En soldes : −${x} % aujourd’hui`, `Quand acheter ${f.one} en ${an} ? En soldes : −${x} %`] : [`Quand acheter ${f.one} en ${an} ? En promo : −${x} % aujourd’hui`, `Quand acheter ${f.one} en ${an} ? En promo : −${x} %`];
   const ref = !pr ? "" : pr.mot === "soldes" ? `En soldes : ${brief(pr.p.name, 44)} à ${rond(pr.prix)} chez ${merchant(pr.p.merchant).name}, −${x} % par rapport au plus bas des 30 jours précédents (${rond(pr.bas)}). ` : `En promo : ${brief(pr.p.name, 44)} à ${rond(pr.prix)} chez ${merchant(pr.p.merchant).name}, −${x} % par rapport au plus bas des 30 jours précédents (${rond(pr.bas)}). `;
   const m = share({ title: enPromo.find((t) => t.length <= 70) ?? t0,
@@ -57,20 +65,23 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const f = get((await params).slug); if (!f) notFound();
-  const c = category(f.cat)!, pr = promos(members(f))[0], all = rows(f), m = new Date().getMonth() + 1;
+  // TV : la page entière sur les téléviseurs (cadre) ; Apple : toutes les fiches de la famille restent listées, les chiffres de tête suivent le cadre.
+  const c = category(f.cat)!, all = estTv(f) ? cadre(f, rows(f)) : rows(f), tete = cadre(f, all), pr = promos(estTv(f) || estApple(f.slug) ? tete.map((x) => x.p) : members(f))[0], m = new Date().getMonth() + 1;
   // En stock chez au moins un magasin, à son meilleur prix : un modèle épuisé chez le magasin de sa fiche mais vendu ailleurs (DreamLand, Bol…) compte aussi.
-  const dispo = all.map((x) => ({ x, o: best(x.p) })).filter((y) => y.o.stock), here = dispo.map((y) => y.x), prices = dispo.map((y) => y.o.price).sort((a, b) => a - b);
+  const dispo = all.map((x) => ({ x, o: best(x.p) })).filter((y) => y.o.stock), here = dispo.map((y) => y.x), prices = tete.map((x) => best(x.p)).filter((o) => o.stock).map((o) => o.price).sort((a, b) => a - b);
   const day = all.map((x) => x.p.lastSeen).sort().at(-1)!, date = (d: string) => new Date(d).toLocaleDateString("fr-BE", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
-  const cheap = [...dispo].sort((a, b) => a.o.price - b.o.price)[0], floor = all.filter((x) => x.known).sort((a, b) => a.lo - b.lo)[0];
+  // Moins cher du jour et plus bas connu : sur le cadre (silos TV et Apple) ; ailleurs le cadre est la famille entière. Un « plus bas connu » au-dessus du prix du jour ne se dit pas.
+  const dispoT = tete.map((x) => ({ x, o: best(x.p) })).filter((y) => y.o.stock), silo = estTv(f) || estApple(f.slug);
+  const cheap = [...dispoT].sort((a, b) => a.o.price - b.o.price)[0], f0 = tete.filter((x) => x.known && !(silo && USAGE.test(x.p.name))).sort((a, b) => a.lo - b.lo)[0], floor = silo && f0 && prices.length && f0.lo > prices[0] ? undefined : f0;
   // Le moins cher en neuf : un article d'occasion ou de seconde chance ne répond pas à la question.
   // D'abord les modèles que deux magasins au moins proposent (c'est là qu'on compare vraiment), du moins cher au plus cher.
   // Une annonce isolée d'un vendeur tiers de bol (un iPad de 2014 « neuf » à 130 €) ne passe plus devant ; elle complète la liste s'il manque des modèles.
-  const suivisDabord = dispo.filter((y) => !USAGE.test(y.x.p.name)).map((y) => ({ p: y.x.p, o: y.o, n: offers(y.x.p).length > 1 ? 0 : 1 })).sort((a, b) => a.n - b.n || a.o.price - b.o.price);
+  const suivisDabord = dispoT.filter((y) => !USAGE.test(y.x.p.name)).map((y) => ({ p: y.x.p, o: y.o, n: offers(y.x.p).length > 1 ? 0 : 1 })).sort((a, b) => a.n - b.n || a.o.price - b.o.price);
   const moins = suivisDabord[0];
   // Une annonce isolée moins chère existe : on le dit (FAQ et sous le bloc), sans la mettre en avant.
   const isolee = moins && moins.n === 0 ? suivisDabord.filter((y) => y.n === 1 && y.o.price < moins.o.price).sort((a, b) => a.o.price - b.o.price)[0] : undefined;
   const noteIsolee = isolee ? ` Une annonce isolée, chez un seul magasin, démarre à ${eur(isolee.o.price)} chez ${isolee.o.name} : vérifiez le modèle avant d’acheter.` : "";
-  const atLow = all.filter((x) => x.stock && x.known && x.gap < 0.01), next = f.months.toSorted((a, b) => a - b).find((x) => x >= m) ?? Math.min(...f.months);
+  const atLow = auPlusBasDe(f, tete), next = f.months.toSorted((a, b) => a - b).find((x) => x >= m) ?? Math.min(...f.months);
   const faq = [
     { q: `Quel est le meilleur moment pour acheter ${f.one} ?`, a: f.answer },
     ...faqSilo(f),
@@ -107,11 +118,11 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     <Ariane l={fil(f)} />
     <div className="qa-top"><div className="qa-l">
     <h1 className="qa-h1">Quand acheter {f.one}{"\u00a0"}?</h1>
-    {v && <p className="qa-vd"><em className={v.bon ? undefined : "rz-att"}>{v.texte}</em></p>}
+    {v && <p className="qa-vd"><em className={v.bon ? undefined : "rz-att"}>{v.texte}</em> <small>({REPERE})</small></p>}
     <p className="lead">{f.answer}</p>
     {pr && (pr.mot === "soldes" ? <p className="stat">Soldes vérifiés : <a href={`/produit/${pr.p.slug}/`}>{pr.p.name}</a> à {eur(pr.prix)} chez {merchant(pr.p.merchant).name}, −{Math.round(pr.off * 100)} % par rapport au plus bas des 30 jours précédents ({eur(pr.bas)}).</p>
       : <p className="stat">Promo vérifiée : <a href={`/produit/${pr.p.slug}/`}>{pr.p.name}</a> à {eur(pr.prix)} chez {merchant(pr.p.merchant).name}, −{Math.round(pr.off * 100)} % par rapport au plus bas des 30 jours précédents ({eur(pr.bas)}).</p>)}
-    {here.length > 0 && <Facts items={[{ l: "En stock", v: here.length }, { l: "Prix", v: prices[0] === prices.at(-1) ? rond(prices[0]) : <>{rond(prices[0])} à {rond(prices.at(-1)!)}</> }, ...(atLow.length ? [{ l: "Au plus bas connu", v: atLow.length }] : []), { l: "Prix du", v: <time dateTime={day}>{date(day)}</time> }]} />}
+    {here.length > 0 && prices.length > 0 && <Facts items={[{ l: "En stock", v: prices.length }, { l: "Prix", v: prices[0] === prices.at(-1) ? rond(prices[0]) : <>{rond(prices[0])} à {rond(prices.at(-1)!)}</> }, ...(atLow.length ? [{ l: estTv(f) || estApple(f.slug) ? "Au plus bas après une baisse" : "Au plus bas connu", v: atLow.length }] : []), { l: "Prix du", v: <time dateTime={day}>{date(day)}</time> }]} />}
     <Remind id={f.slug} months={f.months} />
     </div>
     {trois.length > 0 && <aside id="qa-prix" className="qa-3" aria-labelledby="qa-3-t"><h2 id="qa-3-t">Les moins chers en stock</h2>
@@ -123,6 +134,8 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     </div>
     <BlocSilos f={f} />
     <h2>Les mois favorables</h2>
+    {/* Mois saisis à la main (config/families.mjs), pas tirés des relevés : la page le dit. */}
+    <p className="muted">Repère habituel, pas encore mesuré par nos relevés.</p>
     {/* Un mois favorable mène aux prix du jour de la page : les moins chers en stock, sinon le tableau par modèle. */}
     <ol className="year">{MONTHS.map((n, i) => { const on = f.months.includes(i + 1), nom = n[0].toUpperCase() + n.slice(1); return <li key={n} className={`${on ? "best" : ""}${m === i + 1 ? " now" : ""}`}>{on ? <a href={trois.length > 0 ? "#qa-prix" : "#qa-modeles"} aria-label={`${nom}, mois favorable : voir les prix du moment`}><span>{nom}</span><small>favorable</small></a> : <><span>{nom}</span>{m === i + 1 && <small>ce mois-ci</small>}</>}</li>; })}</ol>
     <h2 id="qa-modeles">Prix par modèle</h2>

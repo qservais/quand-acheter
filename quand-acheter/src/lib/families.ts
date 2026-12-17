@@ -10,22 +10,28 @@ const NEERLANDAIS = false;
 const membre = (f: Family) => (p: Product) => (p.category === f.cat || (f.slug === "bose" && p.category === "enceintes")) && (f.pouces ? pouces(p.name, f.cat) === f.pouces : f.match.test(p.name));
 // Membres d'une famille dans une liste de fiches (lib/france : la même famille sur la variante France, sans les magasins qui ne livrent pas la France).
 export const membresDans = (f: Family, ps: Product[]) => ps.filter(membre(f));
+// Une fiche appartient-elle à la famille ? Même règle que members (une seule source : pour une famille de taille, pouces(), jamais le motif du nom).
+export const appartient = (f: Family, p: Product) => membre(f)(p);
 export const members = (f: Family) => membresDans(f, live());
 for (const f of FAMILIES as unknown as Family[]) if (f.nl === false && !FAMILLES_FR.has(f.slug)) throw new Error(`Famille « ${f.slug} » : à ajouter à FAMILLES_FR (config/langues.mjs), elle n’a pas de jumelle néerlandaise.`);
 export const families = (FAMILIES as unknown as Family[]).filter((f) => !(NEERLANDAIS && f.nl === false) && members(f).length >= 3);
 // Ouverture aux moteurs des familles « seuil » (silos TV et Apple, docs/seo/2026-12-17-silos-quand-acheter.md), règle du projet : pas de page indexée sans 30 jours d'historique.
-// Il faut à la fois : OUVERTURE.stock fiches en stock, OUVERTURE.jours jours entre le premier prix connu de la famille (archives comprises) et le dernier relevé,
-// et OUVERTURE.longs fiches qui ont chacune au moins 30 jours d'historique. Sinon : page en ligne, hors index et hors plan du site, et elle dit depuis quand nous relevons.
+// Comptée sur NOS relevés seulement (les prix d'archive, épars, n'ouvrent rien) : OUVERTURE.stock fiches en stock, OUVERTURE.jours jours entre notre premier relevé
+// de la famille et le dernier, et OUVERTURE.longs fiches suivies chacune depuis 30 jours au moins. Sinon : page en ligne, hors index, hors plan du site et hors liens,
+// et elle dit depuis quand nous relevons. Elle s'ouvre seule à la première publication qui passe le seuil.
 export const OUVERTURE = { stock: 8, jours: 30, longs: 2 };
 const J = 864e5, duree = (a: string, b: string) => Math.round((Date.parse(b) - Date.parse(a)) / J);
 export function ouverture(f: Family, ps = members(f)) {
   const debut = ps.map((p) => p.history[0]?.d).filter(Boolean).sort()[0] ?? "", jour = ps.map((p) => p.history.at(-1)?.d).filter(Boolean).sort().at(-1) ?? "";
-  // Nos propres relevés (sans les prix d'archive) : la date honnête « relevés chaque jour depuis le … ».
-  const releves = ps.flatMap((p) => p.history.filter((h) => !h.a).map((h) => h.d)).sort()[0] ?? "";
-  const stock = ps.filter(inStock).length, longs = ps.filter((p) => p.history.length && duree(p.history[0].d, p.history.at(-1)!.d) >= 30).length, jours = debut && jour ? duree(debut, jour) : 0;
+  // Nos propres relevés (sans les prix d'archive) : la date honnête « relevés chaque jour depuis le … », et la seule base du seuil.
+  const propres = (p: Product) => p.history.filter((h) => !h.a), releves = ps.flatMap((p) => propres(p).map((h) => h.d)).sort()[0] ?? "";
+  const stock = ps.filter(inStock).length, longs = ps.filter((p) => { const l = propres(p); return l.length > 0 && duree(l[0].d, l.at(-1)!.d) >= OUVERTURE.jours; }).length, jours = releves && jour ? duree(releves, jour) : 0;
   return { debut, releves, jour, stock, longs, jours, ok: !f.seuil || (stock >= OUVERTURE.stock && jours >= OUVERTURE.jours && longs >= OUVERTURE.longs) };
 }
 export const ouverte = (f: Family) => ouverture(f).ok;
+// Familles ouvertes aux moteurs : les seules qui reçoivent des liens (menu, accueil, fiches, marques, recherche), comme le plan du site.
+let ouv: Family[] | null = null;
+export const ouvertes = () => ouv ??= families.filter(ouverte);
 // Au plus bas connu d'abord, puis les modèles les plus récents.
 const num = (id: string) => Number(id.match(/\d+$/)?.[0] ?? 0);
 // Modèles récents d'abord ; à modèle égal, du moins cher au plus cher.

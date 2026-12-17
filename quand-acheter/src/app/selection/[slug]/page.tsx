@@ -3,7 +3,9 @@ import Listing from "@/components/Listing";
 import { category, eur, MONTHS } from "@/lib/data";
 import { collections, facts, kind, price } from "@/lib/collections";
 import { GUIDES } from "@/lib/guides";
-import { families } from "@/lib/families";
+import { ouvertes } from "@/lib/families";
+// Liens « Quand acheter » : familles ouvertes aux moteurs seulement (lib/families).
+const families = ouvertes();
 import { page as share } from "@/lib/share";
 import { duRayon } from "@/lib/tranches";
 import { pasCherDu } from "@/lib/pas-cher";

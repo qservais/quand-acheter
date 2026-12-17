@@ -20,7 +20,7 @@ import { chefs, groupe } from "@/lib/variantes";
 import { facing } from "@/lib/facings";
 import { univers, UniversHaut } from "@/lib/facings/univers";
 import { families, ouverte } from "@/lib/families";
-import { TvCycle, TvVerdict } from "@/components/BlocSilos";
+import { REPERE, TvCycle, TvVerdict } from "@/components/BlocSilos";
 import QuandSilo from "@/components/QuandSilo";
 import { GUIDES } from "@/lib/guides";
 import { periods, questions, seen } from "@/lib/when";
@@ -91,7 +91,7 @@ export default async function Page({ params }: { params: Promise<{ cat: string }
   })();
   // Verdict du mois (meilleurs mois du rayon), puis les repères habituels : une seule ligne sous le titre.
   const v = verdictMois(c.bestMonths);
-  const ligne = <p className="cat-s rz-v">{v && <em className={v.bon ? undefined : "rz-att"}>{v.texte}</em>}<span><small>Meilleurs mois</small> {c.bestMonths.map((x) => MONTHS[x - 1]).join(", ").replace(/, ([^,]+)$/, " et $1")}</span><a href="#quand">Pourquoi{"\u00a0"}?</a>{sp && <a href={sp.href}>{sp.texte}</a>}</p>;
+  const ligne = <p className="cat-s rz-v">{v && <em className={v.bon ? undefined : "rz-att"}>{v.texte}</em>}{v && c.slug === "televiseurs" && <small>{REPERE}</small>}<span><small>Meilleurs mois</small> {c.bestMonths.map((x) => MONTHS[x - 1]).join(", ").replace(/, ([^,]+)$/, " et $1")}</span><a href="#quand">Pourquoi{"\u00a0"}?</a>{sp && <a href={sp.href}>{sp.texte}</a>}</p>;
   // Sous la première rangée de produits : l'accroche du rayon, ses repères visuels (tailles, gabarits) et « Décrivez votre besoin ».
   const suite = <>{f?.lead && <p className={`lead kg-lead fc-lead fc-${f.id}`}>{f.lead(c, ps)}</p>}{f?.Haut && !f.habille && <f.Haut c={c} ps={ps} cartes={cartes} />}{besoin.length > 2 && <Besoin cat={c.slug} items={besoin} />}{tout && <BesoinTout {...tout} />}</>;
   const premiers = cartes.slice(0, 4), reste = cartes.slice(4, 240);
@@ -104,11 +104,11 @@ export default async function Page({ params }: { params: Promise<{ cat: string }
   return (<>
     {(f?.habille && f.Haut || hab) && ps.length ? <div className={hab ? `fc-tete u-tete u-${hab}-tete rz full` : `fc-tete fc-${f!.id}-tete rz full`}>
       <Ariane l={fil} /><h1 className="h-ic"><Icon id={c.slug} className="ic-xl" /><span>{f?.h1 ? fine(f.h1(c)) : <>Quand acheter {c.one} ?</>}</span></h1>
-      {ligne}{c.slug === "televiseurs" && <TvVerdict mois={c.bestMonths} />}
+      {ligne}{c.slug === "televiseurs" && <TvVerdict />}
       {hab ? <UniversHaut ps={ps} /> : f?.Haut && <f.Haut c={c} ps={ps} cartes={cartes} />}
     </div> : <>
     <Ariane l={fil} /><h1 className="h-ic"><Icon id={c.slug} className="ic-xl" /><span>{f?.h1 ? fine(f.h1(c)) : <>Quand acheter {c.one} ?</>}</span></h1>
-    {ligne}{c.slug === "televiseurs" && <TvVerdict mois={c.bestMonths} />}
+    {ligne}{c.slug === "televiseurs" && <TvVerdict />}
     </>}
     {!ps.length && suite}
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson([crumbs(...fil, [c.name]), { "@context": "https://schema.org", "@type": "FAQPage", dateModified: day, mainEntity: faq.map((x) => ({ "@type": "Question", name: x.q, acceptedAnswer: { "@type": "Answer", text: x.a } })) }, { "@context": "https://schema.org", "@type": "ItemList", name: c.name, numberOfItems: Math.min(240, cartes.length), itemListElement: cartes.slice(0, 240).map((p, i) => ({ "@type": "ListItem", position: i + 1, name: p.name, url: `${SITE_URL}/produit/${p.slug}/` })) }]) }} />
@@ -120,7 +120,7 @@ export default async function Page({ params }: { params: Promise<{ cat: string }
       <p className="lead">Les meilleurs mois pour acheter des {c.name.toLowerCase()} sont en général {c.bestMonths.map((x) => MONTHS[x - 1]).join(", ").replace(/, ([^,]+)$/, " et $1")}. {fine(c.why)}</p>
       <ol className="when" aria-label="Les bons moments">{when.map((w) => <li key={w.month} className={w.on ? "now" : undefined}><Icon id={w.icon} /><small>{w.month}{w.on && ", ce mois-ci"}</small><b>{w.title}</b><span>{fine(w.text)}</span></li>)}</ol>
       {c.slug === "televiseurs" && <TvCycle />}
-      {here.length > 2 && <Facts items={[{ l: "En stock", v: cartes.filter((p) => best(p).stock).length }, { l: "Prix", v: <>{rond(prices[0])} à {rond(prices.at(-1)!)}</> }, { l: "La moitié à moins de", v: rond(prices[Math.floor(prices.length / 2)]) }, { l: "Prix du", v: <time dateTime={day}>{date(day)}</time> }]} />}
+      {here.length > 2 && <Facts items={[{ l: c.slug === "televiseurs" ? "Modèles en stock, tailles réunies" : "En stock", v: cartes.filter((p) => best(p).stock).length }, { l: "Prix", v: <>{rond(prices[0])} à {rond(prices.at(-1)!)}</> }, { l: "La moitié à moins de", v: rond(prices[Math.floor(prices.length / 2)]) }, { l: "Prix du", v: <time dateTime={day}>{date(day)}</time> }]} />}
       {navCategories.some((x) => x.slug === c.slug) && <Remind id={`rayon-${c.slug}`} months={c.bestMonths} />}
     </section>
     <BonASavoir page="rayon" rayon={c.slug} />
@@ -133,6 +133,7 @@ export default async function Page({ params }: { params: Promise<{ cat: string }
     {c.slug in RECETTES && <section className="cat-recettes"><h2>À cuisiner avec</h2><p>Trois idées rapides de notre site ami <a href="https://jecuisinequoi.com/">Je cuisine quoi</a>{"\u00a0"}:</p><ul>{RECETTES[c.slug as keyof typeof RECETTES].map((r) => <li key={r.url}><a href={r.url}>{r.titre}</a> <small>({r.temps}{"\u00a0"}min)</small></li>)}</ul></section>}
     {faq.length > 0 && <section className="pp-faq qa-faq"><h2>Questions fréquentes</h2>{faq.map((x, i) => <details key={x.q} className="acc" open={i === 0}><summary>{fine(x.q)}</summary><p>{fine(x.a)}</p></details>)}</section>}
     <h2>Les mois les plus favorables</h2>
+    {c.slug === "televiseurs" && <p className="muted">Repère habituel, pas encore mesuré par nos relevés.</p>}
     <ol className="year">{MONTHS.map((m, i) => { const on = c.bestMonths.includes(i + 1), now = new Date().getMonth() === i; return <li key={m} className={`${on ? "best" : ""}${now ? " now" : ""}`}><span>{m[0].toUpperCase() + m.slice(1)}</span>{on && <small>favorable</small>}{now && !on && <small>ce mois-ci</small>}</li>; })}</ol>
     {c.slug === "televiseurs" && <QuandSilo silo="tv" ici={`/meilleur-moment-pour-acheter/${c.slug}/`} />}
     <h2>Autres rayons</h2>

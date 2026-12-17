@@ -1,4 +1,6 @@
-import { families } from "./families";
+import { ouvertes } from "./families";
+// Pages proposées par la recherche : familles ouvertes aux moteurs seulement (lib/families).
+const families = ouvertes();
 import { collections } from "./collections";
 import { duels } from "./versus";
 import { navCategories } from "./data";

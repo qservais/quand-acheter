@@ -1,11 +1,12 @@
 // Pages « Quand acheter … » : une par famille recherchée. Une page n'existe que si au moins 3 produits sont suivis.
 // x : options (src/lib/families.ts) : pouces (famille d'une taille d'écran), seuil (indexée seulement avec assez d'historique), nl: false (site belge en français seulement).
 const f = (slug, name, one, cat, match, months, answer, points, x = {}) => ({ slug, name, one, cat, match, months, answer, points, ...x });
+// Familles de taille (tv) : membres lus par pouces() (src/lib/families.ts, membre), comme le gabarit des tailles ; le motif du nom ne sert pas (/(?!)/).
 // Dimensions d'un écran 16/9 (diagonale en pouces) : diagonale, largeur et hauteur de la dalle en centimètres, arrondies.
 // Accessoires vendus avec les appareils Apple (housses, claviers, protections) : hors des familles du silo Apple.
 const ACC = String.raw`(?!.*(?:keyboard|clavier|folio|compatible|coque|housse|sleeve|(?:\u00e9|e)tui|protection|prot(?:\u00e8|e)ge|verre|stylet|pencil|\bcase\b|support|chargeur|adaptateur|c(?:\u00e2|a)ble))`;
 const dim = (d) => { const k = Math.sqrt(16 * 16 + 9 * 9), cm = (x) => Math.round(x * 2.54); return { d: cm(d), l: cm((d * 16) / k), h: cm((d * 9) / k) }; };
-const tv = (n, answer) => { const x = dim(n); return f(`tv-${n}-pouces`, `TV ${n} pouces`, `une TV ${n} pouces`, "televiseurs", new RegExp(`\\b${n} ?(?:pouces?\\b|''|"|″|”)`, "i"), [1, 3, 11], answer,
+const tv = (n, answer) => { const x = dim(n); return f(`tv-${n}-pouces`, `TV ${n} pouces`, `une TV ${n} pouces`, "televiseurs", /(?!)/, [1, 3, 11], answer,
   [[`Quelles sont les dimensions d’une TV ${n} pouces ?`, `${x.d} cm de diagonale. La dalle seule (format 16/9) mesure environ ${x.l} × ${x.h} cm, sans le cadre ni le pied : comptez quelques centimètres de plus.`]], { pouces: n, seuil: true, nl: false }); };
 export const FAMILIES = [
   f("iphone", "iPhone", "un iPhone", "smartphones", /\biphone\b/i, [9, 10, 11], "Le meilleur moment est l’automne : Apple présente ses nouveaux modèles en septembre, la génération précédente baisse, puis novembre ajoute ses promotions.", [["Quand le prix des iPhone baisse-t-il ?", "Surtout après la présentation de septembre, pour le modèle de l’année d’avant. Le modèle qui vient de sortir bouge peu pendant ses premiers mois."], ["Vaut-il mieux attendre le prochain ?", "Si la présentation a lieu dans moins de trois mois, attendre ne coûte rien : vous aurez le nouveau au prix normal ou l’ancien moins cher."]]),

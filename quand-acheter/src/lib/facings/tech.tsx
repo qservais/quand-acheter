@@ -66,7 +66,7 @@ export const tech: Facing = {
     if (GEN_CATS.has(c.slug) && !ECRAN.has(c.slug)) { const old = st.filter(ancienne).length, g = gainMax(c.slug);
       return <>{n} {nom} en stock, relevés chaque jour.{old > 0 && <> {old} versions de la génération précédente restent en vente{g > 0 && <>, jusqu’à <b>{eur(g)} de moins</b> que la plus récente à {c.slug === "montres-connectees" ? "taille" : "capacité"} égale</>}.</>}</>; }
     if (ECRAN.has(c.slug)) { const d = st.map((p) => pouces(p.name, c.slug)).filter((x): x is number => x != null), y = derniere(ps), avant = st.filter((p) => annee(p.name) === y - 1), az = st.filter((p) => clavier(p.name) === "AZERTY").length;
-      return <>{n} {nom} en stock{d.length > 2 && <>, de {diag(Math.min(...d))} à {diag(Math.max(...d))}</>}. Le gabarit montre le premier prix de chaque taille, à l’échelle.
+      return <>{n} {nom} en stock{c.slug === "televiseurs" && <> (chaque taille compte)</>}{d.length > 2 && <>, de {diag(Math.min(...d))} à {diag(Math.max(...d))}</>}. Le gabarit montre le premier prix de chaque taille, à l’échelle.
         {c.slug === "televiseurs" && y > 0 && avant.length > 2 && <> Les modèles {y - 1} restent en vente à côté des {y}{" "}: {avant.length} en stock, dès <b>{eur(Math.min(...avant.map((p) => best(p).price)))}</b>.</>}
         {c.slug === "ordinateurs-portables" && az > 2 && <> {az} ont un clavier AZERTY.</>}</>; }
     return null;
@@ -77,7 +77,8 @@ export const tech: Facing = {
     const t = ECRAN.has(c.slug) ? TRANCHES[c.slug].map((x) => ({ x, l: st.filter((p) => tranche(c.slug, pouces(p.name, c.slug)) === x && best(p).stock) })).sort((a, b) => b.l.length - a.l.length)[0] : null;
     const plus = t && t.l.length ? ` Premier prix en ${t.x.l} : ${eur(Math.min(...t.l.map((p) => best(p).price)))}.` : g > 0 ? ` Génération précédente : jusqu’à ${eur(g)} de moins.` : "";
     return { title: ECRAN.has(c.slug) ? titreQuand(c, "Prix par taille d’écran") : titreQuand(c, "Prix par génération"),
-      description: `Meilleurs mois pour acheter ${c.one} : ${mois(c.bestMonths)}. ${n} modèles en stock, prix relevés chaque jour en Belgique.${plus}` };
+      // Téléviseurs : chaque taille est une fiche, donc pas des « modèles » (la page compte les modèles, tailles réunies, à part).
+      description: `Meilleurs mois pour acheter ${c.one} : ${mois(c.bestMonths)}. ${n} ${c.slug === "televiseurs" ? "téléviseurs en stock (chaque taille compte)" : "modèles en stock"}, prix relevés chaque jour en Belgique.${plus}` };
   },
   reperes: reperesDe,
   carte: (p) => {

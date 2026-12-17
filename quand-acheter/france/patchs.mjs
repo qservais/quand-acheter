@@ -109,9 +109,9 @@ export const PATCHS = [
   // Pages « Quand acheter <modèle> » : prix et boutons des seules offres livrables en France, boutiques françaises ; plus bas connus marqués « Belgique ».
   [QUAND, 'import { best, offers, others } from "@/lib/offers";',
     'import type { Product } from "@/lib/data";\nimport { aucune, offresPays } from "@/lib/fiche-pays";\nimport { livre, sansBoutiques, universDe } from "@/lib/pays";\nimport { Marchands, NOTE_LIENS } from "@/app/fr/commun";\nconst offers = (p: Product) => offresPays(p), best = (p: Product) => offers(p)[0] ?? aucune(p, p.history.at(-1)!.p), others = (p: Product) => offers(p).length;'],
-  [QUAND, "accroche(rows(f))", "accroche(rows(f).filter((x) => livre(x.p.merchant)))"],
-  [QUAND, "promos(members(f))[0]", "promos(members(f)).find((x) => livre(x.p.merchant))"],
-  [QUAND, "const atLow = all.filter((x) => x.stock &&", "const atLow = all.filter((x) => x.stock && livre(x.p.merchant) &&"],
+  [QUAND, "rs = cadre(f, rows(f))", "rs = cadre(f, rows(f).filter((x) => livre(x.p.merchant)))"],
+  [QUAND, ": members(f))[0]", ": members(f)).find((x) => livre(x.p.merchant))"],
+  [QUAND, "const atLow = auPlusBasDe(f, tete)", "const atLow = auPlusBasDe(f, tete).filter((x) => livre(x.p.merchant))"],
   [QUAND, "Le plus bas prix connu de la famille est", "Le plus bas prix relevé en Belgique pour la famille est"],
   [QUAND, '<th scope="col">Plus bas connu</th>', '<th scope="col">Plus bas connu (Belgique)</th>'],
   [QUAND, "px = g.l.filter((x) => x.stock)", "px = g.l.filter((x) => best(x.p).stock)"],

@@ -1,6 +1,7 @@
 // Plan du site lisible par les assistants, régénéré à chaque relevé.
 import { navCategories, byCategory, live, meta } from "@/lib/data";
-import { families } from "@/lib/families";
+import { ouvertes } from "@/lib/families";
+const families = ouvertes();
 import { kind, price } from "@/lib/collections";
 import { choix, tranches } from "@/lib/tranches";
 import { duels, ready, verdict } from "@/lib/versus";

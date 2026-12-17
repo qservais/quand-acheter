@@ -15,7 +15,6 @@ export const famille = (slug: string) => families.find((f) => f.slug === slug);
 type Gen = { nom: string; re: RegExp };
 type Gamme = { famille: string; nom: string; rythme: string; generations: Gen[] };
 const J = 864e5;
-const med = (l: number[]) => { const a = l.toSorted((x, y) => x - y), k = a.length >> 1; return a.length ? (a.length % 2 ? a[k] : (a[k - 1] + a[k]) / 2) : null; };
 // Générations d'une gamme vues dans nos données : premier prix connu (archives comprises), fiches en stock et prix d'entrée du jour.
 export type Vue = { nom: string; depuis: string; n: number; stock: number; des: number | null; fiches: Product[] };
 export function generations(slug: string): Vue[] {
@@ -29,15 +28,6 @@ export const generationsIphone = () => generations("iphone");
 // Rumeurs encore fraîches (moins de RUMEUR_JOURS depuis leur saisie) pour une ou plusieurs familles.
 export type Rumeur = { famille: string; quand: string; texte: string; source: string; saisie: string };
 export const rumeurs = (slugs: string[], now = new Date()) => (RUMEURS as Rumeur[]).filter((r) => slugs.includes(r.famille) && +now - Date.parse(r.saisie) <= RUMEUR_JOURS * J);
-// Effet mesuré d'une sortie : pour chaque fiche de l'ancienne génération en stock aujourd'hui, son dernier prix relevé en stock AVANT la première apparition
-// de la nouvelle génération dans nos données, contre son prix du jour. Pas de chiffre sous EFFET_MIN fiches. Le prix d'avant peut dater de plusieurs mois : la page le dit.
-export const EFFET_MIN = 5;
-export function effetSortie(ancienne: Vue, nouvelle: Vue) {
-  const t0 = nouvelle.depuis, l: { p: Product; avant: { d: string; p: number }; maintenant: number }[] = [];
-  for (const p of ancienne.fiches) { const avant = p.history.findLast((h) => h.d < t0 && h.s), cur = p.history.at(-1)!; if (avant && cur.s) l.push({ p, avant, maintenant: cur.p }); }
-  const ecarts = l.map((x) => x.maintenant / x.avant.p - 1);
-  return { t0, n: l.length, mediane: med(ecarts), baisse: ecarts.filter((x) => x <= -0.01).length, hausse: ecarts.filter((x) => x >= 0.01).length, ok: l.length >= EFFET_MIN, plusVieux: l.map((x) => x.avant.d).sort()[0] ?? "" };
-}
 // La génération d'avant face à la plus récente, à capacité égale, au plus bas prix en stock (lib/facings/tech/gen, lignees) : téléphones et tablettes.
 export const lignesDe = (cat: string, re: RegExp) => lignees(cat, 99).filter((l) => re.test(l.nom));
 // Mac : même gamme, même taille, même déclinaison de puce (base, Pro, Max), même mémoire et même stockage ; seule la génération de puce change (M5 contre M6).
@@ -56,12 +46,15 @@ export function pairesMac(f: Family): PaireMac[] {
     out.push({ cle, ancien: { nom: `M${ns[1]}`, p: a, prix: best(a).price }, nouveau: { nom: `M${ns[0]}`, p: b, prix: best(b).price }, ecart: best(b).price - best(a).price }); }
   return out.sort((x, y) => y.ecart - x.ecart);
 }
-// Une ligne du hub par gamme publiée : verdict du mois, prix d'entrée, génération la plus récente vue et depuis quand.
+// Fiches d'une gamme qui appartiennent à ses générations suivies (config/apple-cycle.mjs) : un iPhone SE, un iPad Air 2 ou un MacBook Pro M1
+// d'un vendeur tiers ne fait ni le prix d'entrée (hub, titre, description) ni la fourchette. Sans générations déclarées (pages iPhone 16, 17, 18…), toutes.
+export const suivies = (slug: string, ps: Product[]) => { const g = (GAMMES as Gamme[]).find((x) => x.famille === slug); return g ? ps.filter((p) => g.generations.some((x) => x.re.test(p.name))) : ps; };
+// Une ligne du hub par gamme publiée : verdict du mois, prix d'entrée dans les générations suivies, génération la plus récente vue et depuis quand.
 export const LIGNES_HUB = ["iphone", "macbook-air", "macbook-pro", "imac", "mac-mini", "ipad-air", "ipad-pro", "ipad-mini"];
 export function hub() {
   return LIGNES_HUB.map((s) => famille(s)).filter((f): f is Family => !!f).map((f) => {
-    const ms = members(f), st = ms.filter((p) => best(p).stock), o = ouverture(f), gens = generations(f.slug), g = (GAMMES as Gamme[]).find((x) => x.famille === f.slug);
-    return { f, n: ms.length, stock: st.length, des: st.length ? Math.min(...st.map((p) => best(p).price)) : null, derniere: gens.at(-1) ?? null, rythme: g?.rythme ?? "", ok: o.ok, releves: o.releves, nom: g?.nom ?? f.name };
+    const ms = members(f), st = suivies(f.slug, ms).filter((p) => best(p).stock), o = ouverture(f), gens = generations(f.slug), g = (GAMMES as Gamme[]).find((x) => x.famille === f.slug);
+    return { f, n: ms.length, stock: st.length, des: st.length ? Math.min(...st.map((p) => best(p).price)) : null, gens: gens.map((x) => x.nom), derniere: gens.at(-1) ?? null, rythme: g?.rythme ?? "", ok: o.ok, releves: o.releves, nom: g?.nom ?? f.name };
   });
 }
 // Les mères du silo et leurs filles publiées, pour le maillage (src/components/QuandSilo.tsx).

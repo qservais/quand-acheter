@@ -28,6 +28,8 @@ import { verdictMois } from "@/lib/verdict-mois";
 import { FillePc } from "@/components/SiloPcPortables";
 import SiloElectro from "@/components/SiloElectro";
 import { filleOk as filleOkElectro } from "@/lib/silo-electro";
+import { EcouteursFille } from "@/components/EcouteursSilo";
+import { filleOk as filleOkEcouteurs } from "@/lib/ecouteurs-silo";
 import { SITE_URL } from "../../../../config/site.mjs";
 import { ConsolesFille } from "@/components/ConsolesSilo";
 import { filleOk } from "@/lib/consoles-silo";
@@ -72,8 +74,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     description: ref + `${sansMois(f.slug) ? `Prix de ${f.one} relevés chaque jour.` : `Meilleur moment pour acheter ${f.one} : ${mois}.`}${min ? ` Prix du ${jour} dès ${rond(min)}${bas ? `, ${bas} au plus bas connu` : ""}.` : ""} Courbe de prix de chaque modèle.`, path: `/quand-acheter/${f.slug}/`, img: `quand-${f.slug}` });
   // Silos TV et Apple : historique trop court (lib/families, ouverture) ; silo consoles : pas assez de consoles en stock ni de relevés (lib/consoles-silo, filleOk) ;
   // silo Galaxy S : pas assez de versions en stock (lib/galaxy-s, gsOk) ; filles du silo smartphones sans assez de modèles suivis (lib/smartphones-silo) ;
-  // nouvelles filles du silo électroménager sans donnée propre (lib/silo-electro, filleOk) : en ligne, hors index et hors plan du site.
-  return ouverte(f) && filleOk(f) && gsOk(f.slug) && filleOkSmart(f.slug) && filleOkElectro(f) ? m : { ...m, robots: { index: false, follow: true } };
+  // nouvelles filles du silo électroménager sans donnée propre (lib/silo-electro, filleOk) ; filles du silo écouteurs sans données suffisantes (lib/ecouteurs-silo, filleOk) : en ligne, hors index et hors plan du site.
+  return ouverte(f) && filleOk(f) && gsOk(f.slug) && filleOkSmart(f.slug) && filleOkElectro(f) && filleOkEcouteurs(f) ? m : { ...m, robots: { index: false, follow: true } };
 }
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const f = get((await params).slug); if (!f) notFound();
@@ -146,6 +148,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     {!sansMois(f.slug) && <><h2>Les mois favorables</h2>
     {/* Un mois favorable mène aux prix du jour de la page : les moins chers en stock, sinon le tableau par modèle. */}
     <ol className="year">{MONTHS.map((n, i) => { const on = f.months.includes(i + 1), nom = n[0].toUpperCase() + n.slice(1); return <li key={n} className={`${on ? "best" : ""}${m === i + 1 ? " now" : ""}`}>{on ? <a href={trois.length > 0 ? "#qa-prix" : "#qa-modeles"} aria-label={`${nom}, mois favorable : voir les prix du moment`}><span>{nom}</span><small>favorable</small></a> : <><span>{nom}</span>{m === i + 1 && <small>ce mois-ci</small>}</>}</li>; })}</ol></>}
+    <EcouteursFille f={f} />
     <h2 id="qa-modeles">Prix par modèle</h2>
     <div className="qa-wrap" tabIndex={0} role="group" aria-label={`Prix : ${f.name}`}><table className="qa-table"><thead><tr><th scope="col">Modèle</th><th scope="col">Aujourd’hui</th><th scope="col">Plus bas connu</th><th scope="col">Écart</th></tr></thead>
       {groups.map((g) => { const one = g.l.length === 1, br = g.l[0].p.brand, nom = br && !g.base.toLowerCase().startsWith(br.toLowerCase()) ? `${br} ${g.base}` : g.base, cache = g.lines.length > 5 ? g.lines.length - 4 : 0, img = g.l.find((x) => x.p.image)?.p.image, px = g.l.filter((x) => x.stock).map((x) => best(x.p).price), neuf = g.l.every((x) => !x.known);

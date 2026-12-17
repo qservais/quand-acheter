@@ -45,6 +45,9 @@ export const FAMILLES_FR = new Set(["apple", "iphone-air", "macbook-air", "macbo
 export const PAS_NL_FAMILLES = new Set(["samsung-galaxy-a", "xiaomi"]);
 // Pages « quand acheter » du site belge en français seulement (silo électroménager, src/lib/silo-electro.ts) : pas de jumelle néerlandaise (src/lib/families.ts les retire du site néerlandais).
 export const QA_FR = new Set(["electromenager", "machine-a-cafe-philips", "machine-krups", "machine-sage", "airfryer-ninja", "robot-ecovacs", "aspirateur-rowenta", "aspirateur-balai-bosch"]);
+// Familles « Quand acheter » pas encore traduites (silo écouteurs, src/lib/ecouteurs-silo.ts) : absentes du site néerlandais, sans jumelle.
+for (const s of ["airpods-pro", "airpods-max", "bose-quietcomfort", "galaxy-buds", "ecouteurs-jbl", "casque-sennheiser", "soundcore"]) FAMILLES_FR.add(s);
+GUIDES_FR.add("ecouteurs-generation-precedente"); // article du silo écouteurs (src/lib/guides.ts)
 // duel(slug de ce site) -> slug du même comparatif sur l'autre site, ou null ; bfOk(slug du magasin) : l'autre site a aussi la page Black Friday de ce magasin.
 // Paire néerlandais ↔ France (src/lib/langue.ts) : accueil, pages d'un seul segment et fiches, sur l'adresse belge en français.
 export const paireNlFr = (be) => be === "/" || /^\/[^/]+\/$/.test(be) || /^\/produit\/[^/]+\/$/.test(be);

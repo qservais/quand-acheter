@@ -6,13 +6,19 @@ import { join } from "node:path";
 // Programmes Daisycon acceptés, avec leur lien de suivi : data/daisycon.json, réécrit chaque matin par pilote/metriques.mjs.
 // Tant que le programme n'y figure pas (inscription en attente), le lien reste direct.
 const DAISYCON = (() => { try { return JSON.parse(readFileSync(join(process.cwd(), "data", "daisycon.json"), "utf8")).acceptes ?? []; } catch { return []; } })();
-export const daisycon = (programme) => {
-  const p = DAISYCON.find((x) => x.id === programme && x.liensProfonds && /^https:\/\//.test(x.lien ?? ""));
-  const base = p?.lien.replace(/#SUBID#/g, "");
-  if (!base || /#[A-Z_]+#/.test(base)) return (u) => u;
-  // dl = chemin de la page sur le site du magasin (Daisycon refuse l'adresse complète : page 404).
-  return (url) => { let dl = url; try { const u = new URL(url); dl = u.pathname.replace(/^\//, "") + u.search; } catch {} return `${base}${base.includes("?") ? "&" : "?"}dl=${encodeURIComponent(dl)}`; };
+export const daisyconAccepte = (programme) => DAISYCON.some((x) => x.id === programme);
+// dl par défaut : chemin de la page sur le site du magasin (Daisycon refuse l'adresse complète : page 404).
+const cheminMagasin = (url) => { try { const u = new URL(url); return u.pathname.replace(/^\//, "") + u.search; } catch { return url; } };
+// L'API Daisycon donne le lien sans protocole (« //bdt9.net/c/?…&ws=#SUB_ID# ») : https ajouté, marqueur de sous-identifiant (#SUB_ID# ou #SUBID#) vidé.
+// Un autre marqueur inconnu (#…#) : pas de lien de suivi.
+export const suiviDaisycon = (p, chemin = cheminMagasin) => {
+  const base = p?.liensProfonds && typeof p.lien === "string" ? p.lien.trim().replace(/^\/\//, "https://").replace(/#SUB_?ID#/g, "") : "";
+  if (!/^https:\/\//.test(base) || /#[A-Z_]+#/.test(base)) return (u) => u;
+  return (url) => `${base}${base.includes("?") ? "&" : "?"}dl=${encodeURIComponent(chemin(url))}`;
 };
+export const daisycon = (programme, chemin) => suiviDaisycon(DAISYCON.find((x) => x.id === programme), chemin);
+// Domaines de suivi Daisycon admis dans SUIVI : ceux déjà vus, plus ceux des programmes acceptés.
+const HOTES_DAISYCON = [...new Set(["jdt8.net", "bdt9.net", ...DAISYCON.map((x) => { try { return new URL(String(x.lien).replace(/^\/\//, "https://")).hostname; } catch { return ""; } })])].filter((h) => /^[a-z0-9.-]+\.[a-z]+$/.test(h)).map((h) => h.replace(/\./g, "\\."));
 
 // livre : pays où le magasin livre, d’après sa page de livraison officielle (france/LISEZMOI.md). En cas de doute, le pays n’y est pas.
 // Une offre n’apparaît sur une fiche que si le magasin livre le pays de la fiche (src/lib/pays.ts).
@@ -60,6 +66,13 @@ export const MERCHANTS = [
   { id: "lotana", livre: ["BE", "FR"], name: "Lotana", country: "BE", origin: "https://www.lotana.be", listOnly: true, sansCreation: true, awin: "d17333", productUrl: /lotana\.be\/(fr|nl)\//,
     // Lien de suivi Daisycon (identifiants publics du lien du flux) ; dl = chemin sur lotana.be, pas l'adresse complète (sinon page 404).
     affiliate: (url) => { try { const u = new URL(url); return /(^|\.)lotana\.be$/.test(u.hostname) ? `https://jdt8.net/c/?si=17333&li=1760419&wi=458049&ws=&dl=${encodeURIComponent(u.pathname.replace(/^\//, "") + u.search)}` : url; } catch { return url; } } },
+  // LEGO.com (boutique officielle, Daisycon 18488 « LEGO (EU) », accepté le 17 décembre 2026) : seulement par son flux Daisycon (scripts/awin-flux.mjs, « d18488 ») ;
+  // lego.com refuse notre robot (403) : aucune lecture de son site. Ses prix s'ajoutent, par code-barres, aux fiches existantes ; aucune fiche créée.
+  // Désactivé tant que le programme n'est pas dans data/daisycon.json (ni prix, ni lien). Les offres gardent le lien produit du flux (déjà suivi).
+  // Programme Rakuten revendu par Daisycon : dl n'est pas le chemin sur lego.com mais un lien Rakuten (link?id=…&offerid=…&murl=<adresse lego.com>),
+  // comme dans le flux. Ci-dessous, lien de secours pour une page lego.com sans lien du flux (offerid sans produit : non vérifié).
+  { id: "lego", disabled: !daisyconAccepte(18488), livre: ["BE"], name: "LEGO.com", country: "BE", origin: "https://www.lego.com", listOnly: true, sansCreation: true, awin: "d18488", productUrl: /lego\.com\/fr-be\/product\//,
+    affiliate: (url) => /^https:\/\/www\.lego\.com\//.test(url) ? daisycon(18488, (u) => `link?id=p5Zs8TJlngw&offerid=1539136&type=15&murl=${encodeURIComponent(u)}`)(url) : url },
   // Joybuy BNL (JD.com au Benelux, annonceur Awin 123930, accepté le 11 décembre 2026) : seulement par son flux Awin (son site refuse les robots).
   // Ses prix s'ajoutent, par code-barres, aux fiches existantes ; aucune fiche créée (flux en anglais et en néerlandais). Livre la Belgique et les Pays-Bas.
   { id: "joybuy", livre: ["BE"], name: "Joybuy", country: "BE", origin: "https://www.joybuy.nl", listOnly: true, sansCreation: true, awin: "123930", productUrl: /joybuy\.nl\//,
@@ -96,7 +109,7 @@ export const MERCHANTS = [
 ];
 // Liens rémunérés : règle unique du site. Un lien vers un magasin n'est émis que s'il est réellement un lien de suivi
 // (Awin, bol partenaires, Daisycon accepté, Effinity, Amazon avec notre tag, Sovrn). Sinon : aucun lien sortant (le prix peut rester en texte).
-export const SUIVI = /^https:\/\/(?:www\.awin1\.com\/cread\.php\?(?=.*awinmid=\d)(?=.*awinaffid=\d)|partner\.bol\.com\/click\/|jdt8\.net\/c\/\?(?=.*si=\d)|track\.effiliation\.com\/servlet\/effi\.redir\?id_compteur=\d|www\.amazon\.(?:com\.be|fr|nl|de)\/[^#]*[?&]tag=[\w-]+|sovrn\.co\/)/;
+export const SUIVI = new RegExp(String.raw`^https:\/\/(?:www\.awin1\.com\/cread\.php\?(?=.*awinmid=\d)(?=.*awinaffid=\d)|partner\.bol\.com\/click\/|(?:${HOTES_DAISYCON.join("|")})\/c\/\?(?=.*si=\d)|track\.effiliation\.com\/servlet\/effi\.redir\?id_compteur=\d|www\.amazon\.(?:com\.be|fr|nl|de)\/[^#]*[?&]tag=[\w-]+|sovrn\.co\/)`);
 export const estSuivi = (u) => typeof u === "string" && SUIVI.test(u);
 // Lien rémunéré vers la page `url` d'un marchand suivi (config ci-dessus), ou null s'il n'y en a pas (marchand inconnu, non partenaire, programme pas encore accepté).
 export const lienRemunere = (id, url) => {

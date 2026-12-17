@@ -12,7 +12,7 @@
 import { CAMPAGNES } from "../../config/bannieres.mjs";
 import { casesPour, defilement } from "@/components/Banniere";
 import type { Case } from "@/components/Defil";
-import { deals } from "./deals";
+import { deals, offreBaisse } from "./deals";
 import { groupe, stale, type Product } from "./data";
 import { offers } from "./offers";
 import { offresPays } from "./fiche-pays";
@@ -76,7 +76,7 @@ function baisses(cat: string | undefined, j: string): Case[] {
   const g = cat ? groupe(cat) : null, ok = deals.filter((x) => x.d.off < 0.7 && x.p.image);
   const l = !cat ? ok : [...ok.filter((x) => x.p.category === cat), ...(g ? ok.filter((x) => x.p.category !== cat && groupe(x.p.category) === g) : [])];
   r = l.flatMap((x): Case[] => {
-    const o = (PAYS as string) === "BE" ? offers(x.p)[0] : offresPays(x.p)[0], prix = (PAYS as string) === "BE" ? x.p.v.current : o?.stock ? o.price : 0;
+    const be = (PAYS as string) === "BE" ? offreBaisse(x) : null, o = be ? { stock: !!be.mag, name: be.mag ?? "", price: be.prix } : offresPays(x.p)[0], prix = be ? be.prix : o?.stock ? o.price : 0;
     if ((PAYS as string) !== "BE" && (!o?.stock || prix > x.d.median * 0.95)) return [];
     const off = Math.round((1 - prix / x.d.median) * 100);
     return [{ cle: x.p.id, href: `/produit/${x.p.slug}/`, gauche: `−${off} %`, sous: "sous le prix habituel", etiquette: "Au plus bas connu", titre: brief(x.p.name, 54), bas: "", image: photos(x.p)[0], bouton: "Voir le prix",

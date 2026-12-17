@@ -34,7 +34,10 @@ const nb = (t: string) => t.replace(/ ([?!:;])/g, "\u00a0$1");
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const f = get((await params).slug); if (!f) return {};
   // Titre : l'année et le prix du jour ; description : les mois, le prix daté et ce que la page montre en plus.
-  const r = accroche(rows(f), sansMois(f.slug)), min = r.length ? Math.min(...r.map((x) => x.p.v.current)) : 0, bas = rows(f).filter((x) => x.stock && x.known && x.gap < 0.01).length;
+  // Silo Galaxy S et sœur : une seule règle de prix par page. Si la page montre en stock un prix plus bas que l'accroche (offre d'un autre magasin,
+  // fiche suivie depuis peu), ni le title ni la description ne donnent de « dès … ».
+  const r = accroche(rows(f), sansMois(f.slug)), min0 = r.length ? Math.min(...r.map((x) => x.p.v.current)) : 0;
+  const vu = sansMois(f.slug) ? Math.min(...rows(f).filter((x) => best(x.p).stock && !USAGE.test(x.p.name)).map((x) => best(x.p).price)) : Infinity, min = vu < min0 - 0.5 ? 0 : min0, bas = rows(f).filter((x) => x.stock && x.known && x.gap < 0.01).length;
   const an = new Date().getMonth() === 11 ? new Date().getFullYear() + 1 : new Date().getFullYear(), jour = court(meta().lastRun);
   const mois = f.months.toSorted((a, b) => a - b).map((x) => MONTHS[x - 1]).join(", ").replace(/, ([^,]+)$/, " et $1");
   // Un modèle en vraie promo (au moins 5 % sous son plus bas des 30 jours précédents) : le titre le dit, la description donne la référence.

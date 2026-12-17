@@ -26,12 +26,13 @@ export const nomLigne = (g: number, l: Ligne) => `Galaxy S${g}${l === "S" ? "" :
 // Une fiche Galaxy S neuve : génération, ligne (S, S+, Ultra, Edge, FE) et capacité lue dans le nom.
 // Prix : celui de la fiche elle-même (son magasin), jamais une offre d'un autre magasin posée sur la fiche (offers.ts, own: false).
 // Une fiche relevée sur moins de FIABLE_MIN jours (offre isolée, souvent un vendeur tiers de bol) ne compte pas : ni prix d'accroche, ni plus bas, ni écart.
-// Le prix d'accroche du title est plus strict (fiches « known », 14 jours : page.tsx, accroche).
 export const FIABLE_MIN = 7;
 export type Tel = { p: Product; g: number; l: Ligne; go: number | null; prix: number; stock: boolean; chez: string };
 const jours = (p: Product) => new Set(p.history.filter((h) => !h.a).map((h) => h.d)).size;
+// Même seuil que « known » des pages famille (lib/families, rows) et que le prix d'accroche du title : au moins 14 jours entre le premier et le dernier prix connu.
+const connue = (p: Product) => Date.parse(p.history.at(-1)!.d) - Date.parse(p.history[0].d) >= 14 * 864e5;
 let cache: Tel[] | null = null;
-export const tels = (): Tel[] => cache ??= live().filter((p) => p.category === "smartphones" && GEN.test(p.name) && !USAGE.test(p.name) && !/\bz (?:fold|flip)/i.test(p.name) && jours(p) >= FIABLE_MIN)
+export const tels = (): Tel[] => cache ??= live().filter((p) => p.category === "smartphones" && GEN.test(p.name) && !USAGE.test(p.name) && !/\bz (?:fold|flip)/i.test(p.name) && jours(p) >= FIABLE_MIN && connue(p))
   .map((p) => ({ p, g: Number(p.name.match(GEN)![1]), l: ligne(p.name), go: cap(p), prix: p.history.at(-1)!.p, stock: inStock(p), chez: merchant(p.merchant).name }));
 // Lignes d'une page : mère, toutes ; fille Ultra, l'Ultra ; fille de génération, S, S+ et Edge, plus l'Ultra s'il n'a pas sa propre page. Le FE n'a pas de page.
 export const lignesDe = (slug: string): Ligne[] => { const g = genDe(slug); if (g == null) return LIGNES; if (ultraDe(slug)) return ["Ultra"];

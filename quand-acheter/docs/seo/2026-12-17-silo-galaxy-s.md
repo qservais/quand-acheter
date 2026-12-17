@@ -53,6 +53,6 @@ Aucun title, h1 ou question de FAQ en double sur le site ni avec les guides (con
 ## Points à trancher
 
 - La famille `samsung-galaxy` ne contenait aucun Galaxy S (ses 44 fiches sont des Z Fold / Z Flip) : recadrée sur les Z Fold et Z Flip, URL inchangée, liée comme sœur depuis le silo.
-- Le title S26 affiche « dès 980 € » (fiches de 14 jours) alors que le bloc montre le S26 256 Go à 709 € (fiche bol de 10 jours) : seuils différents, à aligner si besoin.
+- Une seule règle de prix par page : le bloc et le prix d'accroche utilisent les mêmes fiches (au moins 7 jours de relevés et 14 jours entre premier et dernier prix connu). Si le gabarit montre en stock un prix plus bas (fiche récente, offre d'un autre magasin), le title et la description ne donnent pas de « dès … » : c'est le cas des 5 pages au 17 décembre 2026.
 - FE (19 fiches) : pas de fille ; il reste dans la mère.
 - Nouvel article : aucun, les relevés quotidiens ne couvrent pas encore une arrivée de génération.

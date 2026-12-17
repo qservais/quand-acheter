@@ -19,7 +19,9 @@ import ProductCard from "@/components/ProductCard";
 import { chefs, groupe } from "@/lib/variantes";
 import { facing } from "@/lib/facings";
 import { univers, UniversHaut } from "@/lib/facings/univers";
-import { families } from "@/lib/families";
+import { families, ouverte } from "@/lib/families";
+import { TvCycle, TvVerdict } from "@/components/BlocSilos";
+import QuandSilo from "@/components/QuandSilo";
 import { GUIDES } from "@/lib/guides";
 import { periods, questions, seen } from "@/lib/when";
 import { crumbs, date, ldJson, set } from "@/lib/market";
@@ -102,11 +104,11 @@ export default async function Page({ params }: { params: Promise<{ cat: string }
   return (<>
     {(f?.habille && f.Haut || hab) && ps.length ? <div className={hab ? `fc-tete u-tete u-${hab}-tete rz full` : `fc-tete fc-${f!.id}-tete rz full`}>
       <Ariane l={fil} /><h1 className="h-ic"><Icon id={c.slug} className="ic-xl" /><span>{f?.h1 ? fine(f.h1(c)) : <>Quand acheter {c.one} ?</>}</span></h1>
-      {ligne}
+      {ligne}{c.slug === "televiseurs" && <TvVerdict mois={c.bestMonths} />}
       {hab ? <UniversHaut ps={ps} /> : f?.Haut && <f.Haut c={c} ps={ps} cartes={cartes} />}
     </div> : <>
     <Ariane l={fil} /><h1 className="h-ic"><Icon id={c.slug} className="ic-xl" /><span>{f?.h1 ? fine(f.h1(c)) : <>Quand acheter {c.one} ?</>}</span></h1>
-    {ligne}
+    {ligne}{c.slug === "televiseurs" && <TvVerdict mois={c.bestMonths} />}
     </>}
     {!ps.length && suite}
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson([crumbs(...fil, [c.name]), { "@context": "https://schema.org", "@type": "FAQPage", dateModified: day, mainEntity: faq.map((x) => ({ "@type": "Question", name: x.q, acceptedAnswer: { "@type": "Answer", text: x.a } })) }, { "@context": "https://schema.org", "@type": "ItemList", name: c.name, numberOfItems: Math.min(240, cartes.length), itemListElement: cartes.slice(0, 240).map((p, i) => ({ "@type": "ListItem", position: i + 1, name: p.name, url: `${SITE_URL}/produit/${p.slug}/` })) }]) }} />
@@ -117,11 +119,12 @@ export default async function Page({ params }: { params: Promise<{ cat: string }
     <section id="quand" className="cat-q"><h2>Quel est le meilleur moment pour acheter {c.one}{"\u00a0"}?</h2>
       <p className="lead">Les meilleurs mois pour acheter des {c.name.toLowerCase()} sont en général {c.bestMonths.map((x) => MONTHS[x - 1]).join(", ").replace(/, ([^,]+)$/, " et $1")}. {fine(c.why)}</p>
       <ol className="when" aria-label="Les bons moments">{when.map((w) => <li key={w.month} className={w.on ? "now" : undefined}><Icon id={w.icon} /><small>{w.month}{w.on && ", ce mois-ci"}</small><b>{w.title}</b><span>{fine(w.text)}</span></li>)}</ol>
+      {c.slug === "televiseurs" && <TvCycle />}
       {here.length > 2 && <Facts items={[{ l: "En stock", v: cartes.filter((p) => best(p).stock).length }, { l: "Prix", v: <>{rond(prices[0])} à {rond(prices.at(-1)!)}</> }, { l: "La moitié à moins de", v: rond(prices[Math.floor(prices.length / 2)]) }, { l: "Prix du", v: <time dateTime={day}>{date(day)}</time> }]} />}
       {navCategories.some((x) => x.slug === c.slug) && <Remind id={`rayon-${c.slug}`} months={c.bestMonths} />}
     </section>
     <BonASavoir page="rayon" rayon={c.slug} />
-    {families.some((x) => x.cat === c.slug) && <><h2>Par modèle</h2><div className="chips">{families.filter((x) => x.cat === c.slug).map((x) => <a key={x.slug} href={`/quand-acheter/${x.slug}/`}>Quand acheter {x.one}</a>)}</div></>}
+    {families.some((x) => x.cat === c.slug && ouverte(x)) && <><h2>Par modèle</h2><div className="chips">{families.filter((x) => x.cat === c.slug && ouverte(x)).map((x) => <a key={x.slug} href={`/quand-acheter/${x.slug}/`}>Quand acheter {x.one}</a>)}</div></>}
     {(kind("budget").some((x) => x.cat === c.slug) || duRayon(c.slug).length > 0) && <><h2>Par budget</h2><div className="chips">{duRayon(c.slug).map((x) => <a key={x.slug} href={x.path}>{fine(x.short)}</a>)}{kind("budget").filter((x) => x.cat === c.slug).map((x) => <a key={x.slug} href={x.path}>{fine(x.short)}</a>)}</div></>}
     {duels().some((d) => d.a.cat === c.slug) && <><h2>Comparer</h2><div className="chips">{duels().filter((d) => d.a.cat === c.slug).slice(0, 14).map((d) => <a key={d.slug} href={`/comparer/${d.slug}/`}>{d.a.full} ou {d.b.full}</a>)}{/* Au-delà de 14 duels, renvoi vers la liste complète. */}{duels().filter((d) => d.a.cat === c.slug).length > 14 && <a className="plus" href="/comparer/">Toutes les comparaisons</a>}</div></>}
     {jeu(c.slug) && (() => { const j = jeu(c.slug)!, n = j.officiels[0]; return <><h2>Prochaines sorties</h2><div className="chips"><a href={j.path}>{n ? <>Nouvelle extension {j.nom} : {quand(n)}</> : <>Prochaines sorties {j.nom}</>}</a></div></>; })()}
@@ -131,6 +134,7 @@ export default async function Page({ params }: { params: Promise<{ cat: string }
     {faq.length > 0 && <section className="pp-faq qa-faq"><h2>Questions fréquentes</h2>{faq.map((x, i) => <details key={x.q} className="acc" open={i === 0}><summary>{fine(x.q)}</summary><p>{fine(x.a)}</p></details>)}</section>}
     <h2>Les mois les plus favorables</h2>
     <ol className="year">{MONTHS.map((m, i) => { const on = c.bestMonths.includes(i + 1), now = new Date().getMonth() === i; return <li key={m} className={`${on ? "best" : ""}${now ? " now" : ""}`}><span>{m[0].toUpperCase() + m.slice(1)}</span>{on && <small>favorable</small>}{now && !on && <small>ce mois-ci</small>}</li>; })}</ol>
+    {c.slug === "televiseurs" && <QuandSilo silo="tv" ici={`/meilleur-moment-pour-acheter/${c.slug}/`} />}
     <h2>Autres rayons</h2>
     <nav className="rail" aria-label="Autres catégories">{(groups.find((g) => g.list.some((y) => y.slug === c.slug))?.list ?? navCategories).map((x) => { const f = byCategory(x.slug).find((p) => p.image && !/apple tv|shield/i.test(p.name)); return <a key={x.slug} href={`/meilleur-moment-pour-acheter/${x.slug}/`} aria-current={x.slug === c.slug ? "page" : undefined}>{f?.image && <i><img src={f.image} srcSet={set(f.image)} sizes="132px" alt="" width={132} height={132} loading="lazy" /></i>}<span>{x.name}</span></a>; })}</nav>
   </>);

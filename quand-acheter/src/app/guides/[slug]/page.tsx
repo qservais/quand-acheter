@@ -3,7 +3,9 @@ import BonASavoir from "@/components/BonASavoir";
 import EspacePub from "@/components/EspacePub";
 import Facts from "@/components/Facts";
 import BlocSoldes, { chapeau } from "@/components/BlocSoldes";
-import { blocOk } from "@/lib/soldes-silo";
+import { guideOk } from "@/lib/guides-silos";
+import { BlocGuideSilo } from "@/components/BlocSilos";
+import QuandSilo from "@/components/QuandSilo";
 import SoldesSilo from "@/components/SoldesSilo";
 import { kind, slugify } from "@/lib/collections";
 import { duels } from "@/lib/versus";
@@ -30,8 +32,8 @@ const coupe = (t: string): [string, string] => { const m = t.match(/^(.{2,48}?)\
 const points = (g: NonNullable<ReturnType<typeof get>>): [string, string][] => g.resume?.map(coupe) ?? g.sections.map((s) => [s.h, phrase(s.p[0])]);
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const g = get((await params).slug); if (!g) return {};
-  // Guide du silo soldes sans données suffisantes (lib/soldes-silo, blocOk) : en ligne, hors index et hors plan du site.
-  return { ...share({ title: g.title, description: g.description, path: `/guides/${g.slug}/`, img: `guide-${g.slug}` }), ...(blocOk(g.bloc) ? {} : { robots: { index: false, follow: true } }) };
+  // Guide d'un silo (soldes, TV) sans données suffisantes (lib/guides-silos, guideOk) : en ligne, hors index et hors plan du site.
+  return { ...share({ title: g.title, description: g.description, path: `/guides/${g.slug}/`, img: `guide-${g.slug}` }), ...(guideOk(g) ? {} : { robots: { index: false, follow: true } }) };
 }
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const g = get((await params).slug); if (!g) notFound();
@@ -64,6 +66,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     {g.sections.map((s, i) => <Fragment key={s.h}><section id={slugify(s.h)}><h2>{s.h}</h2>{s.p.map((t) => <p key={t}>{t}</p>)}</section>
       {/* Articles du silo soldes : leurs chiffres (calculés à chaque publication) après la première partie. */}
       {i === 0 && g.bloc && <BlocSoldes id={g.bloc} />}
+      {i === 0 && g.donnees && <BlocGuideSilo id={g.donnees} />}
       {i === Math.min(1, g.sections.length - 1) && <div className="bas-g"><BonASavoir page="guide" guide={g.slug} rayon={g.cat ?? undefined} /></div>}
       {i === Math.min(2, g.sections.length - 1) && mid.length >= 2 && <aside className="g-mid" aria-label="En baisse en ce moment"><h2>En baisse en ce moment</h2><div className="products">{mid.map((x) => <div key={x.p.id} className="deal"><ProductCard p={x.p} /><p><b>−{Math.round(x.d.off * 100)} %</b> sous son prix habituel ({eur(x.d.median)})</p></div>)}</div></aside>}
       {i === iPub && pubGuide}</Fragment>)}
@@ -78,6 +81,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     {/* Lien vers la méthode : d’où viennent les prix et le verdict cités dans le guide. */}
     {c && <p className="muted">Comment les prix de ce guide sont relevés et jugés : <a href="/methodologie/">notre méthode</a>.</p>}
     {g.bloc && <SoldesSilo ici={`/guides/${g.slug}/`} rayons={false} />}
+    {g.silo && <QuandSilo silo={g.silo} ici={`/guides/${g.slug}/`} />}
     <h2>À lire aussi</h2><div className="gl two">{near.map((x) => <a key={x.slug} href={`/guides/${x.slug}/`}><span><b>{x.title}</b><small>{x.description}</small></span></a>)}</div>
     {!c && <><h2>Par catégorie</h2><div className="chips">{navCategories.map((x) => <a key={x.slug} href={`/meilleur-moment-pour-acheter/${x.slug}/`}>{x.name}</a>)}</div></>}
   </article>);

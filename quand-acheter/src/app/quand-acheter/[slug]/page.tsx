@@ -9,7 +9,15 @@ import { finition, split } from "@/lib/title";
 import { best, offers, others } from "@/lib/offers";
 import Remind from "@/components/Remind";
 import ProductCard from "@/components/ProductCard";
-import { families, members, rows } from "@/lib/families";
+import { families, members, ouverte, rows, type Family } from "@/lib/families";
+import Ariane from "@/components/Ariane";
+import BlocSilos, { faqSilo } from "@/components/BlocSilos";
+import QuandSilo from "@/components/QuandSilo";
+import { estApple, HUB, PARENT } from "@/lib/apple";
+import { estTv } from "@/lib/tv-silo";
+import { LANGUE } from "@/lib/langue";
+import { PAYS } from "@/lib/pays-site";
+import { crumbs } from "@/lib/market";
 import { promos } from "@/lib/soldes";
 import { GUIDES } from "@/lib/guides";
 import { category, eur, merchant, meta, MONTHS, rond } from "@/lib/data";
@@ -28,6 +36,10 @@ const USAGE = /traces d.utilisation|refurb|reconditionn|occasion|seconde? ?(main
 const accroche = (all: ReturnType<typeof rows>) => { const neuf = all.filter((x) => x.stock && !USAGE.test(x.p.name)), lo = Math.min(...all.filter((x) => x.known && !USAGE.test(x.p.name)).map((x) => x.lo));
   return neuf.filter((x) => !Number.isFinite(lo) || x.p.v.current <= lo * 1.5); };
 const nb = (t: string) => t.replace(/ ([?!:;])/g, "\u00a0$1");
+// Fil d'Ariane : la mère du silo (lib/apple, PARENT ; hub Apple sur le site belge), sinon le rayon (silo TV : la mère /meilleur-moment-pour-acheter/televiseurs/).
+const fil = (f: Family): [string, string][] => { const c = category(f.cat)!, m = PARENT[f.slug] ? families.find((x) => x.slug === PARENT[f.slug]) : undefined;
+  if (LANGUE === "fr" && estApple(f.slug)) return [["Quand acheter", "/quand-acheter/"], ...(PAYS === "BE" ? [["Apple", HUB]] as [string, string][] : []), ...(m ? [[m.name, `/quand-acheter/${m.slug}/`]] as [string, string][] : [])];
+  return [["Quand acheter", "/quand-acheter/"], [c.name, `/meilleur-moment-pour-acheter/${c.slug}/`]]; };
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const f = get((await params).slug); if (!f) return {};
   // Titre : l'année et le prix du jour ; description : les mois, le prix daté et ce que la page montre en plus.
@@ -38,8 +50,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const pr = promos(members(f))[0], x = pr ? Math.round(pr.off * 100) : 0, t0 = min ? `Quand acheter ${f.one} en ${an} ? Meilleur moment, dès ${rond(min)}` : `Quand acheter ${f.one} en ${an} ? Meilleur moment pour acheter`;
   const enPromo = !pr ? [] : pr.mot === "soldes" ? [`Quand acheter ${f.one} en ${an} ? En soldes : −${x} % aujourd’hui`, `Quand acheter ${f.one} en ${an} ? En soldes : −${x} %`] : [`Quand acheter ${f.one} en ${an} ? En promo : −${x} % aujourd’hui`, `Quand acheter ${f.one} en ${an} ? En promo : −${x} %`];
   const ref = !pr ? "" : pr.mot === "soldes" ? `En soldes : ${brief(pr.p.name, 44)} à ${rond(pr.prix)} chez ${merchant(pr.p.merchant).name}, −${x} % par rapport au plus bas des 30 jours précédents (${rond(pr.bas)}). ` : `En promo : ${brief(pr.p.name, 44)} à ${rond(pr.prix)} chez ${merchant(pr.p.merchant).name}, −${x} % par rapport au plus bas des 30 jours précédents (${rond(pr.bas)}). `;
-  return share({ title: enPromo.find((t) => t.length <= 70) ?? t0,
+  const m = share({ title: enPromo.find((t) => t.length <= 70) ?? t0,
     description: ref + `Meilleur moment pour acheter ${f.one} : ${mois}.${min ? ` Prix du ${jour} dès ${rond(min)}${bas ? `, ${bas} au plus bas connu` : ""}.` : ""} Courbe de prix de chaque modèle.`, path: `/quand-acheter/${f.slug}/`, img: `quand-${f.slug}` });
+  // Silos TV et Apple : historique trop court (lib/families, ouverture) : en ligne, hors index et hors plan du site.
+  return ouverte(f) ? m : { ...m, robots: { index: false, follow: true } };
 }
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const f = get((await params).slug); if (!f) notFound();
@@ -59,6 +73,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const atLow = all.filter((x) => x.stock && x.known && x.gap < 0.01), next = f.months.toSorted((a, b) => a - b).find((x) => x >= m) ?? Math.min(...f.months);
   const faq = [
     { q: `Quel est le meilleur moment pour acheter ${f.one} ?`, a: f.answer },
+    ...faqSilo(f),
     { q: `Faut-il acheter ${f.one} en ${MONTHS[m - 1]} ?`, a: f.months.includes(m) ? `${MONTHS[m - 1][0].toUpperCase() + MONTHS[m - 1].slice(1)} fait partie des mois favorables. Vérifiez la courbe du modèle avant d’acheter.` : `Ce n’est pas une période particulièrement favorable. La prochaine est en général ${MONTHS[next - 1]}.` },
     // « Où acheter X le moins cher ? » : le modèle et le magasin les moins chers du jour, tous marchands confondus.
     ...(moins ? [{ q: `Où acheter ${f.one} le moins cher ?`, a: `Au ${date(moins.o.date)}, le moins cher en stock est ${moins.p.name}, à ${eur(moins.o.price)} chez ${moins.o.name}.${noteIsolee + (floor ? ` Le plus bas prix connu de la famille est ${eur(floor.lo)} (${floor.p.name}, le ${date(floor.low.d)}).` : "")}` }]
@@ -83,13 +98,13 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const v = verdictMois(f.months);
   const trois = (() => { const vus = new Set<string>(); return suivisDabord.filter((y) => y.p.image)
     .filter((y) => { const k = split(y.p.name, y.p.brand).base.toLowerCase(); return !vus.has(k) && !!vus.add(k); }).slice(0, 3); })();
-  const sib = families.filter((x) => x.cat === f.cat && x.slug !== f.slug), guides = GUIDES.filter((g) => g.cat === f.cat).slice(0, 4);
-  const ld = [{ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Accueil", item: `${SITE_URL}/` }, { "@type": "ListItem", position: 2, name: "Quand acheter", item: `${SITE_URL}/quand-acheter/` }, { "@type": "ListItem", position: 3, name: f.name }] },
+  const sib = families.filter((x) => x.cat === f.cat && x.slug !== f.slug && ouverte(x)), guides = GUIDES.filter((g) => g.cat === f.cat).slice(0, 4);
+  const ld = [crumbs(...fil(f), [f.name]),
     { "@context": "https://schema.org", "@type": "FAQPage", dateModified: day, mainEntity: faq.map((x) => ({ "@type": "Question", name: x.q, acceptedAnswer: { "@type": "Answer", text: x.a } })) },
     { "@context": "https://schema.org", "@type": "ItemList", name: f.name, itemListElement: all.slice(0, 30).map((x, i) => ({ "@type": "ListItem", position: i + 1, name: x.p.name, url: `${SITE_URL}/produit/${x.p.slug}/` })) }];
   return (<>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(ld) }} />
-    <nav className="pp-crumb" aria-label="Fil d’Ariane"><a href="/">Accueil</a><span aria-hidden="true">/</span><a href="/quand-acheter/">Quand acheter</a><span aria-hidden="true">/</span><a href={`/meilleur-moment-pour-acheter/${c.slug}/`}>{c.name}</a></nav>
+    <Ariane l={fil(f)} />
     <div className="qa-top"><div className="qa-l">
     <h1 className="qa-h1">Quand acheter {f.one}{"\u00a0"}?</h1>
     {v && <p className="qa-vd"><em className={v.bon ? undefined : "rz-att"}>{v.texte}</em></p>}
@@ -106,6 +121,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       {isolee && <p className="muted">D’abord les modèles vendus par plusieurs magasins.</p>}
       {trois.some((x) => x.o.aff) && <p className="muted">Liens rémunérés : certains magasins nous versent une commission, sans changer votre prix.</p>}</aside>}
     </div>
+    <BlocSilos f={f} />
     <h2>Les mois favorables</h2>
     {/* Un mois favorable mène aux prix du jour de la page : les moins chers en stock, sinon le tableau par modèle. */}
     <ol className="year">{MONTHS.map((n, i) => { const on = f.months.includes(i + 1), nom = n[0].toUpperCase() + n.slice(1); return <li key={n} className={`${on ? "best" : ""}${m === i + 1 ? " now" : ""}`}>{on ? <a href={trois.length > 0 ? "#qa-prix" : "#qa-modeles"} aria-label={`${nom}, mois favorable : voir les prix du moment`}><span>{nom}</span><small>favorable</small></a> : <><span>{nom}</span>{m === i + 1 && <small>ce mois-ci</small>}</>}</li>; })}</ol>
@@ -122,5 +138,6 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     {guides.length > 0 && <><h2>Bien choisir</h2><div className="gl">{guides.map((g) => <a key={g.slug} href={`/guides/${g.slug}/`}><span><b>{g.title}</b><small>{g.description}</small></span></a>)}</div></>}
     {(() => { const l = duels().filter((d) => [d.a, d.b].some((m) => m.list.some((x) => all.some((y) => y.p.id === x.id)))).slice(0, 10); return l.length > 0 && <><h2>Comparer</h2><div className="chips">{l.map((d) => <a key={d.slug} href={`/comparer/${d.slug}/`}>{d.a.full} ou {d.b.full}</a>)}</div></>; })()}
     <h2>Voir aussi</h2><div className="chips"><a href={`/meilleur-moment-pour-acheter/${c.slug}/`}>Quand acheter {c.one}</a>{sib.map((x) => <a key={x.slug} href={`/quand-acheter/${x.slug}/`}>Quand acheter {x.one}</a>)}</div>
+    {estTv(f) ? <QuandSilo silo="tv" ici={`/quand-acheter/${f.slug}/`} /> : estApple(f.slug) && <QuandSilo silo="apple" ici={`/quand-acheter/${f.slug}/`} />}
   </>);
 }

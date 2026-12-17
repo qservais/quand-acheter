@@ -27,7 +27,9 @@ const { PATCHS, FICHIERS } = await import("../france/patchs.mjs");
 const RETIRES = new Set(["api", "partage", "icones", "pilote", ".well-known", "llms.txt", "llms-full.txt", "robots.ts", "manifest.ts"]);
 // Pages belges sans équivalent français, pas construites ici (règles belges : période d'attente, prix de référence ; magasins belges).
 // Les liens vers elles sont réservés au site belge (src/components/SoldesSilo.tsx, PAYS). Les dates (src/app/soldes/dates) ont leur page France (src/app/fr/soldes/dates).
-const BELGES_SEULES = new Set(["src/app/soldes/periode-d-attente", "src/app/soldes/vraies-promos", "src/app/soldes/magasins"]);
+const BELGES_SEULES = new Set(["src/app/soldes/periode-d-attente", "src/app/soldes/vraies-promos", "src/app/soldes/magasins",
+  // Hub du silo Apple : prix et marchands belges (les familles Apple ont leur page France si elles passent les seuils, src/lib/france.ts).
+  "src/app/quand-acheter/apple"]);
 // Dossiers de routes déplacés sous src/app/fr/ (tous sauf les retirés et fr lui-même).
 const DEPLACES = new Set(fs.readdirSync(APP, { withFileTypes: true }).filter((e) => e.isDirectory() && !RETIRES.has(e.name) && e.name !== "fr").map((e) => e.name));
 const noms = [...new Set([...DEPLACES].map((n) => n.replace(/\.xml$/, "")))].sort((a, b) => b.length - a.length).map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));

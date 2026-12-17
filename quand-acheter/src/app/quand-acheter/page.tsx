@@ -1,7 +1,13 @@
 import Icon from "@/components/Icon";
 import { rayons } from "@/components/Menu";
 import { page as share } from "@/lib/share";
-import { families, members } from "@/lib/families";
+import { families as toutes, members, ouverte } from "@/lib/families";
+import { LANGUE } from "@/lib/langue";
+import { PAYS } from "@/lib/pays-site";
+import { HUB } from "@/lib/apple";
+import { MERE } from "@/lib/tv-silo";
+// Familles ouvertes aux moteurs seulement (silos TV et Apple : historique suffisant, lib/families).
+const families = toutes.filter(ouverte);
 import { navCategories, inStock } from "@/lib/data";
 import { crumbs, itemList, ldJson, set } from "@/lib/market";
 import { ADRESSE, mazout } from "@/lib/mazout";
@@ -17,6 +23,9 @@ export default function Page() {
 
   return (<><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson([crumbs(["Quand acheter"]), itemList("Quand acheter", families.map((f) => [`Quand acheter ${f.one} ?`, `/quand-acheter/${f.slug}/`]))]) }} /><Ariane l={[]} /><h1 className="h-ic"><Icon id="quand" className="ic-xl" /><span>Quand acheter quoi ?</span></h1>
     <p className="lead">Pour chaque rayon et chaque modèle suivi : les mois où les prix baissent, le prix du jour et le plus bas connu. Choisissez un rayon.</p>
+    {/* Silos « quand acheter » (docs/seo/2026-12-17-silos-quand-acheter.md) : leurs mères en tête. */}
+    {LANGUE === "fr" && <div className="gl two"><a href={MERE}><span><b>Quand acheter une TV{"\u00a0"}?</b><small>Verdict du jour, cycle des nouvelles gammes et prix par taille d’écran.</small></span></a>
+      {PAYS === "BE" && <a href={HUB}><span><b>Quand acheter un produit Apple{"\u00a0"}?</b><small>iPhone, Mac, iPad : calendrier des sorties et prix du jour, gamme par gamme.</small></span></a>}</div>}
     {mazout() && <div className="gl two mz-lien"><a href={ADRESSE}><span><b>Quand acheter du mazout{"\u00a0"}?</b><small>Le prix maximum officiel du jour, situé dans l’année écoulée.</small></span></a></div>}
     <nav aria-label="Quand acheter, par rayon" className="uv uv-big">
       <div className="uv-r" role="radiogroup" aria-label="Rayons">{groupes.map((g, i) => <label key={g.name}><input type="radio" name="rayon-quand" defaultChecked={i === 0} />{g.name}</label>)}</div>

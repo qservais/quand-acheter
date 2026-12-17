@@ -1,9 +1,12 @@
 import { anAchat, sales } from "./events";
 import { GUIDES_FR } from "../../config/langues.mjs";
 import { MORE } from "./guides-data";
+import { SILOS } from "./guides-silos";
 import { LANGUE } from "./langue";
 import { PAYS } from "./pays-site";
-export type Guide = { slug: string; topic: string; cat?: string | null; short: string; title: string; description: string; updated: string; answer: string; resume?: string[]; sections: { h: string; p: string[] }[]; sources: { name: string; url: string }[]; familles?: string[]; questions?: { q: string; r: string }[]; annuel?: boolean; bloc?: "decembre" | "courbe" | "bf" | "quoi" };
+export type Guide = { slug: string; topic: string; cat?: string | null; short: string; title: string; description: string; updated: string; answer: string; resume?: string[]; sections: { h: string; p: string[] }[]; sources: { name: string; url: string }[]; familles?: string[]; questions?: { q: string; r: string }[]; annuel?: boolean; bloc?: "decembre" | "courbe" | "bf" | "quoi";
+  // Silos « quand acheter » (lib/guides-silos) : bloc de maillage du silo et bloc de données du guide (src/components/BlocSilos.tsx).
+  silo?: "tv" | "apple"; donnees?: "ces" | "iphone" };
 // Articles reliés au silo soldes (docs/seo/2026-12-16-silo-soldes-calendrier-editorial.md) : règles sourcées et conseils dans le texte,
 // chiffres seulement dans leur bloc de données (src/components/BlocSoldes.tsx), recalculés à chaque publication.
 // Site belge en français seulement : textes pas encore traduits (wanneerkopen.com) et règles belges (pas sur la variante France).
@@ -59,9 +62,9 @@ const FIRST: Guide[] = [
 const hiver = () => { const n = new Date(), t = n.toISOString().slice(0, 10), y = n.getUTCFullYear(); return (sales(y)[0].to >= t ? y : y + 1).toString(); };
 const remplir = (t: string) => t.replaceAll("{an}", String(anAchat())).replaceAll("{hiver}", hiver());
 const annee = (g: Guide): Guide => !g.annuel ? g : { ...g, title: remplir(g.title), description: remplir(g.description) };
-export const GUIDES: Guide[] = [...FIRST, ...MORE, ...(LANGUE === "fr" && PAYS === "BE" ? SOLDES : [])].map(annee);
+export const GUIDES: Guide[] = [...FIRST, ...MORE, ...(LANGUE === "fr" && PAYS === "BE" ? [...SOLDES, ...SILOS] : [])].map(annee);
 // Articles du silo soldes, liés depuis ses pages (src/components/SoldesSilo.tsx).
-if (LANGUE === "fr") for (const g of SOLDES) if (!GUIDES_FR.has(g.slug)) throw new Error(`Guide « ${g.slug} » : à ajouter à GUIDES_FR (config/langues.mjs), il n’a pas de jumelle.`);
+if (LANGUE === "fr") for (const g of [...SOLDES, ...SILOS]) if (!GUIDES_FR.has(g.slug)) throw new Error(`Guide « ${g.slug} » : à ajouter à GUIDES_FR (config/langues.mjs), il n’a pas de jumelle.`);
 export const GUIDES_SOLDES = ["acheter-decembre-ou-attendre-soldes", "soldes-ou-black-friday", "quoi-acheter-soldes-hiver", "vraie-promo"];
 // Contrôle à la publication : un guide annuel dont le titre affiche une année passée bloque ; les autres sont seulement signalés.
 // On juge la plus petite année du titre : un titre qui cite aussi une année future (« PS6 en 2028 ») est jugé sur l'autre.

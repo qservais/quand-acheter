@@ -251,6 +251,7 @@ export const MORE: Guide[] = [
  "title": "iPad Air 11 ou 13 pouces : lequel choisir ?",
  "topic": "Mobile",
  "cat": "tablettes",
+ "silo": "apple",
  "updated": "2026-12-13",
  "description": "Même puce et même autonomie : le 11 pouces se tient en main, le 13 pouces remplace mieux un portable. Poids, écran et écart de prix comparés.",
  "answer": "Prenez le 11 pouces pour lire, regarder des vidéos et le transporter : il pèse 464 g. Prenez le 13 pouces pour dessiner ou travailler avec un clavier et deux applications côte à côte. La puce et l’autonomie annoncée sont les mêmes.",
@@ -367,6 +368,7 @@ export const MORE: Guide[] = [
   "title": "Quelle taille de téléviseur choisir ?",
   "topic": "Image",
   "cat": "televiseurs",
+ "silo": "tv",
   "updated": "2026-11-29",
   "description": "Mesurez la distance entre le canapé et l’écran, puis divisez-la par 1,5 environ : vous obtenez une diagonale confortable en 4K.",
   "answer": "Mesurez la distance entre le canapé et l’écran, puis divisez-la par 1,5 environ : vous obtenez une diagonale confortable en 4K. À 2,5 m, cela mène à un 65 pouces.",
@@ -399,6 +401,7 @@ export const MORE: Guide[] = [
   "title": "OLED, QLED ou Mini-LED : quelle différence, lequel choisir ?",
   "topic": "Image",
   "cat": "televiseurs",
+ "silo": "tv",
   "updated": "2026-12-08",
   "description": "OLED pour une pièce sombre, Mini-LED pour un salon lumineux, QLED pour un petit budget : les différences expliquées simplement.",
   "answer": "Choisissez un OLED pour une pièce sombre et les films : noirs parfaits, image belle même de côté. Choisissez un Mini-LED pour un salon lumineux : il brille bien plus fort. Un QLED simple suffit pour regarder la télévision en journée et coûte nettement moins cher.",
@@ -486,6 +489,7 @@ export const MORE: Guide[] = [
   "title": "Faut-il acheter le téléviseur de l’année précédente ?",
   "topic": "Image",
   "cat": "televiseurs",
+ "silo": "tv",
   "updated": "2026-12-13",
   "description": "Oui, dans la plupart des cas. Les nouvelles séries arrivent au printemps et les différences d’image d’une année à l’autre restent souvent faibles, alors…",
   "answer": "Oui, dans la plupart des cas. Les nouvelles séries arrivent au printemps et les différences d’image d’une année à l’autre restent souvent faibles, alors que la baisse de prix est nette.",
@@ -742,6 +746,7 @@ export const MORE: Guide[] = [
   "title": "Faut-il acheter l’ancien iPhone à la sortie du nouveau ?",
   "topic": "Mobile",
   "cat": "smartphones",
+ "silo": "apple",
   "updated": "2026-11-29",
   "description": "Souvent oui : le modèle précédent baisse à l’automne et reste mis à jour pendant des années.",
   "answer": "Souvent oui : le modèle précédent baisse à l’automne et reste mis à jour pendant des années. Comparez son prix à celui du nouveau modèle de base, car l’écart est parfois faible.",
@@ -1060,9 +1065,10 @@ export const MORE: Guide[] = [
  {
   "slug": "macbook-quand-acheter",
   "short": "MacBook",
-  "title": "Quand acheter un MacBook ?",
+  "title": "MacBook : génération précédente, offre éducation ou nouvelle puce ?",
   "topic": "Ordinateurs et photo",
   "cat": "ordinateurs-portables",
+ "silo": "apple",
   "updated": "2026-11-29",
   "description": "Juste après l’arrivée d’une nouvelle puce, sur la génération précédente, ou pendant les promotions de novembre et de la rentrée.",
   "answer": "Juste après l’arrivée d’une nouvelle puce, sur la génération précédente, ou pendant les promotions de novembre et de la rentrée. Les marchands baissent plus que la boutique d’Apple.",
@@ -2417,6 +2423,8 @@ export const MORE: Guide[] = [
   "title": "Acheter l’iPhone 17 maintenant ou attendre l’iPhone 18 ?",
   "topic": "Mobile",
   "cat": "smartphones",
+ "silo": "apple",
+ "donnees": "iphone",
   "updated": "2026-12-11",
   "description": "Si votre téléphone tient jusqu’au printemps, attendez : l’iPhone 18 est attendu au printemps 2027, en mars selon les derniers rapports.",
   "answer": "Si votre téléphone tient jusqu’au printemps, attendez : l’iPhone 18 est attendu au printemps 2027, en mars selon les derniers rapports. Si vous devez changer maintenant, suivez le prix de l’iPhone 17, qu’Apple a relevé en septembre 2026.",
@@ -2514,7 +2522,6 @@ export const MORE: Guide[] = [
     ]
    }
   ],
-  "questions": [{"q": "Quand la PS5 devient-elle moins chère ?", "r": "Autour du Black Friday et des fêtes de fin d’année : c’est là que se concentrent les promotions. Le prix conseillé, lui, a augmenté le 2 avril 2026."}],
   "sources": [
    {
     "name": "PlayStation Blog",

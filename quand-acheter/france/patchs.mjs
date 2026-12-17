@@ -68,10 +68,10 @@ export const PATCHS = [
   ["src/components/ProductCard.tsx", "{k?.sous ?? (!bo.own", "{(fr ? k?.sous : null) ?? (!bo.own"],
   ["src/components/ProductCard.tsx", "{q.change !== 0 && <span", "{fr && q.change !== 0 && <span"],
   // Plan du site /fr/sitemap.xml : celui du site belge, sous /fr, réduit aux pages France ouvertes aux moteurs, plus les pages propres à la France.
-  ["src/app/sitemap.ts", 'import { listed } from "@/lib/offers";', 'import { indexableFr } from "@/lib/fiche-pays";\nimport { ouverteFr } from "@/lib/france";'],
+  ["src/app/sitemap.ts", 'import { ficheOuverte } from "@/lib/fiche-ouverte";', 'import { indexableFr } from "@/lib/fiche-pays";\nimport { ouverteFr } from "@/lib/france";'],
   ["src/app/sitemap.ts", "export default function sitemap(): MetadataRoute.Sitemap {", "export default function sitemap(): MetadataRoute.Sitemap { return tout().filter((x) => ouverteFr(new URL(x.url).pathname)); }\nfunction tout(): MetadataRoute.Sitemap {"],
   ["src/app/sitemap.ts", '...["", "/produits",', '...["/fr", "/fr/french-days", "/produits",'],
-  ["src/app/sitemap.ts", "allProducts().filter(listed)", "allProducts().filter(indexableFr)"],
+  ["src/app/sitemap.ts", "allProducts().filter(ficheOuverte)", "allProducts().filter(indexableFr)"],
   // Fiche produit France : offres des magasins qui livrent la France, puis les boutiques françaises ; historique marqué « relevé en Belgique »,
   // sauf sur les fiches France seulement (Costway : prix relevés en France, releveFr).
   [FICHE, 'import { elsewhere, ldJson, set } from "@/lib/market";', 'import { ldJson, set } from "@/lib/market";\nimport { ailleurs, aucune, indexableFr, offresPays, promoPays, releveFr } from "@/lib/fiche-pays";'],
@@ -79,7 +79,7 @@ export const PATCHS = [
   [FICHE, "const pr = promo(p), x", "const pr = promoPays(p), x"],
   [FICHE, "`${brief(p.name, 44)} : indisponible. Prix le plus bas : ${rond(v.minAll)}. Historique des prix et bons mois pour acheter.`",
     "`${brief(p.name, 44)} : ${ailleurs(p).length ? `où l’acheter en France (${ailleurs(p).slice(0, 3).map((o) => o.name).join(\", \")}), ` : \"\"}historique des prix relevés ${releveFr(p) ? `chez ${mag}` : \"en Belgique\"} (plus bas : ${rond(v.minAll)}) et bons mois pour acheter.`"],
-  [FICHE, "robots: { index: listed(p), follow: true }", "robots: { index: indexableFr(p), follow: true }"],
+  [FICHE, "robots: { index: ficheOuverte(p), follow: true }", "robots: { index: indexableFr(p), follow: true }"],
   [FICHE, "m = merchant(p.merchant), pr = promo(p0);", "m = merchant(p.merchant), pr = promoPays(p0);"],
   [FICHE, "const list = offers(p), autres = elsewhere(p.name, p.gtin, p.category).filter((o) => !list.some((x) => x.name === o.name)), top = vitrine(list)[0], cheap = list[0],",
     "const list = offresPays(p), autres = ailleurs(p).filter((o) => !list.some((x) => x.name === o.name)), top = vitrine(list)[0] ?? aucune(p, v.current), cheap = list[0] ?? aucune(p, v.current),"],

@@ -31,6 +31,11 @@ import { ConsolesFille } from "@/components/ConsolesSilo";
 import { filleOk } from "@/lib/consoles-silo";
 import GalaxySilo from "@/components/GalaxySilo";
 import { gsOk, mereGs, sansMois } from "@/lib/galaxy-s";
+import { SmartphonesFille } from "@/components/SmartphonesSilo";
+import { estFille, filleOk as filleOkSmart, ligneFiable, prix as prixFiable } from "@/lib/smartphones-silo";
+// Filles du silo smartphones : seulement les fiches à prix fiable (lib/smartphones-silo, ligneFiable) ; les autres familles, inchangées.
+const membres = (f: Family) => estFille(f.slug) ? members(f).filter((p) => prixFiable(p) != null) : members(f);
+const lignes = (f: Family) => estFille(f.slug) ? rows(f).filter((x) => ligneFiable(x.p)) : rows(f);
 export const dynamicParams = false;
 export const generateStaticParams = () => families.map((f) => ({ slug: f.slug }));
 const get = (s: string) => families.find((f) => f.slug === s);
@@ -53,23 +58,23 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   // Titre : l'année et le prix du jour ; description : les mois, le prix daté et ce que la page montre en plus.
   // Silo Galaxy S et sœur : une seule règle de prix par page. Si la page montre en stock un prix plus bas que l'accroche (offre d'un autre magasin,
   // fiche suivie depuis peu), ni le title ni la description ne donnent de « dès … ».
-  const r = accroche(rows(f), sansMois(f.slug)), min0 = r.length ? Math.min(...r.map((x) => x.p.v.current)) : 0;
-  const vu = sansMois(f.slug) ? Math.min(...rows(f).filter((x) => best(x.p).stock && !USAGE.test(x.p.name)).map((x) => best(x.p).price)) : Infinity, min = vu < min0 - 0.5 ? 0 : min0, bas = rows(f).filter((x) => x.stock && x.known && x.gap < 0.01).length;
+  const r = accroche(lignes(f), sansMois(f.slug)), min0 = r.length ? Math.min(...r.map((x) => x.p.v.current)) : 0;
+  const vu = sansMois(f.slug) ? Math.min(...lignes(f).filter((x) => best(x.p).stock && !USAGE.test(x.p.name)).map((x) => best(x.p).price)) : Infinity, min = vu < min0 - 0.5 ? 0 : min0, bas = lignes(f).filter((x) => x.stock && x.known && x.gap < 0.01).length;
   const an = new Date().getMonth() === 11 ? new Date().getFullYear() + 1 : new Date().getFullYear(), jour = court(meta().lastRun);
   const mois = f.months.toSorted((a, b) => a - b).map((x) => MONTHS[x - 1]).join(", ").replace(/, ([^,]+)$/, " et $1");
   // Un modèle en vraie promo (au moins 5 % sous son plus bas des 30 jours précédents) : le titre le dit, la description donne la référence.
-  const pr = promos(members(f))[0], x = pr ? Math.round(pr.off * 100) : 0, t0 = min ? `Quand acheter ${f.one} en ${an} ? Meilleur moment, dès ${rond(min)}` : `Quand acheter ${f.one} en ${an} ? Meilleur moment pour acheter`;
+  const pr = promos(membres(f))[0], x = pr ? Math.round(pr.off * 100) : 0, t0 = min ? `Quand acheter ${f.one} en ${an} ? Meilleur moment, dès ${rond(min)}` : `Quand acheter ${f.one} en ${an} ? Meilleur moment pour acheter`;
   const enPromo = !pr ? [] : pr.mot === "soldes" ? [`Quand acheter ${f.one} en ${an} ? En soldes : −${x} % aujourd’hui`, `Quand acheter ${f.one} en ${an} ? En soldes : −${x} %`] : [`Quand acheter ${f.one} en ${an} ? En promo : −${x} % aujourd’hui`, `Quand acheter ${f.one} en ${an} ? En promo : −${x} %`];
   const ref = !pr ? "" : pr.mot === "soldes" ? `En soldes : ${brief(pr.p.name, 44)} à ${rond(pr.prix)} chez ${merchant(pr.p.merchant).name}, −${x} % par rapport au plus bas des 30 jours précédents (${rond(pr.bas)}). ` : `En promo : ${brief(pr.p.name, 44)} à ${rond(pr.prix)} chez ${merchant(pr.p.merchant).name}, −${x} % par rapport au plus bas des 30 jours précédents (${rond(pr.bas)}). `;
   const m = share({ title: enPromo.find((t) => t.length <= 70) ?? t0,
     description: ref + `${sansMois(f.slug) ? `Prix de ${f.one} relevés chaque jour.` : `Meilleur moment pour acheter ${f.one} : ${mois}.`}${min ? ` Prix du ${jour} dès ${rond(min)}${bas ? `, ${bas} au plus bas connu` : ""}.` : ""} Courbe de prix de chaque modèle.`, path: `/quand-acheter/${f.slug}/`, img: `quand-${f.slug}` });
   // Silos TV et Apple : historique trop court (lib/families, ouverture) ; silo consoles : pas assez de consoles en stock ni de relevés (lib/consoles-silo, filleOk) ;
-  // silo Galaxy S : pas assez de versions en stock (lib/galaxy-s, gsOk) : en ligne, hors index et hors plan du site.
-  return ouverte(f) && filleOk(f) && gsOk(f.slug) ? m : { ...m, robots: { index: false, follow: true } };
+  // silo Galaxy S : pas assez de versions en stock (lib/galaxy-s, gsOk) ; filles du silo smartphones sans assez de modèles suivis (lib/smartphones-silo) : en ligne, hors index et hors plan du site.
+  return ouverte(f) && filleOk(f) && gsOk(f.slug) && filleOkSmart(f.slug) ? m : { ...m, robots: { index: false, follow: true } };
 }
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const f = get((await params).slug); if (!f) notFound();
-  const c = category(f.cat)!, pr = promos(members(f))[0], all = rows(f), m = new Date().getMonth() + 1;
+  const c = category(f.cat)!, pr = promos(membres(f))[0], all = lignes(f), m = new Date().getMonth() + 1;
   // En stock chez au moins un magasin, à son meilleur prix : un modèle épuisé chez le magasin de sa fiche mais vendu ailleurs (DreamLand, Bol…) compte aussi.
   const dispo = all.map((x) => ({ x, o: best(x.p) })).filter((y) => y.o.stock), here = dispo.map((y) => y.x), prices = dispo.map((y) => y.o.price).sort((a, b) => a - b);
   const day = all.map((x) => x.p.lastSeen).sort().at(-1)!, date = (d: string) => new Date(d).toLocaleDateString("fr-BE", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
@@ -134,6 +139,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       {trois.some((x) => x.o.aff) && <p className="muted">Liens rémunérés : certains magasins nous versent une commission, sans changer votre prix.</p>}</aside>}
     </div>
     <BlocSilos f={f} />
+    <SmartphonesFille f={f} />
     {!sansMois(f.slug) && <><h2>Les mois favorables</h2>
     {/* Un mois favorable mène aux prix du jour de la page : les moins chers en stock, sinon le tableau par modèle. */}
     <ol className="year">{MONTHS.map((n, i) => { const on = f.months.includes(i + 1), nom = n[0].toUpperCase() + n.slice(1); return <li key={n} className={`${on ? "best" : ""}${m === i + 1 ? " now" : ""}`}>{on ? <a href={trois.length > 0 ? "#qa-prix" : "#qa-modeles"} aria-label={`${nom}, mois favorable : voir les prix du moment`}><span>{nom}</span><small>favorable</small></a> : <><span>{nom}</span>{m === i + 1 && <small>ce mois-ci</small>}</>}</li>; })}</ol></>}

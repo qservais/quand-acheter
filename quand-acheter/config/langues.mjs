@@ -41,6 +41,8 @@ export const GUIDES_FR = new Set(["acheter-decembre-ou-attendre-soldes", "soldes
 // Pages « quand acheter » du site belge en français seulement (silos TV et Apple, config/families.mjs « nl: false », et le hub Apple) : pas de jumelle néerlandaise.
 // La jumelle France d'une famille est jugée à part (src/lib/france.ts, versFr). Vérifié à la construction par src/lib/families.ts.
 export const FAMILLES_FR = new Set(["apple", "iphone-air", "macbook-air", "macbook-pro", "imac", "mac-mini", "ipad-air", "ipad-pro", "ipad-mini", "tv-43-pouces", "tv-50-pouces", "tv-55-pouces", "tv-65-pouces", "tv-75-pouces"]);
+// Pages « Quand acheter » du site belge en français seulement (filles du silo smartphones, config/families.mjs) : ni page ni hreflang sur wanneerkopen.com.
+export const PAS_NL_FAMILLES = new Set(["samsung-galaxy-a", "xiaomi"]);
 // duel(slug de ce site) -> slug du même comparatif sur l'autre site, ou null ; bfOk(slug du magasin) : l'autre site a aussi la page Black Friday de ce magasin.
 // Paire néerlandais ↔ France (src/lib/langue.ts) : accueil, pages d'un seul segment et fiches, sur l'adresse belge en français.
 export const paireNlFr = (be) => be === "/" || /^\/[^/]+\/$/.test(be) || /^\/produit\/[^/]+\/$/.test(be);
@@ -50,6 +52,6 @@ export function autrePage(chemin, versNl, { rayonOk, fiche, soldesOk, tcgOk, tra
   if (fr === "idees-cadeaux" && b && (versNl ? b : N.vers[b]) === "coffrets") { const k = c && (versNl ? COFFRETS : inv(COFFRETS))[c]; return d || c && !k ? null : `/${x}/${versNl ? SEGMENTS.coffrets : "coffrets"}/${k ? `${k}/` : ""}`; }
   if (c) return null;
   if (!b) return SEULES.has(fr) ? `/${x}/` : null;
-  const s = fr === "meilleur-moment-pour-acheter" ? (rayonOk(versNl ? b : N.r[b] ?? b) ? T.r[b] ?? b : null) : fr === "quand-acheter" ? (FAMILLES_FR.has(versNl ? b : N.f[b] ?? b) ? null : T.f[b] ?? b) : fr === "guides" ? (GUIDES_FR.has(b) ? null : T.g[b] ?? b) : fr === "produit" ? fiche(b) : fr === "meilleur" ? (trancheOk?.(b) === false ? null : tranche(b, versNl, T)) ?? (tcgOk?.(b) ? tcgVers(b, versNl) : null) : fr === "soldes" ? (soldesOk?.(b) ? T.r[b] ?? b : null) : fr === "prochaines-sorties" ? T.r[b] ?? b : fr === "comparer" ? duel?.(b) ?? null : fr === "black-friday" ? (bfOk?.(b) ? b : null) : null;
+  const s = fr === "meilleur-moment-pour-acheter" ? (rayonOk(versNl ? b : N.r[b] ?? b) ? T.r[b] ?? b : null) : fr === "quand-acheter" ? (FAMILLES_FR.has(versNl ? b : N.f[b] ?? b) || versNl && PAS_NL_FAMILLES.has(b) ? null : T.f[b] ?? b) : fr === "guides" ? (GUIDES_FR.has(b) ? null : T.g[b] ?? b) : fr === "produit" ? fiche(b) : fr === "meilleur" ? (trancheOk?.(b) === false ? null : tranche(b, versNl, T)) ?? (tcgOk?.(b) ? tcgVers(b, versNl) : null) : fr === "soldes" ? (soldesOk?.(b) ? T.r[b] ?? b : null) : fr === "prochaines-sorties" ? T.r[b] ?? b : fr === "comparer" ? duel?.(b) ?? null : fr === "black-friday" ? (bfOk?.(b) ? b : null) : null;
   return s ? `/${x}/${s}/` : null;
 }

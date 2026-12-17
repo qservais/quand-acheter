@@ -19,7 +19,11 @@ import { ldJson, set } from "@/lib/market";
 import { verdictMois } from "@/lib/verdict-mois";
 import { SITE_URL } from "../../../../config/site.mjs";
 import { SmartphonesFille } from "@/components/SmartphonesSilo";
-import { filleOk } from "@/lib/smartphones-silo";
+import { estFille, filleOk, ligneFiable, prix as prixFiable } from "@/lib/smartphones-silo";
+import type { Family } from "@/lib/families";
+// Filles du silo smartphones : seulement les fiches à prix fiable (lib/smartphones-silo, ligneFiable) ; les autres familles, inchangées.
+const membres = (f: Family) => estFille(f.slug) ? members(f).filter((p) => prixFiable(p) != null) : members(f);
+const lignes = (f: Family) => estFille(f.slug) ? rows(f).filter((x) => ligneFiable(x.p)) : rows(f);
 export const dynamicParams = false;
 export const generateStaticParams = () => families.map((f) => ({ slug: f.slug }));
 const get = (s: string) => families.find((f) => f.slug === s);
@@ -33,11 +37,11 @@ const nb = (t: string) => t.replace(/ ([?!:;])/g, "\u00a0$1");
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const f = get((await params).slug); if (!f) return {};
   // Titre : l'année et le prix du jour ; description : les mois, le prix daté et ce que la page montre en plus.
-  const r = accroche(rows(f)), min = r.length ? Math.min(...r.map((x) => x.p.v.current)) : 0, bas = rows(f).filter((x) => x.stock && x.known && x.gap < 0.01).length;
+  const r = accroche(lignes(f)), min = r.length ? Math.min(...r.map((x) => x.p.v.current)) : 0, bas = lignes(f).filter((x) => x.stock && x.known && x.gap < 0.01).length;
   const an = new Date().getMonth() === 11 ? new Date().getFullYear() + 1 : new Date().getFullYear(), jour = court(meta().lastRun);
   const mois = f.months.toSorted((a, b) => a - b).map((x) => MONTHS[x - 1]).join(", ").replace(/, ([^,]+)$/, " et $1");
   // Un modèle en vraie promo (au moins 5 % sous son plus bas des 30 jours précédents) : le titre le dit, la description donne la référence.
-  const pr = promos(members(f))[0], x = pr ? Math.round(pr.off * 100) : 0, t0 = min ? `Quand acheter ${f.one} en ${an} ? Meilleur moment, dès ${rond(min)}` : `Quand acheter ${f.one} en ${an} ? Meilleur moment pour acheter`;
+  const pr = promos(membres(f))[0], x = pr ? Math.round(pr.off * 100) : 0, t0 = min ? `Quand acheter ${f.one} en ${an} ? Meilleur moment, dès ${rond(min)}` : `Quand acheter ${f.one} en ${an} ? Meilleur moment pour acheter`;
   const enPromo = !pr ? [] : pr.mot === "soldes" ? [`Quand acheter ${f.one} en ${an} ? En soldes : −${x} % aujourd’hui`, `Quand acheter ${f.one} en ${an} ? En soldes : −${x} %`] : [`Quand acheter ${f.one} en ${an} ? En promo : −${x} % aujourd’hui`, `Quand acheter ${f.one} en ${an} ? En promo : −${x} %`];
   const ref = !pr ? "" : pr.mot === "soldes" ? `En soldes : ${brief(pr.p.name, 44)} à ${rond(pr.prix)} chez ${merchant(pr.p.merchant).name}, −${x} % par rapport au plus bas des 30 jours précédents (${rond(pr.bas)}). ` : `En promo : ${brief(pr.p.name, 44)} à ${rond(pr.prix)} chez ${merchant(pr.p.merchant).name}, −${x} % par rapport au plus bas des 30 jours précédents (${rond(pr.bas)}). `;
   // Fille du silo smartphones sans assez de modèles suivis (lib/smartphones-silo) : hors index.
@@ -46,7 +50,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const f = get((await params).slug); if (!f) notFound();
-  const c = category(f.cat)!, pr = promos(members(f))[0], all = rows(f), m = new Date().getMonth() + 1;
+  const c = category(f.cat)!, pr = promos(membres(f))[0], all = lignes(f), m = new Date().getMonth() + 1;
   // En stock chez au moins un magasin, à son meilleur prix : un modèle épuisé chez le magasin de sa fiche mais vendu ailleurs (DreamLand, Bol…) compte aussi.
   const dispo = all.map((x) => ({ x, o: best(x.p) })).filter((y) => y.o.stock), here = dispo.map((y) => y.x), prices = dispo.map((y) => y.o.price).sort((a, b) => a - b);
   const day = all.map((x) => x.p.lastSeen).sort().at(-1)!, date = (d: string) => new Date(d).toLocaleDateString("fr-BE", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });

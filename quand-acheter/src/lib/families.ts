@@ -3,10 +3,10 @@ import { live, inStock, withVerdict, type Product } from "./data";
 import { PAS_NL_FAMILLES } from "../../config/langues.mjs";
 export type Family = { slug: string; name: string; one: string; cat: string; match: RegExp; months: number[]; answer: string; points: [string, string][] };
 export const members = (f: Family) => live().filter((p) => (p.category === f.cat || (f.slug === "bose" && p.category === "enceintes")) && f.match.test(p.name));
-// Code de langue : scripts/nl.mjs traduit ce littéral en "nl" (comme dans lib/langue, pas importée ici : cycle par lib/versus) et garde ceux des comparaisons.
-const LANGUE: string = "fr";
+// Site néerlandais : nl/patchs.mjs passe ce drapeau à true (lib/langue n'est pas importée ici : cycle par lib/versus).
+const SITE_NL = false as boolean;
 // Familles pas encore traduites (config/langues.mjs, PAS_NL_FAMILLES) : absentes du site néerlandais.
-export const families = (FAMILIES as unknown as Family[]).filter((f) => members(f).length >= 3 && (LANGUE === "fr" || !PAS_NL_FAMILLES.has(f.slug)));
+export const families = (FAMILIES as unknown as Family[]).filter((f) => members(f).length >= 3 && (!SITE_NL || !PAS_NL_FAMILLES.has(f.slug)));
 // Au plus bas connu d'abord, puis les modèles les plus récents.
 const num = (id: string) => Number(id.match(/\d+$/)?.[0] ?? 0);
 // Modèles récents d'abord ; à modèle égal, du moins cher au plus cher.

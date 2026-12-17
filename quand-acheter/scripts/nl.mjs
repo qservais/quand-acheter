@@ -69,7 +69,9 @@ const LANGUE = /^(src\/|config\/(categories|families|icons|site|merchants|seller
 // Filles du silo soldes pas encore traduites : absentes du site néerlandais, liens réservés au français (LANGUE, src/components/SoldesSilo.tsx), hors sitemap.
 const PAS_NL = new Set(["src/app/soldes/dates", "src/app/soldes/periode-d-attente", "src/app/soldes/vraies-promos", "src/app/soldes/magasins",
   // Hub du silo Apple (docs/seo/2026-12-17-silos-quand-acheter.md) : pas encore traduit.
-  "src/app/quand-acheter/apple"]);
+  "src/app/quand-acheter/apple",
+  // Page d’entrée du silo électroménager (src/lib/silo-electro.ts) : pas encore traduite.
+  "src/app/quand-acheter/electromenager"]);
 const copier = (d) => { for (const e of fs.readdirSync(path.join(RACINE, d), { withFileTypes: true })) {
   const r = path.posix.join(d, e.name); if (!d && (IGNORES.has(e.name) || /\.(png|tsbuildinfo)$/.test(e.name) || !/^(src|config|public|functions|worker|scripts|package\.json|tsconfig\.json|next\.config\.ts|next-env\.d\.ts)$/.test(e.name))) continue;
   if (r === "src/app/fr" || PAS_NL.has(r)) continue; // Section France : seulement sur quandacheter.com (config/marchands-fr.mjs est copié : src/lib/pays.ts le lit, sans rien afficher ici).

@@ -20,6 +20,7 @@ import { GUIDES } from "@/lib/guides";
 import { rayonsSoldes } from "@/lib/soldes";
 import { blocOk, soldesMagasins, vraiesPromos, vraiesPromosOk } from "@/lib/soldes-silo";
 import { LANGUE } from "@/lib/langue";
+import { filleOk as filleOkElectro, HUB as ELECTRO, hubOk } from "@/lib/silo-electro";
 import { ADRESSE, mazout } from "@/lib/mazout";
 import { changed, latest, latestAll } from "@/lib/changed";
 import { magasinsBF } from "@/lib/black-friday";
@@ -38,8 +39,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ...(vraiesPromosOk() ? [{ url: u("/soldes/vraies-promos"), lastModified: latest(vraiesPromos().map((x) => x.p)) }] : []),
       ...soldesMagasins().filter((x) => x.ok).map((x) => ({ url: SITE_URL + x.path, lastModified: latest(x.suivis) }))] : []),
     // Silos TV et Apple : familles ouvertes aux moteurs seulement (lib/families, ouverture) ; hub Apple sur le site belge en français seulement.
-    ...families.filter((x) => ouverte(x) && filleOk(x) && gsOk(x.slug) && filleOkSmart(x.slug)).map((x) => ({ url: u(`/quand-acheter/${x.slug}`), lastModified: latest(members(x)) })),
+    ...families.filter((x) => ouverte(x) && filleOk(x) && gsOk(x.slug) && filleOkSmart(x.slug) && filleOkElectro(x)).map((x) => ({ url: u(`/quand-acheter/${x.slug}`), lastModified: latest(members(x)) })),
     ...(LANGUE === "fr" && PAYS === "BE" ? [{ url: SITE_URL + HUB, lastModified: all }] : []),
+    // Page d'entrée du silo électroménager (lib/silo-electro) : site belge en français, indexable seulement.
+    ...(LANGUE === "fr" && PAYS === "BE" && hubOk() ? [{ url: SITE_URL + ELECTRO, lastModified: all }] : []),
     ...(mazout() ? [{ url: SITE_URL + ADRESSE, lastModified: mazout()!.jour }] : []),
     ...collections().filter((c) => c.ok).map((c) => ({ url: SITE_URL + c.path, lastModified: latest(c.items) })),
     ...magasins().filter((m) => m.ok).map((m) => ({ url: SITE_URL + m.path, lastModified: latest(m.items) })),

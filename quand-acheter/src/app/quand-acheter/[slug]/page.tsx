@@ -26,6 +26,8 @@ const court = (d?: string) => d ? new Date(d).toLocaleDateString("fr-BE", { day:
 import { ldJson, set } from "@/lib/market";
 import { verdictMois } from "@/lib/verdict-mois";
 import { FillePc } from "@/components/SiloPcPortables";
+import SiloElectro from "@/components/SiloElectro";
+import { filleOk as filleOkElectro } from "@/lib/silo-electro";
 import { SITE_URL } from "../../../../config/site.mjs";
 import { ConsolesFille } from "@/components/ConsolesSilo";
 import { filleOk } from "@/lib/consoles-silo";
@@ -69,8 +71,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const m = share({ title: enPromo.find((t) => t.length <= 70) ?? t0,
     description: ref + `${sansMois(f.slug) ? `Prix de ${f.one} relevés chaque jour.` : `Meilleur moment pour acheter ${f.one} : ${mois}.`}${min ? ` Prix du ${jour} dès ${rond(min)}${bas ? `, ${bas} au plus bas connu` : ""}.` : ""} Courbe de prix de chaque modèle.`, path: `/quand-acheter/${f.slug}/`, img: `quand-${f.slug}` });
   // Silos TV et Apple : historique trop court (lib/families, ouverture) ; silo consoles : pas assez de consoles en stock ni de relevés (lib/consoles-silo, filleOk) ;
-  // silo Galaxy S : pas assez de versions en stock (lib/galaxy-s, gsOk) ; filles du silo smartphones sans assez de modèles suivis (lib/smartphones-silo) : en ligne, hors index et hors plan du site.
-  return ouverte(f) && filleOk(f) && gsOk(f.slug) && filleOkSmart(f.slug) ? m : { ...m, robots: { index: false, follow: true } };
+  // silo Galaxy S : pas assez de versions en stock (lib/galaxy-s, gsOk) ; filles du silo smartphones sans assez de modèles suivis (lib/smartphones-silo) ;
+  // nouvelles filles du silo électroménager sans donnée propre (lib/silo-electro, filleOk) : en ligne, hors index et hors plan du site.
+  return ouverte(f) && filleOk(f) && gsOk(f.slug) && filleOkSmart(f.slug) && filleOkElectro(f) ? m : { ...m, robots: { index: false, follow: true } };
 }
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const f = get((await params).slug); if (!f) notFound();
@@ -154,6 +157,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     <ConsolesFille f={f} />
     <FillePc f={f} />
     <GalaxySilo slug={f.slug} />
+    <SiloElectro cat={f.cat} famille={f} />
     <section className="pp-faq qa-faq"><h2>Questions fréquentes</h2>{faq.map((x, i) => <details key={x.q} className="acc" open={i === 0}><summary>{nb(x.q)}</summary><p>{x.a}</p></details>)}</section>
     {here.length > 1 && <><h2>Modèles en stock</h2><div className="products">{here.filter((x) => x.p.image).slice(0, 8).map((x) => <ProductCard key={x.p.id} p={x.p} />)}</div></>}
     {guides.length > 0 && <><h2>Bien choisir</h2><div className="gl">{guides.map((g) => <a key={g.slug} href={`/guides/${g.slug}/`}><span><b>{g.title}</b><small>{g.description}</small></span></a>)}</div></>}

@@ -4,7 +4,7 @@ import { category, navCategories, product } from "./data";
 import { indexableFr, releveFr } from "./fiche-pays";
 import { duels } from "./versus";
 import { PAS_EN_FRANCE } from "../../config/merchants.mjs";
-import { GUIDES_FR } from "../../config/langues.mjs";
+import { GUIDES_FR, QA_FR } from "../../config/langues.mjs";
 const iso = (d: Date) => d.toISOString().slice(0, 10), at = (y: number, m: number, d: number) => new Date(Date.UTC(y, m - 1, d));
 const plus = (d: Date, j: number) => new Date(+d + j * 864e5);
 import { mercredis, soldesFr } from "./soldes-fr";
@@ -25,7 +25,9 @@ export function frenchDays(y: number) {
 export const rayonsFr = () => navCategories;
 // Pages belges sans jumelle France ouverte aux moteurs : elles parlent des magasins ou des prix belges (noindex sur /fr/).
 // Silo soldes : seules les dates (/soldes/dates/ <-> /fr/soldes/dates/) ont une jumelle ; rayons, magasins, période d’attente et vraies promos sont belges.
-const BELGES = [/^\/magasin\//, /^\/black-friday\/[^/]+\/$/, /^\/quand-acheter\/mazout\/$/, /^\/barometre\/$/, /^\/moins-cher\/$/, /^\/baisses\/$/, /^\/newsletter\/$/, /^\/mes-produits\/$/, /^\/soldes\/(?!dates\/$).+\/$/, (c: string) => { const g = /^\/guides\/([^/]+)\/$/.exec(c); return !!g && GUIDES_FR.has(g[1]); }];
+const BELGES = [/^\/magasin\//, /^\/black-friday\/[^/]+\/$/, /^\/quand-acheter\/mazout\/$/, /^\/barometre\/$/, /^\/moins-cher\/$/, /^\/baisses\/$/, /^\/newsletter\/$/, /^\/mes-produits\/$/, /^\/soldes\/(?!dates\/$).+\/$/, (c: string) => { const g = /^\/guides\/([^/]+)\/$/.exec(c); return !!g && GUIDES_FR.has(g[1]); },
+  // Silo électroménager : page d’entrée et filles en français de Belgique seulement (QA_FR, config/langues.mjs).
+  (c: string) => { const q = /^\/quand-acheter\/([^/]+)\/$/.exec(c); return !!q && QA_FR.has(q[1]); }];
 // Pages propres à la France, sans jumelle belge.
 export const SEULES_FR = new Set(["/fr/french-days/"]);
 // La variante France (scripts/france.mjs, Worker sur quandacheter.com/fr/*) est-elle en ligne ? Le job « neuf » de publier.yml

@@ -1,8 +1,12 @@
 import { FAMILIES } from "../../config/families.mjs";
 import { live, inStock, withVerdict, type Product } from "./data";
+import { QA_FR } from "../../config/langues.mjs";
+// Site néerlandais : nl/patchs.mjs passe SANS_QA_FR à true (pas d'import de lib/langue ici : import circulaire).
+const SANS_QA_FR = false;
 export type Family = { slug: string; name: string; one: string; cat: string; match: RegExp; months: number[]; answer: string; points: [string, string][] };
 export const members = (f: Family) => live().filter((p) => (p.category === f.cat || (f.slug === "bose" && p.category === "enceintes")) && f.match.test(p.name));
-export const families = (FAMILIES as unknown as Family[]).filter((f) => members(f).length >= 3);
+// Familles du site belge en français seulement (QA_FR) : retirées du site néerlandais.
+export const families = (FAMILIES as unknown as Family[]).filter((f) => members(f).length >= 3 && !(SANS_QA_FR && QA_FR.has(f.slug)));
 // Au plus bas connu d'abord, puis les modèles les plus récents.
 const num = (id: string) => Number(id.match(/\d+$/)?.[0] ?? 0);
 // Modèles récents d'abord ; à modèle égal, du moins cher au plus cher.

@@ -109,8 +109,8 @@ export const PATCHS = [
   // Pages « Quand acheter <modèle> » : prix et boutons des seules offres livrables en France, boutiques françaises ; plus bas connus marqués « Belgique ».
   [QUAND, 'import { best, offers, others } from "@/lib/offers";',
     'import type { Product } from "@/lib/data";\nimport { aucune, offresPays } from "@/lib/fiche-pays";\nimport { livre, sansBoutiques, universDe } from "@/lib/pays";\nimport { Marchands, NOTE_LIENS } from "@/app/fr/commun";\nconst offers = (p: Product) => offresPays(p), best = (p: Product) => offers(p)[0] ?? aucune(p, p.history.at(-1)!.p), others = (p: Product) => offers(p).length;'],
-  [QUAND, "accroche(rows(f))", "accroche(rows(f).filter((x) => livre(x.p.merchant)))"],
-  [QUAND, "promos(members(f))[0]", "promos(members(f)).find((x) => livre(x.p.merchant))"],
+  [QUAND, "accroche(lignes(f), sansMois(f.slug))", "accroche(lignes(f).filter((x) => livre(x.p.merchant)), sansMois(f.slug))"],
+  [QUAND, "promos(membres(f))[0]", "promos(membres(f)).find((x) => livre(x.p.merchant))"],
   [QUAND, "const atLow = all.filter((x) => x.stock &&", "const atLow = all.filter((x) => x.stock && livre(x.p.merchant) &&"],
   [QUAND, "Le plus bas prix connu de la famille est", "Le plus bas prix relevé en Belgique pour la famille est"],
   [QUAND, '<th scope="col">Plus bas connu</th>', '<th scope="col">Plus bas connu (Belgique)</th>'],
@@ -118,7 +118,7 @@ export const PATCHS = [
   [QUAND, "!x.known || !x.stock ?", "!x.known || !best(x.p).stock ?"],
   [QUAND, "<small>Indisponible</small>; })()", "<small>Voir les boutiques</small>; })()"],
   [QUAND, '"indisponibles"', '"voir les boutiques"'],
-  [QUAND, "    <h2>Les mois favorables</h2>", '    {!sansBoutiques(f.cat) && <><h2>Où acheter en France</h2><Marchands requete={f.name} univers={universDe(f.cat)} zone="quand" /><p className="fr-note">{NOTE_LIENS}</p></>}\n    <h2>Les mois favorables</h2>'],
+  [QUAND, "    {!sansMois(f.slug) && <><h2>Les mois favorables</h2>", '    {!sansBoutiques(f.cat) && <><h2>Où acheter en France</h2><Marchands requete={f.name} univers={universDe(f.cat)} zone="quand" /><p className="fr-note">{NOTE_LIENS}</p></>}\n    {!sansMois(f.slug) && <><h2>Les mois favorables</h2>'],
   // Accueil France = accueil belge (mêmes sections), titres pour la France.
   ["src/app/page.tsx", 'title: "J’achète ou j’attends ? Prix high-tech en Belgique | QuandAcheter", description: "Historique des prix et verdict « acheter maintenant ou attendre » pour les produits high-tech en Belgique."', 'title: "J’achète ou j’attends ? Historique des prix et boutiques en France | QuandAcheter", description: "Historique des prix, verdict « acheter maintenant ou attendre », soldes, French Days et Black Friday : le bon moment pour acheter en France."'],
   ["src/app/page.tsx", '<span className="sr">{fine("J’achète ou j’attends ? Prix high-tech en Belgique")}</span>', '<span className="sr">{fine("J’achète ou j’attends ? Le bon moment pour acheter en France")}</span>'],

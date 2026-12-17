@@ -41,12 +41,11 @@ export const GUIDES_FR = new Set(["acheter-decembre-ou-attendre-soldes", "soldes
 // Pages « quand acheter » du site belge en français seulement (silos TV et Apple, config/families.mjs « nl: false », et le hub Apple) : pas de jumelle néerlandaise.
 // La jumelle France d'une famille est jugée à part (src/lib/france.ts, versFr). Vérifié à la construction par src/lib/families.ts.
 export const FAMILLES_FR = new Set(["apple", "iphone-air", "macbook-air", "macbook-pro", "imac", "mac-mini", "ipad-air", "ipad-pro", "ipad-mini", "tv-43-pouces", "tv-50-pouces", "tv-55-pouces", "tv-65-pouces", "tv-75-pouces"]);
-// Pages « Quand acheter » du site belge en français seulement (filles du silo smartphones, config/families.mjs) : ni page ni hreflang sur wanneerkopen.com.
-export const PAS_NL_FAMILLES = new Set(["samsung-galaxy-a", "xiaomi"]);
-// Pages « quand acheter » du site belge en français seulement (silo électroménager, src/lib/silo-electro.ts) : pas de jumelle néerlandaise (src/lib/families.ts les retire du site néerlandais).
+// Silo électroménager (src/lib/silo-electro.ts) : page d’entrée et nouvelles filles, sur le site belge seulement (ni jumelle France, src/lib/france.ts, ni néerlandaise).
 export const QA_FR = new Set(["electromenager", "machine-a-cafe-philips", "machine-krups", "machine-sage", "airfryer-ninja", "robot-ecovacs", "aspirateur-rowenta", "aspirateur-balai-bosch"]);
-// Familles « Quand acheter » pas encore traduites (silo écouteurs, src/lib/ecouteurs-silo.ts) : absentes du site néerlandais, sans jumelle.
-for (const s of ["airpods-pro", "airpods-max", "bose-quietcomfort", "galaxy-buds", "ecouteurs-jbl", "casque-sennheiser", "soundcore"]) FAMILLES_FR.add(s);
+// FAMILLES_FR est la seule liste des pages « quand acheter » absentes de wanneerkopen.com (familles, hreflang : autrePage ; src/lib/families.ts les retire du site néerlandais).
+// Ajouts des autres silos : smartphones (Galaxy A, Xiaomi), électroménager (QA_FR), écouteurs.
+for (const s of ["samsung-galaxy-a", "xiaomi", ...QA_FR, "airpods-pro", "airpods-max", "bose-quietcomfort", "galaxy-buds", "ecouteurs-jbl", "casque-sennheiser", "soundcore"]) FAMILLES_FR.add(s);
 GUIDES_FR.add("ecouteurs-generation-precedente"); // article du silo écouteurs (src/lib/guides.ts)
 // duel(slug de ce site) -> slug du même comparatif sur l'autre site, ou null ; bfOk(slug du magasin) : l'autre site a aussi la page Black Friday de ce magasin.
 // Paire néerlandais ↔ France (src/lib/langue.ts) : accueil, pages d'un seul segment et fiches, sur l'adresse belge en français.
@@ -57,6 +56,6 @@ export function autrePage(chemin, versNl, { rayonOk, fiche, soldesOk, tcgOk, tra
   if (fr === "idees-cadeaux" && b && (versNl ? b : N.vers[b]) === "coffrets") { const k = c && (versNl ? COFFRETS : inv(COFFRETS))[c]; return d || c && !k ? null : `/${x}/${versNl ? SEGMENTS.coffrets : "coffrets"}/${k ? `${k}/` : ""}`; }
   if (c) return null;
   if (!b) return SEULES.has(fr) ? `/${x}/` : null;
-  const s = fr === "meilleur-moment-pour-acheter" ? (rayonOk(versNl ? b : N.r[b] ?? b) ? T.r[b] ?? b : null) : fr === "quand-acheter" ? (FAMILLES_FR.has(versNl ? b : N.f[b] ?? b) || versNl && PAS_NL_FAMILLES.has(b) || QA_FR.has(b) ? null : T.f[b] ?? b) : fr === "guides" ? (GUIDES_FR.has(b) ? null : T.g[b] ?? b) : fr === "produit" ? fiche(b) : fr === "meilleur" ? (trancheOk?.(b) === false ? null : tranche(b, versNl, T)) ?? (tcgOk?.(b) ? tcgVers(b, versNl) : null) : fr === "soldes" ? (soldesOk?.(b) ? T.r[b] ?? b : null) : fr === "prochaines-sorties" ? T.r[b] ?? b : fr === "comparer" ? duel?.(b) ?? null : fr === "black-friday" ? (bfOk?.(b) ? b : null) : null;
+  const s = fr === "meilleur-moment-pour-acheter" ? (rayonOk(versNl ? b : N.r[b] ?? b) ? T.r[b] ?? b : null) : fr === "quand-acheter" ? (FAMILLES_FR.has(versNl ? b : N.f[b] ?? b) ? null : T.f[b] ?? b) : fr === "guides" ? (GUIDES_FR.has(b) ? null : T.g[b] ?? b) : fr === "produit" ? fiche(b) : fr === "meilleur" ? (trancheOk?.(b) === false ? null : tranche(b, versNl, T)) ?? (tcgOk?.(b) ? tcgVers(b, versNl) : null) : fr === "soldes" ? (soldesOk?.(b) ? T.r[b] ?? b : null) : fr === "prochaines-sorties" ? T.r[b] ?? b : fr === "comparer" ? duel?.(b) ?? null : fr === "black-friday" ? (bfOk?.(b) ? b : null) : null;
   return s ? `/${x}/${s}/` : null;
 }

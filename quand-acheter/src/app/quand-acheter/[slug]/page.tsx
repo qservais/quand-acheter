@@ -9,7 +9,8 @@ import { finition, split } from "@/lib/title";
 import { best, offers, others } from "@/lib/offers";
 import Remind from "@/components/Remind";
 import ProductCard from "@/components/ProductCard";
-import { families, members, ouverte, rows, type Family } from "@/lib/families";
+import { families, members, rows, type Family } from "@/lib/families";
+import { indexee } from "@/lib/indexee";
 import Ariane from "@/components/Ariane";
 import BlocSilos, { faqSilo } from "@/components/BlocSilos";
 import QuandSilo from "@/components/QuandSilo";
@@ -27,16 +28,13 @@ import { ldJson, set } from "@/lib/market";
 import { verdictMois } from "@/lib/verdict-mois";
 import { FillePc } from "@/components/SiloPcPortables";
 import SiloElectro from "@/components/SiloElectro";
-import { filleOk as filleOkElectro } from "@/lib/silo-electro";
 import { EcouteursFille } from "@/components/EcouteursSilo";
-import { filleOk as filleOkEcouteurs } from "@/lib/ecouteurs-silo";
 import { SITE_URL } from "../../../../config/site.mjs";
 import { ConsolesFille } from "@/components/ConsolesSilo";
-import { filleOk } from "@/lib/consoles-silo";
 import GalaxySilo from "@/components/GalaxySilo";
-import { gsOk, mereGs, sansMois } from "@/lib/galaxy-s";
+import { mereGs, sansMois } from "@/lib/galaxy-s";
 import { SmartphonesFille } from "@/components/SmartphonesSilo";
-import { estFille, filleOk as filleOkSmart, ligneFiable, prix as prixFiable } from "@/lib/smartphones-silo";
+import { estFille, ligneFiable, prix as prixFiable } from "@/lib/smartphones-silo";
 // Filles du silo smartphones : seulement les fiches à prix fiable (lib/smartphones-silo, ligneFiable) ; les autres familles, inchangées.
 const membres = (f: Family) => estFille(f.slug) ? members(f).filter((p) => prixFiable(p) != null) : members(f);
 const lignes = (f: Family) => estFille(f.slug) ? rows(f).filter((x) => ligneFiable(x.p)) : rows(f);
@@ -72,10 +70,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const ref = !pr ? "" : pr.mot === "soldes" ? `En soldes : ${brief(pr.p.name, 44)} à ${rond(pr.prix)} chez ${merchant(pr.p.merchant).name}, −${x} % par rapport au plus bas des 30 jours précédents (${rond(pr.bas)}). ` : `En promo : ${brief(pr.p.name, 44)} à ${rond(pr.prix)} chez ${merchant(pr.p.merchant).name}, −${x} % par rapport au plus bas des 30 jours précédents (${rond(pr.bas)}). `;
   const m = share({ title: enPromo.find((t) => t.length <= 70) ?? t0,
     description: ref + `${sansMois(f.slug) ? `Prix de ${f.one} relevés chaque jour.` : `Meilleur moment pour acheter ${f.one} : ${mois}.`}${min ? ` Prix du ${jour} dès ${rond(min)}${bas ? `, ${bas} au plus bas connu` : ""}.` : ""} Courbe de prix de chaque modèle.`, path: `/quand-acheter/${f.slug}/`, img: `quand-${f.slug}` });
-  // Silos TV et Apple : historique trop court (lib/families, ouverture) ; silo consoles : pas assez de consoles en stock ni de relevés (lib/consoles-silo, filleOk) ;
-  // silo Galaxy S : pas assez de versions en stock (lib/galaxy-s, gsOk) ; filles du silo smartphones sans assez de modèles suivis (lib/smartphones-silo) ;
-  // nouvelles filles du silo électroménager sans donnée propre (lib/silo-electro, filleOk) ; filles du silo écouteurs sans données suffisantes (lib/ecouteurs-silo, filleOk) : en ligne, hors index et hors plan du site.
-  return ouverte(f) && filleOk(f) && gsOk(f.slug) && filleOkSmart(f.slug) && filleOkElectro(f) && filleOkEcouteurs(f) ? m : { ...m, robots: { index: false, follow: true } };
+  // Famille sous le seuil d’un silo (lib/indexee) : en ligne, hors index et hors plan du site.
+  return indexee(f) ? m : { ...m, robots: { index: false, follow: true } };
 }
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const f = get((await params).slug); if (!f) notFound();
@@ -120,7 +116,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const v = sansMois(f.slug) ? null : verdictMois(f.months);
   const trois = (() => { const vus = new Set<string>(); return suivisDabord.filter((y) => y.p.image)
     .filter((y) => { const k = split(y.p.name, y.p.brand).base.toLowerCase(); return !vus.has(k) && !!vus.add(k); }).slice(0, 3); })();
-  const sib = families.filter((x) => x.cat === f.cat && x.slug !== f.slug && ouverte(x)), guides = GUIDES.filter((g) => g.cat === f.cat).slice(0, 4);
+  const sib = families.filter((x) => x.cat === f.cat && x.slug !== f.slug && indexee(x)), guides = GUIDES.filter((g) => g.cat === f.cat).slice(0, 4);
   const ld = [crumbs(...fil(f), [f.name]),
     { "@context": "https://schema.org", "@type": "FAQPage", dateModified: day, mainEntity: faq.map((x) => ({ "@type": "Question", name: x.q, acceptedAnswer: { "@type": "Answer", text: x.a } })) },
     { "@context": "https://schema.org", "@type": "ItemList", name: f.name, itemListElement: all.slice(0, 30).map((x, i) => ({ "@type": "ListItem", position: i + 1, name: x.p.name, url: `${SITE_URL}/produit/${x.p.slug}/` })) }];

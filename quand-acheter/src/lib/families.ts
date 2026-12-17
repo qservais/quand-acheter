@@ -1,22 +1,18 @@
 import { FAMILIES } from "../../config/families.mjs";
 import { live, inStock, withVerdict, type Product } from "./data";
 import { pouces } from "./facings/tech/lire";
-import { FAMILLES_FR, PAS_NL_FAMILLES, QA_FR } from "../../config/langues.mjs";
+import { FAMILLES_FR } from "../../config/langues.mjs";
 // pouces : famille d'une taille d'écran (silo TV : « TV 55 pouces »), lue comme le gabarit des tailles (lib/facings/tech/lire) plutôt que par le motif du nom.
 // seuil : page ouverte aux moteurs seulement si l'historique suffit (ouverture) ; nl: false : pas encore traduite, absente du site néerlandais (config/langues.mjs, FAMILLES_FR).
 export type Family = { slug: string; name: string; one: string; cat: string; match: RegExp; months: number[]; answer: string; points: [string, string][]; pouces?: number; seuil?: boolean; nl?: boolean };
-// Site néerlandais : vrai (nl/patchs.mjs). Les familles « nl: false » n'y sont pas construites.
+// Site néerlandais : vrai (nl/patchs.mjs). Les familles de FAMILLES_FR (config/langues.mjs, seule liste pour tous les silos) n'y sont pas construites.
 const NEERLANDAIS = false;
-// Site néerlandais : nl/patchs.mjs passe ce drapeau à true (lib/langue n'est pas importée ici : cycle par lib/versus).
-const SITE_NL = false as boolean;
-// Site néerlandais : nl/patchs.mjs passe SANS_QA_FR à true (pas d'import de lib/langue ici : import circulaire).
-const SANS_QA_FR = false;
 const membre = (f: Family) => (p: Product) => (p.category === f.cat || (f.slug === "bose" && p.category === "enceintes")) && (f.pouces ? pouces(p.name, f.cat) === f.pouces : f.match.test(p.name));
 // Membres d'une famille dans une liste de fiches (lib/france : la même famille sur la variante France, sans les magasins qui ne livrent pas la France).
 export const membresDans = (f: Family, ps: Product[]) => ps.filter(membre(f));
 export const members = (f: Family) => membresDans(f, live());
 for (const f of FAMILIES as unknown as Family[]) if (f.nl === false && !FAMILLES_FR.has(f.slug)) throw new Error(`Famille « ${f.slug} » : à ajouter à FAMILLES_FR (config/langues.mjs), elle n’a pas de jumelle néerlandaise.`);
-export const families = (FAMILIES as unknown as Family[]).filter((f) => !(NEERLANDAIS && f.nl === false) && !(SITE_NL && PAS_NL_FAMILLES.has(f.slug)) && !(SANS_QA_FR && QA_FR.has(f.slug)) && members(f).length >= 3);
+export const families = (FAMILIES as unknown as Family[]).filter((f) => !(NEERLANDAIS && FAMILLES_FR.has(f.slug)) && members(f).length >= 3);
 // Ouverture aux moteurs des familles « seuil » (silos TV et Apple, docs/seo/2026-12-17-silos-quand-acheter.md), règle du projet : pas de page indexée sans 30 jours d'historique.
 // Il faut à la fois : OUVERTURE.stock fiches en stock, OUVERTURE.jours jours entre le premier prix connu de la famille (archives comprises) et le dernier relevé,
 // et OUVERTURE.longs fiches qui ont chacune au moins 30 jours d'historique. Sinon : page en ligne, hors index et hors plan du site, et elle dit depuis quand nous relevons.

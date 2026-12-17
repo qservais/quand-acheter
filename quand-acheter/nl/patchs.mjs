@@ -12,14 +12,8 @@ export const PATCHS = [
   ["src/lib/variantes.ts", ".Couleur", ".Kleur"],
   ["config/site.mjs", "process.env.SITE_URL || \"https://quandacheter.com\"", "process.env.SITE_NL || \"https://wanneerkopen.com\""],
   ["src/lib/langue.ts", "export const LANGUE: \"fr\" | \"nl\" = \"fr\"", "export const LANGUE: \"fr\" | \"nl\" = \"nl\""],
-  // Familles des silos TV et Apple pas encore traduites (config/families.mjs « nl: false ») : absentes de ce site.
+  // Familles « quand acheter » pas encore traduites (FAMILLES_FR, config/langues.mjs, seule liste pour tous les silos) : absentes de ce site.
   ["src/lib/families.ts", "const NEERLANDAIS = false;", "const NEERLANDAIS = true;"],
-  // Familles « Quand acheter » pas encore traduites (config/langues.mjs, PAS_NL_FAMILLES) : absentes du site néerlandais.
-  ["src/lib/families.ts", "const SITE_NL = false as boolean;", "const SITE_NL = true as boolean;"],
-  // Familles du silo électroménager en français seulement (QA_FR, config/langues.mjs) : absentes du site néerlandais.
-  ["src/lib/families.ts", "const SANS_QA_FR = false;", "const SANS_QA_FR = true;"],
-  // Familles du silo écouteurs pas encore traduites (FAMILLES_FR, config/langues.mjs) : absentes de wanneerkopen.com. Ligne propre au silo.
-  ["config/families.mjs", "FAMILIES.push(...ECOUTEURS);", "import { FAMILLES_FR } from \"./langues.mjs\";\nFAMILIES.push(...ECOUTEURS.filter((x) => !FAMILLES_FR.has(x.slug)));"],
   ["src/lib/data.ts", ".filter((p) => !SEULS_NL.has(p.merchant)).map((p) => calme(pending({ ...p, name: propre(p.merchant === \"bol\" ? nomBol(p) : p.name.replace(/\\s+/g, \" \")) })))", ".filter((p) => MARCHANDS_NL.has(p.merchant) && (p.merchant !== \"maxizoo\" || !!nlDb().p[p.id])).map((p) => calme(pending(enNl(p))))"],
   ["src/lib/data.ts", "const DIR = path.join(process.cwd(), \"data\", \"products\");", "import { MARCHANDS_NL, nomDe, slugDe, urlDe } from \"../../config/langues.mjs\";\nimport { RAYONS as VERS } from \"../../config/adresses-nl.mjs\";\nconst DIR = path.join(process.cwd(), \"data\", \"products\");\nlet nl0: { p: Record<string, [string | null, string]> } | null = null;\nconst nlDb = () => nl0 ??= (() => { try { return JSON.parse(fs.readFileSync(path.join(process.cwd(), \"data\", \"nl.json\"), \"utf8\")); } catch { return { p: {} }; } })()!;\nconst enNl = (p: Product): Product => { const q = { ...p, name: p.name.replace(/\\s+/g, \" \") }; return { ...q, fr: p.slug, nomFr: q.name, name: nomDe(q, nlDb()), slug: slugDe(q, nlDb()), url: urlDe(q, nlDb()), category: (VERS as Record<string, string>)[p.category] ?? p.category }; };"],
   ["src/lib/data.ts", "seenAt?: string;", "seenAt?: string; fr?: string; nomFr?: string;"],

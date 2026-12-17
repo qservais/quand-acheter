@@ -4,14 +4,11 @@ export const dynamic = "force-static";
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "../../config/site.mjs";
 import { allProducts, byCategory, categories } from "@/lib/data";
-import { families, members, ouverte } from "@/lib/families";
+import { families, members } from "@/lib/families";
+import { indexee } from "@/lib/indexee";
 import { HUB } from "@/lib/apple";
 import { guideOk } from "@/lib/guides-silos";
 import { PAYS } from "@/lib/pays-site";
-import { filleOk } from "@/lib/consoles-silo";
-import { gsOk } from "@/lib/galaxy-s";
-import { filleOk as filleOkSmart } from "@/lib/smartphones-silo";
-import { filleOk as filleOkEcouteurs } from "@/lib/ecouteurs-silo";
 import { collections } from "@/lib/collections";
 import { tranches } from "@/lib/tranches";
 import { pasChers } from "@/lib/pas-cher";
@@ -21,7 +18,7 @@ import { GUIDES } from "@/lib/guides";
 import { rayonsSoldes } from "@/lib/soldes";
 import { blocOk, soldesMagasins, vraiesPromos, vraiesPromosOk } from "@/lib/soldes-silo";
 import { LANGUE } from "@/lib/langue";
-import { filleOk as filleOkElectro, HUB as ELECTRO, hubOk } from "@/lib/silo-electro";
+import { HUB as ELECTRO, hubOk } from "@/lib/silo-electro";
 import { ADRESSE, mazout } from "@/lib/mazout";
 import { changed, latest, latestAll } from "@/lib/changed";
 import { magasinsBF } from "@/lib/black-friday";
@@ -39,8 +36,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...(LANGUE === "fr" ? [{ url: u("/soldes/dates"), lastModified: all }, { url: u("/soldes/periode-d-attente"), lastModified: all },
       ...(vraiesPromosOk() ? [{ url: u("/soldes/vraies-promos"), lastModified: latest(vraiesPromos().map((x) => x.p)) }] : []),
       ...soldesMagasins().filter((x) => x.ok).map((x) => ({ url: SITE_URL + x.path, lastModified: latest(x.suivis) }))] : []),
-    // Silos TV et Apple : familles ouvertes aux moteurs seulement (lib/families, ouverture) ; hub Apple sur le site belge en français seulement.
-    ...families.filter((x) => ouverte(x) && filleOk(x) && gsOk(x.slug) && filleOkSmart(x.slug) && filleOkElectro(x) && filleOkEcouteurs(x)).map((x) => ({ url: u(`/quand-acheter/${x.slug}`), lastModified: latest(members(x)) })),
+    // Familles ouvertes aux moteurs seulement (lib/indexee, seuils de tous les silos) ; hub Apple sur le site belge en français seulement.
+    ...families.filter(indexee).map((x) => ({ url: u(`/quand-acheter/${x.slug}`), lastModified: latest(members(x)) })),
     ...(LANGUE === "fr" && PAYS === "BE" ? [{ url: SITE_URL + HUB, lastModified: all }] : []),
     // Page d'entrée du silo électroménager (lib/silo-electro) : site belge en français, indexable seulement.
     ...(LANGUE === "fr" && PAYS === "BE" && hubOk() ? [{ url: SITE_URL + ELECTRO, lastModified: all }] : []),

@@ -1,13 +1,14 @@
 import Icon from "@/components/Icon";
 import { rayons } from "@/components/Menu";
 import { page as share } from "@/lib/share";
-import { families as toutes, members, ouverte } from "@/lib/families";
+import { families as toutes, members } from "@/lib/families";
+import { indexee } from "@/lib/indexee";
 import { LANGUE } from "@/lib/langue";
 import { PAYS } from "@/lib/pays-site";
 import { HUB } from "@/lib/apple";
 import { MERE } from "@/lib/tv-silo";
-// Familles ouvertes aux moteurs seulement (silos TV et Apple : historique suffisant, lib/families).
-const families = toutes.filter(ouverte);
+// Familles ouvertes aux moteurs seulement (seuils de tous les silos, lib/indexee).
+const families = toutes.filter(indexee);
 import { navCategories, inStock } from "@/lib/data";
 import { crumbs, itemList, ldJson, set } from "@/lib/market";
 import { ADRESSE, mazout } from "@/lib/mazout";

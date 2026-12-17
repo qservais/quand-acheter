@@ -25,6 +25,7 @@ import { brief } from "@/lib/title";
 const court = (d?: string) => d ? new Date(d).toLocaleDateString("fr-BE", { day: "numeric", month: "short", timeZone: "UTC" }) : "";
 import { ldJson, set } from "@/lib/market";
 import { verdictMois } from "@/lib/verdict-mois";
+import { FillePc } from "@/components/SiloPcPortables";
 import { SITE_URL } from "../../../../config/site.mjs";
 import { ConsolesFille } from "@/components/ConsolesSilo";
 import { filleOk } from "@/lib/consoles-silo";
@@ -136,6 +137,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
           {cache > 0 && <tr className="qa-mr"><td colSpan={4}><Plus n={cache} /></td></tr>}
         </tbody>; })}</table></div>
     <ConsolesFille f={f} />
+    <FillePc f={f} />
     <section className="pp-faq qa-faq"><h2>Questions fréquentes</h2>{faq.map((x, i) => <details key={x.q} className="acc" open={i === 0}><summary>{nb(x.q)}</summary><p>{x.a}</p></details>)}</section>
     {here.length > 1 && <><h2>Modèles en stock</h2><div className="products">{here.filter((x) => x.p.image).slice(0, 8).map((x) => <ProductCard key={x.p.id} p={x.p} />)}</div></>}
     {guides.length > 0 && <><h2>Bien choisir</h2><div className="gl">{guides.map((g) => <a key={g.slug} href={`/guides/${g.slug}/`}><span><b>{g.title}</b><small>{g.description}</small></span></a>)}</div></>}

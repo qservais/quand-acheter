@@ -1,4 +1,6 @@
-import { families } from "./families";
+import { indexees } from "./indexee";
+// Pages proposées par la recherche : familles indexées seulement (lib/indexee, seuils de tous les silos).
+const families = indexees();
 import { collections } from "./collections";
 import { duels } from "./versus";
 import { navCategories } from "./data";

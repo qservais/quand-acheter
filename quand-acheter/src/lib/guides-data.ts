@@ -251,6 +251,7 @@ export const MORE: Guide[] = [
  "title": "iPad Air 11 ou 13 pouces : lequel choisir ?",
  "topic": "Mobile",
  "cat": "tablettes",
+ "silo": "apple",
  "updated": "2026-12-13",
  "description": "Même puce et même autonomie : le 11 pouces se tient en main, le 13 pouces remplace mieux un portable. Poids, écran et écart de prix comparés.",
  "answer": "Prenez le 11 pouces pour lire, regarder des vidéos et le transporter : il pèse 464 g. Prenez le 13 pouces pour dessiner ou travailler avec un clavier et deux applications côte à côte. La puce et l’autonomie annoncée sont les mêmes.",
@@ -367,6 +368,7 @@ export const MORE: Guide[] = [
   "title": "Quelle taille de téléviseur choisir ?",
   "topic": "Image",
   "cat": "televiseurs",
+ "silo": "tv",
   "updated": "2026-11-29",
   "description": "Mesurez la distance entre le canapé et l’écran, puis divisez-la par 1,5 environ : vous obtenez une diagonale confortable en 4K.",
   "answer": "Mesurez la distance entre le canapé et l’écran, puis divisez-la par 1,5 environ : vous obtenez une diagonale confortable en 4K. À 2,5 m, cela mène à un 65 pouces.",
@@ -399,6 +401,7 @@ export const MORE: Guide[] = [
   "title": "OLED, QLED ou Mini-LED : quelle différence, lequel choisir ?",
   "topic": "Image",
   "cat": "televiseurs",
+ "silo": "tv",
   "updated": "2026-12-08",
   "description": "OLED pour une pièce sombre, Mini-LED pour un salon lumineux, QLED pour un petit budget : les différences expliquées simplement.",
   "answer": "Choisissez un OLED pour une pièce sombre et les films : noirs parfaits, image belle même de côté. Choisissez un Mini-LED pour un salon lumineux : il brille bien plus fort. Un QLED simple suffit pour regarder la télévision en journée et coûte nettement moins cher.",
@@ -486,6 +489,7 @@ export const MORE: Guide[] = [
   "title": "Faut-il acheter le téléviseur de l’année précédente ?",
   "topic": "Image",
   "cat": "televiseurs",
+ "silo": "tv",
   "updated": "2026-12-13",
   "description": "Oui, dans la plupart des cas. Les nouvelles séries arrivent au printemps et les différences d’image d’une année à l’autre restent souvent faibles, alors…",
   "answer": "Oui, dans la plupart des cas. Les nouvelles séries arrivent au printemps et les différences d’image d’une année à l’autre restent souvent faibles, alors que la baisse de prix est nette.",
@@ -742,6 +746,7 @@ export const MORE: Guide[] = [
   "title": "Faut-il acheter l’ancien iPhone à la sortie du nouveau ?",
   "topic": "Mobile",
   "cat": "smartphones",
+ "silo": "apple",
   "updated": "2026-11-29",
   "description": "Souvent oui : le modèle précédent baisse à l’automne et reste mis à jour pendant des années.",
   "answer": "Souvent oui : le modèle précédent baisse à l’automne et reste mis à jour pendant des années. Comparez son prix à celui du nouveau modèle de base, car l’écart est parfois faible.",
@@ -1060,9 +1065,10 @@ export const MORE: Guide[] = [
  {
   "slug": "macbook-quand-acheter",
   "short": "MacBook",
-  "title": "Quand acheter un MacBook ?",
+  "title": "MacBook : génération précédente, offre éducation ou nouvelle puce ?",
   "topic": "Ordinateurs et photo",
   "cat": "ordinateurs-portables",
+ "silo": "apple",
   "updated": "2026-11-29",
   "description": "Juste après l’arrivée d’une nouvelle puce, sur la génération précédente, ou pendant les promotions de novembre et de la rentrée.",
   "answer": "Juste après l’arrivée d’une nouvelle puce, sur la génération précédente, ou pendant les promotions de novembre et de la rentrée. Les marchands baissent plus que la boutique d’Apple.",
@@ -2417,14 +2423,16 @@ export const MORE: Guide[] = [
   "title": "Acheter l’iPhone 17 maintenant ou attendre l’iPhone 18 ?",
   "topic": "Mobile",
   "cat": "smartphones",
-  "updated": "2026-12-11",
-  "description": "Si votre téléphone tient jusqu’au printemps, attendez : l’iPhone 18 est attendu au printemps 2027, en mars selon les derniers rapports.",
-  "answer": "Si votre téléphone tient jusqu’au printemps, attendez : l’iPhone 18 est attendu au printemps 2027, en mars selon les derniers rapports. Si vous devez changer maintenant, suivez le prix de l’iPhone 17, qu’Apple a relevé en septembre 2026.",
+ "silo": "apple",
+ "donnees": "iphone",
+  "updated": "2026-12-17",
+  "description": "Seuls les iPhone 18 Pro sont sortis : Apple n’a annoncé aucune date pour l’iPhone 18 de base. Attendre ou prendre l’iPhone 17 dès maintenant ?",
+  "answer": "Si votre téléphone tient encore quelques mois, vous pouvez attendre : Apple n’a pas annoncé la date de l’iPhone 18 de base (les dates de la presse sont des rumeurs, non confirmées). Si vous devez changer maintenant, suivez le prix de l’iPhone 17, qu’Apple a relevé en septembre 2026.",
   "sections": [
    {
     "h": "Où en est l’iPhone 18 ?",
     "p": [
-     "Apple a présenté l’iPhone 18 Pro et l’iPhone 18 Pro Max le 9 septembre 2026, mais pas le modèle de base. Selon la presse, l’iPhone 18 et l’iPhone Air 2 sortiraient début 2027 ; les derniers rapports, en novembre 2026, parlent de mars. Apple ne l’a pas confirmé."
+     "Apple a présenté l’iPhone 18 Pro et l’iPhone 18 Pro Max le 9 septembre 2026, mais pas le modèle de base, et n’a annoncé aucune date pour celui-ci. Les dates que donne la presse sont des rumeurs, non confirmées par Apple."
     ]
    },
    {
@@ -2434,10 +2442,9 @@ export const MORE: Guide[] = [
     ]
    },
    {
-    "h": "Ce qu’on sait au 11 décembre 2026",
+    "h": "Ce qu’on sait au 17 décembre 2026",
     "p": [
-     "Officiel : l’iPhone 17 reste le modèle standard de la gamme, à côté des iPhone 18 Pro présentés le 9 septembre 2026.",
-     "Pas encore officiel : l’iPhone 18 et l’iPhone Air 2 sont annoncés par la presse pour le début de 2027. Selon ETNews, les fournisseurs d’écrans se préparent pour un lancement en mars 2027."
+     "Officiel : l’iPhone 17 reste le modèle standard de la gamme, à côté des iPhone 18 Pro présentés le 9 septembre 2026."
     ]
    },
    {
@@ -2477,7 +2484,7 @@ export const MORE: Guide[] = [
   "annuel": true,
   "topic": "Jeux",
   "cat": "consoles",
-  "updated": "2026-12-11",
+  "updated": "2026-12-17",
   "description": "Achetez une PS5 si vous voulez jouer dans l’année : Sony n’a annoncé ni date ni prix pour la PS6, attendue fin 2027 ou en 2028 selon les fuites et les analystes.",
   "answer": "Achetez une PS5 si vous voulez jouer dans l’année : Sony n’a annoncé ni date ni prix pour la PS6, attendue fin 2027 ou en 2028 selon les fuites et les analystes. Visez une promotion, car le prix conseillé a encore augmenté en avril 2026.",
   "resume": [
@@ -2514,7 +2521,7 @@ export const MORE: Guide[] = [
     ]
    }
   ],
-  "questions": [{"q": "Quand la PS5 devient-elle moins chère ?", "r": "Autour du Black Friday et des fêtes de fin d’année : c’est là que se concentrent les promotions. Le prix conseillé, lui, a augmenté le 2 avril 2026."}],
+  "questions": [{"q": "Faut-il attendre la PS6 pour acheter une PS5 ?", "r": "Pas si vous voulez jouer dans l’année : Sony n’a annoncé ni date ni prix pour la PS6. Le prix conseillé de la PS5, lui, a augmenté le 2 avril 2026."}],
   "sources": [
    {
     "name": "PlayStation Blog",
@@ -2536,6 +2543,7 @@ export const MORE: Guide[] = [
   "title": "Acheter le Galaxy S26 maintenant ou attendre le S27 ?",
   "topic": "Mobile",
   "cat": "smartphones",
+  "familles": ["samsung-galaxy-s26", "samsung-galaxy-s26-ultra", "samsung-galaxy-s25"],
   "updated": "2026-12-11",
   "description": "Selon la presse, le Galaxy S27 serait présenté en janvier ou février 2027. Samsung ne l’a pas encore annoncé.",
   "answer": "Selon la presse, le Galaxy S27 serait présenté en janvier ou février 2027. Si vous pouvez patienter deux mois, attendez : l’arrivée d’un nouveau modèle fait souvent baisser le précédent. Le S26 est toutefois déjà souvent en promotion.",

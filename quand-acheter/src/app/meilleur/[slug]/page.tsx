@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import Listing from "@/components/Listing";
-import { meta, MONTHS, rond } from "@/lib/data";
+import { meta, rond } from "@/lib/data";
 import { kind, off, price, type Item } from "@/lib/collections";
 import { choix, duRayon, euros, reperes, tranche, tranches } from "@/lib/tranches";
 import { GUIDES } from "@/lib/guides";
@@ -25,7 +25,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const slug = (await params).slug, x = pasCher(slug); if (x) return <PasCherPage x={x} />;
   const g = pageTcg(slug); if (g) return <TcgPage x={g} />;
   const t = tranche(slug); if (!t) notFound();
-  const k = choix(t), c = t.c, day = meta().lastRun?.slice(0, 10) ?? "", mois = liste(c.bestMonths.map((x) => MONTHS[x - 1])), rep = reperes(t);
+  const k = choix(t), c = t.c, day = meta().lastRun?.slice(0, 10) ?? "", rep = reperes(t);
   const pourquoi = (p: Item) => pct(p) >= 5 ? `${pct(p)} % sous son prix habituel, au plus bas connu` : p.v.reason;
   const reponse = `${day ? `Au ${date(day)}, ` : ""}${k.n} ${c.name.toLowerCase()} entre ${euros(t.a)} et ${euros(t.b)} € sont en stock chez les marchands belges que nous suivons.`
     + (k.affaire ? ` Notre choix du moment : ${k.affaire.name}, à ${rond(price(k.affaire))} chez ${k.chez(k.affaire)} (${pourquoi(k.affaire).replace(/\.$/, "")}).` : "")
@@ -34,7 +34,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const cartes = [k.affaire && { r: "Meilleure affaire du jour", p: k.affaire, x: pourquoi(k.affaire) }, k.haut && { r: "Le plus complet du budget", p: k.haut, x: "Le modèle le plus cher de la fourchette, à un prix qui n’est pas au plus haut." }, k.bas && { r: "Le moins cher", p: k.bas, x: "Le prix le plus bas de la fourchette aujourd’hui." }].filter((x) => !!x);
   const faq = [{ q: t.q, a: reponse },
     ...(rep.length ? [{ q: `Que permet un budget de ${euros(t.a)} à ${euros(t.b)} € ?`, a: rep.join(" ") }] : []),
-    { q: `Quand acheter ${c.one} ?`, a: `Les mois les plus favorables sont en général ${mois}. ${c.why}` },
+    // « Quand acheter … ? » : la requête de la page « quand acheter » du rayon (lien « Voir aussi »), pas de cette page (une requête par adresse).
     { q: "Comment cette sélection est-elle faite ?", a: "À partir des prix relevés chaque jour chez les marchands belges : prix du jour, plus bas prix connu et écart entre magasins. Nous ne testons pas les appareils ; la sélection indique où un modèle se situe par rapport à son propre historique de prix." }];
   const autres = duRayon(t.cat).filter((x) => x.slug !== t.slug), pc = pasCherDu(t.cat);
   const links = [{ title: "Autres budgets", list: [...autres.map((x) => ({ href: x.path, label: x.short })), ...kind("budget").filter((x) => x.cat === t.cat).map((x) => ({ href: x.path, label: x.short }))] },

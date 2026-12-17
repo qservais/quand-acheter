@@ -20,11 +20,16 @@ import { chefs, groupe } from "@/lib/variantes";
 import { facing } from "@/lib/facings";
 import { univers, UniversHaut } from "@/lib/facings/univers";
 import { families } from "@/lib/families";
+import { indexee } from "@/lib/indexee";
+import { REPERE, TvCycle, TvVerdict } from "@/components/BlocSilos";
+import QuandSilo from "@/components/QuandSilo";
+import { guideOk } from "@/lib/guides-silos";
 import { GUIDES } from "@/lib/guides";
 import { periods, questions, seen } from "@/lib/when";
 import { crumbs, date, ldJson, set } from "@/lib/market";
 import { RACINE, RAYONS_CUISINE } from "@/lib/cuisine";
 import { inStock, categories, navCategories, category, byCategory, withVerdict, MONTHS, rond, groups, meta } from "@/lib/data";
+import { auPlusBas, des } from "@/lib/prix-fiable";
 import Ariane from "@/components/Ariane";
 import Besoin from "@/components/Besoin";
 import { BESOINS, lireBatterie, type Item } from "@/lib/besoin";
@@ -38,6 +43,10 @@ import { joursJusqua, soldesProches } from "@/lib/events";
 import { rayonsSoldes } from "@/lib/soldes";
 import { jeu, quand } from "@/lib/tcg-sorties";
 import { verdictMois } from "@/lib/verdict-mois";
+import { MerePc } from "@/components/SiloPcPortables";
+import { SmartphonesMere, SmartphonesTete } from "@/components/SmartphonesSilo";
+import SiloElectro from "@/components/SiloElectro";
+import { EcouteursMere } from "@/components/EcouteursSilo";
 
 export const dynamicParams = false;
 export function generateStaticParams() { return categories.map((c) => ({ cat: c.slug })); }
@@ -45,8 +54,9 @@ export async function generateMetadata({ params }: { params: Promise<{ cat: stri
   const c = category((await params).cat); if (!c) return {};
   const m = facing(c.slug)?.meta?.(c); if (m) return share({ ...m, absolute: sansMarque(m.title, SITE_NAME), path: `/meilleur-moment-pour-acheter/${c.slug}/`, img: `rayon-${c.slug}` });
   return share({ title: titreQuand(c, "Meilleurs mois et prix du jour"), absolute: sansMarque(titreQuand(c), SITE_NAME),
-    description: (() => { const st = byCategory(c.slug).map(withVerdict).filter(inStock), min = st.length ? Math.min(...st.map((p) => p.v.current)) : 0, bas = st.filter((p) => p.v.tone === "good").length, d = meta().lastRun;
-      return `Meilleur moment pour acheter ${c.one} : ${c.bestMonths.map((x) => MONTHS[x - 1]).join(", ").replace(/, ([^,]+)$/, " et $1")}.${min && d ? ` Prix du ${new Date(d).toLocaleDateString("fr-BE", { day: "numeric", month: "short", timeZone: "UTC" })} dès ${rond(min)}${bas ? `, ${bas} modèles au plus bas` : ""}.` : ""} Baisses déjà vues et prochaines dates.`; })(),
+    // « dès … » : offres fiables seulement ; « au plus bas » : après une vraie baisse (lib/prix-fiable). Mois : repère habituel, pas une mesure.
+    description: (() => { const st = byCategory(c.slug).filter(inStock), min = des(st) ?? 0, bas = st.filter(auPlusBas).length, d = meta().lastRun;
+      return `Mois habituellement favorables pour acheter ${c.one} : ${c.bestMonths.map((x) => MONTHS[x - 1]).join(", ").replace(/, ([^,]+)$/, " et $1")} (repère habituel, pas encore mesuré).${min && d ? ` Prix du ${new Date(d).toLocaleDateString("fr-BE", { day: "numeric", month: "short", timeZone: "UTC" })} dès ${rond(min)}${bas ? `, ${bas} modèles au plus bas après une baisse` : ""}.` : ""} Baisses déjà vues et prochaines dates.`; })(),
     path: `/meilleur-moment-pour-acheter/${c.slug}/`, img: `rayon-${c.slug}` });
 }
 export default async function Page({ params }: { params: Promise<{ cat: string }> }) {
@@ -89,7 +99,7 @@ export default async function Page({ params }: { params: Promise<{ cat: string }
   })();
   // Verdict du mois (meilleurs mois du rayon), puis les repères habituels : une seule ligne sous le titre.
   const v = verdictMois(c.bestMonths);
-  const ligne = <p className="cat-s rz-v">{v && <em className={v.bon ? undefined : "rz-att"}>{v.texte}</em>}<span><small>Meilleurs mois</small> {c.bestMonths.map((x) => MONTHS[x - 1]).join(", ").replace(/, ([^,]+)$/, " et $1")}</span><a href="#quand">Pourquoi{"\u00a0"}?</a>{sp && <a href={sp.href}>{sp.texte}</a>}</p>;
+  const ligne = <p className="cat-s rz-v">{v && <em className={v.bon ? undefined : "rz-att"}>{v.texte}</em>}{v && <small>{REPERE}</small>}<span><small>Mois habituellement favorables</small> {c.bestMonths.map((x) => MONTHS[x - 1]).join(", ").replace(/, ([^,]+)$/, " et $1")}</span><a href="#quand">Pourquoi{"\u00a0"}?</a>{sp && <a href={sp.href}>{sp.texte}</a>}</p>;
   // Sous la première rangée de produits : l'accroche du rayon, ses repères visuels (tailles, gabarits) et « Décrivez votre besoin ».
   const suite = <>{f?.lead && <p className={`lead kg-lead fc-lead fc-${f.id}`}>{f.lead(c, ps)}</p>}{f?.Haut && !f.habille && <f.Haut c={c} ps={ps} cartes={cartes} />}{besoin.length > 2 && <Besoin cat={c.slug} items={besoin} />}{tout && <BesoinTout {...tout} />}</>;
   const premiers = cartes.slice(0, 4), reste = cartes.slice(4, 240);
@@ -102,11 +112,11 @@ export default async function Page({ params }: { params: Promise<{ cat: string }
   return (<>
     {(f?.habille && f.Haut || hab) && ps.length ? <div className={hab ? `fc-tete u-tete u-${hab}-tete rz full` : `fc-tete fc-${f!.id}-tete rz full`}>
       <Ariane l={fil} /><h1 className="h-ic"><Icon id={c.slug} className="ic-xl" /><span>{f?.h1 ? fine(f.h1(c)) : <>Quand acheter {c.one} ?</>}</span></h1>
-      {ligne}
+      {ligne}{c.slug === "televiseurs" && <TvVerdict />}<SmartphonesTete c={c} />
       {hab ? <UniversHaut ps={ps} /> : f?.Haut && <f.Haut c={c} ps={ps} cartes={cartes} />}
     </div> : <>
-    <Ariane l={fil} /><h1 className="h-ic"><Icon id={c.slug} className="ic-xl" /><span>{f?.h1 ? fine(f.h1(c)) : <>Quand acheter {c.one} ?</>}</span></h1>
-    {ligne}
+    <Ariane l={fil} /><h1 className="h-ic"><Icon id={c.slug} className="ic-xl" /><span>{f?.h1 ? fine(f.h1(c)) : <>Quand acheter {c.one} ?</>}</span></h1>
+    {ligne}{c.slug === "televiseurs" && <TvVerdict />}<SmartphonesTete c={c} />
     </>}
     {!ps.length && suite}
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson([crumbs(...fil, [c.name]), { "@context": "https://schema.org", "@type": "FAQPage", dateModified: day, mainEntity: faq.map((x) => ({ "@type": "Question", name: x.q, acceptedAnswer: { "@type": "Answer", text: x.a } })) }, { "@context": "https://schema.org", "@type": "ItemList", name: c.name, numberOfItems: Math.min(240, cartes.length), itemListElement: cartes.slice(0, 240).map((p, i) => ({ "@type": "ListItem", position: i + 1, name: p.name, url: `${SITE_URL}/produit/${p.slug}/` })) }]) }} />
@@ -115,22 +125,29 @@ export default async function Page({ params }: { params: Promise<{ cat: string }
     {cartes.length > 240 && <details className="az"><summary>Tous les modèles suivis ({cartes.length})</summary>
       {Object.entries(cartes.slice(240).reduce<Record<string, typeof cartes>>((g, p) => { (g[p.brand || "Autres"] ??= []).push(p); return g; }, {})).sort(([a], [b]) => a.localeCompare(b, "fr")).map(([m, xs]) => <div key={m}><h3>{m}</h3><ul>{xs.map((p) => <li key={p.id}><a href={`/produit/${p.slug}/`}>{p.name}</a></li>)}</ul></div>)}</details>}
     <section id="quand" className="cat-q"><h2>Quel est le meilleur moment pour acheter {c.one}{"\u00a0"}?</h2>
-      <p className="lead">Les meilleurs mois pour acheter des {c.name.toLowerCase()} sont en général {c.bestMonths.map((x) => MONTHS[x - 1]).join(", ").replace(/, ([^,]+)$/, " et $1")}. {fine(c.why)}</p>
+      <p className="lead">Mois habituellement favorables pour acheter des {c.name.toLowerCase()} : {c.bestMonths.map((x) => MONTHS[x - 1]).join(", ").replace(/, ([^,]+)$/, " et $1")} ({REPERE}). {fine(c.why)}</p>
       <ol className="when" aria-label="Les bons moments">{when.map((w) => <li key={w.month} className={w.on ? "now" : undefined}><Icon id={w.icon} /><small>{w.month}{w.on && ", ce mois-ci"}</small><b>{w.title}</b><span>{fine(w.text)}</span></li>)}</ol>
-      {here.length > 2 && <Facts items={[{ l: "En stock", v: cartes.filter((p) => best(p).stock).length }, { l: "Prix", v: <>{rond(prices[0])} à {rond(prices.at(-1)!)}</> }, { l: "La moitié à moins de", v: rond(prices[Math.floor(prices.length / 2)]) }, { l: "Prix du", v: <time dateTime={day}>{date(day)}</time> }]} />}
+      {c.slug === "televiseurs" && <TvCycle />}
+      {here.length > 2 && <Facts items={[{ l: c.slug === "televiseurs" ? "Modèles en stock, tailles réunies" : "En stock", v: cartes.filter((p) => best(p).stock).length }, { l: "Prix", v: <>{rond(prices[0])} à {rond(prices.at(-1)!)}</> }, { l: "La moitié à moins de", v: rond(prices[Math.floor(prices.length / 2)]) }, { l: "Prix du", v: <time dateTime={day}>{date(day)}</time> }]} />}
       {navCategories.some((x) => x.slug === c.slug) && <Remind id={`rayon-${c.slug}`} months={c.bestMonths} />}
     </section>
     <BonASavoir page="rayon" rayon={c.slug} />
-    {families.some((x) => x.cat === c.slug) && <><h2>Par modèle</h2><div className="chips">{families.filter((x) => x.cat === c.slug).map((x) => <a key={x.slug} href={`/quand-acheter/${x.slug}/`}>Quand acheter {x.one}</a>)}</div></>}
+    {c.slug === "ordinateurs-portables" && <MerePc mois={c.bestMonths} />}
+    <SmartphonesMere c={c} />
+    <SiloElectro cat={c.slug} />
+    <EcouteursMere cat={c.slug} />
+    {families.some((x) => x.cat === c.slug && indexee(x)) && <><h2>Par modèle</h2><div className="chips">{families.filter((x) => x.cat === c.slug && indexee(x)).map((x) => <a key={x.slug} href={`/quand-acheter/${x.slug}/`}>Quand acheter {x.one}</a>)}</div></>}
     {(kind("budget").some((x) => x.cat === c.slug) || duRayon(c.slug).length > 0) && <><h2>Par budget</h2><div className="chips">{duRayon(c.slug).map((x) => <a key={x.slug} href={x.path}>{fine(x.short)}</a>)}{kind("budget").filter((x) => x.cat === c.slug).map((x) => <a key={x.slug} href={x.path}>{fine(x.short)}</a>)}</div></>}
     {duels().some((d) => d.a.cat === c.slug) && <><h2>Comparer</h2><div className="chips">{duels().filter((d) => d.a.cat === c.slug).slice(0, 14).map((d) => <a key={d.slug} href={`/comparer/${d.slug}/`}>{d.a.full} ou {d.b.full}</a>)}{/* Au-delà de 14 duels, renvoi vers la liste complète. */}{duels().filter((d) => d.a.cat === c.slug).length > 14 && <a className="plus" href="/comparer/">Toutes les comparaisons</a>}</div></>}
     {jeu(c.slug) && (() => { const j = jeu(c.slug)!, n = j.officiels[0]; return <><h2>Prochaines sorties</h2><div className="chips"><a href={j.path}>{n ? <>Nouvelle extension {j.nom} : {quand(n)}</> : <>Prochaines sorties {j.nom}</>}</a></div></>; })()}
-    {GUIDES.some((g) => g.cat === c.slug) && <><h2>Bien choisir</h2><div className="gl">{GUIDES.filter((g) => g.cat === c.slug).map((g) => <a key={g.slug} href={`/guides/${g.slug}/`}><span><b>{fine(g.title)}</b><small>{fine(g.description)}</small></span></a>)}</div></>}
+    {GUIDES.some((g) => g.cat === c.slug && guideOk(g)) && <><h2>Bien choisir</h2><div className="gl">{GUIDES.filter((g) => g.cat === c.slug && guideOk(g)).map((g) => <a key={g.slug} href={`/guides/${g.slug}/`}><span><b>{fine(g.title)}</b><small>{fine(g.description)}</small></span></a>)}</div></>}
     {drops.length >= 3 && <section><h2>Les baisses déjà vues</h2><div className="dv-wrap" tabIndex={0} role="group" aria-label="Baisses déjà vues"><table className="dv"><thead><tr><th scope="col">Modèle</th><th scope="col">Plus haut connu</th><th scope="col">Aujourd’hui</th><th scope="col">Écart</th></tr></thead><tbody>{drops.map((x) => <tr key={x.p.id}><th scope="row"><a href={`/produit/${x.p.slug}/`}>{x.p.name}</a></th><td>{rond(x.hi)} <small>{x.hd}</small></td><td>{rond(x.now)}</td><td><b>−{Math.round(x.off * 100)} %</b></td></tr>)}</tbody></table></div></section>}
     {c.slug in RECETTES && <section className="cat-recettes"><h2>À cuisiner avec</h2><p>Trois idées rapides de notre site ami <a href="https://jecuisinequoi.com/">Je cuisine quoi</a>{"\u00a0"}:</p><ul>{RECETTES[c.slug as keyof typeof RECETTES].map((r) => <li key={r.url}><a href={r.url}>{r.titre}</a> <small>({r.temps}{"\u00a0"}min)</small></li>)}</ul></section>}
     {faq.length > 0 && <section className="pp-faq qa-faq"><h2>Questions fréquentes</h2>{faq.map((x, i) => <details key={x.q} className="acc" open={i === 0}><summary>{fine(x.q)}</summary><p>{fine(x.a)}</p></details>)}</section>}
     <h2>Les mois les plus favorables</h2>
+    <p className="muted">Repère habituel, pas encore mesuré par nos relevés.</p>
     <ol className="year">{MONTHS.map((m, i) => { const on = c.bestMonths.includes(i + 1), now = new Date().getMonth() === i; return <li key={m} className={`${on ? "best" : ""}${now ? " now" : ""}`}><span>{m[0].toUpperCase() + m.slice(1)}</span>{on && <small>favorable</small>}{now && !on && <small>ce mois-ci</small>}</li>; })}</ol>
+    {c.slug === "televiseurs" && <QuandSilo silo="tv" ici={`/meilleur-moment-pour-acheter/${c.slug}/`} />}
     <h2>Autres rayons</h2>
     <nav className="rail" aria-label="Autres catégories">{(groups.find((g) => g.list.some((y) => y.slug === c.slug))?.list ?? navCategories).map((x) => { const f = byCategory(x.slug).find((p) => p.image && !/apple tv|shield/i.test(p.name)); return <a key={x.slug} href={`/meilleur-moment-pour-acheter/${x.slug}/`} aria-current={x.slug === c.slug ? "page" : undefined}>{f?.image && <i><img src={f.image} srcSet={set(f.image)} sizes="132px" alt="" width={132} height={132} loading="lazy" /></i>}<span>{x.name}</span></a>; })}</nav>
   </>);

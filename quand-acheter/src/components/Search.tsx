@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type MouseEvent } from "react";
 import { query, score, search, words } from "@/lib/search";
+import type { Souvent } from "@/lib/souvent";
 import { ouvrir, tel } from "@/lib/ouvrir";
 import { long, photo, type Compact } from "@/lib/index-recherche";
 import { fine } from "@/lib/typo";
@@ -26,7 +27,6 @@ const CLE = "qa-recents";
 const lire = (): Recent[] => { try { return JSON.parse(localStorage.getItem(CLE) ?? "[]").slice(0, 5); } catch { return []; } };
 const noter = (h: string, l: string) => { try { localStorage.setItem(CLE, JSON.stringify([{ h, l }, ...lire().filter((r) => r.h !== h)].slice(0, 5))); } catch { /* stockage refusé */ } };
 // Modèles les plus cherchés (ordre de l'usage réel, pilote/usage-lecture.mjs).
-export const SOUVENT = [["ps5", "PS5"], ["iphone", "iPhone"], ["switch-2", "Switch 2"], ["macbook", "MacBook"], ["airpods", "AirPods"], ["tv-oled", "TV Oled"], ["apple-watch", "Apple Watch"], ["dyson", "Dyson"]] as const;
 // Flèches haut et bas : passer du champ aux résultats et entre eux ; Échap : vider, puis quitter.
 function clavier(e: KeyboardEvent<HTMLFormElement>, q: string, vider: () => void) {
   const f = e.currentTarget, champ = f.elements.namedItem("q") as HTMLInputElement, ls = [...f.querySelectorAll<HTMLAnchorElement>(".s-v a, ul a")], i = ls.indexOf(document.activeElement as HTMLAnchorElement);
@@ -34,7 +34,7 @@ function clavier(e: KeyboardEvent<HTMLFormElement>, q: string, vider: () => void
   else if (e.key === "ArrowUp" && ls.length) { e.preventDefault(); (i <= 0 ? champ : ls[i - 1]).focus(); }
   else if (e.key === "Escape" && f.id === "f-hq") { e.preventDefault(); if (q) { vider(); champ.focus(); } else (document.activeElement as HTMLElement)?.blur(); }
 }
-export default function Search({ id = "q" }: { id?: string }) {
+export default function Search({ id = "q", souvent = [] }: { id?: string; souvent?: Souvent }) {
   const [q, setQ] = useState(""), [db, setDb] = useState<Db | null>(null), [rec, setRec] = useState<Recent[]>([]), on = !!db, { items, pages } = db ?? NONE;
   const start = () => { if (db) return; index().then(setDb, () => {}); };
   // Souris : l'index (plus d'1 Mo) ne part que si le pointeur reste un instant sur le champ, pas au simple passage.
@@ -58,7 +58,7 @@ export default function Search({ id = "q" }: { id?: string }) {
     {pop && q && <button type="button" className="s-c" aria-label="Effacer la recherche" onClick={(e) => { setQ(""); (e.currentTarget.form?.elements.namedItem("q") as HTMLInputElement)?.focus(); }}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button>}
     {!q && (tete || (pop && rec.length > 0)) && <div className="s-v" onMouseDown={garde}>
       {rec.length > 0 && <div className="s-r"><b>Récentes</b><button type="button" onClick={() => { try { localStorage.removeItem(CLE); } catch { /* rien */ } setRec([]); }}>Effacer</button><ul role="list">{rec.map((r) => <li key={r.h}><a href={r.h}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v5l3 2M21 12a9 9 0 1 1-9-9 9 9 0 0 1 9 9z" /></svg><span>{r.l}</span></a></li>)}</ul></div>}
-      {tete && <div className="s-p"><b>Souvent cherchés</b><div className="chips">{SOUVENT.map(([s, l]) => <a key={s} href={`/quand-acheter/${s}/`} onClick={va(`/quand-acheter/${s}/`, l)}>{l}</a>)}</div></div>}
+      {tete && <div className="s-p"><b>Souvent cherchés</b><div className="chips">{souvent.length > 0 && souvent.map(([s, l]) => <a key={s} href={`/quand-acheter/${s}/`} onClick={va(`/quand-acheter/${s}/`, l)}>{l}</a>)}</div></div>}
     </div>}
     {/* Index pas encore arrivé : des lignes grisées à la place du vide, le temps du chargement. */}
     {!link && w.length > 0 && !idx && <ul role="list" className="s-sk" aria-busy="true"><li className="sr" role="status">Recherche en cours…</li>{[0, 1, 2, 3].slice(0, pop ? 4 : 3).map((k) => <li key={k} aria-hidden="true"><span>{vignettes && <i className="sk sk-img" />}<i className="sk sk-t" /><i className="sk sk-p" /></span></li>)}</ul>}

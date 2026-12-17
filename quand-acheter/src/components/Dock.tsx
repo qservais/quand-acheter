@@ -2,12 +2,13 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { tel } from "@/lib/ouvrir";
-import Search, { SOUVENT } from "./Search";
+import Search from "./Search";
+import type { Souvent } from "@/lib/souvent";
 import Icon from "./Icon";
 const L = [["/comparer/", "Comparer", "comparer"], ["/baisses/", "Baisses du jour", "baisses"], ["/quand-acheter/", "Quand acheter", "quand"], ["/mes-produits/", "Mes produits", "suivis"], ["/moins-cher/", "Moins cher ailleurs", "moins-cher"], ["/ajouter/", "Faire suivre un produit", "ajouter"]] as const;
 // Ordinateur : la bulle en bas à droite ne garde que les outils, la recherche est dans l’en-tête. Téléphone : panneau de recherche plein écran, outils dessous. Raccourcis et « Souvent cherchés » dans l'ordre de l'usage réel (pilote/usage-lecture.mjs), mêmes liens. S'ouvre et se ferme sans JavaScript (popover natif).
 // Téléphone : plein écran, champ fixe en haut ; la hauteur suit l'espace laissé par le clavier, rien ne se déplace.
-export default function Dock() {
+export default function Dock({ souvent }: { souvent: Souvent }) {
   const p = usePathname(), ref = useRef<HTMLDivElement>(null);
   useEffect(() => { const d = ref.current; if (!d) return;
     const v = window.visualViewport, fit = () => { if (!v || !tel()) { d.style.removeProperty("--vh"); d.style.removeProperty("--vt"); return; } d.style.setProperty("--vh", `${Math.round(v.height)}px`); d.style.setProperty("--vt", `${Math.round(v.offsetTop)}px`); };
@@ -28,8 +29,8 @@ export default function Dock() {
     <div id="raccourcis" ref={ref} popover="auto" role="dialog" aria-label="Recherche et raccourcis" className="dock">
       <button type="button" className="dock-x" popoverTarget="raccourcis" popoverTargetAction="hide" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path className="dx" d="M6 6l12 12M18 6 6 18" /><path className="db" d="M15 5l-7 7 7 7" /></svg></button>
       <p className="dock-h">Outils</p>
-      <Search id="dq" />
+      <Search id="dq" souvent={souvent} />
       <div className="dock-in"><nav aria-label="Raccourcis">{L.map(([h, l, d]) => <a key={h} href={h} aria-current={p.startsWith(h.slice(0, -1)) ? "page" : undefined}><Icon id={d} /><span>{l}</span></a>)}</nav>
-        <div className="dock-f"><b>Souvent cherchés</b><div className="chips">{SOUVENT.map(([s, l]) => <a key={s} href={`/quand-acheter/${s}/`}>{l}</a>)}</div></div></div>
+        <div className="dock-f"><b>Souvent cherchés</b><div className="chips">{souvent.map(([s, l]) => <a key={s} href={`/quand-acheter/${s}/`}>{l}</a>)}</div></div></div>
     </div></>);
 }

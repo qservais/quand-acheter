@@ -1,4 +1,5 @@
 import Ariane from "@/components/Ariane";
+import { indexee } from "@/lib/indexee";
 import Icon from "@/components/Icon";
 import { eur, meta, MONTHS } from "@/lib/data";
 import { off, price, type Item } from "@/lib/collections";
@@ -15,7 +16,7 @@ function Cases({ l }: { l: Item[] }) {
     <span className="gt-p">{eur(price(p))}</span>{off(p) >= 0.05 && <span className="gt-o">−{Math.round(off(p) * 100)} %</span>}</a></li>)}</ul>);
 }
 export default function Page() {
-  const { usages } = cuisine(), bas = promos(), vus = new Set(bas.map((x) => x.p.id)), gs = gammes(), ds = duelsCuisine(), gu = guidesCuisine(), mq = marquesCuisine();
+  const { usages } = cuisine(), bas = promos(), vus = new Set(bas.map((x) => x.p.id)), gs = gammes().filter((x) => indexee(x.f)), ds = duelsCuisine(), gu = guidesCuisine(), mq = marquesCuisine();
   const tiennent = usages.filter((u) => u.items.filter((p) => p.image && !vus.has(p.id)).length >= 8), larges = (4 - (tiennent.length % 4)) % 4;
   // Les rangées font quatre cases : les premières tuiles en prennent deux si besoin, avec huit photos.
   const cases = tiennent.map((u, i) => ({ u, l: vitrine(u.items, vus, i < larges ? 8 : 4) }));

@@ -5,6 +5,10 @@ import type { MetadataRoute } from "next";
 import { SITE_URL } from "../../config/site.mjs";
 import { allProducts, byCategory, categories } from "@/lib/data";
 import { families, members } from "@/lib/families";
+import { indexee } from "@/lib/indexee";
+import { HUB } from "@/lib/apple";
+import { guideOk } from "@/lib/guides-silos";
+import { PAYS } from "@/lib/pays-site";
 import { collections } from "@/lib/collections";
 import { tranches } from "@/lib/tranches";
 import { pasChers } from "@/lib/pas-cher";
@@ -14,6 +18,7 @@ import { GUIDES } from "@/lib/guides";
 import { rayonsSoldes } from "@/lib/soldes";
 import { blocOk, soldesMagasins, vraiesPromos, vraiesPromosOk } from "@/lib/soldes-silo";
 import { LANGUE } from "@/lib/langue";
+import { HUB as ELECTRO, hubOk } from "@/lib/silo-electro";
 import { ADRESSE, mazout } from "@/lib/mazout";
 import { changed, latest, latestAll } from "@/lib/changed";
 import { magasinsBF } from "@/lib/black-friday";
@@ -31,7 +36,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...(LANGUE === "fr" ? [{ url: u("/soldes/dates"), lastModified: all }, { url: u("/soldes/periode-d-attente"), lastModified: all },
       ...(vraiesPromosOk() ? [{ url: u("/soldes/vraies-promos"), lastModified: latest(vraiesPromos().map((x) => x.p)) }] : []),
       ...soldesMagasins().filter((x) => x.ok).map((x) => ({ url: SITE_URL + x.path, lastModified: latest(x.suivis) }))] : []),
-    ...families.map((x) => ({ url: u(`/quand-acheter/${x.slug}`), lastModified: latest(members(x)) })),
+    // Familles ouvertes aux moteurs seulement (lib/indexee, seuils de tous les silos) ; hub Apple sur le site belge en français seulement.
+    ...families.filter(indexee).map((x) => ({ url: u(`/quand-acheter/${x.slug}`), lastModified: latest(members(x)) })),
+    ...(LANGUE === "fr" && PAYS === "BE" ? [{ url: SITE_URL + HUB, lastModified: all }] : []),
+    // Page d'entrée du silo électroménager (lib/silo-electro) : site belge en français, indexable seulement.
+    ...(LANGUE === "fr" && PAYS === "BE" && hubOk() ? [{ url: SITE_URL + ELECTRO, lastModified: all }] : []),
     ...(mazout() ? [{ url: SITE_URL + ADRESSE, lastModified: mazout()!.jour }] : []),
     ...collections().filter((c) => c.ok).map((c) => ({ url: SITE_URL + c.path, lastModified: latest(c.items) })),
     ...magasins().filter((m) => m.ok).map((m) => ({ url: SITE_URL + m.path, lastModified: latest(m.items) })),
@@ -43,6 +52,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...pasChers().filter((x) => x.ok).map((x) => ({ url: SITE_URL + x.path, lastModified: latest(x.items) })),
     ...pagesTcg().filter((x) => x.ok).map((x) => ({ url: SITE_URL + x.path, lastModified: latest(x.items) })),
     ...duels().map((d) => ({ url: u(`/comparer/${d.slug}`), lastModified: latest([...d.a.list, ...d.b.list]) })),
-    ...GUIDES.filter((g) => blocOk(g.bloc)).map((g) => ({ url: u(`/guides/${g.slug}`), lastModified: g.updated })),
+    ...GUIDES.filter(guideOk).map((g) => ({ url: u(`/guides/${g.slug}`), lastModified: g.updated })),
     ...allProducts().filter(ficheOuverte).map((p) => ({ url: u(`/produit/${p.slug}`), lastModified: changed(p) }))];
 }

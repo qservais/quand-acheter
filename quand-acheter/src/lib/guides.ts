@@ -1,9 +1,13 @@
 import { anAchat, sales } from "./events";
 import { GUIDES_FR } from "../../config/langues.mjs";
 import { MORE } from "./guides-data";
+import { SILOS } from "./guides-silos";
 import { LANGUE } from "./langue";
 import { PAYS } from "./pays-site";
-export type Guide = { slug: string; topic: string; cat?: string | null; short: string; title: string; description: string; updated: string; answer: string; resume?: string[]; sections: { h: string; p: string[] }[]; sources: { name: string; url: string }[]; familles?: string[]; questions?: { q: string; r: string }[]; annuel?: boolean; bloc?: "decembre" | "courbe" | "bf" | "quoi" };
+import { GUIDE, guideOk } from "./ecouteurs-silo";
+export type Guide = { slug: string; topic: string; cat?: string | null; short: string; title: string; description: string; updated: string; answer: string; resume?: string[]; sections: { h: string; p: string[] }[]; sources: { name: string; url: string }[]; familles?: string[]; questions?: { q: string; r: string }[]; annuel?: boolean; bloc?: "decembre" | "courbe" | "bf" | "quoi";
+  // Silos « quand acheter » (lib/guides-silos) : bloc de maillage du silo et bloc de données du guide (src/components/BlocSilos.tsx).
+  silo?: "tv" | "apple"; donnees?: "ces" | "iphone" };
 // Articles reliés au silo soldes (docs/seo/2026-12-16-silo-soldes-calendrier-editorial.md) : règles sourcées et conseils dans le texte,
 // chiffres seulement dans leur bloc de données (src/components/BlocSoldes.tsx), recalculés à chaque publication.
 // Site belge en français seulement : textes pas encore traduits (wanneerkopen.com) et règles belges (pas sur la variante France).
@@ -33,6 +37,18 @@ const SOLDES: Guide[] = [
       { h: "Comment s’en servir", p: ["Rayon marqué « bon moment » : comparez le prix soldé avec le plus bas des 30 jours précédents, puis achetez.", "Autre rayon : un prix soldé peut rester plus haut que celui de son bon mois. Notez ce mois et créez une alerte de prix sur la fiche du produit."] }],
     sources: [SPF] },
 ];
+// Article du silo écouteurs (src/lib/ecouteurs-silo.ts) : ses chiffres dans son bloc (src/components/EcouteursSilo.tsx), recalculés à chaque publication.
+// Créé seulement quand les relevés le rendent vrai (guideOk) ; site belge en français seulement, comme le silo soldes.
+const ECOUTEURS: Guide[] = [
+  { slug: GUIDE, topic: "Son", cat: "ecouteurs-casques", short: "Génération d’avant ou nouvelle ?", title: "Écouteurs et casques : la génération d’avant est-elle moins chère ?", updated: "2026-12-17",
+    description: "AirPods, Sony, Bose, Galaxy Buds, JBL : chaque jour, nous comparons l’ancienne et la nouvelle génération au prix le plus bas en stock.",
+    answer: "Pas toujours. L’ancienne génération reste en vente après l’arrivée de la nouvelle, mais son prix ne suit pas forcément : comparez les deux au prix du jour, en stock, avant de choisir.",
+    sections: [
+      { h: "Ce que nous comparons", p: ["Pour chaque gamme numérotée par sa marque (WH-1000XM5 puis XM6, AirPods Pro 2 puis 3, Galaxy Buds3 puis Buds4…), nous prenons le prix en stock le plus bas de chaque génération, relevé chez le magasin de chaque fiche dans les deux derniers jours. L’offre d’un autre magasin affichée sur une fiche n’entre pas dans la comparaison.", "La date donnée pour la plus récente est celle de son premier prix connu sur le site, pas une date de sortie officielle."] },
+      { h: "Lire l’écart", p: ["Chaque génération antérieure est comparée à la plus récente de sa gamme, pas à celle qui la suit directement : quand une gamme compte trois générations, la plus ancienne est marquée « 2 générations avant ».", "Le plus bas connu de chaque génération montre si son prix du jour a déjà été plus bas."] },
+      { h: "Comment choisir", p: ["Si l’ancienne est nettement moins chère et déjà à son plus bas connu, c’est le bon moment. Sinon, suivez son prix sur sa fiche : vous serez prévenu dès qu’elle baisse."] }],
+    sources: [{ name: "Comment nous relevons les prix", url: "/methodologie/" }] },
+];
 // « soldes-belgique » est fusionné dans /soldes/ (redirection 301) : une seule page sur les soldes.
 const FIRST: Guide[] = [
   { slug: "vraie-promo", topic: "Prix et promos", short: "Reconnaître une vraie promo", title: "Comment reconnaître une vraie promotion ?", updated: "2026-12-16", bloc: "courbe",
@@ -59,9 +75,9 @@ const FIRST: Guide[] = [
 const hiver = () => { const n = new Date(), t = n.toISOString().slice(0, 10), y = n.getUTCFullYear(); return (sales(y)[0].to >= t ? y : y + 1).toString(); };
 const remplir = (t: string) => t.replaceAll("{an}", String(anAchat())).replaceAll("{hiver}", hiver());
 const annee = (g: Guide): Guide => !g.annuel ? g : { ...g, title: remplir(g.title), description: remplir(g.description) };
-export const GUIDES: Guide[] = [...FIRST, ...MORE, ...(LANGUE === "fr" && PAYS === "BE" ? SOLDES : [])].map(annee);
+export const GUIDES: Guide[] = [...FIRST, ...MORE, ...(LANGUE === "fr" && PAYS === "BE" ? [...SOLDES, ...SILOS] : []), ...(LANGUE === "fr" && PAYS === "BE" && guideOk() ? ECOUTEURS : [])].map(annee);
 // Articles du silo soldes, liés depuis ses pages (src/components/SoldesSilo.tsx).
-if (LANGUE === "fr") for (const g of SOLDES) if (!GUIDES_FR.has(g.slug)) throw new Error(`Guide « ${g.slug} » : à ajouter à GUIDES_FR (config/langues.mjs), il n’a pas de jumelle.`);
+if (LANGUE === "fr") for (const g of [...SOLDES, ...SILOS]) if (!GUIDES_FR.has(g.slug)) throw new Error(`Guide « ${g.slug} » : à ajouter à GUIDES_FR (config/langues.mjs), il n’a pas de jumelle.`);
 export const GUIDES_SOLDES = ["acheter-decembre-ou-attendre-soldes", "soldes-ou-black-friday", "quoi-acheter-soldes-hiver", "vraie-promo"];
 // Contrôle à la publication : un guide annuel dont le titre affiche une année passée bloque ; les autres sont seulement signalés.
 // On juge la plus petite année du titre : un titre qui cite aussi une année future (« PS6 en 2028 ») est jugé sur l'autre.

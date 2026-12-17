@@ -3,13 +3,19 @@ import BonASavoir from "@/components/BonASavoir";
 import EspacePub from "@/components/EspacePub";
 import Facts from "@/components/Facts";
 import BlocSoldes, { chapeau } from "@/components/BlocSoldes";
-import { blocOk } from "@/lib/soldes-silo";
+import { guideOk } from "@/lib/guides-silos";
+import { BlocGuideSilo } from "@/components/BlocSilos";
+import QuandSilo from "@/components/QuandSilo";
 import SoldesSilo from "@/components/SoldesSilo";
+import { EcouteursGuide } from "@/components/EcouteursSilo";
+import { GUIDE as GUIDE_ECOUTEURS } from "@/lib/ecouteurs-silo";
 import { kind, slugify } from "@/lib/collections";
 import { duels } from "@/lib/versus";
 import { fromFamily } from "@/lib/models";
 import { FAMILIES } from "../../../../config/families.mjs";
-import type { Family } from "@/lib/families";
+import { families, type Family } from "@/lib/families";
+import { SILO } from "@/lib/consoles-silo";
+import { indexee } from "@/lib/indexee";
 import { page as share } from "@/lib/share";
 import { notFound } from "next/navigation";
 import { GUIDES } from "@/lib/guides";
@@ -25,13 +31,15 @@ const get = (s: string) => GUIDES.find((g) => g.slug === s);
 // « L’essentiel » : les points écrits pour le guide, sinon chaque partie résumée par sa première phrase.
 // Un point « Titre : texte » met le titre en gras, quand il est court.
 const DP = (LANGUE as string) === "nl" ? ": " : "\u00a0: ";
-const phrase = (t: string) => { const f = t.match(/^.+?[.!?](?=\s|$)/)?.[0] ?? t; return /^\p{Lu}[\p{Ll}’]/u.test(f) ? f[0].toLowerCase() + f.slice(1) : f; };
+// Première phrase d'une section, en minuscule après « titre : » ; un nom propre (marque, magasin, fête) garde sa majuscule (« Apple a présenté… »).
+const PROPRE = /^(Apple|Samsung|Sony|Nintendo|Microsoft|Google|Xiaomi|Huawei|LG|TCL|Philips|Panasonic|Bose|Dyson|Lego|Coolblue|Bol|Amazon|Black|Cyber|Prime|Noël|Pâques|Belgique|France|Europe)\b/u;
+const phrase = (t: string) => { const f = t.match(/^.+?[.!?](?=\s|$)/)?.[0] ?? t; return /^\p{Lu}[\p{Ll}’]/u.test(f) && !PROPRE.test(f) ? f[0].toLowerCase() + f.slice(1) : f; };
 const coupe = (t: string): [string, string] => { const m = t.match(/^(.{2,48}?)\s?:\s(.+)$/); return m ? [m[1], m[2]] : ["", t]; };
 const points = (g: NonNullable<ReturnType<typeof get>>): [string, string][] => g.resume?.map(coupe) ?? g.sections.map((s) => [s.h, phrase(s.p[0])]);
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const g = get((await params).slug); if (!g) return {};
-  // Guide du silo soldes sans données suffisantes (lib/soldes-silo, blocOk) : en ligne, hors index et hors plan du site.
-  return { ...share({ title: g.title, description: g.description, path: `/guides/${g.slug}/`, img: `guide-${g.slug}` }), ...(blocOk(g.bloc) ? {} : { robots: { index: false, follow: true } }) };
+  // Guide d'un silo (soldes, TV) sans données suffisantes (lib/guides-silos, guideOk) : en ligne, hors index et hors plan du site.
+  return { ...share({ title: g.title, description: g.description, path: `/guides/${g.slug}/`, img: `guide-${g.slug}` }), ...(guideOk(g) ? {} : { robots: { index: false, follow: true } }) };
 }
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const g = get((await params).slug); if (!g) notFound();
@@ -55,7 +63,8 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const nomMois = (m: number) => new Date(Date.UTC(2026, m - 1, 15)).toLocaleDateString((LANGUE as string) === "nl" ? "nl-BE" : "fr-BE", { month: "long", timeZone: "UTC" });
   // Espace publicitaire (336 × 280, 300 × 250 sur téléphone) après la 5e partie, sinon la dernière ; loin de « Bon à savoir » (2e) et des baisses (3e) : après les parties d’un guide court.
   const iPub = g.sections.length > 4 ? 4 : g.sections.length - 1 >= 3 ? g.sections.length - 1 : -1;
-  const near = [...new Set([...kin.slice(0, 2), ...peer, ...kin, ...turn])].slice(0, 4);
+  // Liens seulement vers des guides ouverts aux moteurs (lib/guides-silos, guideOk).
+  const near = [...new Set([...kin.slice(0, 2), ...peer, ...kin, ...turn])].filter(guideOk).slice(0, 4);
   // Une baisse que le guide montre déjà (« En baisse en ce moment », prix du rayon) ne revient pas dans l’espace.
   const pubGuide = <EspacePub page="guide" cat={g.cat ?? undefined} exclure={[...mid.map((x) => x.p.id), ...picks.map((p) => p.id)]} />;
   return (<article className="guide"><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson([crumbs(["Guides", "/guides/"], [g.title]), ld, ...(g.questions?.length ? [{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: g.questions.map((x) => ({ "@type": "Question", name: x.q, acceptedAnswer: { "@type": "Answer", text: x.r } })) }] : [])]) }} />
@@ -64,6 +73,8 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     {g.sections.map((s, i) => <Fragment key={s.h}><section id={slugify(s.h)}><h2>{s.h}</h2>{s.p.map((t) => <p key={t}>{t}</p>)}</section>
       {/* Articles du silo soldes : leurs chiffres (calculés à chaque publication) après la première partie. */}
       {i === 0 && g.bloc && <BlocSoldes id={g.bloc} />}
+      {i === 0 && g.donnees && <BlocGuideSilo id={g.donnees} />}
+      {i === 0 && g.slug === GUIDE_ECOUTEURS && <EcouteursGuide />}
       {i === Math.min(1, g.sections.length - 1) && <div className="bas-g"><BonASavoir page="guide" guide={g.slug} rayon={g.cat ?? undefined} /></div>}
       {i === Math.min(2, g.sections.length - 1) && mid.length >= 2 && <aside className="g-mid" aria-label="En baisse en ce moment"><h2>En baisse en ce moment</h2><div className="products">{mid.map((x) => <div key={x.p.id} className="deal"><ProductCard p={x.p} /><p><b>−{Math.round(x.d.off * 100)} %</b> sous son prix habituel ({eur(x.d.median)})</p></div>)}</div></aside>}
       {i === iPub && pubGuide}</Fragment>)}
@@ -74,10 +85,11 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     {g.sources.length > 0 && <section className="sources"><h2>Sources</h2><ul role="list">{g.sources.map((s) => <li key={s.url}><a href={s.url} rel="noopener">{s.name}</a></li>)}</ul></section>}
         {c && picks.length > 1 && <div className="g-buy"><h2>{c.name} : les prix du moment</h2><Facts items={[{ l: "En stock", v: here.length }, { l: "Prix", v: <>{rond(prices[0])} à {rond(prices.at(-1)!)}</> }, { l: "La moitié à moins de", v: rond(prices[Math.floor(prices.length / 2)]) }]} /><div className="products">{picks.map((p) => <ProductCard key={p.id} p={p} />)}</div><p className="all"><a className="btn" href={`/meilleur-moment-pour-acheter/${c.slug}/`}>Tous les produits : {c.name.toLowerCase()}</a></p></div>}
     {c && topMois.length > 1 && <section className="g-bas"><h2>Ce que montrent nos relevés</h2><p>Sur les {vieux.length} produits de ce rayon dont le prix est relevé sur dix mois ou plus, voici les mois où ils ont atteint leur prix le plus bas connu :</p><ul>{topMois.map(([m, n]) => <li key={m}><b>{nomMois(m)}</b>{DP}{n > 1 ? `${n} produits` : "1 produit"}</li>)}</ul><p className="muted">Un mois récent peut ressortir simplement parce que les prix y sont mieux suivis. <a href={`/meilleur-moment-pour-acheter/${c.slug}/`}>Le calendrier du rayon</a> explique les périodes favorables.</p></section>}
-    {c && <><h2>Par budget et par modèle</h2><div className="chips">{kind("budget").filter((x) => x.cat === c.slug).map((x) => <a key={x.slug} href={x.path}>{x.h1}</a>)}{duels().filter((d) => d.a.cat === c.slug).slice(0, 6).map((d) => <a key={d.slug} href={`/comparer/${d.slug}/`}>{d.a.full} ou {d.b.full}</a>)}<a href={`/meilleur-moment-pour-acheter/${c.slug}/`}>Quand acheter {c.one}</a></div></>}
+    {c && <><h2>Par budget et par modèle</h2><div className="chips">{kind("budget").filter((x) => x.cat === c.slug).map((x) => <a key={x.slug} href={x.path}>{x.h1}</a>)}{duels().filter((d) => d.a.cat === c.slug).slice(0, 6).map((d) => <a key={d.slug} href={`/comparer/${d.slug}/`}>{d.a.full} ou {d.b.full}</a>)}{/* Silo consoles : les filles indexées, avec leur requête pour ancre (lib/consoles-silo). */}{families.filter((x) => x.cat === c.slug && SILO.includes(x.slug) && indexee(x)).map((x) => <a key={x.slug} href={`/quand-acheter/${x.slug}/`}>Quand acheter {x.one}</a>)}<a href={`/meilleur-moment-pour-acheter/${c.slug}/`}>Quand acheter {c.one}</a></div></>}
     {/* Lien vers la méthode : d’où viennent les prix et le verdict cités dans le guide. */}
     {c && <p className="muted">Comment les prix de ce guide sont relevés et jugés : <a href="/methodologie/">notre méthode</a>.</p>}
     {g.bloc && <SoldesSilo ici={`/guides/${g.slug}/`} rayons={false} />}
+    {g.silo && <QuandSilo silo={g.silo} ici={`/guides/${g.slug}/`} />}
     <h2>À lire aussi</h2><div className="gl two">{near.map((x) => <a key={x.slug} href={`/guides/${x.slug}/`}><span><b>{x.title}</b><small>{x.description}</small></span></a>)}</div>
     {!c && <><h2>Par catégorie</h2><div className="chips">{navCategories.map((x) => <a key={x.slug} href={`/meilleur-moment-pour-acheter/${x.slug}/`}>{x.name}</a>)}</div></>}
   </article>);

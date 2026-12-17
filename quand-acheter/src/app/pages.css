@@ -169,3 +169,14 @@ html[data-q] #liste,html[data-q] .jump-bar,html[data-q] .site-foot{display:none!
 .frise-rep li.fin{padding:0 8px 0 0;border-left:0;border-right:2px solid var(--ink);transform:translateX(-100%)}
 @media (max-width:760px){.qa-table.sd-t td{white-space:normal;padding-left:0;overflow-wrap:anywhere}.qa-table.sd-t tbody th{min-width:0;overflow-wrap:anywhere}.qa-table.sd-t tr{grid-template-columns:minmax(0,1fr) auto}}
 .frise-ici.deb span{left:0;transform:none}.frise-ici.fin span{left:auto;right:0;transform:none}
+/* Silos « quand acheter » TV et Apple (src/components/CycleAnnee.tsx, BlocTv.tsx, BlocApple.tsx) : cycle de l'année, fourchette de prix, générations, rumeurs. */
+.cy{margin:20px 0}.cy-g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;margin:0;padding:0;list-style:none}.cy-m{padding:8px 0;border-radius:8px;background:var(--sand);text-align:center;font-size:13px;color:var(--muted)}.cy-m.now{outline:2px solid var(--ink);color:var(--ink);font-weight:600}
+.cy-ph{grid-row:2;padding:6px 8px;border-radius:8px;background:var(--fog);font-size:13px;line-height:1.3;overflow-wrap:anywhere}.cy-ph b{display:block}.cy-ph.vente{background:var(--good);color:var(--paper)}.cy-ph.r3{grid-row:3}
+.cy-rep{display:flex;flex-wrap:wrap;gap:4px 18px;margin:10px 0 0;padding:0;list-style:none;font-size:14px}.cy-rep li::before{content:"● ";color:var(--good)}.cy-rep li.rum::before{color:var(--muted)}
+.cy-quand{display:none}
+@media (max-width:760px){.cy-m{font-size:11px;padding:6px 0}.cy-g{row-gap:6px}.cy-ph,.cy-ph.r3{grid-column:1/-1!important;grid-row:auto;display:flex;flex-wrap:wrap;gap:0 8px;align-items:baseline;font-size:14px}.cy-ph b{display:inline}.cy-quand{display:inline;color:inherit;opacity:.8}.cy-ph span{flex-basis:100%;font-size:13px}}
+.fq{margin:20px 0}.fq-bar{position:relative;height:44px;border-radius:12px;background:var(--sand)}.fq-bar i{position:absolute;top:14px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--muted);opacity:.55}.fq-bar i.bas{background:var(--good);opacity:1;top:12px;width:14px;height:14px;margin-left:-7px}
+.fq-bar u{position:absolute;top:6px;bottom:6px;width:2px;background:var(--ink);text-decoration:none}.fq-ech{display:flex;justify-content:space-between;margin-top:6px;font-size:14px;color:var(--muted)}
+.ag{margin:16px 0;padding:0;list-style:none;display:grid;gap:8px}.ag li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:10px 14px;border-radius:var(--r);background:var(--sand)}.ag li.neuf{outline:2px solid var(--good)}.ag small{grid-column:1/-1;color:var(--muted)}
+.rum{margin:12px 0;padding:12px 14px;border-left:4px solid var(--muted);border-radius:0 var(--r) var(--r) 0;background:var(--fog)}.rum p{margin:4px 0}.rum em{font-style:normal;font-weight:600}
+.silo h3{margin-top:14px}

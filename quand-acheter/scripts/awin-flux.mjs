@@ -190,32 +190,54 @@ for (const f of actifs) {
   } catch (e) { lus[f.fid] = null; console.log(`[flux awin] ${f.nom} (${f.fid}) : ${e.message}`); if (CACHE && !/colonnes/.test(e.message)) await fs.rm(path.join(CACHE, `${f.fid}.maj`), { force: true }); }
 }
 // Flux produits Daisycon (programmes qui nous ont acceptés) : lien public lié à notre média, sans clé. Rangés dans p sous « d<programme> »
-// (champ awin de config/merchants.mjs). Le lien du flux est déjà un lien de suivi Daisycon : on garde l'adresse du magasin (paramètre dl),
-// en version française, et config/merchants.mjs remet le suivi au clic.
-const DAISYCON = [{ programme: 17333, nom: "Lotana", site: "https://www.lotana.be/", langue: "nl", fr: (chemin) => chemin.replace(/^nl\//, "fr/") }];
+// (champ awin de config/merchants.mjs). flux : [langue, locale_id] ; le premier fait foi (lien, stock), les autres ne servent qu'à confirmer le prix.
+// adresse(x) : ce qui est gardé comme lien de l'offre (vide : offre écartée).
+// - Lotana : le lien du flux est déjà un lien de suivi Daisycon ; on garde l'adresse du magasin (paramètre dl), en version française,
+//   et config/merchants.mjs remet le suivi au clic.
+// - LEGO (programme Rakuten revendu par Daisycon) : aucune locale belge dans le flux (nl-nl, fr-fr, de-de, en-ie au 17 décembre 2026). Prix gardé seulement
+//   s'il est le même à lego.com/fr-fr et à lego.com/nl-nl (les deux voisins de la boutique belge ; vrai pour 1 613 produits sur 1 613 ce jour-là).
+//   Lien : celui du flux (produit Rakuten compris), page fr-be à la place de fr-fr (les adresses lego.com ne changent que par la locale).
+const DAISYCON = [
+  { programme: 17333, nom: "Lotana", flux: [["nl", 1]], port: true,
+    adresse: (x) => { const dl = new URL(x.link).searchParams.get("dl"); return dl ? new URL(decodeURIComponent(dl).replace(/^\//, "").replace(/^nl\//, "fr/"), "https://www.lotana.be/").href : ""; } },
+  { programme: 18488, nom: "LEGO", flux: [["fr", 5], ["nl", 1]], port: false,
+    adresse: (x) => {
+      const u = new URL(x.link), dl = u.searchParams.get("dl") ?? "";
+      if (u.origin !== "https://bdt9.net" || !/^link\?id=\w+&offerid=\d+\.\d+&type=15&murl=https%3A%2F%2Fwww\.lego\.com%2Ffr-fr%2Fproduct%2F[\w-]+$/.test(dl)) return "";
+      u.searchParams.set("dl", dl.replace("%2Ffr-fr%2F", "%2Ffr-be%2F")); return u.href;
+    } },
+];
+const lireDaisycon = async (programme, [langue, locale]) => {
+  const r = await fetch(`https://daisycon.io/datafeed/?media_id=458049&standard_id=1&language_code=${langue}&locale_id=${locale}&type=JSON&program_id=${programme}&html_transform=none&rawdata=false&encoding=utf8&general=false`, { signal: AbortSignal.timeout(600e3) });
+  if (!r.ok || r.status === 204) throw new Error(`HTTP ${r.status} (${langue}, locale ${locale})`);
+  return ((await r.json()).datafeed?.programs ?? []).flatMap((prog) => prog.products ?? []);
+};
+const codeDe = (x) => [x.ean, x.gtin].map((e) => cle(e ?? "")).find((e) => e.length >= 8 && eans.has(e));
 for (const d of DAISYCON) {
-  const mid = `d${d.programme}`; let lignes = 0, gardees = 0;
+  const mid = `d${d.programme}`; let lignes = 0, gardees = 0, ecarts = 0;
   try {
-    const r = await fetch(`https://daisycon.io/datafeed/?media_id=458049&standard_id=1&language_code=${d.langue}&locale_id=1&type=JSON&program_id=${d.programme}&html_transform=none&rawdata=false&encoding=utf8&general=false`, { signal: AbortSignal.timeout(600e3) });
-    if (!r.ok) throw new Error(`HTTP ${r.status}`);
-    for (const prog of (await r.json()).datafeed?.programs ?? []) for (const { product_info: x, update_info: u } of prog.products ?? []) {
+    // Prix des autres locales, par code-barres suivi.
+    const autres = [];
+    for (const f of d.flux.slice(1)) { const m = new Map(); for (const { product_info: x } of await lireDaisycon(d.programme, f)) { const c = codeDe(x); if (c) m.set(c, montant(x.price)); } autres.push(m); }
+    for (const { product_info: x, update_info: u } of await lireDaisycon(d.programme, d.flux[0])) {
       lignes++;
       if (u?.status && u.status !== "active") continue;
       if (x.condition && x.condition !== "new") continue;
-      const code = [x.ean, x.gtin].map((e) => cle(e ?? "")).find((e) => e.length >= 8 && eans.has(e)); if (!code) continue;
+      const code = codeDe(x); if (!code) continue;
       const prix = montant(x.price); if (!(prix > 0)) continue;
+      if (autres.some((m) => m.get(code) !== prix)) { ecarts++; continue; }
       const stock = /^(1|true|yes)$/i.test(String(x.in_stock ?? "")) ? 1 : 0;
-      let url = ""; try { const dl = new URL(x.link).searchParams.get("dl"); if (dl) url = new URL(d.fr(decodeURIComponent(dl).replace(/^\//, "")), d.site).href; } catch {}
+      let url = ""; try { url = d.adresse(x); } catch {}
       const g = eans.get(code), ancien = p[g]?.[mid];
       if (!ancien || stock > ancien[1] || (stock === ancien[1] && prix < ancien[0])) { (p[g] ||= {})[mid] = [prix, stock, url]; if (!ancien) gardees++; }
-      // Fiche produit : marque et photos (le flux est en néerlandais : ses textes ne vont pas sur le site en français).
+      // Fiche produit : marque et photos (textes du flux non repris : flux en néerlandais, ou rayons en anglais pour LEGO).
       // images : [{ size: small | medium | large, location }] (flux du 15 décembre 2026) : la plus grande de chaque photo.
       const l0 = Array.isArray(x.images) ? x.images : [], grandes = l0.filter((y) => y?.size === "large"), im = (grandes.length ? grandes : l0).map((y) => (typeof y === "string" ? y : y?.location ?? y?.url)).filter((y) => typeof y === "string");
-      // delivery_time : un nombre seul (« 2 »), sans unité dans le flux : pas repris. price_shipping : frais de port en euros.
-      noterInfos(g, mid, d.langue === "fr", { m: x.brand, c: x.category_path, co: x.color_primary, i: im, l: x.delivery_description, f: x.price_shipping != null ? String(x.price_shipping) : "" });
+      // delivery_time : un nombre seul (« 2 »), sans unité dans le flux : pas repris. price_shipping : frais de port en euros (pas pour LEGO : ceux d'un autre pays).
+      noterInfos(g, mid, false, { m: x.brand, c: x.category_path, co: x.color_primary, i: im, l: x.delivery_description, f: d.port && x.price_shipping != null ? String(x.price_shipping) : "" });
     }
     lus[mid] = { mid, nom: d.nom, lignes, gardees };
-    console.log(`[flux daisycon] ${d.nom} (${d.programme}) : ${lignes} produits, ${gardees} suivis`);
+    console.log(`[flux daisycon] ${d.nom} (${d.programme}) : ${lignes} produits, ${gardees} suivis${d.flux.length > 1 ? `, ${ecarts} écartés (prix différent selon le pays)` : ""}`);
   } catch (e) { lus[mid] = null; console.log(`[flux daisycon] ${d.nom} (${d.programme}) : ${e.message}`); }
 }
 // v : 2 = flux d'occasion écartés ; le site ignore les relevés plus anciens (scripts/bol-flux-appliquer.mjs).

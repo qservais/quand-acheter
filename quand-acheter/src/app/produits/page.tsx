@@ -1,6 +1,7 @@
 import Arrows from "@/components/Arrows";
 import { page as share } from "@/lib/share";
 import Filter from "@/components/Filter";
+import { souvent } from "@/lib/souvent";
 import { best } from "@/lib/offers";
 import { chefs } from "@/lib/variantes";
 import ProductCard from "@/components/ProductCard";
@@ -23,6 +24,6 @@ function Vide() {
 // Sans JavaScript, rien n'est masqué ; si l'appli ne démarre pas, tout réapparaît au bout de 8 s.
 const ATTENTE = '(function(){try{var q=new URLSearchParams(location.search).get("q");if(q&&q.trim()){var d=document.documentElement;d.setAttribute("data-q","");setTimeout(function(){d.removeAttribute("data-q")},8000)}}catch(e){}})()';
 export default function Page() {
-  return (<><h1>Tous les produits</h1><script dangerouslySetInnerHTML={{ __html: ATTENTE }} /><Filter total={live().length} vide={<Vide />} /><div className="jump-bar"><nav className="jump" aria-label="Aller à une catégorie">{categories.map((c) => <a key={c.slug} href={`#${c.slug}`}>{c.name}</a>)}</nav><Arrows of=".jump" label="Faire défiler les catégories" /></div>
+  return (<><h1>Tous les produits</h1><script dangerouslySetInnerHTML={{ __html: ATTENTE }} /><Filter total={live().length} vide={<Vide />} souvent={souvent()} /><div className="jump-bar"><nav className="jump" aria-label="Aller à une catégorie">{categories.map((c) => <a key={c.slug} href={`#${c.slug}`}>{c.name}</a>)}</nav><Arrows of=".jump" label="Faire défiler les catégories" /></div>
     <div id="liste">{categories.map((c) => <section key={c.slug} id={c.slug} className="lot lot-full"><h2>{c.name}</h2><div className="products edge full">{pick(c.slug).map((p) => <ProductCard key={p.id} p={p} modele />)}</div><a className="more" href={`/meilleur-moment-pour-acheter/${c.slug}/`}>Voir les {byCategory(c.slug).length} produits</a></section>)}</div></>);
 }

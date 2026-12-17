@@ -20,7 +20,9 @@ import { gapList, gaps, kind } from "@/lib/collections";
 import { cyberMonday, nextSales } from "@/lib/events";
 import { duels } from "@/lib/versus";
 import { deals } from "@/lib/deals";
-import { families } from "@/lib/families";
+import { indexees } from "@/lib/indexee";
+// Liens de l’accueil : familles indexées seulement (lib/indexee, seuils de tous les silos).
+const families = indexees();
 import { featuredAccueil, GUIDES } from "@/lib/guides";
 import { date, quote, set } from "@/lib/market";
 import { fine } from "@/lib/typo";

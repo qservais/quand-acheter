@@ -1,7 +1,9 @@
 import { byCategory, univers, inStock, navCategories } from "@/lib/data";
 import { deals } from "@/lib/deals";
 import { gaps, kind } from "@/lib/collections";
-import { families } from "@/lib/families";
+import { indexees } from "@/lib/indexee";
+// Liens du menu : familles ouvertes aux moteurs seulement (lib/indexee, seuils de tous les silos), comme le plan du site.
+const families = indexees();
 import { FEATURED } from "@/lib/guides";
 import Logo from "./Logo";
 import Icon from "./Icon";

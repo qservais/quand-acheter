@@ -6,7 +6,8 @@ import { FAMILIES } from "../../config/families.mjs";
 import { indexableFr, releveFr } from "./fiche-pays";
 import { duels } from "./versus";
 import { PAS_EN_FRANCE } from "../../config/merchants.mjs";
-import { GUIDES_FR } from "../../config/langues.mjs";
+import { GUIDES_FR, QA_FR } from "../../config/langues.mjs";
+import { filleOuverteFr } from "./smartphones-silo";
 const iso = (d: Date) => d.toISOString().slice(0, 10), at = (y: number, m: number, d: number) => new Date(Date.UTC(y, m - 1, d));
 const plus = (d: Date, j: number) => new Date(+d + j * 864e5);
 import { mercredis, soldesFr } from "./soldes-fr";
@@ -27,7 +28,9 @@ export function frenchDays(y: number) {
 export const rayonsFr = () => navCategories;
 // Pages belges sans jumelle France ouverte aux moteurs : elles parlent des magasins ou des prix belges (noindex sur /fr/).
 // Silo soldes : seules les dates (/soldes/dates/ <-> /fr/soldes/dates/) ont une jumelle ; rayons, magasins, période d’attente et vraies promos sont belges.
-const BELGES = [/^\/magasin\//, /^\/black-friday\/[^/]+\/$/, /^\/quand-acheter\/mazout\/$/, /^\/quand-acheter\/apple\/$/, /^\/barometre\/$/, /^\/moins-cher\/$/, /^\/baisses\/$/, /^\/newsletter\/$/, /^\/mes-produits\/$/, /^\/soldes\/(?!dates\/$).+\/$/, (c: string) => { const g = /^\/guides\/([^/]+)\/$/.exec(c); return !!g && GUIDES_FR.has(g[1]); }];
+const BELGES = [/^\/magasin\//, /^\/black-friday\/[^/]+\/$/, /^\/quand-acheter\/mazout\/$/, /^\/quand-acheter\/apple\/$/, /^\/barometre\/$/, /^\/moins-cher\/$/, /^\/baisses\/$/, /^\/newsletter\/$/, /^\/mes-produits\/$/, /^\/soldes\/(?!dates\/$).+\/$/, (c: string) => { const g = /^\/guides\/([^/]+)\/$/.exec(c); return !!g && GUIDES_FR.has(g[1]); },
+  // Silo électroménager : page d’entrée et filles en français de Belgique seulement (QA_FR, config/langues.mjs).
+  (c: string) => { const q = /^\/quand-acheter\/([^/]+)\/$/.exec(c); return !!q && QA_FR.has(q[1]); }];
 // Pages propres à la France, sans jumelle belge.
 export const SEULES_FR = new Set(["/fr/french-days/"]);
 // La variante France (scripts/france.mjs, Worker sur quandacheter.com/fr/*) est-elle en ligne ? Le job « neuf » de publier.yml
@@ -52,9 +55,10 @@ export function versFr(chemin: string): string | null {
   // Un modèle qui n'a que de ces fiches n'y existe pas, ni le duel : pas de lien vers une page absente.
   const d = /^\/comparer\/([^/]+)\/$/.exec(chemin); if (d) { const x = duels().find((y) => y.slug === d[1]); return x && [x.a, x.b].every((m) => m.list.some((p) => !PAS_EN_FRANCE.has(p.merchant))) ? `/fr${chemin}` : null; }
   if (chemin.startsWith(RAYON)) return category(chemin.slice(RAYON.length).replace(/\/$/, "")) ? `/fr${chemin}` : null;
+  // Filles du silo smartphones : même seuil sur les fiches livrables en France (lib/smartphones-silo, filleOuverteFr).
   // « Quand acheter » d'une famille : la variante France la construit avec ses fiches (sans bol) ; jumelle seulement si elle y existe (3 fiches au moins)
   // et y est ouverte aux moteurs (lib/families, ouverture : même calcul sur les seules fiches livrables en France).
-  const q = /^\/quand-acheter\/([^/]+)\/$/.exec(chemin); if (q) { const f = (FAMILIES as unknown as Family[]).find((x) => x.slug === q[1]); if (!f) return null;
+  const q = /^\/quand-acheter\/([^/]+)\/$/.exec(chemin); if (q) { if (!filleOuverteFr(q[1])) return null; const f = (FAMILIES as unknown as Family[]).find((x) => x.slug === q[1]); if (!f) return null;
     const ps = membresDans(f, live().filter((p) => !PAS_EN_FRANCE.has(p.merchant))); return ps.length >= 3 && ouverture(f, ps).ok ? `/fr${chemin}` : null; }
   return `/fr${chemin}`;
 }

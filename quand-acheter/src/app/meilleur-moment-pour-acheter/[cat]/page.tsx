@@ -19,7 +19,8 @@ import ProductCard from "@/components/ProductCard";
 import { chefs, groupe } from "@/lib/variantes";
 import { facing } from "@/lib/facings";
 import { univers, UniversHaut } from "@/lib/facings/univers";
-import { families, ouverte } from "@/lib/families";
+import { families } from "@/lib/families";
+import { indexee } from "@/lib/indexee";
 import { REPERE, TvCycle, TvVerdict } from "@/components/BlocSilos";
 import QuandSilo from "@/components/QuandSilo";
 import { GUIDES } from "@/lib/guides";
@@ -40,6 +41,10 @@ import { joursJusqua, soldesProches } from "@/lib/events";
 import { rayonsSoldes } from "@/lib/soldes";
 import { jeu, quand } from "@/lib/tcg-sorties";
 import { verdictMois } from "@/lib/verdict-mois";
+import { MerePc } from "@/components/SiloPcPortables";
+import { SmartphonesMere, SmartphonesTete } from "@/components/SmartphonesSilo";
+import SiloElectro from "@/components/SiloElectro";
+import { EcouteursMere } from "@/components/EcouteursSilo";
 
 export const dynamicParams = false;
 export function generateStaticParams() { return categories.map((c) => ({ cat: c.slug })); }
@@ -104,11 +109,11 @@ export default async function Page({ params }: { params: Promise<{ cat: string }
   return (<>
     {(f?.habille && f.Haut || hab) && ps.length ? <div className={hab ? `fc-tete u-tete u-${hab}-tete rz full` : `fc-tete fc-${f!.id}-tete rz full`}>
       <Ariane l={fil} /><h1 className="h-ic"><Icon id={c.slug} className="ic-xl" /><span>{f?.h1 ? fine(f.h1(c)) : <>Quand acheter {c.one} ?</>}</span></h1>
-      {ligne}{c.slug === "televiseurs" && <TvVerdict />}
+      {ligne}{c.slug === "televiseurs" && <TvVerdict />}<SmartphonesTete c={c} />
       {hab ? <UniversHaut ps={ps} /> : f?.Haut && <f.Haut c={c} ps={ps} cartes={cartes} />}
     </div> : <>
-    <Ariane l={fil} /><h1 className="h-ic"><Icon id={c.slug} className="ic-xl" /><span>{f?.h1 ? fine(f.h1(c)) : <>Quand acheter {c.one} ?</>}</span></h1>
-    {ligne}{c.slug === "televiseurs" && <TvVerdict />}
+    <Ariane l={fil} /><h1 className="h-ic"><Icon id={c.slug} className="ic-xl" /><span>{f?.h1 ? fine(f.h1(c)) : <>Quand acheter {c.one} ?</>}</span></h1>
+    {ligne}{c.slug === "televiseurs" && <TvVerdict />}<SmartphonesTete c={c} />
     </>}
     {!ps.length && suite}
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson([crumbs(...fil, [c.name]), { "@context": "https://schema.org", "@type": "FAQPage", dateModified: day, mainEntity: faq.map((x) => ({ "@type": "Question", name: x.q, acceptedAnswer: { "@type": "Answer", text: x.a } })) }, { "@context": "https://schema.org", "@type": "ItemList", name: c.name, numberOfItems: Math.min(240, cartes.length), itemListElement: cartes.slice(0, 240).map((p, i) => ({ "@type": "ListItem", position: i + 1, name: p.name, url: `${SITE_URL}/produit/${p.slug}/` })) }]) }} />
@@ -124,7 +129,11 @@ export default async function Page({ params }: { params: Promise<{ cat: string }
       {navCategories.some((x) => x.slug === c.slug) && <Remind id={`rayon-${c.slug}`} months={c.bestMonths} />}
     </section>
     <BonASavoir page="rayon" rayon={c.slug} />
-    {families.some((x) => x.cat === c.slug && ouverte(x)) && <><h2>Par modèle</h2><div className="chips">{families.filter((x) => x.cat === c.slug && ouverte(x)).map((x) => <a key={x.slug} href={`/quand-acheter/${x.slug}/`}>Quand acheter {x.one}</a>)}</div></>}
+    {c.slug === "ordinateurs-portables" && <MerePc mois={c.bestMonths} />}
+    <SmartphonesMere c={c} />
+    <SiloElectro cat={c.slug} />
+    <EcouteursMere cat={c.slug} />
+    {families.some((x) => x.cat === c.slug && indexee(x)) && <><h2>Par modèle</h2><div className="chips">{families.filter((x) => x.cat === c.slug && indexee(x)).map((x) => <a key={x.slug} href={`/quand-acheter/${x.slug}/`}>Quand acheter {x.one}</a>)}</div></>}
     {(kind("budget").some((x) => x.cat === c.slug) || duRayon(c.slug).length > 0) && <><h2>Par budget</h2><div className="chips">{duRayon(c.slug).map((x) => <a key={x.slug} href={x.path}>{fine(x.short)}</a>)}{kind("budget").filter((x) => x.cat === c.slug).map((x) => <a key={x.slug} href={x.path}>{fine(x.short)}</a>)}</div></>}
     {duels().some((d) => d.a.cat === c.slug) && <><h2>Comparer</h2><div className="chips">{duels().filter((d) => d.a.cat === c.slug).slice(0, 14).map((d) => <a key={d.slug} href={`/comparer/${d.slug}/`}>{d.a.full} ou {d.b.full}</a>)}{/* Au-delà de 14 duels, renvoi vers la liste complète. */}{duels().filter((d) => d.a.cat === c.slug).length > 14 && <a className="plus" href="/comparer/">Toutes les comparaisons</a>}</div></>}
     {jeu(c.slug) && (() => { const j = jeu(c.slug)!, n = j.officiels[0]; return <><h2>Prochaines sorties</h2><div className="chips"><a href={j.path}>{n ? <>Nouvelle extension {j.nom} : {quand(n)}</> : <>Prochaines sorties {j.nom}</>}</a></div></>; })()}

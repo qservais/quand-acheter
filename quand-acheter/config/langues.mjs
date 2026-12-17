@@ -41,6 +41,12 @@ export const GUIDES_FR = new Set(["acheter-decembre-ou-attendre-soldes", "soldes
 // Pages « quand acheter » du site belge en français seulement (silos TV et Apple, config/families.mjs « nl: false », et le hub Apple) : pas de jumelle néerlandaise.
 // La jumelle France d'une famille est jugée à part (src/lib/france.ts, versFr). Vérifié à la construction par src/lib/families.ts.
 export const FAMILLES_FR = new Set(["apple", "iphone-air", "macbook-air", "macbook-pro", "imac", "mac-mini", "ipad-air", "ipad-pro", "ipad-mini", "tv-43-pouces", "tv-50-pouces", "tv-55-pouces", "tv-65-pouces", "tv-75-pouces"]);
+// Silo électroménager (src/lib/silo-electro.ts) : page d’entrée et nouvelles filles, sur le site belge seulement (ni jumelle France, src/lib/france.ts, ni néerlandaise).
+export const QA_FR = new Set(["electromenager", "machine-a-cafe-philips", "machine-krups", "machine-sage", "airfryer-ninja", "robot-ecovacs", "aspirateur-rowenta", "aspirateur-balai-bosch"]);
+// FAMILLES_FR est la seule liste des pages « quand acheter » absentes de wanneerkopen.com (familles, hreflang : autrePage ; src/lib/families.ts les retire du site néerlandais).
+// Ajouts des autres silos : smartphones (Galaxy A, Xiaomi), électroménager (QA_FR), écouteurs.
+for (const s of ["samsung-galaxy-a", "xiaomi", ...QA_FR, "airpods-pro", "airpods-max", "bose-quietcomfort", "galaxy-buds", "ecouteurs-jbl", "casque-sennheiser", "soundcore"]) FAMILLES_FR.add(s);
+GUIDES_FR.add("ecouteurs-generation-precedente"); // article du silo écouteurs (src/lib/guides.ts)
 // duel(slug de ce site) -> slug du même comparatif sur l'autre site, ou null ; bfOk(slug du magasin) : l'autre site a aussi la page Black Friday de ce magasin.
 // Paire néerlandais ↔ France (src/lib/langue.ts) : accueil, pages d'un seul segment et fiches, sur l'adresse belge en français.
 export const paireNlFr = (be) => be === "/" || /^\/[^/]+\/$/.test(be) || /^\/produit\/[^/]+\/$/.test(be);

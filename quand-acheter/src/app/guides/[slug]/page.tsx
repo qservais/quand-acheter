@@ -7,11 +7,15 @@ import { guideOk } from "@/lib/guides-silos";
 import { BlocGuideSilo } from "@/components/BlocSilos";
 import QuandSilo from "@/components/QuandSilo";
 import SoldesSilo from "@/components/SoldesSilo";
+import { EcouteursGuide } from "@/components/EcouteursSilo";
+import { GUIDE as GUIDE_ECOUTEURS } from "@/lib/ecouteurs-silo";
 import { kind, slugify } from "@/lib/collections";
 import { duels } from "@/lib/versus";
 import { fromFamily } from "@/lib/models";
 import { FAMILIES } from "../../../../config/families.mjs";
-import type { Family } from "@/lib/families";
+import { families, type Family } from "@/lib/families";
+import { SILO } from "@/lib/consoles-silo";
+import { indexee } from "@/lib/indexee";
 import { page as share } from "@/lib/share";
 import { notFound } from "next/navigation";
 import { GUIDES } from "@/lib/guides";
@@ -67,6 +71,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       {/* Articles du silo soldes : leurs chiffres (calculés à chaque publication) après la première partie. */}
       {i === 0 && g.bloc && <BlocSoldes id={g.bloc} />}
       {i === 0 && g.donnees && <BlocGuideSilo id={g.donnees} />}
+      {i === 0 && g.slug === GUIDE_ECOUTEURS && <EcouteursGuide />}
       {i === Math.min(1, g.sections.length - 1) && <div className="bas-g"><BonASavoir page="guide" guide={g.slug} rayon={g.cat ?? undefined} /></div>}
       {i === Math.min(2, g.sections.length - 1) && mid.length >= 2 && <aside className="g-mid" aria-label="En baisse en ce moment"><h2>En baisse en ce moment</h2><div className="products">{mid.map((x) => <div key={x.p.id} className="deal"><ProductCard p={x.p} /><p><b>−{Math.round(x.d.off * 100)} %</b> sous son prix habituel ({eur(x.d.median)})</p></div>)}</div></aside>}
       {i === iPub && pubGuide}</Fragment>)}
@@ -77,7 +82,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     {g.sources.length > 0 && <section className="sources"><h2>Sources</h2><ul role="list">{g.sources.map((s) => <li key={s.url}><a href={s.url} rel="noopener">{s.name}</a></li>)}</ul></section>}
         {c && picks.length > 1 && <div className="g-buy"><h2>{c.name} : les prix du moment</h2><Facts items={[{ l: "En stock", v: here.length }, { l: "Prix", v: <>{rond(prices[0])} à {rond(prices.at(-1)!)}</> }, { l: "La moitié à moins de", v: rond(prices[Math.floor(prices.length / 2)]) }]} /><div className="products">{picks.map((p) => <ProductCard key={p.id} p={p} />)}</div><p className="all"><a className="btn" href={`/meilleur-moment-pour-acheter/${c.slug}/`}>Tous les produits : {c.name.toLowerCase()}</a></p></div>}
     {c && topMois.length > 1 && <section className="g-bas"><h2>Ce que montrent nos relevés</h2><p>Sur les {vieux.length} produits de ce rayon dont le prix est relevé sur dix mois ou plus, voici les mois où ils ont atteint leur prix le plus bas connu :</p><ul>{topMois.map(([m, n]) => <li key={m}><b>{nomMois(m)}</b>{DP}{n > 1 ? `${n} produits` : "1 produit"}</li>)}</ul><p className="muted">Un mois récent peut ressortir simplement parce que les prix y sont mieux suivis. <a href={`/meilleur-moment-pour-acheter/${c.slug}/`}>Le calendrier du rayon</a> explique les périodes favorables.</p></section>}
-    {c && <><h2>Par budget et par modèle</h2><div className="chips">{kind("budget").filter((x) => x.cat === c.slug).map((x) => <a key={x.slug} href={x.path}>{x.h1}</a>)}{duels().filter((d) => d.a.cat === c.slug).slice(0, 6).map((d) => <a key={d.slug} href={`/comparer/${d.slug}/`}>{d.a.full} ou {d.b.full}</a>)}<a href={`/meilleur-moment-pour-acheter/${c.slug}/`}>Quand acheter {c.one}</a></div></>}
+    {c && <><h2>Par budget et par modèle</h2><div className="chips">{kind("budget").filter((x) => x.cat === c.slug).map((x) => <a key={x.slug} href={x.path}>{x.h1}</a>)}{duels().filter((d) => d.a.cat === c.slug).slice(0, 6).map((d) => <a key={d.slug} href={`/comparer/${d.slug}/`}>{d.a.full} ou {d.b.full}</a>)}{/* Silo consoles : les filles indexées, avec leur requête pour ancre (lib/consoles-silo). */}{families.filter((x) => x.cat === c.slug && SILO.includes(x.slug) && indexee(x)).map((x) => <a key={x.slug} href={`/quand-acheter/${x.slug}/`}>Quand acheter {x.one}</a>)}<a href={`/meilleur-moment-pour-acheter/${c.slug}/`}>Quand acheter {c.one}</a></div></>}
     {/* Lien vers la méthode : d’où viennent les prix et le verdict cités dans le guide. */}
     {c && <p className="muted">Comment les prix de ce guide sont relevés et jugés : <a href="/methodologie/">notre méthode</a>.</p>}
     {g.bloc && <SoldesSilo ici={`/guides/${g.slug}/`} rayons={false} />}

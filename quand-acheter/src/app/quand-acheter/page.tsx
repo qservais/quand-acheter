@@ -1,17 +1,19 @@
 import Icon from "@/components/Icon";
 import { rayons } from "@/components/Menu";
 import { page as share } from "@/lib/share";
-import { families as toutes, members, ouverte } from "@/lib/families";
+import { families as toutes, members } from "@/lib/families";
+import { indexee } from "@/lib/indexee";
 import { LANGUE } from "@/lib/langue";
 import { PAYS } from "@/lib/pays-site";
 import { HUB } from "@/lib/apple";
 import { MERE } from "@/lib/tv-silo";
-// Familles ouvertes aux moteurs seulement (silos TV et Apple : historique suffisant, lib/families).
-const families = toutes.filter(ouverte);
+// Familles ouvertes aux moteurs seulement (seuils de tous les silos, lib/indexee).
+const families = toutes.filter(indexee);
 import { navCategories, inStock } from "@/lib/data";
 import { crumbs, itemList, ldJson, set } from "@/lib/market";
 import { ADRESSE, mazout } from "@/lib/mazout";
 import Ariane from "@/components/Ariane";
+import { HUB as ELECTRO, hubOk } from "@/lib/silo-electro";
 export const metadata = share({ title: "Quand acheter ? iPhone, PS5, TV, MacBook…", description: "Le meilleur moment pour acheter un iPhone, une PS5, une TV, un MacBook ou un Dyson en Belgique : mois favorables, prix du jour et plus bas connus.", path: "/quand-acheter/", img: "quand-acheter" });
 export default function Page() {
   // Chaque rayon dans sa grande famille, comme dans le menu. Les rayons sans famille du menu restent en fin de liste.
@@ -26,6 +28,7 @@ export default function Page() {
     {/* Silos « quand acheter » (docs/seo/2026-12-17-silos-quand-acheter.md) : leurs mères en tête. */}
     {LANGUE === "fr" && <div className="gl two"><a href={MERE}><span><b>Quand acheter une TV{"\u00a0"}?</b><small>Verdict du jour, cycle des nouvelles gammes et prix par taille d’écran.</small></span></a>
       {PAYS === "BE" && <a href={HUB}><span><b>Quand acheter un produit Apple{"\u00a0"}?</b><small>iPhone, Mac, iPad : calendrier des sorties et prix du jour, gamme par gamme.</small></span></a>}</div>}
+    {LANGUE === "fr" && PAYS === "BE" && hubOk() && <div className="gl two"><a href={ELECTRO}><span><b>Quand acheter son électroménager{"\u00a0"}?</b><small>Les bons mois et les prix relevés, rayon par rayon, marque par marque.</small></span></a></div>}
     {mazout() && <div className="gl two mz-lien"><a href={ADRESSE}><span><b>Quand acheter du mazout{"\u00a0"}?</b><small>Le prix maximum officiel du jour, situé dans l’année écoulée.</small></span></a></div>}
     <nav aria-label="Quand acheter, par rayon" className="uv uv-big">
       <div className="uv-r" role="radiogroup" aria-label="Rayons">{groupes.map((g, i) => <label key={g.name}><input type="radio" name="rayon-quand" defaultChecked={i === 0} />{g.name}</label>)}</div>

@@ -4,6 +4,7 @@ import { best } from "@/lib/offers";
 import { groupe } from "@/lib/variantes";
 import TechTailles from "@/components/facings/tech-tailles";
 import TechGenerations from "@/components/facings/tech-generations";
+import { metaSmartphones } from "@/components/SmartphonesSilo";
 import { annee, capacite, clavier, cm, dalle, fmt, gaming, go, mm, pouces, puce, ram, systeme, tranche, TRANCHES } from "./tech/lire";
 import { ancienne, ecart, GEN_CATS, lignees, recente, suivant, variante, nomVariante } from "./tech/gen";
 import type { Facing, Opt, Repere } from "./types";
@@ -72,6 +73,8 @@ export const tech: Facing = {
     return null;
   },
   meta: (c) => {
+    // Smartphones : titre et description du silo (src/components/SmartphonesSilo.tsx).
+    const sp = c.slug === "smartphones" ? metaSmartphones(c) : null; if (sp) return sp;
     if (!ECRAN.has(c.slug) && !GEN_CATS.has(c.slug)) return null;
     const st = stock(c), n = st.length, g = GEN_CATS.has(c.slug) ? gainMax(c.slug) : 0;
     const t = ECRAN.has(c.slug) ? TRANCHES[c.slug].map((x) => ({ x, l: st.filter((p) => tranche(c.slug, pouces(p.name, c.slug)) === x && best(p).stock) })).sort((a, b) => b.l.length - a.l.length)[0] : null;

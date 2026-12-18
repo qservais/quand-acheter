@@ -24,6 +24,25 @@ Le bilan du lundi ajoute : les 5 chiffres sur 7 jours comparés à la semaine d'
 
 ---
 
+## 2026-12-18 — rodage
+
+**État** : ✅ tout tourne. Relevé fait (`lastRun` 18/12 00:57, relevé de 06:50 réussi), flux bol de 07:50 et flux bol/Awin appliqués, publications réussies (05:52, 06:50, 06:52, 07:51), les deux sites en 200. La publication réparée hier par #450 tient : depuis le 17/12 à 12:46, aucune publication en échec (quelques-unes annulées par la suivante). À noter : `main` repart d'un seul commit depuis le 17/12 à 13:56 (l'historique d'avant n'y est plus). Le journal et les fichiers sont intacts.
+**Chiffres d'hier (17/12)** : 113 visites BE dans Web Analytics (82 sur quandacheter.com, 31 sur wanneerkopen.com) · **73 clics** (140 la veille) · 95,9 % payés (70 payés : bol 28, DreamLand 17, Amazon.fr 12, Coolblue 8, Amazon BE 4, Conrad 1, LEGO.com 1 ; Joybuy 2 comptés non payés) · relevé ok · publication ok. Awin : 3 ventes en attente sur 7 jours (Coolblue 3). bol : 13 ventes ouvertes sur 7 jours, rapport importé ce matin (04:26). Daisycon : LEGO et Lotana acceptés, 9 en attente, 0 vente. Objectif ×3 : 70 clics payés hier (base 56 : ×1,25 ; cible 170) ; 16 ventes sur 7 jours (base 8 : ×2,0 ; cible 24).
+**Baisse des clics** : les visites belges ne bougent pas (113 contre 107), mais le total des visites passe de 489 à 232, surtout depuis la France (Amazon.fr : 12 clics contre 30). Vérifié : le compteur `clics.js` est en ligne, inchangé, et les liens marchands de la fiche PS5 sont corrects (DreamLand, Coolblue, bol, Amazon). Pas une panne. À suivre demain.
+**Contrôle des actions passées** :
+- #375 / #378 premier écran « Quand acheter » — attendu : des clics de zone `quand` (0 avant) et des clics marchands depuis `/quand-acheter/ps5/` — constaté : 32 clics `quand` du 11 au 17/12 (0 du 4 au 10/12), dont 19 de clics marchands depuis `/quand-acheter/ps5/` ; le bouton « Voir » est en ligne sur les deux sites (tenu). Mais 0 clic `quand` le 17/12, jour où #449 a modifié ces pages : à surveiller.
+- #437 Conrad BE — 1 clic le premier jour en ligne. Contrôle : 24/12 (au moins 3 par jour).
+- #450 publication réparée — attendu : publication verte — constaté : verte depuis le 17/12 08:40 (tenu).
+- #408 titre « Décrivez votre besoin » — contrôle : 23/12.
+- #395 mois favorables cliquables — contrôle : 20/12.
+- #185 pages soldes — positions le 24/12, visites le 5/01 (pas encore).
+**Fait aujourd'hui** : rien. Le propriétaire a fusionné 6 PR hier (#449 silos « quand acheter », #451 et #452 LEGO.com, #453 fiches techniques, #454 page pilote, #448 baisse du moment). On mesure leur effet et la baisse des clics avant de toucher aux pages.
+**En attente du propriétaire** : rien de neuf. Supprimer les branches déjà fusionnées `pilote/lettre-liste-vide`, `pilote/lastrun-sans-marchand` et `pilote/france-fiche-ouverte`, si elles existent encore après la remise à zéro de `main`.
+**Réponses au propriétaire** : rien (aucun commentaire, aucune décision, aucune demande).
+**Usage** : 6 clics rageurs sur les liens d'offres des fiches (`.po a`) en 7 jours : c'est nouveau. Les clics rageurs passent de 4 à 17 sur l'ensemble du site. Les clics morts sur le verdict (`div.pp-call`) restent hauts : 32 en 7 jours, plus 3 rageurs. Sur téléphone, 32 % des clics des fiches se font dans le premier écran (33,1 % hier).
+**Recherche** : rien de notable (Search Console toujours arrêtée au 14/12). `/soldes/` en position 8,4 à 9,3 sur trois recherches « soldes … 2027 belgique » (496 affichages, 0 clic).
+**Prochaine idée** : le 20/12, relire `div.pp-call` et `.po a` après une semaine de #446 en ligne. Les métriques comptent Joybuy comme non payé alors que `config/merchants.mjs` le dit accepté le 11/12 : à vérifier dans Awin.
+
 ## 2026-12-17 — rodage
 
 **État** : ⚠️ publication en panne pendant 10 h, réparée ce matin. Relevé du matin fait (`lastRun` 17/12 04:51), flux bol de 07:45 et flux bol/Awin appliqués (07:50), les deux sites en 200 (ancienne version). **Panne** : « Publier le site » échouait depuis le 16/12 à 22:21 UTC (9 échecs) : #444 (fiches NL indexées seulement avec 14 jours de prix) a renommé `listed` en `ficheOuverte` dans la fiche et le plan du site, et `france/patchs.mjs` cherchait encore l'ancien texte. Réparé par #450 (fusionnée). La veille a ouvert #447, qui se fermera seul.

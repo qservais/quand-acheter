@@ -1,6 +1,6 @@
 {
  "jour": "2026-12-17",
- "genere": "2026-12-18T05:50:35.269Z",
+ "genere": "2026-12-18T11:28:30.253Z",
  "visites": {
   "total": 232,
   "belgique": 113,
@@ -294,6 +294,10 @@
     "nom": "Coolblue BE"
    },
    {
+    "id": 86417,
+    "nom": "tink BE"
+   },
+   {
     "id": 127983,
     "nom": "Conrad BE"
    },
@@ -394,10 +398,6 @@
    {
     "id": 81521,
     "nom": "Medpets BE"
-   },
-   {
-    "id": 86417,
-    "nom": "tink BE"
    },
    {
     "id": 125388,
@@ -1133,11 +1133,11 @@
  },
  "couverture": {
   "bol": {
-   "fiches": 24455,
+   "fiches": 24467,
    "avecOffrePayante": 0
   },
   "coolblue": {
-   "fiches": 4625,
+   "fiches": 4636,
    "avecOffrePayante": 0
   },
   "costway": {
@@ -1154,7 +1154,7 @@
   },
   "maxizoo": {
    "fiches": 168,
-   "avecOffrePayante": 9
+   "avecOffrePayante": 10
   },
   "mrbricolage": {
    "fiches": 1382,
@@ -1162,7 +1162,7 @@
   },
   "zooplus": {
    "fiches": 1229,
-   "avecOffrePayante": 289
+   "avecOffrePayante": 290
   },
   "zooplusnl": {
    "fiches": 1109,
@@ -1200,9 +1200,9 @@
   "parStatut": {
    "Open": 13
   },
-  "dernierImport": "2026-12-18T04:26:41.577Z",
+  "dernierImport": "2026-12-18T10:16:44.345Z",
   "synchro": {
-   "quand": "2026-12-18T04:26:41.577Z",
+   "quand": "2026-12-18T10:16:44.345Z",
    "etat": "ok",
    "lignes": 18
   }

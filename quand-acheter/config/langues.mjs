@@ -25,7 +25,7 @@ export function urlDe(p, db) {
   if (p.merchant === "steam") return `${p.url}?l=dutch`;
   return p.url;
 }
-export const offreNl = (u) => u.replace(/^https:\/\/fr\.alternate\.be\//, "https://www.alternate.be/");
+export const offreNl = (u) => u.replace(/^https:\/\/fr\.alternate\.be\//, "https://www.alternate.be/").replace(/^https:\/\/www\.bol\.com\/be\/fr\//, "https://www.bol.com/be/nl/");
 const inv = (o) => Object.fromEntries(Object.entries(o).map(([a, b]) => [b, a])), F = { vers: SEGMENTS, r: RAYONS, g: GUIDES, f: FAMILLES }, N = { vers: inv(SEGMENTS), r: inv(RAYONS), g: inv(GUIDES), f: inv(FAMILLES) };
 const SEULES = new Set(["produits", "newsletter", "baisses", "barometre", "quand-acheter", "moins-cher", "soldes", "idees-cadeaux", "cuisine", "comparer", "marque", "guides", "calendrier", "ajouter", "confidentialite", "mentions-legales", "cyber-monday", "black-friday", "contact", "a-propos", "methodologie", "robot", "meilleur", "prochaines-sorties"]);
 // « machines-a-cafe-entre-100-et-300-euros » <-> « koffiemachines-tussen-100-en-300-euro » ; « friteuses-air-pas-cher » <-> « airfryers-goedkoop ».

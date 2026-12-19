@@ -24,6 +24,26 @@ Le bilan du lundi ajoute : les 5 chiffres sur 7 jours comparés à la semaine d'
 
 ---
 
+## 2026-12-19 — rodage
+
+**État** : ⚠️ tout tourne, mais le trafic baisse depuis deux jours. Relevé fait (`lastRun` 19/12 00:52, relevé de 07:50 réussi), flux bol et Awin appliqués (06:45), publications réussies (05:52, 06:50, 06:52, 07:52), les deux sites en 200. Rien de cassé.
+**Chiffres d'hier (18/12)** : 63 visites BE dans Web Analytics (113 la veille) ; 21 entrées belges selon notre compteur (50 la veille, 72 le 16/12) · **32 clics** (73 la veille, 140 le 16/12) · 100 % payés (bol 12, Amazon.fr 11, DreamLand 4, Amazon BE 3, Coolblue 1, LEGO.com 1) · relevé ok · publication ok. Awin : 1 vente en attente sur 7 jours (Coolblue 1). bol : 11 ventes ouvertes sur 7 jours, rapport importé ce matin (05:30). Daisycon : LEGO et Lotana acceptés, 9 en attente, 0 vente. Objectif ×3 : 32 clics payés hier (base 56 : ×0,6 ; cible 170) ; 12 ventes sur 7 jours (base 8 : ×1,5 ; cible 24).
+**Baisse du trafic** : elle touche tout en même temps (visiteurs belges, visiteurs de France, clics, ChatGPT 2 entrées contre 12). Vérifié ce matin : robots.txt et sitemaps en ligne, pages en « index, follow » avec la bonne adresse canonique, 69 des 72 pages les plus vues ou cliquées du 13 au 16/12 répondent 200 (les 3 autres sont `/pilote`, protégé). Compteur de clics en ligne. Search Console s'arrête au 15/12 : on ne voit pas encore Google après le 17/12. Pas de panne trouvée. Si la baisse continue demain, ouvrir un ticket `alerte`.
+**Contrôle des actions passées** :
+- #437 Conrad BE — 0 clic hier. Contrôle : 24/12 (au moins 3 par jour).
+- #375 / #378 premier écran « Quand acheter » — 1 clic `quand` hier, 19 sur 7 jours (tenu sur la semaine, à suivre).
+- #395 mois favorables cliquables — contrôle : 20/12.
+- #408 titre « Décrivez votre besoin » — contrôle : 23/12.
+- #185 pages soldes — positions le 24/12, visites le 5/01 (pas encore).
+**Fait aujourd'hui** :
+- #455 (correction, ouverte avec l'étiquette `proposition`) — sur wanneerkopen.com, les offres bol de la barre d'achat et de la liste des offres menaient à la version française de bol (5 liens `bol.com/be/fr` sur la fiche PS5 néerlandaise). Une ligne dans `config/langues.mjs` (`offreNl`) les envoie vers `bol.com/be/nl`, comme le fait déjà le prix bol en direct. Le site français ne change pas. Vérifié : test du remplacement, patchs NL appliqués sans erreur, `tsc` passe, constructions de prévisualisation Cloudflare des deux sites réussies. Pourquoi : priorité 3 (wanneerkopen.com), un visiteur néerlandophone arrive sur un magasin en français. Effet attendu : 0 lien `be%2Ffr` sur la fiche PS5 de wanneerkopen.com après publication, et plus de clics bol depuis wanneerkopen.com (3 clics en tout hier). Contrôle : 26/12. Le pilote n'a pas pu fusionner : l'appel a été refusé par le contrôle automatique de la session.
+- Reste à voir (signalé dans #455) : des fiches dont bol est le magasin principal gardent un lien bol en français quand leur adresse néerlandaise manque dans `data/nl.json`.
+**En attente du propriétaire** : « ok #455 ». Joybuy : les métriques le comptent comme non payé alors que `config/merchants.mjs` le dit accepté le 11/12 ; il n'apparaît dans aucune liste Awin du relevé : à vérifier dans Awin.
+**Réponses au propriétaire** : rien (aucun commentaire, aucune décision, aucune demande). Les branches `pilote/*` déjà fusionnées n'existent plus : rien à supprimer.
+**Usage** : sur les fiches produit, les clics morts sur le verdict (`div.pp-call`) baissent à 28 en 7 jours (32 hier), 3 rageurs. Les 6 clics rageurs sur `.po a` restent. Sur téléphone, 32,6 % des clics des fiches se font dans le premier écran.
+**Recherche** : rien de notable (Search Console toujours arrêtée au 15/12). `/soldes/` en position 8,7 à 9,3 sur trois recherches « soldes … 2027 belgique » (549 affichages, 0 clic).
+**Prochaine idée** : demain 20/12, relire `div.pp-call`, `.po a` et `li.best` ; si le trafic baisse encore, chercher la cause par source (Google, ChatGPT, direct) et ouvrir un ticket `alerte`.
+
 ## 2026-12-18 — rodage
 
 **État** : ✅ tout tourne. Relevé fait (`lastRun` 18/12 00:57, relevé de 06:50 réussi), flux bol de 07:50 et flux bol/Awin appliqués, publications réussies (05:52, 06:50, 06:52, 07:51), les deux sites en 200. La publication réparée hier par #450 tient : depuis le 17/12 à 12:46, aucune publication en échec (quelques-unes annulées par la suivante). À noter : `main` repart d'un seul commit depuis le 17/12 à 13:56 (l'historique d'avant n'y est plus). Le journal et les fichiers sont intacts.

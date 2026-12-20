@@ -16,6 +16,8 @@
 @media (hover:hover){.hv-card:hover{translate:0 -3px;box-shadow:0 0 0 1px #00000014,0 30px 60px -20px #0000003d}.hv-arrow:hover{background:var(--ink);color:var(--paper)}}
 .hv-name{display:flex;flex-direction:column;font-size:17px;font-weight:600;line-height:1.25;min-width:0;max-width:300px}.hv-name small{font-size:14px;font-weight:400;color:var(--muted)}
 .hv-spark{width:120px;height:44px;flex:none;overflow:visible;fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linecap:round}.hv-spark circle{fill:var(--red);stroke:var(--paper);stroke-width:2}
+/* Tablette : sans la courbe, le nom garde assez de place (il passait à un mot par ligne). */
+@media (min-width:761px) and (max-width:1000px){.hv-spark{display:none}.hv-name{flex:1 1 200px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.hv-name :is(small,em){display:block}}
 .hv-price{display:flex;flex-direction:column;white-space:nowrap}.hv-price b{font-size:34px;font-weight:700;line-height:1.05;letter-spacing:-.035em;font-variant-numeric:tabular-nums}.hv-price small{font-size:14px;font-weight:500;font-variant-numeric:tabular-nums}.hv-price .down{color:var(--good)}.hv-price .up{color:var(--up)}
 .hv-arrow{display:grid;place-items:center;flex:none;width:52px;height:52px;padding:0;border:0;border-radius:50%;background:var(--paper);color:var(--ink);box-shadow:0 0 0 1px #0000000f,0 8px 20px -8px #00000026;cursor:pointer;transition:background .25s,color .25s}.hv-arrow svg{width:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .hv :focus-visible:not(input){outline:3px solid var(--ink);outline-offset:3px}

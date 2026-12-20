@@ -52,8 +52,8 @@ export default function Page() {
       <div className="chips">{gu.map((g) => <a key={g.slug} href={`/guides/${g.slug}/`}>{g.short}</a>)}{ds.map((d) => <a key={d.slug} href={`/comparer/${d.slug}/`}>{d.a.full} ou {d.b.full}</a>)}</div></section>}
     <section aria-labelledby="quand"><h2 id="quand">Quand acheter chaque appareil ?</h2>
       {bons.length > 0 && <p className="lead">En {MONTHS[ici - 1]}, c’est un bon mois pour : {bons.slice(0, 5).map((x) => x.c.name.toLowerCase()).join(", ")}.</p>}
-      <div className="qa-wrap" tabIndex={0} role="group" aria-label="Quand acheter chaque appareil"><table className="qa-table sd-c"><thead><tr><th scope="col">Rayon</th><th scope="col">Meilleurs mois</th><th scope="col">Notre conseil</th></tr></thead><tbody>
-        {quand.map(({ c, now, proche }) => <tr key={c.slug}><th scope="row"><a href={rayon(c.slug)}>{c.name}</a></th><td>{mois(c.bestMonths)}</td><td className={now ? "sd-ok" : undefined}>{now ? "Bon moment maintenant" : `Attendre ${MONTHS[proche - 1]}`}</td></tr>)}</tbody></table></div></section>
+      <div className="qa-wrap" tabIndex={0} role="group" aria-label="Quand acheter chaque appareil"><table className="qa-table sd-c sd-t qa-et"><thead><tr><th scope="col">Rayon</th><th scope="col">Meilleurs mois</th><th scope="col">Notre conseil</th></tr></thead><tbody>
+        {quand.map(({ c, now, proche }) => <tr key={c.slug}><th scope="row"><a href={rayon(c.slug)}>{c.name}</a></th><td data-l="Meilleurs mois">{mois(c.bestMonths)}</td><td data-l="Notre conseil" className={now ? "sd-ok" : undefined}>{now ? "Bon moment maintenant" : `Attendre ${MONTHS[proche - 1]}`}</td></tr>)}</tbody></table></div></section>
     <section className="pp-faq qa-faq"><h2>Questions fréquentes</h2>{faq.map((x, i) => <details key={x.q} className="acc" open={i === 0}><summary>{x.q.replace(/ \?/g, " ?")}</summary><p>{x.a}</p></details>)}</section>
     {mq.length > 0 && <section aria-labelledby="marques"><h2 id="marques">Par marque</h2><div className="chips">{mq.map((m) => <a key={m.slug} href={m.path}>{m.h1}</a>)}</div></section>}
   </>);

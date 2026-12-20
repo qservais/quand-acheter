@@ -32,3 +32,11 @@
 /* « Mes produits » pendant la lecture des prix : squelettes à la hauteur des vraies lignes (Mine.tsx). */
 .mi-sk{display:flex;align-items:center;gap:20px;flex:1;min-height:104px;padding:12px 8px 12px 14px}.mi-sk .sk-img{width:80px;height:80px;border-radius:14px}.mi-sk .sk-t{flex:1;max-width:46%}.mine-sk li:nth-child(2n) .sk-t{max-width:58%}.mine-sk .sk{background:linear-gradient(90deg,var(--fog) 30%,var(--paper) 50%,var(--fog) 70%);background-size:300% 100%}
 @media (max-width:760px){.mi-sk{gap:14px;min-height:124px}.mi-sk .sk-img{width:64px;height:64px}}
+/* Longues listes repliées (autres marques, comparatifs et promos d'un rayon) : la suite dans un <details>, tous les liens restent dans la page. */
+.plus-d{margin-top:16px}.plus-d>summary{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px;border-radius:var(--pill);background:var(--sand);font-weight:600;cursor:pointer;list-style:none;transition:background-color .2s}.plus-d>summary::-webkit-details-marker{display:none}
+.plus-d>summary::after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;rotate:45deg;translate:0 -2px;transition:rotate .2s}.plus-d[open]>summary::after{rotate:225deg;translate:0 2px}.plus-d[open]>summary{margin-bottom:14px}
+@media (hover:hover){.plus-d>summary:hover{background:var(--fog)}}
+/* Classement des pages « meilleur » au téléphone : la phrase de chaque choix en entier (elle était coupée à la troisième ligne). */
+@media (max-width:760px){.choix .gl small{display:block;-webkit-line-clamp:none;overflow:visible}}
+/* « Moins cher ailleurs » : le nom du magasin sur une ligne (« Mr Bricolage »). */
+.gaps .g-p small{white-space:nowrap}

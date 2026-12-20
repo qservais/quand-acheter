@@ -72,6 +72,8 @@ body:has(.u-tech-tete) .site-head::before{background:#0b1324;box-shadow:none}bod
 .u-soin-tete .u-k div{border-radius:999px;padding-inline:26px;background:#fffc;box-shadow:0 8px 24px -12px #c9657d66}
 .u-soin-tete .u-k dd{font-weight:600}
 .u-soin .product .shot{border-radius:160px 160px 18px 18px;background:#fbefee}
+/* La pastille de verdict passe en bas de la photo : en haut à gauche, l'arche la coupait. */
+.u-soin .product .tag{top:auto;bottom:12px}
 @media (hover:hover){.u-soin .product:hover .shot{transform:translateY(-3px);box-shadow:0 16px 30px -18px #c9657d99}}
 
 /* Bricolage et jardin : panneau perforé sur la droite, ruban de chantier en bas ; repères en plaques vissées. */

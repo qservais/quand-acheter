@@ -23,6 +23,9 @@ function calculer(p: Product): Offer[] {
 // Plus bas prix en stock chez un magasin suivi mais non montré (non rémunéré) : tant qu'il est sous nos offres, la fiche ne dit pas « le moins cher ».
 export const prixCache = (p: Product): number | null => { const l = Object.entries(load()[p.id] ?? {}).filter(([id, o]) => Date.now() - Date.parse(o.d) < 8 * 864e5 && surCeSite(id) && o.s === 1 && !lien(id, o.u)).map(([, o]) => o.p); return l.length ? Math.min(...l) : null; };
 export const best = (p: Product) => offers(p)[0];
+// « Plus bas connu » à afficher à côté d'un prix du jour : jamais au-dessus de ce prix. Le prix du jour est la meilleure offre tous vendeurs, l'historique
+// celui du seul magasin de la fiche : quand l'offre en stock passe sous cet historique, le plus bas connu est le prix du jour, à sa date (jour : true).
+export const plusBas = (p: Product, o: Offer = best(p)): { p: number; d: string; jour: boolean } => { const lo = p.history.reduce((a, b) => (b.p < a.p ? b : a)); return o.stock && o.price < lo.p ? { p: o.price, d: o.date.slice(0, 10), jour: true } : { p: lo.p, d: lo.d, jour: false }; };
 export const others = (p: Product) => Object.keys(load()[p.id] ?? {}).length;
 export type Priced = ReturnType<typeof withVerdict>;
 // Page utile aux moteurs : un vrai historique, ou au moins deux marchands à comparer.

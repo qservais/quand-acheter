@@ -1,7 +1,7 @@
 import Ariane from "@/components/Ariane";
 import Icon from "@/components/Icon";
 import Name from "@/components/Name";
-import { best } from "@/lib/offers";
+import { best, plusBas } from "@/lib/offers";
 import { eur, inStock, live, meta, MONTHS, navCategories, withVerdict } from "@/lib/data";
 import { magasins } from "@/lib/magasins";
 import { attente, joursJusqua, nextSales, sales } from "@/lib/events";
@@ -54,18 +54,24 @@ export default function Page() { const run = meta().lastRun?.slice(0, 10) ?? "";
     { q: "Un magasin peut-il solder n’importe quel produit ?", a: "Non. Le produit doit avoir été proposé à la vente pendant au moins 30 jours avant les soldes et être encore en stock à leur début." },
     { q: "Le high-tech est-il soldé ?", a: "Les soldes concernent surtout la mode. En high-tech, les baisses visent plutôt les fins de série : comparez avec le plus bas prix connu." }];
   const rows = navCategories.map((c) => ({ c, l: live().map(withVerdict).filter((p) => p.category === c.slug && inStock(p) && new Set(p.history.map((h) => h.d)).size >= 3).sort((a, b) => b.history.length - a.history.length).slice(0, 5) })).filter((x) => x.l.length >= 2);
+  // Tableau des prix : les dix premières lignes visibles, la suite repliée dans la page (plusieurs centaines de lignes : 108 000 px de haut sur téléphone, FAQ et dates hors d'atteinte).
+  // Plus bas connu : jamais au-dessus du prix du jour (lib/offers, plusBas).
+  const VISIBLES = 10, tous = rows.flatMap(({ l }) => l);
+  const tableau = (l: typeof tous, label: string) => <div className="qa-wrap" tabIndex={0} role="group" aria-label={label}><table className="qa-table sd-t qa-et"><thead><tr><th scope="col">Produit</th><th scope="col">Aujourd’hui</th><th scope="col">Plus bas connu</th></tr></thead><tbody>{l.map((p) => { const pb = plusBas(p), o = best(p); return <tr key={p.id}><th scope="row"><a href={`/produit/${p.slug}/`}><Name name={p.name} /></a></th><td data-l="Aujourd’hui"><b>{eur(o.price)}</b>{!o.own && <small>{o.name}</small>}</td><td data-l="Plus bas connu">{eur(pb.p)}<small>{date(pb.d)}</small></td></tr>; })}</tbody></table></div>;
   return (<><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson([crumbs([`${s.name} ${year}`]), { "@context": "https://schema.org", "@type": "FAQPage", ...(run ? { dateModified: run } : {}), mainEntity: faq.map((x) => ({ "@type": "Question", name: x.q, acceptedAnswer: { "@type": "Answer", text: x.a } })) }]) }} />
     <Ariane l={[[`${s.name} ${year}`, "/soldes/"]]} />
     <h1 className="h-ic"><Icon id="soldes" className="ic-xl" /><span>{s.name} {year} en Belgique</span></h1><div className="sd-top"><p className="sd-n"><b>{n}</b><span>{open ? (n === 1 ? "dernier jour des soldes" : "jours de soldes restants") : n === 1 ? "jour avant les soldes" : "jours avant les soldes"}</span></p>
       <p className="lead">{reponse}{veille && ` C’est un jour plus tôt que d’habitude : le ${date(lendemain)} tombe un dimanche.`}{open && ` ${etat}`}</p></div>
     <div className="g-sum"><h2>L’essentiel</h2><ul>{essentiel.map(([b, t]) => <li key={b}><b>{b}</b>{"\u00a0"}: {t}</li>)}</ul></div>
     {conseils.length > 0 && <><h2>Attendre les soldes ou acheter maintenant ?</h2><p className="stat">Les mois où les prix de chaque rayon sont habituellement les plus bas, selon notre calendrier d’achat.</p>
-      <div className="qa-wrap" tabIndex={0} role="group" aria-label="Attendre les soldes ou acheter maintenant"><table className="qa-table sd-c sd-t"><thead><tr><th scope="col">Rayon</th><th scope="col">Meilleurs mois</th><th scope="col">Notre conseil</th></tr></thead><tbody>
-        {conseils.map(({ c, bon, now, proche }) => <tr key={c.slug}><th scope="row"><a href={`/soldes/${c.slug}/`}>{c.name}</a></th><td>{liste(c.bestMonths)}</td><td className={bon ? "sd-ok" : now ? "sd-mt" : undefined}>{bon ? "Attendre les soldes" : now ? "Acheter maintenant" : `Attendre ${MONTHS[proche - 1]}`}</td></tr>)}</tbody></table></div></>}
+      <div className="qa-wrap" tabIndex={0} role="group" aria-label="Attendre les soldes ou acheter maintenant"><table className="qa-table sd-c sd-t qa-et"><thead><tr><th scope="col">Rayon</th><th scope="col">Meilleurs mois</th><th scope="col">Notre conseil</th></tr></thead><tbody>
+        {conseils.map(({ c, bon, now, proche }) => <tr key={c.slug}><th scope="row"><a href={`/soldes/${c.slug}/`}>{c.name}</a></th><td data-l="Meilleurs mois">{liste(c.bestMonths)}</td><td data-l="Notre conseil" className={bon ? "sd-ok" : now ? "sd-mt" : undefined}>{bon ? "Attendre les soldes" : now ? "Acheter maintenant" : `Attendre ${MONTHS[proche - 1]}`}</td></tr>)}</tbody></table></div></>}
     {chez.length > 0 && <><h2>Les vraies promos par magasin</h2><p className="stat">Aujourd’hui, sous le prix habituel du produit.</p><div className="chips">{chez.map((m) => <a key={m.slug} href={m.path}>{m.name} · {m.baisses.length}</a>)}</div></>}
     <h2>{open ? "Le bon prix à viser" : "Les prix avant les soldes"}</h2><p className="stat">Prix du <time dateTime={run}>{date(run)}</time>.</p>
-    <div className="qa-wrap" tabIndex={0} role="group" aria-label="Prix avant les soldes"><table className="qa-table sd-t"><thead><tr><th scope="col">Produit</th><th scope="col">Aujourd’hui</th><th scope="col">Plus bas connu</th></tr></thead><tbody>{rows.flatMap(({ l }) => l.map((p) => { const lo = p.history.reduce((a, b) => (b.p < a.p ? b : a)), o = best(p); return <tr key={p.id}><th scope="row"><a href={`/produit/${p.slug}/`}><Name name={p.name} /></a></th><td><b>{eur(o.price)}</b>{!o.own && <small>{o.name}</small>}</td><td>{eur(lo.p)}<small>{date(lo.d)}</small></td></tr>; }))}</tbody></table></div>
-    {rayonsSoldes().length > 0 && <><h2>Les vraies remises par rayon</h2><div className="chips">{rayonsSoldes().map((c) => <a key={c.slug} href={`/soldes/${c.slug}/`}>{c.name}</a>)}</div></>}
+    {tableau(tous.slice(0, VISIBLES), "Prix avant les soldes")}
+    {tous.length > VISIBLES && <details className="az"><summary>Voir les {(tous.length - VISIBLES).toLocaleString("fr-BE")} autres produits</summary>{tableau(tous.slice(VISIBLES), "Prix avant les soldes, suite")}</details>}
+    {rayonsSoldes().length > 0 && <><h2>Les vraies remises par rayon</h2><div className="chips">{rayonsSoldes().slice(0, 12).map((c) => <a key={c.slug} href={`/soldes/${c.slug}/`}>{c.name}</a>)}</div>
+      {rayonsSoldes().length > 12 && <details className="az az-c"><summary>Voir les {rayonsSoldes().length - 12} autres rayons</summary><div className="chips">{rayonsSoldes().slice(12).map((c) => <a key={c.slug} href={`/soldes/${c.slug}/`}>{c.name}</a>)}</div></details>}</>}
     <section className="pp-faq qa-faq"><h2>Questions fréquentes</h2>{faq.map((x, i) => <details key={x.q} className="acc" open={i === 0}><summary>{x.q.replace(/ \?/g, " ?")}</summary><p>{x.a}</p></details>)}</section>
     <h2>Les prochaines dates</h2><ul className="dates">{[...sales(Number(year)), ...sales(Number(year) + 1)].filter((x) => x.from >= s.from).slice(0, 4).map((x) => <li key={x.from}><b>{x.name}</b><span>du {date(x.from)} au {date(x.to)}</span></li>)}</ul>
     {silo && <p><a href="/soldes/dates/">Calendrier des soldes, fin des soldes et règle légale</a> ; <a href="/soldes/periode-d-attente/">la période d’attente</a>.</p>}

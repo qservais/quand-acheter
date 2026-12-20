@@ -2,8 +2,12 @@
 // « phare » par rayon (le moins cher en stock qui a une photo) pour les fiches au survol. Rien de mesuré par mois :
 // l'historique des prix est trop court, la répartition repose sur les mois favorables connus.
 import { navCategories, groups, groupe, byCategory, withVerdict, inStock, MONTHS } from "./data";
+import { sales } from "./events";
 
-export const EVENEMENTS: Record<number, string[]> = { 1: ["Soldes d’hiver, dès le 3 janvier"], 3: ["Nouveaux téléviseurs"], 7: ["Soldes d’été, dès le 1er juillet", "Prime Day"], 8: ["Rentrée scolaire"], 9: ["Nouveaux iPhone"], 11: ["Singles Day", "Black Friday", "Cyber Monday"], 12: ["Fêtes de fin d’année"] };
+// Début des prochaines soldes d'hiver (i = 0) et d'été (i = 1) : la date de lib/events (un 3 janvier ou un 1er juillet qui tombe un dimanche avance au samedi),
+// la même que sur les pages rayon, pas une date en dur.
+const debut = (i: 0 | 1, now = new Date()) => { const y = now.getUTCFullYear(), t = now.toISOString().slice(0, 10), j = Number([sales(y)[i], sales(y + 1)[i]].find((s) => s.to >= t)!.from.slice(8)); return j === 1 ? "1er" : String(j); };
+export const EVENEMENTS: Record<number, string[]> = { 1: [`Soldes d’hiver, dès le ${debut(0)} janvier`], 3: ["Nouveaux téléviseurs"], 7: [`Soldes d’été, dès le ${debut(1)} juillet`, "Prime Day"], 8: ["Rentrée scolaire"], 9: ["Nouveaux iPhone"], 11: ["Singles Day", "Black Friday", "Cyber Monday"], 12: ["Fêtes de fin d’année"] };
 
 export type Phare = { slug: string; nom: string; image: string; prix: number };
 export type Mois = { n: number; nom: string; evenements: string[]; rayons: { slug: string; name: string }[]; parUnivers: { nom: string; n: number }[]; phares: Phare[] };

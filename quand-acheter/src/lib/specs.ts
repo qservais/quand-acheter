@@ -111,13 +111,27 @@ export const joli = (v: string) => v
   .replace(/(\d)\s*Mega ?pixels?\b/gi, "$1 Mpx").replace(/^(\d+)\.(\d+)(\s|$)/, "$1,$2$3");
 const sans = (t: string) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
 // Les caractéristiques à montrer en premier : celles du rayon trouvées dans la fiche, puis les communes (puissance, poids…).
-export function cles(cat: string, s: Specs | null, n = 8): [string, string][] {
+// Site néerlandais : la fiche technique est relevée en français (catalogue bol lu en français, flux français). Une valeur n'y est gardée que si elle se lit
+// dans les deux langues : oui / non et couleur simple, rendus par TRAD (ces libellés sont traduits avec le reste du site) ; chiffres et unités courtes
+// (« 256 Go », « 5000 mAh », « 120 Hz ») ; nom propre d'une caractéristique qui n'en porte que (processeur, système, dalle…). Tout le reste est écarté
+// (« Rouge bordeaux », « 30 heures », « Sans fil »).
+const TRAD: Record<string, string> = { oui: "Oui", non: "Non", noir: "Noir", blanc: "Blanc", gris: "Gris", bleu: "Bleu", rouge: "Rouge", vert: "Vert", jaune: "Jaune", rose: "Rose", argent: "Argent", orange: "Orange", violet: "Violet", beige: "Beige", marron: "Marron" };
+const FRANCAIS = /[àâçéèêëîïôùûüœ]|\b(oui|non|avec|sans|et|ou|de|du|des|le|la|les|un|une|en|par|pour|sur|pas|aucune?|inclus|pouce(s)?|heures?|jours?|ans?|noir|blanc|gris|bleu|rouge|vert|jaune|rose|argent|or|classe|type|fil|oreille|tactile|couleurs?)\b/i;
+const NOMS = new Set<Cle>([PROC, OS, DALLE, GPU, RESOL, CONNEX]);
+const dansLesDeuxLangues = (c: Cle, v: string): string | null => {
+  const t = TRAD[v.trim().toLowerCase()]; if (t) return t;
+  if (FRANCAIS.test(v)) return null;
+  return NOMS.has(c) || /^[A-G]\+{0,3}$/.test(v.trim()) || (/\d/.test(v) && (v.match(/[A-Za-zÀ-ÿ]+/g) ?? []).every((m) => m.length <= 4)) ? v : null;
+};
+// neutre : site néerlandais, seulement les valeurs lisibles dans les deux langues.
+export function cles(cat: string, s: Specs | null, n = 8, neutre = false): [string, string][] {
   if (!s?.g?.length) return [];
   const tout = s.g.flatMap(([, l]) => l).map(([k, v]) => [sans(k), v] as const), out: [string, string][] = [], vus = new Set<string>();
-  for (const [lib, re, ex] of [...(PAR[cat] ?? []), ...COMMUNS]) {
+  for (const c of [...(PAR[cat] ?? []), ...COMMUNS]) {
+    const [lib, re, ex] = c;
     if (out.length >= n || vus.has(lib)) continue;
-    const t = tout.find(([k, v]) => re.test(k) && !ex?.test(k) && v.length <= 80);
-    if (t) { out.push([lib, joli(t[1])]); vus.add(lib); }
+    const t = tout.find(([k, v]) => re.test(k) && !ex?.test(k) && v.length <= 80), v = t ? (neutre ? dansLesDeuxLangues(c, joli(t[1])) : joli(t[1])) : null;
+    if (v) { out.push([lib, v]); vus.add(lib); }
   }
   return out;
 }

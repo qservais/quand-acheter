@@ -28,6 +28,9 @@ function transformer(f, src) {
     const morceaux = (t) => t.split(/(\{\d+(?:~[^}]*)?\})/).filter((x) => x !== "").map((x) => { const m = x.match(/^\{(\d+)(?:~([^}]*))?\}$/); return m ? { i: Number(m[1]), x: m[2] } : { t: x }; });
     const v = (n) => {
       if (ts.isImportDeclaration(n) || ts.isLiteralTypeNode(n) && !estAxe(n)) return n;
+      // Ponctuation néerlandaise : pas d'espace avant « : ; ? ! ». Une espace écrite en dur dans le JSX ({"\u00a0"}: ou {" "}:), hors des textes du dictionnaire, disparaît.
+      if (ts.isJsxExpression(n) && n.expression && ts.isStringLiteral(n.expression) && /^[ \u00a0\u202f]$/.test(n.expression.text) && n.parent && (ts.isJsxElement(n.parent) || ts.isJsxFragment(n.parent))) {
+        const ch = n.parent.children, s = ch[ch.indexOf(n) + 1]; if (s && ts.isJsxText(s) && /^[:;?!]/.test(s.text)) return F.createJsxExpression(undefined, F.createStringLiteral("")); }
       if (ts.isJsxElement(n) || ts.isJsxFragment(n)) {
         const ch = n.children, brut = []; let k = "", a = false;
         for (const c of ch) { if (ts.isJsxText(c)) { const t = jsxNet(c.text); if (lettres(t)) a = true; k += t; } else if (ts.isJsxExpression(c) && !c.expression) continue; else if (ts.isJsxExpression(c) && ts.isStringLiteral(c.expression) && !/^\s*$/.test(c.expression.text)) { k += c.expression.text; a ||= lettres(c.expression.text); } else if (ts.isJsxExpression(c) && ts.isStringLiteral(c.expression)) k += c.expression.text; else { k += `{${brut.length}}`; brut.push(c); } }

@@ -8,7 +8,7 @@
 .lg-k{display:flex;flex-wrap:wrap;gap:22px 14px;margin:0}
 .lg-k div{--c:#d6232a;position:relative;display:flex;flex-direction:column-reverse;gap:2px;min-width:132px;padding:14px 18px 16px;border-radius:6px;background:var(--c);color:#fff;box-shadow:inset 0 -5px 0 #0003,0 6px 14px -8px #0006}
 .lg-k div::before{content:"";position:absolute;left:12px;right:12px;top:-8px;height:8px;background:radial-gradient(ellipse 10px 9px at 50% 100%,var(--c) 96%,#0000) 0 0/28px 8px repeat-x;filter:brightness(1.08)}
-.lg-k .lg-b{--c:#0a5fb4}.lg-k .lg-v{--c:#1f8a3c}.lg-k .lg-w{--c:#fff;color:#1b1b1b}
+.lg-k .lg-b{--c:#0a5fb4}.lg-k .lg-v{--c:#1c7f37}.lg-k .lg-w{--c:#fff;color:#1b1b1b}
 .lg-k dt{font-size:14px;opacity:.85}.lg-k dd{margin:0;font-size:30px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .fc-lego .product{--c:#d6232a;transition:transform .25s cubic-bezier(.3,1.5,.5,1)}
 .fc-lego .product:nth-child(4n+2){--c:#0a5fb4}.fc-lego .product:nth-child(4n+3){--c:#f6c400}.fc-lego .product:nth-child(4n){--c:#1f8a3c}

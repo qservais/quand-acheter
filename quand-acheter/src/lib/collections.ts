@@ -58,10 +58,12 @@ export function facts(items: Item[]) {
   const here = items.filter(buyable), ps = here.map(price).sort((a, b) => a - b), low = here.filter((p) => off(p) >= 0.05).sort((a, b) => off(b) - off(a)), cheap = here.toSorted((a, b) => price(a) - price(b))[0];
   return { here, min: ps[0], max: ps.at(-1), median: ps[Math.floor(ps.length / 2)], low, cheap, top: low[0], off };
 }
-// Même produit, prix différents selon le marchand.
+// Même produit, prix différents selon le marchand. Une offre à plus de PLAFOND fois la moins chère est une erreur de relevé
+// (un lave-linge à 545,74 € « contre 949 000,00 € ») ou un autre article : elle ne sert pas de comparaison.
+const PLAFOND = 3;
 export type Gap = { p: Item; from: ReturnType<typeof offers>[number]; to: ReturnType<typeof offers>[number]; gap: number; pct: number; n: number };
 let g0: Gap[] | null = null;
-export const gaps = (): Gap[] => g0 ??= all().flatMap((p): Gap[] => { const l = offers(p).filter((o) => o.stock); if (l.length < 2) return []; const from = l[0], to = l.at(-1)!, gap = Math.round((to.price - from.price) * 100) / 100; return gap >= 5 && gap / to.price >= 0.03 ? [{ p, from, to, gap, pct: gap / to.price, n: l.length }] : []; }).sort((a, b) => b.gap - a.gap);
+export const gaps = (): Gap[] => g0 ??= all().flatMap((p): Gap[] => { const s = offers(p).filter((o) => o.stock), bas = Math.min(...s.map((o) => o.price)), l = s.filter((o) => o.price <= bas * PLAFOND); if (l.length < 2) return []; const from = l[0], to = l.at(-1)!, gap = Math.round((to.price - from.price) * 100) / 100; return gap >= 5 && gap / to.price >= 0.03 ? [{ p, from, to, gap, pct: gap / to.price, n: l.length }] : []; }).sort((a, b) => b.gap - a.gap);
 export const gapList = (n: number) => { const seen = new Set<string>(); return gaps().filter((x) => { const k = split(x.p.name).base; return !seen.has(k) && !!seen.add(k); }).slice(0, n); };
 export const catChips = () => navCategories;
 export { price, buyable, eur };

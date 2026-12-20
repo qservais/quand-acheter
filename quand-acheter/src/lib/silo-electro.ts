@@ -4,6 +4,7 @@
 import { offreFiable } from "./prix-fiable";
 import { byCategory, category, groupe, inStock, live, MONTHS, type Category, type Product } from "./data";
 import { best } from "./offers";
+import { nomMarque } from "./collections";
 import { blackFriday, cyberMonday } from "./events";
 import { MIN as BF_MIN } from "./black-friday";
 import { families, members, type Family } from "./families";
@@ -47,7 +48,7 @@ export function marques(cat: string): Marque[] {
     const commun = fs.map((f) => ({ f, n: uniques(members(f)).filter((m) => ids.has(m.id)).length })).sort((a, b) => b.n - a.n)[0];
     return commun && commun.n >= l.length / 2 ? commun.f : undefined; };
   return [...g].filter(([k, l]) => k && l.length >= 3).map(([k, l]) => { const px = l.map((p) => ({ p, x: best(p).price })).sort((a, b) => a.x - b.x), nom = [...noms.get(k)!].sort((a, b) => b[1] - a[1])[0][0];
-    return { nom: nom === nom.toUpperCase() && nom.length > 3 ? nom[0] + nom.slice(1).toLowerCase() : nom, n: l.length, med: px[px.length >> 1].x, min: px[0].x, p: px[0].p, fille: fille(k, l) }; })
+    return { nom: nomMarque(nom === nom.toUpperCase() && nom.length > 3 ? nom[0] + nom.slice(1).toLowerCase() : nom), n: l.length, med: px[px.length >> 1].x, min: px[0].x, p: px[0].p, fille: fille(k, l) }; })
     .sort((a, b) => b.n - a.n || a.med - b.med);
 }
 // Générations : le numéro que le fabricant donne à une gamme (Dyson V8 → V16, Roborock Saros 10 → 20, Dreame X40 → X60…).

@@ -1,6 +1,7 @@
 // Pages « Quand acheter … » : une par famille recherchée. Une page n'existe que si au moins 3 produits sont suivis.
 // x : options (src/lib/families.ts) : pouces (famille d'une taille d'écran), seuil (indexée seulement avec assez d'historique), nl: false (site belge en français seulement).
-const f = (slug, name, one, cat, match, months, answer, points, x = {}) => ({ slug, name, one, cat, match, months, answer, points, ...x });
+// Mois favorables : toujours dans l'ordre du calendrier, pour que toutes les pages les citent dans le même ordre.
+const f = (slug, name, one, cat, match, months, answer, points, x = {}) => ({ slug, name, one, cat, match, months: months.toSorted((a, b) => a - b), answer, points, ...x });
 // Familles de taille (tv) : membres lus par pouces() (src/lib/families.ts, membre), comme le gabarit des tailles ; le motif du nom ne sert pas (/(?!)/).
 // Dimensions d'un écran 16/9 (diagonale en pouces) : diagonale, largeur et hauteur de la dalle en centimètres, arrondies.
 // Accessoires vendus avec les appareils Apple (housses, claviers, protections) : hors des familles du silo Apple.

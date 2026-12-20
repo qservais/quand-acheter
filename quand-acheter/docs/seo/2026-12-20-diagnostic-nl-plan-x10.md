@@ -27,7 +27,7 @@ Non vérifié, à regarder dans l'interface Search Console : actions manuelles, 
 
 ## Trois freins en plus de la chute
 
-1. **Les Pays-Bas ne sont pas visés.** `lang="nl-BE"`, « in België » dans les titres, 188 « België » et aucun « Nederland » dans le dictionnaire, événements belges seulement. Or 53 % des impressions venaient des Pays-Bas, marché trois fois plus grand que la Flandre.
+1. **Le site est belge, la moitié de l'audience ne l'était pas.** `lang="nl-BE"`, « in België » dans les titres, 188 « België » et aucun « Nederland » dans le dictionnaire, événements belges seulement. Or 53 % des impressions venaient des Pays-Bas, marché trois fois plus grand que la Flandre.
 2. **Les requêtes du concept n'existent presque pas en néerlandais.** « beste moment om … te kopen », « wanneer … kopen », « prijsverloop » : 10 à 40 recherches par mois. La demande est ailleurs : événements, prix d'un produit, dates de sortie, comparatifs.
 3. **Aucune autorité.** 11 domaines référents, de mauvaise qualité. Il faut viser les pages de résultats tenues par de petits sites, pas celles des marchands.
 
@@ -49,13 +49,13 @@ Non vérifié, à regarder dans l'interface Search Console : actions manuelles, 
 - Maillage : les pages d'entrée mènent à 6 636 fiches hors index contre 1 794 indexées. Lier d'abord les fiches ouvertes.
 - Étoffer les 35 pages solden par rayon (médiane 197 mots) avec le bloc de statistiques du site français.
 
-### 3. Viser les Pays-Bas (décision de fond)
+### 3. Cible : la Belgique néerlandophone (décidé le 20 décembre)
 
-Une seule adresse par page, deux marchés : `lang="nl"`, titres sans « in België », et dans la page les deux jeux de marchands et d'événements. Vocabulaire à doubler : uitverkoop et solden, telefoon et gsm, droger et droogkast, magnetron et microgolfoven, « aanbieding » et « solden ».
+Le flux bol est belge (`country-code=BE`, liens `bol.com/be/nl/`), comme Coolblue.be : prix, stocks et liens sont ceux de la Belgique. Le site reste donc en `nl-BE`, « in België », vocabulaire flamand (solden, gsm, droogkast, microgolfoven). Les Pays-Bas ne seront visés que si un relevé de prix néerlandais est ajouté. À remettre en `hreflang="nl-BE"` (passé à `nl` le 13 décembre).
 
 ### 4. Pages à créer, par ordre de rendement
 
-Volumes mensuels moyens Pays-Bas / Flandre (Google Ads via DataForSEO, 20 décembre).
+Volumes mensuels moyens Pays-Bas / Flandre (Google Ads via DataForSEO, 20 décembre). Seul le second chiffre compte pour la cible retenue ; l'ordre des priorités devient : solden, Black Friday par rayon et par magasin, sorties, comparatifs, événements marchands.
 
 | Pages | Exemples | Remarque |
 |---|---|---|
@@ -74,15 +74,9 @@ Dix à vingt domaines référents propres en six mois : données de prix citable
 
 ## Estimation
 
-| Horizon | Clics par mois | Condition |
-|---|---|---|
-| Mars 2027 | 400 à 800 | chute effacée, pages du point 4 publiées en janvier |
-| Juin 2027 | 1 300 à 2 600 | positions 5 à 12 sur comparatifs et événements, premiers liens |
-| Novembre 2027 | 5 000 à 15 000 sur le mois | pages Black Friday indexées avant septembre |
-
-Sans liens entrants, retenir le bas de chaque fourchette. Onze pages de résultats sur seize testées affichent un aperçu IA, ce qui réduit les clics sur les requêtes d'information.
+Faite pour les deux pays ; la Flandre pèse environ un tiers de la demande mesurée. Ordre de grandeur pour la Flandre seule : 150 à 300 clics par mois en mars 2027, 450 à 900 en juin, le ×10 (600 à 800) vers l'été, avec un appui fort en janvier et en juillet (solden : 8 900 recherches par mois, 33 000 en janvier) et en novembre. Sans liens entrants, retenir le bas des fourchettes. Onze pages de résultats sur seize testées affichent un aperçu IA : voir `2026-12-20-geo-aeo-wanneerkopen.md`.
 
 ## Questions ouvertes
 
-- Viser les Pays-Bas à égalité avec la Flandre (point 3) : change les titres et le ton de tout le site.
+- Les prix bol diffèrent-ils entre la Belgique et les Pays-Bas ? Un relevé sur une centaine de produits le dirait, avant d'envisager les Pays-Bas.
 - Les crédits Semrush et OpenSEO sont épuisés ; les volumes viennent de DataForSEO via Firecrawl.

@@ -1,6 +1,8 @@
 /* Premier écran des rayons (.rz) : bandeau court — titre, verdict du mois, chiffres en une ligne —, puis tout de suite la première rangée de produits.
    Le décor de chaque rayon (facing-*.css) reste : seuls les espacements et la taille des repères changent. */
 .rz.fc-tete{margin-bottom:12px;padding-bottom:22px}
+/* Jeux de société : la frise de cases (::after, 14 px à 12 px du bas) passe sous les compteurs, pas dessus. */
+.rz.fc-societe-tete{padding-bottom:40px}
 .rz h1.h-ic{margin:18px 0 10px}
 .rz .cat-s{gap:6px 14px;margin:0 0 14px}
 .rz .cat-s a{min-height:36px}
@@ -16,6 +18,8 @@
 .rz :is(.u-k,.tcg-k,.lg-k,.jt-haut dl) dd{margin:0;font-size:16px;line-height:1.2}
 .rz .lg-k div::before{display:none}
 .rz :is(.u-haut,.lg-haut,.jt-haut){margin:0}
+/* Smartphones : les pastilles par marque ne collent pas aux compteurs qui suivent. */
+.rz .sp-rep{margin-bottom:16px}
 .rz .tcg-haut{gap:12px;margin:0;padding:0;background:none}
 .rz .tcg-haut::before,.rz .tcg-haut::after{display:none}
 .rz .tcg-haut .tcg-k>div{padding:0}
@@ -40,6 +44,11 @@
   .rz .cat-s em{padding:3px 10px;font-size:13px}
   .rz.u-tete{padding-bottom:30px}
   .rz.u-tete::before{-webkit-mask-image:linear-gradient(to top,#000 0 16px,#0000 26px);mask-image:linear-gradient(to top,#000 0 16px,#0000 26px)}
+  /* Même correctif pour les bandeaux jouets et LEGO : leur décor (150 px depuis le bas) passait derrière le texte du bandeau court. */
+  .rz:is(.fc-puzzles-tete,.fc-coffrets-tete,.fc-lego-tete){padding-bottom:30px}
+  .rz.fc-societe-tete{padding-bottom:42px}
+  .rz:is(.fc-societe-tete,.fc-puzzles-tete,.fc-coffrets-tete,.fc-lego-tete)::before{-webkit-mask-image:linear-gradient(to top,#000 0 16px,#0000 26px);mask-image:linear-gradient(to top,#000 0 16px,#0000 26px)}
+  .rz.fc-societe-tete::before{-webkit-mask-image:linear-gradient(to top,#000 0 32px,#0000 40px);mask-image:linear-gradient(to top,#000 0 32px,#0000 40px)}
   .rz.fc-tcg-tete h1.h-ic{font-size:22px!important}
   .rz .tcg-haut{gap:10px}
   .rz .tcg-jeux a{min-height:40px;font-size:14px}

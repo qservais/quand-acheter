@@ -30,6 +30,8 @@
 
 /* Avant d'acheter : trois outils côte à côte */
 .outils-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+/* Quatre cartes : deux rangées de deux, pas trois puis une seule. */
+@media (min-width:1101px){.outils-g:has(>div:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}}
 .outils-g>div{min-width:0;display:flex;flex-direction:column;gap:10px;padding:32px;border-radius:26px;background:var(--sand)}
 .outils-g h3{margin:0;font-size:clamp(20px,1.7vw,24px);letter-spacing:-.02em}
 .outils-g h3 a{text-decoration:none}
@@ -67,7 +69,9 @@
 .vt-t::after{content:"";position:absolute;inset:0;border-radius:inherit}
 .vt-g p{margin:0;max-width:34ch;font-size:16px;opacity:.92}
 .vt-l{position:relative;z-index:var(--z-1);display:flex;flex-wrap:wrap;gap:8px;max-width:44%}
-.vt-l a{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:var(--pill);background:#ffffff2e;color:#fff;font-size:14px;font-weight:500;text-decoration:none;transition:background-color .2s,color .2s}
+.vt-l a{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:var(--pill);background:#0000002e;color:#fff;font-size:14px;font-weight:500;text-decoration:none;transition:background-color .2s,color .2s}
+/* Pastilles du bloc rouge : voile sombre (blanc sur rouge foncé, 6,4:1) ; sur le bloc noir, le voile clair reste. */
+.vt-n .vt-l a{background:#ffffff2e}
 .vt-go{margin-top:auto;font-weight:600}
 .vt-i{position:absolute;right:28px;bottom:28px;display:flex;align-items:flex-end;pointer-events:none}
 .vt-i img{width:124px;height:124px;margin-left:-24px;padding:12px;object-fit:contain;border-radius:24px;background:#fff;box-shadow:0 12px 30px #00000033}

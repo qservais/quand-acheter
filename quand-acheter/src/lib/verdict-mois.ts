@@ -7,5 +7,5 @@ export function verdictMois(meilleurs: number[], now = new Date()): { bon: boole
   if (meilleurs.includes(m0)) return { bon: true, texte: `Mois habituellement favorable : ${MONTHS[m0 - 1]}, ce mois-ci` };
   // Le prochain bon mois, dans l'ordre du calendrier à partir du mois suivant.
   const ensuite = Array.from({ length: 11 }, (_, i) => ((m0 + i) % 12) + 1).find((m) => meilleurs.includes(m))!;
-  return { bon: false, texte: `Mois habituellement favorable : ${MONTHS[ensuite - 1]}` };
+  return { bon: false, texte: `Prochain mois habituellement favorable : ${MONTHS[ensuite - 1]}` };
 }

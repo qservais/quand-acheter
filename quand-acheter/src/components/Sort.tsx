@@ -18,11 +18,11 @@ export type Repere = { id: string; nom: string; opts: Opt[] };
 // total : nombre de modèles du rayon quand la grille n'en montre qu'une partie (240 au plus), pour ne pas contredire les compteurs du haut.
 export default function Sort({ brands, id, tri: premier, reperes = [], total }: { brands: string[]; id: string; tri?: string; reperes?: Repere[]; total?: number }) {
   const [rep, setRep] = useState<Record<string, string>>({}), tri = premier ? [{ v: "", l: premier }, ...TRI.slice(1)] : TRI;
-  const [ready, setReady] = useState(false), [by, setBy] = useState(""), [brand, setBrand] = useState(""), [stock, setStock] = useState(false), [max, setMax] = useState(0), [n, setN] = useState(0), [top, setTop] = useState(0), [lim, setLim] = useState(PAS), [plus, setPlus] = useState<HTMLElement | null>(null);
+  const [ready, setReady] = useState(false), [by, setBy] = useState(""), [brand, setBrand] = useState(""), [stock, setStock] = useState(false), [max, setMax] = useState(0), [n, setN] = useState(0), [prix, setPrix] = useState<number[]>([]), [lim, setLim] = useState(PAS), [plus, setPlus] = useState<HTMLElement | null>(null);
   useEffect(() => { const q = new URLSearchParams(location.search), t = q.get("tri") ?? "", m = q.get("marque") ?? "", x = Number(q.get("max")) || 0, r: Record<string, string> = {};
     for (const p of reperes) { const v = q.get(p.id); if (v && p.opts.some((o) => o.v === v)) r[p.id] = v; }
     if (TRI.some((o) => o.v === t)) setBy(t); if (brands.includes(m)) setBrand(m); if (x > 0) setMax(x); setStock(q.get("stock") === "1"); setRep(r);
-    setReady(true); setPlus(document.getElementById(`${id}-plus`)); const ps = [...document.querySelectorAll<HTMLElement>(`#${id} .product`)].map((e) => Number(e.dataset.p)); setTop(Math.ceil(Math.max(...ps) / 50) * 50); }, [id]);
+    setReady(true); setPlus(document.getElementById(`${id}-plus`)); const ps = [...document.querySelectorAll<HTMLElement>(`#${id} .product`)].map((e) => Number(e.dataset.p)); setPrix(ps.filter((x) => x > 0).sort((a, b) => a - b)); }, [id]);
   useEffect(() => { setLim(PAS); }, [by, brand, stock, max, rep]);
   useEffect(() => { if (!ready) return;
     const u = new URL(location.href), pose = (k: string, v: string) => { if (v) u.searchParams.set(k, v); else u.searchParams.delete(k); };
@@ -47,7 +47,10 @@ export default function Sort({ brands, id, tri: premier, reperes = [], total }: 
   useEffect(() => { pan.current?.setAttribute("autofocus", ""); }, [ready]);
   // Avant hydratation : une réserve de la hauteur de la barre, pour que la grille ne saute pas sous le premier écran.
   if (!ready) return <div className="sort-attente" aria-hidden="true" />;
-  const steps = top > 0 ? [0.1, 0.2, 0.35, 0.5, 0.75].map((x) => Math.round((top * x) / 50) * 50).filter((x, i, a) => x > 0 && a.indexOf(x) === i) : [];
+  // Paliers de budget répartis entre le moins cher et le plus cher de la liste (une page « entre 100 et 200 € » propose 110, 120, 140…, pas 0 à 200),
+  // arrondis à un pas rond ; un palier qui ne garderait aucun produit, les garderait tous ou autant que le précédent n'est pas proposé.
+  const bas = prix[0] ?? 0, haut = prix.at(-1) ?? 0, pas = [1, 5, 10, 50, 100, 500].findLast((x) => x <= (haut - bas) / 8) ?? 1, sous = (x: number) => prix.filter((p) => p <= x).length;
+  const steps = haut > bas ? [0.1, 0.2, 0.35, 0.5, 0.75].map((x) => Math.round((bas + (haut - bas) * x) / pas) * pas).filter((x, i, a) => x > 0 && a.indexOf(x) === i && sous(x) > 0 && sous(x) < prix.length && (!i || sous(x) > sous(a[i - 1]))) : [];
   const marques: Opt[] = [{ v: "", l: "Toutes" }, ...brands.map((b) => ({ v: b, l: b }))], budgets: Opt[] = [{ v: "0", l: "Tous" }, ...steps.map((x) => ({ v: String(x), l: `Jusqu’à ${x.toLocaleString("fr-BE")} €` }))];
   const choisis = Object.values(rep).filter(Boolean).length, on = Number(!!by) + Number(!!brand) + Number(!!max) + Number(stock) + choisis, clear = () => { setBy(""); setBrand(""); setMax(0); setStock(false); setRep({}); };
   const opts = (r: Repere): Opt[] => [{ v: "", l: "Tous" }, ...r.opts], pose = (k: string) => (v: string) => setRep({ ...rep, [k]: v });

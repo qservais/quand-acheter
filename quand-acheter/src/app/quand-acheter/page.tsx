@@ -4,6 +4,7 @@ import { page as share } from "@/lib/share";
 import { families as toutes, members } from "@/lib/families";
 import { indexee } from "@/lib/indexee";
 import { LANGUE } from "@/lib/langue";
+import { sansRepere } from "@/components/BlocSilos";
 import { PAYS } from "@/lib/pays-site";
 import { HUB } from "@/lib/apple";
 import { MERE } from "@/lib/tv-silo";
@@ -21,7 +22,7 @@ export default function Page() {
   const groupes = [...rayons().map((g) => ({ name: g.name, subs: g.subs.map((x) => ({ name: x.name, list: x.list.map((c) => navCategories.find((n) => n.slug === c.slug)).filter((c) => !!c) })) })), ...(reste.length ? [{ name: "Autres rayons", subs: [{ name: "", list: reste }] }] : [])];
   const rayon = (c: (typeof navCategories)[number]) => { const fs = families.filter((f) => f.cat === c.slug); return <section key={c.slug} id={c.slug} className="topic"><h3>{c.name}</h3><div className="gl">
       <a href={`/meilleur-moment-pour-acheter/${c.slug}/`}><span><b>Quand acheter {c.one} ?</b><small>{c.why}</small></span></a>
-      {fs.map((f) => { const m = members(f), im = (m.find((p) => p.image && inStock(p)) ?? m.find((p) => p.image))?.image; return <a key={f.slug} href={`/quand-acheter/${f.slug}/`}>{im && <img src={im} srcSet={set(im)} sizes="84px" alt="" width={84} height={84} loading="lazy" />}<span><b>Quand acheter {f.one} ?</b><small>{f.answer}</small></span></a>; })}</div></section>; };
+      {fs.map((f) => { const m = members(f), im = (m.find((p) => p.image && inStock(p)) ?? m.find((p) => p.image))?.image; return <a key={f.slug} href={`/quand-acheter/${f.slug}/`}>{im && <img src={im} srcSet={set(im)} sizes="84px" alt="" width={84} height={84} loading="lazy" />}<span><b>Quand acheter {f.one} ?</b><small>{sansRepere(f.answer)}</small></span></a>; })}</div></section>; };
 
   return (<><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson([crumbs(["Quand acheter"]), itemList("Quand acheter", families.map((f) => [`Quand acheter ${f.one} ?`, `/quand-acheter/${f.slug}/`]))]) }} /><Ariane l={[]} /><h1 className="h-ic"><Icon id="quand" className="ic-xl" /><span>Quand acheter quoi ?</span></h1>
     <p className="lead">Pour chaque rayon et chaque modèle suivi : les mois où les prix baissent, le prix du jour et le plus bas connu. Choisissez un rayon.</p>

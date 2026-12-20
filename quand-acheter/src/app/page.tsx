@@ -102,10 +102,10 @@ export default function Home() {
     </section>
     <PourVous />
     <Banniere emplacement="accueil" />
-    {gapTop.length > 3 && <section><h2>Même produit, moins cher ailleurs</h2><Gaps list={gapTop} /><p className="all"><a className="btn" href="/moins-cher/">Les {gaps().length} écarts du jour</a></p></section>}
+    {gapTop.length > 3 && <section><h2>Même produit, moins cher ailleurs</h2><Gaps list={gapTop} /><p className="all"><a className="btn" href="/moins-cher/">Les {gaps().length.toLocaleString("fr-BE")} écarts du jour</a></p></section>}
     <section className="cats" aria-labelledby="rayons"><h2 id="rayons">Les rayons</h2>
       <nav className="uv mq rv" aria-label="Tous les rayons">
-        <h3 className="rv-t">Tous les rayons</h3>
+        <h3 className="rv-t sr">Tous les rayons</h3>
         <div className="uv-r" role="radiogroup" aria-label="Univers">{univers.map((g, i) => <label key={g.name}><input type="radio" name="univers-accueil" defaultChecked={i === 0} />{g.name}</label>)}</div>
         <div className="uv-p">{univers.map((g) => <section key={g.name} aria-label={g.name}><h3 className="uv-h">{g.name}</h3>{g.subs.map((s) => <div key={s.name} className="uv-s"><h4>{s.name}</h4><div className="chips">{s.list.map((c) => <a key={c.slug} href={`/meilleur-moment-pour-acheter/${c.slug}/`}><Icon id={c.slug} />{c.name} <small>{byCategory(c.slug).length}</small></a>)}</div></div>)}</section>)}</div>
       </nav></section>

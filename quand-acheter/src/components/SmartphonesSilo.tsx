@@ -34,7 +34,7 @@ export function SmartphonesTete({ c }: { c: Category }) {
   if (LANGUE !== "fr" || c.slug !== CAT) return null;
   const m = donneesMere(), v = verdictMois(c.bestMonths), j = m.e.jour, g = gammes();
   return (<section className="sp-rep" aria-labelledby="sp-rep-t"><h2 id="sp-rep-t" className="sr">Réponse rapide</h2>
-    <p className="lead">{v && <b>{v.texte}. </b>}Mois habituellement favorables pour acheter un smartphone : {mois(c.bestMonths)} <small>({REPERE})</small>.
+    <p className="lead">{v && <b>{v.texte}. </b>}Sur l’année, les mois habituellement favorables pour acheter un smartphone sont {mois(c.bestMonths)} <small>({REPERE})</small>.
       {m.e.suivis > 0 && <> {j ? <>Prix du <time dateTime={j}>{le(j)}</time> : </> : <>Aujourd’hui, </>}{phraseEtat(m.e)}</>}{m.ecart != null && m.paires >= ECART_MIN && <> À stockage égal, l’ancienne génération coûte en médiane {pc(m.ecart)} {m.ecart >= 0 ? "de moins" : "de plus"} que la nouvelle ({ecarts(m.gens).length} modèles comparés).</>}</p>
     {g.length > 1 && <><p>Mois habituels par marque ({REPERE}){"\u00a0"}:</p><div className="chips" aria-label="Mois habituels par marque">{g.map((f) => <a key={f.slug} href={`/quand-acheter/${f.slug}/`}>{f.name}{"\u00a0"}: {mois(f.months)}</a>)}</div></>}
   </section>);

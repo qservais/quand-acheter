@@ -23,7 +23,7 @@
 .fc-societe .product:nth-child(4n+2){--c:#2f7ab8}.fc-societe .product:nth-child(4n+3){--c:#f2b631}.fc-societe .product:nth-child(4n){--c:#3c9a5f}
 .fc-societe .product .shot{margin-right:6px;border-radius:10px;background:#faf6ec;box-shadow:0 0 0 2px #2a21171f,6px 6px 0 var(--c);transition:box-shadow .25s}
 @media (hover:hover){.fc-societe .product:hover{transform:translate(-2px,-3px) rotate(-1deg)}.fc-societe .product:hover .shot{box-shadow:0 0 0 2px #2a21171f,9px 9px 0 var(--c)}}
-.jt-p.jt-ambiance{background:#e2533c;color:#fff}.jt-p.jt-enfants{background:#f2b631;color:#2a2117}.jt-p.jt-strategie{background:#2a2117;color:#fff}.jt-p.jt-cartes{background:#2f7ab8;color:#fff}.jt-p.jt-famille{background:#3c9a5f;color:#fff}
+.jt-p.jt-ambiance{background:#c8432e;color:#fff}.jt-p.jt-enfants{background:#f2b631;color:#2a2117}.jt-p.jt-strategie{background:#2a2117;color:#fff}.jt-p.jt-cartes{background:#2f7ab8;color:#fff}.jt-p.jt-famille{background:#2f7d4c;color:#fff}
 .jt-p:is(.jt-ambiance,.jt-enfants,.jt-strategie,.jt-cartes,.jt-famille){border-radius:6px}
 
 /* Puzzles : pièces emboîtées sur la droite ; repères en pièces (tenon à droite, encoche à gauche), cartes avec un tenon en haut. */
@@ -56,7 +56,7 @@
   :is(.fc-societe-tete,.fc-puzzles-tete,.fc-coffrets-tete){margin-bottom:40px;padding-bottom:34px}
   :is(.fc-societe-tete,.fc-puzzles-tete,.fc-coffrets-tete)::before{-webkit-mask-image:linear-gradient(to top,#000 0 150px,#0000 190px);mask-image:linear-gradient(to top,#000 0 150px,#0000 190px)}
   .jt-haut{margin-top:24px}.jt-k{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.jt-k div{min-width:0;padding:12px 14px 14px}.jt-k dd{font-size:23px}.jt-k dt{font-size:13px}
-  .jt-k .jt-l{grid-column:1/-1}.fc-puzzles-tete .jt-k{gap:12px 22px}.jt-p{right:6px;top:6px;font-size:11px}
+  .jt-k .jt-l{grid-column:1/-1}.fc-puzzles-tete .jt-k{gap:12px 22px}.jt-p{right:6px;top:auto;bottom:6px;font-size:11px}
 }
 
 /* Un seul effet au survol : celui du rayon, sans le zoom de l’image. */

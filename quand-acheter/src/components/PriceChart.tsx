@@ -10,10 +10,11 @@ const RANGES = [["7 j", 7], ["1 mois", 30], ["3 mois", 91], ["6 mois", 183], ["1
 const HUE: Record<string, string> = { coolblue: "#e8190c", gomibo: "#2468e0", alternate: "#782bab", electrodepot: "#eb47a9", artcraft: "#950448", bol: "#0f8a79" };
 const hue = (id: string) => HUE[id] ?? "#5c5c63";
 // Formateurs créés une seule fois (un par jeu d'options) : toLocaleString en recrée un à chaque appel.
-const EUR = new Intl.NumberFormat("fr-BE", { style: "currency", currency: "EUR" }), N2 = new Intl.NumberFormat("fr-BE", { maximumFractionDigits: 2 }), N0 = new Intl.NumberFormat("fr-BE", { maximumFractionDigits: 0 }), N1 = new Intl.NumberFormat("fr-BE", { maximumFractionDigits: 1 });
+const EUR = new Intl.NumberFormat("fr-BE", { style: "currency", currency: "EUR" }), EUR0 = new Intl.NumberFormat("fr-BE", { style: "currency", currency: "EUR", maximumFractionDigits: 0 }), N1 = new Intl.NumberFormat("fr-BE", { maximumFractionDigits: 1 });
 const DF = new Map<string, Intl.DateTimeFormat>();
 const eur = (n: number) => EUR.format(n);
-const short = (n: number) => `${(n < 100 ? N2 : N0).format(n)} €`;
+// Étiquettes du graphique : même formateur que le reste du site (« 596 € », « € 596 » en néerlandais) ; sous 100 €, les centimes quand il y en a.
+const short = (n: number) => (n < 100 && !Number.isInteger(Math.round(n * 100) / 100) ? EUR : EUR0).format(n);
 const fmt = (d: string | number, o: Intl.DateTimeFormatOptions) => {
   const k = JSON.stringify(o), x = new Date(d); let f = DF.get(k);
   if (!f) DF.set(k, f = new Intl.DateTimeFormat("fr-BE", { timeZone: "UTC", ...o }));
@@ -73,7 +74,6 @@ function Chart({ history, merchant, id, shops, sans, actuel }: Props) {
   const lines = useMemo(() => shops.map((x) => ({ ...x, c: hue(x.id), end: Date.parse(x.d), pt: x.pts.map(([d, p, a]) => ({ t: Date.parse(d), p, a })), now: x.pts.at(-1)![1] })), [shops]);
   const n = history.length, last = Math.max(ts[n - 1], ...lines.map((x) => x.end)), few = n < 4;
   const tags = [{ name: merchant, v: history[n - 1].p }, ...lines.map((x) => ({ name: x.name, v: x.now }))];
-  const H = w < 520 ? 270 : 380, P = w < 520 ? { l: 10, r: multi ? 40 + 8 * Math.max(...tags.map((x) => short(x.v).length)) : 28 + 8 * (short(Math.max(...history.map((h) => h.p))).length + 5), t: 18, b: 34 } : { l: 62, r: multi ? Math.max(130, 46 + 7.6 * Math.max(...tags.map((x) => `${x.name} ${short(x.v)}`.length))) : 130, t: 20, b: 38 };
 
   // Une période n'est proposée que si elle contient au moins deux prix et montre autre chose que la précédente.
   const usable = useMemo(() => {
@@ -85,6 +85,10 @@ function Chart({ history, merchant, id, shops, sans, actuel }: Props) {
   const start = Math.max(0, ts.findIndex((t) => t >= last - range * DAY));
   const view = history.slice(start), prices = view.map((h) => h.p);
   const lo = Math.min(...prices), hi = Math.max(...prices), avg = prices.reduce((a, b) => a + b, 0) / prices.length;
+  // Repères à droite d'une courbe seule ; la marge droite se règle sur la plus longue étiquette réellement affichée (libellés traduits compris).
+  const now = history[n - 1], reperes: [string, number][] = hi === lo ? [["Prix", hi]] : [["Haut", hi], ["Moy.", avg], ["Bas", lo], ...(w >= 520 && now.p !== hi && now.p !== lo ? [["Actuel", now.p] as [string, number]] : [])];
+  const large = Math.max(...reperes.map(([k, v]) => `${k} ${short(v)}`.length));
+  const H = w < 520 ? 270 : 380, P = w < 520 ? { l: 10, r: multi ? 40 + 8 * Math.max(...tags.map((x) => short(x.v).length)) : 28 + 8 * large, t: 18, b: 34 } : { l: 62, r: multi ? Math.max(130, 46 + 7.6 * Math.max(...tags.map((x) => `${x.name} ${short(x.v)}`.length))) : Math.max(130, 28 + 8 * large), t: 20, b: 38 };
   const goal = useMemo<Dom>(() => {
     const carry = start > 0 && !history[start].a && !history[start - 1].a ? [history[start - 1].p] : [];
     const v = [...history.slice(start).map((h) => h.p), ...carry, ...lines.flatMap((x) => x.pt.filter((q, k) => q.t >= last - range * DAY || k === x.pt.length - 1).map((q) => q.p))], a = Math.min(...v), b = Math.max(...v), pad = (b - a) * 0.16 || b * 0.04;
@@ -130,8 +134,8 @@ function Chart({ history, merchant, id, shops, sans, actuel }: Props) {
   const low = Math.min(...pool.map((q) => q.p)), best = Math.max(...pool.map((q) => q.p)) > low ? pool.filter((q) => q.p === low).reduce((a, b) => (b.t >= a.t ? b : a)) : null;
   const bx = best ? X(best.t) : 0, by = best ? Y(low) : 0;
   const bl = best ? `${short(low)}${multi ? `, ${best.name}` : ""}, ${day(best.t)}` : "", bw = bl.length * 6.9 + 22, bxl = Math.max(2, Math.min(Math.max(bx - bw / 2, P.l + 4), R - bw - 4));
-  const now = history[n - 1], mark = (k: string, v: number, c = "") => ({ k, v, c, y: Y(v), ly: Y(v) });
-  const marks = multi ? [mark(merchant, now.p, hue(id)), ...lines.map((x) => mark(x.name, x.now, x.c))] : hi === lo ? [mark("Prix", hi)] : [mark("Haut", hi), mark("Moy.", avg), mark("Bas", lo), ...(w >= 520 && now.p !== hi && now.p !== lo ? [mark("Actuel", now.p)] : [])];
+  const mark = (k: string, v: number, c = "") => ({ k, v, c, y: Y(v), ly: Y(v) });
+  const marks = multi ? [mark(merchant, now.p, hue(id)), ...lines.map((x) => mark(x.name, x.now, x.c))] : reperes.map(([k, v]) => mark(k, v));
   marks.sort((a, b) => a.y - b.y);
   const GAP = 20;
   marks.forEach((m, k) => { m.ly = Math.max(m.y, k ? marks[k - 1].ly + GAP : P.t); });
@@ -170,7 +174,7 @@ function Chart({ history, merchant, id, shops, sans, actuel }: Props) {
     <div className="qc-head">
       <div>{ailleurs ? <><span className="qc-sub">{ailleurs.name} · {day(ailleurs.d)}</span><strong className="qc-price">{eur(ailleurs.p)}</strong>
         <div className="qc-changes">{aPrev ? <Change from={aPrev[1]} to={ailleurs.p} label={`depuis le ${day(aPrev[0])}${aPrev[2] ? " (ancien prix)" : ""}`} /> : <span>Le moins cher en stock</span>}
-          <span>{merchant} : {eur(now.p)}{now.s ? "" : " (indisponible)"}</span></div></>
+          <span>{`${merchant}\u00a0: ${eur(now.p)}`}{now.s ? "" : " (indisponible)"}</span></div></>
       : <><span className="qc-sub">{merchant} · {day(now.d)}</span><strong className="qc-price">{eur(now.p)}</strong>
         <div className="qc-changes">{prev ? <Change from={prev.p} to={now.p} label={`depuis le ${day(prev.d)}${prev.a ? " (ancien prix)" : ""}`} /> : <span>Premier relevé</span>}
           {view.length > 2 && <Change from={view[0].p} to={now.p} label={`sur la période, depuis le ${day(view[0].d)}`} />}</div></>}

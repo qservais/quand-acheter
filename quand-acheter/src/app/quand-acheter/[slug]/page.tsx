@@ -6,13 +6,13 @@ import { notFound } from "next/navigation";
 import Name from "@/components/Name";
 import Plus from "@/components/Plus";
 import { finition, split } from "@/lib/title";
-import { best, offers, others } from "@/lib/offers";
+import { best, offers, others, plusBas } from "@/lib/offers";
 import Remind from "@/components/Remind";
 import ProductCard from "@/components/ProductCard";
 import { families, members, rows, type Family, type Row } from "@/lib/families";
 import { indexee } from "@/lib/indexee";
 import Ariane from "@/components/Ariane";
-import BlocSilos, { faqSilo, REPERE } from "@/components/BlocSilos";
+import BlocSilos, { faqSilo, REPERE, sansRepere } from "@/components/BlocSilos";
 import QuandSilo from "@/components/QuandSilo";
 import { estApple, HUB, PARENT, suivies } from "@/lib/apple";
 import { estTv } from "@/lib/tv-silo";
@@ -97,6 +97,9 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const day = all.map((x) => x.p.lastSeen).sort().at(-1)!, date = (d: string) => new Date(d).toLocaleDateString("fr-BE", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
   // Moins cher du jour et plus bas connu : sur le cadre (silos TV et Apple) ; ailleurs le cadre est la famille entière. Un « plus bas connu » au-dessus du prix du jour ne se dit pas.
   const dispoT = tete.map((x) => ({ x, o: best(x.p) })).filter((y) => y.o.stock && offreFiable(y.x.p, y.o)), silo = estTv(f) || estApple(f.slug);
+  // Fourchette « Prix » : du prix d'accroche (prices[0]) au plus cher des modèles neufs en stock à prix fiable de toute la page (tableau « Prix par modèle »),
+  // et non de la seule sélection d'accroche (pas plus de 1,5 fois le plus bas connu), qui annonçait « 809 € à 1 109 € » au-dessus d'un tableau allant bien plus haut.
+  const prixMax = Math.max(prices.at(-1) ?? 0, ...dispo.filter((y) => offreFiable(y.x.p, y.o) && !USAGE.test(y.x.p.name)).map((y) => y.o.price));
   const cheap = [...dispoT].sort((a, b) => a.o.price - b.o.price)[0], f0 = tete.filter((x) => x.known && !(silo && USAGE.test(x.p.name))).sort((a, b) => a.lo - b.lo)[0], floor = silo && f0 && prices.length && f0.lo > prices[0] ? undefined : f0;
   // Le moins cher en neuf : un article d'occasion ou de seconde chance ne répond pas à la question.
   // D'abord les modèles que deux magasins au moins proposent (c'est là qu'on compare vraiment), du moins cher au plus cher.
@@ -144,10 +147,10 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     <div className="qa-top"><div className="qa-l">
     <h1 className="qa-h1">Quand acheter {f.one}{"\u00a0"}?</h1>
     {v && <p className="qa-vd"><em className={v.bon ? undefined : "rz-att"}>{v.texte}</em> <small>({REPERE})</small></p>}
-    <p className="lead">{f.answer}</p>
+    <p className="lead">{v ? sansRepere(f.answer) : f.answer}</p>
     {pr && (pr.mot === "soldes" ? <p className="stat">Soldes vérifiés : <a href={`/produit/${pr.p.slug}/`}>{pr.p.name}</a> à {eur(pr.prix)} chez {merchant(pr.p.merchant).name}, −{Math.round(pr.off * 100)} % par rapport au plus bas des 30 jours précédents ({eur(pr.bas)}).</p>
       : <p className="stat">Promo vérifiée : <a href={`/produit/${pr.p.slug}/`}>{pr.p.name}</a> à {eur(pr.prix)} chez {merchant(pr.p.merchant).name}, −{Math.round(pr.off * 100)} % par rapport au plus bas des 30 jours précédents ({eur(pr.bas)}).</p>)}
-    {here.length > 0 && enStock > 0 && <Facts items={[{ l: "En stock", v: enStock }, ...(prices.length ? [{ l: "Prix", v: prices[0] === prices.at(-1) ? rond(prices[0]) : <>{rond(prices[0])} à {rond(prices.at(-1)!)}</> }] : []), ...(atLow.length ? [{ l: "Au plus bas après une baisse", v: atLow.length }] : []), { l: "Prix du", v: <time dateTime={day}>{date(day)}</time> }]} />}
+    {here.length > 0 && enStock > 0 && <Facts items={[{ l: "En stock", v: enStock }, ...(prices.length ? [{ l: "Prix", v: prices[0] >= prixMax ? rond(prices[0]) : <>{rond(prices[0])} à {rond(prixMax)}</> }] : []), ...(atLow.length ? [{ l: "Au plus bas après une baisse", v: atLow.length }] : []), { l: "Prix du", v: <time dateTime={day}>{date(day)}</time> }]} />}
     {!sansMois(f.slug) && <Remind id={f.slug} months={f.months} />}
     </div>
     {trois.length > 0 && <aside id="qa-prix" className="qa-3" aria-labelledby="qa-3-t"><h2 id="qa-3-t">Les moins chers en stock</h2>
@@ -170,7 +173,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       {groups.map((g) => { const one = g.l.length === 1, br = g.l[0].p.brand, nom = br && !g.base.toLowerCase().startsWith(br.toLowerCase()) ? `${br} ${g.base}` : g.base, cache = g.lines.length > 5 ? g.lines.length - 4 : 0, img = g.l.find((x) => x.p.image)?.p.image, px = g.l.filter((x) => x.stock).map((x) => best(x.p).price), neuf = g.l.every((x) => !x.known);
         return <tbody key={g.base} className={one ? undefined : "qa-g"}>
           {!one && <tr className="qa-gh"><th colSpan={4} scope="rowgroup"><span className="qa-gt">{img ? <img className="qa-img" src={img} alt="" width={56} height={56} loading="lazy" decoding="async" /> : <span className="qa-img" aria-hidden="true" />}<span><b>{nom}</b><small>{[...g.common, `${g.l.length} versions`, px.length ? `dès ${eur(Math.min(...px))}` : "indisponibles", ...(neuf ? [`suivies depuis le ${court(g.l.map((x) => x.p.history[0].d).sort()[0])}`] : [])].join(" · ")}</small></span></span></th></tr>}
-          {(one ? [{ label: "", x: g.l[0], fin: "" }] : g.lines).map(({ label, x, fin }, i) => <tr key={x.p.id} className={one ? undefined : `qa-v${neuf ? " qa-n" : ""}${cache && i >= 4 ? " qa-x" : ""}`}><th scope="row"><a href={`/produit/${x.p.slug}/`}>{one ? <>{x.p.image ? <img className="qa-img" src={x.p.image} alt="" width={56} height={56} loading="lazy" decoding="async" /> : <span className="qa-img" aria-hidden="true" />}<Name name={x.p.name} /></> : <span className="nm"><span className="sr">{nom}, </span><span className="nm-b">{label || fin}</span>{label && fin && <small>{fin}</small>}</span>}</a></th><td>{(() => { const o = best(x.p); return o.stock ? <><b>{eur(o.price)}</b>{others(x.p) > 0 && <small>{o.name}</small>}</> : <small>Indisponible</small>; })()}</td><td className="qa-low">{x.known ? <><small className="qa-lb">{one ? "Plus bas connu" : "Plus\u00a0bas"}</small>{" "}{eur(x.lo)}{" "}<small>{one ? date(x.low.d) : `le\u00a0${court(x.low.d).replace(" ", "\u00a0")}`}</small></> : neuf && !one ? "–" : <small>Suivi depuis le {one ? date(x.p.history[0].d) : court(x.p.history[0].d)}</small>}</td><td className={!x.known || !x.stock ? "qa-nil" : undefined}>{!x.known || !x.stock ? "–" : x.gap < 0.005 ? (auPlusBas(x.p) ? <span className="lowtag">Au plus bas</span> : <small>Prix stable</small>) : `+${Math.round(x.gap * 100)} %`}</td></tr>)}
+          {(one ? [{ label: "", x: g.l[0], fin: "" }] : g.lines).map(({ label, x, fin }, i) => { /* Plus bas jamais au-dessus du prix du jour (lib/offers, plusBas) ; pb.jour : l'offre d'un autre magasin est passée sous l'historique de la fiche, ni écart ni « Au plus bas » (lib/prix-fiable, règle 2). */ const pb = plusBas(x.p), o = best(x.p), gap = o.stock && pb.p ? o.price / pb.p - 1 : x.gap; return <tr key={x.p.id} className={one ? undefined : `qa-v${neuf ? " qa-n" : ""}${cache && i >= 4 ? " qa-x" : ""}`}><th scope="row"><a href={`/produit/${x.p.slug}/`}>{one ? <>{x.p.image ? <img className="qa-img" src={x.p.image} alt="" width={56} height={56} loading="lazy" decoding="async" /> : <span className="qa-img" aria-hidden="true" />}<Name name={x.p.name} /></> : <span className="nm"><span className="sr">{nom}, </span><span className="nm-b">{label || fin}</span>{label && fin && <small>{fin}</small>}</span>}</a></th><td>{(() => { const o = best(x.p); return o.stock ? <><b>{eur(o.price)}</b>{others(x.p) > 0 && <small>{o.name}</small>}</> : <small>Indisponible</small>; })()}</td><td className="qa-low">{x.known ? <><small className="qa-lb">{one ? "Plus bas connu" : "Plus\u00a0bas"}</small>{" "}{eur(pb.p)}{" "}<small>{one ? date(pb.d) : `le\u00a0${court(pb.d).replace(" ", "\u00a0")}`}</small></> : neuf && !one ? "–" : <small>Suivi depuis le {one ? date(x.p.history[0].d) : court(x.p.history[0].d)}</small>}</td><td className={!x.known || !x.stock || pb.jour ? "qa-nil" : undefined}>{!x.known || !x.stock || pb.jour ? "–" : gap < 0.005 ? (auPlusBas(x.p) ? <span className="lowtag">Au plus bas</span> : <small>Prix stable</small>) : `+${Math.round(gap * 100)} %`}</td></tr>; })}
           {cache > 0 && <tr className="qa-mr"><td colSpan={4}><Plus n={cache} /></td></tr>}
         </tbody>; })}</table></div>
     <ConsolesFille f={f} />

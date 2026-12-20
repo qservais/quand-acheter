@@ -23,6 +23,8 @@ export default function Page() {
     <Ariane l={[]} /><h1 className="h-ic"><Icon id="comparer" className="ic-xl" /><span>Comparer deux modèles</span></h1>
     <Versus start={[k0.slug, at(s0.a.full, 0), at(s0.b.full, 1)]} cats={pick} pages={Object.fromEntries(l.map((d) => [`${d.a.full}|${d.b.full}`, d.slug]))} />
     <div className="jump-bar"><nav className="jump" aria-label="Aller à un rayon">{cats.map(({ c }) => <a key={c.slug} href={`#${c.slug}`}>{c.name}</a>)}</nav><Arrows of=".jump" label="Faire défiler les rayons" /></div>
-    {cats.map(({ c, list }) => <section key={c.slug} id={c.slug} className="topic"><h2 className="h2-ic"><Icon id={c.slug} /><span>{c.name}</span></h2><div className="dcs">{list.map((d) => <DuelCard key={d.slug} d={d} />)}</div></section>)}
+    {cats.map(({ c, list }) => <section key={c.slug} id={c.slug} className="topic"><h2 className="h2-ic"><Icon id={c.slug} /><span>{c.name}</span></h2><div className="dcs">{list.slice(0, 6).map((d) => <DuelCard key={d.slug} d={d} />)}</div>
+      {/* Au-delà de six duels, la suite du rayon est repliée : tous les liens restent dans la page (la liste complète faisait 60 000 px de haut au téléphone). */}
+      {list.length > 6 && <details className="plus-d"><summary>{`Voir les ${list.length - 6} autres comparatifs`}</summary><div className="dcs">{list.slice(6).map((d) => <DuelCard key={d.slug} d={d} />)}</div></details>}</section>)}
   </>);
 }

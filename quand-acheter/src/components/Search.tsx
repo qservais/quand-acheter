@@ -15,6 +15,13 @@ export function parModele(l: Item[], premier = false): (Item & { n: number })[] 
   for (const i of l) { const k = i.g ?? i.slug, x = m.get(k); if (!x) m.set(k, { ...i, n: 1 }); else if (!premier && c(i) < c(x)) m.set(k, { ...i, n: x.n + 1 }); else x.n++; }
   return [...m.values()];
 }
+// Résultats de la recherche : deux fiches au même nom affiché (le même produit suivi chez deux magasins, sans groupe de versions) ne se distinguaient
+// que par leur prix. Une seule ligne par nom, à la place de la première : celle en stock la moins chère.
+export function sansDoublons<T extends Item & { n: number }>(l: T[]): T[] {
+  const m = new Map<string, T>(), c = (i: T) => (i.stock ? 0 : 1e6) + i.p;
+  for (const i of l) { const k = (i.n > 1 ? i.gb ?? i.name : i.name).toLowerCase(), x = m.get(k); if (!x || c(i) < c(x)) m.set(k, i); }
+  return [...m.values()];
+}
 // Un seul formateur pour toutes les lignes : toLocaleString en recrée un par prix (près d'une demi-seconde pour l'index entier).
 const EUR = new Intl.NumberFormat("fr-BE", { style: "currency", currency: "EUR" });
 const ouvrirIndex = (c: Compact): Db => ({ pages: c.pages, items: c.lignes.map(([name, s, p, r, st, i, via, b, d, g, gb]) => ({ name, slug: long(name, s), p, price: EUR.format(p), cat: c.rayons[r], stock: st === 1, img: photo(i), via, b: c.marques[b], d, g, gb })) });
@@ -44,7 +51,7 @@ export default function Search({ id = "q", souvent = [] }: { id?: string; souven
   // L'index n'est construit qu'au premier usage.
   const idx = useMemo(() => on ? { it: new Map(items.map((i) => [i.slug, words(`${i.name} ${i.cat}`)])), pg: new Map(pages.map((p) => [p.href, words(p.keys)])) } : null, [on, items, pages]);
   const link = /^(https?:\/\/|www\.)\S+\.\S+/i.test(q.trim()) && q.length < 601;
-  const w = query(q), { list: tous, exact } = idx && w.length ? search(q, items, (i) => idx.it.get(i.slug)!, (i) => i.stock ? 3 : 0) : { list: [], exact: true }, list = parModele(tous);
+  const w = query(q), { list: tous, exact } = idx && w.length ? search(q, items, (i) => idx.it.get(i.slug)!, (i) => i.stock ? 3 : 0) : { list: [], exact: true }, list = sansDoublons(parModele(tous));
   const pg = idx && w.length && exact ? pages.map((p) => ({ p, s: score(w, idx.pg.get(p.href)!, true), n: idx.pg.get(p.href)!.length })).filter((x) => x.s > 0).sort((a, b) => b.s - a.s || a.n - b.n).slice(0, 2).map((x) => x.p) : [];
   const pop = id === "dq", vignettes = pop || tete, max = pop ? 14 : 8;
   // En-tête : « / » ou Ctrl/Cmd + K place le curseur dans la recherche, depuis n'importe où sur la page.

@@ -39,16 +39,16 @@ export default function Page() {
       <li><b>Période d’attente</b>{" "}: du {le(at.from)} au {le(at.to)}, pas d’annonce de réduction sur les vêtements, les chaussures et la maroquinerie. <a href="/soldes/periode-d-attente/">Ce qui est permis</a>.</li>
       <li><b>{e.name} {e.an}</b>{" "}: du {jourLong(e.from)} au {jourLong(e.to)}.</li></ul></div>
     <h2>Les quatre prochaines éditions</h2>
-    <div className="qa-wrap" tabIndex={0} role="group" aria-label="Prochaines soldes en Belgique"><table className="qa-table sd-c sd-t"><thead><tr><th scope="col">Édition</th><th scope="col">Soldes</th><th scope="col">Période d’attente</th></tr></thead><tbody>
-      {l.map((x) => <tr key={x.from}><th scope="row">{x.name} {x.an}</th><td>du {le(x.from)}<small>au {le(x.to)}</small></td><td>du {le(x.attente.from)}<small>au {le(x.attente.to)}</small></td></tr>)}</tbody></table></div>
+    <div className="qa-wrap" tabIndex={0} role="group" aria-label="Prochaines soldes en Belgique"><table className="qa-table sd-c sd-t qa-et"><thead><tr><th scope="col">Édition</th><th scope="col">Soldes</th><th scope="col">Période d’attente</th></tr></thead><tbody>
+      {l.map((x) => <tr key={x.from}><th scope="row">{x.name} {x.an}</th><td data-l="Soldes">du {le(x.from)}<small>au {le(x.to)}</small></td><td data-l="Période d’attente">du {le(x.attente.from)}<small>au {le(x.attente.to)}</small></td></tr>)}</tbody></table></div>
     <h2>La règle légale</h2>
     <p>En Belgique, les dates des soldes sont fixées par la loi (Code de droit économique, article VI.25)&nbsp;: les soldes d’hiver vont du 3 au 31 janvier, les soldes d’été du 1er au 31 juillet. Quand le premier jour tombe un dimanche, les soldes commencent la veille&nbsp;: le 2 janvier ou le 30 juin. Ces dates valent pour tous les magasins et pour la vente en ligne aux consommateurs belges.</p>
     <p>Le mois qui précède est la <a href="/soldes/periode-d-attente/">période d’attente</a>&nbsp;: les vendeurs de vêtements, de chaussures et de maroquinerie ne peuvent pas y annoncer de réductions. Pendant les soldes, le prix « avant » affiché doit être le plus bas des 30 jours précédents&nbsp;: <a href="/guides/vraie-promo/">comment repérer une fausse promo</a>.</p>
     <h2>Belgique et France</h2><p className="stat">Mêmes saisons, autres règles. En France, les dates sont calculées selon l’arrêté du 27 mai 2019.</p>
-    <div className="qa-wrap" tabIndex={0} role="group" aria-label="Soldes en Belgique et en France"><table className="qa-table sd-c sd-t"><thead><tr><th scope="col">Édition</th><th scope="col">Belgique</th><th scope="col">France</th></tr></thead><tbody>
-      {l.slice(0, 2).map((x) => { const f = fr(x); return <tr key={x.from}><th scope="row">{x.name} {x.an}</th><td>du {le(x.from)}<small>au {le(x.to)}</small></td><td>du {le(f.from)}<small>au {le(f.to)}</small></td></tr>; })}
-      <tr><th scope="row">Début</th><td>3 janvier, 1er juillet<small>la veille si c’est un dimanche</small></td><td>un mercredi à 8 h<small>janvier et fin juin</small></td></tr>
-      <tr><th scope="row">Durée</th><td>un mois<small>jusqu’au 31</small></td><td>quatre semaines<small>dates à part dans quelques départements</small></td></tr></tbody></table></div>
+    <div className="qa-wrap" tabIndex={0} role="group" aria-label="Soldes en Belgique et en France"><table className="qa-table sd-c sd-t qa-et"><thead><tr><th scope="col">Édition</th><th scope="col">Belgique</th><th scope="col">France</th></tr></thead><tbody>
+      {l.slice(0, 2).map((x) => { const f = fr(x); return <tr key={x.from}><th scope="row">{x.name} {x.an}</th><td data-l="Belgique">du {le(x.from)}<small>au {le(x.to)}</small></td><td data-l="France">du {le(f.from)}<small>au {le(f.to)}</small></td></tr>; })}
+      <tr><th scope="row">Début</th><td data-l="Belgique">3 janvier, 1er juillet<small>la veille si c’est un dimanche</small></td><td data-l="France">un mercredi à 8 h<small>janvier et fin juin</small></td></tr>
+      <tr><th scope="row">Durée</th><td data-l="Belgique">un mois<small>jusqu’au 31</small></td><td data-l="France">quatre semaines<small>dates à part dans quelques départements</small></td></tr></tbody></table></div>
     <p><a href="/fr/soldes/dates/">Toutes les dates des soldes en France</a>.</p>
     <section className="pp-faq qa-faq"><h2>Questions fréquentes</h2>{faq.map((x, i) => <details key={x.q} className="acc" open={i === 0}><summary>{x.q.replace(/ \?/g, " ?")}</summary><p>{x.a}</p></details>)}</section>
     <SoldesSilo ici="/soldes/dates/" />

@@ -40,5 +40,8 @@
 "Soldes d’hiver {0} Belgique : dates et vraies baisses": "Wintersolden {0} België: data en echte prijsdalingen",
 "Les mois où les prix de chaque rayon sont habituellement les plus bas, selon notre calendrier d’achat.": "De maanden waarin de prijzen per categorie gewoonlijk het laagst zijn, volgens onze aankoopkalender.",
 "src/lib/soldes-silo.ts::1er": "1",
-"src/lib/soldes-silo.ts::1er ": "1 "
+"src/lib/soldes-silo.ts::1er ": "1 ",
+"Voir les {0} autres rayons": "Bekijk de {0} andere categorieën",
+"Voir les {0} autres produits": "Bekijk de {0} andere producten",
+"Prix avant les soldes, suite": "Prijzen voor de solden, vervolg"
 }

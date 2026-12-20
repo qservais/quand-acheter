@@ -36,6 +36,6 @@ export const electro: Facing = {
   fiche: (p) => {
     const r = RAYONS[p.category], i = caseDe(p); if (!r || i < 0) return null;
     const c = r.cases[i], s = stats(byCategory(p.category).filter((q) => c.t(lu(q)))); if (!s || s.n < 3) return null;
-    return <p className="elg-fi"><span className="elg-fc"><Picto c={c} /><span>{r.nom} : <b>{c.l}</b></span></span>Dans ce gabarit, {s.n} modèles en stock : la moitié coûte moins de <b>{eur(s.med)}</b>, le moins cher <b>{eur(s.min)}</b>.</p>;
+    return <p className="elg-fi"><span className="elg-fc"><Picto c={c} /><span>{`${r.nom}\u00a0: `}<b>{c.l}</b></span></span>Dans ce gabarit, {s.n} modèles en stock : la moitié coûte moins de <b>{eur(s.med)}</b>, le moins cher <b>{eur(s.min)}</b>.</p>;
   },
 };

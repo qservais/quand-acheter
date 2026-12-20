@@ -29,7 +29,7 @@ const ligne = (p: Item, prix = best(p).price) => ({ name: split(p.name).base, pr
 const fixed: Record<string, () => Card> = {
   accueil: () => ({ over: "Prix high-tech en Belgique", title: nb("J’achète ou j’attends ?"), sub: `${allProducts().filter((p) => !stale(p)).length.toLocaleString("fr-BE")} produits suivis` }),
   baisses: () => ({ over: `Relevé du ${fr(day())}`, title: "Les vraies promos du jour", list: deals.slice(0, 3).map((x) => ({ name: split(x.p.name).base, price: eur(x.p.v.current), off: `−${Math.round(x.d.off * 100)} %` })) }),
-  barometre: () => ({ over: "Belgique", title: "Le baromètre des prix high-tech" }),
+  barometre: () => ({ over: "Belgique", title: "Le baromètre des prix" }),
   guides: () => ({ over: `${GUIDES.length} guides`, title: "Acheter au bon prix en Belgique" }),
   "quand-acheter": () => ({ over: "iPhone, PS5, TV, MacBook, Dyson", title: nb("Quand acheter ?") }),
   produits: () => ({ over: `Relevé du ${fr(day())}`, title: "Tous les produits et leurs prix" }),

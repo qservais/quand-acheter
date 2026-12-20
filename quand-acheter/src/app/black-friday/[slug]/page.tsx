@@ -11,7 +11,7 @@ const e = edition(), an = e.an;
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const x = magasinBF((await params).slug); if (!x) return {};
   const m = x.m, b = x.bilans.find((y) => y.ok);
-  return { ...share({ title: `Black Friday ${an} ${m.name} : vraies promos ou pas ?`, description: b ? `Black Friday ${an} chez ${m.name} le ${date(e.bf)}. En ${b.an}, produits ${m.name} moins chers que leur plus bas des 3 mois précédents : ${b.moins} sur ${b.n}. Ses prix suivis chaque jour.` : `Black Friday ${an} chez ${m.name} le ${date(e.bf)}. ${m.items.length} produits ${m.name} suivis chaque jour, avec leur plus bas prix connu.`, path: x.path, img: "black-friday" }), robots: { index: x.ok, follow: true } };
+  return { ...share({ title: `Black Friday ${an} ${m.name} : vraies promos ou pas ?`, description: b ? `Black Friday ${an} chez ${m.name} le ${date(e.bf)}. En ${b.an}, produits ${m.name} moins chers que leur plus bas des 3 mois précédents : ${b.moins} sur ${b.n}. Ses prix suivis chaque jour.` : `Black Friday ${an} chez ${m.name} le ${date(e.bf)}. ${m.items.length.toLocaleString("fr-BE")} produits ${m.name} suivis chaque jour, avec leur plus bas prix connu.`, path: x.path, img: "black-friday" }), robots: { index: x.ok, follow: true } };
 }
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const x = magasinBF((await params).slug); if (!x) notFound();

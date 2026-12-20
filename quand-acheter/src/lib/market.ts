@@ -27,4 +27,4 @@ export const itemList = (name: string, l: [string, string][]) => ({ "@context": 
 export const ldJson = (x: unknown) => JSON.stringify(x).replace(/</g, "\\u003c");
 // Formateur créé une seule fois (une date invalide donne « Invalid Date », comme toLocaleDateString).
 const DATE = new Intl.DateTimeFormat("fr-BE", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
-export const date = (d: string) => { const x = new Date(d); return isNaN(+x) ? "Invalid Date" : DATE.format(x); };
+export const date = (d: string) => { const x = new Date(d); return isNaN(+x) ? "Invalid Date" : DATE.format(x).replace(/^1 /, "1er "); };

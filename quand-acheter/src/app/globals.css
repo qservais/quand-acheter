@@ -34,7 +34,7 @@ body:has(.hero) .site-head{margin-bottom:calc(var(--hh)*-1)}
 .star{position:absolute;right:var(--g);top:calc(var(--hh) + 10px);width:min(34vw,520px);text-decoration:none}.star img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain;mix-blend-mode:multiply;transition:transform .7s var(--ease)}@media (hover:hover){.star:hover img{transform:scale(1.04)}}
 .star>span{position:absolute;right:0;top:calc(100% + 20px);display:flex;flex-direction:column;align-items:flex-end;max-width:100%;text-align:right;font-size:14px}.star b{font-family:var(--body),sans-serif;font-weight:700;font-size:clamp(26px,2.6vw,40px);line-height:1.1}
 .search{position:relative;max-width:620px}.search label{display:block;margin-bottom:8px;font-size:14px}
-.search input{width:100%;font:inherit;font-size:19px;padding:14px 18px;border:0;border-radius:0;background:var(--paper);color:var(--ink);box-shadow:inset 0 -2px 0 var(--ink);transition:box-shadow .25s}.search input::placeholder{color:var(--muted);opacity:1}
+.search input{width:100%;font:inherit;font-size:19px;padding:14px 18px;border:0;border-radius:0;background:var(--paper);color:var(--ink);box-shadow:inset 0 -2px 0 var(--ink);transition:box-shadow .25s}.search input::placeholder{color:var(--muted);opacity:1}:where(input,textarea)::placeholder{color:var(--muted);opacity:1}
 .hero .search ul{bottom:calc(100% - 28px);top:auto}
 .search ul{position:absolute;z-index:var(--z-collant);inset-inline:0;top:100%;margin:0;padding:0;list-style:none;background:var(--paper);color:var(--ink);box-shadow:0 18px 40px #0003}
 .search li a{display:flex;justify-content:space-between;gap:16px;padding:12px 18px;text-decoration:none}.search li a:focus-visible{background:var(--sand);outline:2px solid var(--ink);outline-offset:-2px}.search li b{font-variant-numeric:tabular-nums}@media (hover:hover){.search li a:hover{background:var(--sand)}}.search .empty{padding:14px 18px}
@@ -125,7 +125,7 @@ html[data-mine] .site-foot{display:none}
 @supports (animation-timeline:view()){
 
 .products .product:nth-child(4n+2),.bento a:nth-child(4n+2){animation-range:entry 5% entry 52%}.products .product:nth-child(4n+3),.bento a:nth-child(4n+3){animation-range:entry 10% entry 59%}.products .product:nth-child(4n){animation-range:entry 15% entry 66%}
-.foot-mark path{animation:up linear both;animation-timeline:view();animation-range:entry 0% entry 80%}@keyframes up{from{transform:translateY(90px)}}.foot-mark g:last-child path{animation-range:entry 10% entry 95%}}}
+.foot-mark{view-timeline:--pied block;view-timeline-inset:0}.foot-mark path{animation:up linear both;animation-timeline:--pied;animation-range:entry 0% entry 80%}@keyframes up{from{transform:translateY(90px)}}.foot-mark g:last-child path{animation-range:entry 10% entry 95%}}}
 @media (prefers-reduced-motion:reduce){@view-transition{navigation:none}html{scroll-behavior:auto}*,::before,::after{transition:none!important;animation:none!important}@media (hover:hover){.product:hover img,.star:hover img,.rail a:hover i{transform:none!important}}}
 
 .hero .big{font-size:.74em;line-height:1.02}

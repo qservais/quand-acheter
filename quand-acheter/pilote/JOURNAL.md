@@ -24,6 +24,27 @@ Le bilan du lundi ajoute : les 5 chiffres sur 7 jours comparés à la semaine d'
 
 ---
 
+## 2026-12-20 — rodage
+
+**État** : ✅ tout tourne. Relevé fait (`lastRun` 20/12 04:05, relevé de 07:50 réussi), flux bol de 07:46 et flux bol/Awin appliqués (07:50), publications réussies (05:53, 07:08, 07:52), les deux sites en 200.
+**Chiffres d'hier (19/12)** : 42 visites BE dans Web Analytics (63 la veille) · **26 clics** · 96,2 % payés (25 payés : Amazon.fr 11, bol 11, DreamLand 2, Amazon BE 1, LG 1) · relevé ok · publication ok. Awin : 1 vente en attente sur 7 jours (Coolblue). bol : 10 ventes ouvertes sur 7 jours, rapport importé ce matin (03:15). Daisycon : LEGO et Lotana acceptés, 9 en attente, 0 vente. Objectif ×3 : 25 clics payés hier (base 56 : ×0,45 ; cible 170) ; 11 ventes sur 7 jours (base 8 : ×1,4 ; cible 24).
+**Baisse du trafic expliquée** : la PR #456 du propriétaire (brouillon) montre que le pic de clics du 13 au 16/12 venait de robots (faux iPhone iOS 15.0, surtout des États-Unis, en accès direct). La baisse touche presque seulement l'accès « direct » (entrées BE en direct : 121 le 14/12, 24 hier). Google, lui, monte : 10 entrées BE hier (5 à 6 avant), et 47 à 54 clics par jour dans la Search Console du 13 au 16/12 (26 à 28 le 11-12/12). Pas de panne, pas de ticket `alerte`. Les chiffres du 13 au 16/12 (clics, ×2,4) sont donc gonflés : la vraie base se lira après #456.
+**Contrôle des actions passées** :
+- #455 liens bol en néerlandais — attendu : 0 lien `be%2Ffr` sur la fiche PS5 de wanneerkopen.com — constaté : 5 liens `bol.com%2Fbe%2Fnl`, 0 en français (tenu). Clics bol depuis wanneerkopen.com : contrôle le 26/12.
+- #395 mois favorables cliquables — attendu : clics morts sur `li.best` proches de 0 — constaté : `li.best` sort des clics morts (10 morts + 1 rageur du 6 au 12/12, absent du 13 au 19/12), et `.best a` reçoit 8 clics (tenu).
+- #408 titre « Décrivez votre besoin » — `#bs-t` sort aussi des clics morts (9 du 6 au 12/12). Contrôle : 23/12.
+- #437 Conrad BE — 0 clic hier. Contrôle : 24/12.
+- #375 / #378 premier écran « Quand acheter » — 1 clic `quand` hier.
+- #185 pages soldes — positions le 24/12, visites le 5/01 (pas encore).
+**Fait aujourd'hui** :
+- #461 (correction, étiquette `proposition`) — sur wanneerkopen.com, 7 417 fiches bol sans adresse néerlandaise dans `data/nl.json` envoyaient vers bol en français (bouton d'achat compris ; exemple : `/product/krups-f4720057-2117674/`, 5 liens `be%2Ffr`). Une ligne dans `urlDe` (`config/langues.mjs`) applique en repli le même remplacement que #455, plus un test. Constructions Cloudflare des deux sites réussies. Effet attendu : 0 lien `bol.com%2Fbe%2Ffr` sur cette fiche après publication. Contrôle : 27/12. Le pilote n'a pas pu fusionner : l'appel a de nouveau été refusé par le contrôle automatique de la session.
+- #460 (proposition) — le verdict des fiches (`div.pp-call`) devient cliquable : un lien « Voir l'évolution du prix ↓ » (NL : « Bekijk het prijsverloop ↓ ») couvre le bloc et mène à la courbe (`#prix`). 3 fichiers. Pourquoi : 1re source de clics morts des fiches, 28 morts + 3 rageurs du 13 au 19/12. Effet attendu : clics morts sur `div.pp-call` sous 5 en 7 jours. Contrôle : 7 jours après la fusion.
+**En attente du propriétaire** : « ok #461 », « ok #460 ». #456 (clics des robots) est son brouillon : le pilote n'y touche pas.
+**Réponses au propriétaire** : rien (aucun commentaire, une seule décision : #455 acceptée hier, fusionnée par le relais ; aucune demande).
+**Usage** : fiches produit sur 7 jours : 1 315 vues (958 avant), `d75` 11,2 % (4,2 %), rebond 33,5 % (28 %). Prudence : ces 7 jours comptent encore des robots.
+**Recherche** : `/soldes/` en position 8,7 à 9,3 sur trois recherches « soldes … 2027 belgique » (592 affichages, 0 clic). Search Console arrêtée au 16/12.
+**Prochaine idée** : demain 21/12 (dernier jour de rodage), relire les chiffres sans robots si #456 est fusionnée ; avant le 2/01, revoir la description de `/soldes/` (0 clic sur 592 affichages en position 9).
+
 ## 2026-12-19 — rodage
 
 **État** : ⚠️ tout tourne, mais le trafic baisse depuis deux jours. Relevé fait (`lastRun` 19/12 00:52, relevé de 07:50 réussi), flux bol et Awin appliqués (06:45), publications réussies (05:52, 06:50, 06:52, 07:52), les deux sites en 200. Rien de cassé.

@@ -18,6 +18,8 @@ export function Avis({ juge, suite, titre, icones, fausse }: { juge: Juge; suite
   return (<div className={`pp-call ${v.tone}`}>
     {icones[v.tone]}{titre}<strong>{v.label}</strong><p>{fine(phrase(v, suite))}</p>
     {v.fakePromo && fausse}
+    {/* Le verdict est la 1re source de clics morts des fiches (déc. 2026) : ce lien, étendu à tout le bloc en CSS (.pp-vers::after), mène à l'évolution du prix. */}
+    <a className="pp-vers" href="#prix">Voir l’évolution du prix ↓</a>
   </div>);
 }
 // bas, haut : plus bas et plus haut de l'historique du magasin de la fiche, avec leur date. Le prix actuel qui en sort devient la borne, avec son magasin

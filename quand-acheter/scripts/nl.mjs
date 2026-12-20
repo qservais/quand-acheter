@@ -78,7 +78,8 @@ const copier = (d) => { for (const e of fs.readdirSync(path.join(RACINE, d), { w
   if (e.isDirectory()) { copier(r); continue; }
   let cible = r; if (r.startsWith("src/app/")) cible = r.split("/").map((s) => { const x = s.replace(/\.xml$/, ""); return Object.hasOwn(SEGMENTS, x) ? s.replace(x, SEGMENTS[x]) : s; }).join("/");
   const de = path.join(RACINE, r), a = path.join(DEST, cible); fs.mkdirSync(path.dirname(a), { recursive: true });
-  if (LANGUE.test(r) && /\.(tsx?|mjs)$/.test(r) && !r.endsWith(".d.ts")) fs.writeFileSync(a, transformer(r, fs.readFileSync(de, "utf8")));
+  // Les fichiers de test (*.test.mjs) sont copiés tels quels : leurs phrases ne sont pas des textes du site.
+  if (LANGUE.test(r) && /\.(tsx?|mjs)$/.test(r) && !r.endsWith(".d.ts") && !/\.test\.mjs$/.test(r)) fs.writeFileSync(a, transformer(r, fs.readFileSync(de, "utf8")));
   else if (r === "public/_headers") fs.writeFileSync(a, fs.readFileSync(de, "utf8").replace(SEG, (s) => SEGMENTS[s]));
   else fs.copyFileSync(de, a);
 } };

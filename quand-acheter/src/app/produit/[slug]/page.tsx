@@ -12,6 +12,7 @@ import { guideOk } from "@/lib/guides-silos";
 import Remind from "@/components/Remind";
 import Name from "@/components/Name";
 import { ficheOuverte } from "@/lib/fiche-ouverte";
+import { LANGUE } from "@/lib/langue";
 import { best, bolPts, listed, memeCode, offers, prixCache, shops } from "@/lib/offers";
 import { vitrine } from "@/lib/vitrine";
 import { all as models } from "@/lib/models";
@@ -112,7 +113,10 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const act = prixActuel(list, { p: v.current, name: m.name, date: p.lastSeen });
   const vues = photos(p);
   // Fiche technique (catalogue bol, même code-barres) : l'essentiel en haut de la fiche, le détail plus bas.
-  const tech = specs(p), essentiel = cles(p.category, tech);
+  // wanneerkopen.com : description et tableau des caractéristiques (data/specs) sont relevés en français seulement (catalogue bol lu en français,
+  // flux français : scripts/specs.mjs, scripts/awin-flux.mjs) et aucun champ ne dit leur langue : ils n'y sont ni affichés ni mis dans le JSON-LD.
+  // L'essentiel (nos libellés, valeurs chiffrées) reste.
+  const brut = specs(p), essentiel = cles(p.category, brut), tech = (LANGUE as string) === "nl" ? null : brut;
   const kilo = AU_KILO.has(p.category), fc = facing(p.category);
   const parKg = (v: string, prix: number) => { const w = poids(v); return w ? `${eur(parKilo(prix, w))}/${unite(w)}` : ""; };
   const model = models().find((m) => m.list.some((x) => x.id === p.id)), gr = groupe(p), opts = choix(p), vers = gr ? [] : (model?.list ?? []).filter((x) => x.id !== p.id).slice(0, 24);

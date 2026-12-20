@@ -21,7 +21,8 @@ export function urlDe(p, db) {
   if (p.merchant === "coolblue") return p.url.replace("/fr/produit/", "/nl/product/");
   if (p.merchant === "maxizoo" && c) return `https://www.maxizoo.be/${c}`;
   if (p.merchant === "ikea" && c) return `https://www.ikea.com/${c}`;
-  if (p.merchant === "bol" && c) return `https://www.bol.com/${c}`;
+  // bol sans adresse néerlandaise dans data/nl.json : même page en néerlandais (bol garde l'identifiant numérique et redirige le reste du chemin).
+  if (p.merchant === "bol") return c ? `https://www.bol.com/${c}` : offreNl(p.url);
   if (p.merchant === "steam") return `${p.url}?l=dutch`;
   return p.url;
 }

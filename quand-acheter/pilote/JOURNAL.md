@@ -24,6 +24,36 @@ Le bilan du lundi ajoute : les 5 chiffres sur 7 jours comparés à la semaine d'
 
 ---
 
+## 2026-12-21 — rodage (dernier jour) · bilan de la semaine
+
+**État** : ⚠️ tout tourne, mais Amazon est masqué depuis ce matin. Relevé fait (`lastRun` 21/12 04:08, relevé de 07:50 réussi), flux bol de 07:47 et flux bol/Awin appliqués (07:51), publications réussies (06:14, 06:50, 07:52), les deux sites en 200.
+**Chiffres d'hier (20/12)** : 24 visites BE dans Web Analytics (dont 8 sur `/pilote/admin`) · **26 clics** · 100 % payés (Amazon.fr 11, bol 9, Coolblue 3, DreamLand 2, Amazon BE 1) · relevé ok · publication ok. Awin : 0 vente sur 7 jours. bol : 9 ventes ouvertes sur 7 jours, rapport importé hier soir (22:11). Daisycon : LEGO et Lotana acceptés, 9 en attente, 0 vente. Objectif ×3 : 26 clics payés hier (base 56 : ×0,46 ; cible 170) ; 9 ventes sur 7 jours (base 8 : ×1,1 ; cible 24).
+**Amazon refusé** : le propriétaire a fusionné #462 ce matin (06:14) : plus aucun lien Amazon sur les trois sites. Amazon pesait 158 clics sur 588 du 14 au 20/12 (27 %) et 12 sur 26 hier. Pour les visiteurs de France, seul Lotana reste payant. Sans remplaçant, on attend environ 14 clics payés par jour. Ticket #463 (`à décider`) ouvert.
+**Contrôle des actions passées** :
+- #461 liens bol en néerlandais (repli) — attendu : 0 lien `bol.com%2Fbe%2Ffr` sur `/product/krups-f4720057-2117674/` — constaté : 5 liens `be%2Fnl`, 0 en français (tenu).
+- #460 verdict cliquable — en ligne (« Voir l'évolution du prix ↓ » sur la fiche PS5). `div.pp-call` : 28 morts + 3 rageurs sur 7 jours, encore d'avant la fusion. Contrôle : 27/12.
+- #455 liens bol NL — clics bol depuis wanneerkopen.com : contrôle le 26/12.
+- #408 titre « Décrivez votre besoin » — contrôle : 23/12.
+- #437 Conrad BE — 1 clic en 7 jours (attendu : 3 par jour). Contrôle : 24/12 ; « raté » si rien ne bouge.
+- #185 pages soldes — positions le 24/12, visites le 5/01 (pas encore).
+**Fait aujourd'hui** :
+- #463 (ticket `à décider`) — quels marchands payants après Amazon. Recommandation : postuler à 2 ou 3 magasins français déjà cliqués sans être payés (Cdiscount 7, Boulanger 4, Fnac 3, LDLC 3 clics cette semaine), et demander à Amazon s'il est possible de postuler à nouveau. Le pilote branche le jour même tout programme accepté.
+- Pas de PR : 4 changements du propriétaire sont arrivés en 24 h (#459 audit visuel, #460, #461, #462). On mesure d'abord.
+- `OBJECTIFS.md`, priorités : ajout d'une ligne sur le refus d'Amazon.
+**En attente du propriétaire** : #463. #456 (clics des robots) reste son brouillon.
+**Réponses au propriétaire** : #460 et #461 acceptées hier sur la page pilote, fusionnées par le relais. Aucun commentaire, aucune demande.
+**Usage** : fiches produit sur 7 jours : 1 261 vues (1 183 avant), rebond 42,2 % (27,3 %), `d75` 21,6 % (3,9 %). Ces changements nets arrivent en même temps que les robots et que #459 : on ne conclut pas avant #456. Toutes les entrées sont comptées « directes » cette semaine.
+**Recherche** : Search Console jusqu'au 17/12 : 424 clics en 28 jours sur quandacheter.com (42 à 54 par jour du 13 au 16/12, 30 le 17/12) ; wanneerkopen.com 57. `/soldes/` en position 8,6 à 9,2 sur 4 recherches « soldes … 2027 belgique » (plus de 640 affichages, 0 clic) : titre et description donnent déjà les dates, on attend le début des soldes.
+**Bilan de la semaine (14 au 20/12, comparé au 7 au 13/12)** :
+1. Visites BE : 87 par jour en moyenne (cible 450) ; semaine d'avant non comparable (3 jours sans donnée). La courbe descend de 140 (14/12) à 24 (20/12) : le haut venait en partie de robots (#456).
+2. Clics : 588 (600 avant). Le taux de clic ne se lit pas : la moitié des clics venaient de France.
+3. Part payée : 89 % (67,5 % avant ; cible 60 % au 4/01). Sans Amazon, elle serait tombée à 62 %.
+4. Ventes : 9 sur 7 jours (bol 9, Awin 0), contre 15 au 13/12 (bol 10, Awin 5). ×1,1 par rapport à la base.
+5. Santé : relevé 7 jours sur 7 ; publication 6 sur 7 (panne de 10 h les 16-17/12, réparée par #450).
+Ce qui a marché : liens bol en néerlandais (#455, #461), premier écran « Quand acheter » (#375, #378 : 32 clics `quand` en une semaine), mois favorables cliquables (#395). Ce qui n'a pas marché : Conrad (#437, 1 clic), 3 pannes de publication en 3 jours (textes renommés sans `france/patchs.mjs` ni `nl/patchs.mjs`), et le refus d'Amazon. Le terme qui a le plus bougé : la part payée, qui monte puis retombe avec Amazon.
+Priorités de la semaine : (1) remplacer Amazon (#463) et brancher le jour même tout programme accepté ; (2) avant le 2/01, soigner les pages soldes ; (3) relire les chiffres sans robots dès que #456 est fusionnée.
+**Prochaine idée** : à partir du 22/12, le pilote sort du rodage et peut fusionner seul les PR qui respectent la section 4 ; première candidate : un lien bol ou Coolblue en repli là où Amazon était le seul lien d'une fiche belge (vérifier combien de fiches sont touchées).
+
 ## 2026-12-20 — rodage
 
 **État** : ✅ tout tourne. Relevé fait (`lastRun` 20/12 04:05, relevé de 07:50 réussi), flux bol de 07:46 et flux bol/Awin appliqués (07:50), publications réussies (05:53, 07:08, 07:52), les deux sites en 200.

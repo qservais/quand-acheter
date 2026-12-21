@@ -3,7 +3,8 @@
 // Le pays vient de Cloudflare (/cdn-cgi/trace, même site) et reste en mémoire de session. Rien d'autre n'est lu ni envoyé.
 // Pas de redirection : la page belge reste lisible, et les robots (qui ne visitent pas depuis la France) voient la même page.
 (function () {
-  var d = document, TAG = "quandachete0c-21", FR = /^(FR|MC|RE|GP|MQ|GF|YT)$/;
+  var d = document, TAG = "quandachete0c-21", AMAZON = false, // false : Amazon masqué (config/merchants.mjs, AMAZON_MASQUE)
+    FR = /^(FR|MC|RE|GP|MQ|GF|YT)$/;
   var LIVRE = /^(Gomibo|Lotana|Steam|Costway|Amazon\.fr)$/; // magasins suivis qui livrent la France (config/merchants.mjs, livre)
   if (d.documentElement.lang !== "fr-BE" || location.pathname.indexOf("/fr/") === 0) return;
   function appliquer(p) {
@@ -30,7 +31,7 @@
     // Pages « Quand acheter » : un bouton vers un magasin qui ne livre pas la France devient une recherche du modèle sur Amazon.fr ; le prix affiché reste belge, on le dit.
     d.querySelectorAll(".qa-3 a.qa-go").forEach(function (a) {
       var nom = a.parentNode.querySelector("b"), prix = a.parentNode.querySelector("small");
-      if (!nom || LIVRE.test(a.dataset.m)) return;
+      if (!AMAZON || !nom || LIVRE.test(a.dataset.m)) return;
       a.href = "https://www.amazon.fr/s?k=" + encodeURIComponent(nom.textContent) + "&tag=" + TAG;
       a.rel = "sponsored nofollow noopener"; a.dataset.m = "Amazon.fr"; a.textContent = "Amazon.fr ↗"; a.setAttribute("aria-label", "Chercher " + nom.textContent + " chez Amazon.fr");
       if (prix) prix.append(" en Belgique");

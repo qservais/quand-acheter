@@ -35,7 +35,7 @@ export default function Page() {
     <p>Si vous envoyez le lien d’un produit, seule l’adresse de la fiche est conservée, 30 jours au plus dans la file, puis avec le résultat de l’analyse.
       Pour limiter les abus, une empreinte de votre adresse IP, salée chaque jour, est gardée 24 heures ; elle n’est reliée ni au produit ni à votre identité.</p></section>
     <section><h2>Les liens affiliés</h2>
-    <p>Certains liens vers les marchands, dont Coolblue (réseau Awin), Bol et Amazon, sont affiliés : si vous cliquez, le réseau d’affiliation et le marchand
+    <p>Certains liens vers les marchands, dont Coolblue (réseau Awin) et Bol, sont affiliés : si vous cliquez, le réseau d’affiliation et le marchand
       peuvent déposer des cookies pour attribuer l’achat. Leurs propres politiques s’appliquent.</p></section>
     <section id="extension"><h2>L’extension Chrome</h2>
     <p>L’extension {SITE_NAME} pour Chrome (et Microsoft Edge) ne s’active que sur les sites de ces magasins : {magasins}. Sur la page d’un produit, elle lit dans la page le code EAN du produit et le prix affiché ; pour certains magasins, elle lit aussi le numéro du produit dans l’adresse de la page. Ces informations restent dans votre navigateur : elles ne sont envoyées ni à nous, ni à personne. Elle ne lit pas votre historique de navigation.</p>

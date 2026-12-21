@@ -111,7 +111,11 @@ export const MERCHANTS = [
 // Liens rémunérés : règle unique du site. Un lien vers un magasin n'est émis que s'il est réellement un lien de suivi
 // (Awin, bol partenaires, Daisycon accepté, Effinity, Amazon avec notre tag, Sovrn). Sinon : aucun lien sortant (le prix peut rester en texte).
 export const SUIVI = new RegExp(String.raw`^https:\/\/(?:www\.awin1\.com\/cread\.php\?(?=.*awinmid=\d)(?=.*awinaffid=\d)|partner\.bol\.com\/click\/|(?:${HOTES_DAISYCON.join("|")})\/c\/\?(?=.*si=\d)|track\.effiliation\.com\/servlet\/effi\.redir\?id_compteur=\d|www\.amazon\.(?:com\.be|fr|nl|de)\/[^#]*[?&]tag=[\w-]+|sovrn\.co\/)`);
-export const estSuivi = (u) => typeof u === "string" && SUIVI.test(u);
+// Amazon masqué partout (BE, FR, NL) depuis le refus du programme Partenaires Amazon du 21/12/2026 : aucun lien Amazon n'est émis.
+// Remettre false pour les faire réapparaître (public/france.js suit la même règle avec sa variable AMAZON).
+export const AMAZON_MASQUE = true;
+const AMAZON = /^https:\/\/www\.amazon\./;
+export const estSuivi = (u) => typeof u === "string" && SUIVI.test(u) && !(AMAZON_MASQUE && AMAZON.test(u));
 // Lien rémunéré vers la page `url` d'un marchand suivi (config ci-dessus), ou null s'il n'y en a pas (marchand inconnu, non partenaire, programme pas encore accepté).
 export const lienRemunere = (id, url) => {
   if (!url) return null; if (estSuivi(url)) return url;

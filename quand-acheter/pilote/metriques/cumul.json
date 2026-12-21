@@ -1,13 +1,13 @@
 {
- "genere": "2026-12-20T10:56:42.890Z",
+ "genere": "2026-12-21T05:50:47.375Z",
  "debut": "2026-11-29",
- "fin": "2026-12-19",
+ "fin": "2026-12-20",
  "total": {
-  "jours": 21,
-  "visites": 9132,
-  "belgique": 1281,
-  "clics": 1251,
-  "payes": 965
+  "jours": 22,
+  "visites": 10039,
+  "belgique": 1305,
+  "clics": 1277,
+  "payes": 991
  },
  "mois": {
   "2026-11": {
@@ -18,21 +18,21 @@
    "payes": 0
   },
   "2026-12": {
-   "jours": 19,
-   "visites": 9052,
-   "belgique": 1246,
-   "clics": 1251,
-   "payes": 965
+   "jours": 20,
+   "visites": 9959,
+   "belgique": 1270,
+   "clics": 1277,
+   "payes": 991
   }
  },
  "sourcesBE": [
   {
    "source": "(direct)",
-   "visites": 978
+   "visites": 994
   },
   {
    "source": "www.google.com",
-   "visites": 72
+   "visites": 79
   },
   {
    "source": "chatgpt.com",
@@ -48,7 +48,7 @@
   },
   {
    "source": "jecuisinequoi.com",
-   "visites": 9
+   "visites": 10
   },
   {
    "source": "gemini.google.com",

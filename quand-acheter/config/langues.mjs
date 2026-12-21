@@ -5,7 +5,7 @@ export const SITE_FR = "https://quandacheter.com", SITE_NL = "https://wanneerkop
 // Les liens entre les deux sites ne s'affichent qu'une fois le second en ligne.
 export const OUVERT = true;
 // Magasins qui vendent en néerlandais. Mr Bricolage n'a pas de boutique néerlandophone ; Zooplus a la sienne (zooplus.nl, qui livre en Belgique).
-export const MARCHANDS_NL = new Set(["coolblue", "maxizoo", "steam", "zooplusnl", "ikea", "bol"]);
+export const MARCHANDS_NL = new Set(["coolblue", "vandenborre", "maxizoo", "steam", "zooplusnl", "ikea", "bol"]);
 // Fiches relevées seulement pour le site néerlandais (noms déjà en néerlandais).
 export const SEULS_NL = new Set(["zooplusnl"]);
 const slugify = (t) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/&/g, " ").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 80);
@@ -19,6 +19,7 @@ export const slugDe = (p, db) => { const fin = p.slug.match(/-(s?\d{4,})$/)?.[0]
 export function urlDe(p, db) {
   const c = db?.p?.[p.id]?.[1];
   if (p.merchant === "coolblue") return p.url.replace("/fr/produit/", "/nl/product/");
+  if (p.merchant === "vandenborre" && c) return `https://www.vandenborre.be/${c}`;
   if (p.merchant === "maxizoo" && c) return `https://www.maxizoo.be/${c}`;
   if (p.merchant === "ikea" && c) return `https://www.ikea.com/${c}`;
   // bol sans adresse néerlandaise dans data/nl.json : même page en néerlandais (bol garde l'identifiant numérique et redirige le reste du chemin).

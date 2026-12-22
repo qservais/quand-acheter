@@ -96,7 +96,9 @@ if (ageC < 26) {
     const attente = {};
     for (const [ean, nom, marque, p, url, image, catFlux, stock] of lignes) {
       if (!m.productUrl.test(url) || !(p > 0)) continue;
-      const id = idOf(m, url), rec = TOUT.get(id);
+      // Vanden Borre : ses adresses n'ont pas de numéro, idOf y collait l'adresse entière (tronquée : deux produits pour un id). Fiche au code-barres, comme scripts/listes.mjs.
+      const g13 = m.id === "vandenborre" ? String(ean).padStart(13, "0") : null; if (g13 && !/^\d{8,13}$/.test(ean)) continue;
+      const id = g13 ? `vandenborre-${g13}` : idOf(m, url), rec = TOUT.get(id);
       if (rec) {
         relies++; let ecrire = false;
         if (!rec.gtin && ean && !pris.has(code(ean))) { rec.gtin = ean; pris.add(code(ean)); codes++; ecrire = true; }
@@ -113,7 +115,7 @@ if (ageC < 26) {
       if (!stock || !nom || !image || rejet.has(url) || (ean && pris.has(code(ean))) || LOT.test(nom)) continue;
       if (LOT_FLUX.test(nom)) continue;
       const k = categorize(`${slugify(nom)} ${url}`, p) ?? parFlux(m.id, catFlux, nom, p); if (!k || m.creerDans && !m.creerDans.test(k)) continue;
-      (attente[k] ||= []).push({ id, name: nom, brand: marque || null, image: image.replace(/\/max\/\d+x\d+\//, "/500x500/"), gtin: ean || null, url, price: p, inStock: true, nl: ean ? cat.nl?.[ean] : null });
+      (attente[k] ||= []).push({ id, name: nom, brand: marque || null, image: image.replace(/\/max\/\d+x\d+\//, "/500x500/"), gtin: g13 ?? (ean || null), url, price: p, inStock: true, nl: ean ? cat.nl?.[ean] : null, ...(g13 ? { slug: `${slugify(nom)}-${g13.slice(-7)}` } : {}) });
     }
     // Un produit par rayon à tour de rôle : les créations du jour ne vont pas toutes au même rayon.
     for (let tour = true; tour && deja + total < NB;) {

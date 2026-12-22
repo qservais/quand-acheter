@@ -106,6 +106,14 @@ Ce qui pèse à part : les recherches « soldes janvier 2027 belgique » gonflen
 9. **Deux pages à créer**, parce que personne ne les occupe : « historique de prix Coolblue » et « suivre les prix en Belgique ».
 10. **Suivre chaque lundi** : clics sur 7 jours glissants, part des réponses IA, France contre Belgique, par gabarit.
 
+## Mesurer l'effet sur les ventes
+
+Base, clics vers les marchands du 15 au 21 décembre (robots compris) : 451 dont 410 payés. Zones : `liste` 212, `amazon` 117, `barre` 86, `quand` 14. Par site : quandacheter.com 350, wanneerkopen.com 101, tous vers bol.
+
+Contrôles prévus le 29 décembre et le 5 janvier (inscrits dans `pilote/OBJECTIFS.md`) : nouvelles zones `baisses`, `soldes`, `comparer`, `guide` ; clics Awin depuis wanneerkopen.com (0 avant) ; clics Amazon.fr et Vanden Borre ; page PS5 en France ; `/soldes/` ; part des réponses IA.
+
+Tant que la PR #456 (robots hors du compteur) n'est pas fusionnée, la comparaison avant/après reste faussée par les faux iPhone iOS 15.0.
+
 ## Non vérifié
 
 - Ce que Cloudflare fait aux vraies adresses des robots d'IA, et la cause de la chute de ChatGPT.

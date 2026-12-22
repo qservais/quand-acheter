@@ -56,7 +56,8 @@ export async function generateMetadata({ params }: { params: Promise<{ cat: stri
   return share({ title: titreQuand(c, "Meilleurs mois et prix du jour"), absolute: sansMarque(titreQuand(c), SITE_NAME),
     // « dès … » : offres fiables seulement ; « au plus bas » : après une vraie baisse (lib/prix-fiable). Mois : repère habituel, pas une mesure.
     description: (() => { const st = byCategory(c.slug).filter(inStock), min = des(st) ?? 0, bas = st.filter(auPlusBas).length, d = meta().lastRun;
-      return `Mois habituellement favorables pour acheter ${c.one} : ${c.bestMonths.map((x) => MONTHS[x - 1]).join(", ").replace(/, ([^,]+)$/, " et $1")} (repère habituel, pas encore mesuré).${min && d ? ` Prix du ${new Date(d).toLocaleDateString("fr-BE", { day: "numeric", month: "short", timeZone: "UTC" })} dès ${rond(min)}${bas ? `, ${bas} modèles au plus bas après une baisse` : ""}.` : ""} Baisses déjà vues et prochaines dates.`; })(),
+      // Le prix daté d’abord, comme sur « Quand acheter » : après la phrase des mois, il tombait au-delà de la coupe de Google.
+      return `${min && d ? `Prix du ${new Date(d).toLocaleDateString("fr-BE", { day: "numeric", month: "short", timeZone: "UTC" })} dès ${rond(min)}${bas ? `, ${bas} modèles au plus bas après une baisse` : ""}. ` : ""}Mois habituellement favorables pour acheter ${c.one} : ${c.bestMonths.map((x) => MONTHS[x - 1]).join(", ").replace(/, ([^,]+)$/, " et $1")} (repère habituel, pas encore mesuré). Baisses déjà vues et prochaines dates.`; })(),
     path: `/meilleur-moment-pour-acheter/${c.slug}/`, img: `rayon-${c.slug}` });
 }
 export default async function Page({ params }: { params: Promise<{ cat: string }> }) {

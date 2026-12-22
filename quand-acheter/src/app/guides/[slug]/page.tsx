@@ -1,3 +1,7 @@
+import { estTv } from "@/lib/tv-silo";
+import { pouces } from "@/lib/facings/tech/lire";
+import { offreFiable, propres } from "@/lib/prix-fiable";
+import { best, offers } from "@/lib/offers";
 import VoirMagasin from "@/components/VoirMagasin";
 import { Fragment } from "react";
 import BonASavoir from "@/components/BonASavoir";
@@ -28,6 +32,12 @@ import { navCategories, byCategory, category, inStock, withVerdict, rond, meta, 
 import { crumbs, ldJson } from "@/lib/market";
 import { LANGUE } from "@/lib/langue";
 import { SITE_NAME, SITE_URL } from "../../../../config/site.mjs";
+// Tableau des gammes : même prudence que les pages « Quand acheter ». Le prix d’entrée est une offre fiable (lib/prix-fiable), neuve, et pas l’annonce isolée
+// d’un vendeur tiers de bol ; le plus bas est celui de nos propres relevés sur ces mêmes fiches. Sans cela : « TV OLED dès 174 € », « iPad dès 104,99 € ».
+const USAGE = /traces d.utilisation|refurb|reconditionn|occasion|seconde? ?(main|chance)/i;
+// Famille de téléviseurs : seulement les téléviseurs (une diagonale dans le nom), pas le support mural rangé dans la même famille.
+const prixGamme = (f: Family, l0: Parameters<typeof best>[0][]) => { const l = estTv(f) ? l0.filter((p) => p.category === "televiseurs" && pouces(p.name, "televiseurs") != null) : l0, fi = l.filter((p) => offreFiable(p) && !USAGE.test(p.name)), multi = fi.filter((p) => offers(p).length > 1 || best(p).id !== "bol"), pool = (multi.length ? multi : fi).toSorted((a, b) => best(a).price - best(b).price);
+  const bas = pool.flatMap((p) => propres(p).map((h) => h.p)); return { des: pool.length ? { slug: pool[0].slug, prix: best(pool[0]).price } : null, bas: bas.length ? Math.min(...bas, best(pool[0]).price) : null }; };
 export const dynamicParams = false;
 export const generateStaticParams = () => GUIDES.map((g) => ({ slug: g.slug }));
 const get = (s: string) => GUIDES.find((g) => g.slug === s);
@@ -90,7 +100,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       {/* Articles du silo soldes : leurs chiffres (calculés à chaque publication) après la première partie. */}
       {i === 0 && g.bloc && <BlocSoldes id={g.bloc} />}
       {/* Les gammes dont parle le guide, au prix du jour, dès la première partie (avant : tout en bas, et seulement à partir de deux gammes). */}
-      {i === 0 && gammes.length > 0 && <aside className="g-mid" aria-label="Les gammes au prix d’aujourd’hui"><h2>Les gammes au prix d’aujourd’hui</h2><div className="qa-wrap" tabIndex={0} role="group" aria-label="Les gammes au prix d’aujourd’hui"><table className="qa-table"><thead><tr><th scope="col">Gamme</th><th scope="col">Dès aujourd’hui</th><th scope="col">Plus bas relevé</th></tr></thead><tbody>{gammes.map(({ f, m }) => <tr key={f.slug}><th scope="row"><a href={`/quand-acheter/${f.slug}/`}>{f.name}</a></th><td>{m.on ? <a href={`/produit/${m.list[0].slug}/`}>{eur(m.min)}</a> : "Indisponible"}</td><td>{eur(m.low)}</td></tr>)}</tbody></table></div></aside>}
+      {i === 0 && gammes.length > 0 && <aside className="g-mid" aria-label="Les gammes au prix d’aujourd’hui"><h2>Les gammes au prix d’aujourd’hui</h2><div className="qa-wrap" tabIndex={0} role="group" aria-label="Les gammes au prix d’aujourd’hui"><table className="qa-table"><thead><tr><th scope="col">Gamme</th><th scope="col">Dès aujourd’hui</th><th scope="col">Plus bas relevé</th></tr></thead><tbody>{gammes.map(({ f, m }) => <tr key={f.slug}><th scope="row"><a href={`/quand-acheter/${f.slug}/`}>{f.name}</a></th><td>{prixGamme(f, m.list).des ? <a href={`/produit/${prixGamme(f, m.list).des!.slug}/`}>{eur(prixGamme(f, m.list).des!.prix)}</a> : "Indisponible"}</td><td>{prixGamme(f, m.list).bas ? eur(prixGamme(f, m.list).bas!) : "–"}</td></tr>)}</tbody></table></div></aside>}
       {i === 0 && g.donnees && <BlocGuideSilo id={g.donnees} />}
       {i === 0 && g.slug === GUIDE_ECOUTEURS && <EcouteursGuide />}
       {i === Math.min(1, g.sections.length - 1) && <div className="bas-g"><BonASavoir page="guide" guide={g.slug} rayon={g.cat ?? undefined} /></div>}

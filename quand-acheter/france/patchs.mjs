@@ -1,3 +1,4 @@
+import fs from "node:fs";
 // Retouches de code propres à la variante France (scripts/france.mjs) : [fichier du dépôt, texte exact, remplacement].
 // Appliquées avant le préfixe /fr des adresses. Un texte introuvable (ou un correctif qui ne sert plus) bloque la construction.
 // Pour écrire un lien vers le site belge dans un fichier transformé : href={"/"} (une expression, pas un attribut texte, n'est pas préfixée).
@@ -131,6 +132,6 @@ export const PATCHS = [
 ];
 // Fichiers ajoutés ou remplacés dans .france/ : [chemin, contenu].
 export const FICHIERS = [
-  // Le Worker France ne sert que /fr/* : pas de redirections du site belge.
-  ["public/_redirects", ""],
+  // Le Worker France ne sert que /fr/* : des redirections du site belge (public/_redirects), seules celles des guides fusionnés, sous /fr/.
+  ["public/_redirects", fs.readFileSync(new URL("../public/_redirects", import.meta.url), "utf8").split("\n").filter((l) => l.startsWith("/guides/")).map((l) => `${l.replaceAll(/(^| )\//g, "$1/fr/")}\n`).join("")],
 ];

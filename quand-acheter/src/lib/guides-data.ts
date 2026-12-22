@@ -32,6 +32,13 @@ export const MORE: Guide[] = [
     "Nous avons comparé 70 références de tablettes et d’accessoires suivies chez Coolblue : 30 coûtent plus cher en décembre, 27 n’ont pas bougé et 13 ont baissé. La Galaxy Tab S10 FE 128 Go est passée de 399 à 550 €, tandis que l’iPad 2025 argent 128 Go est descendu de 497 à 449 €.",
     "Méthode : mêmes références, même magasin, en stock aux deux dates, prix du 30 novembre 2026 (Cyber Monday) comparé à celui des 12 et 13 décembre. Un écart de 1 % ou moins compte comme stable. Une seule enseigne et une seule année : cela ne prédit pas les prochaines promotions."
    ]
+  },
+  {
+   "h": "iPad ou Android ?",
+   "p": [
+    "Une tablette Android offre plus de choix de prix et un stockage parfois extensible. Avant de choisir, vérifiez l’application demandée par l’école et le prix du stylet et du clavier : ils sont rarement compris.",
+    "La version 5G coûte nettement plus cher. Un partage de connexion depuis le téléphone rend le même service dans la plupart des cas."
+   ]
   }
  ],
  "questions": [
@@ -551,7 +558,7 @@ export const MORE: Guide[] = [
   "topic": "Image",
   "cat": "ecrans",
   "updated": "2026-12-22",
-  "description": "En 24 pouces, le Full HD suffit. En 27 pouces, visez le QHD (2560 × 1440). La 4K sert surtout au travail et demande une carte graphique puissante en jeu.",
+  "description": "En 24 pouces, le Full HD suffit ; en 27 pouces, visez le QHD. La 4K sert surtout au travail. Et l’OLED : d’où vient le marquage, comment le limiter.",
   "answer": "En 24 pouces, le Full HD suffit. En 27 pouces, visez le QHD (2560 × 1440). La 4K prend tout son sens à partir de 27 pouces pour le travail, et demande une carte graphique puissante pour jouer.",
   "familles": ["ecran-samsung-odyssey", "ecran-lg-ultragear"],
   "sections": [
@@ -572,36 +579,13 @@ export const MORE: Guide[] = [
     "p": [
      "Un port USB-C avec charge permet de brancher un portable avec un seul câble. Vérifiez la puissance indiquée : elle doit atteindre celle du chargeur de votre portable."
     ]
-   }
-  ],
-  "sources": []
- },
- {
-  "slug": "ecran-oled-marquage",
-  "short": "Écran OLED et marquage",
-  "title": "Un écran PC OLED risque-t-il de marquer ?",
-  "topic": "Image",
-  "cat": "ecrans",
-  "updated": "2026-12-22",
-  "description": "Le risque existe, surtout avec une barre des tâches ou un tableur affichés toute la journée.",
-  "answer": "Le risque existe, surtout avec une barre des tâches ou un tableur affichés toute la journée. Les modèles récents le réduisent. Avant d’acheter, vérifiez si la garantie mentionne le marquage.",
-  "sections": [
-   {
-    "h": "D’où vient le marquage",
-    "p": [
-     "Les pixels OLED s’usent en brillant. Une zone fixe et claire s’use plus vite que le reste et finit par laisser une trace."
-    ]
    },
    {
-    "h": "Les bons réflexes",
+    "h": "L’OLED et le marquage",
     "p": [
-     "Masquez la barre des tâches, baissez la luminosité pour le travail, laissez les cycles d’entretien se faire et activez une mise en veille courte."
-    ]
-   },
-   {
-    "h": "À vérifier",
-    "p": [
-     "La durée de garantie et la mention explicite du marquage. Pour huit heures de bureautique par jour, un bon écran IPS ou Mini-LED reste plus tranquille."
+     "Les pixels OLED s’usent en brillant. Une zone fixe et claire s’use plus vite que le reste et finit par laisser une trace.",
+     "Masquez la barre des tâches, baissez la luminosité pour le travail, laissez les cycles d’entretien se faire et activez une mise en veille courte.",
+     "Avant d’acheter, vérifiez la durée de la garantie et si elle mentionne le marquage. Pour huit heures de bureautique par jour, un bon écran IPS ou Mini-LED reste plus tranquille."
     ]
    }
   ],
@@ -646,7 +630,7 @@ export const MORE: Guide[] = [
   "topic": "Son",
   "cat": "ecouteurs-casques",
   "updated": "2026-12-22",
-  "description": "Le casque isole mieux et tient plus longtemps. Les écouteurs se glissent dans une poche et conviennent au sport.",
+  "description": "Le casque isole mieux et tient plus longtemps ; les écouteurs se glissent dans une poche. Et les codecs Bluetooth : à vérifier sur votre téléphone.",
   "answer": "Le casque isole mieux et tient plus longtemps. Les écouteurs se glissent dans une poche et conviennent au sport. Le confort décide plus que la fiche technique.",
   "familles": ["casque-sony"],
   "sections": [
@@ -667,6 +651,13 @@ export const MORE: Guide[] = [
     "p": [
      "La batterie d’un casque se remplace parfois, celle d’écouteurs presque jamais. Les coussinets se changent : vérifiez que la marque en vend."
     ]
+   },
+   {
+    "h": "Les codecs Bluetooth (AAC, LDAC, aptX)",
+    "p": [
+     "Un codec compresse la musique avant de l’envoyer par Bluetooth. Il ne sert que si le téléphone et les écouteurs le prennent tous les deux en charge ; sinon, ils se rabattent sur le plus simple.",
+     "Avant de payer plus cher pour le LDAC ou l’aptX, vérifiez ceux de votre téléphone."
+    ]
    }
   ],
   "sources": [
@@ -679,37 +670,6 @@ export const MORE: Guide[] = [
     "url": "https://www.apple.com/befr/airpods-pro/specs/"
    }
   ]
- },
- {
-  "slug": "codecs-bluetooth",
-  "short": "Codecs Bluetooth",
-  "title": "AAC, LDAC, aptX : faut-il regarder les codecs ?",
-  "topic": "Son",
-  "cat": "ecouteurs-casques",
-  "updated": "2026-12-22",
-  "description": "Un codec ne sert que si le téléphone et les écouteurs le prennent tous les deux en charge. Vérifiez ceux de votre téléphone avant d’acheter.",
-  "answer": "Un codec ne sert que si le téléphone et les écouteurs le prennent tous les deux en charge. Avant de payer plus cher pour le LDAC ou l’aptX, vérifiez ceux de votre téléphone.",
-  "sections": [
-   {
-    "h": "Ce que fait un codec",
-    "p": [
-     "Il compresse la musique avant de l’envoyer par Bluetooth. Les deux appareils doivent parler le même langage, sinon ils se rabattent sur le plus simple."
-    ]
-   },
-   {
-    "h": "Dans la vraie vie",
-    "p": [
-     "Dans la rue ou le train, la différence s’entend peu. Le réglage des écouteurs et la qualité de l’embout changent bien plus le résultat."
-    ]
-   },
-   {
-    "h": "Les autres critères",
-    "p": [
-     "La connexion à deux appareils en même temps, la qualité du micro et le bouton de volume servent tous les jours."
-    ]
-   }
-  ],
-  "sources": []
  },
  {
   "slug": "enceinte-bluetooth-exterieur",
@@ -939,44 +899,13 @@ export const MORE: Guide[] = [
   "sources": []
  },
  {
-  "slug": "ipad-ou-android",
-  "short": "iPad ou tablette Android",
-  "title": "iPad ou tablette Android ?",
-  "topic": "Mobile",
-  "cat": "tablettes",
-  "updated": "2026-12-22",
-  "description": "Une tablette Android offre plus de choix de prix et un stockage parfois extensible. Vérifiez aussi le prix du stylet et du clavier.",
-  "answer": "Une tablette Android offre plus de choix de prix et un stockage parfois extensible. Avant de choisir, vérifiez l’application demandée par l’école et le prix du stylet et du clavier.",
-  "sections": [
-   {
-    "h": "Pour l’école",
-    "p": [
-     "Vérifiez l’application demandée par l’établissement, puis le prix du stylet et du clavier : ils sont rarement compris."
-    ]
-   },
-   {
-    "h": "Pour la vidéo",
-    "p": [
-     "Un bel écran et de bons haut-parleurs suffisent. Inutile de payer le processeur le plus récent."
-    ]
-   },
-   {
-    "h": "La version 5G",
-    "p": [
-     "Elle coûte nettement plus cher. Un partage de connexion depuis le téléphone rend le même service dans la plupart des cas."
-    ]
-   }
-  ],
-  "sources": []
- },
- {
   "slug": "montre-gps-ou-connectee",
   "short": "Montre GPS ou connectée",
   "title": "Montre de sport ou montre connectée ?",
   "topic": "Mobile",
   "cat": "montres-connectees",
   "updated": "2026-12-22",
-  "description": "Pour courir, pédaler ou randonner plusieurs fois par semaine, prenez une montre de sport : elle tient des jours.",
+  "description": "Montre de sport pour s’entraîner plusieurs fois par semaine, montre connectée pour les notifications et le paiement. Et la version 4G : pour qui ?",
   "answer": "Pour courir, pédaler ou randonner plusieurs fois par semaine, prenez une montre de sport : elle tient des jours. Pour les notifications et le paiement, une montre connectée est plus pratique.",
   "familles": ["apple-watch", "galaxy-watch", "garmin"],
   "sections": [
@@ -997,50 +926,27 @@ export const MORE: Guide[] = [
     "p": [
      "La fréquence cardiaque et le sommeil sont utiles pour suivre une tendance. Ce ne sont pas des diagnostics : parlez-en à un médecin en cas de doute."
     ]
+   },
+   {
+    "h": "La version 4G",
+    "p": [
+     "Seulement si vous sortez régulièrement sans téléphone. La version 4G coûte plus cher à l’achat, réclame souvent un abonnement et réduit l’autonomie.",
+     "Elle sert à appeler, recevoir des messages et écouter de la musique sans téléphone. Pour payer ou suivre un parcours, elle est inutile.",
+     "Demandez à votre opérateur s’il propose l’eSIM pour votre modèle de montre. Posez la question avant l’achat."
+    ]
    }
   ],
   "questions": [{"q": "Qu’est-ce qu’une montre de sport ?", "r": "Une montre GPS faite pour l’entraînement : elle suit vos sorties et votre fréquence cardiaque, et tient souvent une semaine ou plus sans recharge."}],
   "sources": []
  },
  {
-  "slug": "version-4g-montre",
-  "short": "Montre 4G",
-  "title": "Faut-il une montre connectée 4G ?",
-  "topic": "Mobile",
-  "cat": "montres-connectees",
-  "updated": "2026-12-22",
-  "description": "Seulement si vous sortez régulièrement sans téléphone. La version 4G coûte plus cher à l’achat, réclame souvent un abonnement et réduit l’autonomie.",
-  "answer": "Seulement si vous sortez régulièrement sans téléphone. La version 4G coûte plus cher à l’achat, réclame souvent un abonnement et réduit l’autonomie.",
-  "sections": [
-   {
-    "h": "Vérifiez votre opérateur",
-    "p": [
-     "Demandez à votre opérateur s’il propose l’eSIM pour votre modèle de montre. Posez la question avant l’achat."
-    ]
-   },
-   {
-    "h": "Ce que permet la 4G",
-    "p": [
-     "Appeler, recevoir des messages et écouter de la musique sans téléphone. Pour payer ou suivre un parcours, elle est inutile."
-    ]
-   },
-   {
-    "h": "Le coût total",
-    "p": [
-     "Additionnez l’écart de prix et deux ans d’abonnement. Le résultat dépasse parfois le prix de la montre."
-    ]
-   }
-  ],
-  "sources": []
- },
- {
   "slug": "pc-portable-memoire",
-  "short": "Mémoire et SSD",
-  "title": "Combien de mémoire pour un PC portable ?",
+  "short": "Mémoire, SSD et écran",
+  "title": "PC portable : combien de mémoire, quel SSD, quel écran ?",
   "topic": "Ordinateurs et photo",
   "cat": "ordinateurs-portables",
   "updated": "2026-12-22",
-  "description": "Prenez 16 Go de mémoire et 512 Go de SSD pour un usage courant de cinq ans. 8 Go restent acceptables pour un Chromebook ou un usage très léger.",
+  "description": "Prenez 16 Go de mémoire et 512 Go de SSD pour un usage courant de cinq ans. Pour l’écran : IPS ou OLED, format 16:10, dalle mate ou brillante.",
   "answer": "Prenez 16 Go de mémoire et 512 Go de SSD pour un usage courant de cinq ans. 8 Go restent acceptables pour un Chromebook ou un usage très léger.",
   "sections": [
    {
@@ -1060,35 +966,12 @@ export const MORE: Guide[] = [
     "p": [
      "Montage vidéo, machines virtuelles et jeux récents demandent 32 Go et une carte graphique dédiée."
     ]
-   }
-  ],
-  "sources": []
- },
- {
-  "slug": "pc-portable-ecran",
-  "short": "Écran de PC portable",
-  "title": "OLED ou IPS pour un PC portable ?",
-  "topic": "Ordinateurs et photo",
-  "cat": "ordinateurs-portables",
-  "updated": "2026-11-29",
-  "description": "L’IPS convient au travail et tient mieux la batterie sur fond blanc. L’OLED offre de plus belles couleurs, utile pour la photo et les films.",
-  "answer": "L’IPS convient au travail et tient mieux la batterie sur fond blanc. L’OLED offre de plus belles couleurs, utile pour la photo et les films.",
-  "sections": [
-   {
-    "h": "La luminosité",
-    "p": [
-     "Cherchez au moins 300 nits, 400 si vous travaillez près d’une fenêtre. En dessous, l’écran devient pénible en journée."
-    ]
    },
    {
-    "h": "Le format",
+    "h": "L’écran",
     "p": [
-     "Un écran 16:10 affiche plus de lignes qu’un 16:9 de même diagonale. La différence se sent chaque jour dans les documents."
-    ]
-   },
-   {
-    "h": "Mat ou brillant",
-    "p": [
+     "L’IPS convient au travail et tient mieux la batterie sur fond blanc. L’OLED offre de plus belles couleurs, utile pour la photo et les films.",
+     "Un écran 16:10 affiche plus de lignes qu’un 16:9 de même diagonale.",
      "Le mat réduit les reflets. Beaucoup de dalles OLED sont brillantes."
     ]
    }
@@ -1125,38 +1008,6 @@ export const MORE: Guide[] = [
    }
   ],
   "questions": [{"q": "Quelle différence entre AZERTY belge et français ?", "r": "Les deux sont des AZERTY, mais le clavier français place autrement plusieurs signes. En Belgique, cherchez la mention « belge » dans le nom du produit."}],
-  "sources": []
- },
- {
-  "slug": "macbook-quand-acheter",
-  "short": "MacBook",
-  "title": "MacBook : génération précédente, offre éducation ou nouvelle puce ?",
-  "topic": "Ordinateurs et photo",
-  "cat": "ordinateurs-portables",
- "silo": "apple",
-  "updated": "2026-11-29",
-  "description": "Juste après l’arrivée d’une nouvelle puce, sur la génération précédente, ou pendant les promotions de novembre et de la rentrée.",
-  "answer": "Juste après l’arrivée d’une nouvelle puce, sur la génération précédente, ou pendant les promotions de novembre et de la rentrée. Les marchands baissent plus que la boutique d’Apple.",
-  "sections": [
-   {
-    "h": "La génération précédente",
-    "p": [
-     "Pour le bureau et les études, une puce d’un an reste très rapide. L’économie est plus visible que la différence."
-    ]
-   },
-   {
-    "h": "L’offre éducation",
-    "p": [
-     "Apple propose un tarif aux étudiants et aux enseignants. Comparez-le au prix des marchands : il n’est pas toujours le plus bas."
-    ]
-   },
-   {
-    "h": "La configuration",
-    "p": [
-     "La mémoire et le stockage ne se changent pas. Choisissez-les pour toute la durée de vie de la machine."
-    ]
-   }
-  ],
   "sources": []
  },
  {
@@ -1232,31 +1083,6 @@ export const MORE: Guide[] = [
     "url": "https://blog.playstation.com/2026/03/27/new-price-changes-for-ps5-ps5-pro-and-playstation-portal-remote-player/"
    }
   ]
- },
- {
-  "slug": "pack-console-ou-seule",
-  "short": "Pack ou console seule",
-  "title": "Pack console et jeu : une vraie économie ?",
-  "topic": "Jeux",
-  "cat": "consoles",
-  "updated": "2026-12-22",
-  "description": "Oui si vous vouliez le jeu inclus. Soustrayez le prix actuel du jeu seul, pas son prix conseillé, pour connaître le prix réel de la console.",
-  "answer": "Oui si vous vouliez le jeu inclus. Soustrayez le prix actuel du jeu seul, pas son prix conseillé, pour connaître le prix réel de la console.",
-  "sections": [
-   {
-    "h": "Faire la soustraction",
-    "p": [
-     "Un pack à 50 euros de plus que la console seule n’est une affaire que si le jeu coûte davantage en magasin aujourd’hui."
-    ]
-   },
-   {
-    "h": "Code ou cartouche",
-    "p": [
-     "Un jeu fourni sous forme de code ne se revend pas et ne se prête pas. La mention figure sur l’emballage."
-    ]
-   }
-  ],
-  "sources": []
  },
  {
   "slug": "switch-oled-ou-switch-2",
@@ -1374,12 +1200,12 @@ export const MORE: Guide[] = [
  },
  {
   "slug": "appareil-photo-kit-ou-nu",
-  "short": "Boîtier nu ou kit",
-  "title": "Appareil photo : boîtier nu ou kit avec objectif ?",
+  "short": "Kit, boîtier nu et capteur",
+  "title": "Appareil photo : kit ou boîtier nu, APS-C ou plein format ?",
   "topic": "Ordinateurs et photo",
   "cat": "appareils-photo",
   "updated": "2026-12-22",
-  "description": "Pour un premier appareil, comparez le kit au boîtier seul. Le boîtier nu s’adresse à qui possède déjà des objectifs de la même monture.",
+  "description": "Pour un premier appareil, comparez le kit au boîtier seul. Côté capteur, l’APS-C est plus léger et moins cher ; le plein format aide en faible lumière.",
   "answer": "Pour un premier appareil, comparez le kit au boîtier seul : son objectif couvre les usages courants. Le boîtier nu s’adresse à qui possède déjà des objectifs de la même monture.",
   "familles": ["canon", "nikon"],
   "sections": [
@@ -1400,36 +1226,12 @@ export const MORE: Guide[] = [
     "p": [
      "Une focale fixe lumineuse transforme les portraits et les photos en intérieur, pour un prix raisonnable."
     ]
-   }
-  ],
-  "sources": []
- },
- {
-  "slug": "capteur-plein-format",
-  "short": "Plein format ou APS-C",
-  "title": "Plein format ou APS-C ?",
-  "topic": "Ordinateurs et photo",
-  "cat": "appareils-photo",
-  "updated": "2026-11-29",
-  "description": "L’APS-C est plus léger et moins cher, objectifs compris. Le plein format prend l’avantage en faible lumière et pour flouter l’arrière-plan.",
-  "answer": "L’APS-C est plus léger et moins cher, objectifs compris. Le plein format prend l’avantage en faible lumière et pour flouter l’arrière-plan.",
-  "sections": [
+   },
    {
-    "h": "Le prix total",
+    "h": "APS-C ou plein format",
     "p": [
+     "L’APS-C est plus léger et moins cher, objectifs compris. Le plein format prend l’avantage en faible lumière et pour flouter l’arrière-plan.",
      "Ne comparez pas les boîtiers seuls. En plein format, les objectifs coûtent et pèsent davantage."
-    ]
-   },
-   {
-    "h": "L’usage",
-    "p": [
-     "Voyage, sport et famille : l’APS-C convient très bien. Mariage, portrait et nuit : le plein format aide vraiment."
-    ]
-   },
-   {
-    "h": "La génération compte",
-    "p": [
-     "Un APS-C récent dépasse un plein format ancien sur la mise au point et la vidéo."
     ]
    }
   ],
@@ -1442,7 +1244,7 @@ export const MORE: Guide[] = [
   "topic": "Maison",
   "cat": "aspirateurs-robots",
   "updated": "2026-12-22",
-  "description": "La station vide le bac et, selon le modèle, lave et sèche les serpillières. Elle vaut le coup avec des animaux ou une grande surface, pas dans un studio.",
+  "description": "La station vide le bac et, selon le modèle, lave les serpillières : utile avec des animaux ou une grande surface. Et ce qu’il faut avec des tapis.",
   "answer": "La station vide le bac et, selon le modèle, lave et sèche les serpillières. Elle vaut le coup avec des animaux ou une grande surface ; dans un studio, un robot simple suffit.",
   "familles": ["roborock", "dreame", "roomba"],
   "sections": [
@@ -1463,67 +1265,13 @@ export const MORE: Guide[] = [
     "p": [
      "Prévoyez une zone dégagée devant la station et une prise proche. Mesurez la hauteur : beaucoup ne passent pas sous un meuble."
     ]
-   }
-  ],
-  "sources": []
- },
- {
-  "slug": "robot-tapis-poils",
-  "short": "Robot, tapis et animaux",
-  "title": "Quel robot aspirateur avec des tapis et des animaux ?",
-  "topic": "Maison",
-  "cat": "aspirateurs-robots",
-  "updated": "2026-11-29",
-  "description": "Cherchez une brosse anti-emmêlement et des serpillières qui se soulèvent ou se détachent. La puissance en pascals ne suffit pas à départager deux modèles.",
-  "answer": "Cherchez une brosse anti-emmêlement et des serpillières qui se soulèvent ou se détachent. La puissance en pascals ne suffit pas à départager deux modèles.",
-  "sections": [
-   {
-    "h": "Les poils",
-    "p": [
-     "Une brosse en caoutchouc ou à peigne s’encrasse moins. Vérifiez qu’elle se démonte sans outil."
-    ]
    },
    {
-    "h": "Les tapis",
+    "h": "Avec des tapis et des animaux",
     "p": [
+     "Cherchez une brosse anti-emmêlement et des serpillières qui se soulèvent ou se détachent. La puissance en pascals ne suffit pas à départager deux modèles.",
+     "Une brosse en caoutchouc ou à peigne s’encrasse moins. Vérifiez qu’elle se démonte sans outil.",
      "Une serpillière relevée de quelques millimètres passe sur un tapis fin, pas sur un tapis épais. Certains robots laissent les serpillières à la station."
-    ]
-   },
-   {
-    "h": "Les obstacles",
-    "p": [
-     "La reconnaissance d’objets évite câbles et gamelles. Elle sert surtout si le sol n’est pas toujours rangé."
-    ]
-   }
-  ],
-  "sources": []
- },
- {
-  "slug": "aspirateur-balai-autonomie",
-  "short": "Autonomie d’un balai",
-  "title": "Quelle autonomie pour un aspirateur balai ?",
-  "topic": "Maison",
-  "cat": "aspirateurs-balais",
-  "updated": "2026-12-22",
-  "description": "Regardez l’autonomie avec brosse motorisée en mode normal, pas le maximum annoncé.",
-  "answer": "Regardez l’autonomie avec brosse motorisée en mode normal, pas le maximum annoncé.",
-  "sections": [
-   {
-    "h": "Les chiffres",
-    "p": [
-     "L’autonomie la plus longue est mesurée en mode éco, souvent sans brosse motorisée."
-    ]
-   },
-   {
-    "h": "La batterie",
-    "p": [
-     "Une batterie amovible se remplace et se double. Vérifiez son prix : c’est la pièce qui s’use."
-    ]
-   },
-   {
-    "h": "Le poids",
-    "p": [
-     "Un balai se tient à bout de bras. Essayez-le en magasin si vous avez des escaliers."
     ]
    }
   ],
@@ -1536,7 +1284,7 @@ export const MORE: Guide[] = [
   "topic": "Maison",
   "cat": "aspirateurs-balais",
   "updated": "2026-12-22",
-  "description": "Le robot entretient le sol tous les jours sans vous. Le balai fait les escaliers, la voiture et les coins.",
+  "description": "Le robot entretient le sol tous les jours sans vous. Le balai fait les escaliers, la voiture et les coins : regardez son autonomie et sa batterie.",
   "answer": "Le robot entretient le sol tous les jours sans vous. Le balai fait les escaliers, la voiture et les coins. Avec un seul achat à faire, le balai est le plus polyvalent.",
   "familles": ["dyson", "roborock"],
   "sections": [
@@ -1557,36 +1305,13 @@ export const MORE: Guide[] = [
     "p": [
      "Un robot simple et un balai moyen coûtent parfois moins cher qu’un seul appareil haut de gamme."
     ]
-   }
-  ],
-  "sources": []
- },
- {
-  "slug": "airfryer-capacite",
-  "short": "Capacité d’un airfryer",
-  "title": "Quelle capacité pour un airfryer ?",
-  "topic": "Maison",
-  "cat": "friteuses-air",
-  "updated": "2026-12-22",
-  "description": "La surface du panier compte plus que les litres affichés. Un double bac permet deux cuissons, mais chaque bac est plus petit.",
-  "answer": "La surface du panier compte plus que le volume affiché : les aliments cuisent mieux en une couche. Un double bac permet deux cuissons, mais chaque bac est plus petit.",
-  "sections": [
-   {
-    "h": "Litres et surface",
-    "p": [
-     "Les aliments cuisent mieux en une couche. La surface du panier compte plus que le volume affiché."
-    ]
    },
    {
-    "h": "Un ou deux bacs",
+    "h": "L’autonomie et la batterie du balai",
     "p": [
-     "Deux bacs servent à cuire frites et viande en même temps. Pour un poulet entier, un grand panier unique est préférable."
-    ]
-   },
-   {
-    "h": "Le nettoyage",
-    "p": [
-     "Vérifiez que le panier va au lave-vaisselle et que son revêtement se remplace."
+     "Regardez l’autonomie avec brosse motorisée en mode normal, pas le maximum annoncé.",
+     "L’autonomie la plus longue est mesurée en mode éco, souvent sans brosse motorisée.",
+     "Une batterie amovible se remplace et se double. Vérifiez son prix : c’est la pièce qui s’use."
     ]
    }
   ],
@@ -1599,7 +1324,7 @@ export const MORE: Guide[] = [
   "topic": "Maison",
   "cat": "friteuses-air",
   "updated": "2026-12-22",
-  "description": "Pour une petite quantité, oui : il chauffe un volume réduit, sans long préchauffage. Pour un plat familial, l’écart se réduit nettement.",
+  "description": "Pour une petite quantité, l’airfryer consomme moins que le four ; pour un plat familial, l’écart se réduit. Et la capacité : un ou deux bacs ?",
   "answer": "Pour une petite quantité, oui : il chauffe un volume réduit, sans long préchauffage. Pour un plat familial, l’écart se réduit nettement.",
   "sections": [
    {
@@ -1618,6 +1343,14 @@ export const MORE: Guide[] = [
     "h": "La place",
     "p": [
      "Un airfryer familial occupe autant de plan de travail qu’un micro-ondes."
+    ]
+   },
+   {
+    "h": "La capacité",
+    "p": [
+     "Les aliments cuisent mieux en une couche. La surface du panier compte plus que le volume affiché.",
+     "Deux bacs servent à cuire frites et viande en même temps, mais chaque bac est plus petit. Pour un poulet entier, un grand panier unique est préférable.",
+     "Vérifiez que le panier va au lave-vaisselle."
     ]
    }
   ],
@@ -1639,7 +1372,7 @@ export const MORE: Guide[] = [
   "topic": "Maison",
   "cat": "machines-a-cafe",
   "updated": "2026-12-22",
-  "description": "La machine à capsules coûte peu à l’achat et plus cher à la tasse. La machine à grains s’amortit à partir de quelques cafés par jour.",
+  "description": "La machine à capsules coûte peu à l’achat et plus cher à la tasse. Celle à grains s’amortit à partir de quelques cafés par jour. Et pour le lait ?",
   "answer": "La machine à capsules coûte peu à l’achat et plus cher à la tasse. La machine à grains s’amortit à partir de quelques cafés par jour.",
   "familles": ["nespresso", "delonghi", "jura"],
   "sections": [
@@ -1660,36 +1393,12 @@ export const MORE: Guide[] = [
     "p": [
      "Écart de prix des machines, divisé par l’économie par tasse : vous obtenez le nombre de cafés nécessaires."
     ]
-   }
-  ],
-  "sources": []
- },
- {
-  "slug": "machine-a-cafe-lait",
-  "short": "Système à lait",
-  "title": "Carafe, tuyau ou buse : quel système à lait ?",
-  "topic": "Maison",
-  "cat": "machines-a-cafe",
-  "updated": "2026-11-29",
-  "description": "La carafe est la plus simple pour des cappuccinos quotidiens. La buse demande un geste, mais donne la meilleure mousse. Le tuyau se nettoie le moins bien.",
-  "answer": "La carafe est la plus simple pour des cappuccinos quotidiens. La buse demande un geste, mais donne la meilleure mousse. Le tuyau se nettoie le moins bien.",
-  "sections": [
-   {
-    "h": "La carafe",
-    "p": [
-     "Elle se range au frigo avec le lait. Vérifiez le nombre de pièces à laver."
-    ]
    },
    {
-    "h": "La buse",
+    "h": "Le système à lait",
     "p": [
-     "Elle convient à qui aime préparer sa mousse. Deux minutes d’apprentissage suffisent."
-    ]
-   },
-   {
-    "h": "L’entretien",
-    "p": [
-     "Le lait encrasse vite. Un système lavable au lave-vaisselle évite les mauvaises surprises."
+     "La carafe se range au frigo avec le lait. La buse convient à qui aime préparer sa mousse.",
+     "Le lait encrasse vite. Vérifiez le nombre de pièces à laver et si elles passent au lave-vaisselle."
     ]
    }
   ],
@@ -1835,37 +1544,6 @@ export const MORE: Guide[] = [
   ]
  },
  {
-  "slug": "preparer-black-friday",
-  "short": "Préparer le Black Friday",
-  "title": "Comment préparer le Black Friday ?",
-  "topic": "Prix et promos",
-  "cat": null,
-  "updated": "2026-11-29",
-  "description": "Faites votre liste et notez les prix dès octobre. Le jour venu, achetez seulement ce qui passe sous le prix que vous aviez noté.",
-  "answer": "Faites votre liste et notez les prix dès octobre. Le jour venu, achetez seulement ce qui passe sous le prix que vous aviez noté.",
-  "sections": [
-   {
-    "h": "Octobre : la liste",
-    "p": [
-     "Écrivez le modèle exact, votre budget et un second choix. Cela évite d’acheter un modèle voisin, moins bon, parce qu’il est affiché en promotion."
-    ]
-   },
-   {
-    "h": "La semaine même",
-    "p": [
-     "Beaucoup d’offres commencent avant le vendredi et continuent jusqu’au lundi. Les plus petites quantités partent les premières."
-    ]
-   },
-   {
-    "h": "Après",
-    "p": [
-     "Gardez la preuve d’achat et surveillez le prix pendant le délai de rétractation : un achat en ligne peut en principe être rendu sous 14 jours."
-    ]
-   }
-  ],
-  "sources": []
- },
- {
   "slug": "prime-day",
   "short": "Prime Day",
   "title": "Prime Day : qu’est-ce qui vaut le coup ?",
@@ -1891,51 +1569,6 @@ export const MORE: Guide[] = [
     "h": "Le vendeur",
     "p": [
      "Regardez qui vend et qui expédie : un vendeur tiers applique ses propres conditions."
-    ]
-   }
-  ],
-  "sources": []
- },
- {
-  "slug": "singles-day-cyber-monday",
-  "short": "Singles Day et Cyber Monday",
-  "title": "Cyber Monday et Singles Day : dates et vraies bonnes affaires",
-  "topic": "Prix et promos",
-  "cat": null,
-  "updated": "2026-12-08",
-  "description": "Le Cyber Monday tombe le lundi après le Black Friday (29 novembre en 2027), le Singles Day le 11 novembre. Ce qu’on y trouve vraiment.",
-  "answer": "Le Cyber Monday a lieu le lundi qui suit le Black Friday ; en 2027, ce sera le 29 novembre. Il reprend surtout les offres du Black Friday, avec moins de stock. Le Singles Day, le 11 novembre, concerne surtout les marques et vendeurs asiatiques. Comparez toujours au prix des 30 derniers jours.",
-  "resume": [
-   "Cyber Monday : le lundi après le Black Friday, soit le 30 novembre en 2026 et le 29 novembre en 2027.",
-   "Singles Day : chaque année le 11 novembre, surtout chez les marques et plateformes asiatiques.",
-   "Les offres du Cyber Monday reprennent souvent celles du Black Friday ; les modèles les plus demandés peuvent manquer.",
-   "Une réduction se mesure au prix le plus bas des 30 jours précédents, pas au prix barré.",
-   "Après novembre, les prix remontent souvent avant Noël ; certains redescendent aux soldes de janvier."
-  ],
-  "sections": [
-   {
-    "h": "Quand a lieu le Cyber Monday ?",
-    "p": [
-     "Le Cyber Monday suit le Black Friday, qui tombe le lendemain de Thanksgiving aux États-Unis. En 2026, il a eu lieu le 30 novembre ; en 2027, ce sera le 29 novembre.",
-     "Beaucoup de marchands belges prolongent leurs offres tout le week-end, parfois toute la semaine."
-    ]
-   },
-   {
-    "h": "Ce qu’on y trouve",
-    "p": [
-     "Utile pour ce que vous avez manqué le vendredi : l’électronique, les jeux vidéo et les abonnements y sont fréquents. Les couleurs et capacités les plus demandées sont parfois épuisées."
-    ]
-   },
-   {
-    "h": "Singles Day, le 11 novembre",
-    "p": [
-     "Les robots aspirateurs et les smartphones de marques chinoises y sont fréquents. Vérifiez l’origine du vendeur et la garantie en Belgique."
-    ]
-   },
-   {
-    "h": "Après novembre",
-    "p": [
-     "Les prix remontent souvent avant Noël, puis certains reviennent en janvier."
     ]
    }
   ],
@@ -2721,7 +2354,9 @@ export const MORE: Guide[] = [
    {
     "h": "Pack ou console seule ?",
     "p": [
-     "Un pack avec un jeu coûte souvent moins cher que la console et le jeu achetés séparément. Comparez le total."
+     "Un pack avec un jeu coûte souvent moins cher que la console et le jeu achetés séparément. Comparez le total.",
+     "Pour connaître le prix réel de la console, soustrayez le prix actuel du jeu seul, pas son prix conseillé.",
+     "Un jeu fourni sous forme de code ne se revend pas et ne se prête pas. La mention figure sur l’emballage."
     ]
    }
   ],

@@ -36,8 +36,12 @@ export default function Page() { const run = meta().lastRun?.slice(0, 10) ?? "",
       <li>{fine("Le prix barré doit être le plus bas pratiqué par le magasin pendant les 30 jours qui précèdent la réduction. Un « prix conseillé » ne compte pas.")}</li>
       <li>{fine("Regardez la courbe du produit : une vraie promo passe sous les prix déjà pratiqués les mois précédents.")}</li>
       <li>{fine("Comparez le même modèle dans plusieurs magasins : le prix du jour varie souvent de l’un à l’autre.")}</li>
-      <li>Faites votre liste dès octobre et notez le prix de chaque produit. Le jour venu, achetez seulement ce qui passe sous ce prix.</li></ul>
-      <div className="chips"><a href={guide("preparer-black-friday")}>Préparer le Black Friday</a><a href={guide("prix-conseille-barre")}>Prix conseillé et prix barré</a></div></section>
+      </ul><div className="chips"><a href={guide("prix-conseille-barre")}>Prix conseillé et prix barré</a></div></section>
+    <section><h2>Préparer le Black Friday</h2><ul>
+      <li>Dès octobre, écrivez le modèle exact, votre budget et un second choix, et notez le prix de chaque produit. Le jour venu, achetez seulement ce qui passe sous ce prix.</li>
+      <li>{fine("Créez une alerte de prix sur la fiche du produit : vous serez prévenu dès qu’il baisse.")}</li>
+      <li>{fine("Gardez la preuve d’achat et surveillez le prix pendant le délai de rétractation : un achat en ligne peut en principe être rendu sous 14 jours.")}</li></ul>
+      <div className="chips"><a href={guide("droit-de-retractation")}>Droit de rétractation</a></div></section>
     <section><h2>Black Friday par magasin</h2><div className="chips">{liste.map((x) => <a key={x.m.slug} href={x.path}>{x.m.name}</a>)}</div></section>
     <section className="pp-faq qa-faq"><h2>Questions fréquentes</h2>{faq.map((x, i) => <details key={x.q} className="acc" open={i === 0}><summary>{fine(x.q)}</summary><p>{fine(x.a)}</p></details>)}</section>
     <h2>À voir aussi</h2><div className="chips"><a href="/cyber-monday/">Cyber Monday</a><a href="/baisses/">Les baisses du jour</a><a href="/calendrier/">Calendrier des achats</a><a href="/soldes/">Soldes</a></div></>); }

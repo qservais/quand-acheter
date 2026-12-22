@@ -45,7 +45,7 @@ export const magasinsBF = (): MagasinBF[] => cache ??= magasins().map((m) => {
   return { m, path: `/black-friday/${m.slug}/`, bilans: l, ok: l.some((b) => b.ok && b.quotidien) };
 });
 export const magasinBF = (slug: string) => magasinsBF().find((x) => x.m.slug === slug);
-// Lien vers un guide : le slug à part, pour que le site néerlandais le traduise (« preparer-black-friday » -> « black-friday-voorbereiden »).
+// Lien vers un guide : le slug à part, pour que le site néerlandais le traduise (« prix-conseille-barre » -> son adresse de config/adresses-nl.mjs).
 export const guide = (slug: string) => `/guides/${slug}/`;
 export const pct = (k: number, n: number) => Math.round((k / n) * 100);
 // Une édition passée, en une phrase (seulement avec assez de produits mesurés).

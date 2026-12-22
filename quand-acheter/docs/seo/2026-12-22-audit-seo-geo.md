@@ -112,6 +112,8 @@ Ce qui pèse à part : les recherches « soldes janvier 2027 belgique » gonflen
 
 Base, clics vers les marchands du 15 au 21 décembre (robots compris) : 451 dont 410 payés. Zones : `liste` 212, `amazon` 117, `barre` 86, `quand` 14. Par site : quandacheter.com 350, wanneerkopen.com 101, tous vers bol.
 
+**Premier contrôle, 22 décembre à 15 h 15** (base des clics, lecture seule) : 5 clics vers les marchands dans la journée (quandacheter.com : bol 2, Coolblue 1, Vanden Borre 1, tous depuis la liste des magasins d'une fiche ; wanneerkopen.com : bol 1, barre d'achat), contre 8 le 21 décembre. Aucun clic encore sur les nouvelles zones. À ce volume, rien ne se conclut en un jour : une fois les robots écartés, le site fait 5 à 10 clics marchands par jour. Le frein principal est le nombre de visites, pas le taux de clic.
+
 Contrôles prévus le 29 décembre et le 5 janvier (inscrits dans `pilote/OBJECTIFS.md`) : nouvelles zones `baisses`, `soldes`, `comparer`, `guide` ; clics Awin depuis wanneerkopen.com (0 avant) ; clics Amazon.fr et Vanden Borre ; page PS5 en France ; `/soldes/` ; part des réponses IA.
 
 Depuis le 22 décembre, le compteur écarte les robots (faux iPhone iOS 15.0, robots déclarés ; reprise de la PR #456). Les chiffres d'avant cette date les contiennent : la base ci-dessus est donc un maximum.

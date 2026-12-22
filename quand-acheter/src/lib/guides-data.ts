@@ -693,31 +693,88 @@ export const MORE: Guide[] = [
   "title": "Enceinte Bluetooth d’extérieur : quoi regarder ?",
   "topic": "Son",
   "cat": "enceintes",
-  "updated": "2026-12-22",
-  "description": "Regardez l’indice IP, l’autonomie à volume moyen et le poids. IP67 : résiste au sable et à une immersion brève. IPX4 : éclaboussures seulement.",
-  "answer": "Regardez l’indice IP, l’autonomie à volume moyen et le poids. Une enceinte IP67 résiste au sable et à l’immersion brève ; une IPX4 supporte seulement les éclaboussures.",
   "familles": ["jbl", "sonos"],
+  "updated": "2026-12-22",
+  "description": "Indice IP, autonomie annoncée et prix du 22 décembre 2026 de quatre enceintes d’extérieur : JBL Flip 7 et Charge 6, Sonos Roam 2 et Move 2.",
+  "answer": "Regardez l’indice IP et l’autonomie annoncée. Le premier chiffre de l’indice note la poussière, le second l’eau. Une JBL Flip 7, certifiée IP68, supporte l’immersion ; une Sonos Move 2, IP56, est annoncée pour la pluie et les éclaboussures.",
+  "resume": [
+   "L’indice IP : premier chiffre pour les corps solides (0 à 6), second pour les liquides (0 à 9).",
+   "L’immersion : 1,5 mètre pendant 30 minutes pour les JBL Flip 7 et Charge 6, 1 mètre pour la Sonos Roam 2.",
+   "L’autonomie annoncée : de 10 heures (Sonos Roam 2) à 24 heures (JBL Charge 6, Sonos Move 2).",
+   "Les prix du 22 décembre 2026 chez Coolblue : de 95 € (JBL Flip 7) à 457 € (Sonos Move 2)."
+  ],
   "sections": [
    {
     "h": "Lire l’indice IP",
     "p": [
-     "Le premier chiffre concerne la poussière, le second l’eau. Un X signifie que l’essai n’a pas été fait, pas que la protection est nulle."
+     "L’indice IP est défini par la Commission électrotechnique internationale (norme IEC 60529). Son premier chiffre note la protection contre les corps solides, de 0 (aucune) à 6 (aucune poussière n’entre). Le second note la protection contre les liquides, de 0 à 9.",
+     "L’IEC a créé ce code pour éviter les mots vagues comme « étanche ». Comparez donc les chiffres, pas les adjectifs."
     ]
    },
    {
-    "h": "L’autonomie annoncée",
+    "h": "Quatre enceintes, quatre fiches techniques",
     "p": [
-     "Elle est mesurée à volume modéré. À volume élevé, l’enceinte tient moins longtemps."
+     "JBL Flip 7 : IP68, immersion jusqu’à 1,5 mètre d’eau douce pendant 30 minutes, 14 heures d’autonomie annoncées, 16 avec le mode Playtime Boost.",
+     "JBL Charge 6 : IP68, même immersion, 24 heures annoncées, 28 avec Playtime Boost. Son chargeur intégré recharge un téléphone pendant l’écoute.",
+     "Sonos Roam 2 : IP67, immersion dans 1 mètre d’eau pendant 30 minutes au plus, jusqu’à 10 heures d’écoute à volume modéré.",
+     "Sonos Move 2 : IP56, jusqu’à 24 heures d’écoute. Sonos parle d’éclaboussures, de pluie, de poussière et d’humidité, pas d’immersion.",
+     "Ces chiffres sont ceux des fabricants. JBL précise que l’immersion est testée en laboratoire ; Sonos, que les 10 heures de la Roam 2 valent à volume modéré."
+    ]
+   },
+   {
+    "h": "Les prix du 22 décembre 2026",
+    "p": [
+     "Chez Coolblue, dans la couleur la moins chère en stock : JBL Flip 7 à 95 €, JBL Charge 6 à 139 €, Sonos Roam 2 à 179 €, Sonos Move 2 à 457 €.",
+     "Le prix dépend de la couleur : la Flip 7 coûtait 95 € en noir, 113 ou 114 € dans ses six autres finitions. Un magasin, un jour : regardez le prix du jour et le plus bas relevé sur la fiche."
     ]
    },
    {
     "h": "Associer deux enceintes",
     "p": [
-     "La plupart des marques permettent de coupler deux modèles, mais souvent de la même génération seulement. Vérifiez avant d’en acheter une seconde."
+     "Deux Flip 7, ou deux Charge 6, se jumellent en stéréo. Pour diffuser la même musique sur davantage d’enceintes, JBL passe par Auracast : avant d’en acheter une seconde, vérifiez que l’ancienne est compatible Auracast."
     ]
    }
   ],
-  "sources": []
+  "questions": [
+   {
+    "q": "Que veut dire IP67 sur une enceinte ?",
+    "r": "Le 6 indique qu’aucune poussière n’entre ; le 7 concerne l’eau. Pour sa Roam 2, certifiée IP67, Sonos annonce une immersion possible dans 1 mètre d’eau pendant 30 minutes au plus."
+   },
+   {
+    "q": "Peut-on mettre une enceinte Bluetooth sous l’eau ?",
+    "r": "Seulement si le fabricant l’annonce. JBL indique 1,5 mètre d’eau douce pendant 30 minutes pour ses Flip 7 et Charge 6, certifiées IP68. La Sonos Move 2, IP56, n’est annoncée que pour la pluie et les éclaboussures."
+   },
+   {
+    "q": "Quelle autonomie pour une enceinte portable ?",
+    "r": "De 10 à 24 heures annoncées pour les quatre modèles comparés : 10 pour la Sonos Roam 2, 14 pour la JBL Flip 7, 24 pour la JBL Charge 6 et la Sonos Move 2."
+   }
+  ],
+  "sources": [
+   {
+    "name": "Commission électrotechnique internationale (IEC), indices de protection IP",
+    "url": "https://www.iec.ch/ip-ratings"
+   },
+   {
+    "name": "JBL, Flip 7",
+    "url": "https://be.jbl.com/fr/FLIP-7.html"
+   },
+   {
+    "name": "JBL, Charge 6",
+    "url": "https://be.jbl.com/fr/CHARGE-6.html"
+   },
+   {
+    "name": "Sonos, Roam 2",
+    "url": "https://www.sonos.com/fr-be/shop/roam-2"
+   },
+   {
+    "name": "Sonos, Move 2",
+    "url": "https://www.sonos.com/fr-be/shop/move-2"
+   },
+   {
+    "name": "Comment nous relevons les prix",
+    "url": "/methodologie/"
+   }
+  ]
  },
  {
   "slug": "smartphone-stockage",
@@ -890,29 +947,84 @@ export const MORE: Guide[] = [
   "topic": "Mobile",
   "cat": "smartphones",
   "updated": "2026-12-22",
-  "description": "Il se justifie pour qui lit ou travaille beaucoup sur son téléphone. Sinon, comparez avec un modèle classique au même prix : photo, autonomie, réparation.",
-  "answer": "Il se justifie pour qui lit ou travaille beaucoup sur son téléphone. Pour les autres, comparez avec un modèle classique au même prix : appareil photo, autonomie et coût d’une réparation.",
+  "description": "Le 22 décembre 2026, chez Coolblue, un Galaxy Z Flip 8 coûtait 229 € de plus qu’un Galaxy S26 de même capacité. Et l’indice IP : IP48 contre IP68.",
+  "answer": "Il se justifie pour qui lit ou travaille beaucoup sur son téléphone. Il coûte nettement plus cher : le 22 décembre 2026, chez Coolblue, 229 € de plus pour un Galaxy Z Flip 8 que pour un Galaxy S26 de même capacité, 460 € de plus pour un Z Fold 8 que pour un S26 Ultra. Et il est moins bien protégé contre la poussière.",
+  "resume": [
+   "Le petit format : 229 € de plus pour un Galaxy Z Flip 8 que pour un Galaxy S26, à 256 Go, chez Coolblue le 22 décembre 2026.",
+   "Le grand format : 460 € de plus pour un Galaxy Z Fold 8 que pour un Galaxy S26 Ultra, à 256 Go.",
+   "La protection : IP48 pour les deux pliants de Samsung, IP68 pour le Galaxy S26.",
+   "La charnière : celle du Z Fold 8 est conçue pour un téléphone ouvert ou fermé, pas entre les deux."
+  ],
   "sections": [
    {
-    "h": "Les points forts",
+    "h": "L’écart de prix, mesuré",
     "p": [
-     "Un grand écran qui tient dans une poche, ou un petit format qui se replie."
+     "Le 22 décembre 2026, nous avons comparé chez Coolblue les pliants de Samsung aux Galaxy S26 vendus au même moment, à capacité égale, dans la couleur la moins chère en stock.",
+     "À 256 Go : Galaxy Z Flip 8 à 1 229 €, Galaxy S26 à 1 000 €, soit 229 € d’écart (23 %). Galaxy Z Fold 8 à 1 949 €, Galaxy S26 Ultra à 1 489 €, soit 460 € (31 %).",
+     "À 512 Go : Z Flip 8 à 1 459 € contre 1 239 € pour le S26 ; Z Fold 8 à 2 139 € contre 1 609 € pour le S26 Ultra.",
+     "Chez Google, l’écart était plus grand : Pixel 11 Pro Fold 256 Go à 1 999 €, Pixel 11 Pro 256 Go à 949 €.",
+     "Limites : cinq paires, un magasin, un jour. Ce ne sont pas des moyennes, et ces écarts bougent avec les promotions. Le prix du jour figure sur la fiche de chaque modèle."
     ]
    },
    {
-    "h": "Les points faibles",
+    "h": "Eau et poussière : IP48 contre IP68",
     "p": [
-     "La charnière et l’écran souple coûtent cher à réparer. Vérifiez le prix d’un remplacement d’écran avant l’achat."
+     "Samsung annonce un indice IP48 pour le Galaxy Z Fold 8 et le Galaxy Z Flip 8, et IP68 pour le Galaxy S26.",
+     "Dans ce code, le premier chiffre note la protection contre les corps solides, de 0 à 6 ; 6 veut dire qu’aucune poussière n’entre. Le second note la protection contre les liquides, de 0 à 9.",
+     "Les pliants et le S26 ont donc le même chiffre pour l’eau, pas pour la poussière : 4 contre 6. Samsung précise que la résistance à l’eau du Z Fold 8 est testée en laboratoire, jusqu’à 1,5 mètre d’eau douce pendant 30 minutes, et qu’elle peut diminuer avec le temps."
     ]
    },
    {
-    "h": "Le prix",
+    "h": "La charnière et les réparations",
     "p": [
-     "Le plus bas prix relevé d’un pliant est affiché sur sa fiche. Comparez-le au prix du jour et créez une alerte si l’écart est grand."
+     "Samsung écrit que la charnière du Galaxy Z Fold 8 est conçue pour une utilisation totalement ouverte ou fermée, et non pour des positions intermédiaires : ce modèle n’a pas le FlexMode.",
+     "Avant d’acheter, demandez au vendeur le prix d’un remplacement de l’écran intérieur hors garantie. Une assurance comme Samsung Care+ peut prévoir une franchise : lisez ses conditions.",
+     "La garantie légale de deux ans vaut pour un pliant comme pour tout autre téléphone. Elle ne joue pas si le vendeur prouve un mauvais usage."
+    ]
+   },
+   {
+    "h": "Pour qui ?",
+    "p": [
+     "Le grand écran d’un modèle Fold sert à lire, à travailler sur deux applications ou à regarder une vidéo. Le format Flip se replie pour tenir dans une poche. Si aucun de ces usages ne vous parle, le modèle classique offre la même capacité pour moins cher."
     ]
    }
   ],
-  "sources": []
+  "questions": [
+   {
+    "q": "Un smartphone pliant est-il étanche ?",
+    "r": "Les Galaxy Z Fold 8 et Z Flip 8 sont certifiés IP48. Pour le Z Fold 8, Samsung annonce une résistance à l’eau testée jusqu’à 1,5 mètre d’eau douce pendant 30 minutes. Contre la poussière, leur indice est inférieur à celui d’un Galaxy S26, certifié IP68."
+   },
+   {
+    "q": "Combien coûte un pliant de plus qu’un smartphone classique ?",
+    "r": "Le 22 décembre 2026, chez Coolblue, à 256 Go : 229 € de plus pour un Galaxy Z Flip 8 que pour un Galaxy S26, et 460 € de plus pour un Galaxy Z Fold 8 que pour un Galaxy S26 Ultra."
+   }
+  ],
+  "sources": [
+   {
+    "name": "Samsung, Galaxy Z Fold8",
+    "url": "https://www.samsung.com/be_fr/smartphones/galaxy-z-fold8/"
+   },
+   {
+    "name": "Samsung, Galaxy Z Flip8",
+    "url": "https://www.samsung.com/be_fr/smartphones/galaxy-z-flip8/"
+   },
+   {
+    "name": "Samsung, Galaxy S26",
+    "url": "https://www.samsung.com/be_fr/smartphones/galaxy-s26/"
+   },
+   {
+    "name": "Commission électrotechnique internationale (IEC), indices de protection IP",
+    "url": "https://www.iec.ch/ip-ratings"
+   },
+   {
+    "name": "SPF Économie, questions fréquentes sur la garantie légale",
+    "url": "https://economie.fgov.be/fr/themes/protection-des-consommateurs/garantie/questions-frequemment-posees"
+   },
+   {
+    "name": "Comment nous relevons les prix",
+    "url": "/methodologie/"
+   }
+  ]
  },
  {
   "slug": "montre-gps-ou-connectee",
@@ -1032,34 +1144,80 @@ export const MORE: Guide[] = [
   "title": "Chromebook ou PC portable Windows ?",
   "topic": "Ordinateurs et photo",
   "cat": "ordinateurs-portables",
-  "updated": "2026-12-22",
-  "description": "Le Chromebook suffit pour le web, les cours et la vidéo, et démarre vite. Prenez un PC Windows si un logiciel précis l’exige.",
-  "answer": "Le Chromebook suffit pour le web, les cours et la vidéo, et démarre vite. Prenez un PC Windows si un logiciel précis l’exige.",
   "familles": ["chromebook"],
+  "updated": "2026-12-22",
+  "description": "Un Chromebook reçoit dix ans de mises à jour, comptés depuis la sortie de sa plate-forme. Dates de fin et prix relevés chez Coolblue le 22 décembre 2026.",
+  "answer": "Le Chromebook suffit pour le web, les cours et la vidéo, et il coûte moins cher : le 22 décembre 2026, chez Coolblue, 18 Chromebook sur 29 étaient sous 500 €, contre aucun autre ordinateur portable. Prenez un PC Windows si un logiciel précis l’exige. Avant d’acheter, vérifiez la date de fin des mises à jour du modèle.",
+  "resume": [
+   "Les mises à jour : dix ans, comptés depuis la sortie de la plate-forme, pas depuis votre achat.",
+   "La date de fin : de juin 2032 à juin 2036 pour 18 Chromebook en stock chez Coolblue le 22 décembre 2026.",
+   "Le prix : de 299 à 799 € pour 29 Chromebook ; le premier ordinateur portable d’un autre type à 519 €.",
+   "Les logiciels : vérifiez que ceux dont vous avez besoin existent pour ChromeOS."
+  ],
   "sections": [
    {
-    "h": "La date de fin de mises à jour",
+    "h": "Dix ans de mises à jour, mais à partir de quand ?",
     "p": [
-     "Chaque Chromebook a une date limite fixée par Google. Vérifiez-la avant d’acheter un modèle ancien, même en forte promotion."
+     "Google annonce dix ans de mises à jour automatiques pour les appareils ChromeOS. Ces dix ans courent à compter de la sortie de la plate-forme, c’est-à-dire de l’ensemble de composants choisi par le fabricant, et non de votre achat. Un modèle bâti sur une plate-forme ancienne a donc moins d’années devant lui.",
+     "Google publie la date de fin de chaque modèle. Sur l’appareil, elle se lit dans Paramètres, À propos de ChromeOS, Informations supplémentaires, à la ligne « Calendrier des mises à jour ».",
+     "Après cette date, le Chromebook ne reçoit plus les mises à jour de sécurité ni celles du navigateur, et certaines applications peuvent cesser de fonctionner. Il garde son démarrage validé, qui contrôle le système à chaque démarrage."
     ]
    },
    {
-    "h": "Hors connexion",
+    "h": "Les dates des modèles en vente",
     "p": [
-     "Les documents fonctionnent sans internet, à condition de l’avoir activé. Certains logiciels professionnels n’existent pas sur ChromeOS."
+     "Nous avons cherché, dans la liste de Google, les Chromebook en stock chez Coolblue le 22 décembre 2026. Pour 18 des 29 fiches, le modèle y figure sans ambiguïté : les dates vont de juin 2032 à juin 2036.",
+     "Le prix ne dit rien de cette date. L’ASUS Chromebook CM1505, le moins cher à 299 €, est couvert jusqu’en juin 2036. L’Acer Chromebook Plus Spin 514 (CP514-4HN), le plus cher à 799 €, jusqu’en juin 2032.",
+     "Autres exemples : Acer Chromebook 314 (CB314-4H), 379 €, juin 2033 ; HP Chromebook 14a-nm, 429 €, juin 2036 ; Acer Chromebook Plus 514 (CB514-6H), 499 €, juin 2035.",
+     "Limite : onze fiches, toutes de Lenovo, n’ont pas pu être rattachées avec certitude à une ligne de la liste. Vérifiez toujours le modèle exact sur la page de Google."
     ]
    },
    {
-    "h": "Le prix",
+    "h": "Les prix du 22 décembre 2026",
     "p": [
-     "Comparez la mémoire, le stockage et la date de fin des mises à jour d’un Chromebook et d’un PC Windows au même prix."
+     "Chez Coolblue, 29 Chromebook étaient en stock ce jour-là, de 299 à 799 €. Le prix médian était de 499 €, et 18 coûtaient moins de 500 €.",
+     "Aucun des 233 autres ordinateurs portables en stock, MacBook compris, n’était sous 500 € : le moins cher, un Acer Aspire Lite, coûtait 519 €.",
+     "Méthode : fiches du rayon ordinateurs portables de Coolblue, en stock, au prix relevé le 22 décembre 2026, hors lots et hors produits reconditionnés. Limites : un seul magasin et un seul jour. Cela ne dit rien des autres enseignes ni des promotions à venir."
     ]
+   },
+   {
+    "h": "Ce qu’il faut vérifier avant",
+    "p": [
+     "Listez les logiciels dont vous avez besoin, pour l’école ou le travail, et vérifiez auprès de leur éditeur qu’ils existent pour ChromeOS.",
+     "Hors connexion, un Chromebook reste utilisable, mais il faut l’avoir préparé : Gmail hors connexion s’active dans les paramètres de Gmail, et un film se télécharge à l’avance, explique Google."
+    ]
+   }
+  ],
+  "questions": [
+   {
+    "q": "Combien de temps un Chromebook reçoit-il des mises à jour ?",
+    "r": "Dix ans à compter de la sortie de sa plate-forme, selon Google. La date exacte de chaque modèle figure dans la liste publiée par Google et dans les paramètres de l’appareil."
+   },
+   {
+    "q": "Comment connaître la date de fin des mises à jour d’un Chromebook ?",
+    "r": "Sur l’appareil : Paramètres, À propos de ChromeOS, Informations supplémentaires, ligne « Calendrier des mises à jour ». Avant l’achat : cherchez le modèle dans la liste de Google."
+   },
+   {
+    "q": "Un Chromebook est-il moins cher qu’un PC portable ?",
+    "r": "Le 22 décembre 2026, chez Coolblue, oui : 18 Chromebook sur 29 coûtaient moins de 500 €, alors que le moins cher des autres ordinateurs portables était à 519 €."
    }
   ],
   "sources": [
    {
     "name": "Google, règlement concernant les mises à jour automatiques de ChromeOS",
     "url": "https://support.google.com/chrome/a/answer/6220366?hl=fr"
+   },
+   {
+    "name": "Google, vérifier le calendrier des mises à jour de votre Chromebook",
+    "url": "https://support.google.com/chromebook/answer/9367166?hl=fr"
+   },
+   {
+    "name": "Google, utiliser votre Chromebook hors connexion",
+    "url": "https://support.google.com/chromebook/answer/3214688?hl=fr"
+   },
+   {
+    "name": "Comment nous relevons les prix",
+    "url": "/methodologie/"
    }
   ]
  },
@@ -1069,34 +1227,78 @@ export const MORE: Guide[] = [
   "title": "PS5 avec ou sans lecteur de disques ?",
   "topic": "Jeux",
   "cat": "consoles",
-  "updated": "2026-12-22",
-  "description": "Prenez le lecteur si vous achetez des jeux d’occasion, si vous les revendez ou si vous regardez des films en disque. Sinon, l’édition numérique suffit.",
-  "answer": "Prenez le lecteur si vous achetez des jeux d’occasion, si vous les revendez ou si vous regardez des films en disque. Sinon, l’édition numérique suffit.",
   "familles": ["ps5"],
+  "updated": "2026-12-22",
+  "description": "50 € d’écart en prix conseillé, 79,99 € pour ajouter le lecteur plus tard, et plus de nouveaux jeux en disque dès janvier 2028, annonce PlayStation.",
+  "answer": "Prenez le lecteur si vous avez déjà des jeux ou des films en disque, ou si vous achetez d’occasion. Sinon, l’édition numérique suffit : elle coûte 50 € de moins en prix conseillé, et PlayStation annonce que les nouveaux jeux ne sortiront plus qu’en format numérique à partir de janvier 2028.",
+  "resume": [
+   "Le prix conseillé : 649,99 € avec lecteur, 599,99 € en numérique, depuis le 2 avril 2026.",
+   "Le stockage : 1 To avec lecteur, 825 Go pour l’édition numérique.",
+   "Le lecteur amovible : 79,99 € chez PlayStation, soit 29,99 € de plus que l’écart entre les deux consoles.",
+   "L’avenir du disque : plus de nouveaux jeux en disque à partir de janvier 2028, selon PlayStation."
+  ],
   "sections": [
    {
-    "h": "Le calcul",
+    "h": "Ce qui sépare les deux consoles",
     "p": [
-     "Depuis le 2 avril 2026, les prix conseillés sont de 649,99 € avec lecteur et de 599,99 € en numérique, soit 50 € d’écart. Les jeux en disque se revendent : quelques jeux revendus remboursent parfois l’écart."
+     "Depuis le 2 avril 2026, les prix conseillés en Europe sont de 649,99 € pour la PS5 avec lecteur et de 599,99 € pour l’édition numérique, soit 50 € d’écart.",
+     "Le site de PlayStation annonce aussi deux capacités : 1 To pour la console avec lecteur, 825 Go pour l’édition numérique.",
+     "Le lecteur lit les jeux PS5 et PS4 en Blu-ray, et aussi les films en Blu-ray 4K Ultra HD, en Blu-ray et en DVD."
     ]
    },
    {
-    "h": "Ajouter un lecteur plus tard",
+    "h": "Ajouter le lecteur plus tard",
     "p": [
-     "La PS5 Slim et la PS5 Pro acceptent un lecteur vendu séparément. Additionnez son prix avant de choisir l’édition numérique."
+     "Le lecteur de disques se vend à part : 79,99 € sur le site de PlayStation, le 22 décembre 2026. Il se monte sur la PS5 Édition numérique de format Slim (modèles CFI-2000 et CFI-2100) et sur la PS5 Pro.",
+     "En prix conseillés, l’acheter après coup revient donc à 29,99 € de plus que de prendre tout de suite la console avec lecteur. Une connexion à internet est nécessaire pour associer le lecteur à la console, lors de l’installation."
     ]
    },
    {
-    "h": "Le stockage",
+    "h": "Le disque après janvier 2028",
     "p": [
-     "Sans disque, tout passe par le téléchargement. Prévoyez l’espace et une bonne connexion."
+     "PlayStation affiche cet avis sur la page de la PS5 et sur celle du lecteur : à partir de janvier 2028, les nouveaux jeux sortis sur PlayStation ne seront plus vendus qu’en format numérique, sur le PlayStation Store comme chez les revendeurs. Les disques des jeux sortis avant cette date resteront lisibles.",
+     "Le lecteur garde donc son intérêt pour les jeux déjà sortis, l’occasion et les films. Pour les nouveautés de 2028 et après, il ne servira plus."
     ]
+   },
+   {
+    "h": "Les prix en magasin, fin 2026",
+    "p": [
+     "Nous voulions mesurer l’écart entre les deux éditions chez un même magasin, le même jour. Ce n’est pas possible : dans nos relevés quotidiens, commencés fin novembre 2026, la PS5 avec lecteur n’a jamais été en stock chez Coolblue. Son dernier relevé date du 11 décembre.",
+     "L’édition numérique y était en stock à 849 € lors de son dernier relevé, le 19 décembre 2026, soit 249 € au-dessus du prix conseillé. Chez bol, les PS5 en stock le 22 décembre étaient affichées à 1 089 € et plus.",
+     "Deux magasins, des ruptures de stock : ces prix ne valent que pour ces jours-là. Le prix du jour figure sur la fiche de chaque console."
+    ]
+   }
+  ],
+  "questions": [
+   {
+    "q": "Peut-on ajouter un lecteur de disque à une PS5 Édition numérique ?",
+    "r": "Oui, sur le modèle Slim (CFI-2000 et CFI-2100) et sur la PS5 Pro. Le lecteur se vend à part, 79,99 € sur le site de PlayStation, et demande une connexion à internet pour être associé à la console."
+   },
+   {
+    "q": "Les jeux PS5 en disque vont-ils disparaître ?",
+    "r": "PlayStation annonce que les nouveaux jeux ne sortiront plus qu’en format numérique à partir de janvier 2028. Les disques des jeux sortis avant resteront lisibles."
+   },
+   {
+    "q": "Quelle différence de prix entre la PS5 avec et sans lecteur ?",
+    "r": "50 € en prix conseillé depuis le 2 avril 2026 : 649,99 € avec lecteur, 599,99 € pour l’édition numérique."
    }
   ],
   "sources": [
    {
     "name": "PlayStation Blog",
     "url": "https://blog.playstation.com/2026/03/27/new-price-changes-for-ps5-ps5-pro-and-playstation-portal-remote-player/"
+   },
+   {
+    "name": "PlayStation, consoles PS5",
+    "url": "https://www.playstation.com/fr-be/ps5/"
+   },
+   {
+    "name": "PlayStation, lecteur de disques pour PS5",
+    "url": "https://www.playstation.com/fr-be/accessories/ps5-disc-drive/"
+   },
+   {
+    "name": "Comment nous relevons les prix",
+    "url": "/methodologie/"
    }
   ]
  },
@@ -1184,32 +1386,84 @@ export const MORE: Guide[] = [
   "topic": "Jeux",
   "cat": "consoles",
   "updated": "2026-12-22",
-  "description": "Pour qui possède déjà des jeux PC et accepte quelques réglages. Pour un enfant ou une utilisation sans souci, une console classique reste plus simple.",
-  "answer": "Pour qui possède déjà des jeux PC et accepte quelques réglages. Pour un enfant ou une utilisation sans souci, une console classique reste plus simple.",
+  "description": "SteamOS ou Windows, batterie de 50 à 60 Wh, prix : les fiches de Valve, ASUS et Lenovo, et les prix relevés chez Coolblue le 22 décembre 2026.",
+  "answer": "Pour qui possède déjà des jeux PC et accepte quelques réglages. Choisissez d’abord le système : SteamOS, conçu pour le jeu portable, ou Windows, qui ouvre toutes les plateformes de jeux PC. Le 22 décembre 2026, les prix allaient de 599 à 1 199 € selon le modèle.",
+  "resume": [
+   "Le système : SteamOS sur le Steam Deck, Windows 11 sur la ROG Xbox Ally, l’un ou l’autre sur la Legion Go S.",
+   "L’autonomie : de 3 à 12 heures annoncées pour le Steam Deck OLED, selon le jeu.",
+   "La compatibilité : Valve classe chaque jeu testé en « Compatible », « Jouable » ou « Non pris en charge ».",
+   "Les prix du 22 décembre 2026 : 599 € chez ASUS, 779 € chez Valve, de 899 à 1 199 € chez Coolblue."
+  ],
   "sections": [
    {
-    "h": "Le système",
+    "h": "SteamOS ou Windows",
     "p": [
-     "Sous SteamOS, la machine se comporte comme une console. Windows accepte tous les magasins de jeux, mais demande plus d’entretien."
+     "Le Steam Deck tourne sous SteamOS, un système que Valve a conçu pour le jeu sur un appareil portable. Votre bibliothèque Steam s’y retrouve, mais tous les jeux n’y fonctionnent pas aussi bien que sur un PC de bureau.",
+     "Valve teste les jeux et leur donne une étiquette : « Compatible », « Jouable » (des réglages manuels peuvent être nécessaires), « Non pris en charge » ou « Indéterminé ». Elle s’affiche dans votre bibliothèque et dans le magasin Steam : regardez celle de vos jeux avant d’acheter.",
+     "La ROG Xbox Ally d’ASUS tourne sous Windows 11 Famille. Elle démarre sur une interface Xbox en plein écran et donne accès aux jeux PC de Xbox et des autres plateformes. Lenovo vend sa Legion Go S en deux versions, Windows ou SteamOS."
     ]
    },
    {
-    "h": "L’autonomie",
+    "h": "Batterie, poids et stockage",
     "p": [
-     "Elle dépend du jeu. Valve annonce entre 3 et 12 heures pour le Steam Deck OLED. Les jeux légers tiennent plus longtemps."
+     "Valve annonce de 3 à 12 heures d’autonomie pour le Steam Deck OLED, selon le jeu, avec une batterie de 50 Wh et un poids d’environ 640 grammes.",
+     "ASUS indique une batterie de 60 Wh et 670 grammes pour la ROG Xbox Ally ; Lenovo, 55,5 Wh et 730 grammes au moins pour la Legion Go S. Nous n’avons pas trouvé d’autonomie chiffrée en heures sur ces deux fiches.",
+     "Le Steam Deck OLED existe en 512 Go et en 1 To. Tous les Steam Deck acceptent une carte microSD, la Legion Go S aussi."
     ]
    },
    {
-    "h": "Le stockage",
+    "h": "Les prix du 22 décembre 2026",
     "p": [
-     "Les jeux PC récents occupent beaucoup d’espace. Vérifiez la capacité et la possibilité de changer le SSD."
+     "Chez Valve, qui vend le Steam Deck sur son site : 779 € en OLED 512 Go, 919 € en OLED 1 To. Chez ASUS : 599 € pour la ROG Xbox Ally sur sa boutique en ligne.",
+     "Dans nos relevés, cinq consoles portables PC étaient en stock chez Coolblue ce jour-là, hors lots : Legion Go S SteamOS 512 Go à 899 €, MSI Claw A8 à 999 €, deux MSI Claw 8 AI+ à 1 129 et 1 159 €, Legion Go S SteamOS 1 To à 1 199 €.",
+     "Cinq fiches, un magasin, un jour : c’est une photo, pas une tendance. Le prix du jour et le plus bas relevé figurent sur la fiche de chaque console."
     ]
+   },
+   {
+    "h": "Pour qui ?",
+    "p": [
+     "Pour qui a déjà une bibliothèque de jeux PC : elle suit sur la console. Pour un enfant, ou pour jouer sans réglages, une console classique reste plus simple."
+    ]
+   }
+  ],
+  "questions": [
+   {
+    "q": "Quelle est l’autonomie du Steam Deck ?",
+    "r": "De 3 à 12 heures pour le Steam Deck OLED et de 2 à 8 heures pour le modèle LCD, selon le jeu, d’après Valve."
+   },
+   {
+    "q": "Tous les jeux Steam fonctionnent-ils sur le Steam Deck ?",
+    "r": "Non. Valve teste les jeux et les classe en « Compatible », « Jouable » ou « Non pris en charge ». L’étiquette figure dans votre bibliothèque et dans le magasin Steam."
+   },
+   {
+    "q": "Combien coûte une console portable PC ?",
+    "r": "Le 22 décembre 2026 : 599 € pour la ROG Xbox Ally chez ASUS, 779 € pour le Steam Deck OLED 512 Go chez Valve, et de 899 à 1 199 € pour les cinq modèles en stock chez Coolblue."
    }
   ],
   "sources": [
    {
     "name": "Valve, caractéristiques techniques du Steam Deck",
     "url": "https://www.steamdeck.com/fr/tech"
+   },
+   {
+    "name": "Valve, Steam Deck : modèles et prix",
+    "url": "https://www.steamdeck.com/fr/"
+   },
+   {
+    "name": "Valve, compatibilité des jeux avec le Steam Deck",
+    "url": "https://www.steamdeck.com/fr/verified"
+   },
+   {
+    "name": "ASUS, ROG Xbox Ally (2025)",
+    "url": "https://rog.asus.com/be-fr/gaming-handhelds/rog-ally/rog-xbox-ally-2025/spec/"
+   },
+   {
+    "name": "Lenovo, Legion Go S",
+    "url": "https://www.lenovo.com/be/fr/p/handheld/legion-go-series/legion-go-s/len106g0002"
+   },
+   {
+    "name": "Comment nous relevons les prix",
+    "url": "/methodologie/"
    }
   ]
  },
@@ -1559,37 +1813,6 @@ export const MORE: Guide[] = [
   ]
  },
  {
-  "slug": "prime-day",
-  "short": "Prime Day",
-  "title": "Prime Day : qu’est-ce qui vaut le coup ?",
-  "topic": "Prix et promos",
-  "cat": null,
-  "updated": "2026-12-22",
-  "description": "Prime Day d’Amazon : comparez chaque offre au plus bas des 30 jours précédents et au prix de deux autres marchands belges avant d’acheter.",
-  "answer": "Une offre vaut le coup si elle passe sous le plus bas des 30 jours précédents et sous le prix de deux autres marchands belges. La meilleure offre n’est pas toujours celle d’Amazon.",
-  "sections": [
-   {
-    "h": "Comparer",
-    "p": [
-     "Pendant l’événement, vérifiez le prix chez au moins deux autres marchands belges. Sur la fiche du produit, comparez-le aussi au plus bas relevé."
-    ]
-   },
-   {
-    "h": "L’abonnement",
-    "p": [
-     "Une période d’essai peut suffire. Notez la date de fin si vous ne souhaitez pas continuer."
-    ]
-   },
-   {
-    "h": "Le vendeur",
-    "p": [
-     "Regardez qui vend et qui expédie. Un vendeur tiers applique ses propres conditions."
-    ]
-   }
-  ],
-  "sources": []
- },
- {
   "slug": "cashback-fabricant",
   "short": "Cashback d’un fabricant",
   "title": "Comment profiter d’un cashback de fabricant ?",
@@ -1747,34 +1970,93 @@ export const MORE: Guide[] = [
   "title": "Payer en plusieurs fois : est-ce gratuit ?",
   "topic": "Prix et promos",
   "cat": null,
+  "rayons": ["televiseurs", "ordinateurs-portables", "smartphones"],
   "updated": "2026-12-22",
-  "description": "Pas toujours. Vérifiez le taux annuel (TAEG), les frais de dossier et les pénalités de retard. Additionnez toutes les mensualités : c’est le vrai prix.",
-  "answer": "Pas toujours. Vérifiez le taux annuel (TAEG), les frais de dossier et les pénalités de retard. Additionnez toutes les mensualités : c’est le vrai prix.",
+  "description": "Seulement si le TAEG est de 0 %. Taux maximaux en Belgique, 14 jours pour renoncer, frais de retard : ce qu’il faut vérifier avant de signer.",
+  "answer": "Seulement si le TAEG affiché est de 0 % : tous les frais du crédit y sont compris. Sinon, le crédit coûte la différence entre le total remboursé et le prix comptant. En Belgique, la loi plafonne le TAEG et vous donne 14 jours pour renoncer au crédit.",
+  "resume": [
+   "Le TAEG : il réunit les intérêts et les frais ; à 0 %, le crédit est réellement gratuit.",
+   "Le plafond légal : 20,50 % jusqu’à 1 250 € pour une vente à tempérament, depuis le 1er décembre 2026.",
+   "Le délai de réflexion : 14 jours pour renoncer au crédit, sans vous justifier.",
+   "Les retards : hors TAEG, et souvent très élevés avec les formules « payer plus tard »."
+  ],
   "sections": [
    {
-    "h": "Le calcul",
+    "h": "Le TAEG dit presque tout",
     "p": [
-     "Si la somme des paiements dépasse le prix comptant, la différence est le coût du crédit."
+     "Le taux annuel effectif global (TAEG) réunit les intérêts et les autres coûts du crédit, comme les frais de dossier. Le prêteur ne peut pas facturer de frais qui n’y figurent pas, rappelle Wikifin, le site de l’Autorité des services et marchés financiers (FSMA).",
+     "Un TAEG de 0 % veut donc dire : ni intérêts, ni frais de dossier. Le crédit lui-même est gratuit.",
+     "Le prêteur doit aussi indiquer le montant total à rembourser. Avant de signer, vous écrivez vous-même sur le contrat « lu et approuvé pour … euros à rembourser » : comparez ce montant au prix comptant."
     ]
    },
    {
-    "h": "Les paiements différés",
+    "h": "Les plafonds légaux",
     "p": [
-     "Payer dans 30 jours semble gratuit, mais un retard entraîne souvent des frais. Notez l’échéance."
+     "Payer un achat en plusieurs mensualités fixes s’appelle une vente à tempérament. Depuis le 1er décembre 2026, son TAEG ne peut pas dépasser 20,50 % jusqu’à 1 250 €, 15,50 % de 1 250 à 5 000 € et 13 % au-delà, indique le SPF Économie. Ces plafonds peuvent changer tous les six mois.",
+     "Si le plafond légal est dépassé, vous êtes dispensé de payer le coût du crédit."
+    ]
+   },
+   {
+    "h": "14 jours pour renoncer",
+    "p": [
+     "Après la conclusion d’un crédit à la consommation, vous avez 14 jours pour y renoncer sans vous justifier. Le délai court dès la conclusion du contrat, ou dès le jour où vous le recevez s’il arrive plus tard.",
+     "Prévenez le prêteur par lettre recommandée dans ce délai. Vérifiez votre contrat : il peut autoriser un simple e-mail.",
+     "Autre règle : le vendeur ne peut vous demander aucun paiement, pas même un acompte, avant la signature du contrat de crédit."
+    ]
+   },
+   {
+    "h": "Les retards de paiement",
+    "p": [
+     "Les frais de retard ne font pas partie du TAEG. Pour un crédit à la consommation, le SPF Économie rappelle leurs limites : des intérêts de retard au plus égaux au dernier taux appliqué majoré de 10 %, et 7,50 € par lettre de rappel, une par mois au maximum, plus les frais de port.",
+     "Les formules « acheter maintenant, payer plus tard » reportent le paiement de quelques semaines ou le divisent en plusieurs fois. Wikifin prévient : les frais de retard y sont souvent très élevés, et le dossier peut partir chez un organisme de recouvrement après un seul ou quelques rappels.",
+     "Ces rappels arrivent par e-mail ou dans une application, pas par courrier : le crédit est accordé par une institution financière spécialisée, pas par le magasin. Si vous renvoyez l’achat, faites-le à temps : passé le délai, la facture reste souvent due."
     ]
    },
    {
     "h": "Avant de signer",
     "p": [
-     "Une offre de crédit est un engagement. Comparez-la à une épargne de quelques mois et à une promotion à venir.",
-     "Si l’achat peut attendre, créez une alerte de prix sur la fiche : vous saurez quand il baisse."
+     "Additionnez toutes les mensualités et comparez le total au prix comptant du jour, affiché sur la fiche du produit. Si l’achat peut attendre, créez une alerte de prix : vous saurez quand il baisse."
     ]
+   }
+  ],
+  "questions": [
+   {
+    "q": "Un paiement en 3 fois sans frais est-il vraiment gratuit ?",
+    "r": "Oui si le TAEG affiché est de 0 % : il comprend les intérêts et tous les frais du crédit. Un retard de paiement, lui, se paie en plus."
+   },
+   {
+    "q": "Peut-on annuler un crédit après avoir signé ?",
+    "r": "Oui. Vous avez 14 jours pour renoncer à un crédit à la consommation, sans vous justifier, en prévenant le prêteur par lettre recommandée."
+   },
+   {
+    "q": "Quel est le taux maximum d’un crédit à la consommation en Belgique ?",
+    "r": "Pour une vente ou un prêt à tempérament, le TAEG maximal est de 20,50 % jusqu’à 1 250 €, 15,50 % jusqu’à 5 000 € et 13 % au-delà, depuis le 1er décembre 2026."
    }
   ],
   "sources": [
    {
-    "name": "Wikifin (FSMA), combien coûte un prêt ?",
-    "url": "https://www.wikifin.be/fr/thematiques/emprunter/credits-la-consommation/taeg"
+    "name": "Wikifin (FSMA), combien coûte un crédit ? Le TAEG",
+    "url": "https://www.wikifin.be/fr/budget-payer-emprunter-et-assurer/pret-et-credit/comment-contracter-un-emprunt-etapes-pratiques-1"
+   },
+   {
+    "name": "Wikifin (FSMA), acheter maintenant et payer plus tard",
+    "url": "https://www.wikifin.be/fr/budget-payer-emprunter-et-assurer/pret-et-credit/les-differentes-sortes-de-prets-ou-credits/acheter"
+   },
+   {
+    "name": "SPF Économie, tarifs maximaux du crédit à la consommation",
+    "url": "https://economie.fgov.be/fr/themes/services-financiers/credit-la-consommation/cout-du-credit/tarifs-maximaux"
+   },
+   {
+    "name": "SPF Économie, délai de réflexion",
+    "url": "https://economie.fgov.be/fr/themes/services-financiers/credit-la-consommation/contrat-de-credit/delai-de-reflexion"
+   },
+   {
+    "name": "SPF Économie, frais de défaut de paiement",
+    "url": "https://economie.fgov.be/fr/themes/services-financiers/credit-la-consommation/frais-de-defaut-de-paiement"
+   },
+   {
+    "name": "SPF Économie, les formules du crédit à la consommation",
+    "url": "https://economie.fgov.be/fr/themes/services-financiers/credit-la-consommation/les-differentes-formules-du"
    }
   ]
  },
@@ -2036,41 +2318,74 @@ export const MORE: Guide[] = [
   "title": "Produit défectueux : que faire, étape par étape ?",
   "topic": "Vos droits",
   "cat": null,
+  "rayons": ["smartphones", "ordinateurs-portables", "lave-linge"],
   "updated": "2026-12-22",
-  "description": "Arrêtez d’utiliser l’appareil, prenez des photos et écrivez au vendeur avec la preuve d’achat. Demandez clairement la réparation ou le remplacement.",
-  "answer": "Arrêtez d’utiliser l’appareil, prenez des photos et écrivez au vendeur avec la preuve d’achat. Demandez clairement la réparation ou le remplacement.",
+  "description": "Deux ans de garantie légale, deux mois pour signaler le défaut, réparation sans frais : les étapes à suivre en Belgique, et qui saisir sans réponse.",
+  "answer": "Écrivez au vendeur dans les deux mois qui suivent la découverte du défaut, preuve d’achat à l’appui, et demandez la réparation ou le remplacement. Pendant deux ans, c’est à lui de prouver que le défaut n’existait pas à la livraison. La réparation est gratuite.",
+  "resume": [
+   "Les délais : deux ans de garantie légale, deux mois pour signaler le défaut au vendeur.",
+   "La preuve : un défaut constaté dans les deux ans est présumé exister depuis la livraison.",
+   "Les frais : aucun, ni pour la réparation ni pour le contrôle de l’appareil.",
+   "Sans réponse : mise en demeure par recommandé, puis Service de médiation pour le consommateur."
+  ],
   "sections": [
    {
-    "h": "1. Réunir les preuves",
+    "h": "1. Vérifier que la garantie légale joue",
     "p": [
-     "Facture, numéro de série, photos ou vidéo du défaut, date d’apparition."
+     "Un produit neuf acheté à un vendeur professionnel est couvert deux ans. Un défaut constaté pendant ces deux ans est présumé avoir existé à la livraison. En cas de désaccord, c’est au vendeur de prouver le contraire, par exemple un mauvais usage.",
+     "La garantie vaut aussi pour les accessoires de l’appareil, comme la batterie. Vous ne la perdez pas sans l’emballage d’origine. Il faut en revanche pouvoir prouver l’achat : gardez le ticket ou la facture."
     ]
    },
    {
-    "h": "2. Écrire au vendeur",
+    "h": "2. Prévenir le vendeur dans les deux mois",
     "p": [
-     "Un e-mail suffit et laisse une trace. Fixez un délai raisonnable pour la réponse."
+     "Selon le SPF Économie, vous devez informer le vendeur dans les deux mois à compter du jour où vous avez constaté le défaut. Passé ce délai, il peut refuser d’appliquer la garantie.",
+     "Adressez-vous au vendeur, pas au fabricant : c’est lui qui répond de la garantie légale, et il ne peut pas vous obliger à passer par la marque. Écrivez-lui un e-mail qui décrit le défaut et la date de son apparition, avec la preuve d’achat."
     ]
    },
    {
-    "h": "3. Sans réponse",
+    "h": "3. Ce que vous pouvez exiger",
     "p": [
-     "Contactez le Service de médiation pour le consommateur. Pour un vendeur d’un autre pays européen, le Centre européen des consommateurs aide gratuitement."
+     "D’abord la réparation ou le remplacement, sans aucun frais. Si le vendeur prouve un mauvais usage, il peut refuser la garantie, mais pas facturer le contrôle qu’il a fait.",
+     "Si la réparation n’est pas faite dans un délai raisonnable, ou si elle vous cause un inconvénient majeur, vous pouvez exiger le remplacement. Si ce n’est pas possible : une réduction de prix ou le remboursement, qui peut être réduit selon l’usage que vous avez eu de l’appareil.",
+     "La garantie est suspendue pendant la réparation et prolongée d’autant. Si l’appareil ne peut être ni réparé ni remplacé, rien ne vous oblige à accepter un bon d’achat : vous pouvez exiger le remboursement."
     ]
+   },
+   {
+    "h": "4. Si le vendeur ne répond pas",
+    "p": [
+     "Le SPF Économie décrit la marche à suivre : une lettre ou un e-mail, puis un rappel, puis une mise en demeure par courrier recommandé. Ces écrits servent de preuve.",
+     "Ensuite, saisissez le Service de médiation pour le consommateur. C’est gratuit et il annonce un résultat dans les 90 jours. Il peut refuser un dossier qui n’a pas d’abord été soumis à l’entreprise, ou qui l’a été il y a plus d’un an.",
+     "Ce service ne traite que les litiges avec une entreprise belge. Pour un vendeur établi dans un autre pays de l’Union européenne, en Norvège ou en Islande, adressez-vous au Centre européen des consommateurs Belgique. Hors d’Europe, aucun des deux ne peut intervenir."
+    ]
+   }
+  ],
+  "questions": [
+   {
+    "q": "Qui doit réparer un appareil sous garantie, le vendeur ou le fabricant ?",
+    "r": "Le vendeur. C’est lui qui répond de la garantie légale de deux ans, et il ne peut pas vous obliger à vous adresser au fabricant."
+   },
+   {
+    "q": "Faut-il garder l’emballage pour faire jouer la garantie ?",
+    "r": "Non. Selon le SPF Économie, vous ne perdez pas la garantie sans l’emballage d’origine. Il faut seulement pouvoir prouver l’achat."
+   },
+   {
+    "q": "Le vendeur peut-il facturer une réparation sous garantie ?",
+    "r": "Non. Aucun frais ne peut être demandé pour une réparation sous garantie légale, ni pour le contrôle de l’appareil."
    }
   ],
   "sources": [
    {
-    "name": "Service de médiation pour le consommateur",
-    "url": "https://mediationconsommateur.be/"
+    "name": "SPF Économie, questions fréquentes sur la garantie légale",
+    "url": "https://economie.fgov.be/fr/themes/protection-des-consommateurs/garantie/questions-frequemment-posees"
    },
    {
-    "name": "Centre européen des consommateurs Belgique",
-    "url": "https://www.eccbe.eu/fr/"
+    "name": "Service de médiation pour le consommateur, questions fréquentes",
+    "url": "https://mediationconsommateur.be/faq/"
    },
    {
-    "name": "SPF Économie, garantie pour les biens",
-    "url": "https://www.economie.fgov.be/sites/default/files/Files/Entreprises/guidance-garantie-fr.pdf"
+    "name": "Centre européen des consommateurs Belgique, produit défectueux",
+    "url": "https://www.eccbe.eu/fr/decouvrir-vos-droits/achats-sur-internet/produit-defectueux/"
    }
   ]
  },
@@ -2080,33 +2395,78 @@ export const MORE: Guide[] = [
   "title": "Colis en retard ou jamais reçu : que faire ?",
   "topic": "Vos droits",
   "cat": null,
+  "rayons": ["televiseurs", "lave-linge", "smartphones"],
   "updated": "2026-12-22",
-  "description": "Sans date convenue, le vendeur a 30 jours pour livrer. Ensuite, donnez-lui par écrit un délai supplémentaire raisonnable, puis annulez si rien n’arrive.",
-  "answer": "Sans date convenue, le vendeur a 30 jours pour livrer. Passé ce délai, accordez-lui un délai supplémentaire raisonnable par écrit, puis annulez si rien n’arrive.",
+  "description": "Sans date convenue, le vendeur a 30 jours pour livrer. Ensuite : un nouveau délai par écrit, puis l’annulation. C’est lui qui répond du colis.",
+  "answer": "Sans date convenue, le vendeur a 30 jours pour livrer. Passé ce délai, donnez-lui par écrit un nouveau délai raisonnable ; s’il ne le tient pas, vous pouvez annuler et exiger un remboursement complet. C’est le vendeur, pas le transporteur, qui répond du colis.",
+  "resume": [
+   "Le délai : celui du contrat de vente ; à défaut, 30 jours.",
+   "La démarche : un nouveau délai raisonnable, par écrit, puis l’annulation et le remboursement complet.",
+   "La preuve : c’est au vendeur de prouver que le colis vous a été remis.",
+   "Colis abîmé : refusez-le ou acceptez-le sous réserve, et photographiez l’emballage."
+  ],
   "sections": [
    {
-    "h": "C’est au vendeur d’agir",
+    "h": "Le délai de livraison",
     "p": [
-     "Jusqu’à la remise du colis, le risque est pour lui. Ne vous laissez pas renvoyer vers le transporteur."
+     "Le vendeur doit livrer dans le délai indiqué au contrat de vente. S’il n’en indique aucun, il a 30 jours.",
+     "Passé ce délai, écrivez-lui, de préférence par e-mail, et donnez-lui un nouveau délai raisonnable. Exemple de L’Europe est à vous : si le vendeur annonce une semaine de retard à cause de ses fournisseurs, une semaine de plus paraît raisonnable.",
+     "S’il ne livre toujours pas, vous pouvez mettre fin au contrat et demander un remboursement complet. Le Centre européen des consommateurs (CEC) Belgique propose une lettre type.",
+     "Vous n’avez pas à accorder de délai si le vendeur refuse de livrer, ou si la date convenue était impérative et qu’il le savait, comme pour une robe commandée pour un mariage."
     ]
    },
    {
-    "h": "Colis marqué livré",
+    "h": "Colis marqué « livré », mais introuvable",
     "p": [
-     "Écrivez tout de suite que vous n’avez rien reçu. Demandez la preuve de livraison."
+     "C’est au vendeur, expéditeur du colis, de prouver qu’il vous a bien été remis. S’il ne le peut pas, la livraison est considérée comme non faite : vous avez droit à une nouvelle livraison ou à un remboursement total.",
+     "Selon le CEC Belgique, le transporteur ne peut pas remettre le colis à un voisin, ni le laisser devant la porte ou dans le jardin, sans votre autorisation expresse. Certains transporteurs proposent de signer une autorisation de dépôt : ne l’acceptez que si l’endroit est sûr."
     ]
    },
    {
-    "h": "Le remboursement",
+    "h": "Colis abîmé",
     "p": [
-     "Si vous annulez à bon droit, le vendeur rembourse tout, livraison comprise."
+     "Le vendeur est responsable des dommages et de la perte jusqu’à ce que vous ayez reçu la marchandise, même si le transporteur en est la cause. Il ne peut pas se contenter de vous renvoyer vers lui.",
+     "Mais en acceptant le colis, vous marquez votre accord sur son état. Vérifiez-le devant le livreur. S’il est abîmé, refusez-le ou acceptez-le sous réserve, en notant vos remarques sur le bordereau. Photographiez l’emballage et écrivez tout de suite au vendeur."
     ]
+   },
+   {
+    "h": "Si le vendeur ne rembourse pas",
+    "p": [
+     "Pour un vendeur belge, saisissez le Service de médiation pour le consommateur : c’est gratuit, après une réclamation restée sans suite auprès de l’entreprise. Pour un vendeur d’un autre pays de l’Union européenne, adressez-vous au CEC Belgique.",
+     "Si vous avez payé par carte de crédit, l’émetteur de la carte peut vous rembourser, sous conditions. Selon le CEC Belgique, le formulaire de contestation doit être rempli dans les 3 mois qui suivent la transaction ; pour une carte Visa ou Mastercard, il se trouve sur macarte.be."
+    ]
+   }
+  ],
+  "questions": [
+   {
+    "q": "Combien de temps un vendeur a-t-il pour livrer ?",
+    "r": "Le délai indiqué au contrat de vente. S’il n’y en a pas, 30 jours au maximum."
+   },
+   {
+    "q": "Qui est responsable d’un colis perdu, le vendeur ou le transporteur ?",
+    "r": "Le vendeur. Il répond de la perte et des dommages jusqu’à ce que vous ayez reçu la marchandise, et c’est à lui de prouver la livraison."
+   },
+   {
+    "q": "Le livreur peut-il laisser mon colis chez un voisin ?",
+    "r": "Non, sauf si vous l’avez expressément autorisé, selon le CEC Belgique. Si le vendeur ne peut pas prouver que le colis vous a été remis, la livraison est considérée comme non faite."
    }
   ],
   "sources": [
    {
     "name": "L’Europe est à vous, expédition et livraison",
     "url": "https://europa.eu/youreurope/citizens/consumers/shopping/shipping-delivery/index_fr.htm"
+   },
+   {
+    "name": "Centre européen des consommateurs Belgique, problème de livraison",
+    "url": "https://www.eccbe.eu/fr/decouvrir-vos-droits/achats-sur-internet/probleme-de-livraison/"
+   },
+   {
+    "name": "Service de médiation pour le consommateur, questions fréquentes",
+    "url": "https://mediationconsommateur.be/faq/"
+   },
+   {
+    "name": "Centre européen des consommateurs Belgique, récupérer son argent en cas de problème",
+    "url": "https://www.eccbe.eu/fr/decouvrir-vos-droits/services-a-letranger/payer-facilement-online-et-offline-en-europe/recuperer-son-argent-en-cas-de-probleme/"
    }
   ]
  },
@@ -2116,34 +2476,92 @@ export const MORE: Guide[] = [
   "title": "Acheter hors d’Europe : quels frais prévoir ?",
   "topic": "Vos droits",
   "cat": null,
+  "rayons": ["smartphones", "ordinateurs-portables", "ecouteurs-casques"],
   "updated": "2026-12-22",
-  "description": "Ajoutez la TVA de 21 %, dès le premier euro, et les droits de douane. Depuis le 1er juillet 2026 : 3 € par article sur les envois de 150 € au plus.",
-  "answer": "Ajoutez la TVA de 21 %, dès le premier euro, et les droits de douane. Depuis le 1er juillet 2026, un droit de 3 € par article s’applique aussi aux envois de 150 € au plus.",
+  "description": "TVA de 21 %, 3 € de droit par article jusqu’à 150 €, 2 € de traitement, frais du transporteur : le calcul complet, avec les chiffres du SPF Finances.",
+  "answer": "Ajoutez au prix la TVA belge, les droits à l’importation, 2 € de frais de traitement par article et les frais de dédouanement du transporteur. Jusqu’à 150 €, le droit est un forfait de 3 € par article. Si le vendeur facture ces frais à la commande, vous ne payez rien à la livraison.",
+  "resume": [
+   "Jusqu’à 150 € : la TVA, 3 € de droit par article et 2 € de frais de traitement par article.",
+   "Au-delà de 150 € : la TVA et des droits selon le produit, 0 % pour un smartphone ou un ordinateur portable.",
+   "Chez bpost : 21,50 € de formalités jusqu’à 150 €, 40 € au-delà ; rien si la TVA a été payée à la commande.",
+   "Vos droits : face à un vendeur hors d’Europe, retour et garantie sont difficiles à faire valoir."
+  ],
   "sections": [
    {
-    "h": "Le prix final",
+    "h": "Ce qui s’ajoute au prix",
     "p": [
-     "Vérifiez si le site affiche un prix tout compris. Sinon, le transporteur réclame les taxes et des frais de dossier à la livraison. La douane belge facture aussi 2 € de frais de traitement par article."
+     "La TVA est toujours due sur un colis commercial venu de hors de l’Union européenne, d’une boutique britannique, américaine ou chinoise par exemple.",
+     "Le SPF Finances y ajoute : jusqu’à 150 € d’achat, un droit forfaitaire de 3 € par article, en vigueur depuis le 1er juillet 2026 ; au-delà, les droits à l’importation habituels, qui dépendent du produit ; dans tous les cas, 2 € de frais de traitement par article.",
+     "« Par article » veut dire par type de marchandise, pas par colis. Deux tee-shirts comptent pour un article ; un tee-shirt et un pantalon, pour deux."
     ]
    },
    {
-    "h": "La garantie",
+    "h": "Les droits selon le produit, au-delà de 150 €",
     "p": [
-     "Faire valoir ses droits contre un vendeur hors d’Europe est difficile, et le renvoi coûte cher."
+     "Le tableau du SPF Finances indique 0 % de droits à l’importation pour un smartphone, un ordinateur portable, une tablette, un casque ou un micro : seule la TVA de 21 % s’ajoute. Pour un jeu vidéo ou un jeu de société : de 0 à 2,7 %. Pour des chaussures : de 3,5 à 17 %.",
+     "Ces taux sont donnés à titre d’illustration. D’autres droits peuvent s’ajouter, comme des droits antidumping, parfois de 40 % et plus."
     ]
    },
    {
-    "h": "La conformité",
+    "h": "Deux exemples chiffrés du SPF Finances",
     "p": [
-     "Vérifiez le marquage CE, la prise et les bandes 4G ou 5G d’un téléphone."
+     "Deux paires de chaussures de sport à 48 € pièce sur un site américain, 20 € de port : 3 € de droit, 2 € de frais de traitement et 25,41 € de TVA, soit 30,41 €.",
+     "Une mallette en cuir à 450 € commandée à Hong Kong, 35 € de port : 14,55 € de droits, 2 € de frais de traitement et 105,33 € de TVA, soit 121,88 €. La TVA se calcule sur le prix, le port, les droits et les frais de traitement réunis.",
+     "À ces montants s’ajoutent les frais de dédouanement du transporteur. Chez bpost, au 22 décembre 2026 : 21,50 € pour un envoi commercial jusqu’à 150 €, ou 0 € si la TVA a été payée à l’avance à la boutique ; 40 € au-delà de 150 €."
     ]
+   },
+   {
+    "h": "Prix tout compris ou non ?",
+    "p": [
+     "Un vendeur enregistré au guichet unique européen pour les importations (IOSS) encaisse les frais d’importation à la commande : vous ne payez alors rien de plus à la livraison. S’il vous facture ces frais lors de l’achat, c’est qu’il est enregistré, explique le Centre européen des consommateurs (CEC) Belgique. Dans le doute, posez-lui la question avant de payer.",
+     "Sinon, bpost réclame les frais avant de livrer, par e-mail, SMS ou lettre. Ils se paient de préférence dans l’app My bpost ou sur Track & Trace."
+    ]
+   },
+   {
+    "h": "Vos droits après l’achat",
+    "p": [
+     "Face à un vendeur établi hors de l’Union européenne, faire valoir le droit de rétractation ou la garantie peut être très difficile en pratique, prévient le CEC Belgique. Ni lui ni les services de médiation ne peuvent agir contre ce vendeur.",
+     "Le renvoi est en principe à vos frais. Vérifiez aussi où le vendeur est établi : une adresse en .fr ne veut pas dire que le site est basé en France.",
+     "Côté sécurité : sur 172 offres d’appareils électriques contrôlées en ligne par le SPF Économie, surtout sur de grandes boutiques hors Union européenne, 92 % n’étaient pas conformes et ont été retirées."
+    ]
+   }
+  ],
+  "questions": [
+   {
+    "q": "Faut-il payer la TVA sur un colis venant de Chine ?",
+    "r": "Oui. La TVA est toujours due sur un colis commercial venu de hors de l’Union européenne, quel que soit son prix : 21 % pour la plupart des produits."
+   },
+   {
+    "q": "Quels droits de douane pour un smartphone acheté hors d’Europe ?",
+    "r": "Au-delà de 150 €, 0 % de droits à l’importation selon le SPF Finances. Restent 21 % de TVA, 2 € de frais de traitement et les frais de dédouanement du transporteur."
+   },
+   {
+    "q": "Comment savoir si les taxes sont comprises dans le prix ?",
+    "r": "Si le vendeur vous facture les frais d’importation à la commande, il est enregistré au guichet IOSS et vous ne payez rien de plus à la livraison, selon le CEC Belgique."
    }
   ],
   "sources": [
    {
-    "name": "Règlement (UE) 2026/382 du Conseil",
-    "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX%3A32026R0382"
-   }, {"name": "SPF Finances, frais supplémentaires sur un colis", "url": "https://fin.belgium.be/fr/particuliers/international/achats-etrangers-en-ligne/problemes-colis/frais-supplementaires"}]
+    "name": "SPF Finances, frais supplémentaires sur un colis",
+    "url": "https://fin.belgium.be/fr/particuliers/international/achats-etrangers-en-ligne/problemes-colis/frais-supplementaires"
+   },
+   {
+    "name": "Centre européen des consommateurs Belgique, achat sur un site web non européen",
+    "url": "https://www.eccbe.eu/fr/decouvrir-vos-droits/achats-sur-internet/achat-sur-un-site-web-non-europeen/"
+   },
+   {
+    "name": "L’Europe est à vous, expédition et livraison",
+    "url": "https://europa.eu/youreurope/citizens/consumers/shopping/shipping-delivery/index_fr.htm"
+   },
+   {
+    "name": "bpost, mon colis à la douane",
+    "url": "https://www.bpost.be/fr/recevoir-colis/douane"
+   },
+   {
+    "name": "SPF Économie, acheter en ligne sans mauvaises surprises",
+    "url": "https://news.economie.fgov.be/278168-comment-acheter-en-ligne-sans-mauvaises-surprises/"
+   }
+  ]
  },
  {
   "slug": "reprise-ancien-appareil",
@@ -2151,33 +2569,96 @@ export const MORE: Guide[] = [
   "title": "Faire reprendre son ancien appareil gratuitement",
   "topic": "Vos droits",
   "cat": null,
+  "rayons": ["lave-linge", "refrigerateurs", "televiseurs"],
   "updated": "2026-12-22",
-  "description": "En Belgique, le magasin qui vous vend un appareil neuf doit reprendre gratuitement l’ancien du même type. Cela vaut aussi pour un achat en ligne.",
-  "answer": "En Belgique, le magasin qui vous vend un appareil neuf doit reprendre gratuitement l’ancien du même type. Cela vaut aussi pour un achat en ligne.",
+  "description": "Le vendeur d’un appareil neuf doit reprendre l’ancien gratuitement, en magasin comme en ligne, même en panne. Les règles et les solutions sans achat.",
+  "answer": "En Belgique, le vendeur d’un appareil électrique neuf doit reprendre gratuitement votre ancien appareil similaire, en magasin comme en ligne. Peu importent la marque, le magasin d’origine et l’état de marche. Sans achat, un recyparc ou un point Recupel le reprend aussi.",
+  "resume": [
+   "À l’achat : reprise gratuite de l’ancien appareil similaire, en magasin comme en ligne.",
+   "L’état : un appareil en panne est repris, s’il est complet et non démonté.",
+   "Sans achat : recyparc, point Recupel, ou grand magasin d’électroménager pour les petits appareils.",
+   "À la livraison : demandez la reprise dès la commande et préparez l’ancien appareil."
+  ],
   "sections": [
    {
-    "h": "À la livraison",
+    "h": "Ce que le vendeur doit faire",
     "p": [
-     "Demandez la reprise au moment de la commande et débranchez l’appareil avant le passage du livreur."
+     "Vous achetez un appareil électrique ou électronique, ou une ampoule ? Le vendeur est tenu de reprendre gratuitement votre ancien appareil similaire, explique Recupel. L’ancien peut être d’une autre marque et venir d’un autre magasin.",
+     "Sont visés, entre autres : réfrigérateurs, congélateurs, lave-linge, sèche-linge, téléviseurs, écrans, ordinateurs, téléphones, tablettes, aspirateurs et petit électroménager.",
+     "Un appareil en panne est repris aussi. Recupel demande seulement qu’il soit complet et qu’il n’ait pas été démonté."
     ]
    },
    {
-    "h": "Les petits appareils",
+    "h": "Pour un achat en ligne",
     "p": [
-     "Ils peuvent être déposés dans un point de collecte Recupel, même sans rien acheter."
+     "Les boutiques en ligne doivent elles aussi proposer une solution pour reprendre gratuitement l’ancien appareil à la livraison du nouveau. Certaines demandent de le préciser à la commande : vérifiez-le avant de payer.",
+     "Deux exemples, lus le 22 décembre 2026. Vanden Borre reprend gratuitement l’ancien appareil à la livraison, sur demande faite à la commande, s’il est de dimensions similaires. Coolblue le reprend à la livraison s’il est de format similaire et prêt à la porte d’entrée ; l’enseigne l’accepte aussi dans ses magasins."
     ]
    },
    {
-    "h": "Avant de donner",
+    "h": "Sans rien acheter",
     "p": [
-     "Effacez vos données, retirez la carte SIM et la carte mémoire, et déconnectez vos comptes."
+     "Trois solutions gratuites : le recyparc, un point Recupel, ou un magasin de seconde main si l’appareil peut encore servir.",
+     "Les grands magasins d’électroménager, de plus de 400 m² de surface de vente, doivent aussi reprendre gratuitement les petits appareils électriques, même sans achat.",
+     "Les Points de Recyclage installés dans les commerces acceptent les petits appareils de 25 cm sur 25 au plus, les ampoules et les tubes néon."
     ]
+   },
+   {
+    "h": "Ce que vous avez déjà payé",
+    "p": [
+     "Le prix d’un appareil neuf comprend une cotisation Recupel, indiquée à part sur la facture ou le ticket de caisse. Elle couvre la collecte, le tri, le transport et le recyclage des appareils rapportés au recyparc ou au magasin."
+    ]
+   },
+   {
+    "h": "Avant de donner un téléphone ou une tablette",
+    "p": [
+     "Sur un iPhone ou un iPad, Apple conseille dans l’ordre : faire une sauvegarde, se déconnecter de son compte (Réglages, votre nom, Déconnexion), puis effacer l’appareil dans Réglages, Général, Transférer ou réinitialiser, « Effacer contenu et réglages ».",
+     "Sur Android, rétablissez la configuration d’usine depuis les Paramètres : toutes les données du téléphone sont supprimées. Google conseille de sauvegarder d’abord ses données et de charger le téléphone à 70 % au moins ; l’opération peut prendre jusqu’à une heure."
+    ]
+   }
+  ],
+  "questions": [
+   {
+    "q": "Un magasin est-il obligé de reprendre mon ancien appareil ?",
+    "r": "Oui, si vous lui achetez un nouvel appareil similaire. La reprise est gratuite, même si l’ancien appareil est d’une autre marque, vient d’un autre magasin ou ne fonctionne plus."
+   },
+   {
+    "q": "La reprise de l’ancien appareil vaut-elle pour un achat en ligne ?",
+    "r": "Oui. Une boutique en ligne doit proposer une solution pour reprendre gratuitement l’ancien appareil à la livraison du nouveau. Certaines demandent de le signaler à la commande."
+   },
+   {
+    "q": "Où déposer un vieil appareil électrique sans rien acheter ?",
+    "r": "Dans un recyparc ou un point Recupel, gratuitement. Les magasins d’électroménager de plus de 400 m² reprennent aussi les petits appareils sans achat."
    }
   ],
   "sources": [
    {
     "name": "Recupel, l’obligation de reprise",
     "url": "https://www.recupel.be/fr/blog/quest-ce-que-lobligation-de-reprise"
+   },
+   {
+    "name": "Recupel, informations pour les commerçants",
+    "url": "https://www.recupel.be/fr/ce-que-vous-devez-savoir-en-tant-que-commercant-ou-distributeur"
+   },
+   {
+    "name": "Recupel, questions sur le Point de Recyclage",
+    "url": "https://www.recupel.be/fr/foire-aux-questions/point-de-recyclage"
+   },
+   {
+    "name": "Coolblue, livraison et installation",
+    "url": "https://www.coolblue.be/fr/service-client/livraison-et-retrait"
+   },
+   {
+    "name": "Vanden Borre, livraison et installation",
+    "url": "https://www.vandenborre.be/fr/faq/livraison-et-installation"
+   },
+   {
+    "name": "Apple, avant de vendre, de céder ou d’échanger un iPhone ou un iPad",
+    "url": "https://support.apple.com/fr-be/109511"
+   },
+   {
+    "name": "Google, rétablir la configuration d’usine d’un appareil Android",
+    "url": "https://support.google.com/android/answer/6088915?hl=fr"
    }
   ]
  },
@@ -2442,32 +2923,81 @@ export const MORE: Guide[] = [
   "topic": "Sécurité",
   "cat": null,
   "updated": "2026-12-22",
-  "description": "Ne cliquez pas. Ouvrez vous-même l’application ou le site du transporteur et entrez votre numéro de suivi. Signalez le message à Safeonweb.",
-  "answer": "Ne cliquez pas. Ouvrez vous-même l’application ou le site du transporteur et entrez votre numéro de suivi. Aucun transporteur ne demande votre code bancaire par SMS.",
+  "description": "Ne cliquez pas : suivez le colis dans l’app du transporteur. Envoyez une capture d’écran à suspect@safeonweb.be. Code donné : appelez le 078 170 170.",
+  "answer": "Ne cliquez pas sur le lien. Suivez votre colis vous-même, dans l’application officielle du transporteur ou sur son site. Envoyez une capture d’écran du SMS à suspect@safeonweb.be, puis supprimez-le. Si vous avez donné un code, appelez Card Stop au 078 170 170.",
+  "resume": [
+   "Le réflexe : ne pas cliquer, et suivre le colis dans l’app ou sur le site du transporteur.",
+   "Les signes : l’urgence, la menace, un lien qui ne mène pas au site officiel.",
+   "Signaler : une capture d’écran à suspect@safeonweb.be, ou à abuse@bpost.be pour un faux message bpost.",
+   "Code communiqué : Card Stop au 078 170 170, à toute heure, puis votre banque."
+  ],
   "sections": [
    {
-    "h": "Les signes",
+    "h": "Reconnaître le faux message",
     "p": [
-     "Un petit montant à payer, une menace de renvoi, une adresse de site étrange."
+     "bpost l’écrit : elle ne cherche jamais à vous stresser ni à vous menacer. Des formules comme « Payez immédiatement » ou « Il ne vous reste que 24 heures » ne viennent pas d’elle. Ne communiquez jamais un code PIN ou un numéro de carte à la suite d’un message, même s’il semble venir de bpost.",
+     "Regardez l’adresse entière du lien : sur un écran tactile, maintenez le doigt dessus sans l’ouvrir. Les liens de bpost commencent en général par communication.bpost.be, parcel.bpost.be ou track.bpost.cloud, et toutes ses adresses e-mail se terminent par bpost.be."
     ]
    },
    {
-    "h": "Signaler",
+    "h": "Vérifier sans cliquer",
     "p": [
-     "Transférez le message à Safeonweb, le service belge, puis supprimez-le."
+     "Ouvrez vous-même l’app My bpost ou le suivi officiel, à l’adresse track.bpost.cloud, et entrez votre numéro de suivi.",
+     "Un vrai message de paiement existe : pour un colis venu de hors de l’Union européenne, bpost réclame les frais d’importation par e-mail, SMS ou lettre. Dans le doute, ne passez pas par le lien reçu : ces frais s’affichent et se paient dans l’app My bpost ou sur Track & Trace."
+    ]
+   },
+   {
+    "h": "Signaler le SMS",
+    "p": [
+     "Faites une capture d’écran du SMS et envoyez-la à suspect@safeonweb.be, l’adresse du Centre pour la Cybersécurité Belgique. Son système détecte les liens dans l’image. Un nom de domaine reconnu frauduleux peut être bloqué : chez les fournisseurs d’accès participants, l’internaute est redirigé vers une page d’alerte.",
+     "Vous recevez un accusé de réception automatique, pas de réponse personnelle : le Centre reçoit en moyenne plus de 40 000 messages suspects par jour (premier semestre 2026). Supprimez ensuite le SMS.",
+     "Pour un faux message au nom de bpost, vous pouvez aussi envoyer la capture d’écran à abuse@bpost.be."
     ]
    },
    {
     "h": "Si vous avez cliqué",
     "p": [
-     "Prévenez votre banque tout de suite, bloquez vos cartes et changez le mot de passe concerné."
+     "Vous avez cliqué par distraction ? Ne saisissez rien, et surtout pas votre code PIN, même si le site semble légitime.",
+     "Vous avez donné un code ou des données bancaires ? Appelez tout de suite Card Stop au 078 170 170, joignable 24 heures sur 24 et 7 jours sur 7, et prévenez votre banque. Safeonweb donne le même numéro sous le nom de Fraudstop.",
+     "Déposez ensuite plainte à la police locale : c’est le seul moyen d’ouvrir une enquête sur votre cas, rappelle le SPF Économie.",
+     "Restez sur vos gardes : Card Stop signale de faux appels passés en son nom. Un de ses assistants ne vous demandera jamais votre code secret."
     ]
+   }
+  ],
+  "questions": [
+   {
+    "q": "Comment signaler un SMS frauduleux en Belgique ?",
+    "r": "Faites une capture d’écran du SMS et envoyez-la à suspect@safeonweb.be, l’adresse du Centre pour la Cybersécurité Belgique. Supprimez ensuite le message."
+   },
+   {
+    "q": "bpost envoie-t-elle des SMS pour payer des frais ?",
+    "r": "Oui, pour les frais d’importation d’un colis venu de hors de l’Union européenne. Payez-les dans l’app My bpost ou sur Track & Trace, pas par un lien reçu."
+   },
+   {
+    "q": "J’ai cliqué sur un faux SMS de livraison : que faire ?",
+    "r": "Ne saisissez aucun code. Si vous avez déjà donné des données bancaires, appelez Card Stop au 078 170 170 et votre banque, puis déposez plainte à la police locale."
    }
   ],
   "sources": [
    {
-    "name": "Safeonweb",
-    "url": "https://safeonweb.be/fr"
+    "name": "Safeonweb, l’adresse suspect@safeonweb.be",
+    "url": "https://safeonweb.be/fr/quest-ce-que-suspectsafeonwebbe"
+   },
+   {
+    "name": "bpost, se protéger du phishing",
+    "url": "https://www.bpost.be/fr/phishing"
+   },
+   {
+    "name": "bpost, mon colis à la douane",
+    "url": "https://www.bpost.be/fr/recevoir-colis/douane"
+   },
+   {
+    "name": "Card Stop",
+    "url": "https://cardstop.be/fr-be/home"
+   },
+   {
+    "name": "SPF Économie, victime d’une arnaque : que faire ?",
+    "url": "https://economie.fgov.be/fr/themes/protection-des-consommateurs/stop-arnaques/victime-dune-arnaque-que-faire"
    }
   ]
  },

@@ -6,7 +6,7 @@
   "Prix normal.": "Correcte prijs.",
   "{0} magasins comparés.": "{0} winkels vergeleken.",
   "Plus bas relevé : {0}.": "Laagst gemeten: {0}.",
-  "Au plus bas depuis le début du suivi ({0}).": "Laagste prijs sinds we volgen ({0}).",
+  "Au plus bas depuis le début du suivi ({0}).": "Laagste prijs sinds we hem volgen ({0}).",
   "Historique des prix.": "Prijsgeschiedenis.",
   "{0}Nous suivons son prix depuis le {1} : notre avis arrive dans {2} jour{3}.{4}": "{0}We volgen de prijs sinds {1}: ons advies volgt over {2} dag{3~en}.{4}",
   " En général, les bons mois pour acheter sont : {0}.": " Meestal zijn de beste maanden om te kopen: {0}.",
@@ -31,11 +31,11 @@
   "Parcourir un rayon": "Een categorie bekijken",
   "Produits populaires": "Populaire producten",
   "Pack {0}": "Bundel {0}",
-  "{0} chez {1}, au prix habituel.": "{0} bij {1}, de gebruikelijke prijs.",
+  "{0} chez {1}, au prix habituel.": "{0} bij {1}, de gewone prijs.",
   "Prix stable depuis {0}.": "Prijs stabiel sinds {0}.",
-  "{0} chez {1}, sous le plus bas relevé chez {2} ({3}).": "{0} bij {1}, onder de laagste gemeten prijs bij {2} ({3}).",
-  "{0} chez {1}, au niveau du plus bas relevé.": "{0} bij {1}, gelijk aan de laagste gemeten prijs.",
-  "Prix actuel au plus bas depuis le début du suivi ({0}).": "Huidige prijs is de laagste sinds het begin van de opvolging ({0}).",
-  "{0} chez {1}, proche du plus bas relevé ({2} % au-dessus).": "{0} bij {1}, dicht bij de laagste gemeten prijs ({2} % erboven).",
-  "{0} chez {1}, {2} % au-dessus du plus bas relevé.": "{0} bij {1}, {2} % boven de laagste gemeten prijs."
+  "{0} chez {1}, sous le plus bas relevé chez {2} ({3}).": "{0} bij {1}, onder de laagst gemeten prijs bij {2} ({3}).",
+  "{0} chez {1}, au niveau du plus bas relevé.": "{0} bij {1}, gelijk aan de laagst gemeten prijs.",
+  "Prix actuel au plus bas depuis le début du suivi ({0}).": "Huidige prijs is de laagste sinds we de prijs volgen ({0}).",
+  "{0} chez {1}, proche du plus bas relevé ({2} % au-dessus).": "{0} bij {1}, dicht bij de laagst gemeten prijs ({2} % erboven).",
+  "{0} chez {1}, {2} % au-dessus du plus bas relevé.": "{0} bij {1}, {2} % boven de laagst gemeten prijs."
 }

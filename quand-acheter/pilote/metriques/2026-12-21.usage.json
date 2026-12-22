@@ -1,0 +1,1631 @@
+{
+ "jour": "2026-12-21",
+ "genere": "2026-12-22T05:51:21.537Z",
+ "periode": [
+  "2026-12-15",
+  "2026-12-21"
+ ],
+ "comparaison": [
+  "2026-12-08",
+  "2026-12-14"
+ ],
+ "manque": [],
+ "erreurs": [],
+ "total": {
+  "vues": 1832,
+  "entrees": 1469,
+  "rebond": 52.6,
+  "d50": 39.9,
+  "d75": 34.6,
+  "d100": 31,
+  "secondesParVue": 16,
+  "clicsParVue": 0.79,
+  "morts": 133,
+  "rageurs": 11
+ },
+ "totalAvant": {
+  "vues": 2392,
+  "entrees": 1718,
+  "rebond": 27.9,
+  "d50": 15.1,
+  "d75": 6.8,
+  "d100": 2.4,
+  "secondesParVue": 18,
+  "clicsParVue": 1.01,
+  "morts": 241,
+  "rageurs": 11
+ },
+ "appareils": {
+  "tablette": {
+   "vues": 35,
+   "entrees": 20,
+   "rebond": 45,
+   "d50": 14.3,
+   "d75": 5.7,
+   "d100": 0,
+   "secondesParVue": 46,
+   "clicsParVue": 1,
+   "morts": 3,
+   "rageurs": 0
+  },
+  "ordinateur": {
+   "vues": 907,
+   "entrees": 767,
+   "rebond": 73.4,
+   "d50": 66.6,
+   "d75": 62.5,
+   "d100": 59.6,
+   "secondesParVue": 12,
+   "clicsParVue": 0.54,
+   "morts": 70,
+   "rageurs": 3
+  },
+  "telephone": {
+   "vues": 890,
+   "entrees": 682,
+   "rebond": 29.5,
+   "d50": 13.7,
+   "d75": 7.3,
+   "d100": 3,
+   "secondesParVue": 20,
+   "clicsParVue": 1.04,
+   "morts": 60,
+   "rageurs": 8
+  }
+ },
+ "modeles": [
+  {
+   "modele": "/produit/*",
+   "pages": 934,
+   "vues": 1278,
+   "entrees": 1084,
+   "rebond": 57,
+   "d50": 42.6,
+   "d75": 39,
+   "d100": 36.7,
+   "secondesParVue": 13,
+   "clicsParVue": 0.77,
+   "morts": 91,
+   "rageurs": 8,
+   "avant": {
+    "vues": 1445,
+    "rebond": 27.8,
+    "d75": 4.3,
+    "clicsParVue": 0.92
+   }
+  },
+  {
+   "modele": "autre",
+   "pages": 110,
+   "vues": 149,
+   "entrees": 90,
+   "rebond": 57.8,
+   "d50": 55,
+   "d75": 43,
+   "d100": 34.2,
+   "secondesParVue": 31,
+   "clicsParVue": 0.93,
+   "morts": 7,
+   "rageurs": 1,
+   "avant": {
+    "vues": 199,
+    "rebond": 39.7,
+    "d75": 7.5,
+    "clicsParVue": 0.76
+   }
+  },
+  {
+   "modele": "/meilleur-moment-pour-acheter/*",
+   "pages": 46,
+   "vues": 101,
+   "entrees": 64,
+   "rebond": 32.8,
+   "d50": 19.8,
+   "d75": 13.9,
+   "d100": 9.9,
+   "secondesParVue": 22,
+   "clicsParVue": 0.99,
+   "morts": 8,
+   "rageurs": 0,
+   "avant": {
+    "vues": 142,
+    "rebond": 19.7,
+    "d75": 5.6,
+    "clicsParVue": 1.92
+   }
+  },
+  {
+   "modele": "/quand-acheter/*",
+   "pages": 21,
+   "vues": 83,
+   "entrees": 71,
+   "rebond": 22.5,
+   "d50": 22.9,
+   "d75": 8.4,
+   "d100": 3.6,
+   "secondesParVue": 31,
+   "clicsParVue": 0.69,
+   "morts": 6,
+   "rageurs": 1,
+   "avant": {
+    "vues": 113,
+    "rebond": 22.2,
+    "d75": 9.7,
+    "clicsParVue": 1.16
+   }
+  },
+  {
+   "modele": "/",
+   "pages": 2,
+   "vues": 78,
+   "entrees": 65,
+   "rebond": 41.5,
+   "d50": 6.4,
+   "d75": 5.1,
+   "d100": 3.8,
+   "secondesParVue": 10,
+   "clicsParVue": 0.83,
+   "morts": 3,
+   "rageurs": 0,
+   "avant": {
+    "vues": 208,
+    "rebond": 26.2,
+    "d75": 8.7,
+    "clicsParVue": 1.36
+   }
+  },
+  {
+   "modele": "/guides/*",
+   "pages": 9,
+   "vues": 31,
+   "entrees": 21,
+   "rebond": 23.8,
+   "d50": 48.4,
+   "d75": 32.3,
+   "d100": 12.9,
+   "secondesParVue": 38,
+   "clicsParVue": 1,
+   "morts": 9,
+   "rageurs": 1,
+   "avant": {
+    "vues": 20,
+    "rebond": 7.7,
+    "d75": 35,
+    "clicsParVue": 0.45
+   }
+  },
+  {
+   "modele": "/meilleur/*",
+   "pages": 17,
+   "vues": 22,
+   "entrees": 19,
+   "rebond": 42.1,
+   "d50": 9.1,
+   "d75": 4.5,
+   "d100": 4.5,
+   "secondesParVue": 15,
+   "clicsParVue": 0.5,
+   "morts": 4,
+   "rageurs": 0,
+   "avant": {
+    "vues": 31,
+    "rebond": 23.3,
+    "d75": 16.1,
+    "clicsParVue": 0.61
+   }
+  },
+  {
+   "modele": "/soldes/*",
+   "pages": 11,
+   "vues": 17,
+   "entrees": 15,
+   "rebond": 60,
+   "d50": 64.7,
+   "d75": 52.9,
+   "d100": 41.2,
+   "secondesParVue": 13,
+   "clicsParVue": 0.12,
+   "morts": 0,
+   "rageurs": 0,
+   "avant": {
+    "vues": 12,
+    "rebond": 50,
+    "d75": 16.7,
+    "clicsParVue": 0.5
+   }
+  },
+  {
+   "modele": "/produits/",
+   "pages": 2,
+   "vues": 17,
+   "entrees": 1,
+   "rebond": 0,
+   "d50": 88.2,
+   "d75": 82.4,
+   "d100": 70.6,
+   "secondesParVue": 14,
+   "clicsParVue": 1.12,
+   "morts": 0,
+   "rageurs": 0,
+   "avant": {
+    "vues": 40,
+    "rebond": 42.9,
+    "d75": 35,
+    "clicsParVue": 0.98
+   }
+  },
+  {
+   "modele": "/selection/*",
+   "pages": 10,
+   "vues": 16,
+   "entrees": 15,
+   "rebond": 40,
+   "d50": 25,
+   "d75": 18.8,
+   "d100": 6.3,
+   "secondesParVue": 15,
+   "clicsParVue": 0.69,
+   "morts": 1,
+   "rageurs": 0,
+   "avant": {
+    "vues": 19,
+    "rebond": 25,
+    "d75": 5.3,
+    "clicsParVue": 1.58
+   }
+  },
+  {
+   "modele": "/comparer/*",
+   "pages": 10,
+   "vues": 16,
+   "entrees": 13,
+   "rebond": 38.5,
+   "d50": 31.3,
+   "d75": 25,
+   "d100": 25,
+   "secondesParVue": 10,
+   "clicsParVue": 0.75,
+   "morts": 1,
+   "rageurs": 0,
+   "avant": {
+    "vues": 28,
+    "rebond": 32,
+    "d75": 14.3,
+    "clicsParVue": 0.86
+   }
+  },
+  {
+   "modele": "/idees-cadeaux/*",
+   "pages": 4,
+   "vues": 6,
+   "entrees": 6,
+   "rebond": 66.7,
+   "d50": 50,
+   "d75": 16.7,
+   "d100": 16.7,
+   "secondesParVue": 14,
+   "clicsParVue": 0.33,
+   "morts": 0,
+   "rageurs": 0,
+   "avant": {
+    "vues": 6,
+    "rebond": 25,
+    "d75": 16.7,
+    "clicsParVue": 1
+   }
+  },
+  {
+   "modele": "/baisses/",
+   "pages": 1,
+   "vues": 5,
+   "entrees": 0,
+   "rebond": null,
+   "d50": 20,
+   "d75": 20,
+   "d100": 0,
+   "secondesParVue": 30,
+   "clicsParVue": 0.6,
+   "morts": 0,
+   "rageurs": 0,
+   "avant": {
+    "vues": 29,
+    "rebond": 8.3,
+    "d75": 6.9,
+    "clicsParVue": 1.24
+   }
+  },
+  {
+   "modele": "/soldes/",
+   "pages": 1,
+   "vues": 4,
+   "entrees": 4,
+   "rebond": 25,
+   "d50": 0,
+   "d75": 0,
+   "d100": 0,
+   "secondesParVue": 27,
+   "clicsParVue": 0.5,
+   "morts": 2,
+   "rageurs": 0,
+   "avant": {
+    "vues": 9,
+    "rebond": 33.3,
+    "d75": 0,
+    "clicsParVue": 0.22
+   }
+  },
+  {
+   "modele": "/mes-produits/",
+   "pages": 1,
+   "vues": 2,
+   "entrees": 0,
+   "rebond": null,
+   "d50": 100,
+   "d75": 100,
+   "d100": 100,
+   "secondesParVue": 8,
+   "clicsParVue": 1.5,
+   "morts": 0,
+   "rageurs": 0,
+   "avant": {
+    "vues": 8,
+    "rebond": 0,
+    "d75": 0,
+    "clicsParVue": 0.63
+   }
+  },
+  {
+   "modele": "/idees-cadeaux/",
+   "pages": 1,
+   "vues": 2,
+   "entrees": 0,
+   "rebond": null,
+   "d50": 50,
+   "d75": 50,
+   "d100": 0,
+   "secondesParVue": 21,
+   "clicsParVue": 0.5,
+   "morts": 0,
+   "rageurs": 0,
+   "avant": {
+    "vues": 9,
+    "rebond": 100,
+    "d75": 22.2,
+    "clicsParVue": 1.22
+   }
+  },
+  {
+   "modele": "/quand-acheter/",
+   "pages": 1,
+   "vues": 1,
+   "entrees": 0,
+   "rebond": null,
+   "d50": 0,
+   "d75": 0,
+   "d100": 0,
+   "secondesParVue": 29,
+   "clicsParVue": 2,
+   "morts": 0,
+   "rageurs": 0,
+   "avant": {
+    "vues": 2,
+    "rebond": null,
+    "d75": 0,
+    "clicsParVue": 3.5
+   }
+  },
+  {
+   "modele": "/methodologie/",
+   "pages": 1,
+   "vues": 1,
+   "entrees": 1,
+   "rebond": 100,
+   "d50": 0,
+   "d75": 0,
+   "d100": 0,
+   "secondesParVue": 4,
+   "clicsParVue": 0,
+   "morts": 0,
+   "rageurs": 0,
+   "avant": null
+  },
+  {
+   "modele": "/marque/*",
+   "pages": 1,
+   "vues": 1,
+   "entrees": 0,
+   "rebond": null,
+   "d50": 0,
+   "d75": 0,
+   "d100": 0,
+   "secondesParVue": 5,
+   "clicsParVue": 1,
+   "morts": 0,
+   "rageurs": 0,
+   "avant": {
+    "vues": 18,
+    "rebond": 41.2,
+    "d75": 5.6,
+    "clicsParVue": 0.44
+   }
+  },
+  {
+   "modele": "/contact/",
+   "pages": 1,
+   "vues": 1,
+   "entrees": 0,
+   "rebond": null,
+   "d50": 0,
+   "d75": 0,
+   "d100": 0,
+   "secondesParVue": 10,
+   "clicsParVue": 1,
+   "morts": 1,
+   "rageurs": 0,
+   "avant": null
+  },
+  {
+   "modele": "/ajouter/",
+   "pages": 1,
+   "vues": 1,
+   "entrees": 0,
+   "rebond": null,
+   "d50": 100,
+   "d75": 100,
+   "d100": 0,
+   "secondesParVue": 11,
+   "clicsParVue": 0,
+   "morts": 0,
+   "rageurs": 0,
+   "avant": {
+    "vues": 3,
+    "rebond": 0,
+    "d75": 33.3,
+    "clicsParVue": 0.33
+   }
+  }
+ ],
+ "pagesRebond": [
+  {
+   "site": "wanneerkopen.com",
+   "page": "/product/de-longhi-nespresso-citiz-en167-w-capsule-koffiemachine-wit-8004399331372/",
+   "modele": "/produit/*",
+   "vues": 5,
+   "entrees": 5,
+   "rebond": 80,
+   "d50": 0,
+   "d75": 0,
+   "d100": 0,
+   "secondesParVue": 4,
+   "clicsParVue": 0.2,
+   "morts": 0,
+   "rageurs": 0
+  },
+  {
+   "site": "quandacheter.com",
+   "page": "/produit/govee-tv-backlight-3-lite-pour-televiseurs-de-55-a-65-pouces-6974316997580/",
+   "modele": "/produit/*",
+   "vues": 11,
+   "entrees": 11,
+   "rebond": 63.6,
+   "d50": 0,
+   "d75": 0,
+   "d100": 0,
+   "secondesParVue": 7,
+   "clicsParVue": 0.45,
+   "morts": 0,
+   "rageurs": 0
+  },
+  {
+   "site": "quandacheter.com",
+   "page": "/produit/dji-neo-2-fly-more-combo-radiocommande-rc-n3-4131774/",
+   "modele": "/produit/*",
+   "vues": 9,
+   "entrees": 9,
+   "rebond": 55.6,
+   "d50": 11.1,
+   "d75": 0,
+   "d100": 0,
+   "secondesParVue": 8,
+   "clicsParVue": 0.44,
+   "morts": 0,
+   "rageurs": 0
+  },
+  {
+   "site": "wanneerkopen.com",
+   "page": "/product/kobo-libra-colour-wit-5009480/",
+   "modele": "/produit/*",
+   "vues": 9,
+   "entrees": 8,
+   "rebond": 50,
+   "d50": 22.2,
+   "d75": 22.2,
+   "d100": 0,
+   "secondesParVue": 16,
+   "clicsParVue": 1.56,
+   "morts": 0,
+   "rageurs": 0
+  },
+  {
+   "site": "wanneerkopen.com",
+   "page": "/product/remington-s9100b-proluxe-midnight-edition-1100532/",
+   "modele": "/produit/*",
+   "vues": 6,
+   "entrees": 6,
+   "rebond": 50,
+   "d50": 0,
+   "d75": 0,
+   "d100": 0,
+   "secondesParVue": 7,
+   "clicsParVue": 0.67,
+   "morts": 0,
+   "rageurs": 0
+  },
+  {
+   "site": "wanneerkopen.com",
+   "page": "/",
+   "modele": "/",
+   "vues": 12,
+   "entrees": 12,
+   "rebond": 41.7,
+   "d50": 16.7,
+   "d75": 16.7,
+   "d100": 8.3,
+   "secondesParVue": 16,
+   "clicsParVue": 0.75,
+   "morts": 0,
+   "rageurs": 0
+  },
+  {
+   "site": "quandacheter.com",
+   "page": "/",
+   "modele": "/",
+   "vues": 66,
+   "entrees": 53,
+   "rebond": 41.5,
+   "d50": 4.5,
+   "d75": 3,
+   "d100": 3,
+   "secondesParVue": 9,
+   "clicsParVue": 0.85,
+   "morts": 3,
+   "rageurs": 0
+  },
+  {
+   "site": "wanneerkopen.com",
+   "page": "/product/royal-canin-mini-adult-8-4-kg-2289518/",
+   "modele": "/produit/*",
+   "vues": 5,
+   "entrees": 5,
+   "rebond": 40,
+   "d50": 0,
+   "d75": 0,
+   "d100": 0,
+   "secondesParVue": 10,
+   "clicsParVue": 1,
+   "morts": 0,
+   "rageurs": 1
+  },
+  {
+   "site": "quandacheter.com",
+   "page": "/quand-acheter/iphone-18/",
+   "modele": "/quand-acheter/*",
+   "vues": 5,
+   "entrees": 5,
+   "rebond": 40,
+   "d50": 0,
+   "d75": 0,
+   "d100": 0,
+   "secondesParVue": 27,
+   "clicsParVue": 0.4,
+   "morts": 0,
+   "rageurs": 0
+  },
+  {
+   "site": "quandacheter.com",
+   "page": "/quand-acheter/ipad/",
+   "modele": "/quand-acheter/*",
+   "vues": 5,
+   "entrees": 5,
+   "rebond": 40,
+   "d50": 40,
+   "d75": 0,
+   "d100": 0,
+   "secondesParVue": 23,
+   "clicsParVue": 0.2,
+   "morts": 0,
+   "rageurs": 0
+  },
+  {
+   "site": "quandacheter.com",
+   "page": "/produit/dji-mini-5-pro-fly-more-combo-rc-2-4123212/",
+   "modele": "/produit/*",
+   "vues": 5,
+   "entrees": 5,
+   "rebond": 40,
+   "d50": 0,
+   "d75": 0,
+   "d100": 0,
+   "secondesParVue": 9,
+   "clicsParVue": 0.4,
+   "morts": 0,
+   "rageurs": 0
+  },
+  {
+   "site": "quandacheter.com",
+   "page": "/fr/",
+   "modele": "autre",
+   "vues": 9,
+   "entrees": 5,
+   "rebond": 40,
+   "d50": 11.1,
+   "d75": 11.1,
+   "d100": 11.1,
+   "secondesParVue": 18,
+   "clicsParVue": 1.56,
+   "morts": 1,
+   "rageurs": 0
+  },
+  {
+   "site": "quandacheter.com",
+   "page": "/produit/sony-wf-1000xm5-noir-930335/",
+   "modele": "/produit/*",
+   "vues": 11,
+   "entrees": 11,
+   "rebond": 36.4,
+   "d50": 0,
+   "d75": 0,
+   "d100": 0,
+   "secondesParVue": 10,
+   "clicsParVue": 0.64,
+   "morts": 0,
+   "rageurs": 0
+  },
+  {
+   "site": "quandacheter.com",
+   "page": "/produit/dyson-airstrait-ceramic-pink-5135198/",
+   "modele": "/produit/*",
+   "vues": 11,
+   "entrees": 11,
+   "rebond": 36.4,
+   "d50": 9.1,
+   "d75": 9.1,
+   "d100": 0,
+   "secondesParVue": 10,
+   "clicsParVue": 1.27,
+   "morts": 2,
+   "rageurs": 0
+  },
+  {
+   "site": "quandacheter.com",
+   "page": "/quand-acheter/switch-2/",
+   "modele": "/quand-acheter/*",
+   "vues": 9,
+   "entrees": 9,
+   "rebond": 33.3,
+   "d50": 11.1,
+   "d75": 0,
+   "d100": 0,
+   "secondesParVue": 35,
+   "clicsParVue": 0.67,
+   "morts": 2,
+   "rageurs": 0
+  }
+ ],
+ "pagesVues": [
+  {
+   "site": "quandacheter.com",
+   "page": "/",
+   "modele": "/",
+   "vues": 66,
+   "entrees": 53,
+   "rebond": 41.5,
+   "d50": 4.5,
+   "d75": 3,
+   "d100": 3,
+   "secondesParVue": 9,
+   "clicsParVue": 0.85,
+   "morts": 3,
+   "rageurs": 0
+  },
+  {
+   "site": "wanneerkopen.com",
+   "page": "/product/playstation-5-slim-digital-edition-941836/",
+   "modele": "/produit/*",
+   "vues": 48,
+   "entrees": 44,
+   "rebond": 18.2,
+   "d50": 4.2,
+   "d75": 0,
+   "d100": 0,
+   "secondesParVue": 20,
+   "clicsParVue": 1.35,
+   "morts": 7,
+   "rageurs": 0
+  },
+  {
+   "site": "quandacheter.com",
+   "page": "/produit/playstation-5-slim-digital-edition-941836/",
+   "modele": "/produit/*",
+   "vues": 29,
+   "entrees": 23,
+   "rebond": 13,
+   "d50": 3.4,
+   "d75": 3.4,
+   "d100": 0,
+   "secondesParVue": 27,
+   "clicsParVue": 1.1,
+   "morts": 4,
+   "rageurs": 0
+  },
+  {
+   "site": "quandacheter.com",
+   "page": "/quand-acheter/ps5/",
+   "modele": "/quand-acheter/*",
+   "vues": 23,
+   "entrees": 20,
+   "rebond": 10,
+   "d50": 26.1,
+   "d75": 8.7,
+   "d100": 0,
+   "secondesParVue": 30,
+   "clicsParVue": 1.22,
+   "morts": 0,
+   "rageurs": 1
+  },
+  {
+   "site": "quandacheter.com",
+   "page": "/guides/tv-attendre-ces-nouveaux-modeles/",
+   "modele": "/guides/*",
+   "vues": 18,
+   "entrees": 13,
+   "rebond": 7.7,
+   "d50": 44.4,
+   "d75": 27.8,
+   "d100": 5.6,
+   "secondesParVue": 41,
+   "clicsParVue": 1.44,
+   "morts": 9,
+   "rageurs": 1
+  },
+  {
+   "site": "quandacheter.com",
+   "page": "/produits/",
+   "modele": "/produits/",
+   "vues": 15,
+   "entrees": 0,
+   "rebond": null,
+   "d50": 86.7,
+   "d75": 80,
+   "d100": 66.7,
+   "secondesParVue": 14,
+   "clicsParVue": 1.27,
+   "morts": 0,
+   "rageurs": 0
+  },
+  {
+   "site": "quandacheter.com",
+   "page": "/produit/pokemon-30e-anniversaire-elite-trainer-box-fr-02416700/",
+   "modele": "/produit/*",
+   "vues": 13,
+   "entrees": 13,
+   "rebond": 23.1,
+   "d50": 0,
+   "d75": 0,
+   "d100": 0,
+   "secondesParVue": 10,
+   "clicsParVue": 0.92,
+   "morts": 0,
+   "rageurs": 0
+  },
+  {
+   "site": "wanneerkopen.com",
+   "page": "/",
+   "modele": "/",
+   "vues": 12,
+   "entrees": 12,
+   "rebond": 41.7,
+   "d50": 16.7,
+   "d75": 16.7,
+   "d100": 8.3,
+   "secondesParVue": 16,
+   "clicsParVue": 0.75,
+   "morts": 0,
+   "rageurs": 0
+  },
+  {
+   "site": "quandacheter.com",
+   "page": "/fr/meilleur-moment-pour-acheter/televiseurs/",
+   "modele": "autre",
+   "vues": 11,
+   "entrees": 6,
+   "rebond": 0,
+   "d50": 9.1,
+   "d75": 0,
+   "d100": 0,
+   "secondesParVue": 52,
+   "clicsParVue": 1.73,
+   "morts": 0,
+   "rageurs": 0
+  },
+  {
+   "site": "quandacheter.com",
+   "page": "/produit/dyson-airstrait-ceramic-pink-5135198/",
+   "modele": "/produit/*",
+   "vues": 11,
+   "entrees": 11,
+   "rebond": 36.4,
+   "d50": 9.1,
+   "d75": 9.1,
+   "d100": 0,
+   "secondesParVue": 10,
+   "clicsParVue": 1.27,
+   "morts": 2,
+   "rageurs": 0
+  },
+  {
+   "site": "quandacheter.com",
+   "page": "/produit/govee-tv-backlight-3-lite-pour-televiseurs-de-55-a-65-pouces-6974316997580/",
+   "modele": "/produit/*",
+   "vues": 11,
+   "entrees": 11,
+   "rebond": 63.6,
+   "d50": 0,
+   "d75": 0,
+   "d100": 0,
+   "secondesParVue": 7,
+   "clicsParVue": 0.45,
+   "morts": 0,
+   "rageurs": 0
+  },
+  {
+   "site": "quandacheter.com",
+   "page": "/produit/sony-wf-1000xm5-noir-930335/",
+   "modele": "/produit/*",
+   "vues": 11,
+   "entrees": 11,
+   "rebond": 36.4,
+   "d50": 0,
+   "d75": 0,
+   "d100": 0,
+   "secondesParVue": 10,
+   "clicsParVue": 0.64,
+   "morts": 0,
+   "rageurs": 0
+  },
+  {
+   "site": "quandacheter.com",
+   "page": "/fr/",
+   "modele": "autre",
+   "vues": 9,
+   "entrees": 5,
+   "rebond": 40,
+   "d50": 11.1,
+   "d75": 11.1,
+   "d100": 11.1,
+   "secondesParVue": 18,
+   "clicsParVue": 1.56,
+   "morts": 1,
+   "rageurs": 0
+  },
+  {
+   "site": "quandacheter.com",
+   "page": "/meilleur-moment-pour-acheter/smartphones/",
+   "modele": "/meilleur-moment-pour-acheter/*",
+   "vues": 9,
+   "entrees": 2,
+   "rebond": 0,
+   "d50": 0,
+   "d75": 0,
+   "d100": 0,
+   "secondesParVue": 22,
+   "clicsParVue": 0.56,
+   "morts": 0,
+   "rageurs": 0
+  },
+  {
+   "site": "quandacheter.com",
+   "page": "/produit/dji-neo-2-fly-more-combo-radiocommande-rc-n3-4131774/",
+   "modele": "/produit/*",
+   "vues": 9,
+   "entrees": 9,
+   "rebond": 55.6,
+   "d50": 11.1,
+   "d75": 0,
+   "d100": 0,
+   "secondesParVue": 8,
+   "clicsParVue": 0.44,
+   "morts": 0,
+   "rageurs": 0
+  },
+  {
+   "site": "quandacheter.com",
+   "page": "/quand-acheter/switch-2/",
+   "modele": "/quand-acheter/*",
+   "vues": 9,
+   "entrees": 9,
+   "rebond": 33.3,
+   "d50": 11.1,
+   "d75": 0,
+   "d100": 0,
+   "secondesParVue": 35,
+   "clicsParVue": 0.67,
+   "morts": 2,
+   "rageurs": 0
+  },
+  {
+   "site": "wanneerkopen.com",
+   "page": "/product/kobo-libra-colour-wit-5009480/",
+   "modele": "/produit/*",
+   "vues": 9,
+   "entrees": 8,
+   "rebond": 50,
+   "d50": 22.2,
+   "d75": 22.2,
+   "d100": 0,
+   "secondesParVue": 16,
+   "clicsParVue": 1.56,
+   "morts": 0,
+   "rageurs": 0
+  },
+  {
+   "site": "quandacheter.com",
+   "page": "/meilleur-moment-pour-acheter/friteuses-air/",
+   "modele": "/meilleur-moment-pour-acheter/*",
+   "vues": 8,
+   "entrees": 6,
+   "rebond": 0,
+   "d50": 25,
+   "d75": 12.5,
+   "d100": 12.5,
+   "secondesParVue": 23,
+   "clicsParVue": 1.38,
+   "morts": 1,
+   "rageurs": 0
+  },
+  {
+   "site": "quandacheter.com",
+   "page": "/fr/quand-acheter/ps5/",
+   "modele": "autre",
+   "vues": 6,
+   "entrees": 5,
+   "rebond": 0,
+   "d50": 33.3,
+   "d75": 0,
+   "d100": 0,
+   "secondesParVue": 26,
+   "clicsParVue": 1,
+   "morts": 0,
+   "rageurs": 0
+  },
+  {
+   "site": "quandacheter.com",
+   "page": "/meilleur-moment-pour-acheter/ordinateurs-portables/",
+   "modele": "/meilleur-moment-pour-acheter/*",
+   "vues": 6,
+   "entrees": 2,
+   "rebond": 50,
+   "d50": 0,
+   "d75": 0,
+   "d100": 0,
+   "secondesParVue": 28,
+   "clicsParVue": 4.33,
+   "morts": 1,
+   "rageurs": 0
+  }
+ ],
+ "zones": [
+  {
+   "modele": "/produit/*",
+   "cible": "z:liste",
+   "clics": 193
+  },
+  {
+   "modele": "/produit/*",
+   "cible": "button.pp-fl",
+   "clics": 131
+  },
+  {
+   "modele": "/produit/*",
+   "cible": "z:amazon",
+   "clics": 93
+  },
+  {
+   "modele": "/produit/*",
+   "cible": ".pp-thumbs button",
+   "clics": 88
+  },
+  {
+   "modele": "/produit/*",
+   "cible": "z:barre",
+   "clics": 80
+  },
+  {
+   "modele": "/produit/*",
+   "cible": ".po a",
+   "clics": 46
+  },
+  {
+   "modele": "/produit/*",
+   "cible": ".acc summary",
+   "clics": 45
+  },
+  {
+   "modele": "/produit/*",
+   "cible": ".pp-opt a",
+   "clics": 36
+  },
+  {
+   "modele": "/meilleur-moment-pour-acheter/*",
+   "cible": "a.product",
+   "clics": 28
+  },
+  {
+   "modele": "/produit/*",
+   "cible": "a.pp-gauge",
+   "clics": 19
+  },
+  {
+   "modele": "/produit/*",
+   "cible": "button.pp-zoom",
+   "clics": 19
+  },
+  {
+   "modele": "autre",
+   "cible": "a.product",
+   "clics": 15
+  },
+  {
+   "modele": "/produit/*",
+   "cible": "#hq",
+   "clics": 14
+  },
+  {
+   "modele": "/produit/*",
+   "cible": "button.hd-b",
+   "clics": 13
+  },
+  {
+   "modele": "/quand-acheter/*",
+   "cible": "z:quand",
+   "clics": 13
+  },
+  {
+   "modele": "/produit/*",
+   "cible": "#dq",
+   "clics": 11
+  },
+  {
+   "modele": "/produit/*",
+   "cible": "div.qc-plot",
+   "clics": 11
+  },
+  {
+   "modele": "autre",
+   "cible": ".acc summary",
+   "clics": 11
+  },
+  {
+   "modele": "/meilleur-moment-pour-acheter/*",
+   "cible": ".sel button",
+   "clics": 10
+  },
+  {
+   "modele": "/meilleur-moment-pour-acheter/*",
+   "cible": "button.btn",
+   "clics": 10
+  },
+  {
+   "modele": "/quand-acheter/*",
+   "cible": ".acc summary",
+   "clics": 10
+  },
+  {
+   "modele": "/produits/",
+   "cible": "a.product",
+   "clics": 9
+  },
+  {
+   "modele": "autre",
+   "cible": "button.btn",
+   "clics": 9
+  },
+  {
+   "modele": "/",
+   "cible": "#q",
+   "clics": 8
+  },
+  {
+   "modele": "/produit/*",
+   "cible": "#f-dq a",
+   "clics": 8
+  },
+  {
+   "modele": "/",
+   "cible": ".vt-r a",
+   "clics": 7
+  },
+  {
+   "modele": "/",
+   "cible": "a.on",
+   "clics": 7
+  },
+  {
+   "modele": "/guides/*",
+   "cible": "div.facts-w",
+   "clics": 6
+  },
+  {
+   "modele": "/produit/*",
+   "cible": ".chips a",
+   "clics": 6
+  },
+  {
+   "modele": "/produit/*",
+   "cible": ".qc-ranges button",
+   "clics": 6
+  },
+  {
+   "modele": "/produit/*",
+   "cible": "a.brand",
+   "clics": 6
+  },
+  {
+   "modele": "/produit/*",
+   "cible": "button.pp-x",
+   "clics": 6
+  },
+  {
+   "modele": "/quand-acheter/*",
+   "cible": ".qa-table a",
+   "clics": 6
+  },
+  {
+   "modele": "autre",
+   "cible": "#hq",
+   "clics": 6
+  },
+  {
+   "modele": "autre",
+   "cible": ".chips a",
+   "clics": 6
+  },
+  {
+   "modele": "/",
+   "cible": "#f-dq a",
+   "clics": 5
+  },
+  {
+   "modele": "/",
+   "cible": "a.vt-c",
+   "clics": 5
+  },
+  {
+   "modele": "/guides/*",
+   "cible": ".chips a",
+   "clics": 5
+  },
+  {
+   "modele": "/meilleur-moment-pour-acheter/*",
+   "cible": ".fp-g input",
+   "clics": 5
+  },
+  {
+   "modele": "/produit/*",
+   "cible": ".bande a",
+   "clics": 5
+  }
+ ],
+ "jamaisClics": [
+  {
+   "modele": "/produit/*",
+   "cible": ".foot a",
+   "affichages": 238
+  },
+  {
+   "modele": "/produit/*",
+   "cible": ".pp-facts a",
+   "affichages": 238
+  },
+  {
+   "modele": "/produit/*",
+   "cible": "a.btn",
+   "affichages": 238
+  },
+  {
+   "modele": "/produit/*",
+   "cible": "a.skip",
+   "affichages": 238
+  },
+  {
+   "modele": "/produit/*",
+   "cible": "a.sv",
+   "affichages": 238
+  },
+  {
+   "modele": "/produit/*",
+   "cible": "div.qc-table",
+   "affichages": 238
+  },
+  {
+   "modele": "/produit/*",
+   "cible": "a.remind",
+   "affichages": 171
+  },
+  {
+   "modele": "/produit/*",
+   "cible": ".pp-preuve a",
+   "affichages": 144
+  },
+  {
+   "modele": "/produit/*",
+   "cible": "#f-hq label",
+   "affichages": 129
+  },
+  {
+   "modele": "/produit/*",
+   "cible": "button.dock-b",
+   "affichages": 129
+  },
+  {
+   "modele": "/produit/*",
+   "cible": ".bn-dots button",
+   "affichages": 127
+  },
+  {
+   "modele": "/produit/*",
+   "cible": "a.bn-s",
+   "affichages": 127
+  },
+  {
+   "modele": "/produit/*",
+   "cible": "button.on",
+   "affichages": 127
+  },
+  {
+   "modele": "/produit/*",
+   "cible": "button.enc-o",
+   "affichages": 106
+  },
+  {
+   "modele": "/produit/*",
+   "cible": "z:banniere-fiche",
+   "affichages": 104
+  },
+  {
+   "modele": "/produit/*",
+   "cible": ".pp-fam a",
+   "affichages": 70
+  },
+  {
+   "modele": "/produit/*",
+   "cible": ".ext-e a",
+   "affichages": 30
+  },
+  {
+   "modele": "/produit/*",
+   "cible": "button.ext-e-x",
+   "affichages": 30
+  },
+  {
+   "modele": "autre",
+   "cible": ".bandeau a",
+   "affichages": 19
+  },
+  {
+   "modele": "autre",
+   "cible": ".foot-d summary",
+   "affichages": 19
+  },
+  {
+   "modele": "autre",
+   "cible": ".foot-r a",
+   "affichages": 19
+  },
+  {
+   "modele": "autre",
+   "cible": "a.btn",
+   "affichages": 19
+  },
+  {
+   "modele": "autre",
+   "cible": "a.skip",
+   "affichages": 19
+  },
+  {
+   "modele": "autre",
+   "cible": "a.sv",
+   "affichages": 19
+  },
+  {
+   "modele": "/",
+   "cible": "#f-q label",
+   "affichages": 18
+  }
+ ],
+ "frustrations": [
+  {
+   "modele": "/produit/*",
+   "cible": "div.pp-call",
+   "morts": 18,
+   "rageurs": 2
+  },
+  {
+   "modele": "/produit/*",
+   "cible": "dl.pp-key",
+   "morts": 14,
+   "rageurs": 0
+  },
+  {
+   "modele": "/produit/*",
+   "cible": "html.lo2LrW_variable",
+   "morts": 10,
+   "rageurs": 0
+  },
+  {
+   "modele": "/produit/*",
+   "cible": "svg.ic",
+   "morts": 9,
+   "rageurs": 0
+  },
+  {
+   "modele": "/produit/*",
+   "cible": ".po a",
+   "morts": 0,
+   "rageurs": 6
+  },
+  {
+   "modele": "/produit/*",
+   "cible": "div.pp",
+   "morts": 6,
+   "rageurs": 0
+  },
+  {
+   "modele": "/guides/*",
+   "cible": "footer.site-foot",
+   "morts": 4,
+   "rageurs": 1
+  },
+  {
+   "modele": "/produit/*",
+   "cible": "#contenu",
+   "morts": 4,
+   "rageurs": 0
+  },
+  {
+   "modele": "/produit/*",
+   "cible": "img.pp-g",
+   "morts": 4,
+   "rageurs": 0
+  },
+  {
+   "modele": "/produit/*",
+   "cible": "span.nm-b",
+   "morts": 4,
+   "rageurs": 0
+  },
+  {
+   "modele": "/guides/*",
+   "cible": "#mars-a-juin-les-nouveaux-modeles-arrivent-en-magasin",
+   "morts": 3,
+   "rageurs": 0
+  },
+  {
+   "modele": "/meilleur-moment-pour-acheter/*",
+   "cible": "svg.elg-s",
+   "morts": 3,
+   "rageurs": 0
+  },
+  {
+   "modele": "/guides/*",
+   "cible": "#contenu",
+   "morts": 2,
+   "rageurs": 0
+  },
+  {
+   "modele": "/meilleur-moment-pour-acheter/*",
+   "cible": "div.sort",
+   "morts": 2,
+   "rageurs": 0
+  },
+  {
+   "modele": "/meilleur-moment-pour-acheter/*",
+   "cible": "span.mb-bar",
+   "morts": 2,
+   "rageurs": 0
+  }
+ ],
+ "hauteurs": [
+  {
+   "modele": "/produit/*",
+   "appareil": "telephone",
+   "clics": 616,
+   "premierEcran": 35.4,
+   "deuxiemeEcran": 51.8,
+   "ecrans3a4": 7,
+   "auDela": 5.8
+  },
+  {
+   "modele": "/produit/*",
+   "appareil": "ordinateur",
+   "clics": 277,
+   "premierEcran": 50.5,
+   "deuxiemeEcran": 34.3,
+   "ecrans3a4": 8.3,
+   "auDela": 6.9
+  },
+  {
+   "modele": "autre",
+   "appareil": "telephone",
+   "clics": 69,
+   "premierEcran": 31.9,
+   "deuxiemeEcran": 24.6,
+   "ecrans3a4": 21.7,
+   "auDela": 21.7
+  },
+  {
+   "modele": "/meilleur-moment-pour-acheter/*",
+   "appareil": "ordinateur",
+   "clics": 51,
+   "premierEcran": 54.9,
+   "deuxiemeEcran": 17.6,
+   "ecrans3a4": 15.7,
+   "auDela": 11.8
+  },
+  {
+   "modele": "/",
+   "appareil": "telephone",
+   "clics": 41,
+   "premierEcran": 70.7,
+   "deuxiemeEcran": 9.8,
+   "ecrans3a4": 19.5,
+   "auDela": 0
+  },
+  {
+   "modele": "/quand-acheter/*",
+   "appareil": "telephone",
+   "clics": 40,
+   "premierEcran": 42.5,
+   "deuxiemeEcran": 12.5,
+   "ecrans3a4": 25,
+   "auDela": 20
+  },
+  {
+   "modele": "/meilleur-moment-pour-acheter/*",
+   "appareil": "telephone",
+   "clics": 39,
+   "premierEcran": 38.5,
+   "deuxiemeEcran": 15.4,
+   "ecrans3a4": 38.5,
+   "auDela": 7.7
+  },
+  {
+   "modele": "autre",
+   "appareil": "ordinateur",
+   "clics": 38,
+   "premierEcran": 55.3,
+   "deuxiemeEcran": 10.5,
+   "ecrans3a4": 13.2,
+   "auDela": 21.1
+  },
+  {
+   "modele": "/",
+   "appareil": "ordinateur",
+   "clics": 21,
+   "premierEcran": 42.9,
+   "deuxiemeEcran": 19,
+   "ecrans3a4": 33.3,
+   "auDela": 4.8
+  },
+  {
+   "modele": "/guides/*",
+   "appareil": "telephone",
+   "clics": 14,
+   "premierEcran": 0,
+   "deuxiemeEcran": 14.3,
+   "ecrans3a4": 50,
+   "auDela": 35.7
+  },
+  {
+   "modele": "/produits/",
+   "appareil": "telephone",
+   "clics": 12,
+   "premierEcran": 75,
+   "deuxiemeEcran": 16.7,
+   "ecrans3a4": 8.3,
+   "auDela": 0
+  },
+  {
+   "modele": "/comparer/*",
+   "appareil": "telephone",
+   "clics": 11,
+   "premierEcran": 45.5,
+   "deuxiemeEcran": 36.4,
+   "ecrans3a4": 18.2,
+   "auDela": 0
+  },
+  {
+   "modele": "/quand-acheter/*",
+   "appareil": "ordinateur",
+   "clics": 11,
+   "premierEcran": 54.5,
+   "deuxiemeEcran": 27.3,
+   "ecrans3a4": 18.2,
+   "auDela": 0
+  }
+ ],
+ "pays": {
+  "top": [
+   {
+    "pays": "US",
+    "entrees": 577
+   },
+   {
+    "pays": "FR",
+    "entrees": 473
+   },
+   {
+    "pays": "BE",
+    "entrees": 252
+   },
+   {
+    "pays": "NL",
+    "entrees": 105
+   },
+   {
+    "pays": "CA",
+    "entrees": 11
+   },
+   {
+    "pays": "CH",
+    "entrees": 7
+   },
+   {
+    "pays": "SI",
+    "entrees": 4
+   },
+   {
+    "pays": "PT",
+    "entrees": 4
+   },
+   {
+    "pays": "IE",
+    "entrees": 4
+   },
+   {
+    "pays": "DE",
+    "entrees": 4
+   }
+  ],
+  "entreesBE": {
+   "quandacheter.com": {
+    "periode": 160,
+    "jour": 9
+   },
+   "wanneerkopen.com": {
+    "periode": 92,
+    "jour": 1
+   }
+  }
+ },
+ "provenances": [
+  {
+   "site": "quandacheter.com",
+   "source": "directe",
+   "entrees": 706,
+   "engagees": 284
+  },
+  {
+   "site": "wanneerkopen.com",
+   "source": "directe",
+   "entrees": 403,
+   "engagees": 120
+  },
+  {
+   "site": "quandacheter.com",
+   "source": "application",
+   "entrees": 2,
+   "engagees": 1
+  }
+ ]
+}

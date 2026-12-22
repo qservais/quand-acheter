@@ -1,3 +1,4 @@
+import { soldesMagasin } from "@/lib/soldes-silo";
 import { notFound } from "next/navigation";
 import Listing from "@/components/Listing";
 import LogoMarchand from "@/components/LogoMarchand";
@@ -15,7 +16,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const m = magasin((await params).slug); if (!m) notFound();
-  const bf = magasinBF(m.slug);
+  const bf = magasinBF(m.slug), sm = soldesMagasin(m.slug);
   const compares = m.items.filter((p) => offers(p).filter((o) => o.stock).length > 1).length, pct = compares ? Math.round((m.moins.length / compares) * 100) : 0;
   const top = m.baisses[0], cheap = m.items.toSorted((a, b) => m.prix(a).price - m.prix(b).price)[0];
   const parRayon = new Map<string, number>(); for (const p of m.items) parRayon.set(p.category, (parRayon.get(p.category) ?? 0) + 1);
@@ -27,7 +28,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     ...(cheap ? [{ q: `Quel est le produit le moins cher chez ${m.name} ?`, a: `${cheap.name}, à ${eur(m.prix(cheap).price)}.` }] : []),
   ];
   return <Listing logo={<LogoMarchand nom={m.name} />} h1={`${m.name} : vrais prix et promos`} crumb={[{ href: "/", label: "Accueil" }, { href: "/magasin/", label: "Magasins" }]} items={m.items} faq={faq} what={`produits chez ${m.name}`}
-    links={[{ title: "Rayons", list: cats.map((c) => ({ href: `/meilleur-moment-pour-acheter/${c.slug}/`, label: c.name })) }, ...(bf?.ok ? [{ title: "Black Friday", list: [{ href: bf.path, label: `Black Friday chez ${m.name}` }] }] : []), { title: "Autres magasins", list: magasins().filter((x) => x.ok && x.slug !== m.slug).map((x) => ({ href: x.path, label: x.name })) }]}>
+    links={[{ title: "Rayons", list: cats.map((c) => ({ href: `/meilleur-moment-pour-acheter/${c.slug}/`, label: c.name })) }, ...(sm?.ok ? [{ title: "Soldes", list: [{ href: sm.path, label: `Soldes chez ${m.name}` }] }] : []), ...(bf?.ok ? [{ title: "Black Friday", list: [{ href: bf.path, label: `Black Friday chez ${m.name}` }] }] : []), { title: "Autres magasins", list: magasins().filter((x) => x.ok && x.slug !== m.slug).map((x) => ({ href: x.path, label: x.name })) }]}>
     {compares > 0
       ? <p className="lead">{m.name} est le moins cher sur {m.moins.length} des {compares} produits que nous comparons avec d’autres magasins. En tête : les vraies promos chez {m.name}, puis les produits où il est le moins cher. Le prix affiché sur chaque produit est le meilleur du jour, tous magasins confondus.</p>
       : <p className="lead">{m.items.length.toLocaleString("fr-BE")} produits {m.name} suivis chaque jour, les vraies promos en tête. Chaque prix est comparé à son plus bas connu.</p>}

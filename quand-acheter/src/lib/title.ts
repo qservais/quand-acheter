@@ -28,5 +28,7 @@ export function split(name: string, brand?: string | null): { base: string; spec
 export function brief(name: string, max: number) {
   const t = name.replace(/\s+/g, " ").replace(/\s*\((?!\d{4}\)|\d(?:e|er|ère)? ?gén)[^)]*\)/gi, "").replace(/(\d) ?pouces/gi, '$1"').replace(/ Réduction de Bruit| Casque (?:Sans Fil|de Bureau|Gamer).*$/i, "").trim();
   // Un nombre isolé après une virgule perd son unité à la coupe (« GDDR6, 448 » pour « 448 Go/s ») : retiré avec elle.
-  if (t.length <= max) return t; const c = t.slice(0, max + 1); return c.slice(0, Math.max(c.lastIndexOf(" "), max - 14)).replace(/,\s*\d+$/, "").replace(/[\s,/+–-]+$/, "");
+  if (t.length <= max) return t; const c = t.slice(0, max + 1); return c.slice(0, Math.max(c.lastIndexOf(" "), max - 14)).replace(/,\s*\d+$/, "").replace(/[\s,/+–-]+$/, "")
+    // Pas de coupe sur un mot-outil : « Machine à » ou « barbecue de » en fin de titre (« … Machine à moins cher : 243 € »).
+    .replace(/(?:[\s,]+(?:à|au|aux|de|du|des|d’|d'|le|la|les|et|ou|pour|avec|sans|en|sur|un|une|met|voor|van|het|een))+$/i, "");
 }

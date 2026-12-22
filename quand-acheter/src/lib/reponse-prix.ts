@@ -14,6 +14,7 @@ export function reponse({ un, jour, offre, isolee, plancher, dernier, enStock }:
   // Sans plus bas à citer, la phrase garde un second chiffre de la page : le nombre de fiches en stock (« En stock »).
   if (!plancher || pc < 0) return tete + note + (offre && enStock ? ` Nombre de fiches produit en stock dans la famille : ${enStock}.` : "");
   const bas = plancher.archive ? ` Le plus bas prix connu pour la famille est ${plancher.prix} (archive du ${plancher.jour})` : ` Le plus bas prix relevé pour la famille est ${plancher.prix} le ${plancher.jour}`;
-  const haut = k !== undefined && k > ANORMAL ? (plancher.archive ? ", un prix anormalement haut par rapport au plus bas connu" : ", un prix anormalement haut par rapport au plus bas relevé") : "";
+  // Jugé « anormalement haut » seulement face à l'un de nos relevés : une archive ancienne (PS5 à 349 € en novembre 2025) ne suffit pas à qualifier le prix conseillé du jour.
+  const haut = k !== undefined && k > ANORMAL ? (plancher.archive ? "" : ", un prix anormalement haut par rapport au plus bas relevé") : "";
   return tete + note + bas + (k === undefined ? "." : pc < 1 ? " : le prix du jour est à ce niveau." : ` : le prix du jour est ${pc} % au-dessus${haut}.`);
 }

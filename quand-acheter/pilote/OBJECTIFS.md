@@ -70,6 +70,67 @@ Commissions Amazon BE : 14 % mode, montres, bagagerie ; 10 % maison, jouets, ani
 5. **Faire revenir le visiteur.** Alerte de prix par e-mail (double confirmation, désinscription en un clic, données dans l'UE). Le choix et l'ouverture d'un service d'envoi reviennent au propriétaire.
 6. **Trafic durable.** Pages utiles par rayon et par moment (fête des mères, des pères…), wanneerkopen.com pensé pour la Flandre. Jamais de pages en masse : une page n'est indexée que si elle a assez de produits en stock et au moins 14 jours d'historique.
 
+### Pages à portée de la première page
+
+Relevé du 22 décembre 2026 (Search Console, 22/11 au 19/12, position moyenne 8 à 20, au moins 100 affichages).
+
+| Page | Affichages | Clics | Position | État |
+|---|---|---|---|---|
+| `/soldes/` | 2 567 | 8 | 9,2 | titre refait le 22/12, mesurer le 5/01 |
+| `/soldes/dates/` | 1 263 | 3 | 8,9 | pas retravaillée ; sort sur les mêmes recherches que `/soldes/` |
+| `/meilleur-moment-pour-acheter/televiseurs/` | 760 | 4 | 17,4 | phrase-réponse ajoutée le 22/12 |
+| `/guides/soldes-belgique/` | 547 | 0 | 11,1 | relu le 22/12 |
+| `/meilleur-moment-pour-acheter/ordinateurs-portables/` | 373 | 7 | 8,8 | phrase-réponse ajoutée le 22/12 |
+| `/guides/oled-qled-mini-led/` | 281 | 0 | 18,7 | relu le 22/12 |
+| `/fr/soldes/` | 232 | 0 | 19,7 | pas retravaillée |
+| `/quand-acheter/tv-oled/` | 186 | 0 | 9,9 | phrase-réponse ajoutée le 22/12 |
+| `/soldes/televiseurs/` | 182 | 6 | 16,3 | bouton marchand ajouté le 22/12 |
+| `/prochaines-sorties/cartes-magic/` | 123 | 0 | 12,4 | pas retravaillée |
+| `/meilleur-moment-pour-acheter/lave-vaisselle/` | 120 | 2 | 18,6 | phrase-réponse ajoutée le 22/12 |
+| `/fr/meilleur-moment-pour-acheter/seche-linge/` | 106 | 1 | 8,3 | pas retravaillée |
+| `/quand-acheter/tv-samsung/` | 103 | 7 | 9,4 | phrase-réponse ajoutée le 22/12 |
+
+Laissées de côté : `/magasin/ikea/`, `/marque/ikea/`, `/magasin/vanden-borre/` (recherches « ikea », « vandenborre » : le visiteur veut le site du magasin).
+wanneerkopen.com, au moins 50 affichages : `/gidsen/ps5-of-wachten-op-ps6/` (133, position 8,8), `/gidsen/iphone-17-of-wachten-op-iphone-18/` (97, 11,2), `/beste-moment-om-te-kopen/laptops/` (72, 10,3), `/wanneer-kopen/ps5/` (68, 11,5).
+
+Règle pour le pilote :
+- refaire ce relevé chaque lundi et le comparer à celui-ci dans le bilan ;
+- une page retravaillée par semaine au plus, et seulement pour y ajouter un fait vérifiable (une mesure de nos relevés, une source officielle). Pas de réécriture pour réécrire : c'est ce que la mise à jour anti-spam de décembre a sanctionné sur wanneerkopen.com ;
+- ne pas retoucher avant le 5 janvier une page déjà modifiée le 22/12 : on mesure d'abord ;
+- premier candidat : `/soldes/dates/`, qui dispute les mêmes recherches à `/soldes/` (« solde janvier 2027 belgique » : 245 et 83 affichages, 0 clic).
+
+### Questions d'acheteur à suivre dans les réponses des IA
+
+Base du 22 décembre 2026 : 6 questions testées, le site n'est cité dans aucune réponse.
+Le pilote n'a pas d'accès à ChatGPT ni à Perplexity. Ce qu'il mesure chaque lundi : les clics venant des réponses IA de Google (Search Console, 38 % des clics à la mi-décembre) et les visites venant de `chatgpt.com` et `perplexity.ai` (Web Analytics ; ChatGPT : 9 à 13 par jour jusqu'au 17/12, 0 depuis).
+Le test des 25 questions se fait à la main ou dans une session Claude, une fois par mois : pour chaque question, le site est-il cité, et qui l'est à sa place.
+
+1. Quand acheter une PS5 en Belgique ?
+2. Quand acheter une Switch 2 ?
+3. Quand acheter un iPhone ?
+4. Quand acheter une TV OLED ?
+5. Quand acheter une TV Samsung ?
+6. Quel est le meilleur moment pour acheter un téléviseur ?
+7. Quel est le meilleur moment pour acheter un ordinateur portable ?
+8. Quel est le meilleur moment pour acheter un smartphone ?
+9. Quel est le meilleur moment pour acheter un lave-vaisselle ?
+10. Quel est le meilleur moment pour acheter un sèche-linge ?
+11. Quel est le meilleur moment pour acheter un aspirateur balai ?
+12. Quand commencent les soldes d'hiver 2027 en Belgique ?
+13. Les soldes de janvier en Belgique sont-elles de vraies remises ?
+14. Faut-il acheter en décembre ou attendre les soldes de janvier ?
+15. Le Black Friday est-il vraiment moins cher en Belgique ?
+16. Comment reconnaître une vraie promo en Belgique ?
+17. Où voir l'historique de prix d'un produit en Belgique ?
+18. OLED, QLED ou Mini LED : que choisir ?
+19. Switch OLED ou Switch 2 ?
+20. Switch 2 ou PS5 ?
+21. PS5 ou attendre la PS6 ?
+22. iPhone 17 ou attendre l'iPhone 18 ?
+23. Wanneer kan je best een PS5 kopen?
+24. Wat is het beste moment om een laptop te kopen?
+25. Wanneer beginnen de wintersolden 2027 in België?
+
 ## 4. Ce qu'on ne fait pas
 
 - Pas de génération de pages en masse ni de texte creux (risque de pénalité Google).

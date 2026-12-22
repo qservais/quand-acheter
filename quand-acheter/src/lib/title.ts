@@ -25,6 +25,8 @@ export function split(name: string, brand?: string | null): { base: string; spec
 }
 
 // Nom court pour les résultats de recherche : sans détails entre parenthèses, coupé à un mot.
+// Nom de modèle pour une phrase : les segments entiers du nom (séparés par des virgules) qui tiennent dans max signes, jamais une caractéristique coupée en deux.
+export const modeleCourt = (name: string, max = 40) => { const s = brief(name, 999).split(", "); let t = s[0]; for (const x of s.slice(1)) { if (t.length + x.length + 2 > max) break; t += `, ${x}`; } return brief(t, max); };
 export function brief(name: string, max: number) {
   const t = name.replace(/\s+/g, " ").replace(/\s*\((?!\d{4}\)|\d(?:e|er|ère)? ?gén)[^)]*\)/gi, "").replace(/(\d) ?pouces/gi, '$1"').replace(/ Réduction de Bruit| Casque (?:Sans Fil|de Bureau|Gamer).*$/i, "").trim();
   // Un nombre isolé après une virgule perd son unité à la coupe (« GDDR6, 448 » pour « 448 Go/s ») : retiré avec elle.

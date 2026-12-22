@@ -1918,7 +1918,7 @@ export const MORE: Guide[] = [
     "h": "Avant d’acheter",
     "p": [
      "Ouvrez la fiche de chaque couleur : le prix du jour et le plus bas relevé y figurent.",
-     "Regardez aussi la capacité supérieure, sans en attendre trop : le même jour, sur 109 paires de capacités voisines, une seule était moins chère dans la plus grande. Le Redmi 17 4G bleu coûtait 207 € en 256 Go et 219 € en 128 Go."
+     "Regardez aussi la capacité supérieure, sans en attendre trop : le même jour, sur 109 paires de capacités voisines de smartphones et de tablettes, à couleur égale, une seule était moins chère dans la plus grande. Le Redmi 17 4G bleu coûtait 207 € en 256 Go et 219 € en 128 Go."
     ]
    }
   ],

@@ -98,7 +98,7 @@ Ce qui pèse à part : les recherches « soldes janvier 2027 belgique » gonflen
 1. **Décider la règle néerlandaise** (plan de reprise, point 1) avant la prochaine vague de fiches.
 2. **Vérifier Cloudflare, sur les deux domaines** : Security → Settings (ou Bots) : « Block AI bots » sur « Do not block », « AI Labyrinth » désactivé ; AI Crawl Control : chaque robot sur « Allow » ; Security → Analytics : aucune action « Block » sur GPTBot, OAI-SearchBot, ChatGPT-User, PerplexityBot, ClaudeBot, bingbot. C'est la piste la plus simple pour la disparition de ChatGPT le 18/12.
 3. **Search Console de wanneerkopen.com** : Actions manuelles, messages du 8 au 10/12, statistiques d'exploration du 6 au 12/12, rapport Pages.
-4. **Fusionner #456** (robots hors du compteur) : sans elle, visites et clics marchands restent illisibles.
+4. ~~Fusionner #456~~ : fait le 22/12 (robots hors du compteur de clics).
 5. **Une phrase-réponse tirée des relevés en tête de chaque page « Quand acheter »** : date, verdict, prix le plus bas en stock et magasin, plus bas relevé, lien vers la méthode. Garder « repère habituel, pas encore mesuré » une seule fois par page (5 fois aujourd'hui sur la PS5).
 6. **Dire qui édite le site** : mentions légales (39 mots aujourd'hui), page À propos, date de début des relevés dans la méthode, chaîne YouTube en `sameAs` et en pied de page. Valider les deux domaines dans Bing Webmaster Tools.
 7. **Moins de fiches à explorer côté français** : 41 % des fiches indexées ont un prix plat et un seul magasin, et la moitié n'a jamais été explorée. Ne rien fermer pendant la mise à jour de janvier ; ne pas en ouvrir de nouvelles ; plan du site des fiches à part pour lire leur couverture.
@@ -112,7 +112,7 @@ Base, clics vers les marchands du 15 au 21 décembre (robots compris) : 451 dont
 
 Contrôles prévus le 29 décembre et le 5 janvier (inscrits dans `pilote/OBJECTIFS.md`) : nouvelles zones `baisses`, `soldes`, `comparer`, `guide` ; clics Awin depuis wanneerkopen.com (0 avant) ; clics Amazon.fr et Vanden Borre ; page PS5 en France ; `/soldes/` ; part des réponses IA.
 
-Tant que la PR #456 (robots hors du compteur) n'est pas fusionnée, la comparaison avant/après reste faussée par les faux iPhone iOS 15.0.
+Depuis le 22 décembre, le compteur écarte les robots (faux iPhone iOS 15.0, robots déclarés ; reprise de la PR #456). Les chiffres d'avant cette date les contiennent : la base ci-dessus est donc un maximum.
 
 ## Non vérifié
 

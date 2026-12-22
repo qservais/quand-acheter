@@ -51,7 +51,7 @@ Commissions Amazon BE : 14 % mode, montres, bagagerie ; 10 % maison, jouets, ani
 > 5. le trafic durable (priorité 6), qui monte seul avec l'âge du domaine : ne rien casser.
 > Le 21 décembre 2026 : Amazon a refusé la candidature Partenaires, ses liens sont masqués (#462, interrupteur `AMAZON_MASQUE`). Il pesait 27 % des clics du 14 au 20/12 (Amazon.fr surtout). Le levier 2 vise d'abord la France (#463, à décider).
 > Le 22 décembre 2026 : audit complet (conversion, guides, SEO, GEO) et huit PR fusionnées par le propriétaire (#466 à #473 ; rapport `docs/seo/2026-12-22-audit-seo-geo.md`).
-> Base de mesure, clics vers les marchands du 15 au 21/12 (robots compris tant que #456 n'est pas fusionnée) : 451 dont 410 payés ; zones `liste` 212, `amazon` 117, `barre` 86, `quand` 14 ; quandacheter.com 350, wanneerkopen.com 101 (bol seulement : aucun lien Awin n'y sortait).
+> Base de mesure, clics vers les marchands du 15 au 21/12 (robots compris : ils sont écartés du compteur depuis le 22/12, #456 reprise dans cette PR ; comparer en tenant compte de cette rupture) : 451 dont 410 payés ; zones `liste` 212, `amazon` 117, `barre` 86, `quand` 14 ; quandacheter.com 350, wanneerkopen.com 101 (bol seulement : aucun lien Awin n'y sortait).
 > Contrôles à faire par le pilote, le 29 décembre puis le 5 janvier, 7 jours avant et après le 22/12 :
 > - nouvelles zones de clic `baisses`, `soldes`, `comparer`, `guide` (boutons « Voir chez <magasin> ») : attendu, au moins autant que `quand` ;
 > - zone `quand` : la page PS5 affiche de nouveau le vrai moins cher (DreamLand) ;

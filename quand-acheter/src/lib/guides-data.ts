@@ -1595,30 +1595,75 @@ export const MORE: Guide[] = [
   "title": "Comment profiter d’un cashback de fabricant ?",
   "topic": "Prix et promos",
   "cat": null,
-  "updated": "2026-11-29",
-  "description": "Lisez les conditions avant l’achat : dates, marchands participants et modèles exacts. Puis envoyez la demande tout de suite, car le délai est court.",
-  "answer": "Lisez les conditions avant l’achat : dates, marchands participants et modèles exacts. Puis envoyez la demande tout de suite, car le délai est court.",
+  "rayons": ["aspirateurs-balais", "aspirateurs-robots", "friteuses-air"],
+  "updated": "2026-12-22",
+  "description": "Un cashback se demande après l’achat, avec facture et code-barres, avant une date limite. Les conditions d’une action Bosch de fin 2026, point par point.",
+  "answer": "Lisez les conditions avant l’achat : dates, magasins admis et références exactes. Envoyez ensuite la demande sans attendre : après la date limite, le fabricant ne paie plus. Tant que l’argent n’est pas versé, votre prix est celui payé au magasin.",
+  "resume": [
+   "Avant l’achat : vérifiez la période, les magasins admis et la référence exacte de l’appareil.",
+   "La demande : facture, code-barres découpé de l’emballage et parfois numéro de série, avant la date limite.",
+   "Le paiement : au plus tard dix semaines après l’accord du fabricant, dans l’action Bosch citée ici.",
+   "Le prix : la règle des 30 jours ne vise pas le cashback d’un fabricant. Comparez le prix payé au magasin."
+  ],
   "sections": [
    {
-    "h": "Les pièges courants",
+    "h": "Un exemple réel : l’action Bosch de fin 2026",
     "p": [
-     "Une référence voisine mais exclue, un marchand non participant, une facture illisible ou un code-barres découpé trop tard."
+     "Bosch rembourse de 10 à 100 € sur des aspirateurs, des airfryers, des machines à espresso et des mixeurs plongeants achetés du 28 septembre au 31 décembre 2026. La demande se fait en ligne, jusqu’au 14 janvier 2027.",
+     "L’achat compte s’il est fait dans un magasin physique en Belgique, sur un site en .be ou sur bol.com Belgique. Les achats sur Amazon et Joybuy sont exclus. Chaque action a ses propres conditions : celles-ci servent d’exemple."
     ]
    },
    {
-    "h": "Gardez les preuves",
+    "h": "Ce que le fabricant demande",
     "p": [
-     "Photographiez le code-barres, le numéro de série et la facture avant d’envoyer quoi que ce soit."
+     "Dans cette action : la preuve d’achat, le code-barres découpé de l’emballage et, sur demande, la plaque signalétique avec le numéro de série. La preuve d’achat est un ticket ou une facture qui indique la date, la référence de l’appareil et l’adresse du revendeur. Un bon de commande ou de livraison n’est pas accepté.",
+     "Un dossier incomplet doit être complété dans les 30 jours, sinon la participation prend fin. Photographiez la facture, le code-barres et le numéro de série avant d’envoyer quoi que ce soit."
+    ]
+   },
+   {
+    "h": "Cashback ou retour : il faut choisir",
+    "p": [
+     "Un appareil rendu au vendeur ne donne pas droit au cashback, et un montant déjà reçu doit être remboursé à Bosch. Or la demande exige de découper le code-barres de l’emballage. Décidez donc de garder l’appareil avant de découper la boîte.",
+     "Autres limites de cette action : pas de cumul avec une autre action, pas d’appareils de second choix, cinq remboursements au plus par foyer. Chez Coolblue, le cashback ne vaut pas non plus pour les produits Deuxième Chance."
     ]
    },
    {
     "h": "Le vrai prix",
     "p": [
-     "Comptez le cashback comme une remise différée, jamais comme acquise."
+     "Le remboursement arrive au plus tard dix semaines après l’accord de Bosch sur le dossier. D’ici là, vous avez payé le prix affiché au magasin : c’est lui qu’il faut comparer au plus bas des 30 derniers jours, sur la fiche du produit.",
+     "La règle européenne des 30 jours vise les réductions annoncées par le vendeur. Selon les orientations de la Commission européenne, elle ne s’applique pas aux annonces de cashback d’un fabricant, qui n’est pas le vendeur. Un cashback ne dit donc rien du prix pratiqué le mois précédent.",
+     "Le montant peut dépendre du prix payé : pour plusieurs mixeurs plongeants de cette action, aucun cashback n’est versé si le prix d’achat est inférieur à 49 €."
     ]
    }
   ],
-  "sources": []
+  "questions": [
+   {
+    "q": "Combien de temps faut-il pour recevoir un cashback ?",
+    "r": "Cela dépend de l’action. Dans l’action Bosch de fin 2026, le remboursement est versé au plus tard dix semaines après l’approbation du dossier."
+   },
+   {
+    "q": "Peut-on renvoyer un appareil acheté avec un cashback ?",
+    "r": "Oui, mais vous perdez le cashback : dans l’action Bosch de fin 2026, un appareil rendu au vendeur est exclu et un montant déjà reçu doit être remboursé."
+   },
+   {
+    "q": "Le cashback est-il déduit à la caisse ?",
+    "r": "Non. Vous payez le prix affiché, puis le fabricant vous rembourse sur votre compte bancaire, une fois le dossier accepté."
+   }
+  ],
+  "sources": [
+   {
+    "name": "Bosch, conditions de l’action cashback du 28 septembre au 31 décembre 2026",
+    "url": "https://media3.bosch-home.com/Documents/29508792_Actievoorwaarden_Bosch_Cashback_Q4_2026_FR-1.pdf"
+   },
+   {
+    "name": "Commission européenne, orientations sur les annonces de réduction de prix",
+    "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:52021XC1229(06)"
+   },
+   {
+    "name": "Coolblue, produits Deuxième Chance",
+    "url": "https://www.coolblue.be/fr/deuxieme-chance"
+   }
+  ]
  },
  {
   "slug": "seconde-chance",
@@ -1628,29 +1673,73 @@ export const MORE: Guide[] = [
   "cat": null,
   "rayons": ["smartphones", "ordinateurs-portables", "tablettes"],
   "updated": "2026-12-22",
-  "description": "Oui si le marchand décrit l’état précisément et accepte le retour. Vérifiez les accessoires et comparez au plus bas prix du neuf, pas au prix barré.",
-  "answer": "Oui si le marchand décrit l’état précisément et accepte le retour. Vérifiez les accessoires manquants et comparez au meilleur prix du neuf, pas au prix barré.",
+  "description": "Un retour de client revendu par un magasin reste couvert par la garantie légale. Ce que Coolblue promet pour sa Deuxième Chance, et quoi vérifier.",
+  "answer": "Oui, si l’état est décrit précisément et si le prix passe sous le plus bas du même produit neuf. Vendu par un magasin, un produit déballé reste couvert par la garantie légale. Un défaut annoncé à l’achat, lui, ne pourra plus être invoqué.",
+  "resume": [
+   "La garantie : deux ans. Pour un bien d’occasion, le vendeur peut la ramener à un an au minimum, s’il le dit à la vente.",
+   "Les défauts annoncés : une rayure décrite sur la page du produit ne peut plus être invoquée ensuite.",
+   "Chez Coolblue : garantie de 2 ans et retour gratuit pendant 30 jours, comme pour le neuf.",
+   "Le prix : comparez au plus bas relevé du même produit neuf, pas au prix barré."
+  ],
   "sections": [
    {
     "h": "D’où viennent ces produits",
     "p": [
-     "Ce sont souvent des retours de clients. L’emballage est ouvert, parfois l’appareil a servi quelques jours."
+     "Chez Coolblue, un produit Deuxième Chance est un retour de client, un modèle d’exposition ou un ancien appareil d’abonnement. L’enseigne dit l’inspecter, le nettoyer et le réparer si nécessaire. La plupart ont moins de 30 jours, aucun n’a plus de 3 ans.",
+     "Deux états existent. « Non abîmé » : sorti de sa boîte et brièvement testé, sans trace d’usure. « Abîmé » : des rayures ou des coups visibles, dont l’emplacement et le type sont indiqués sur la page du produit, photos à l’appui. L’emballage peut avoir été ouvert, abîmé ou remplacé."
     ]
    },
    {
-    "h": "Ce qu’il faut vérifier",
+    "h": "Vos droits",
     "p": [
-     "L’état esthétique, les accessoires, la batterie et la durée de garantie."
+     "Un bien d’occasion vendu par un professionnel est couvert par la garantie légale de deux ans. Le vendeur peut prévoir un délai plus court, jamais inférieur à un an, et il doit le préciser au moment de la vente.",
+     "Attention au défaut annoncé : la garantie légale ne joue pas pour un défaut que vous connaissiez à l’achat. La rayure décrite sur la page du produit ne vous donnera donc droit à rien.",
+     "Acheté en ligne à un professionnel, un produit d’occasion se renvoie dans les 14 jours, comme un produit neuf."
+    ]
+   },
+   {
+    "h": "Ce que Coolblue applique",
+    "p": [
+     "Au 22 décembre 2026, l’enseigne annonce les mêmes conditions que pour le neuf : retour gratuit dans les 30 jours et garantie de 2 ans. Trois différences : pas d’assurance possible, pas de cashback ni d’accessoires offerts en promotion, pas de retrait en magasin.",
+     "Ce sont les conditions d’une seule enseigne. Ailleurs, lisez la durée de garantie et le délai de retour sur la page du produit avant de commander."
     ]
    },
    {
     "h": "Quand passer son chemin",
     "p": [
-     "Si l’article déballé n’est pas moins cher que le plus bas relevé du même produit neuf, affiché sur sa fiche, préférez le neuf."
+     "Comparez le prix au plus bas relevé du même produit neuf, affiché sur sa fiche. Si l’article déballé n’est pas moins cher, prenez le neuf.",
+     "Nos relevés suivent trop peu de produits déballés pour chiffrer l’écart habituel avec le neuf : nous ne donnons donc pas de pourcentage."
     ]
    }
   ],
-  "sources": []
+  "questions": [
+   {
+    "q": "Quelle garantie sur un produit déballé ou seconde chance ?",
+    "r": "La garantie légale de deux ans. Pour un bien d’occasion, le vendeur peut la limiter à un an au minimum, s’il le précise à la vente. Coolblue annonce 2 ans sur ses produits Deuxième Chance."
+   },
+   {
+    "q": "Peut-on renvoyer un produit seconde chance ?",
+    "r": "Oui. Acheté en ligne à un professionnel, il se renvoie dans les 14 jours comme un produit neuf. Coolblue annonce un retour gratuit pendant 30 jours."
+   },
+   {
+    "q": "Un produit Deuxième Chance est-il neuf ?",
+    "r": "Non. Chez Coolblue, c’est un retour de client, un modèle d’exposition ou un ancien appareil d’abonnement, contrôlé avant d’être remis en vente."
+   }
+  ],
+  "sources": [
+   {
+    "name": "Coolblue, produits Deuxième Chance",
+    "url": "https://www.coolblue.be/fr/deuxieme-chance"
+   },
+   {
+    "name": "SPF Économie, questions fréquentes sur la garantie légale",
+    "url": "https://economie.fgov.be/fr/themes/protection-des-consommateurs/garantie/questions-frequemment-posees"
+   },
+   {
+    "name": "L’Europe est à vous, vos droits en cas d’achats dans l’UE",
+    "url": "https://europa.eu/youreurope/citizens/consumers/shopping/shopping-consumer-rights/index_fr.htm"
+   }
+  ]
  },
  {
   "slug": "paiement-en-plusieurs-fois",
@@ -1696,33 +1785,93 @@ export const MORE: Guide[] = [
   "topic": "Prix et promos",
   "cat": null,
   "rayons": ["lave-linge", "refrigerateurs", "televiseurs"],
-  "updated": "2026-11-29",
-  "description": "Comparez le prix final du panier, avec la livraison. Regardez aussi qui paie le retour : sur un gros appareil, c’est parfois plusieurs dizaines d’euros.",
-  "answer": "Comparez le prix final du panier, avec la livraison. Regardez aussi qui paie le retour : sur un gros appareil, c’est parfois plusieurs dizaines d’euros.",
+  "updated": "2026-12-22",
+  "description": "Qui paie le retour, que rembourse le vendeur, et ce que Coolblue, Vanden Borre et bol facturent pour livrer et reprendre un appareil, fin 2026.",
+  "answer": "Comparez le prix du panier, livraison comprise. Si vous changez d’avis après un achat en ligne, le vendeur rembourse le prix et la livraison standard ; le renvoi peut rester à votre charge si ses conditions le prévoient.",
+  "resume": [
+   "La loi : le vendeur rembourse le prix et la livraison standard ; le retour peut être à votre charge.",
+   "Coolblue : livraison gratuite sans créneau horaire choisi, retour gratuit pendant 30 jours.",
+   "Vanden Borre : 19 € pour livrer un gros électroménager ou un téléviseur, petits appareils envoyés gratuitement.",
+   "bol : 2,99 € de frais de port sous 25 € de commande, retour gratuit pendant 30 jours."
+  ],
   "sections": [
    {
-    "h": "À la livraison",
+    "h": "Ce que dit la loi",
     "p": [
-     "Vérifiez si l’appareil est déposé au pied de l’immeuble ou à l’étage, installé ou non, et si l’ancien est repris."
+     "Pour un achat en ligne, vous avez 14 jours pour vous rétracter. Le vendeur doit alors rembourser le prix payé et les frais de livraison standard, par le même moyen de paiement. Il ne peut pas imposer un bon d’achat.",
+     "Les frais de retour peuvent être à votre charge si les conditions générales le précisent. Si le vendeur ne vous en a pas informé avant l’achat, c’est lui qui les supporte.",
+     "Seule la livraison standard est visée. Chez Coolblue, par exemple, le supplément payé pour un créneau horaire et les frais d’une installation déjà faite ne sont pas remboursés."
     ]
    },
    {
-    "h": "Au retour",
+    "h": "Trois magasins, trois tarifs",
     "p": [
-     "En cas de rétractation, les frais de renvoi sont en principe à votre charge, sauf si le vendeur les offre ou ne vous en a pas informé."
+     "Conditions lues sur le site de chaque magasin le 22 décembre 2026. Coolblue : la livraison est gratuite avec l’option « Toute la journée », payante si vous choisissez un créneau horaire. Le retour est gratuit : la demande se fait dans les 30 jours après la réception, puis vous avez 14 jours pour envoyer le produit.",
+     "Vanden Borre : la livraison à domicile d’un gros électroménager ou d’un téléviseur coûte un forfait de 19 €. L’envoi des petits appareils par bpost est gratuit, comme le retrait en magasin. Pour un achat en ligne, le délai de retour annoncé est de 14 jours à partir de la livraison.",
+     "bol : pas de frais de port à partir de 25 € de commande ; en dessous, 2,99 € pour un envoi fait par bol. Le retour est annoncé gratuit, pendant 30 jours. Un vendeur partenaire peut donner ses propres instructions de retour."
     ]
    },
    {
-    "h": "Le retrait en magasin",
+    "h": "Gros appareils : jusqu’où va le livreur",
     "p": [
-     "Souvent gratuit, il permet aussi de contrôler l’appareil sur place."
+     "Coolblue dépose un gros électroménager juste après le pas de la porte. En appartement : jusqu’au 4e étage par l’escalier, à tout étage avec un ascenseur. Les appareils très lourds, comme un réfrigérateur américain, ne sont livrés qu’au rez-de-chaussée.",
+     "Vanden Borre livre à l’étage si un ascenseur ou un escalier adapté le permet. Au-delà du 3e étage, l’enseigne demande au client de prévoir un monte-charge ; elle peut en fournir un jusqu’au 6e étage, contre un forfait.",
+     "Pour un retour, Coolblue vient en général reprendre les produits volumineux, comme le gros électroménager."
     ]
+   },
+   {
+    "h": "La reprise de l’ancien appareil",
+    "p": [
+     "Les deux enseignes reprennent l’ancien appareil à la livraison du nouveau, s’il est de format similaire. Chez Vanden Borre, la reprise est gratuite et se demande à la commande. Chez Coolblue, l’ancien appareil doit être prêt à la porte d’entrée."
+    ]
+   }
+  ],
+  "questions": [
+   {
+    "q": "Qui paie les frais de retour d’un achat en ligne ?",
+    "r": "Vous, si les conditions du vendeur le prévoient et qu’il vous en a informé avant l’achat. Sinon, le vendeur. Coolblue et bol annoncent un retour gratuit."
+   },
+   {
+    "q": "Les frais de livraison sont-ils remboursés en cas de retour ?",
+    "r": "Oui, pour la livraison standard : après une rétractation, le vendeur doit la rembourser avec le prix, par le même moyen de paiement."
+   },
+   {
+    "q": "Combien coûte la livraison d’un lave-linge ?",
+    "r": "Au 22 décembre 2026 : 19 € chez Vanden Borre, rien chez Coolblue si vous ne choisissez pas de créneau horaire."
    }
   ],
   "sources": [
    {
+    "name": "SPF Économie, le droit de rétractation en dix questions",
+    "url": "https://news.economie.fgov.be/270126-un-achat-impulsif-vous-pouvez-changer-d-avis/"
+   },
+   {
     "name": "L’Europe est à vous, retours",
     "url": "https://europa.eu/youreurope/citizens/consumers/shopping/returns/index_fr.htm"
+   },
+   {
+    "name": "Coolblue, livraison et installation",
+    "url": "https://www.coolblue.be/fr/service-client/livraison-et-retrait"
+   },
+   {
+    "name": "Coolblue, échange et retour",
+    "url": "https://www.coolblue.be/fr/service-client/retour-et-echange"
+   },
+   {
+    "name": "Vanden Borre, livraison et installation",
+    "url": "https://www.vandenborre.be/fr/faq/livraison-et-installation"
+   },
+   {
+    "name": "Vanden Borre, annulation, retour et échange",
+    "url": "https://www.vandenborre.be/fr/faq/annulation-retour-et-echange"
+   },
+   {
+    "name": "bol, livraison et réception",
+    "url": "https://www.bol.com/be/fr/klantenservice/a/5711226101301248/bezorgopties-en-kosten"
+   },
+   {
+    "name": "bol, conditions de retour",
+    "url": "https://www.bol.com/be/fr/klantenservice/a/5653635052601344/retourvoorwaarden"
    }
   ]
  },
@@ -1732,25 +1881,63 @@ export const MORE: Guide[] = [
   "title": "Pourquoi une couleur coûte-t-elle plus cher ?",
   "topic": "Prix et promos",
   "cat": null,
-  "rayons": ["smartphones", "tablettes"],
+  "rayons": ["smartphones", "tablettes", "ecouteurs-casques"],
   "updated": "2026-12-22",
-  "description": "Parce que chaque couleur est une référence à part, avec son propre stock et son propre prix. Comparez les fiches de toutes les couleurs avant d’acheter.",
-  "answer": "Parce que chaque couleur est une référence à part, avec son propre stock et son propre prix. Comparez toutes les couleurs avant d’acheter.",
+  "description": "Le 22 décembre 2026, chez Coolblue, deux smartphones sur trois n’avaient pas le même prix dans toutes leurs couleurs. Écart médian : 60 €.",
+  "answer": "Parce que chaque couleur est vendue comme une référence à part : dans nos relevés, elle a sa fiche, son stock et son prix. Le 22 décembre 2026, chez Coolblue, 48 smartphones sur 72 vendus en plusieurs couleurs n’avaient pas le même prix dans toutes. Écart médian : 60 €.",
+  "resume": [
+   "Smartphones : 48 modèles sur 72 avec un écart de prix entre couleurs, 60 € d’écart médian.",
+   "Tablettes : 15 modèles sur 24, 56 € d’écart médian.",
+   "Écouteurs et casques : 22 modèles sur 59, 9,50 € d’écart médian.",
+   "Avant d’acheter : ouvrez la fiche de chaque couleur et comparez le prix du jour."
+  ],
   "sections": [
    {
-    "h": "Comparer toutes les couleurs",
+    "h": "Ce que nous avons mesuré",
     "p": [
-     "Ouvrez la fiche de chaque couleur. Le prix du jour et le plus bas relevé peuvent différer pour un appareil identique."
+     "Le 22 décembre 2026, nous avons regroupé les fiches Coolblue qui ne diffèrent que par la couleur : même modèle, même capacité, même connexion. Sur 72 smartphones en stock en au moins deux couleurs, 48 n’avaient pas le même prix dans toutes, soit deux sur trois. Entre la couleur la moins chère et la plus chère, l’écart médian était de 6,2 %, soit 60 €.",
+     "Pour les tablettes : 15 modèles sur 24, avec 56 € d’écart médian. Pour les écouteurs et les casques, c’est moins fréquent : 22 modèles sur 59, avec 9,50 € d’écart médian."
     ]
    },
    {
-    "h": "La capacité aussi",
+    "h": "Des exemples du 22 décembre 2026",
     "p": [
-     "Le stockage suit la même logique. Comparez aussi la capacité supérieure, parfois vendue au même prix ou moins cher."
+     "Samsung Galaxy S25 128 Go : 619 € en noir, 790 € en argent ou en bleu clair. iPad (2025) 11 pouces 256 Go Wifi : 569 € en jaune, en argent ou en rose, 639 € en bleu.",
+     "Le plus grand écart parmi les smartphones : 258 € sur le Galaxy S25 256 Go, à 701 € en noir et 959 € en argent. À l’inverse, le casque Sony WH-1000XM6 coûtait 319 € dans ses quatre couleurs.",
+     "Aucune couleur n’est toujours la moins chère. Le noir figurait dans 39 des 48 smartphones avec écart ; il était seul le moins cher dans 17 cas."
+    ]
+   },
+   {
+    "h": "Méthode et limites",
+    "p": [
+     "Méthode : fiches Coolblue des rayons smartphones, tablettes et écouteurs, en stock, au prix relevé le 22 décembre 2026. Deux fiches forment un même modèle quand leur nom est identique une fois la couleur retirée. Un écart de 1 % ou moins compte comme un même prix. Les lots, les accessoires et les produits reconditionnés sont écartés.",
+     "Limites : un seul magasin et un seul jour. Ces chiffres ne disent pas si l’écart dure, ni ce qu’il vaut ailleurs. Les offres de bol n’entrent pas dans la mesure : plusieurs vendeurs y proposent la même référence."
+    ]
+   },
+   {
+    "h": "Avant d’acheter",
+    "p": [
+     "Ouvrez la fiche de chaque couleur : le prix du jour et le plus bas relevé y figurent.",
+     "Regardez aussi la capacité supérieure, sans en attendre trop : le même jour, sur 109 paires de capacités voisines de smartphones et de tablettes, à couleur égale, une seule était moins chère dans la plus grande. Le Redmi 17 4G bleu coûtait 207 € en 256 Go et 219 € en 128 Go."
     ]
    }
   ],
-  "sources": []
+  "questions": [
+   {
+    "q": "Toutes les couleurs d’un smartphone sont-elles au même prix ?",
+    "r": "Pas toujours. Le 22 décembre 2026, chez Coolblue, 48 smartphones sur 72 vendus en plusieurs couleurs avaient un écart de prix entre elles."
+   },
+   {
+    "q": "Quelle couleur est la moins chère ?",
+    "r": "Aucune ne l’est toujours. Le 22 décembre 2026, chez Coolblue, 39 smartphones avec un écart de prix existaient en noir : le noir était seul le moins cher pour 17 d’entre eux."
+   }
+  ],
+  "sources": [
+   {
+    "name": "Comment nous relevons les prix",
+    "url": "/methodologie/"
+   }
+  ]
  },
  {
   "slug": "garantie-legale",
@@ -2001,29 +2188,85 @@ export const MORE: Guide[] = [
   "topic": "Sécurité",
   "cat": null,
   "updated": "2026-12-22",
-  "description": "Préférez une carte ou un service qui permet de contester. Évitez le virement vers un vendeur inconnu : il est très difficile de récupérer l’argent.",
-  "answer": "Préférez une carte ou un service qui permet de contester. Évitez le virement vers un vendeur inconnu : il est très difficile de récupérer l’argent.",
+  "description": "Carte de crédit, virement, PayPal : ce que chacun permet de récupérer si le colis n’arrive pas, les délais pour contester et le numéro de Card Stop.",
+  "answer": "Chez un vendeur que vous ne connaissez pas, payez par carte de crédit ou par un service qui protège l’acheteur : vous pourrez contester le paiement si rien n’arrive. Après un virement, aucun remboursement n’est possible si le colis n’est pas livré.",
+  "resume": [
+   "Carte de crédit : contestation auprès de l’émetteur de la carte, dans les 3 mois qui suivent la transaction.",
+   "Virement : pas de remboursement si le colis n’arrive pas ou si le vendeur fait faillite.",
+   "PayPal, Klarna : chacun a sa propre protection des acheteurs.",
+   "Paiement non autorisé : prévenez votre banque et appelez Card Stop au 078 170 170."
+  ],
   "sections": [
    {
-    "h": "La carte",
+    "h": "La carte de crédit",
     "p": [
-     "La contestation auprès de la banque est possible dans certains cas, par exemple si rien n’est livré. Signalez vite."
+     "Le colis n’arrive pas, le vendeur fait faillite ou c’était une arnaque ? L’émetteur de la carte peut vous rembourser, sous conditions : c’est la procédure de chargeback. Selon le CEC Belgique, il faut remplir le formulaire de contestation dans les 3 mois qui suivent la transaction. Pour une carte Visa ou Mastercard, il se trouve sur macarte.be."
     ]
    },
    {
-    "h": "Bancontact et virement",
+    "h": "Le virement",
     "p": [
-     "Le paiement est immédiat. Il convient à un marchand connu, moins à une première commande chez un inconnu."
+     "Avec un virement, seul le montant que vous autorisez est prélevé. Le contrôle de l’IBAN est désormais obligatoire : le numéro de compte doit correspondre au nom qu’on vous a donné. Si ce n’est pas le cas, méfiez-vous.",
+     "Mais une fois l’argent parti, aucun remboursement n’est possible si le colis n’arrive pas ou si le vendeur fait faillite. Le SPF Économie conseille de se méfier des boutiques qui n’acceptent que le virement. Refusez aussi un paiement par transfert d’argent."
     ]
    },
    {
-    "h": "Les signaux d’alerte",
+    "h": "PayPal, Klarna et les autres intermédiaires",
     "p": [
-     "Passez votre chemin devant un prix très bas, un compte à rebours ou un paiement en cryptomonnaie ou en carte cadeau."
+     "Klarna et PayPal proposent chacun une protection des acheteurs. En cas de problème, contactez le service que vous avez utilisé et demandez sa procédure de réclamation."
+    ]
+   },
+   {
+    "h": "La validation du paiement",
+    "p": [
+     "Le numéro de la carte et le code au verso ne suffisent plus pour payer en ligne, sauf pour les transactions à faible risque. Le paiement se confirme par une authentification forte : au moins deux éléments parmi ce que vous savez (un code), ce que vous possédez (la carte, le téléphone) et ce que vous êtes (une empreinte).",
+     "Si votre banque n’exige pas cette authentification forte, vous ne supportez aucune perte en cas d’opération non autorisée."
+    ]
+   },
+   {
+    "h": "Un paiement que vous n’avez pas autorisé",
+    "p": [
+     "Appelez Card Stop au 078 170 170 pour bloquer la carte et prévenez votre banque tout de suite. Vous avez 13 mois pour contester l’opération. Après votre signalement, la banque doit rembourser les opérations non autorisées ; avant, votre perte est limitée à 50 €, sauf fraude ou négligence grave de votre part.",
+     "Ces règles ne couvrent pas l’argent que vous avez viré vous-même à un fraudeur qui se faisait passer pour quelqu’un d’autre."
     ]
    }
   ],
-  "sources": []
+  "questions": [
+   {
+    "q": "Quel est le moyen de paiement le plus sûr en ligne ?",
+    "r": "Chez un vendeur inconnu, la carte de crédit ou un service qui protège l’acheteur, comme PayPal : vous pouvez contester le paiement. Le virement ne donne aucun recours si rien n’est livré."
+   },
+   {
+    "q": "Comment se faire rembourser un achat en ligne jamais reçu ?",
+    "r": "Réclamez d’abord au vendeur. Sans solution, si vous avez payé par carte de crédit, demandez un chargeback à l’émetteur de la carte dans les 3 mois qui suivent la transaction."
+   },
+   {
+    "q": "Peut-on annuler un virement ?",
+    "r": "Seulement tant que la banque ne l’a pas exécuté. Ensuite, il faut récupérer l’argent auprès du bénéficiaire. Votre banque peut vous y aider, parfois contre des frais."
+   }
+  ],
+  "sources": [
+   {
+    "name": "Centre européen des consommateurs Belgique, payer sur Internet",
+    "url": "https://www.cecbelgique.be/themes/services-en-europe/paiement/payer-sur-internet"
+   },
+   {
+    "name": "Centre européen des consommateurs Belgique, récupérer son argent en cas de problème",
+    "url": "https://www.cecbelgique.be/themes/services-en-europe/paiement/recuperer-son-argent-en-cas-de-probleme"
+   },
+   {
+    "name": "SPF Économie, opérations de paiement non autorisées",
+    "url": "https://economie.fgov.be/fr/themes/services-financiers/services-de-paiement/phishing-operations-de"
+   },
+   {
+    "name": "SPF Économie, acheter en ligne sans mauvaises surprises",
+    "url": "https://news.economie.fgov.be/278168-comment-acheter-en-ligne-sans-mauvaises-surprises/"
+   },
+   {
+    "name": "Febelfin, authentification forte pour les achats en ligne",
+    "url": "https://www.febelfin.be/fr/communique-de-presse/des-le-25-aout-2020-encore-plus-de-securite-pour-les-achats-en-ligne"
+   }
+  ]
  },
  {
   "slug": "vendeur-tiers-marketplace",
@@ -2031,30 +2274,82 @@ export const MORE: Guide[] = [
   "title": "Vendeur tiers : comment vérifier à qui vous achetez ?",
   "topic": "Sécurité",
   "cat": null,
-  "updated": "2026-11-29",
-  "description": "Regardez qui vend et qui expédie. Sur une place de marché, votre contrat est souvent conclu avec un vendeur indépendant, pas avec la plateforme.",
-  "answer": "Regardez qui vend et qui expédie. Sur une place de marché, votre contrat est souvent conclu avec un vendeur indépendant, pas avec la plateforme.",
+  "updated": "2026-12-22",
+  "description": "Sur une place de marché, le contrat peut être conclu avec un vendeur tiers. Ce que le site doit vous dire, et qui répond en cas de problème chez bol.",
+  "answer": "Regardez qui vend avant de payer. Si la place de marché n’est qu’un intermédiaire, c’est le vendeur tiers qui répond de votre droit de rétractation. Chez bol, le contrat est conclu avec lui et c’est à lui qu’il faut adresser une réclamation.",
+  "resume": [
+   "Avant l’achat : la place de marché doit indiquer qui vend, et si c’est un professionnel ou un particulier.",
+   "Le responsable : si la plateforme n’est qu’un intermédiaire, c’est le vendeur tiers, pas elle.",
+   "Chez bol : la réclamation va au vendeur partenaire ; le paiement et le remboursement passent par bol.",
+   "Vendeur particulier : ni garantie légale ni droit de rétractation."
+  ],
   "sections": [
    {
-    "h": "Les informations à lire",
+    "h": "Ce que la place de marché doit vous dire",
     "p": [
-     "Nom de l’entreprise, pays, numéro de TVA, note et conditions de retour. Un vendeur professionnel doit être identifiable."
+     "Avant de valider l’achat, vous devez recevoir quatre informations, rappelle le SPF Économie : l’identité du vendeur, sa localisation, le rôle de la plateforme (vendeur ou intermédiaire) et la répartition des obligations entre les deux.",
+     "La place de marché doit aussi indiquer si le vendeur est un professionnel ou un particulier. La protection européenne des consommateurs ne joue que face à un professionnel : garantie légale de deux ans, 14 jours pour changer d’avis."
     ]
    },
    {
-    "h": "La garantie",
+    "h": "Qui est responsable",
     "p": [
-     "C’est le vendeur qui la doit. S’il est établi hors d’Europe, demandez-vous comment vous la feriez valoir."
+     "Si la plateforme vend elle-même, elle répond de votre droit de rétractation. Si elle n’est qu’un intermédiaire, c’est le vendeur tiers.",
+     "Les conditions de bol, dans leur version du 27 février 2026, l’écrivent ainsi : le contrat d’achat est conclu entre le client et l’autre vendeur, et bol n’y est pas partie. Pour une question ou une plainte sur le produit, le client doit s’adresser directement à ce vendeur.",
+     "Le paiement, lui, se fait uniquement à bol. En cas de rétractation, le vendeur doit rembourser au plus tard 14 jours après, et le montant vous revient par bol. Le retour s’annonce avec le bouton de retour de votre commande ; certains partenaires donnent ensuite leurs propres instructions."
     ]
    },
    {
-    "h": "Le prix",
+    "h": "Vérifier le vendeur",
     "p": [
-     "Pour un faible écart, le vendeur que vous pourrez recontacter est le meilleur choix."
+     "Un vendeur fiable indique le nom de l’entreprise, son adresse physique, une adresse e-mail et son numéro d’entreprise. Sur une place de marché, vérifiez qui vend le produit et quelle est l’adresse de l’entreprise, conseille le SPF Économie dans sa campagne de décembre 2026.",
+     "Un numéro d’entreprise belge se vérifie dans la Banque-Carrefour des Entreprises. Pour un vendeur d’un autre pays de l’Union, le portail européen BRIS relie les registres nationaux."
+    ]
+   },
+   {
+    "h": "Vendeur hors d’Europe et dropshipping",
+    "p": [
+     "Les règles européennes couvrent aussi un vendeur établi hors de l’Union qui vise les consommateurs européens. Mais faire valoir vos droits peut être difficile, puisqu’il n’est pas établi dans l’Union.",
+     "Même prudence avec le dropshipping, où le vendeur fait expédier le produit par son fournisseur : le SPF Économie a reçu 867 signalements à ce sujet en 2026, contre 263 en 2025. Avant de commander, regardez d’où part le produit, le délai de livraison et les conditions de retour."
     ]
    }
   ],
-  "sources": []
+  "questions": [
+   {
+    "q": "Qui est responsable quand j’achète à un vendeur tiers ?",
+    "r": "Le vendeur tiers, si la plateforme n’est qu’un intermédiaire : c’est lui qui répond de votre droit de rétractation. La plateforme doit vous dire quel est son rôle avant l’achat."
+   },
+   {
+    "q": "Que faire en cas de problème avec un vendeur partenaire de bol ?",
+    "r": "Adressez-vous d’abord au vendeur : selon les conditions de bol, le contrat est conclu avec lui. Le retour s’annonce dans votre compte bol et le remboursement passe par bol."
+   },
+   {
+    "q": "Un vendeur particulier doit-il une garantie ?",
+    "r": "Non. La garantie légale et le droit de rétractation ne valent que face à un vendeur professionnel. La place de marché doit vous signaler qu’une offre vient d’un particulier."
+   }
+  ],
+  "sources": [
+   {
+    "name": "SPF Économie, le droit de rétractation en dix questions",
+    "url": "https://news.economie.fgov.be/270126-un-achat-impulsif-vous-pouvez-changer-d-avis/"
+   },
+   {
+    "name": "SPF Économie, acheter en ligne sans mauvaises surprises",
+    "url": "https://news.economie.fgov.be/278168-comment-acheter-en-ligne-sans-mauvaises-surprises/"
+   },
+   {
+    "name": "L’Europe est à vous, vos droits en cas d’achats dans l’UE",
+    "url": "https://europa.eu/youreurope/citizens/consumers/shopping/shopping-consumer-rights/index_fr.htm"
+   },
+   {
+    "name": "bol, conditions générales de vente auprès de partenaires",
+    "url": "https://www.bol.com/be/fr/tc/algemene-voorwaarden-kopen-bij-andere-verkopers/"
+   },
+   {
+    "name": "SPF Économie, vérifier la réputation d’une boutique en ligne",
+    "url": "https://economie.fgov.be/fr/themes/line/commerce-electronique/webshops-securises/comment-verifier-la-reputation"
+   }
+  ]
  },
  {
   "slug": "faux-avis",
@@ -2062,30 +2357,83 @@ export const MORE: Guide[] = [
   "title": "Comment repérer de faux avis ?",
   "topic": "Sécurité",
   "cat": null,
-  "updated": "2026-11-29",
-  "description": "Lisez les avis moyens, les plus utiles. Méfiez-vous de dizaines d’avis très positifs publiés en peu de jours, avec des phrases semblables.",
-  "answer": "Lisez les avis moyens, les plus utiles. Méfiez-vous de dizaines d’avis très positifs publiés en peu de jours, avec des phrases semblables.",
+  "updated": "2026-12-22",
+  "description": "Les faux avis sont interdits en Belgique et un site doit dire s’il contrôle les siens. Les signes à repérer et où signaler un abus.",
+  "answer": "Méfiez-vous d’avis tous positifs, peu nombreux et qui se ressemblent : ce sont les signes que cite le SPF Économie. Regardez aussi si le site explique comment il contrôle ses avis : la loi l’oblige à le dire.",
+  "resume": [
+   "Les signes : des avis unanimement positifs, peu nombreux et similaires entre eux.",
+   "La loi : écrire ou commander un faux avis est une pratique commerciale trompeuse, interdite en Belgique.",
+   "La transparence : le site doit dire s’il vérifie que ses avis viennent de vrais clients.",
+   "Un abus : signalez-le sur ConsumerConnect, la plateforme du SPF Économie."
+  ],
   "sections": [
    {
-    "h": "Les signes",
+    "h": "Les signes d’un faux avis",
     "p": [
-     "Des notes parfaites sans détail, des photos identiques, des avis sur un autre produit."
+     "Le SPF Économie conseille de rester sur ses gardes devant des avis unanimement positifs, peu nombreux et similaires entre eux. Un site tout récent qui a déjà récolté beaucoup d’avis positifs doit aussi vous rendre prudent.",
+     "Pour une boutique, cherchez son nom avec « plaintes » ou « avis » dans un moteur de recherche. Pour un produit, lisez les avis moyens et regardez si le même défaut revient chez plusieurs marchands."
     ]
    },
    {
-    "h": "Ce qui aide",
+    "h": "Ce que la loi interdit",
     "p": [
-     "Les avis à trois étoiles décrivent souvent les vrais défauts. Cherchez le même défaut chez plusieurs marchands."
+     "En Belgique, une entreprise ne peut pas rédiger un avis en se faisant passer pour un consommateur, ni le faire écrire par ses employés ou par des tiers qui n’ont aucune expérience du produit. C’est une pratique commerciale trompeuse au sens du Code de droit économique.",
+     "Un site ne peut pas non plus présenter ses avis comme ceux de vrais utilisateurs sans prendre des mesures raisonnables pour que ce soit le cas. Ces règles viennent de la directive européenne 2019/2161, dite Omnibus."
+    ]
+   },
+   {
+    "h": "Ce que le site doit vous dire",
+    "p": [
+     "Un site qui publie des avis doit indiquer s’il applique ou non des contrôles pour s’assurer qu’ils viennent bien de clients. L’information doit être clairement visible, près des avis ou derrière un lien bien en vue.",
+     "S’il n’affiche qu’une sélection d’avis, il doit le dire et préciser lesquels il écarte. Un avis rémunéré doit être signalé comme tel, que l’auteur ait reçu de l’argent, le produit, une réduction ou un bon d’achat.",
+     "Des étoiles ou un label comme « jugé le meilleur » ne sont permis que si leur calcul peut être justifié de façon objective."
     ]
    },
    {
     "h": "La mention « achat vérifié »",
     "p": [
-     "Elle indique que l’auteur a acheté le produit. Elle ne garantit pas qu’il n’a pas été récompensé pour son avis."
+     "Pour le SPF Économie, un acheteur vérifié est une personne dont l’entreprise peut contrôler qu’elle a bien acheté ou utilisé le produit. La mention ne dit pas si l’auteur a été récompensé : c’est la mention d’avis rémunéré ou sponsorisé qui doit l’indiquer."
+    ]
+   },
+   {
+    "h": "Signaler un abus",
+    "p": [
+     "Signalez une pratique douteuse sur ConsumerConnect. L’Inspection économique du SPF Économie analyse le signalement et peut décider d’ouvrir une enquête."
     ]
    }
   ],
-  "sources": []
+  "questions": [
+   {
+    "q": "Les faux avis sont-ils interdits en Belgique ?",
+    "r": "Oui. Rédiger ou faire rédiger un avis en se faisant passer pour un consommateur est une pratique commerciale trompeuse, interdite par le Code de droit économique."
+   },
+   {
+    "q": "Que veut dire « achat vérifié » ?",
+    "r": "Que le site a pu contrôler que l’auteur a acheté ou utilisé le produit. Cela ne garantit pas qu’il n’a rien reçu en échange de son avis."
+   },
+   {
+    "q": "Où signaler de faux avis ?",
+    "r": "Sur ConsumerConnect, la plateforme de signalement du SPF Économie. L’Inspection économique peut ensuite ouvrir une enquête."
+   }
+  ],
+  "sources": [
+   {
+    "name": "SPF Économie, guidelines pour des avis en ligne fiables",
+    "url": "https://economie.fgov.be/fr/themes/entreprises/guidance/guidelines-pour-des-avis-en"
+   },
+   {
+    "name": "SPF Économie, guidelines Avis en ligne (PDF)",
+    "url": "https://economie.fgov.be/sites/default/files/Files/Entreprises/guidelines-avis-en-ligne.pdf"
+   },
+   {
+    "name": "SPF Économie, vérifier la réputation d’une boutique en ligne",
+    "url": "https://economie.fgov.be/fr/themes/line/commerce-electronique/webshops-securises/comment-verifier-la-reputation"
+   },
+   {
+    "name": "ConsumerConnect",
+    "url": "https://consumerconnect.be/fr"
+   }
+  ]
  },
  {
   "slug": "faux-sms-colis",
@@ -2129,30 +2477,88 @@ export const MORE: Guide[] = [
   "title": "Acheter un appareil d’occasion sans se faire avoir",
   "topic": "Sécurité",
   "cat": null,
+  "rayons": ["smartphones", "tablettes", "consoles"],
   "updated": "2026-12-22",
-  "description": "Voyez l’appareil, testez-le et payez à la remise. Un vendeur qui refuse la rencontre ou envoie un lien de paiement est un mauvais signe.",
-  "answer": "Voyez l’appareil, testez-le et payez à la remise. Un vendeur qui refuse la rencontre ou envoie un lien de paiement est un mauvais signe.",
+  "description": "Entre particuliers, ni garantie légale ni droit de rétractation : voyez l’appareil, testez-le et payez à la remise. Les vérifications pour un iPhone.",
+  "answer": "Voyez l’appareil, testez-le et payez à la remise : entre particuliers, vous n’avez ni garantie légale ni droit de rétractation. Un vendeur qui refuse la rencontre ou envoie un lien de paiement est un mauvais signe.",
+  "resume": [
+   "Vos droits : ni garantie légale de deux ans ni délai de 14 jours face à un particulier.",
+   "Le vendeur : un particulier qui tire un revenu de la revente compte comme un professionnel.",
+   "Un iPhone : n’achetez pas s’il affiche « iPhone verrouillé par le propriétaire ».",
+   "Le prix : comparez au prix du jour du même modèle neuf."
+  ],
   "sections": [
    {
-    "h": "Pour un téléphone",
+    "h": "Vos droits face à un particulier",
     "p": [
-     "Vérifiez qu’il n’est lié à aucun compte, que l’écran répond partout et que l’état de la batterie est correct. Demandez la facture."
+     "Les règles européennes de protection des consommateurs ne couvrent pas un produit d’occasion acheté à un particulier : pas de garantie légale de deux ans, et pas de délai de 14 jours pour changer d’avis, même si l’achat se fait en ligne.",
+     "Exception : un particulier qui exerce en réalité une activité commerciale, par exemple en remettant en état des téléphones pour les revendre et en tirer un revenu, est considéré comme un professionnel. Vos droits s’appliquent alors.",
+     "Sur une place de marché, le site doit indiquer si le vendeur est un professionnel ou un particulier."
     ]
    },
    {
-    "h": "Vos droits",
+    "h": "Avant de payer",
     "p": [
-     "Entre particuliers, la garantie légale de deux ans ne s’applique pas. La facture d’origine peut rester utile."
+     "Voyez l’appareil, testez-le et payez à la remise. Après un virement, aucun remboursement n’est possible si l’objet n’arrive pas, rappelle le CEC Belgique, qui conseille aussi de refuser un transfert d’argent.",
+     "Demandez la facture d’origine : elle montre où et quand l’appareil a été acheté."
+    ]
+   },
+   {
+    "h": "Vérifier un iPhone d’occasion",
+    "p": [
+     "Allumez-le. S’il affiche « iPhone verrouillé par le propriétaire », le verrouillage d’activation est actif : demandez au vendeur d’entrer son mot de passe pour le désactiver. Sinon, n’achetez pas, écrit Apple.",
+     "L’écran « Bonjour » en plusieurs langues indique que l’iPhone a été effacé : il faut le configurer pour le tester. S’il est protégé par un code, demandez au vendeur de l’effacer.",
+     "Une fois sur l’écran d’accueil, ouvrez Réglages, Général, puis Informations. Selon le modèle, une section « Historique des pièces et des réparations » indique si une pièce a été remplacée et si c’est une pièce Apple d’origine. « Aucune restriction de SIM » signifie que l’iPhone n’est pas bloqué chez un opérateur. L’état de la batterie se lit dans Réglages, Batterie.",
+     "Regardez aussi l’écran, les côtés et le dos : des dommages graves peuvent gêner le fonctionnement. Si la batterie ne se charge pas, n’achetez pas."
     ]
    },
    {
     "h": "Le bon prix",
     "p": [
-     "Comparez au prix du jour du neuf, sur sa fiche. Un appareil récent d’occasion est parfois proposé presque au même prix."
+     "Comparez au prix du jour du même modèle neuf, sur sa fiche. Comptez aussi ce que vous perdez : chez un marchand, même un appareil d’occasion est couvert par la garantie légale, que le vendeur peut limiter à un an au minimum."
     ]
    }
   ],
-  "sources": []
+  "questions": [
+   {
+    "q": "A-t-on une garantie sur un achat entre particuliers ?",
+    "r": "Non. La garantie légale de deux ans ne vaut que pour un achat auprès d’un vendeur professionnel."
+   },
+   {
+    "q": "Peut-on se rétracter après un achat à un particulier ?",
+    "r": "Non. Le délai de 14 jours ne s’applique pas aux biens achetés à un particulier, même en ligne."
+   },
+   {
+    "q": "Comment vérifier un iPhone d’occasion avant de l’acheter ?",
+    "r": "Allumez-le : s’il affiche « iPhone verrouillé par le propriétaire », ne l’achetez pas. Regardez ensuite l’état de la batterie et l’historique des pièces dans Réglages."
+   }
+  ],
+  "sources": [
+   {
+    "name": "L’Europe est à vous, vos droits en cas d’achats dans l’UE",
+    "url": "https://europa.eu/youreurope/citizens/consumers/shopping/shopping-consumer-rights/index_fr.htm"
+   },
+   {
+    "name": "L’Europe est à vous, retours",
+    "url": "https://europa.eu/youreurope/citizens/consumers/shopping/returns/index_fr.htm"
+   },
+   {
+    "name": "Centre européen des consommateurs Belgique, nouveaux droits européens des consommateurs",
+    "url": "https://www.cecbelgique.be/infos/2021/de-nouveaux-droits-europeens-pour-les-consommateurs-des-2022"
+   },
+   {
+    "name": "Apple, si vous voulez acheter un iPhone d’occasion",
+    "url": "https://support.apple.com/fr-be/104999"
+   },
+   {
+    "name": "Centre européen des consommateurs Belgique, payer sur Internet",
+    "url": "https://www.cecbelgique.be/themes/services-en-europe/paiement/payer-sur-internet"
+   },
+   {
+    "name": "SPF Économie, questions fréquentes sur la garantie légale",
+    "url": "https://economie.fgov.be/fr/themes/protection-des-consommateurs/garantie/questions-frequemment-posees"
+   }
+  ]
  },
  {
   "slug": "iphone-17-ou-attendre-iphone-18",

@@ -8,6 +8,10 @@ const QUAND = "src/app/quand-acheter/[slug]/page.tsx";
 export const PATCHS = [
   // Sélections à petit prix : pas de « en Belgique » dans le titre français.
   ["src/lib/collections.ts", "`${c.name} à moins de ${mx} € : prix du jour en Belgique`", "`${c.name} à moins de ${mx} € : prix du jour`"],
+  // Pages de marque et « meilleur pas cher » : pas de « Belgique » dans le titre ni le H1 français (40 pages /fr/marque/ sur 40 le portaient).
+  ["src/lib/collections.ts", "title: `${b} Belgique : prix, promos et soldes`", "title: `${b} : prix, promos et soldes`"],
+  ["src/app/marque/[slug]/page.tsx", "h1={`${c.h1} : prix et baisses en Belgique`}", "h1={`${c.h1} : prix et baisses`}"],
+  ["src/lib/pas-cher.ts", "top ${n} au prix d’aujourd’hui en Belgique`", "top ${n} au prix d’aujourd’hui`"],
   // Assistant d'achat en France : données construites ici sous /fr/api/ (scripts/france.mjs, ASSISTANT), offres livrables en France, pays envoyé au serveur.
   ["src/components/Assistant.tsx", "fetch(`/api/assistant-rayon/${s}.json`)", "fetch(`/fr/api/assistant-rayon/${s}.json`)"],
   ["src/components/Assistant.tsx", 'fetch("/api/assistant.json")', 'fetch("/fr/api/assistant.json")'],

@@ -5,7 +5,7 @@ const KEY = "3aa1ae28757ff51e4f4707c3baf14a87", today = new Date().toISOString()
 // Produits dont le prix a changé aujourd'hui. Les adresses néerlandaises n'ont pas le même nom, mais finissent par le même numéro.
 const moved = new Set(), ids = new Set(), fin = (s) => s.split("-").at(-1);
 for (const f of await fs.readdir(new URL("../data/products/", import.meta.url))) { const p = JSON.parse(await fs.readFile(new URL(`../data/products/${f}`, import.meta.url))), h = p.history; if (h.at(-1).d === today && (h.length < 2 || h.at(-1).p !== h.at(-2).p)) { moved.add(p.slug); ids.add(fin(p.slug)); } }
-for (const [HOST, PROD, PAS] of [["quandacheter.com", /\/produit\/([^/]+)/, /\/guides\/.|contact|mentions|robot/], ["wanneerkopen.com", /\/product\/([^/]+)/, /\/gidsen\/.|contact|colofon|robot/]]) {
+for (const [HOST, PROD, PAS] of [["quandacheter.com", /\/produit\/([^/]+)/, /contact|mentions|robot/], ["wanneerkopen.com", /\/product\/([^/]+)/, /contact|colofon|robot/]]) {
   try {
     const map = await (await fetch(`https://${HOST}/sitemap.xml`)).text(), urls = [...map.matchAll(/<loc>([^<]+)/g)].map((m) => m[1]);
     const list = urls.filter((u) => { const s = u.match(PROD)?.[1]; return all || (s ? (moved.has(s) || ids.has(fin(s))) : !PAS.test(u)); }).slice(0, 9999);

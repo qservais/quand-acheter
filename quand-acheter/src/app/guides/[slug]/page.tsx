@@ -42,7 +42,9 @@ const points = (g: NonNullable<ReturnType<typeof get>>): [string, string][] => g
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const g = get((await params).slug); if (!g) return {};
   // Guide du silo TV sans données suffisantes (lib/guides-silos, guideOk) : en ligne, hors index et hors plan du site.
-  return { ...share({ title: g.title, description: g.description, path: `/guides/${g.slug}/`, img: `guide-${g.slug}` }), ...(guideOk(g) ? {} : { robots: { index: false, follow: true } }) };
+  // La version Markdown du guide (/md/guides/<slug>.md) est annoncée aux assistants par <link rel="alternate" type="text/markdown">.
+  const m = share({ title: g.title, description: g.description, path: `/guides/${g.slug}/`, img: `guide-${g.slug}` });
+  return { ...m, alternates: { ...m.alternates, types: { "text/markdown": `/md/guides/${g.slug}.md` } }, ...(guideOk(g) ? {} : { robots: { index: false, follow: true } }) };
 }
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const g = get((await params).slug); if (!g) notFound();

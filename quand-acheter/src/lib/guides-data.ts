@@ -404,7 +404,7 @@ export const MORE: Guide[] = [
    {
     "h": "Ce qui fait renoncer à plus grand",
     "p": [
-     "Vérifiez la largeur du meuble : les pieds d’un grand modèle sont parfois placés aux extrémités. Pensez aussi à la hauteur : le centre de l’image doit rester proche du niveau des yeux."
+     "Vérifiez la largeur du meuble, car les pieds d’un grand modèle sont parfois placés aux extrémités. Pensez aussi à la hauteur : le centre de l’image doit rester proche du niveau des yeux."
     ]
    },
    {
@@ -633,7 +633,7 @@ export const MORE: Guide[] = [
    {
     "h": "Avant d’acheter",
     "p": [
-     "Mesurez la largeur du téléviseur et la hauteur disponible sous l’écran : une barre trop haute cache le capteur de la télécommande."
+     "Mesurez la largeur du téléviseur et la hauteur disponible sous l’écran. Une barre trop haute cache le capteur de la télécommande."
     ]
    }
   ],
@@ -928,7 +928,7 @@ export const MORE: Guide[] = [
    {
     "h": "L’autonomie",
     "p": [
-     "Apple annonce de 18 à 50 heures d’autonomie selon le modèle d’Apple Watch. Garmin annonce jusqu’à 14 jours pour sa Forerunner 255, une montre de sport."
+     "Apple annonce de 18 à 50 heures selon le modèle d’Apple Watch. Garmin annonce jusqu’à 14 jours pour sa Forerunner 255, une montre de sport."
     ]
    },
    {
@@ -1052,7 +1052,7 @@ export const MORE: Guide[] = [
    {
     "h": "Le prix",
     "p": [
-     "Comparez un Chromebook et un PC Windows au même prix : mémoire, stockage et date de fin des mises à jour."
+     "Comparez la mémoire, le stockage et la date de fin des mises à jour d’un Chromebook et d’un PC Windows au même prix."
     ]
    }
   ],
@@ -1439,7 +1439,7 @@ export const MORE: Guide[] = [
    {
     "h": "Lire l’étiquette énergie",
     "p": [
-     "Depuis 2021, l’étiquette européenne va de A à G et donne la consommation en kWh : pour 100 cycles sur un lave-linge ou un lave-vaisselle, par an sur un réfrigérateur ou un congélateur. Comparez ce chiffre plutôt que la lettre seule."
+     "Depuis 2021, l’étiquette européenne va de A à G et donne la consommation en kWh, pour 100 cycles sur un lave-linge ou un lave-vaisselle et par an sur un réfrigérateur ou un congélateur. Comparez ce chiffre plutôt que la lettre seule."
     ]
    },
    {

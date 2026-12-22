@@ -28,6 +28,8 @@ function transformer(f, src) {
     const morceaux = (t) => t.split(/(\{\d+(?:~[^}]*)?\})/).filter((x) => x !== "").map((x) => { const m = x.match(/^\{(\d+)(?:~([^}]*))?\}$/); return m ? { i: Number(m[1]), x: m[2] } : { t: x }; });
     const v = (n) => {
       if (ts.isImportDeclaration(n) || ts.isLiteralTypeNode(n) && !estAxe(n)) return n;
+      // Gabarit étiqueté (String.raw d'une expression régulière, config/merchants.mjs SUIVI) : laissé tel quel. Recréé, il perd ses « \ » et la règle des liens rémunérés ne reconnaît plus Awin ni Daisycon.
+      if (ts.isTaggedTemplateExpression(n)) return n;
       // Ponctuation néerlandaise : pas d'espace avant « : ; ? ! ». Une espace écrite en dur dans le JSX ({"\u00a0"}: ou {" "}:), hors des textes du dictionnaire, disparaît.
       if (ts.isJsxExpression(n) && n.expression && ts.isStringLiteral(n.expression) && /^[ \u00a0\u202f]$/.test(n.expression.text) && n.parent && (ts.isJsxElement(n.parent) || ts.isJsxFragment(n.parent))) {
         const ch = n.parent.children, s = ch[ch.indexOf(n) + 1]; if (s && ts.isJsxText(s) && /^[:;?!]/.test(s.text)) return F.createJsxExpression(undefined, F.createStringLiteral("")); }
@@ -95,3 +97,7 @@ const oublies = [...manque].filter(([k]) => visible(k) || true);
 if (process.env.CLES) fs.writeFileSync(process.env.CLES, JSON.stringify(oublies, null, 1));
 console.log(`[nl] ${vus.size} textes traduits, ${oublies.length} manquants`); if (oublies.length) console.log(oublies.slice(0, Number(process.env.NL_TOUT) || 15).map(([k, f]) => `  ${f} : ${k.slice(0, 100)}`).join("\n"));
 if (process.env.STRICT && oublies.length) process.exit(1);
+// Garde-fou : la règle des liens rémunérés doit survivre à la traduction. Le 22/12/2026, SUIVI (String.raw) sortait d'ici sans ses « \ » :
+// wanneerkopen.com n'émettait plus aucun lien Awin ni Daisycon. Mieux vaut une construction en échec qu'un site sans lien payé.
+{ const { estSuivi } = await import(`${path.join(DEST, "config", "merchants.mjs")}?${Date.now()}`);
+  for (const u of ["https://www.awin1.com/cread.php?awinmid=85165&awinaffid=1&ued=x", "https://jdt8.net/c/?si=17333&li=1", "https://partner.bol.com/click/click?p=2"]) if (!estSuivi(u)) throw new Error(`[nl] lien rémunéré non reconnu après traduction : ${u}`); }

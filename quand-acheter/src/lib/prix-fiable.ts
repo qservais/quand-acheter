@@ -12,7 +12,9 @@ const J = 864e5, jour = (d: string) => Date.parse(d.slice(0, 10));
 const dernier = () => jour(meta().lastRun ?? new Date().toISOString());
 // Nos propres relevés (sans les prix d'archive).
 export const propres = (p: Product) => p.history.filter((h) => !h.a);
-const releves = (p: Product, o: Offer) => o.own ? new Set(propres(p).map((h) => h.d)).size : new Set((o.pts ?? []).filter((x) => !x[2]).map((x) => x[0])).size;
+// Offre d'un autre magasin (flux, pages de rayon) : son historique ne garde que les changements de prix, un prix stable relevé chaque jour n'y a qu'un point.
+// On compte donc les jours entre son premier point et sa dernière vue, pas les points : sinon 85 % des offres fraîches en stock n'étaient jamais « fiables ».
+const releves = (p: Product, o: Offer) => { if (o.own) return new Set(propres(p).map((h) => h.d)).size; const l = (o.pts ?? []).filter((x) => !x[2]); return l.length ? Math.round((jour(o.date) - jour(l[0][0])) / J) + 1 : 0; };
 // Fiche vue au dernier relevé ou dans les FRAIS_JOURS jours d'avant (prix du magasin de la fiche).
 export const frais = (p: Product) => dernier() - jour(p.lastSeen) <= FRAIS_JOURS * J;
 // Offre qui peut porter un « dès … » : par défaut l'offre affichée de la fiche (lib/offers, best).

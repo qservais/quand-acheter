@@ -79,5 +79,3 @@ export function decembreJanvier(now = new Date()) {
     if (!d.length || !j.length) continue; const md = Math.min(...d.map((x) => x.p)), mj = Math.min(...j.map((x) => x.p)); ecarts.push(mj / md - 1); if (mj <= md * 0.99) moins++; }
   return { edition: h, decembre: [de, a] as [string, string], n: ecarts.length, moins, mediane: med(ecarts), ok: ecarts.length >= DJ_MIN };
 }
-// Guide « décembre ou janvier » : ouvert aux moteurs seulement quand la comparaison est chiffrée.
-export const blocOk = (bloc?: string) => bloc !== "decembre" || decembreJanvier().ok;

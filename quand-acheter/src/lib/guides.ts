@@ -17,7 +17,7 @@ export type Guide = { slug: string; topic: string; cat?: string | null; short: s
 const SPF = { name: "SPF Économie : ventes en soldes", url: "https://economie.fgov.be/fr/themes/ventes/formes-de-vente/ventes-en-soldes" };
 const SOLDES: Guide[] = [
   { slug: "acheter-decembre-ou-attendre-soldes", topic: "Prix et promos", short: "Décembre ou soldes de janvier ?", title: "Acheter en décembre ou attendre les soldes de janvier ?", updated: "2026-12-22", bloc: "decembre",
-    description: "Ce que la loi permet en décembre, ce que les soldes changent pour le high-tech, et les rayons où des prix baissent déjà.",
+    description: "Ce que la loi permet en décembre, ce que les soldes changent pour le high-tech, et comment vérifier un prix sur ses 30 derniers jours.",
     answer: "Pour le high-tech et l’électroménager, décembre n’est pas un mois perdu : la période d’attente ne vise que la mode. Achetez si le prix du jour est au plus bas des 30 derniers jours ; sinon, créez une alerte et attendez janvier.",
     sections: [
       { h: "Ce que la période d’attente interdit", p: ["Le mois qui précède les soldes, les vendeurs de vêtements, de chaussures et de maroquinerie ne peuvent pas annoncer de réductions. Les autres produits ne sont pas visés : un téléviseur ou un aspirateur peut baisser en décembre, si la réduction est calculée sur le prix le plus bas des 30 jours précédents."] },
@@ -65,14 +65,14 @@ const FIRST: Guide[] = [
       { h: "Ajoutez la livraison et le retour", p: ["Le prix à comparer est celui du panier. Un achat en ligne dans l’Union européenne donne en principe 14 jours pour se rétracter, et un produit neuf bénéficie d’au moins deux ans de garantie légale."] }],
     questions: [{ q: "Comment repérer une vraie réduction sur une machine à café ?", r: "Comparez le prix du jour au plus bas des 30 jours précédents, affiché sur la fiche ; ne comptez pas le café ou les accessoires offerts." }],
     sources: [{ name: "Directive (UE) 2019/2161", url: "https://eur-lex.europa.eu/eli/dir/2019/2161/oj" }, SPF] },
-  { slug: "eviter-faux-sites", topic: "Sécurité", short: "Éviter les faux sites", title: "Comment repérer une fausse boutique en ligne ?", updated: "2026-11-29",
-    description: "Les signes d’un faux site marchand et les vérifications à faire avant de payer.",
+  { slug: "eviter-faux-sites", topic: "Sécurité", short: "Éviter les faux sites", title: "Comment repérer une fausse boutique en ligne ?", updated: "2026-12-22",
+    description: "Prix très inférieur aux autres, paiement par virement seulement, aucun numéro d’entreprise : les signes d’un faux site, à vérifier avant de payer.",
     answer: "Méfiez-vous d’un prix très inférieur à tous les autres, d’un paiement par virement uniquement et d’un site sans adresse ni numéro d’entreprise. Vérifiez le vendeur avant de payer.",
     sections: [
       { h: "Vérifiez l’entreprise", p: ["Un vendeur belge affiche son nom, son adresse et son numéro d’entreprise. Vous pouvez chercher ce numéro dans la Banque-Carrefour des Entreprises."] },
       { h: "Choisissez un paiement protégé", p: ["Préférez une carte ou un service qui permet de contester le paiement. Un vendeur qui n’accepte que le virement vous laisse peu de recours."] },
       { h: "En cas de doute", p: ["Signalez le site au SPF Économie et prévenez votre banque dès que possible si vous avez payé."] }],
-    sources: [{ name: "Banque-Carrefour des Entreprises", url: "https://kbopub.economie.fgov.be/kbopub/zoeknummerform.html?lang=fr" }, { name: "ConsumerConnect", url: "https://consumerconnect.be" }] },
+    sources: [{ name: "Banque-Carrefour des Entreprises", url: "https://kbopub.economie.fgov.be/kbopub/zoeknummerform.html?lang=fr" }, { name: "ConsumerConnect", url: "https://consumerconnect.be/fr" }] },
 ];
 // Guides « annuels » : {an} dans le titre et la description devient l'année d'achat (en décembre, déjà l'année suivante),
 // comme sur les pages « Quand acheter ». Seuls les guides marqués « annuel » (contenu revu) en profitent ; les autres gardent leur année écrite.

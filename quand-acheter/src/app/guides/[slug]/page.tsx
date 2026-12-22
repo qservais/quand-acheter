@@ -18,7 +18,7 @@ import { SILO } from "@/lib/consoles-silo";
 import { indexee } from "@/lib/indexee";
 import { page as share } from "@/lib/share";
 import { notFound } from "next/navigation";
-import { GUIDES, type Guide } from "@/lib/guides";
+import { GUIDES } from "@/lib/guides";
 import ProductCard from "@/components/ProductCard";
 import { deals, offreBaisse } from "@/lib/deals";
 import { populaire } from "@/lib/populaires";
@@ -40,12 +40,12 @@ const coupe = (t: string): [string, string] => { const m = t.match(/^(.{2,48}?)\
 const points = (g: NonNullable<ReturnType<typeof get>>): [string, string][] => g.resume?.map(coupe) ?? g.sections.map((s) => [s.h, phrase(s.p[0])]);
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const g = get((await params).slug); if (!g) return {};
-  // Guide d'un silo (soldes, TV) sans données suffisantes (lib/guides-silos, guideOk) : en ligne, hors index et hors plan du site.
+  // Guide du silo TV sans données suffisantes (lib/guides-silos, guideOk) : en ligne, hors index et hors plan du site.
   return { ...share({ title: g.title, description: g.description, path: `/guides/${g.slug}/`, img: `guide-${g.slug}` }), ...(guideOk(g) ? {} : { robots: { index: false, follow: true } }) };
 }
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const g = get((await params).slug); if (!g) notFound();
-  const sum = points(g), pub = (g as Guide & { published?: string }).published;
+  const sum = points(g), pub = g.published;
   const ld = { "@context": "https://schema.org", "@type": "Article", headline: g.title, description: g.description, abstract: sum.map(([b, t]) => b ? b + DP + t : t).join(" "), dateModified: g.updated, ...(pub ? { datePublished: pub } : {}), inLanguage: "fr-BE", mainEntityOfPage: `${SITE_URL}/guides/${g.slug}/`, articleSection: g.topic, image: { "@type": "ImageObject", url: `${SITE_URL}/partage/guide-${g.slug}.png`, width: 1200, height: 630 }, author: { "@type": "Organization", name: SITE_NAME, url: `${SITE_URL}/` }, publisher: { "@id": `${SITE_URL}/#org` }, reviewedBy: { "@id": `${SITE_URL}/#org` }, publishingPrinciples: `${SITE_URL}/methodologie/` };
   const c = g.cat ? category(g.cat) : undefined, here = c ? byCategory(c.slug).filter((p) => inStock(p) && p.image).map(withVerdict) : [], prices = here.map((p) => p.v.current).sort((a, b) => a - b);
   // « Mis à jour » reste la date du texte (et dateModified aussi) : seuls les prix du guide changent à chaque relevé, on l'écrit à part.
@@ -59,7 +59,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const deGamme = new Set(gammes.flatMap(({ m }) => m.list.map((p) => p.id))), rang = (p: (typeof here)[number]) => [Number(deGamme.has(p.id)), Number(populaire(p)), off(p), p.history.length];
   const seen = new Set<string>(), picks = here.filter((p) => !pris.has(p.id)).toSorted((a, b) => { const x = rang(a), y = rang(b); for (let i = 0; i < x.length; i++) if (x[i] !== y[i]) return y[i] - x[i]; return 0; }).filter((p) => { const k = p.name.split(" ").slice(0, 3).join(" "); return !seen.has(k) && !!seen.add(k); }).slice(0, 4);
   // Guide sans rayon propre : les rayons dont il parle (champ « rayons »), pour ne pas finir sur la liste de tous les rayons.
-  const rayons = ((g as Guide & { rayons?: string[] }).rayons ?? []).flatMap((s) => category(s) ?? []);
+  const rayons = (g.rayons ?? []).flatMap((s) => category(s) ?? []);
   // Titre en forme de question sans FAQ écrite : la question (titre) et sa réponse (chapeau) sont déjà sur la page.
   const faq = g.questions?.length ? g.questions : /\?\s*$/.test(g.title) ? [{ q: g.title, r: g.answer }] : [];
   // Les suivants du même thème d'abord : chaque guide reçoit ainsi des liens.

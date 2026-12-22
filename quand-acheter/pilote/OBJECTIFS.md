@@ -28,9 +28,10 @@ Relevés chaque jour dans `pilote/metriques/AAAA-MM-JJ.json`. Le bilan de la sem
 | 4 | Commissions de la semaine (en attente + validées) | Awin, bol (rapports chiffrés, jamais en clair dans le dépôt) | ~0 € | 20 €/sem. | 150 €/sem. |
 | 5 | Santé : relevé du jour fait, publication réussie, fiches à jour | GitHub Actions, `data/meta.json` | — | 7 jours sur 7 | 7 jours sur 7 |
 
-Marchands qui paient aujourd'hui : **Coolblue** (Awin 85165), **bol** (partenaire 1565503), **Amazon.com.be** (tag `quandacheter-21`, lien de recherche dans `src/lib/market.ts`).
-En attente chez Awin (liste à jour chaque matin dans `metriques/<jour>.json`, champ `awin`) : La Redoute, Fnac, Zooplus BE, DreamLand, Startselect, Kenwood, De'Longhi, Back Market, KitchenAid, AEG, AEG Shop, Electro Depot, Sony, Maxi Zoo, tink, Pro Breeze.
-**Refusé** (7 décembre 2026) : le magasin d'électroménager dont les fiches ont été retirées du site le 15 décembre 2026 (redirigées vers la fiche partenaire du même produit, sinon vers le rayon : `worker/retires.json`).
+Marchands qui paient aujourd'hui (`config/merchants.mjs`, `estRemunere`) : **Coolblue** (Awin 85165), **bol** (partenaire 1565503), **Vanden Borre** (Awin 12677, depuis le 21 décembre 2026), **DreamLand** (Awin 16159), **Conrad** (Awin 127983), **LG** (Awin 129095), **Joybuy** (Awin 123930 ; absent du relevé Awin belge, à vérifier dans Awin), **Lotana** (Daisycon 17333), **LEGO.com** (Daisycon 18488) et, sur la variante France, **Costway** (Effinity).
+En attente chez Awin (liste à jour chaque matin dans `metriques/<jour>.json`, champ `awin`) : La Redoute, Fnac, Zooplus BE, Startselect, Kenwood, De'Longhi, Back Market, KitchenAid, AEG, AEG Shop, Electro Depot, Sony, Maxi Zoo, Pro Breeze. Acceptés mais pas encore branchés : tink BE (86417), Honor BENELUX (130001).
+**Refusé** (21 décembre 2026) : Amazon (programme Partenaires). Ses liens sont masqués (`AMAZON_MASQUE` dans `config/merchants.mjs`) ; le pilote compte encore ses anciens clics comme payés.
+Vanden Borre, refusé le 7 décembre 2026 et retiré du site le 15, est revenu le 21 décembre par Awin (annonceur 12677, #464) : ses fiches sont de nouveau en ligne.
 Sans commission (aucun lien sortant émis, règle `lienRemunere` de `config/merchants.mjs`) : IKEA, Steam, Mr Bricolage, Maxi Zoo, Zooplus FR, Gomibo, Alternate.
 
 Commissions Amazon BE : 14 % mode, montres, bagagerie ; 10 % maison, jouets, animaux, bricolage, beauté, sport, bébé ; 6 % électronique et le reste.

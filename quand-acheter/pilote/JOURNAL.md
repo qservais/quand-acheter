@@ -24,6 +24,29 @@ Le bilan du lundi ajoute : les 5 chiffres sur 7 jours comparés à la semaine d'
 
 ---
 
+## 2026-12-22 — normal (premier jour)
+
+**État** : ✅ tout tourne. Relevé fait (`lastRun` 22/12 02:51, relevé de 07:50 réussi), flux bol (07:45) et flux bol/Awin appliqués (06:45), publications réussies (05:53, 06:50, 06:54 ; plusieurs annulées par la suivante, normal), les deux sites en 200.
+**Chiffres d'hier (21/12)** : 12 visites BE dans Web Analytics (24 la veille) · **8 clics** (26 la veille) · 100 % payés (bol 3, Amazon BE 1, Amazon.fr 1, Coolblue 1, DreamLand 1, Vanden Borre 1) · relevé ok · publication ok. Tous les clics viennent de quandacheter.com. Awin : 0 vente sur 7 jours. bol : 6 ventes ouvertes sur 7 jours, rapport importé hier (18:25). Daisycon : LEGO et Lotana acceptés, 8 en attente, 0 vente. Objectif ×3 : 8 clics payés (base 56 : ×0,14 ; cible 170) ; 6 ventes sur 7 jours (base 8 : ×0,75 ; cible 24). Premier jour complet sans Amazon : la chute des clics était attendue (12 Amazon sur 26 la veille), le reste baisse aussi avec les visites.
+**Le propriétaire a fusionné 5 PR ce matin** :
+- #469 Amazon.fr de retour (sa réponse sur #463 : « France c'est toujours ok, c'était que Belgique »). Amazon.com.be, .nl et .de restent masqués.
+- #466 wanneerkopen.com : la traduction cassait la règle des liens payés (`awinmid=\d` devenu `awinmid=d`), si bien qu'aucun lien Coolblue, Vanden Borre, DreamLand, Conrad ou LG ne sortait sur le site néerlandais, seulement bol. C'est sans doute une cause des 0 vente Awin sur 7 jours (toutes les ventes Awin venaient de wanneerkopen.com). Un garde-fou arrête maintenant la construction si ça recommence.
+- #467 soldes, « Quand acheter », listes et fiche (boutons et magasins plus haut) ; #468 et #470 guides.
+**Contrôle des actions passées** :
+- #469 Amazon.fr — attendu : des clics Amazon.fr reviennent (11 par jour avant le 21/12). Contrôle : 26/12.
+- #466 liens Awin sur wanneerkopen.com — attendu : des clics Coolblue/Vanden Borre/DreamLand depuis wanneerkopen.com (0 hier), et une vente Awin avant le 5/01. Contrôle : 29/12.
+- #460 verdict cliquable — `div.pp-call` : 18 morts + 2 rageurs sur 7 jours (28 + 3 la semaine d'avant), en baisse ; la fiche a encore changé ce matin (#467). Contrôle : 27/12.
+- #461 / #455 liens bol NL — contrôle : 26/12 et 27/12.
+- #408 titre « Décrivez votre besoin » — contrôle : 23/12.
+- #437 Conrad BE — 0 clic hier. Contrôle : 24/12 ; sans doute faussé, Conrad n'avait aucun lien sur wanneerkopen.com avant #466.
+- #185 pages soldes — positions le 24/12, visites le 5/01.
+**Fait aujourd'hui** : rien. Le propriétaire vient de changer fiches, listes, soldes, guides et liens payés : une PR du pilote sur ces fichiers croiserait les siennes, et on ne pourrait plus mesurer l'effet de chacune. On mesure d'abord. Fin du rodage : le pilote peut désormais fusionner seul les PR qui respectent la section 4.
+**En attente du propriétaire** : #463 (à décider) a sa réponse pour la France ; reste à savoir s'il veut postuler à d'autres magasins français (Cdiscount, Boulanger, Fnac, LDLC). #456 (clics des robots) reste son brouillon.
+**Réponses au propriétaire** : #463 — réponse lue, déjà appliquée par #469. Aucune demande sur la page pilote.
+**Usage** : fiches produit sur 7 jours : 1 278 vues (1 445 avant), rebond 57 % (27,8 %), `d75` 39 % (4,3 %). Des écarts aussi forts viennent surtout du changement de public (robots, toutes les entrées « directes ») : on ne conclut rien avant #456.
+**Recherche** : 468 clics en 28 jours sur quandacheter.com (position 13,5), 59 sur wanneerkopen.com. `/soldes/` en position 8,6 à 9,2 sur 3 recherches « soldes … 2027 belgique » (722 affichages, 0 clic) : ça devrait bouger quand les soldes approchent.
+**Prochaine idée** : demain, vérifier sur une fiche belge vue depuis la France que le lien Amazon.fr réapparaît, et compter les clics Awin de wanneerkopen.com ; puis, si les fiches se stabilisent, un lien bol ou Coolblue en repli là où Amazon BE était le seul lien.
+
 ## 2026-12-21 — rodage (dernier jour) · bilan de la semaine
 
 **État** : ⚠️ tout tourne, mais Amazon est masqué depuis ce matin. Relevé fait (`lastRun` 21/12 04:08, relevé de 07:50 réussi), flux bol de 07:47 et flux bol/Awin appliqués (07:51), publications réussies (06:14, 06:50, 07:52), les deux sites en 200.

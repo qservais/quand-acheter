@@ -3,7 +3,7 @@
 // Le pays vient de Cloudflare (/cdn-cgi/trace, même site) et reste en mémoire de session. Rien d'autre n'est lu ni envoyé.
 // Pas de redirection : la page belge reste lisible, et les robots (qui ne visitent pas depuis la France) voient la même page.
 (function () {
-  var d = document, TAG = "quandachete0c-21", AMAZON = false, // false : Amazon masqué (config/merchants.mjs, AMAZON_MASQUE)
+  var d = document, TAG = "quandachete0c-21", AMAZON = true, // Amazon.fr actif (compte Partenaires français) ; false le masque. Amazon.com.be reste masqué (config/merchants.mjs, AMAZON_MASQUE)
     FR = /^(FR|MC|RE|GP|MQ|GF|YT)$/;
   var LIVRE = /^(Gomibo|Lotana|Steam|Costway|Amazon\.fr)$/; // magasins suivis qui livrent la France (config/merchants.mjs, livre)
   if (d.documentElement.lang !== "fr-BE" || location.pathname.indexOf("/fr/") === 0) return;

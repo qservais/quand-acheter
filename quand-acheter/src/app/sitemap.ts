@@ -31,7 +31,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [...["", "/produits", "/baisses", "/barometre", "/quand-acheter", "/moins-cher", "/cyber-monday", "/soldes", "/idees-cadeaux", "/cuisine", "/comparer", "/marque", "/magasin", "/meilleur"].map((x) => ({ url: u(x), lastModified: all })),
     ...["/calendrier", "/ajouter", "/contact", "/a-propos", "/methodologie", "/mentions-legales", "/confidentialite", "/robot", ...(STORE ? ["/extension"] : [])].map((x) => ({ url: u(x) })), { url: u("/guides"), lastModified: guides },
     ...categories.map((c) => ({ url: u(`/meilleur-moment-pour-acheter/${c.slug}`), lastModified: latest(byCategory(c.slug)) })),
-    ...rayonsSoldes().map((c) => ({ url: u(`/soldes/${c.slug}`), lastModified: latest(byCategory(c.slug)) })),
+    // wanneerkopen.com, déclassé pendant la mise à jour anti-spam de Google des 8-9 décembre 2026 : les gabarits néerlandais les plus minces (soldes par rayon, sélections) restent en ligne mais fermés aux moteurs.
+    ...((LANGUE as string) === "nl" ? [] : rayonsSoldes().map((c) => ({ url: u(`/soldes/${c.slug}`), lastModified: latest(byCategory(c.slug)) }))),
     // Filles du silo soldes (lib/soldes-silo) : en français seulement (absentes du site néerlandais), indexables seulement.
     ...(LANGUE === "fr" ? [{ url: u("/soldes/dates"), lastModified: all }, { url: u("/soldes/periode-d-attente"), lastModified: all },
       ...(vraiesPromosOk() ? [{ url: u("/soldes/vraies-promos"), lastModified: latest(vraiesPromos().map((x) => x.p)) }] : []),
@@ -42,7 +43,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Page d'entrée du silo électroménager (lib/silo-electro) : site belge en français, indexable seulement.
     ...(LANGUE === "fr" && PAYS === "BE" && hubOk() ? [{ url: SITE_URL + ELECTRO, lastModified: all }] : []),
     ...(mazout() ? [{ url: SITE_URL + ADRESSE, lastModified: mazout()!.jour }] : []),
-    ...collections().filter((c) => c.ok).map((c) => ({ url: SITE_URL + c.path, lastModified: latest(c.items) })),
+    ...collections().filter((c) => c.ok && !((LANGUE as string) === "nl" && c.path.startsWith("/selection/"))).map((c) => ({ url: SITE_URL + c.path, lastModified: latest(c.items) })),
     ...magasins().filter((m) => m.ok).map((m) => ({ url: SITE_URL + m.path, lastModified: latest(m.items) })),
     ...[coffrets(), ...pagesCoffrets()].filter((x) => x.ok).map((x) => ({ url: SITE_URL + x.path, lastModified: latest(x.items) })),
     // Prochaines sorties de cartes : seulement les jeux avec au moins 2 dates officielles à venir et un rayon garni.

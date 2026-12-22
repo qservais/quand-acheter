@@ -52,6 +52,9 @@ export default {
     const u = new URL(request.url), chemin = u.pathname.replace(/\/+$/, "") || "/", mod = ROUTES[chemin];
     if (!mod) {
       const r = retire(u.pathname, env); if (r) return Response.redirect(new URL(r, u).href, 301);
+      // Variante France : une jumelle fermée par un seuil (moins de 3 fiches livrables en France, src/lib/france.ts) mène à la page belge au lieu d'un 404.
+      // /fr/quand-acheter/ps5/, que Google servait à la France depuis le 16/12/2026, répondait 404. En 302 : la jumelle peut rouvrir.
+      const j = env.PAYS === "FR" && u.pathname.match(/^\/fr(\/(?:quand-acheter|comparer|produit)\/[a-z0-9-]+)\/?$/); if (j) return Response.redirect(new URL(`${j[1]}/`, u).href, 302);
       // Aucun fichier à cette adresse (wrangler.jsonc : pas de not_found_handling, sinon Cloudflare sert la page 404 sans appeler ce script,
       // et les redirections ci-dessus ne partent jamais) : notre page 404 (celle de /fr/ sur la variante France), avec le code 404.
       const rep = await env.ASSETS.fetch(request); if (rep.status !== 404) return rep;

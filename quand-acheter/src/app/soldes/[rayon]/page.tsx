@@ -29,7 +29,9 @@ export async function generateMetadata({ params }: { params: Promise<{ rayon: st
   const pr = promos(suivis(c.slug))[0], bas = minuscule(c.name);
   const title = (enSoldes() ? [`Soldes ${bas} ${year} : les vraies remises du jour`, `Soldes ${bas} ${year} : vraies remises`] : pr ? [`Soldes ${bas} ${year} : promos du jour et prix à viser`, `Soldes ${bas} ${year} : promos et prix à viser`] : [`Soldes ${bas} ${year} : les prix à viser en Belgique`, `Soldes ${bas} ${year} : les prix à viser`]).find((t) => t.length <= 70) ?? `Soldes ${bas} ${year}`;
   const ref = enSoldes() || !pr ? "" : `En promo aujourd’hui : ${brief(pr.p.name, 44)}, −${Math.round(pr.off * 100)} % par rapport au plus bas des 30 jours précédents (${rond(pr.bas)}). `;
-  return share({ title, description: ref + `${c.name} en Belgique : le prix du jour comparé au plus bas relevé des 30 jours précédents, comme le veut la règle belge des réductions. Soldes du ${date(s.from)} au ${date(s.to)}.`, path: `/soldes/${c.slug}/`, img: `soldes-${c.slug}` });
+  const m = share({ title, description: ref + `${c.name} en Belgique : le prix du jour comparé au plus bas relevé des 30 jours précédents, comme le veut la règle belge des réductions. Soldes du ${date(s.from)} au ${date(s.to)}.`, path: `/soldes/${c.slug}/`, img: `soldes-${c.slug}` });
+  // wanneerkopen.com, déclassé pendant la mise à jour anti-spam de Google des 8-9 décembre 2026 : les gabarits néerlandais les plus minces (soldes par rayon, sélections) restent en ligne mais fermés aux moteurs.
+  return (LANGUE as string) === "nl" ? { ...m, robots: { index: false, follow: true } } : m;
 }
 export default async function Page({ params }: { params: Promise<{ rayon: string }> }) {
   const c = category((await params).rayon); if (!c || !rayonsSoldes().some((x) => x.slug === c.slug)) notFound();

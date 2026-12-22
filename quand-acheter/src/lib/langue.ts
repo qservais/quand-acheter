@@ -14,12 +14,15 @@ import { suivis } from "./soldes";
 import { extension, formatTcg, PAGE, pageTcg } from "./tcg-pages";
 import { slugify, solo } from "./collections";
 import { propre } from "../../config/noms-nl.mjs";
+import { ouverteNl } from "./fiche-nl";
 export const LANGUE: "fr" | "nl" = "fr";
 const nl = () => (LANGUE as string) === "nl";
 export const AUTRE = nl() ? SITE_FR : SITE_NL;
 let db: { p: Record<string, [string | null, string]> } | null = null;
 const noms = () => db ??= (() => { try { return JSON.parse(fs.readFileSync(path.join(process.cwd(), "data", "nl.json"), "utf8")); } catch { return { p: {} }; } })()!;
-const fiche = (slug: string): string | null => { const p = product(slug) as (ReturnType<typeof allProducts>[number] & { fr?: string }) | undefined; if (!p || stale(p) || SEULS_NL.has(p.merchant) || !enNeerlandais(p, noms())) return null; return nl() ? p.fr ?? null : slugDe(p, noms()); };
+const fiche = (slug: string): string | null => { const p = product(slug) as (ReturnType<typeof allProducts>[number] & { fr?: string }) | undefined; if (!p || stale(p) || SEULS_NL.has(p.merchant) || !enNeerlandais(p, noms())) return null;
+  // Pas de hreflang du site belge vers une fiche néerlandaise fermée aux moteurs (28 800 fiches pointaient vers une page en noindex).
+  if (!nl() && !ouverteNl(p)) return null; return nl() ? p.fr ?? null : slugDe(p, noms()); };
 const rayonOk = (cat: string) => nl() || byCategory(cat).some((p) => enNeerlandais(p, noms()));
 // Page soldes d'un rayon : l'autre site l'a aussi s'il y compte au moins 8 de ces produits (même seuil que lib/soldes).
 const soldesOk = (cat: string) => suivis(cat).filter((p) => nl() ? !SEULS_NL.has(p.merchant) : enNeerlandais(p, noms())).length >= 8;

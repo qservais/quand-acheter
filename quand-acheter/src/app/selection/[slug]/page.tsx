@@ -1,3 +1,4 @@
+import { LANGUE } from "@/lib/langue";
 import { rayonsSoldes } from "@/lib/soldes";
 import { notFound } from "next/navigation";
 import Listing from "@/components/Listing";
@@ -17,7 +18,7 @@ export const dynamicParams = false;
 export const generateStaticParams = () => mine().map((c) => ({ slug: c.slug }));
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const c = get((await params).slug); if (!c) return {}; const f = facts(c.items);
-  return { ...share({ title: c.title, description: c.kind === "envie" ? `${f.here.length} idées en stock en Belgique (${c.cats!.map((x) => category(x)!.name.toLowerCase()).join(", ")}), dès ${eur(f.min ?? 0)}${f.low.length ? `, dont ${f.low.length} au plus bas prix connu` : ""}. Prix comparés entre marchands.` : `${f.here.length.toLocaleString("fr-BE")} produits en stock à moins de ${c.max} € en Belgique, dès ${eur(f.min ?? 0)}${f.low.length ? `, dont ${f.low.length} au plus bas prix connu` : ""}. Prix comparés entre marchands.`, path: c.path, img: `selection-${c.slug}` }), robots: { index: c.ok, follow: true } };
+  return { ...share({ title: c.title, description: c.kind === "envie" ? `${f.here.length} idées en stock en Belgique (${c.cats!.map((x) => category(x)!.name.toLowerCase()).join(", ")}), dès ${eur(f.min ?? 0)}${f.low.length ? `, dont ${f.low.length} au plus bas prix connu` : ""}. Prix comparés entre marchands.` : `${f.here.length.toLocaleString("fr-BE")} produits en stock à moins de ${c.max} € en Belgique, dès ${eur(f.min ?? 0)}${f.low.length ? `, dont ${f.low.length} au plus bas prix connu` : ""}. Prix comparés entre marchands.`, path: c.path, img: `selection-${c.slug}` }), robots: { index: c.ok && (LANGUE as string) !== "nl", follow: true } };
 }
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const c = get((await params).slug); if (!c) notFound();

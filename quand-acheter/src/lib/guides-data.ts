@@ -4,10 +4,11 @@ export const MORE: Guide[] = [
 {
  "slug": "tablette-acheter-ou-attendre",
  "short": "Tablette : acheter ou attendre",
- "title": "Faut-il acheter une tablette maintenant ou attendre ?",
+ "title": "Tablette : acheter maintenant ou attendre ?",
  "topic": "Mobile",
  "cat": "tablettes",
- "updated": "2026-12-13",
+ "familles": ["ipad", "galaxy-tab"],
+ "updated": "2026-12-22",
  "description": "Vérifiez d’abord si votre tablette reçoit encore des mises à jour. Puis le prix : après le Cyber Monday 2026, 30 références sur 70 ont augmenté.",
  "answer": "Remplacez-la maintenant si elle ne reçoit plus de mises à jour de sécurité. Sinon, rien ne presse : réparez ou attendez un prix clairement sous le niveau habituel du modèle. En décembre 2026, beaucoup de tablettes étaient déjà remontées après le Cyber Monday.",
  "sections": [
@@ -29,7 +30,14 @@ export const MORE: Guide[] = [
    "h": "Ce qu’ont fait les prix après le Cyber Monday 2026",
    "p": [
     "Nous avons comparé 70 références de tablettes et d’accessoires suivies chez Coolblue : 30 coûtent plus cher en décembre, 27 n’ont pas bougé et 13 ont baissé. La Galaxy Tab S10 FE 128 Go est passée de 399 à 550 €, tandis que l’iPad 2025 argent 128 Go est descendu de 497 à 449 €.",
-    "Méthode : mêmes références, même magasin, prix du 30 novembre 2026 (Cyber Monday) comparé à celui des 12 et 13 décembre. Un écart de 1 % ou moins compte comme stable. Une seule enseigne et une seule année : cela ne prédit pas les prochaines promotions."
+    "Méthode : mêmes références, même magasin, en stock aux deux dates, prix du 30 novembre 2026 (Cyber Monday) comparé à celui des 12 et 13 décembre. Un écart de 1 % ou moins compte comme stable. Une seule enseigne et une seule année : cela ne prédit pas les prochaines promotions."
+   ]
+  },
+  {
+   "h": "iPad ou Android ?",
+   "p": [
+    "Une tablette Android offre plus de choix de prix et un stockage parfois extensible. Avant de choisir, vérifiez l’application demandée par l’école et le prix du stylet et du clavier : ils sont rarement compris.",
+    "La version 5G coûte nettement plus cher. Un partage de connexion depuis le téléphone rend le même service dans la plupart des cas."
    ]
   }
  ],
@@ -61,8 +69,9 @@ export const MORE: Guide[] = [
  "title": "PC portable : Black Friday, rentrée ou après les fêtes ?",
  "topic": "Ordinateurs et photo",
  "cat": "ordinateurs-portables",
- "updated": "2026-12-13",
- "description": "Faut-il attendre le Black Friday ? En 2026, plus de la moitié des 138 portables comparés coûtaient le même prix deux semaines après. Nos chiffres et quoi en faire.",
+ "familles": ["chromebook", "macbook", "ultrabook"],
+ "updated": "2026-12-22",
+ "description": "Faut-il attendre le Black Friday ? En 2026, 76 des 138 portables comparés coûtaient le même prix deux semaines après le Cyber Monday. Nos chiffres.",
  "answer": "Pour la plupart des portables, la date compte moins que le modèle. Après le Cyber Monday 2026, 76 références sur 138 n’ont pas changé de prix, 37 ont augmenté et 25 ont baissé. Les Chromebooks font partie de ceux qui ont le plus bougé.",
  "sections": [
   {
@@ -70,7 +79,7 @@ export const MORE: Guide[] = [
    "p": [
     "Les plus fortes hausses touchent des Chromebooks Lenovo : un modèle est passé de 349 à 549 €, un autre de 329 à 499 €. À l’inverse, un Chromebook 2-en-1 de la même marque a baissé de 479 à 389 €.",
     "La date seule ne permet donc pas de savoir si un portable est au bon prix. Comparez le prix du jour à l’historique du modèle.",
-    "Méthode : mêmes références, même magasin, prix du 30 novembre 2026 (Cyber Monday) comparé à celui des 12 et 13 décembre. Un écart de 1 % ou moins compte comme stable. Une seule enseigne et une seule année : cela ne prédit pas les prochaines promotions."
+    "Méthode : mêmes références, même magasin, en stock aux deux dates, prix du 30 novembre 2026 (Cyber Monday) comparé à celui des 12 et 13 décembre. Un écart de 1 % ou moins compte comme stable. Une seule enseigne et une seule année : cela ne prédit pas les prochaines promotions."
    ]
   },
   {
@@ -94,7 +103,12 @@ export const MORE: Guide[] = [
    "r": "Pas systématiquement. En 2026, 101 références sur 138 étaient au même prix ou moins chères deux semaines après le Cyber Monday, chez Coolblue."
   }
  ],
- "sources": []
+ "sources": [
+  {
+   "name": "Comment nous relevons les prix",
+   "url": "/methodologie/"
+  }
+ ]
 },
 {
  "slug": "retour-article-solde",
@@ -161,13 +175,14 @@ export const MORE: Guide[] = [
 },
 {
  "slug": "meilleur-mois-electronique",
- "short": "Le meilleur mois par produit",
- "title": "Quel est le meilleur mois pour acheter de l’électronique ?",
+ "short": "Après le Black Friday",
+ "title": "Les prix remontent-ils après le Black Friday ?",
  "topic": "Prix et promos",
  "cat": null,
- "updated": "2026-12-13",
+ "rayons": ["televiseurs", "lave-linge", "smartphones", "ecouteurs-casques"],
+ "updated": "2026-12-22",
  "description": "Après le Cyber Monday 2026, 74 téléviseurs sur 83 ont augmenté, mais plus de smartphones ont baissé qu’augmenté. Le bon moment dépend du produit.",
- "answer": "Le bon mois dépend du produit. Fin novembre 2026, les téléviseurs et les lave-linge étaient moins chers : la plupart ont augmenté dans les deux semaines suivantes. Les smartphones, les montres et les écouteurs ont baissé un peu plus souvent qu’ils n’ont augmenté.",
+ "answer": "Cela dépend du produit. Deux semaines après le Cyber Monday 2026, 74 téléviseurs sur 83 et 41 lave-linge sur 65 coûtaient plus cher. Pour les smartphones et les écouteurs, les baisses ont été plus nombreuses que les hausses.",
  "resume": [
   "Téléviseurs : 74 sur 83 plus chers deux semaines après le Cyber Monday.",
   "Lave-linge : 41 sur 65 plus chers, 10 moins chers.",
@@ -184,7 +199,7 @@ export const MORE: Guide[] = [
    ]
   },
   {
-   "h": "Smartphones, montres et écouteurs : des écarts d’un modèle à l’autre",
+   "h": "Smartphones et écouteurs : des écarts d’un modèle à l’autre",
    "p": [
     "Le Galaxy S26 blanc 256 Go est passé de 799 à 1 089 €, alors que le Pixel 10 Pro XL 256 Go est descendu de 999 à 849 €. Consultez la courbe de prix du modèle avant d’acheter."
    ]
@@ -192,7 +207,7 @@ export const MORE: Guide[] = [
   {
    "h": "D’où viennent ces chiffres",
    "p": [
-    "Méthode : mêmes références, même magasin, prix du 30 novembre 2026 (Cyber Monday) comparé à celui des 12 et 13 décembre. Un écart de 1 % ou moins compte comme stable. Une seule enseigne et une seule année : cela ne prédit pas les prochaines promotions.",
+    "Méthode : mêmes références, même magasin, en stock aux deux dates, prix du 30 novembre 2026 (Cyber Monday) comparé à celui des 12 et 13 décembre. Un écart de 1 % ou moins compte comme stable. Une seule enseigne et une seule année : cela ne prédit pas les prochaines promotions.",
     "Les lave-linge étaient suivis chez un autre magasin belge, les autres produits chez Coolblue. Nous n’avons pas encore une année complète de relevés quotidiens : nous ne pouvons pas comparer novembre à janvier ou à juillet."
    ]
   }
@@ -203,7 +218,12 @@ export const MORE: Guide[] = [
    "r": "Pour les téléviseurs, oui : 74 sur 83 coûtaient plus cher deux semaines après le Cyber Monday 2026. Pour les smartphones, non : 49 ont baissé et 44 ont augmenté, sur 141."
   }
  ],
- "sources": []
+ "sources": [
+  {
+   "name": "Comment nous relevons les prix",
+   "url": "/methodologie/"
+  }
+ ]
 },
 {
  "slug": "appareil-connecte-ou-classique",
@@ -248,19 +268,18 @@ export const MORE: Guide[] = [
 {
  "slug": "ipad-air-11-ou-13-pouces",
  "short": "iPad Air 11 ou 13 pouces",
- "title": "iPad Air 11 ou 13 pouces : lequel choisir ?",
+ "title": "iPad Air 11 ou 13 pouces : poids, écran, prix",
  "topic": "Mobile",
  "cat": "tablettes",
  "silo": "apple",
- "updated": "2026-12-13",
- "description": "Même puce et même autonomie : le 11 pouces se tient en main, le 13 pouces remplace mieux un portable. Poids, écran et écart de prix comparés.",
+ "updated": "2026-12-22",
+ "description": "464 g contre 616 g, 500 contre 600 nits, même puce M4 et 12 Go : ce qui change vraiment entre les deux iPad Air, et leur prix du jour.",
  "answer": "Prenez le 11 pouces pour lire, regarder des vidéos et le transporter : il pèse 464 g. Prenez le 13 pouces pour dessiner ou travailler avec un clavier et deux applications côte à côte. La puce et l’autonomie annoncée sont les mêmes.",
  "resume": [
   "Poids : 464 g pour le 11 pouces, 616 g pour le 13 pouces, en version Wi-Fi.",
   "Écran : même finesse, mais 600 nits sur le 13 pouces contre 500 sur le 11 pouces.",
   "Puissance : puce M4 et 12 Go de mémoire sur les deux.",
-  "Autonomie : jusqu’à 10 heures annoncées par Apple sur les deux.",
-  "Prix : environ 200 € d’écart en 128 Go, relevé en Belgique le 13 décembre 2026."
+  "Autonomie : jusqu’à 10 heures annoncées par Apple sur les deux."
  ],
  "sections": [
   {
@@ -273,14 +292,14 @@ export const MORE: Guide[] = [
   {
    "h": "L’écart de prix, accessoires compris",
    "p": [
-    "Le 13 décembre 2026, nos relevés en Belgique commençaient à 699 € environ pour le 11 pouces et à 899 € pour le 13 pouces, en 128 Go Wi-Fi. Les prix changent : les fiches ci-dessous donnent ceux du jour.",
+    "Les prix changent chaque jour : comparez ceux du 11 et du 13 pouces sur leurs fiches, à capacité égale.",
     "Le clavier et l’étui dépendent de la taille et ne passent pas d’un modèle à l’autre. Ajoutez-les avant de comparer. L’Apple Pencil Pro et l’Apple Pencil USB-C fonctionnent avec les deux."
    ]
   },
   {
    "h": "Taille ou stockage ?",
    "p": [
-    "Le stockage ne s’ajoute pas après l’achat. Si vous gardez des vidéos ou des fichiers hors ligne, préférez un 11 pouces en 256 Go à un 13 pouces en 128 Go. Au 13 décembre 2026, il coûtait aussi moins cher : 829 € contre 899 € chez Coolblue."
+    "Le stockage ne s’ajoute pas après l’achat. Si vous gardez des vidéos ou des fichiers hors ligne, préférez un 11 pouces en 256 Go à un 13 pouces en 128 Go."
    ]
   }
  ],
@@ -307,36 +326,28 @@ export const MORE: Guide[] = [
  "title": "Quand acheter des LEGO moins cher ?",
  "topic": "Jeux",
  "cat": "lego",
- "updated": "2026-12-11",
- "description": "Évitez le prix de lancement : la plupart des sets LEGO baissent chez les revendeurs quelques mois après leur sortie, puis au Black Friday et aux soldes. Achetez avant le retrait du catalogue.",
- "answer": "Pour un set LEGO, le bon moment est entre quelques mois après sa sortie et son retrait du catalogue. Les revendeurs le remisent alors souvent, surtout au Black Friday et aux soldes de janvier et de juillet. Évitez la semaine de lancement, où le prix est presque toujours plein, et ne tardez pas trop : un set retiré devient vite plus cher.",
- "resume": [
-  "Sorties : deux grandes vagues de nouveautés, en janvier et en juin, avec des sorties plus petites entre les deux.",
-  "Au lancement, le prix est presque toujours plein, sauf promotion d'ouverture d'un revendeur.",
-  "Les remises chez les revendeurs arrivent en général quelques mois après la sortie.",
-  "Black Friday, soldes de janvier et de juillet : les périodes où les grands sets baissent le plus souvent.",
-  "Un set retiré du catalogue disparaît des rayons, puis se revend plus cher : achetez-le avant."
- ],
+ "updated": "2026-12-22",
+ "description": "Nos relevés LEGO commencent le 7 décembre 2026 : trop tôt pour désigner un mois. Ce qu’ils montrent déjà, et comment juger le prix d’un set.",
+ "answer": "Nous suivons les prix LEGO depuis le 7 décembre 2026 : trop tôt pour désigner un mois moins cher. Comparez le prix du jour d’un set à son plus bas relevé, affiché sur sa fiche, et chez plusieurs revendeurs.",
  "sections": [
   {
-   "h": "Le cycle de vie d'un set",
+   "h": "Ce que montrent nos relevés",
    "p": [
-    "Un set LEGO reste en vente un à trois ans en moyenne. Il sort au prix conseillé, puis les revendeurs commencent à le remiser quand les stocks sont bien installés. En fin de vie, il est souvent déstocké une dernière fois avant d'être retiré.",
-    "Après le retrait, il ne reste que les invendus et la revente entre particuliers. Pour les sets recherchés, le prix monte alors au-dessus du prix de départ."
+    "Entre le 7 et le 21 décembre 2026, sur 84 sets en stock aux deux dates, 34 coûtaient plus cher, 27 le même prix et 23 moins cher.",
+    "Méthode : sets suivis chez Bol, prix du 7 décembre 2026 comparé à celui du 21 décembre. Un écart de 1 % ou moins compte comme stable. Un seul magasin et deux semaines : cela ne désigne pas une saison."
    ]
   },
   {
-   "h": "Les meilleures périodes",
+   "h": "Les soldes d’hiver",
    "p": [
-    "Le Black Friday et les soldes (à partir du 3 janvier et du 1er juillet en Belgique) concentrent les plus fortes baisses, surtout sur les grands sets Technic, Star Wars ou Icons.",
-    "Les fêtes du printemps et la rentrée sont plus calmes. Avant Noël, les prix remontent parfois sur les sets les plus demandés : mieux vaut acheter un cadeau en novembre qu'à la mi-décembre."
+    "En Belgique, les soldes d’hiver vont du 3 au 31 janvier, dès le 2 janvier en 2027. Une réduction annoncée s’y calcule sur le prix le plus bas des 30 jours précédents."
    ]
   },
   {
    "h": "Revendeur ou boutique LEGO ?",
    "p": [
     "La boutique LEGO remise rarement ses sets. Elle compense par des points de fidélité, des cadeaux offerts dès un certain montant et quelques sets exclusifs.",
-    "Pour un set vendu partout, comparez donc d'abord les revendeurs : l'écart avec le prix conseillé y est souvent bien plus grand. Pour un set exclusif, la boutique LEGO reste en général la seule option."
+    "Pour un set vendu partout, comparez d’abord les revendeurs. Pour un set exclusif, la boutique LEGO reste en général la seule option."
    ]
   },
   {
@@ -349,18 +360,19 @@ export const MORE: Guide[] = [
  "questions": [
   {
    "q": "Quand les LEGO sont-ils le moins cher ?",
-   "r": "Au Black Friday et pendant les soldes de janvier et de juillet, chez les revendeurs. Un set baisse aussi souvent quelques mois après sa sortie et juste avant son retrait du catalogue."
-  },
-  {
-   "q": "Faut-il acheter un set LEGO dès sa sortie ?",
-   "r": "Seulement s'il est exclusif ou très demandé. Sinon, le prix de lancement est presque toujours le plus élevé de sa vie en rayon."
-  },
-  {
-   "q": "Un set LEGO retiré devient-il plus cher ?",
-   "r": "Souvent, oui : une fois les stocks écoulés, il ne reste que la revente, en général au-dessus du prix d'origine pour les sets recherchés."
+   "r": "Nous suivons les prix LEGO depuis le 7 décembre 2026 : trop tôt pour désigner un mois. Comparez le prix du jour au plus bas relevé, affiché sur chaque fiche."
   }
  ],
- "sources": []
+ "sources": [
+  {
+   "name": "SPF Économie : ventes en soldes",
+   "url": "https://economie.fgov.be/fr/themes/ventes/formes-de-vente/ventes-en-soldes"
+  },
+  {
+   "name": "Comment nous relevons les prix",
+   "url": "/methodologie/"
+  }
+ ]
 },
  {
   "slug": "taille-televiseur",
@@ -546,7 +558,7 @@ export const MORE: Guide[] = [
   "topic": "Image",
   "cat": "ecrans",
   "updated": "2026-12-22",
-  "description": "En 24 pouces, le Full HD suffit. En 27 pouces, visez le QHD (2560 × 1440). La 4K sert surtout au travail et demande une carte graphique puissante en jeu.",
+  "description": "En 24 pouces, le Full HD suffit ; en 27 pouces, visez le QHD. La 4K sert surtout au travail. Et l’OLED : d’où vient le marquage, comment le limiter.",
   "answer": "En 24 pouces, le Full HD suffit. En 27 pouces, visez le QHD (2560 × 1440). La 4K prend tout son sens à partir de 27 pouces pour le travail, et demande une carte graphique puissante pour jouer.",
   "familles": ["ecran-samsung-odyssey", "ecran-lg-ultragear"],
   "sections": [
@@ -567,36 +579,13 @@ export const MORE: Guide[] = [
     "p": [
      "Un port USB-C avec charge permet de brancher un portable avec un seul câble. Vérifiez la puissance indiquée : elle doit atteindre celle du chargeur de votre portable."
     ]
-   }
-  ],
-  "sources": []
- },
- {
-  "slug": "ecran-oled-marquage",
-  "short": "Écran OLED et marquage",
-  "title": "Un écran PC OLED risque-t-il de marquer ?",
-  "topic": "Image",
-  "cat": "ecrans",
-  "updated": "2026-12-22",
-  "description": "Le risque existe, surtout avec une barre des tâches ou un tableur affichés toute la journée.",
-  "answer": "Le risque existe, surtout avec une barre des tâches ou un tableur affichés toute la journée. Les modèles récents le réduisent. Avant d’acheter, vérifiez si la garantie mentionne le marquage.",
-  "sections": [
-   {
-    "h": "D’où vient le marquage",
-    "p": [
-     "Les pixels OLED s’usent en brillant. Une zone fixe et claire s’use plus vite que le reste et finit par laisser une trace."
-    ]
    },
    {
-    "h": "Les bons réflexes",
+    "h": "L’OLED et le marquage",
     "p": [
-     "Masquez la barre des tâches, baissez la luminosité pour le travail, laissez les cycles d’entretien se faire et activez une mise en veille courte."
-    ]
-   },
-   {
-    "h": "À vérifier",
-    "p": [
-     "La durée de garantie et la mention explicite du marquage. Pour huit heures de bureautique par jour, un bon écran IPS ou Mini-LED reste plus tranquille."
+     "Les pixels OLED s’usent en brillant. Une zone fixe et claire s’use plus vite que le reste et finit par laisser une trace.",
+     "Masquez la barre des tâches, baissez la luminosité pour le travail, laissez les cycles d’entretien se faire et activez une mise en veille courte.",
+     "Avant d’acheter, vérifiez la durée de la garantie et si elle mentionne le marquage. Pour huit heures de bureautique par jour, un bon écran IPS ou Mini-LED reste plus tranquille."
     ]
    }
   ],
@@ -641,7 +630,7 @@ export const MORE: Guide[] = [
   "topic": "Son",
   "cat": "ecouteurs-casques",
   "updated": "2026-12-22",
-  "description": "Le casque isole mieux et tient plus longtemps. Les écouteurs se glissent dans une poche et conviennent au sport.",
+  "description": "Le casque isole mieux et tient plus longtemps ; les écouteurs se glissent dans une poche. Et les codecs Bluetooth : à vérifier sur votre téléphone.",
   "answer": "Le casque isole mieux et tient plus longtemps. Les écouteurs se glissent dans une poche et conviennent au sport. Le confort décide plus que la fiche technique.",
   "familles": ["casque-sony"],
   "sections": [
@@ -662,6 +651,13 @@ export const MORE: Guide[] = [
     "p": [
      "La batterie d’un casque se remplace parfois, celle d’écouteurs presque jamais. Les coussinets se changent : vérifiez que la marque en vend."
     ]
+   },
+   {
+    "h": "Les codecs Bluetooth (AAC, LDAC, aptX)",
+    "p": [
+     "Un codec compresse la musique avant de l’envoyer par Bluetooth. Il ne sert que si le téléphone et les écouteurs le prennent tous les deux en charge ; sinon, ils se rabattent sur le plus simple.",
+     "Avant de payer plus cher pour le LDAC ou l’aptX, vérifiez ceux de votre téléphone."
+    ]
    }
   ],
   "sources": [
@@ -674,37 +670,6 @@ export const MORE: Guide[] = [
     "url": "https://www.apple.com/befr/airpods-pro/specs/"
    }
   ]
- },
- {
-  "slug": "codecs-bluetooth",
-  "short": "Codecs Bluetooth",
-  "title": "AAC, LDAC, aptX : faut-il regarder les codecs ?",
-  "topic": "Son",
-  "cat": "ecouteurs-casques",
-  "updated": "2026-12-22",
-  "description": "Un codec ne sert que si le téléphone et les écouteurs le prennent tous les deux en charge. Vérifiez ceux de votre téléphone avant d’acheter.",
-  "answer": "Un codec ne sert que si le téléphone et les écouteurs le prennent tous les deux en charge. Avant de payer plus cher pour le LDAC ou l’aptX, vérifiez ceux de votre téléphone.",
-  "sections": [
-   {
-    "h": "Ce que fait un codec",
-    "p": [
-     "Il compresse la musique avant de l’envoyer par Bluetooth. Les deux appareils doivent parler le même langage, sinon ils se rabattent sur le plus simple."
-    ]
-   },
-   {
-    "h": "Dans la vraie vie",
-    "p": [
-     "Dans la rue ou le train, la différence s’entend peu. Le réglage des écouteurs et la qualité de l’embout changent bien plus le résultat."
-    ]
-   },
-   {
-    "h": "Les autres critères",
-    "p": [
-     "La connexion à deux appareils en même temps, la qualité du micro et le bouton de volume servent tous les jours."
-    ]
-   }
-  ],
-  "sources": []
  },
  {
   "slug": "enceinte-bluetooth-exterieur",
@@ -773,18 +738,19 @@ export const MORE: Guide[] = [
  {
   "slug": "iphone-ancien-ou-nouveau",
   "short": "iPhone : ancien ou nouveau",
-  "title": "Faut-il acheter l’ancien iPhone à la sortie du nouveau ?",
+  "title": "Ancien iPhone : est-il vraiment moins cher ?",
   "topic": "Mobile",
   "cat": "smartphones",
+  "familles": ["iphone-16", "iphone-17", "iphone-18"],
  "silo": "apple",
-  "updated": "2026-11-29",
-  "description": "Souvent oui : le modèle précédent baisse à l’automne et reste mis à jour pendant des années.",
-  "answer": "Souvent oui : le modèle précédent baisse à l’automne et reste mis à jour pendant des années. Comparez son prix à celui du nouveau modèle de base, car l’écart est parfois faible.",
+  "updated": "2026-12-22",
+  "description": "Pas automatiquement : en 2026, Apple a relevé l’iPhone 17 de 969 € à 1 119 € au lieu de le baisser. Comparez les deux générations au prix du jour.",
+  "answer": "Pas automatiquement. En 2026, Apple a relevé le prix de l’iPhone 17 au lieu de le baisser : 969 € à son lancement, 1 119 € chez Apple Belgique le 22 décembre 2026. Comparez le prix du jour des deux générations chez les revendeurs.",
   "sections": [
    {
     "h": "Le calendrier",
     "p": [
-     "Apple présente ses nouveaux iPhone en septembre. Les baisses chez les marchands se prolongent souvent jusqu’aux fêtes, selon les stocks et les couleurs."
+     "En 2026, Apple a présenté les iPhone 18 Pro le 9 septembre, sans l’iPhone 18 de base. Notre guide « iPhone 17 ou attendre l’iPhone 18 ? » fait le point sur les dates."
     ]
    },
    {
@@ -800,7 +766,20 @@ export const MORE: Guide[] = [
     ]
    }
   ],
-  "sources": []
+  "sources": [
+   {
+    "name": "Apple Newsroom",
+    "url": "https://www.apple.com/befr/newsroom/2025/09/apple-introduces-iphone-17/"
+   },
+   {
+    "name": "Apple Belgique",
+    "url": "https://www.apple.com/be-fr/shop/buy-iphone/iphone-17"
+   },
+   {
+    "name": "MacRumors",
+    "url": "https://www.macrumors.com/2026/09/09/apple-raises-iphone-17-prices/"
+   }
+  ]
  },
  {
   "slug": "mises-a-jour-smartphone",
@@ -920,44 +899,13 @@ export const MORE: Guide[] = [
   "sources": []
  },
  {
-  "slug": "ipad-ou-android",
-  "short": "iPad ou tablette Android",
-  "title": "iPad ou tablette Android ?",
-  "topic": "Mobile",
-  "cat": "tablettes",
-  "updated": "2026-12-22",
-  "description": "Une tablette Android offre plus de choix de prix et un stockage parfois extensible. Vérifiez aussi le prix du stylet et du clavier.",
-  "answer": "Une tablette Android offre plus de choix de prix et un stockage parfois extensible. Avant de choisir, vérifiez l’application demandée par l’école et le prix du stylet et du clavier.",
-  "sections": [
-   {
-    "h": "Pour l’école",
-    "p": [
-     "Vérifiez l’application demandée par l’établissement, puis le prix du stylet et du clavier : ils sont rarement compris."
-    ]
-   },
-   {
-    "h": "Pour la vidéo",
-    "p": [
-     "Un bel écran et de bons haut-parleurs suffisent. Inutile de payer le processeur le plus récent."
-    ]
-   },
-   {
-    "h": "La version 5G",
-    "p": [
-     "Elle coûte nettement plus cher. Un partage de connexion depuis le téléphone rend le même service dans la plupart des cas."
-    ]
-   }
-  ],
-  "sources": []
- },
- {
   "slug": "montre-gps-ou-connectee",
   "short": "Montre GPS ou connectée",
   "title": "Montre de sport ou montre connectée ?",
   "topic": "Mobile",
   "cat": "montres-connectees",
   "updated": "2026-12-22",
-  "description": "Pour courir, pédaler ou randonner plusieurs fois par semaine, prenez une montre de sport : elle tient des jours.",
+  "description": "Montre de sport pour s’entraîner plusieurs fois par semaine, montre connectée pour les notifications et le paiement. Et la version 4G : pour qui ?",
   "answer": "Pour courir, pédaler ou randonner plusieurs fois par semaine, prenez une montre de sport : elle tient des jours. Pour les notifications et le paiement, une montre connectée est plus pratique.",
   "familles": ["apple-watch", "galaxy-watch", "garmin"],
   "sections": [
@@ -978,50 +926,27 @@ export const MORE: Guide[] = [
     "p": [
      "La fréquence cardiaque et le sommeil sont utiles pour suivre une tendance. Ce ne sont pas des diagnostics : parlez-en à un médecin en cas de doute."
     ]
+   },
+   {
+    "h": "La version 4G",
+    "p": [
+     "Seulement si vous sortez régulièrement sans téléphone. La version 4G coûte plus cher à l’achat, réclame souvent un abonnement et réduit l’autonomie.",
+     "Elle sert à appeler, recevoir des messages et écouter de la musique sans téléphone. Pour payer ou suivre un parcours, elle est inutile.",
+     "Demandez à votre opérateur s’il propose l’eSIM pour votre modèle de montre. Posez la question avant l’achat."
+    ]
    }
   ],
   "questions": [{"q": "Qu’est-ce qu’une montre de sport ?", "r": "Une montre GPS faite pour l’entraînement : elle suit vos sorties et votre fréquence cardiaque, et tient souvent une semaine ou plus sans recharge."}],
   "sources": []
  },
  {
-  "slug": "version-4g-montre",
-  "short": "Montre 4G",
-  "title": "Faut-il une montre connectée 4G ?",
-  "topic": "Mobile",
-  "cat": "montres-connectees",
-  "updated": "2026-12-22",
-  "description": "Seulement si vous sortez régulièrement sans téléphone. La version 4G coûte plus cher à l’achat, réclame souvent un abonnement et réduit l’autonomie.",
-  "answer": "Seulement si vous sortez régulièrement sans téléphone. La version 4G coûte plus cher à l’achat, réclame souvent un abonnement et réduit l’autonomie.",
-  "sections": [
-   {
-    "h": "Vérifiez votre opérateur",
-    "p": [
-     "Demandez à votre opérateur s’il propose l’eSIM pour votre modèle de montre. Posez la question avant l’achat."
-    ]
-   },
-   {
-    "h": "Ce que permet la 4G",
-    "p": [
-     "Appeler, recevoir des messages et écouter de la musique sans téléphone. Pour payer ou suivre un parcours, elle est inutile."
-    ]
-   },
-   {
-    "h": "Le coût total",
-    "p": [
-     "Additionnez l’écart de prix et deux ans d’abonnement. Le résultat dépasse parfois le prix de la montre."
-    ]
-   }
-  ],
-  "sources": []
- },
- {
   "slug": "pc-portable-memoire",
-  "short": "Mémoire et SSD",
-  "title": "Combien de mémoire pour un PC portable ?",
+  "short": "Mémoire, SSD et écran",
+  "title": "PC portable : combien de mémoire, quel SSD, quel écran ?",
   "topic": "Ordinateurs et photo",
   "cat": "ordinateurs-portables",
   "updated": "2026-12-22",
-  "description": "Prenez 16 Go de mémoire et 512 Go de SSD pour un usage courant de cinq ans. 8 Go restent acceptables pour un Chromebook ou un usage très léger.",
+  "description": "Prenez 16 Go de mémoire et 512 Go de SSD pour un usage courant de cinq ans. Pour l’écran : IPS ou OLED, format 16:10, dalle mate ou brillante.",
   "answer": "Prenez 16 Go de mémoire et 512 Go de SSD pour un usage courant de cinq ans. 8 Go restent acceptables pour un Chromebook ou un usage très léger.",
   "sections": [
    {
@@ -1041,35 +966,12 @@ export const MORE: Guide[] = [
     "p": [
      "Montage vidéo, machines virtuelles et jeux récents demandent 32 Go et une carte graphique dédiée."
     ]
-   }
-  ],
-  "sources": []
- },
- {
-  "slug": "pc-portable-ecran",
-  "short": "Écran de PC portable",
-  "title": "OLED ou IPS pour un PC portable ?",
-  "topic": "Ordinateurs et photo",
-  "cat": "ordinateurs-portables",
-  "updated": "2026-11-29",
-  "description": "L’IPS convient au travail et tient mieux la batterie sur fond blanc. L’OLED offre de plus belles couleurs, utile pour la photo et les films.",
-  "answer": "L’IPS convient au travail et tient mieux la batterie sur fond blanc. L’OLED offre de plus belles couleurs, utile pour la photo et les films.",
-  "sections": [
-   {
-    "h": "La luminosité",
-    "p": [
-     "Cherchez au moins 300 nits, 400 si vous travaillez près d’une fenêtre. En dessous, l’écran devient pénible en journée."
-    ]
    },
    {
-    "h": "Le format",
+    "h": "L’écran",
     "p": [
-     "Un écran 16:10 affiche plus de lignes qu’un 16:9 de même diagonale. La différence se sent chaque jour dans les documents."
-    ]
-   },
-   {
-    "h": "Mat ou brillant",
-    "p": [
+     "L’IPS convient au travail et tient mieux la batterie sur fond blanc. L’OLED offre de plus belles couleurs, utile pour la photo et les films.",
+     "Un écran 16:10 affiche plus de lignes qu’un 16:9 de même diagonale.",
      "Le mat réduit les reflets. Beaucoup de dalles OLED sont brillantes."
     ]
    }
@@ -1106,38 +1008,6 @@ export const MORE: Guide[] = [
    }
   ],
   "questions": [{"q": "Quelle différence entre AZERTY belge et français ?", "r": "Les deux sont des AZERTY, mais le clavier français place autrement plusieurs signes. En Belgique, cherchez la mention « belge » dans le nom du produit."}],
-  "sources": []
- },
- {
-  "slug": "macbook-quand-acheter",
-  "short": "MacBook",
-  "title": "MacBook : génération précédente, offre éducation ou nouvelle puce ?",
-  "topic": "Ordinateurs et photo",
-  "cat": "ordinateurs-portables",
- "silo": "apple",
-  "updated": "2026-11-29",
-  "description": "Juste après l’arrivée d’une nouvelle puce, sur la génération précédente, ou pendant les promotions de novembre et de la rentrée.",
-  "answer": "Juste après l’arrivée d’une nouvelle puce, sur la génération précédente, ou pendant les promotions de novembre et de la rentrée. Les marchands baissent plus que la boutique d’Apple.",
-  "sections": [
-   {
-    "h": "La génération précédente",
-    "p": [
-     "Pour le bureau et les études, une puce d’un an reste très rapide. L’économie est plus visible que la différence."
-    ]
-   },
-   {
-    "h": "L’offre éducation",
-    "p": [
-     "Apple propose un tarif aux étudiants et aux enseignants. Comparez-le au prix des marchands : il n’est pas toujours le plus bas."
-    ]
-   },
-   {
-    "h": "La configuration",
-    "p": [
-     "La mémoire et le stockage ne se changent pas. Choisissez-les pour toute la durée de vie de la machine."
-    ]
-   }
-  ],
   "sources": []
  },
  {
@@ -1215,37 +1085,13 @@ export const MORE: Guide[] = [
   ]
  },
  {
-  "slug": "pack-console-ou-seule",
-  "short": "Pack ou console seule",
-  "title": "Pack console et jeu : une vraie économie ?",
-  "topic": "Jeux",
-  "cat": "consoles",
-  "updated": "2026-12-22",
-  "description": "Oui si vous vouliez le jeu inclus. Soustrayez le prix actuel du jeu seul, pas son prix conseillé, pour connaître le prix réel de la console.",
-  "answer": "Oui si vous vouliez le jeu inclus. Soustrayez le prix actuel du jeu seul, pas son prix conseillé, pour connaître le prix réel de la console.",
-  "sections": [
-   {
-    "h": "Faire la soustraction",
-    "p": [
-     "Un pack à 50 euros de plus que la console seule n’est une affaire que si le jeu coûte davantage en magasin aujourd’hui."
-    ]
-   },
-   {
-    "h": "Code ou cartouche",
-    "p": [
-     "Un jeu fourni sous forme de code ne se revend pas et ne se prête pas. La mention figure sur l’emballage."
-    ]
-   }
-  ],
-  "sources": []
- },
- {
   "slug": "switch-oled-ou-switch-2",
   "short": "Switch OLED ou Switch 2",
   "title": "Switch OLED ou Switch 2 : laquelle acheter ?",
   "topic": "Jeux",
   "cat": "consoles",
-  "updated": "2026-12-11",
+  "familles": ["switch-2", "nintendo-switch"],
+  "updated": "2026-12-22",
   "description": "La Switch 2 pour les nouveaux jeux et une image plus fine, la Switch OLED seulement si elle est nettement moins chère. Écran, jeux, manettes, prix.",
   "answer": "Prenez la Switch 2 : elle lit la plupart des jeux Switch, reçoit toutes les nouveautés et affiche une image plus fine et plus fluide. La Switch OLED ne vaut la peine que nettement moins chère, par exemple pour un enfant qui jouera surtout aux jeux déjà sortis.",
   "resume": [
@@ -1253,7 +1099,7 @@ export const MORE: Guide[] = [
    "Écran : 7,9 pouces en 1080p et jusqu’à 120 Hz sur la Switch 2, contre 7 pouces OLED en 720p, aux noirs plus profonds.",
    "Sur le téléviseur : jusqu’à la 4K avec la Switch 2, 1080p avec la Switch OLED.",
    "Stockage : 256 Go dans la Switch 2, 64 Go dans la Switch OLED.",
-   "Prix : 499,99 € conseillés pour la Switch 2 depuis le 1er septembre 2026 (469,99 € à sa sortie) ; la Switch OLED doit coûter nettement moins pour valoir le coup."
+   "Prix : 499,99 € sur le My Nintendo Store pour la Switch 2 depuis le 1er septembre 2026 (469,99 € à sa sortie) ; la Switch OLED doit coûter nettement moins pour valoir le coup."
   ],
   "sections": [
    {
@@ -1285,13 +1131,13 @@ export const MORE: Guide[] = [
    {
     "h": "Quel prix viser",
     "p": [
-     "À sa sortie en juin 2025, la Switch 2 était annoncée à 469,99 € en Europe, ou 509,99 € avec Mario Kart World ; ce pack n’est plus l’offre de référence. Depuis le 1er septembre 2026, le prix conseillé de la Switch 2 seule est de 499,99 €. En Europe, pas de hausse annoncée pour la Switch OLED. Une Switch OLED n’a d’intérêt que si l’écart reste important, par exemple en seconde main ou en promotion."
+     "À sa sortie en juin 2025, la Switch 2 était annoncée à 469,99 € en Europe, ou 509,99 € avec Mario Kart World ; ce pack n’est plus l’offre de référence. Depuis le 1er septembre 2026, la Switch 2 seule coûte 499,99 € sur le My Nintendo Store. En Europe, pas de hausse annoncée pour la Switch OLED. Une Switch OLED n’a d’intérêt que si l’écart reste important, par exemple en seconde main ou en promotion."
     ]
    },
    {
     "h": "Ce qu’on sait au 11 décembre 2026",
     "p": [
-     "Officiel : la Switch 2 coûte 499,99 € en prix conseillé depuis le 1er septembre 2026. Au Japon, Nintendo a aussi augmenté la Switch OLED en mai 2026.",
+     "Officiel : la Switch 2 coûte 499,99 € sur le My Nintendo Store depuis le 1er septembre 2026. Au Japon, Nintendo a aussi augmenté la Switch OLED en mai 2026.",
      "Rumeur : selon un seul média, Notebookcheck, Nintendo arrêterait de vendre la Switch, la Switch OLED et la Switch Lite en Europe à partir de mi-février 2027, les magasins pouvant écouler leur stock. Nintendo ne l’a pas confirmé."
     ]
    }
@@ -1354,12 +1200,12 @@ export const MORE: Guide[] = [
  },
  {
   "slug": "appareil-photo-kit-ou-nu",
-  "short": "Boîtier nu ou kit",
-  "title": "Appareil photo : boîtier nu ou kit avec objectif ?",
+  "short": "Kit, boîtier nu et capteur",
+  "title": "Appareil photo : kit ou boîtier nu, APS-C ou plein format ?",
   "topic": "Ordinateurs et photo",
   "cat": "appareils-photo",
   "updated": "2026-12-22",
-  "description": "Pour un premier appareil, comparez le kit au boîtier seul. Le boîtier nu s’adresse à qui possède déjà des objectifs de la même monture.",
+  "description": "Pour un premier appareil, comparez le kit au boîtier seul. Côté capteur, l’APS-C est plus léger et moins cher ; le plein format aide en faible lumière.",
   "answer": "Pour un premier appareil, comparez le kit au boîtier seul : son objectif couvre les usages courants. Le boîtier nu s’adresse à qui possède déjà des objectifs de la même monture.",
   "familles": ["canon", "nikon"],
   "sections": [
@@ -1380,36 +1226,12 @@ export const MORE: Guide[] = [
     "p": [
      "Une focale fixe lumineuse transforme les portraits et les photos en intérieur, pour un prix raisonnable."
     ]
-   }
-  ],
-  "sources": []
- },
- {
-  "slug": "capteur-plein-format",
-  "short": "Plein format ou APS-C",
-  "title": "Plein format ou APS-C ?",
-  "topic": "Ordinateurs et photo",
-  "cat": "appareils-photo",
-  "updated": "2026-11-29",
-  "description": "L’APS-C est plus léger et moins cher, objectifs compris. Le plein format prend l’avantage en faible lumière et pour flouter l’arrière-plan.",
-  "answer": "L’APS-C est plus léger et moins cher, objectifs compris. Le plein format prend l’avantage en faible lumière et pour flouter l’arrière-plan.",
-  "sections": [
+   },
    {
-    "h": "Le prix total",
+    "h": "APS-C ou plein format",
     "p": [
+     "L’APS-C est plus léger et moins cher, objectifs compris. Le plein format prend l’avantage en faible lumière et pour flouter l’arrière-plan.",
      "Ne comparez pas les boîtiers seuls. En plein format, les objectifs coûtent et pèsent davantage."
-    ]
-   },
-   {
-    "h": "L’usage",
-    "p": [
-     "Voyage, sport et famille : l’APS-C convient très bien. Mariage, portrait et nuit : le plein format aide vraiment."
-    ]
-   },
-   {
-    "h": "La génération compte",
-    "p": [
-     "Un APS-C récent dépasse un plein format ancien sur la mise au point et la vidéo."
     ]
    }
   ],
@@ -1422,7 +1244,7 @@ export const MORE: Guide[] = [
   "topic": "Maison",
   "cat": "aspirateurs-robots",
   "updated": "2026-12-22",
-  "description": "La station vide le bac et, selon le modèle, lave et sèche les serpillières. Elle vaut le coup avec des animaux ou une grande surface, pas dans un studio.",
+  "description": "La station vide le bac et, selon le modèle, lave les serpillières : utile avec des animaux ou une grande surface. Et ce qu’il faut avec des tapis.",
   "answer": "La station vide le bac et, selon le modèle, lave et sèche les serpillières. Elle vaut le coup avec des animaux ou une grande surface ; dans un studio, un robot simple suffit.",
   "familles": ["roborock", "dreame", "roomba"],
   "sections": [
@@ -1443,67 +1265,13 @@ export const MORE: Guide[] = [
     "p": [
      "Prévoyez une zone dégagée devant la station et une prise proche. Mesurez la hauteur : beaucoup ne passent pas sous un meuble."
     ]
-   }
-  ],
-  "sources": []
- },
- {
-  "slug": "robot-tapis-poils",
-  "short": "Robot, tapis et animaux",
-  "title": "Quel robot aspirateur avec des tapis et des animaux ?",
-  "topic": "Maison",
-  "cat": "aspirateurs-robots",
-  "updated": "2026-11-29",
-  "description": "Cherchez une brosse anti-emmêlement et des serpillières qui se soulèvent ou se détachent. La puissance en pascals ne suffit pas à départager deux modèles.",
-  "answer": "Cherchez une brosse anti-emmêlement et des serpillières qui se soulèvent ou se détachent. La puissance en pascals ne suffit pas à départager deux modèles.",
-  "sections": [
-   {
-    "h": "Les poils",
-    "p": [
-     "Une brosse en caoutchouc ou à peigne s’encrasse moins. Vérifiez qu’elle se démonte sans outil."
-    ]
    },
    {
-    "h": "Les tapis",
+    "h": "Avec des tapis et des animaux",
     "p": [
+     "Cherchez une brosse anti-emmêlement et des serpillières qui se soulèvent ou se détachent. La puissance en pascals ne suffit pas à départager deux modèles.",
+     "Une brosse en caoutchouc ou à peigne s’encrasse moins. Vérifiez qu’elle se démonte sans outil.",
      "Une serpillière relevée de quelques millimètres passe sur un tapis fin, pas sur un tapis épais. Certains robots laissent les serpillières à la station."
-    ]
-   },
-   {
-    "h": "Les obstacles",
-    "p": [
-     "La reconnaissance d’objets évite câbles et gamelles. Elle sert surtout si le sol n’est pas toujours rangé."
-    ]
-   }
-  ],
-  "sources": []
- },
- {
-  "slug": "aspirateur-balai-autonomie",
-  "short": "Autonomie d’un balai",
-  "title": "Quelle autonomie pour un aspirateur balai ?",
-  "topic": "Maison",
-  "cat": "aspirateurs-balais",
-  "updated": "2026-12-22",
-  "description": "Regardez l’autonomie avec brosse motorisée en mode normal, pas le maximum annoncé.",
-  "answer": "Regardez l’autonomie avec brosse motorisée en mode normal, pas le maximum annoncé.",
-  "sections": [
-   {
-    "h": "Les chiffres",
-    "p": [
-     "L’autonomie la plus longue est mesurée en mode éco, souvent sans brosse motorisée."
-    ]
-   },
-   {
-    "h": "La batterie",
-    "p": [
-     "Une batterie amovible se remplace et se double. Vérifiez son prix : c’est la pièce qui s’use."
-    ]
-   },
-   {
-    "h": "Le poids",
-    "p": [
-     "Un balai se tient à bout de bras. Essayez-le en magasin si vous avez des escaliers."
     ]
    }
   ],
@@ -1516,7 +1284,7 @@ export const MORE: Guide[] = [
   "topic": "Maison",
   "cat": "aspirateurs-balais",
   "updated": "2026-12-22",
-  "description": "Le robot entretient le sol tous les jours sans vous. Le balai fait les escaliers, la voiture et les coins.",
+  "description": "Le robot entretient le sol tous les jours sans vous. Le balai fait les escaliers, la voiture et les coins : regardez son autonomie et sa batterie.",
   "answer": "Le robot entretient le sol tous les jours sans vous. Le balai fait les escaliers, la voiture et les coins. Avec un seul achat à faire, le balai est le plus polyvalent.",
   "familles": ["dyson", "roborock"],
   "sections": [
@@ -1537,36 +1305,13 @@ export const MORE: Guide[] = [
     "p": [
      "Un robot simple et un balai moyen coûtent parfois moins cher qu’un seul appareil haut de gamme."
     ]
-   }
-  ],
-  "sources": []
- },
- {
-  "slug": "airfryer-capacite",
-  "short": "Capacité d’un airfryer",
-  "title": "Quelle capacité pour un airfryer ?",
-  "topic": "Maison",
-  "cat": "friteuses-air",
-  "updated": "2026-12-22",
-  "description": "La surface du panier compte plus que les litres affichés. Un double bac permet deux cuissons, mais chaque bac est plus petit.",
-  "answer": "La surface du panier compte plus que le volume affiché : les aliments cuisent mieux en une couche. Un double bac permet deux cuissons, mais chaque bac est plus petit.",
-  "sections": [
-   {
-    "h": "Litres et surface",
-    "p": [
-     "Les aliments cuisent mieux en une couche. La surface du panier compte plus que le volume affiché."
-    ]
    },
    {
-    "h": "Un ou deux bacs",
+    "h": "L’autonomie et la batterie du balai",
     "p": [
-     "Deux bacs servent à cuire frites et viande en même temps. Pour un poulet entier, un grand panier unique est préférable."
-    ]
-   },
-   {
-    "h": "Le nettoyage",
-    "p": [
-     "Vérifiez que le panier va au lave-vaisselle et que son revêtement se remplace."
+     "Regardez l’autonomie avec brosse motorisée en mode normal, pas le maximum annoncé.",
+     "L’autonomie la plus longue est mesurée en mode éco, souvent sans brosse motorisée.",
+     "Une batterie amovible se remplace et se double. Vérifiez son prix : c’est la pièce qui s’use."
     ]
    }
   ],
@@ -1579,7 +1324,7 @@ export const MORE: Guide[] = [
   "topic": "Maison",
   "cat": "friteuses-air",
   "updated": "2026-12-22",
-  "description": "Pour une petite quantité, oui : il chauffe un volume réduit, sans long préchauffage. Pour un plat familial, l’écart se réduit nettement.",
+  "description": "Pour une petite quantité, l’airfryer consomme moins que le four ; pour un plat familial, l’écart se réduit. Et la capacité : un ou deux bacs ?",
   "answer": "Pour une petite quantité, oui : il chauffe un volume réduit, sans long préchauffage. Pour un plat familial, l’écart se réduit nettement.",
   "sections": [
    {
@@ -1598,6 +1343,14 @@ export const MORE: Guide[] = [
     "h": "La place",
     "p": [
      "Un airfryer familial occupe autant de plan de travail qu’un micro-ondes."
+    ]
+   },
+   {
+    "h": "La capacité",
+    "p": [
+     "Les aliments cuisent mieux en une couche. La surface du panier compte plus que le volume affiché.",
+     "Deux bacs servent à cuire frites et viande en même temps, mais chaque bac est plus petit. Pour un poulet entier, un grand panier unique est préférable.",
+     "Vérifiez que le panier va au lave-vaisselle."
     ]
    }
   ],
@@ -1619,7 +1372,7 @@ export const MORE: Guide[] = [
   "topic": "Maison",
   "cat": "machines-a-cafe",
   "updated": "2026-12-22",
-  "description": "La machine à capsules coûte peu à l’achat et plus cher à la tasse. La machine à grains s’amortit à partir de quelques cafés par jour.",
+  "description": "La machine à capsules coûte peu à l’achat et plus cher à la tasse. Celle à grains s’amortit à partir de quelques cafés par jour. Et pour le lait ?",
   "answer": "La machine à capsules coûte peu à l’achat et plus cher à la tasse. La machine à grains s’amortit à partir de quelques cafés par jour.",
   "familles": ["nespresso", "delonghi", "jura"],
   "sections": [
@@ -1640,36 +1393,12 @@ export const MORE: Guide[] = [
     "p": [
      "Écart de prix des machines, divisé par l’économie par tasse : vous obtenez le nombre de cafés nécessaires."
     ]
-   }
-  ],
-  "sources": []
- },
- {
-  "slug": "machine-a-cafe-lait",
-  "short": "Système à lait",
-  "title": "Carafe, tuyau ou buse : quel système à lait ?",
-  "topic": "Maison",
-  "cat": "machines-a-cafe",
-  "updated": "2026-11-29",
-  "description": "La carafe est la plus simple pour des cappuccinos quotidiens. La buse demande un geste, mais donne la meilleure mousse. Le tuyau se nettoie le moins bien.",
-  "answer": "La carafe est la plus simple pour des cappuccinos quotidiens. La buse demande un geste, mais donne la meilleure mousse. Le tuyau se nettoie le moins bien.",
-  "sections": [
-   {
-    "h": "La carafe",
-    "p": [
-     "Elle se range au frigo avec le lait. Vérifiez le nombre de pièces à laver."
-    ]
    },
    {
-    "h": "La buse",
+    "h": "Le système à lait",
     "p": [
-     "Elle convient à qui aime préparer sa mousse. Deux minutes d’apprentissage suffisent."
-    ]
-   },
-   {
-    "h": "L’entretien",
-    "p": [
-     "Le lait encrasse vite. Un système lavable au lave-vaisselle évite les mauvaises surprises."
+     "La carafe se range au frigo avec le lait. La buse convient à qui aime préparer sa mousse.",
+     "Le lait encrasse vite. Vérifiez le nombre de pièces à laver et si elles passent au lave-vaisselle."
     ]
    }
   ],
@@ -1737,7 +1466,7 @@ export const MORE: Guide[] = [
   "title": "Comment lire un graphique de prix ?",
   "topic": "Prix et promos",
   "cat": null,
-  "updated": "2026-11-29",
+  "updated": "2026-12-22",
   "description": "Regardez trois choses : le prix le plus bas, la fréquence des baisses et la position du prix actuel entre le plus bas et le plus haut.",
   "answer": "Regardez trois choses : le prix le plus bas, la fréquence des baisses et la position du prix actuel entre le plus bas et le plus haut. Un point isolé ne fait pas une tendance.",
   "sections": [
@@ -1760,7 +1489,12 @@ export const MORE: Guide[] = [
     ]
    }
   ],
-  "sources": []
+  "sources": [
+   {
+    "name": "Comment nous relevons les prix",
+    "url": "/methodologie/"
+   }
+  ]
  },
  {
   "slug": "prix-conseille-barre",
@@ -1768,7 +1502,7 @@ export const MORE: Guide[] = [
   "title": "Prix conseillé barré : que vaut vraiment la réduction ?",
   "topic": "Prix et promos",
   "cat": null,
-  "updated": "2026-12-08",
+  "updated": "2026-12-22",
   "description": "Le prix conseillé est suggéré par le fabricant et rarement pratiqué. En Belgique, une réduction se mesure au prix le plus bas des 30 jours précédents.",
   "answer": "Peu de chose. Le prix conseillé, ou prix de vente conseillé, est suggéré par le fabricant et rarement pratiqué. Une réduction se mesure au prix le plus bas que le vendeur a appliqué pendant les 30 jours précédents : c’est la règle en Belgique et dans toute l’Union européenne.",
   "resume": [
@@ -1781,8 +1515,7 @@ export const MORE: Guide[] = [
    {
     "h": "Deux prix différents",
     "p": [
-     "Le prix conseillé vient du fabricant. Le prix de référence est celui que le vendeur a réellement pratiqué.",
-     "Le fabricant fixe souvent le prix conseillé au lancement ; quelques mois plus tard, la plupart des marchands vendent en dessous."
+     "Le prix conseillé vient du fabricant. Le prix de référence est celui que le vendeur a réellement pratiqué."
     ]
    },
    {
@@ -1803,39 +1536,12 @@ export const MORE: Guide[] = [
    {
     "name": "Directive (UE) 2019/2161",
     "url": "https://eur-lex.europa.eu/eli/dir/2019/2161/oj"
+   },
+   {
+    "name": "SPF Économie : ventes en soldes",
+    "url": "https://economie.fgov.be/fr/themes/ventes/formes-de-vente/ventes-en-soldes"
    }
   ]
- },
- {
-  "slug": "preparer-black-friday",
-  "short": "Préparer le Black Friday",
-  "title": "Comment préparer le Black Friday ?",
-  "topic": "Prix et promos",
-  "cat": null,
-  "updated": "2026-11-29",
-  "description": "Faites votre liste et notez les prix dès octobre. Le jour venu, achetez seulement ce qui passe sous le prix que vous aviez noté.",
-  "answer": "Faites votre liste et notez les prix dès octobre. Le jour venu, achetez seulement ce qui passe sous le prix que vous aviez noté.",
-  "sections": [
-   {
-    "h": "Octobre : la liste",
-    "p": [
-     "Écrivez le modèle exact, votre budget et un second choix. Cela évite d’acheter un modèle voisin, moins bon, parce qu’il est affiché en promotion."
-    ]
-   },
-   {
-    "h": "La semaine même",
-    "p": [
-     "Beaucoup d’offres commencent avant le vendredi et continuent jusqu’au lundi. Les plus petites quantités partent les premières."
-    ]
-   },
-   {
-    "h": "Après",
-    "p": [
-     "Gardez la preuve d’achat et surveillez le prix pendant le délai de rétractation : un achat en ligne peut en principe être rendu sous 14 jours."
-    ]
-   }
-  ],
-  "sources": []
  },
  {
   "slug": "prime-day",
@@ -1843,9 +1549,9 @@ export const MORE: Guide[] = [
   "title": "Prime Day : qu’est-ce qui vaut le coup ?",
   "topic": "Prix et promos",
   "cat": null,
-  "updated": "2026-11-29",
-  "description": "Surtout les petits appareils, l’audio, les aspirateurs et les produits de la marque Amazon.",
-  "answer": "Surtout les petits appareils, l’audio, les aspirateurs et les produits de la marque Amazon. Les autres marchands s’alignent souvent : comparez avant de prendre un abonnement.",
+  "updated": "2026-12-22",
+  "description": "Prime Day d’Amazon : comparez chaque offre au plus bas des 30 jours précédents et au prix de deux autres marchands belges avant d’acheter.",
+  "answer": "Comparez chaque offre au plus bas des 30 jours précédents et au prix de deux autres marchands belges : la meilleure offre n’est pas toujours celle d’Amazon.",
   "sections": [
    {
     "h": "Comparer",
@@ -1863,51 +1569,6 @@ export const MORE: Guide[] = [
     "h": "Le vendeur",
     "p": [
      "Regardez qui vend et qui expédie : un vendeur tiers applique ses propres conditions."
-    ]
-   }
-  ],
-  "sources": []
- },
- {
-  "slug": "singles-day-cyber-monday",
-  "short": "Singles Day et Cyber Monday",
-  "title": "Cyber Monday et Singles Day : dates et vraies bonnes affaires",
-  "topic": "Prix et promos",
-  "cat": null,
-  "updated": "2026-12-08",
-  "description": "Le Cyber Monday tombe le lundi après le Black Friday (29 novembre en 2027), le Singles Day le 11 novembre. Ce qu’on y trouve vraiment.",
-  "answer": "Le Cyber Monday a lieu le lundi qui suit le Black Friday ; en 2027, ce sera le 29 novembre. Il reprend surtout les offres du Black Friday, avec moins de stock. Le Singles Day, le 11 novembre, concerne surtout les marques et vendeurs asiatiques. Comparez toujours au prix des 30 derniers jours.",
-  "resume": [
-   "Cyber Monday : le lundi après le Black Friday, soit le 30 novembre en 2026 et le 29 novembre en 2027.",
-   "Singles Day : chaque année le 11 novembre, surtout chez les marques et plateformes asiatiques.",
-   "Les offres du Cyber Monday reprennent souvent celles du Black Friday ; les modèles les plus demandés peuvent manquer.",
-   "Une réduction se mesure au prix le plus bas des 30 jours précédents, pas au prix barré.",
-   "Après novembre, les prix remontent souvent avant Noël ; certains redescendent aux soldes de janvier."
-  ],
-  "sections": [
-   {
-    "h": "Quand a lieu le Cyber Monday ?",
-    "p": [
-     "Le Cyber Monday suit le Black Friday, qui tombe le lendemain de Thanksgiving aux États-Unis. En 2026, il a eu lieu le 30 novembre ; en 2027, ce sera le 29 novembre.",
-     "Beaucoup de marchands belges prolongent leurs offres tout le week-end, parfois toute la semaine."
-    ]
-   },
-   {
-    "h": "Ce qu’on y trouve",
-    "p": [
-     "Utile pour ce que vous avez manqué le vendredi : l’électronique, les jeux vidéo et les abonnements y sont fréquents. Les couleurs et capacités les plus demandées sont parfois épuisées."
-    ]
-   },
-   {
-    "h": "Singles Day, le 11 novembre",
-    "p": [
-     "Les robots aspirateurs et les smartphones de marques chinoises y sont fréquents. Vérifiez l’origine du vendeur et la garantie en Belgique."
-    ]
-   },
-   {
-    "h": "Après novembre",
-    "p": [
-     "Les prix remontent souvent avant Noël, puis certains reviennent en janvier."
     ]
    }
   ],
@@ -1950,8 +1611,9 @@ export const MORE: Guide[] = [
   "title": "Faut-il acheter un produit déballé ou seconde chance ?",
   "topic": "Prix et promos",
   "cat": null,
-  "updated": "2026-11-29",
-  "description": "Oui si le marchand décrit l’état précisément et accepte le retour. Vérifiez les accessoires manquants et comparez au meilleur prix du neuf, pas au prix barré.",
+  "rayons": ["smartphones", "ordinateurs-portables", "tablettes"],
+  "updated": "2026-12-22",
+  "description": "Oui si le marchand décrit l’état précisément et accepte le retour. Vérifiez les accessoires et comparez au plus bas prix du neuf, pas au prix barré.",
   "answer": "Oui si le marchand décrit l’état précisément et accepte le retour. Vérifiez les accessoires manquants et comparez au meilleur prix du neuf, pas au prix barré.",
   "sections": [
    {
@@ -1969,7 +1631,7 @@ export const MORE: Guide[] = [
    {
     "h": "Quand passer son chemin",
     "p": [
-     "Si l’économie est inférieure à 10 %, une promotion sur le neuf finit souvent par faire mieux."
+     "Comparez le prix de l’article déballé au plus bas relevé du même produit neuf, affiché sur sa fiche. S’il n’est pas en dessous, préférez le neuf."
     ]
    }
   ],
@@ -1981,7 +1643,7 @@ export const MORE: Guide[] = [
   "title": "Payer en plusieurs fois : est-ce gratuit ?",
   "topic": "Prix et promos",
   "cat": null,
-  "updated": "2026-12-08",
+  "updated": "2026-12-22",
   "description": "Pas toujours. Vérifiez le taux annuel (TAEG), les frais de dossier et les pénalités de retard. Additionnez toutes les mensualités : c’est le vrai prix.",
   "answer": "Pas toujours. Vérifiez le taux annuel (TAEG), les frais de dossier et les pénalités de retard. Additionnez toutes les mensualités : c’est le vrai prix.",
   "sections": [
@@ -2000,13 +1662,8 @@ export const MORE: Guide[] = [
    {
     "h": "Avant de signer",
     "p": [
-     "Une offre de crédit est un engagement. Comparez-la à une épargne de quelques mois et à une promotion à venir."
-    ]
-   },
-   {
-    "h": "Ou attendre le bon mois",
-    "p": [
-     "Pour beaucoup de produits, le prix suit les saisons. Si l’achat peut attendre quelques semaines, regardez le meilleur mois du rayon : la baisse attendue dépasse parfois le coût d’un crédit, sans engagement."
+     "Une offre de crédit est un engagement. Comparez-la à une épargne de quelques mois et à une promotion à venir.",
+     "Si l’achat peut attendre, créez une alerte de prix sur la fiche : vous saurez quand il baisse."
     ]
    }
   ],
@@ -2023,6 +1680,7 @@ export const MORE: Guide[] = [
   "title": "Comparer les frais de livraison et de retour",
   "topic": "Prix et promos",
   "cat": null,
+  "rayons": ["lave-linge", "refrigerateurs", "televiseurs"],
   "updated": "2026-11-29",
   "description": "Comparez le prix final du panier, avec la livraison. Regardez aussi qui paie le retour : sur un gros appareil, c’est parfois plusieurs dizaines d’euros.",
   "answer": "Comparez le prix final du panier, avec la livraison. Regardez aussi qui paie le retour : sur un gros appareil, c’est parfois plusieurs dizaines d’euros.",
@@ -2059,7 +1717,8 @@ export const MORE: Guide[] = [
   "title": "Pourquoi une couleur coûte-t-elle plus cher ?",
   "topic": "Prix et promos",
   "cat": null,
-  "updated": "2026-11-29",
+  "rayons": ["smartphones", "tablettes"],
+  "updated": "2026-12-22",
   "description": "Parce que chaque couleur est une référence à part, avec son propre stock. Une couleur moins demandée baisse plus vite.",
   "answer": "Parce que chaque couleur est une référence à part, avec son propre stock. Une couleur moins demandée baisse plus vite.",
   "sections": [
@@ -2073,12 +1732,6 @@ export const MORE: Guide[] = [
     "h": "La capacité aussi",
     "p": [
      "Même logique pour le stockage : une version rare peut coûter plus cher qu’une capacité supérieure très vendue."
-    ]
-   },
-   {
-    "h": "La revente",
-    "p": [
-     "Les couleurs sobres se revendent plus facilement. L’économie à l’achat se perd parfois plus tard."
     ]
    }
   ],
@@ -2491,13 +2144,14 @@ export const MORE: Guide[] = [
  {
   "slug": "iphone-17-ou-attendre-iphone-18",
   "short": "iPhone 17 ou iPhone 18",
-  "title": "Acheter l’iPhone 17 maintenant ou attendre l’iPhone 18 ?",
+  "title": "iPhone 17 ou attendre l’iPhone 18 ?",
   "topic": "Mobile",
   "cat": "smartphones",
+  "familles": ["iphone-17", "iphone-18", "iphone-16"],
  "silo": "apple",
  "donnees": "iphone",
-  "updated": "2026-12-17",
-  "description": "Seuls les iPhone 18 Pro sont sortis : Apple n’a annoncé aucune date pour l’iPhone 18 de base. Attendre ou prendre l’iPhone 17 dès maintenant ?",
+  "updated": "2026-12-22",
+  "description": "L’iPhone 17 coûte 1 119 € chez Apple Belgique, contre 969 € à son lancement. Apple n’a pas daté l’iPhone 18 de base : acheter ou attendre ?",
   "answer": "Si votre téléphone tient encore quelques mois, vous pouvez attendre : Apple n’a pas annoncé la date de l’iPhone 18 de base (les dates de la presse sont des rumeurs, non confirmées). Si vous devez changer maintenant, suivez le prix de l’iPhone 17, qu’Apple a relevé en septembre 2026.",
   "sections": [
    {
@@ -2509,7 +2163,7 @@ export const MORE: Guide[] = [
    {
     "h": "Le prix de l’iPhone 17 a augmenté",
     "p": [
-     "Lancé à 969 € en Belgique en septembre 2025, l’iPhone 17 coûte 1 119 € chez Apple (prix constaté en octobre 2026 : vérifiez-le sur le site d’Apple). Apple a relevé le prix de ses anciens modèles, à cause du coût de la mémoire. Chez les revendeurs, le prix varie : comparez-le à son historique."
+     "Lancé à 969 € en Belgique en septembre 2025, l’iPhone 17 coûte 1 119 € chez Apple (prix constaté en décembre 2026 : vérifiez-le sur le site d’Apple). Apple a relevé le prix de ses anciens modèles, à cause du coût de la mémoire. Chez les revendeurs, le prix varie : comparez-le à son historique."
     ]
    },
    {
@@ -2521,14 +2175,17 @@ export const MORE: Guide[] = [
    {
     "h": "L’attente fera-t-elle baisser l’iPhone 17 ?",
     "p": [
-     "Pas forcément. En 2026, les prix de l’électronique ont surtout monté, à cause du coût de la mémoire. Une baisse de l’iPhone 17 à l’arrivée de l’iPhone 18 n’est pas garantie : suivez son prix plutôt qu’une date."
+     "Pas forcément. En 2026, Apple, Sony et Nintendo ont relevé le prix de l’iPhone 17, de la PS5 et de la Switch 2. Une baisse de l’iPhone 17 à l’arrivée de l’iPhone 18 n’est pas garantie : suivez son prix plutôt qu’une date."
     ]
    }
+  ],
+  "questions": [
+   {"q": "Quand sort l’iPhone 18 ?", "r": "Apple a annoncé les iPhone 18 Pro le 9 septembre 2026 et n’a donné aucune date pour l’iPhone 18 de base."}
   ],
   "sources": [
    {
     "name": "Apple Belgique",
-    "url": "https://www.apple.com/be-fr/shop/buy-iphone"
+    "url": "https://www.apple.com/be-fr/shop/buy-iphone/iphone-17"
    },
    {
     "name": "Apple Newsroom",
@@ -2545,36 +2202,45 @@ export const MORE: Guide[] = [
    {
     "name": "MacRumors",
     "url": "https://www.macrumors.com/2026/09/09/apple-raises-iphone-17-prices/"
+   },
+   {
+    "name": "PlayStation Blog",
+    "url": "https://blog.playstation.com/2026/03/27/new-price-changes-for-ps5-ps5-pro-and-playstation-portal-remote-player/"
+   },
+   {
+    "name": "Nintendo",
+    "url": "https://www.nintendo.co.jp/corporate/release/en/2026/260508.html"
    }
   ]
  },
  {
   "slug": "ps5-ou-attendre-ps6",
   "short": "PS5 ou PS6",
-  "title": "PS5 en {an} : acheter maintenant ou attendre la PS6 ?",
+  "title": "PS5 ou PS6 : acheter en {an} ou attendre ?",
   "annuel": true,
   "topic": "Jeux",
   "cat": "consoles",
-  "updated": "2026-12-17",
-  "description": "Achetez une PS5 si vous voulez jouer dans l’année : Sony n’a annoncé ni date ni prix pour la PS6, attendue fin 2027 ou en 2028 selon les fuites et les analystes.",
+  "familles": ["ps5"],
+  "updated": "2026-12-22",
+  "description": "Ni date ni prix annoncés pour la PS6. Prix conseillés de la PS5 depuis le 2 avril 2026 : 649,99 € avec lecteur, 599,99 € en numérique, 899,99 € en Pro.",
   "answer": "Achetez une PS5 si vous voulez jouer dans l’année : Sony n’a annoncé ni date ni prix pour la PS6, attendue fin 2027 ou en 2028 selon les fuites et les analystes. Visez une promotion, car le prix conseillé a encore augmenté en avril 2026.",
   "resume": [
    "PS6 : ni date ni prix annoncés par Sony ; les fuites parlent de fin 2027, d’autres estimations de 2028.",
    "Prix conseillés de la PS5 depuis le 2 avril 2026 : 649,99 € avec lecteur, 599,99 € en numérique, 899,99 € pour la Pro.",
-   "Les meilleures promotions arrivent autour du Black Friday et des fêtes.",
+   "Le plus bas prix relevé de chaque PS5 est affiché sur sa fiche.",
    "La PS5 Pro se justifie surtout avec un téléviseur 4K récent."
   ],
   "sections": [
    {
     "h": "Quand sort la PS6 ?",
     "p": [
-     "Sony n’a fixé ni date ni prix. Les estimations varient : fin 2027 pour certaines fuites, 2028 ou plus tard selon Bloomberg et plusieurs analystes."
+     "Sony n’a fixé ni date ni prix. Les estimations varient : fin 2027 pour certaines fuites, 2028 ou plus tard pour d’autres. Rien n’est confirmé."
     ]
    },
    {
     "h": "Le prix de la PS5 a augmenté",
     "p": [
-     "Depuis le 2 avril 2026, les prix conseillés en Europe sont de 649,99 € pour la PS5 avec lecteur, 599,99 € pour l’édition numérique et 899,99 € pour la PS5 Pro. Les promotions se concentrent autour du Black Friday et des fêtes."
+     "Depuis le 2 avril 2026, les prix conseillés en Europe sont de 649,99 € pour la PS5 avec lecteur, 599,99 € pour l’édition numérique et 899,99 € pour la PS5 Pro. Le plus bas prix relevé de chaque PS5 est affiché sur sa fiche."
     ]
    },
    {
@@ -2615,9 +2281,9 @@ export const MORE: Guide[] = [
   "topic": "Mobile",
   "cat": "smartphones",
   "familles": ["samsung-galaxy-s26", "samsung-galaxy-s26-ultra", "samsung-galaxy-s25"],
-  "updated": "2026-12-11",
-  "description": "Selon la presse, le Galaxy S27 serait présenté en janvier ou février 2027. Samsung ne l’a pas encore annoncé.",
-  "answer": "Selon la presse, le Galaxy S27 serait présenté en janvier ou février 2027. Si vous pouvez patienter deux mois, attendez : l’arrivée d’un nouveau modèle fait souvent baisser le précédent. Le S26 est toutefois déjà souvent en promotion.",
+  "updated": "2026-12-22",
+  "description": "Samsung n’a pas annoncé le Galaxy S27. Le S26 est vendu en Belgique depuis le 11 mars 2026 : comparez son prix du jour à son plus bas relevé.",
+  "answer": "Selon la presse, le Galaxy S27 serait présenté en janvier ou février 2027 ; Samsung ne l’a pas annoncé. Comparez le prix du jour du S26 à son plus bas relevé : si l’écart est faible, attendre rapporte peu.",
   "sections": [
    {
     "h": "Quand sort le Galaxy S27 ?",
@@ -2644,6 +2310,9 @@ export const MORE: Guide[] = [
     ]
    }
   ],
+  "questions": [
+   {"q": "Quand sort le Galaxy S27 ?", "r": "Samsung ne l’a pas annoncé. Le Galaxy S26 a été présenté le 25 février 2026 et mis en vente en Belgique le 11 mars 2026."}
+  ],
   "sources": [
    {
     "name": "Samsung Newsroom",
@@ -2665,14 +2334,15 @@ export const MORE: Guide[] = [
   "title": "Switch 2 : acheter maintenant ou attendre ?",
   "topic": "Jeux",
   "cat": "consoles",
-  "updated": "2026-12-11",
-  "description": "Achetez-la quand une promotion ou un pack la ramène vers son ancien prix : Nintendo a relevé le prix conseillé de 469,99 € à 499,99 € en Europe le 1er septembre 2026, et aucune autre version n’est annoncée.",
-  "answer": "Achetez-la quand une promotion ou un pack la ramène vers son ancien prix : Nintendo a relevé le prix conseillé de 469,99 € à 499,99 € en Europe le 1er septembre 2026, et aucune autre version n’est annoncée.",
+  "familles": ["switch-2"],
+  "updated": "2026-12-22",
+  "description": "Nintendo a relevé la Switch 2 de 469,99 € à 499,99 € en Europe le 1er septembre 2026. Aucune autre version n’est annoncée : quand l’acheter ?",
+  "answer": "Achetez-la quand une promotion ou un pack la ramène vers son ancien prix : Nintendo a relevé son prix de 469,99 € à 499,99 € en Europe le 1er septembre 2026 (prix du My Nintendo Store), et aucune autre version n’est annoncée.",
   "sections": [
    {
     "h": "Un prix en hausse",
     "p": [
-     "Lancée le 5 juin 2025 à 469,99 €, la Switch 2 coûte 499,99 € en prix conseillé depuis le 1er septembre 2026, soit 30 € de plus. Nintendo invoque l’évolution du marché."
+     "Lancée le 5 juin 2025 à 469,99 €, la Switch 2 coûte 499,99 € sur le My Nintendo Store depuis le 1er septembre 2026, soit 30 € de plus. Nintendo invoque l’évolution du marché."
     ]
    },
    {
@@ -2684,9 +2354,14 @@ export const MORE: Guide[] = [
    {
     "h": "Pack ou console seule ?",
     "p": [
-     "Un pack avec un jeu coûte souvent moins cher que la console et le jeu achetés séparément. Comparez le total."
+     "Un pack avec un jeu coûte souvent moins cher que la console et le jeu achetés séparément. Comparez le total.",
+     "Pour connaître le prix réel de la console, soustrayez le prix actuel du jeu seul, pas son prix conseillé.",
+     "Un jeu fourni sous forme de code ne se revend pas et ne se prête pas. La mention figure sur l’emballage."
     ]
    }
+  ],
+  "questions": [
+   {"q": "La Switch 2 va-t-elle baisser ?", "r": "Rien ne l’annonce : son prix a augmenté le 1er septembre 2026."}
   ],
   "sources": [
    {

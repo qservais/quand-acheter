@@ -8,7 +8,7 @@ import { category, eur, meta } from "@/lib/data";
 import { joursJusqua } from "@/lib/events";
 import { crumbs, ldJson } from "@/lib/market";
 import { page as share } from "@/lib/share";
-import { blocOk, editions, jourLong, le, plage, reference, saison, statsSite, vraiesPromos, vraiesPromosOk } from "@/lib/soldes-silo";
+import { editions, jourLong, le, plage, reference, saison, statsSite, vraiesPromos, vraiesPromosOk } from "@/lib/soldes-silo";
 import { sansMarque } from "@/lib/titres";
 import { SITE_NAME } from "../../../../config/site.mjs";
 // Fille du silo soldes : la période d'attente (pré-soldes, art. VI.29 CDE), le mois qui précède chaque édition (lib/events, attente).
@@ -43,7 +43,7 @@ export default function Page() {
     <ChiffresSite />
     {hautes.length > 0 && <div className="qa-wrap" tabIndex={0} role="group" aria-label="Baisses du moment"><table className="qa-table sd-t qa-et"><caption className="sr">Vraies promos : au moins 5 % sous le plus bas des 30 jours précédents, sans hausse juste avant</caption><thead><tr><th scope="col">Produit</th><th scope="col">Aujourd’hui</th><th scope="col">Plus bas des 30 jours</th></tr></thead><tbody>
       {hautes.map((r) => <tr key={r.p.id}><th scope="row"><a href={`/produit/${r.p.slug}/`}><Name name={r.p.name} /></a><small>{category(r.p.category)?.name}</small></th><td data-l="Aujourd’hui"><b>{eur(r.prix)}</b><small>−{Math.round(r.off * 100)} %</small></td><td data-l="Plus bas des 30 jours">{eur(r.bas)}<small>depuis le {le(r.depuis)}</small></td></tr>)}</tbody></table></div>}
-    <div className="chips">{vraiesPromosOk() && <a href="/soldes/vraies-promos/">Vraie ou fausse promo ?</a>}<a href="/baisses/">Les baisses du jour</a>{blocOk("decembre") && <a href="/guides/acheter-decembre-ou-attendre-soldes/">Acheter maintenant ou attendre ?</a>}</div>
+    <div className="chips">{vraiesPromosOk() && <a href="/soldes/vraies-promos/">Vraie ou fausse promo ?</a>}<a href="/baisses/">Les baisses du jour</a><a href="/guides/acheter-decembre-ou-attendre-soldes/">Acheter maintenant ou attendre ?</a></div>
     <section className="pp-faq qa-faq"><h2>Questions fréquentes</h2>{faq.map((q, i) => <details key={q.q} className="acc" open={i === 0}><summary>{q.q.replace(/ \?/g, " ?")}</summary><p>{q.a}</p></details>)}</section>
     <SoldesSilo ici="/soldes/periode-d-attente/" />
     <section className="sources"><h2>Source</h2><ul role="list"><li><a href="https://economie.fgov.be/fr/themes/ventes/formes-de-vente/ventes-en-soldes" rel="noopener">SPF Économie : ventes en soldes</a></li></ul></section></>);

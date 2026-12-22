@@ -16,7 +16,7 @@ import { duels } from "@/lib/versus";
 import { magasins } from "@/lib/magasins";
 import { GUIDES } from "@/lib/guides";
 import { rayonsSoldes } from "@/lib/soldes";
-import { blocOk, soldesMagasins, vraiesPromos, vraiesPromosOk } from "@/lib/soldes-silo";
+import { soldesMagasins, vraiesPromos, vraiesPromosOk } from "@/lib/soldes-silo";
 import { LANGUE } from "@/lib/langue";
 import { HUB as ELECTRO, hubOk } from "@/lib/silo-electro";
 import { ADRESSE, mazout } from "@/lib/mazout";

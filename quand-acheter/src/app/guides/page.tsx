@@ -11,8 +11,9 @@ const id = (t: string) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toL
 export default function Page() {
   const photo = (c?: string | null) => c ? live().find((p) => p.category === c && p.image && inStock(p))?.image : null;
   // Guides ouverts aux moteurs seulement (lib/guides-silos, guideOk) : un guide hors index ne reçoit pas de lien.
-  const top = FEATURED.filter(guideOk).slice(0, 3);
-  return (<><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson([crumbs(["Guides"]), itemList("Guides d’achat", GUIDES.filter(guideOk).map((g) => [g.title, `/guides/${g.slug}/`]))]) }} /><Ariane l={[]} /><h1 className="h-ic"><Icon id="guides" className="ic-xl" /><span>Guides d’achat</span></h1>
+  const top = FEATURED.filter(guideOk).slice(0, 3), ouverts = GUIDES.filter(guideOk);
+  return (<><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson([crumbs(["Guides"]), itemList("Guides d’achat", ouverts.map((g) => [g.title, `/guides/${g.slug}/`]))]) }} /><Ariane l={[]} /><h1 className="h-ic"><Icon id="guides" className="ic-xl" /><span>Guides d’achat</span></h1>
+    <p className="lead">{`${ouverts.length} guides pour choisir et payer le bon prix, avec les prix du jour de chaque rayon.`}</p>
     <div className="jump-bar"><nav className="jump" aria-label="Thèmes">{TOPICS.map((t) => <a key={t} href={`#${id(t)}`}>{t}</a>)}</nav><Arrows of=".jump" label="Faire défiler les thèmes" /></div>
     <div className="guides lead3">{top.map((g) => <a key={g.slug} href={`/guides/${g.slug}/`}><h2>{g.title}</h2><p>{g.description}</p></a>)}</div>
     {TOPICS.map((t) => <section key={t} id={id(t)} className="topic"><h2>{t}</h2><div className="gl">{GUIDES.filter((g) => g.topic === t && guideOk(g)).map((g) => { const im = photo(g.cat); return <a key={g.slug} href={`/guides/${g.slug}/`}>{im ? <img src={im} srcSet={set(im)} sizes="84px" alt="" width={84} height={84} loading="lazy" /> : null}<span><b>{g.title}</b><small>{g.description}</small></span></a>; })}</div></section>)}</>);

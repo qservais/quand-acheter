@@ -369,14 +369,14 @@ export const MORE: Guide[] = [
   "topic": "Image",
   "cat": "televiseurs",
  "silo": "tv",
-  "updated": "2026-11-29",
-  "description": "Mesurez la distance entre le canapé et l’écran, puis divisez-la par 1,5 environ : vous obtenez une diagonale confortable en 4K.",
-  "answer": "Mesurez la distance entre le canapé et l’écran, puis divisez-la par 1,5 environ : vous obtenez une diagonale confortable en 4K. À 2,5 m, cela mène à un 65 pouces.",
+  "updated": "2026-12-22",
+  "description": "Mesurez la distance entre le canapé et l’écran. Divisée par 1,2, elle donne la diagonale maximale conseillée par LG ; par 1,5, une taille plus prudente.",
+  "answer": "Mesurez la distance entre le canapé et l’écran. LG conseille de la diviser par 1,2 pour obtenir la diagonale maximale ; divisée par 1,5, elle donne une taille plus prudente. À 2,5 m, cela fait environ 82 pouces au plus, ou 65 pouces.",
   "sections": [
    {
     "h": "La règle de distance",
     "p": [
-     "En 4K, l’œil ne distingue plus les pixels à une distance d’environ une fois et demie la diagonale. Un 55 pouces (140 cm) convient donc autour de 2,1 m, un 65 pouces (165 cm) vers 2,5 m et un 75 pouces (190 cm) vers 2,9 m."
+     "LG conseille de diviser la distance de visionnage par 1,2 (champ de vision de 40°) : à 2,5 m, cela donne environ 82 pouces. C’est un maximum ; diviser par 1,5 donne une taille plus prudente, 65 pouces. Avec cette seconde règle, un 55 pouces (140 cm) convient autour de 2,1 m, un 65 pouces (165 cm) vers 2,5 m et un 75 pouces (190 cm) vers 2,9 m."
     ]
    },
    {
@@ -392,24 +392,30 @@ export const MORE: Guide[] = [
     ]
    }
   ],
-  "questions": [{"q": "Quelles tailles de télévision existent ?", "r": "Les tailles courantes sont 32, 43, 50, 55, 65, 75 et 85 pouces. Un 55 pouces mesure 140 cm de diagonale, un 65 pouces 165 cm et un 75 pouces 190 cm."}],
-  "sources": []
+  "questions": [{"q": "Quelles tailles de télévision existent ?", "r": "Les tailles courantes sont 32, 43, 50, 55, 65, 75 et 85 pouces. Un 55 pouces mesure 140 cm de diagonale, un 65 pouces 165 cm et un 75 pouces 190 cm."}, {"q": "Quelles sont les dimensions d’une TV 65 pouces ?", "r": "Environ 144 cm de large et 81 cm de haut pour la dalle seule (165 cm de diagonale, format 16:9)."}],
+  "sources": [
+   {
+    "name": "LG Belgique, choisir la taille de son téléviseur",
+    "url": "https://www.lg.com/be_fr/tv-et-barres-de-son/tv-buying-guide-2026/tv-size/"
+   }
+  ]
  },
  {
   "slug": "oled-qled-mini-led",
   "short": "OLED, QLED ou Mini-LED",
-  "title": "OLED, QLED ou Mini-LED : quelle différence, lequel choisir ?",
+  "title": "OLED, QLED ou Mini-LED : lequel choisir ?",
   "topic": "Image",
   "cat": "televiseurs",
  "silo": "tv",
-  "updated": "2026-12-08",
+  "updated": "2026-12-22",
   "description": "OLED pour une pièce sombre, Mini-LED pour un salon lumineux, QLED pour un petit budget : les différences expliquées simplement.",
   "answer": "Choisissez un OLED pour une pièce sombre et les films : noirs parfaits, image belle même de côté. Choisissez un Mini-LED pour un salon lumineux : il brille bien plus fort. Un QLED simple suffit pour regarder la télévision en journée et coûte nettement moins cher.",
+  "familles": ["tv-oled", "tv-lg", "tv-samsung", "tv-sony", "tv-tcl"],
   "resume": [
    "OLED : chaque pixel s’éteint seul, d’où des noirs parfaits. Le meilleur choix dans une pièce sombre.",
    "Mini-LED : un rétroéclairage découpé en centaines ou milliers de zones. Le plus lumineux, idéal face à une fenêtre.",
    "QLED : un écran LED classique avec un filtre qui améliore les couleurs. Le moins cher des trois.",
-   "Jeux vidéo : les OLED et Mini-LED récents gèrent le 120 Hz ; l’OLED réagit le plus vite.",
+   "Jeux vidéo : cherchez un écran 120 Hz et des prises HDMI 2.1, en OLED comme en Mini-LED.",
    "Noms de marque : « Neo QLED » désigne du Mini-LED chez Samsung, « QD-OLED » est une variante de l’OLED."
   ],
   "sections": [
@@ -450,7 +456,12 @@ export const MORE: Guide[] = [
    }
   ],
   "questions": [{"q": "Qu’est-ce qui est le mieux : OLED, QLED ou Mini-LED ?", "r": "Cela dépend de la pièce : OLED pour une pièce sombre et les films, Mini-LED pour un salon lumineux, QLED pour un petit budget."}, {"q": "QLED ou Mini-LED ?", "r": "Mini-LED, si le budget le permet : l’écran est éclairé par zones, donc plus lumineux et plus contrasté. Un QLED simple garde un rétroéclairage simple et coûte nettement moins cher."}],
-  "sources": []
+  "sources": [
+   {
+    "name": "Samsung Belgique, Neo QLED avec technologie Mini LED",
+    "url": "https://www.samsung.com/be_fr/tvs/neo-qled-tvs/"
+   }
+  ]
  },
  {
   "slug": "televiseur-console",
@@ -458,7 +469,8 @@ export const MORE: Guide[] = [
   "title": "Quel téléviseur pour une PS5 ou une Xbox ?",
   "topic": "Image",
   "cat": "televiseurs",
-  "updated": "2026-11-29",
+  "silo": "tv",
+  "updated": "2026-12-22",
   "description": "Cherchez trois mentions : 120 Hz natifs, au moins une prise HDMI 2.1 et le VRR. Sans elles, la console fonctionnera, mais en 60 images par seconde.",
   "answer": "Cherchez trois mentions : 120 Hz natifs, au moins une prise HDMI 2.1 et le VRR. Sans elles, la console fonctionnera, mais en 60 images par seconde.",
   "sections": [
@@ -481,7 +493,13 @@ export const MORE: Guide[] = [
     ]
    }
   ],
-  "sources": []
+  "questions": [{"q": "Faut-il le HDMI 2.1 pour une PS5 ?", "r": "Pour la 4K à 120 images par seconde, oui : c’est le HDMI 2.1 qui la transporte. Sans lui, la console fonctionne, mais en 60 images par seconde. PlayStation conseille de brancher la PS5 sur la prise HDMI 2.1 du téléviseur."}],
+  "sources": [
+   {
+    "name": "PlayStation, résolution 4K et HDMI 2.1 sur PS5",
+    "url": "https://www.playstation.com/fr-be/support/hardware/ps5-4k-resolution-guide/"
+   }
+  ]
  },
  {
   "slug": "televiseur-annee-precedente",
@@ -490,9 +508,9 @@ export const MORE: Guide[] = [
   "topic": "Image",
   "cat": "televiseurs",
  "silo": "tv",
-  "updated": "2026-12-13",
-  "description": "Oui, dans la plupart des cas. Les nouvelles séries arrivent au printemps et les différences d’image d’une année à l’autre restent souvent faibles, alors…",
-  "answer": "Oui, dans la plupart des cas. Les nouvelles séries arrivent au printemps et les différences d’image d’une année à l’autre restent souvent faibles, alors que la baisse de prix est nette.",
+  "updated": "2026-12-22",
+  "description": "La gamme de l’an dernier est-elle vraiment moins chère ? Comparez la même série et la même taille au prix du jour, puis ce que vous y perdez.",
+  "answer": "Seulement si l’écart de prix est là aujourd’hui : comparez la même série et la même taille dans les deux gammes, au prix du jour. Vous y perdez un processeur plus récent et une année de mises à jour.",
   "sections": [
    {
     "h": "Lire le nom du modèle",
@@ -507,20 +525,19 @@ export const MORE: Guide[] = [
     ]
    },
    {
-    "h": "Le bon moment",
-    "p": [
-     "Les stocks de l’année précédente s’écoulent surtout entre novembre et mars. Ensuite, les tailles les plus demandées disparaissent."
-    ]
-   },
-   {
     "h": "Haut de gamme : quand attendre la nouvelle génération ?",
     "p": [
      "Les nouvelles séries arrivent au printemps. Si vous voulez le tout dernier modèle et que vous achetez entre janvier et mars, attendez leur sortie.",
-     "Si le prix passe avant, visez fin novembre. Chez Coolblue, 74 téléviseurs sur 83 coûtaient plus cher deux semaines après le Cyber Monday 2026."
+     "Si le prix passe avant : en 2026, fin novembre était moins cher que mi-décembre. Chez Coolblue, 74 téléviseurs sur 83 coûtaient plus cher deux semaines après le Cyber Monday 2026."
     ]
    }
   ],
-  "sources": []
+  "sources": [
+   {
+    "name": "Comment nous relevons les prix",
+    "url": "/methodologie/"
+   }
+  ]
  },
  {
   "slug": "ecran-pc-definition",
@@ -528,9 +545,10 @@ export const MORE: Guide[] = [
   "title": "Full HD, QHD ou 4K pour un écran PC ?",
   "topic": "Image",
   "cat": "ecrans",
-  "updated": "2026-11-29",
-  "description": "En 24 pouces, le Full HD suffit. En 27 pouces, visez le QHD (2560 × 1440).",
+  "updated": "2026-12-22",
+  "description": "En 24 pouces, le Full HD suffit. En 27 pouces, visez le QHD (2560 × 1440). La 4K sert surtout au travail et demande une carte graphique puissante en jeu.",
   "answer": "En 24 pouces, le Full HD suffit. En 27 pouces, visez le QHD (2560 × 1440). La 4K prend tout son sens à partir de 27 pouces pour le travail, et demande une carte graphique puissante pour jouer.",
+  "familles": ["ecran-samsung-odyssey", "ecran-lg-ultragear"],
   "sections": [
    {
     "h": "La densité avant la diagonale",
@@ -547,7 +565,7 @@ export const MORE: Guide[] = [
    {
     "h": "La connectique",
     "p": [
-     "Un port USB-C avec charge permet de brancher un portable avec un seul câble. Vérifiez la puissance indiquée : 65 W au minimum pour la plupart des portables."
+     "Un port USB-C avec charge permet de brancher un portable avec un seul câble. Vérifiez la puissance indiquée : elle doit atteindre celle du chargeur de votre portable."
     ]
    }
   ],
@@ -559,9 +577,9 @@ export const MORE: Guide[] = [
   "title": "Un écran PC OLED risque-t-il de marquer ?",
   "topic": "Image",
   "cat": "ecrans",
-  "updated": "2026-11-29",
+  "updated": "2026-12-22",
   "description": "Le risque existe, surtout avec une barre des tâches ou un tableur affichés toute la journée.",
-  "answer": "Le risque existe, surtout avec une barre des tâches ou un tableur affichés toute la journée. Les modèles récents le réduisent, et certaines garanties le couvrent : lisez-les avant d’acheter.",
+  "answer": "Le risque existe, surtout avec une barre des tâches ou un tableur affichés toute la journée. Les modèles récents le réduisent. Avant d’acheter, vérifiez si la garantie mentionne le marquage.",
   "sections": [
    {
     "h": "D’où vient le marquage",
@@ -590,9 +608,10 @@ export const MORE: Guide[] = [
   "title": "Barre de son ou enceintes pour le salon ?",
   "topic": "Son",
   "cat": "enceintes",
-  "updated": "2026-11-29",
-  "description": "La barre de son améliore nettement les dialogues avec un seul câble. Deux enceintes amplifiées offrent une meilleure écoute musicale, mais demandent de la…",
+  "updated": "2026-12-22",
+  "description": "La barre de son améliore les dialogues avec un seul câble ; deux enceintes séparent mieux la musique mais prennent de la place.",
   "answer": "La barre de son améliore nettement les dialogues avec un seul câble. Deux enceintes amplifiées offrent une meilleure écoute musicale, mais demandent de la place de chaque côté de l’écran.",
+  "familles": ["sonos", "jbl"],
   "sections": [
    {
     "h": "La barre de son",
@@ -621,9 +640,10 @@ export const MORE: Guide[] = [
   "title": "Casque ou écouteurs à réduction de bruit ?",
   "topic": "Son",
   "cat": "ecouteurs-casques",
-  "updated": "2026-11-29",
+  "updated": "2026-12-22",
   "description": "Le casque isole mieux et tient plus longtemps. Les écouteurs se glissent dans une poche et conviennent au sport.",
   "answer": "Le casque isole mieux et tient plus longtemps. Les écouteurs se glissent dans une poche et conviennent au sport. Le confort décide plus que la fiche technique.",
+  "familles": ["casque-sony"],
   "sections": [
    {
     "h": "La réduction de bruit",
@@ -634,7 +654,7 @@ export const MORE: Guide[] = [
    {
     "h": "L’autonomie",
     "p": [
-     "Un casque dépasse souvent 25 heures. Des écouteurs tiennent 5 à 10 heures, puis se rechargent dans leur boîtier."
+     "Exemple chez Apple : les AirPods Max 2 annoncent jusqu’à 20 heures d’écoute avec la réduction de bruit, les AirPods Pro 3 jusqu’à 8 heures. Les écouteurs se rechargent ensuite dans leur boîtier."
     ]
    },
    {
@@ -644,7 +664,16 @@ export const MORE: Guide[] = [
     ]
    }
   ],
-  "sources": []
+  "sources": [
+   {
+    "name": "Apple, caractéristiques des AirPods Max 2",
+    "url": "https://www.apple.com/befr/airpods-max/specs/"
+   },
+   {
+    "name": "Apple, caractéristiques des AirPods Pro 3",
+    "url": "https://www.apple.com/befr/airpods-pro/specs/"
+   }
+  ]
  },
  {
   "slug": "codecs-bluetooth",
@@ -652,9 +681,9 @@ export const MORE: Guide[] = [
   "title": "AAC, LDAC, aptX : faut-il regarder les codecs ?",
   "topic": "Son",
   "cat": "ecouteurs-casques",
-  "updated": "2026-11-29",
-  "description": "Avec un iPhone, seul l’AAC compte. Avec un téléphone Android, le LDAC ou l’aptX peuvent apporter un peu de finesse, à condition que le téléphone les prenne…",
-  "answer": "Avec un iPhone, seul l’AAC compte. Avec un téléphone Android, le LDAC ou l’aptX peuvent apporter un peu de finesse, à condition que le téléphone les prenne aussi en charge.",
+  "updated": "2026-12-22",
+  "description": "Un codec ne sert que si le téléphone et les écouteurs le prennent tous les deux en charge. Vérifiez ceux de votre téléphone avant d’acheter.",
+  "answer": "Un codec ne sert que si le téléphone et les écouteurs le prennent tous les deux en charge. Avant de payer plus cher pour le LDAC ou l’aptX, vérifiez ceux de votre téléphone.",
   "sections": [
    {
     "h": "Ce que fait un codec",
@@ -680,12 +709,13 @@ export const MORE: Guide[] = [
  {
   "slug": "enceinte-bluetooth-exterieur",
   "short": "Enceinte pour l’extérieur",
-  "title": "Comment choisir une enceinte Bluetooth pour l’extérieur ?",
+  "title": "Enceinte Bluetooth d’extérieur : quoi regarder ?",
   "topic": "Son",
   "cat": "enceintes",
-  "updated": "2026-11-29",
-  "description": "Regardez l’indice IP, l’autonomie à volume moyen et le poids. Une enceinte IP67 résiste au sable et à l’immersion brève ; une IPX4 supporte seulement les…",
+  "updated": "2026-12-22",
+  "description": "Regardez l’indice IP, l’autonomie à volume moyen et le poids. IP67 : résiste au sable et à une immersion brève. IPX4 : éclaboussures seulement.",
   "answer": "Regardez l’indice IP, l’autonomie à volume moyen et le poids. Une enceinte IP67 résiste au sable et à l’immersion brève ; une IPX4 supporte seulement les éclaboussures.",
+  "familles": ["jbl", "sonos"],
   "sections": [
    {
     "h": "Lire l’indice IP",
@@ -696,7 +726,7 @@ export const MORE: Guide[] = [
    {
     "h": "L’autonomie annoncée",
     "p": [
-     "Elle est mesurée à volume modéré. À fond, comptez parfois deux fois moins."
+     "Elle est mesurée à volume modéré : à volume élevé, l’enceinte tient moins longtemps."
     ]
    },
    {
@@ -714,7 +744,7 @@ export const MORE: Guide[] = [
   "title": "Combien de stockage pour un smartphone ?",
   "topic": "Mobile",
   "cat": "smartphones",
-  "updated": "2026-11-29",
+  "updated": "2026-12-22",
   "description": "128 Go suffisent à qui garde ses photos en ligne. Prenez 256 Go pour filmer en 4K ou garder le téléphone plus de quatre ans.",
   "answer": "128 Go suffisent à qui garde ses photos en ligne. Prenez 256 Go pour filmer en 4K ou garder le téléphone plus de quatre ans. Peu de modèles acceptent encore une carte mémoire.",
   "sections": [
@@ -733,7 +763,7 @@ export const MORE: Guide[] = [
    {
     "h": "Comparez les prix",
     "p": [
-     "L’écart entre deux capacités varie selon le moment. Pendant une promotion, le 256 Go tombe parfois au prix du 128 Go."
+     "L’écart entre deux capacités varie selon le moment. Ouvrez les fiches des deux versions et comparez leur prix du jour avant de choisir."
     ]
    }
   ],
@@ -778,9 +808,9 @@ export const MORE: Guide[] = [
   "title": "Combien d’années un smartphone est-il mis à jour ?",
   "topic": "Mobile",
   "cat": "smartphones",
-  "updated": "2026-11-29",
-  "description": "Cela dépend du fabricant : plusieurs promettent aujourd’hui jusqu’à sept ans sur leurs modèles haut de gamme.",
-  "answer": "Cela dépend du fabricant : plusieurs promettent aujourd’hui jusqu’à sept ans sur leurs modèles haut de gamme. Vérifiez la promesse pour le modèle exact, et comptez depuis sa sortie, pas depuis votre achat.",
+  "updated": "2026-12-22",
+  "description": "Cinq ans au moins après la fin de la vente pour les modèles lancés dans l’UE depuis le 20 juin 2025. Google et Samsung annoncent jusqu’à sept ans.",
+  "answer": "Dans l’Union européenne, les modèles mis en vente depuis le 20 juin 2025 doivent recevoir des mises à jour pendant au moins cinq ans après la fin de leur vente. Google annonce sept ans à partir du Pixel 8, Samsung jusqu’à sept ans de mises à jour de sécurité sur ses Galaxy. Vérifiez la promesse pour le modèle exact, et comptez depuis sa sortie, pas depuis votre achat.",
   "sections": [
    {
     "h": "Pourquoi cela compte",
@@ -791,7 +821,8 @@ export const MORE: Guide[] = [
    {
     "h": "L’étiquette européenne",
     "p": [
-     "Depuis le 20 juin 2025, les smartphones et tablettes nouvellement mis sur le marché portent une étiquette énergie. Elle indique aussi l’autonomie, la résistance aux chutes et la réparabilité."
+     "Depuis le 20 juin 2025, les smartphones et tablettes nouvellement mis sur le marché portent une étiquette énergie. Elle indique aussi l’autonomie, la résistance aux chutes et la réparabilité.",
+     "Les modèles mis en vente depuis cette date doivent aussi recevoir des mises à jour pendant au moins cinq ans après la fin de leur vente."
     ]
    },
    {
@@ -802,6 +833,18 @@ export const MORE: Guide[] = [
    }
   ],
   "sources": [
+   {
+    "name": "Commission européenne, règles pour les smartphones et tablettes (en anglais)",
+    "url": "https://single-market-economy.ec.europa.eu/news/new-eu-rules-durable-energy-efficient-and-repairable-smartphones-and-tablets-start-applying-2025-06-20_en"
+   },
+   {
+    "name": "Google, mises à jour des téléphones Pixel",
+    "url": "https://support.google.com/pixelphone/answer/4457705?hl=fr"
+   },
+   {
+    "name": "Samsung, mises à jour de sécurité (en anglais)",
+    "url": "https://security.samsungmobile.com/workScope.smsb"
+   },
    {
     "name": "EPREL, base européenne",
     "url": "https://eprel.ec.europa.eu"
@@ -814,8 +857,8 @@ export const MORE: Guide[] = [
   "title": "Smartphone reconditionné ou neuf ?",
   "topic": "Mobile",
   "cat": "smartphones",
-  "updated": "2026-11-29",
-  "description": "Le reconditionné vaut le coup si l’écart avec le neuf dépasse nettement le prix d’une batterie neuve. En dessous, le neuf en promotion est souvent plus sûr.",
+  "updated": "2026-12-22",
+  "description": "Le reconditionné vaut le coup si l’écart avec le neuf dépasse nettement le prix d’une batterie neuve. Sinon, le neuf en promotion est souvent plus sûr.",
   "answer": "Le reconditionné vaut le coup si l’écart avec le neuf dépasse nettement le prix d’une batterie neuve. En dessous, le neuf en promotion est souvent plus sûr.",
   "sections": [
    {
@@ -837,6 +880,7 @@ export const MORE: Guide[] = [
     ]
    }
   ],
+  "questions": [{"q": "Quelle garantie sur un smartphone reconditionné en Belgique ?", "r": "Un vendeur professionnel doit la garantie légale sur un bien d’occasion. Il peut convenir avec vous d’une durée plus courte, mais pas inférieure à un an."}],
   "sources": [
    {
     "name": "SPF Économie, garantie pour les biens",
@@ -850,8 +894,8 @@ export const MORE: Guide[] = [
   "title": "Un smartphone pliant vaut-il son prix ?",
   "topic": "Mobile",
   "cat": "smartphones",
-  "updated": "2026-11-29",
-  "description": "Il se justifie pour qui lit ou travaille beaucoup sur son téléphone. Pour les autres, un modèle classique offre un meilleur appareil photo et une meilleure…",
+  "updated": "2026-12-22",
+  "description": "Il se justifie pour qui lit ou travaille beaucoup sur son téléphone. Sinon, un modèle classique offre un meilleur appareil photo et plus d’autonomie.",
   "answer": "Il se justifie pour qui lit ou travaille beaucoup sur son téléphone. Pour les autres, un modèle classique offre un meilleur appareil photo et une meilleure autonomie au même prix.",
   "sections": [
    {
@@ -869,7 +913,7 @@ export const MORE: Guide[] = [
    {
     "h": "Le prix",
     "p": [
-     "Les pliants démarrent très haut et baissent beaucoup pendant leur première année. Attendre quelques mois rapporte souvent plusieurs centaines d’euros."
+     "Le plus bas prix relevé d’un pliant est affiché sur sa fiche : comparez-le au prix du jour."
     ]
    }
   ],
@@ -881,9 +925,9 @@ export const MORE: Guide[] = [
   "title": "iPad ou tablette Android ?",
   "topic": "Mobile",
   "cat": "tablettes",
-  "updated": "2026-11-29",
-  "description": "L’iPad a les meilleures applications pour dessiner et prendre des notes. Une tablette Android offre plus de choix de prix et un stockage parfois extensible.",
-  "answer": "L’iPad a les meilleures applications pour dessiner et prendre des notes. Une tablette Android offre plus de choix de prix et un stockage parfois extensible.",
+  "updated": "2026-12-22",
+  "description": "Une tablette Android offre plus de choix de prix et un stockage parfois extensible. Vérifiez aussi le prix du stylet et du clavier.",
+  "answer": "Une tablette Android offre plus de choix de prix et un stockage parfois extensible. Avant de choisir, vérifiez l’application demandée par l’école et le prix du stylet et du clavier.",
   "sections": [
    {
     "h": "Pour l’école",
@@ -912,9 +956,10 @@ export const MORE: Guide[] = [
   "title": "Montre de sport ou montre connectée ?",
   "topic": "Mobile",
   "cat": "montres-connectees",
-  "updated": "2026-11-29",
+  "updated": "2026-12-22",
   "description": "Pour courir, pédaler ou randonner plusieurs fois par semaine, prenez une montre de sport : elle tient des jours.",
   "answer": "Pour courir, pédaler ou randonner plusieurs fois par semaine, prenez une montre de sport : elle tient des jours. Pour les notifications et le paiement, une montre connectée est plus pratique.",
+  "familles": ["apple-watch", "galaxy-watch", "garmin"],
   "sections": [
    {
     "h": "L’autonomie",
@@ -944,14 +989,14 @@ export const MORE: Guide[] = [
   "title": "Faut-il une montre connectée 4G ?",
   "topic": "Mobile",
   "cat": "montres-connectees",
-  "updated": "2026-11-29",
+  "updated": "2026-12-22",
   "description": "Seulement si vous sortez régulièrement sans téléphone. La version 4G coûte plus cher à l’achat, réclame souvent un abonnement et réduit l’autonomie.",
   "answer": "Seulement si vous sortez régulièrement sans téléphone. La version 4G coûte plus cher à l’achat, réclame souvent un abonnement et réduit l’autonomie.",
   "sections": [
    {
     "h": "Vérifiez votre opérateur",
     "p": [
-     "Tous les opérateurs belges ne proposent pas l’eSIM pour montre, et pas pour toutes les marques. Posez la question avant l’achat."
+     "Demandez à votre opérateur s’il propose l’eSIM pour votre modèle de montre. Posez la question avant l’achat."
     ]
    },
    {
@@ -975,7 +1020,7 @@ export const MORE: Guide[] = [
   "title": "Combien de mémoire pour un PC portable ?",
   "topic": "Ordinateurs et photo",
   "cat": "ordinateurs-portables",
-  "updated": "2026-11-29",
+  "updated": "2026-12-22",
   "description": "Prenez 16 Go de mémoire et 512 Go de SSD pour un usage courant de cinq ans. 8 Go restent acceptables pour un Chromebook ou un usage très léger.",
   "answer": "Prenez 16 Go de mémoire et 512 Go de SSD pour un usage courant de cinq ans. 8 Go restent acceptables pour un Chromebook ou un usage très léger.",
   "sections": [
@@ -988,7 +1033,7 @@ export const MORE: Guide[] = [
    {
     "h": "Le SSD",
     "p": [
-     "256 Go se remplissent en un an ou deux. Vérifiez si l’emplacement est accessible : un SSD se remplace souvent plus facilement que la mémoire."
+     "Vérifiez si l’emplacement est accessible : un SSD se remplace souvent plus facilement que la mémoire."
     ]
    },
    {
@@ -1037,8 +1082,8 @@ export const MORE: Guide[] = [
   "title": "AZERTY belge, français ou QWERTY : attention au clavier",
   "topic": "Ordinateurs et photo",
   "cat": "ordinateurs-portables",
-  "updated": "2026-11-29",
-  "description": "En Belgique, vérifiez la mention « AZERTY » et, si possible, « belge ».",
+  "updated": "2026-12-22",
+  "description": "En Belgique, vérifiez la mention « AZERTY » et, si possible, « belge » : le clavier français place autrement plusieurs signes.",
   "answer": "En Belgique, vérifiez la mention « AZERTY » et, si possible, « belge ». Le clavier français place autrement plusieurs signes, et un QWERTY est parfois vendu moins cher.",
   "sections": [
    {
@@ -1060,6 +1105,7 @@ export const MORE: Guide[] = [
     ]
    }
   ],
+  "questions": [{"q": "Quelle différence entre AZERTY belge et français ?", "r": "Les deux sont des AZERTY, mais le clavier français place autrement plusieurs signes. En Belgique, cherchez la mention « belge » dans le nom du produit."}],
   "sources": []
  },
  {
@@ -1100,9 +1146,10 @@ export const MORE: Guide[] = [
   "title": "Chromebook ou PC portable Windows ?",
   "topic": "Ordinateurs et photo",
   "cat": "ordinateurs-portables",
-  "updated": "2026-11-29",
+  "updated": "2026-12-22",
   "description": "Le Chromebook suffit pour le web, les cours et la vidéo, et démarre vite. Prenez un PC Windows si un logiciel précis l’exige.",
   "answer": "Le Chromebook suffit pour le web, les cours et la vidéo, et démarre vite. Prenez un PC Windows si un logiciel précis l’exige.",
+  "familles": ["chromebook"],
   "sections": [
    {
     "h": "La date de fin de mises à jour",
@@ -1123,7 +1170,12 @@ export const MORE: Guide[] = [
     ]
    }
   ],
-  "sources": []
+  "sources": [
+   {
+    "name": "Google, règlement concernant les mises à jour automatiques de ChromeOS",
+    "url": "https://support.google.com/chrome/a/answer/6220366?hl=fr"
+   }
+  ]
  },
  {
   "slug": "console-edition-numerique",
@@ -1131,14 +1183,15 @@ export const MORE: Guide[] = [
   "title": "PS5 avec ou sans lecteur de disques ?",
   "topic": "Jeux",
   "cat": "consoles",
-  "updated": "2026-11-29",
+  "updated": "2026-12-22",
   "description": "Prenez le lecteur si vous achetez des jeux d’occasion, si vous les revendez ou si vous regardez des films en disque. Sinon, l’édition numérique suffit.",
   "answer": "Prenez le lecteur si vous achetez des jeux d’occasion, si vous les revendez ou si vous regardez des films en disque. Sinon, l’édition numérique suffit.",
+  "familles": ["ps5"],
   "sections": [
    {
     "h": "Le calcul",
     "p": [
-     "Les jeux en disque se revendent et leur prix baisse plus vite en magasin. Quelques jeux revendus remboursent parfois l’écart."
+     "En prix conseillé, 50 € séparent les deux éditions depuis le 2 avril 2026 : 649,99 € avec lecteur, 599,99 € en numérique. Les jeux en disque se revendent : quelques jeux revendus remboursent parfois l’écart."
     ]
    },
    {
@@ -1154,7 +1207,12 @@ export const MORE: Guide[] = [
     ]
    }
   ],
-  "sources": []
+  "sources": [
+   {
+    "name": "PlayStation Blog",
+    "url": "https://blog.playstation.com/2026/03/27/new-price-changes-for-ps5-ps5-pro-and-playstation-portal-remote-player/"
+   }
+  ]
  },
  {
   "slug": "pack-console-ou-seule",
@@ -1162,7 +1220,7 @@ export const MORE: Guide[] = [
   "title": "Pack console et jeu : une vraie économie ?",
   "topic": "Jeux",
   "cat": "consoles",
-  "updated": "2026-11-29",
+  "updated": "2026-12-22",
   "description": "Oui si vous vouliez le jeu inclus. Soustrayez le prix actuel du jeu seul, pas son prix conseillé, pour connaître le prix réel de la console.",
   "answer": "Oui si vous vouliez le jeu inclus. Soustrayez le prix actuel du jeu seul, pas son prix conseillé, pour connaître le prix réel de la console.",
   "sections": [
@@ -1176,12 +1234,6 @@ export const MORE: Guide[] = [
     "h": "Code ou cartouche",
     "p": [
      "Un jeu fourni sous forme de code ne se revend pas et ne se prête pas. La mention figure sur l’emballage."
-    ]
-   },
-   {
-    "h": "Le bon moment",
-    "p": [
-     "Les packs les plus intéressants sortent entre novembre et Noël, puis disparaissent avec les stocks."
     ]
    }
   ],
@@ -1270,7 +1322,7 @@ export const MORE: Guide[] = [
   "title": "Steam Deck, ROG Ally, Legion Go : pour qui ?",
   "topic": "Jeux",
   "cat": "consoles",
-  "updated": "2026-11-29",
+  "updated": "2026-12-22",
   "description": "Pour qui possède déjà des jeux PC et accepte quelques réglages. Pour un enfant ou une utilisation sans souci, une console classique reste plus simple.",
   "answer": "Pour qui possède déjà des jeux PC et accepte quelques réglages. Pour un enfant ou une utilisation sans souci, une console classique reste plus simple.",
   "sections": [
@@ -1283,7 +1335,7 @@ export const MORE: Guide[] = [
    {
     "h": "L’autonomie",
     "p": [
-     "Un jeu exigeant vide la batterie en deux heures environ. Les jeux légers tiennent plus longtemps."
+     "Elle dépend du jeu. Valve annonce entre 3 et 12 heures pour le Steam Deck OLED. Les jeux légers tiennent plus longtemps."
     ]
    },
    {
@@ -1293,7 +1345,12 @@ export const MORE: Guide[] = [
     ]
    }
   ],
-  "sources": []
+  "sources": [
+   {
+    "name": "Valve, caractéristiques techniques du Steam Deck",
+    "url": "https://www.steamdeck.com/fr/tech"
+   }
+  ]
  },
  {
   "slug": "appareil-photo-kit-ou-nu",
@@ -1301,14 +1358,15 @@ export const MORE: Guide[] = [
   "title": "Appareil photo : boîtier nu ou kit avec objectif ?",
   "topic": "Ordinateurs et photo",
   "cat": "appareils-photo",
-  "updated": "2026-11-29",
-  "description": "Pour un premier appareil, le kit est presque toujours plus avantageux. Le boîtier nu s’adresse à qui possède déjà des objectifs de la même monture.",
-  "answer": "Pour un premier appareil, le kit est presque toujours plus avantageux. Le boîtier nu s’adresse à qui possède déjà des objectifs de la même monture.",
+  "updated": "2026-12-22",
+  "description": "Pour un premier appareil, comparez le kit au boîtier seul. Le boîtier nu s’adresse à qui possède déjà des objectifs de la même monture.",
+  "answer": "Pour un premier appareil, comparez le kit au boîtier seul : son objectif couvre les usages courants. Le boîtier nu s’adresse à qui possède déjà des objectifs de la même monture.",
+  "familles": ["canon", "nikon"],
   "sections": [
    {
     "h": "Ce que vaut l’objectif du kit",
     "p": [
-     "Il couvre les usages courants. Comparez le prix du kit à celui du boîtier seul : l’écart est souvent bien inférieur au prix de l’objectif vendu à part."
+     "Il couvre les usages courants. Comparez le prix du kit à celui du boîtier seul, puis cet écart au prix de l’objectif vendu à part."
     ]
    },
    {
@@ -1363,14 +1421,15 @@ export const MORE: Guide[] = [
   "title": "Faut-il un robot aspirateur avec station ?",
   "topic": "Maison",
   "cat": "aspirateurs-robots",
-  "updated": "2026-11-29",
-  "description": "La station vide le bac et, selon le modèle, lave et sèche les serpillières.",
+  "updated": "2026-12-22",
+  "description": "La station vide le bac et, selon le modèle, lave et sèche les serpillières. Elle vaut le coup avec des animaux ou une grande surface, pas dans un studio.",
   "answer": "La station vide le bac et, selon le modèle, lave et sèche les serpillières. Elle vaut le coup avec des animaux ou une grande surface ; dans un studio, un robot simple suffit.",
+  "familles": ["roborock", "dreame", "roomba"],
   "sections": [
    {
     "h": "Les niveaux de station",
     "p": [
-     "Certaines aspirent seulement la poussière. D’autres remplissent l’eau et nettoient les serpillières. Le prix double vite d’un niveau à l’autre."
+     "Certaines aspirent seulement la poussière. D’autres remplissent l’eau et nettoient les serpillières."
     ]
    },
    {
@@ -1425,14 +1484,14 @@ export const MORE: Guide[] = [
   "title": "Quelle autonomie pour un aspirateur balai ?",
   "topic": "Maison",
   "cat": "aspirateurs-balais",
-  "updated": "2026-11-29",
-  "description": "Regardez l’autonomie avec brosse motorisée en mode normal, pas le maximum annoncé. Vingt-cinq minutes réelles suffisent pour un appartement.",
-  "answer": "Regardez l’autonomie avec brosse motorisée en mode normal, pas le maximum annoncé. Vingt-cinq minutes réelles suffisent pour un appartement.",
+  "updated": "2026-12-22",
+  "description": "Regardez l’autonomie avec brosse motorisée en mode normal, pas le maximum annoncé.",
+  "answer": "Regardez l’autonomie avec brosse motorisée en mode normal, pas le maximum annoncé.",
   "sections": [
    {
     "h": "Les chiffres",
     "p": [
-     "L’autonomie la plus longue est mesurée en mode éco, souvent sans brosse motorisée. En mode maximal, elle tombe parfois sous dix minutes."
+     "L’autonomie la plus longue est mesurée en mode éco, souvent sans brosse motorisée."
     ]
    },
    {
@@ -1456,9 +1515,10 @@ export const MORE: Guide[] = [
   "title": "Robot ou aspirateur balai ?",
   "topic": "Maison",
   "cat": "aspirateurs-balais",
-  "updated": "2026-11-29",
+  "updated": "2026-12-22",
   "description": "Le robot entretient le sol tous les jours sans vous. Le balai fait les escaliers, la voiture et les coins.",
   "answer": "Le robot entretient le sol tous les jours sans vous. Le balai fait les escaliers, la voiture et les coins. Avec un seul achat à faire, le balai est le plus polyvalent.",
+  "familles": ["dyson", "roborock"],
   "sections": [
    {
     "h": "Le robot ne fait pas tout",
@@ -1487,9 +1547,9 @@ export const MORE: Guide[] = [
   "title": "Quelle capacité pour un airfryer ?",
   "topic": "Maison",
   "cat": "friteuses-air",
-  "updated": "2026-11-29",
-  "description": "Comptez environ 4 litres pour deux personnes et 6 à 8 litres pour quatre. Un double bac permet deux cuissons, mais chaque bac est plus petit.",
-  "answer": "Comptez environ 4 litres pour deux personnes et 6 à 8 litres pour quatre. Un double bac permet deux cuissons, mais chaque bac est plus petit.",
+  "updated": "2026-12-22",
+  "description": "La surface du panier compte plus que les litres affichés. Un double bac permet deux cuissons, mais chaque bac est plus petit.",
+  "answer": "La surface du panier compte plus que le volume affiché : les aliments cuisent mieux en une couche. Un double bac permet deux cuissons, mais chaque bac est plus petit.",
   "sections": [
    {
     "h": "Litres et surface",
@@ -1518,14 +1578,14 @@ export const MORE: Guide[] = [
   "title": "L’airfryer consomme-t-il moins que le four ?",
   "topic": "Maison",
   "cat": "friteuses-air",
-  "updated": "2026-11-29",
+  "updated": "2026-12-22",
   "description": "Pour une petite quantité, oui : il chauffe un volume réduit, sans long préchauffage. Pour un plat familial, l’écart se réduit nettement.",
   "answer": "Pour une petite quantité, oui : il chauffe un volume réduit, sans long préchauffage. Pour un plat familial, l’écart se réduit nettement.",
   "sections": [
    {
     "h": "Faire le calcul",
     "p": [
-     "Multipliez la puissance en kilowatts par la durée en heures, puis par votre prix du kilowattheure. Un appareil de 1,5 kW pendant 20 minutes consomme au plus 0,5 kWh."
+     "Multipliez la puissance en kilowatts par la durée en heures, puis par votre prix du kilowattheure. Un appareil de 1,5 kW pendant 20 minutes consomme au plus 0,5 kWh, soit environ 18 centimes au prix moyen belge de 35,8 centimes le kWh."
     ]
    },
    {
@@ -1541,7 +1601,16 @@ export const MORE: Guide[] = [
     ]
    }
   ],
-  "sources": []
+  "sources": [
+   {
+    "name": "Eurostat, statistiques sur le prix de l’électricité (en anglais)",
+    "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Electricity_price_statistics"
+   },
+   {
+    "name": "Selectra, prix de l’électricité (Eurostat, 1er semestre 2026)",
+    "url": "https://selectra.be/fr/energie/actualites/electricite-prix-belgique-europe-eurostat"
+   }
+  ]
  },
  {
   "slug": "machine-grains-ou-capsules",
@@ -1549,14 +1618,15 @@ export const MORE: Guide[] = [
   "title": "Machine à grains ou à capsules ?",
   "topic": "Maison",
   "cat": "machines-a-cafe",
-  "updated": "2026-11-29",
+  "updated": "2026-12-22",
   "description": "La machine à capsules coûte peu à l’achat et plus cher à la tasse. La machine à grains s’amortit à partir de quelques cafés par jour.",
   "answer": "La machine à capsules coûte peu à l’achat et plus cher à la tasse. La machine à grains s’amortit à partir de quelques cafés par jour.",
+  "familles": ["nespresso", "delonghi", "jura"],
   "sections": [
    {
     "h": "Le coût par tasse",
     "p": [
-     "Divisez le prix du paquet de grains par le nombre de tasses : il faut environ 7 à 10 grammes par espresso. Comparez avec le prix d’une capsule."
+     "Divisez le prix du paquet de grains par le nombre de tasses que vous en tirez, puis comparez avec le prix d’une capsule."
     ]
    },
    {
@@ -1611,14 +1681,14 @@ export const MORE: Guide[] = [
   "title": "Combien consomme votre électroménager ?",
   "topic": "Maison",
   "cat": "lave-linge",
-  "updated": "2026-12-08",
+  "updated": "2026-12-22",
   "description": "En moyenne, un lave-linge récent consomme 180 kWh par an et un lave-vaisselle 220 kWh : environ 64 € et 79 € au prix moyen du kWh en Belgique.",
   "answer": "En moyenne, un lave-linge récent consomme environ 180 kWh par an, un sèche-linge 200 kWh, un lave-vaisselle 220 kWh, un réfrigérateur combiné 190 kWh et un congélateur 215 kWh. Au prix moyen de l’électricité en Belgique (35,8 centimes le kWh), cela représente de 64 à 79 € par an et par appareil.",
   "sections": [
    {
     "h": "Les moyennes par appareil",
     "p": [
-     "Lave-linge : environ 180 kWh par an (classe A+++, 200 lavages). Sèche-linge à pompe à chaleur : environ 200 kWh (100 cycles). Lave-vaisselle : environ 220 kWh (5 cycles par semaine). Réfrigérateur combiné : 150 à 190 kWh. Congélateur : 180 à 250 kWh.",
+     "Lave-linge : environ 180 kWh par an. Sèche-linge à pompe à chaleur : environ 200 kWh (100 cycles). Lave-vaisselle : environ 220 kWh (5 cycles par semaine). Réfrigérateur combiné : 150 à 190 kWh. Congélateur : 180 à 250 kWh.",
      "Un appareil ancien consomme nettement plus : un lave-vaisselle de classe C tourne autour de 380 kWh par an, un réfrigérateur combiné de classe C autour de 500 kWh."
     ]
    },
@@ -1646,6 +1716,10 @@ export const MORE: Guide[] = [
    {
     "name": "CallMePower, consommation des électroménagers",
     "url": "https://callmepower.be/fr/energie/guides/consommation/electromenagers"
+   },
+   {
+    "name": "Eurostat, statistiques sur le prix de l’électricité (en anglais)",
+    "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Electricity_price_statistics"
    },
    {
     "name": "Selectra, prix de l’électricité (Eurostat, 1er semestre 2026)",
@@ -2016,7 +2090,7 @@ export const MORE: Guide[] = [
   "title": "Garantie légale : quels sont vos droits ?",
   "topic": "Vos droits",
   "cat": null,
-  "updated": "2026-11-29",
+  "updated": "2026-12-22",
   "description": "Un vendeur professionnel vous doit deux ans de garantie légale sur un produit neuf. En cas de défaut, adressez-vous au vendeur, pas au fabricant.",
   "answer": "Un vendeur professionnel vous doit deux ans de garantie légale sur un produit neuf. En cas de défaut, adressez-vous au vendeur, pas au fabricant.",
   "sections": [
@@ -2039,6 +2113,7 @@ export const MORE: Guide[] = [
     ]
    }
   ],
+  "questions": [{"q": "Combien de temps dure la garantie légale en Belgique ?", "r": "Deux ans pour un produit neuf acheté à un vendeur professionnel."}],
   "sources": [
    {
     "name": "SPF Économie, garantie pour les biens",
@@ -2053,10 +2128,10 @@ export const MORE: Guide[] = [
  {
   "slug": "droit-de-retractation",
   "short": "Droit de rétractation",
-  "title": "Droit de rétractation : 14 jours pour renvoyer un achat en ligne",
+  "title": "Droit de rétractation : 14 jours pour changer d’avis",
   "topic": "Vos droits",
   "cat": null,
-  "updated": "2026-12-08",
+  "updated": "2026-12-22",
   "description": "Vous avez 14 jours après la réception pour renvoyer un achat en ligne sans motif. Délai, frais de retour, remboursement et exceptions en Belgique.",
   "answer": "Pour un achat en ligne auprès d’un professionnel, vous avez 14 jours à partir de la réception pour changer d’avis, sans donner de raison. Prévenez le vendeur par écrit, puis renvoyez le produit dans les 14 jours suivants. Le vendeur doit vous rembourser dans les 14 jours.",
   "resume": [
@@ -2098,10 +2173,6 @@ export const MORE: Guide[] = [
    {
     "name": "L’Europe est à vous, retours",
     "url": "https://europa.eu/youreurope/citizens/consumers/shopping/returns/index_fr.htm"
-   },
-   {
-    "name": "SPF Économie, garantie pour les biens",
-    "url": "https://www.economie.fgov.be/sites/default/files/Files/Entreprises/guidance-garantie-fr.pdf"
    }
   ]
  },
@@ -2111,7 +2182,7 @@ export const MORE: Guide[] = [
   "title": "Produit défectueux : que faire, étape par étape ?",
   "topic": "Vos droits",
   "cat": null,
-  "updated": "2026-11-29",
+  "updated": "2026-12-22",
   "description": "Arrêtez d’utiliser l’appareil, prenez des photos et écrivez au vendeur avec la preuve d’achat. Demandez clairement la réparation ou le remplacement.",
   "answer": "Arrêtez d’utiliser l’appareil, prenez des photos et écrivez au vendeur avec la preuve d’achat. Demandez clairement la réparation ou le remplacement.",
   "sections": [
@@ -2136,6 +2207,10 @@ export const MORE: Guide[] = [
   ],
   "sources": [
    {
+    "name": "Service de médiation pour le consommateur",
+    "url": "https://mediationconsommateur.be/"
+   },
+   {
     "name": "Centre européen des consommateurs Belgique",
     "url": "https://www.eccbe.eu/fr/"
    },
@@ -2151,8 +2226,8 @@ export const MORE: Guide[] = [
   "title": "Colis en retard ou jamais reçu : que faire ?",
   "topic": "Vos droits",
   "cat": null,
-  "updated": "2026-11-29",
-  "description": "Sans date convenue, le vendeur a 30 jours pour livrer. Passé ce délai, accordez-lui un délai supplémentaire raisonnable par écrit, puis annulez si rien…",
+  "updated": "2026-12-22",
+  "description": "Sans date convenue, le vendeur a 30 jours pour livrer. Ensuite, donnez-lui par écrit un délai supplémentaire raisonnable, puis annulez si rien n’arrive.",
   "answer": "Sans date convenue, le vendeur a 30 jours pour livrer. Passé ce délai, accordez-lui un délai supplémentaire raisonnable par écrit, puis annulez si rien n’arrive.",
   "sections": [
    {
@@ -2176,12 +2251,8 @@ export const MORE: Guide[] = [
   ],
   "sources": [
    {
-    "name": "L’Europe est à vous, retours",
-    "url": "https://europa.eu/youreurope/citizens/consumers/shopping/returns/index_fr.htm"
-   },
-   {
-    "name": "SPF Économie, garantie pour les biens",
-    "url": "https://www.economie.fgov.be/sites/default/files/Files/Entreprises/guidance-garantie-fr.pdf"
+    "name": "L’Europe est à vous, expédition et livraison",
+    "url": "https://europa.eu/youreurope/citizens/consumers/shopping/shipping-delivery/index_fr.htm"
    }
   ]
  },
@@ -2191,9 +2262,9 @@ export const MORE: Guide[] = [
   "title": "Acheter hors d’Europe : quels frais prévoir ?",
   "topic": "Vos droits",
   "cat": null,
-  "updated": "2026-11-29",
-  "description": "Ajoutez la TVA de 21 %, dès le premier euro, et les droits de douane. Depuis le 1er juillet 2026, un droit forfaitaire s’applique aussi aux colis de moins…",
-  "answer": "Ajoutez la TVA de 21 %, dès le premier euro, et les droits de douane. Depuis le 1er juillet 2026, un droit forfaitaire s’applique aussi aux colis de moins de 150 euros.",
+  "updated": "2026-12-22",
+  "description": "Ajoutez la TVA de 21 %, dès le premier euro, et les droits de douane. Depuis le 1er juillet 2026 : 3 € par article sur les envois de 150 € au plus.",
+  "answer": "Ajoutez la TVA de 21 %, dès le premier euro, et les droits de douane. Depuis le 1er juillet 2026, un droit de 3 € par article s’applique aussi aux envois de 150 € au plus.",
   "sections": [
    {
     "h": "Le prix final",
@@ -2216,8 +2287,8 @@ export const MORE: Guide[] = [
   ],
   "sources": [
    {
-    "name": "SPF Finances, douanes",
-    "url": "https://finances.belgium.be/fr/douanes_accises"
+    "name": "Règlement (UE) 2026/382 du Conseil",
+    "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX%3A32026R0382"
    }
   ]
  },
@@ -2227,7 +2298,7 @@ export const MORE: Guide[] = [
   "title": "Faire reprendre son ancien appareil gratuitement",
   "topic": "Vos droits",
   "cat": null,
-  "updated": "2026-11-29",
+  "updated": "2026-12-22",
   "description": "En Belgique, le magasin qui vous vend un appareil neuf doit reprendre gratuitement l’ancien du même type. Cela vaut aussi pour un achat en ligne.",
   "answer": "En Belgique, le magasin qui vous vend un appareil neuf doit reprendre gratuitement l’ancien du même type. Cela vaut aussi pour un achat en ligne.",
   "sections": [
@@ -2252,8 +2323,8 @@ export const MORE: Guide[] = [
   ],
   "sources": [
    {
-    "name": "Recupel",
-    "url": "https://www.recupel.be/fr/"
+    "name": "Recupel, l’obligation de reprise",
+    "url": "https://www.recupel.be/fr/blog/quest-ce-que-lobligation-de-reprise"
    }
   ]
  },
@@ -2636,11 +2707,11 @@ export const MORE: Guide[] = [
   "slug": "choisir-robot-patissier",
   "short": "Choisir un robot pâtissier",
   "title": "Quel robot pâtissier choisir ?",
-  "topic": "Maison et cuisine",
+  "topic": "Maison",
   "cat": "robots-patissiers",
-  "updated": "2026-12-10",
+  "updated": "2026-12-22",
   "description": "Taille du bol, marque et moment d’achat : comparez Kenwood, KitchenAid, Bosch et Smeg au prix d’aujourd’hui.",
-  "answer": "Choisissez d’abord la taille du bol selon ce que vous préparez, puis comparez les gammes au prix d’aujourd’hui : l’écart de prix entre deux marques change souvent plus que leurs différences. Les meilleurs prix arrivent au Black Friday et en décembre.",
+  "answer": "Choisissez d’abord la taille du bol selon ce que vous préparez, puis comparez les gammes au prix d’aujourd’hui : l’écart de prix entre deux marques change souvent plus que leurs différences. Le tableau ci-dessous donne, pour chaque gamme, le prix du jour et le plus bas relevé.",
   "familles": [
    "kenwood-chef",
    "kenwood-cooking-chef",
@@ -2669,7 +2740,7 @@ export const MORE: Guide[] = [
    {
     "h": "Quand acheter ?",
     "p": [
-     "Les robots pâtissiers baissent surtout au Black Friday et en décembre, souvent avec un accessoire offert. Le reste de l’année, comparez le prix du jour au plus bas relevé sur la page de la gamme.",
+     "Comparez le prix du jour au plus bas relevé, sur la page de la gamme ou dans le tableau en bas de ce guide.",
      "Pour un même robot, le prix change d’une couleur à l’autre : regardez toutes les versions avant d’acheter."
     ]
    },
@@ -2695,7 +2766,7 @@ export const MORE: Guide[] = [
    },
    {
     "name": "Kenwood : Chef XL KVL4100S, bol de 6,7 L",
-    "url": "https://www.kenwoodworld.com/en-my/p/chef-chef-xl-kvl4100s/KVL4100S.html?pid=0W20011228"
+    "url": "https://www.kenwoodworld.com/fr-be/p/chef-chef-xl-kvl4100s/KVL4100S.html"
    }
   ]
  }

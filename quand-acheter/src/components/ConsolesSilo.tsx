@@ -1,4 +1,5 @@
 import Facts from "@/components/Facts";
+import Legende from "@/components/Legende";
 import { indexee } from "@/lib/indexee";
 import { byCategory, merchant, rond as eur } from "@/lib/data";
 import { members, type Family } from "@/lib/families";
@@ -37,7 +38,7 @@ function Courbe({ p, b: m }: { p: Product; b: BF }) {
 // Tableau « fin novembre contre dernier relevé », une ligne par modèle, avec son magasin (le prix d'un magasin, pas le meilleur prix du marché).
 function TableBF({ b, l, label }: { b: BF; l: Apres[]; label: string }) {
   const col = b.jours.length > 1 ? `${court(b.jours[0])} – ${court(b.jours.at(-1)!)}` : court(b.jours[0]);
-  return (<div className="qa-wrap" tabIndex={0} role="group" aria-label={label}><table className="qa-table sd-c sd-t qa-et"><thead><tr><th scope="col">Modèle et magasin</th><th scope="col">Relevé {col}</th><th scope="col">Dernier relevé</th><th scope="col">Écart</th></tr></thead><tbody>
+  return (<div className="qa-wrap" tabIndex={0} role="group" aria-label={label}><table className="qa-table sd-c sd-t qa-et"><Legende t={label} /><thead><tr><th scope="col">Modèle et magasin</th><th scope="col">Relevé {col}</th><th scope="col">Dernier relevé</th><th scope="col">Écart</th></tr></thead><tbody>
     {l.map((x) => <tr key={x.p.id}><th scope="row"><a href={`/produit/${x.p.slug}/`}>{x.p.name}</a><small>chez {x.chez}</small></th><td data-l={`Relevé ${col}`}>{eur(x.pendant)}</td><td data-l="Dernier relevé">{eur(x.auj)}<small>{court(x.d)}</small></td><td data-l="Écart" className={x.ecart >= 0.01 ? "sd-mt" : x.ecart <= -0.01 ? "sd-ok" : undefined}>{Math.abs(x.ecart) < 0.01 ? "Même prix" : pct(x.ecart)}</td></tr>)}</tbody></table></div>);
 }
 const article = (one: string) => one.replace(/^(une?|des) /, "");
@@ -48,7 +49,7 @@ export function ConsolesFille({ f }: { f: Family }) {
   const flous = v.reduce((s, x) => s + x.flous, 0), ecartes = v.reduce((s, x) => s + x.ecartes, 0);
   if (!v.some((x) => x.seule || x.pack)) return null;
   return (<section aria-labelledby="cs-f"><h2 id="cs-f">{n} seule ou en pack&nbsp;: les prix du jour</h2>
-    <div className="qa-wrap" tabIndex={0} role="group" aria-label={`${n} seule ou en pack`}><table className="qa-table sd-c sd-t qa-et"><thead><tr><th scope="col">Version</th><th scope="col">Console seule</th><th scope="col">Pack avec jeu ou contenu</th><th scope="col">Écart</th></tr></thead><tbody>
+    <div className="qa-wrap" tabIndex={0} role="group" aria-label={`${n} seule ou en pack`}><table className="qa-table sd-c sd-t qa-et"><Legende t={`${n} seule ou en pack`} /><thead><tr><th scope="col">Version</th><th scope="col">Console seule</th><th scope="col">Pack avec jeu ou contenu</th><th scope="col">Écart</th></tr></thead><tbody>
       {v.map((x) => <tr key={x.nom}><th scope="row">{x.nom}<small>{x.seules} console{x.seules > 1 ? "s" : ""} seule{x.seules > 1 ? "s" : ""}, {x.packs} pack{x.packs > 1 ? "s" : ""}</small></th>
         <td data-l="Console seule">{x.seule ? <><a href={`/produit/${x.seule.p.slug}/`}>dès {eur(x.seule.prix!)}</a><small>{x.seule.chez}{!x.seule.fiable && ", offre isolée, non comparée"}</small></> : x.rupture ? <>En rupture<small>dernier prix connu {eur(x.rupture.prix)} le {le(x.rupture.d)}, chez {x.rupture.chez}</small></> : <small>Pas en stock</small>}</td>
         <td data-l="Pack avec jeu ou contenu">{x.pack ? <><a href={`/produit/${x.pack.p.slug}/`}>dès {eur(x.pack.prix!)}</a><small>{x.pack.chez}</small></> : <small>{x.packs ? "Pas en stock" : "Aucun suivi"}</small>}</td>
@@ -68,7 +69,7 @@ export function ConsolesMere() {
   const { fs, pc } = plateformes(), inv = inventaire(), bf = apresBF(byCategory("consoles"));
   if (!fs.length) return null;
   return (<section aria-labelledby="cs-m"><h2 id="cs-m">Chaque console, son prix aujourd’hui</h2>
-    <div className="qa-wrap" tabIndex={0} role="group" aria-label="Prix du jour par console"><table className="qa-table sd-c sd-t qa-et"><thead><tr><th scope="col">Console</th><th scope="col">Console seule</th><th scope="col">En pack</th></tr></thead><tbody>
+    <div className="qa-wrap" tabIndex={0} role="group" aria-label="Prix du jour par console"><table className="qa-table sd-c sd-t qa-et"><Legende t="Prix du jour par console" /><thead><tr><th scope="col">Console</th><th scope="col">Console seule</th><th scope="col">En pack</th></tr></thead><tbody>
       {fs.map((x) => <tr key={x.f.slug}><th scope="row">{indexee(x.f) ? <a href={x.href}>Quand acheter {x.f.one}</a> : <>Quand acheter {x.f.one}</>}<small>{x.seules} console{x.seules > 1 ? "s" : ""} seule{x.seules > 1 ? "s" : ""}, {x.packs} pack{x.packs > 1 ? "s" : ""}</small></th>
         <td data-l="Console seule">{x.seule ? <>dès {eur(x.seule.prix!)}<small>{x.seule.chez}{!x.seule.fiable && ", offre isolée"}</small></> : <small>Pas en stock</small>}</td><td data-l="En pack" className={x.seule && x.pack && x.pack.prix! < x.seule.prix! ? "sd-ok" : undefined}>{x.pack ? <>dès {eur(x.pack.prix!)}<small>{x.pack.chez}</small></> : <small>–</small>}</td></tr>)}
       {pc.n > 0 && <tr><th scope="row">Consoles PC portables<small>Steam Deck, ROG Ally, Legion Go, Claw&nbsp;: {pc.n} modèle{pc.n > 1 ? "s" : ""}</small></th><td data-l="Console seule">{pc.des ? <><a href={`/produit/${pc.des.p.slug}/`}>dès {eur(pc.des.prix)}</a><small>{pc.des.chez}</small></> : <small>Pas en stock</small>}</td><td data-l="En pack"><small>–</small></td></tr>}</tbody></table></div>

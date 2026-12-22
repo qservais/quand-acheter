@@ -34,10 +34,10 @@ export const MORE: Guide[] = [
    ]
   },
   {
-   "h": "iPad ou Android ?",
+   "h": "iPad ou Android ?",
    "p": [
-    "Une tablette Android offre plus de choix de prix et un stockage parfois extensible. Avant de choisir, vérifiez l’application demandée par l’école et le prix du stylet et du clavier : ils sont rarement compris.",
-    "La version 5G coûte nettement plus cher. Un partage de connexion depuis le téléphone rend le même service dans la plupart des cas."
+    "Une tablette Android offre plus de choix de prix et un stockage parfois extensible. Avant de choisir, vérifiez l’application demandée par l’école et le prix du stylet et du clavier : ils sont rarement compris.",
+    "La version 5G coûte plus cher. Un partage de connexion depuis le téléphone rend le même service dans la plupart des cas."
    ]
   }
  ],
@@ -73,6 +73,11 @@ export const MORE: Guide[] = [
  "updated": "2026-12-22",
  "description": "Faut-il attendre le Black Friday ? En 2026, 76 des 138 portables comparés coûtaient le même prix deux semaines après le Cyber Monday. Nos chiffres.",
  "answer": "Pour la plupart des portables, la date compte moins que le modèle. Après le Cyber Monday 2026, 76 références sur 138 n’ont pas changé de prix, 37 ont augmenté et 25 ont baissé. Les Chromebooks font partie de ceux qui ont le plus bougé.",
+ "resume": [
+  "Après le Cyber Monday 2026 : 76 portables sur 138 au même prix, 37 plus chers, 25 moins chers.",
+  "Rentrée et soldes de janvier : pas encore de relevés quotidiens, donc pas de chiffres.",
+  "Votre prix d’achat : notez le plus bas prix connu de deux modèles et achetez quand il est atteint."
+ ],
  "sections": [
   {
    "h": "Ce qu’ont fait les prix après le Cyber Monday 2026",
@@ -194,14 +199,14 @@ export const MORE: Guide[] = [
   {
    "h": "Téléviseurs et lave-linge : des prix en hausse en décembre",
    "p": [
-    "La moitié des téléviseurs comparés ont pris plus de 12 % en deux semaines. Un Sony Bravia 6 65 pouces est passé de 1 599 à 1 799 €, un LG NU800 75 pouces de 699 à 949 €.",
-    "Les lave-linge ont augmenté aussi : un Bosch WGN25605FG est passé de 874 à 1 149 €. Si le vôtre fonctionne encore, suivez le prix au lieu d’acheter en décembre."
+    "La moitié des téléviseurs comparés ont pris plus de 12 % en deux semaines. Un Sony Bravia 6 65 pouces est passé de 1 599 à 1 799 €, un LG NU800 75 pouces de 699 à 949 €.",
+    "Les lave-linge ont augmenté aussi : un Bosch WGN25605FG est passé de 874 à 1 149 €. Si le vôtre fonctionne encore, suivez le prix au lieu d’acheter en décembre."
    ]
   },
   {
    "h": "Smartphones et écouteurs : des écarts d’un modèle à l’autre",
    "p": [
-    "Le Galaxy S26 blanc 256 Go est passé de 799 à 1 089 €, alors que le Pixel 10 Pro XL 256 Go est descendu de 999 à 849 €. Consultez la courbe de prix du modèle avant d’acheter."
+    "Le Galaxy S26 blanc 256 Go est passé de 799 à 1 089 €, alors que le Pixel 10 Pro XL 256 Go est descendu de 999 à 849 €. Consultez la courbe de prix du modèle avant d’acheter."
    ]
   },
   {
@@ -228,17 +233,17 @@ export const MORE: Guide[] = [
 {
  "slug": "appareil-connecte-ou-classique",
  "short": "Connecté ou classique",
- "title": "Appareil connecté ou classique : combien coûte la différence ?",
+ "title": "Appareil connecté ou classique : quel écart de prix ?",
  "topic": "Maison",
  "cat": "maison-connectee",
- "updated": "2026-12-13",
+ "updated": "2026-12-22",
  "description": "Pèse-personne : 5 € d’écart. Purificateur d’air : plus de 100 €. Nos prix relevés en décembre 2026, les frais après l’achat et les points à vérifier.",
  "answer": "L’écart va de presque rien à plus de 100 € selon l’appareil. Au 13 décembre 2026, le prix médian d’un pèse-personne connecté était de 35 €, contre 30 € pour les autres. Pour un purificateur d’air, il montait à 265 €, contre 158 €.",
  "sections": [
   {
    "h": "Les écarts de prix relevés",
    "p": [
-    "Pèse-personnes : 35 € connectés, 30 € sinon (39 et 221 modèles). Purificateurs d’air : 265 € contre 158 € (20 et 109 modèles).",
+    "Au 13 décembre 2026, un pèse-personne connecté coûtait 35 € en prix médian, contre 30 € pour les autres (39 et 221 modèles). Pour un purificateur d’air, c’était 265 € contre 158 € (20 et 109 modèles).",
     "Ce sont des prix médians de produits en stock en Belgique, triés selon la mention de la connexion dans leur nom : un modèle connecté qui ne l’indique pas compte parmi les autres. Les modèles connectés sont souvent plus grands ou mieux équipés : l’écart ne mesure pas le prix du Wi-Fi seul."
    ]
   },
@@ -323,12 +328,18 @@ export const MORE: Guide[] = [
 {
  "slug": "quand-acheter-lego",
  "short": "Quand acheter des LEGO",
- "title": "Quand acheter des LEGO moins cher ?",
+ "title": "Quand acheter des LEGO moins cher ?",
  "topic": "Jeux",
  "cat": "lego",
  "updated": "2026-12-22",
  "description": "Nos relevés LEGO commencent le 7 décembre 2026 : trop tôt pour désigner un mois. Ce qu’ils montrent déjà, et comment juger le prix d’un set.",
  "answer": "Nous suivons les prix LEGO depuis le 7 décembre 2026 : trop tôt pour désigner un mois moins cher. Comparez le prix du jour d’un set à son plus bas relevé, affiché sur sa fiche, et chez plusieurs revendeurs.",
+ "resume": [
+  "Nos relevés : du 7 au 21 décembre 2026, 34 sets sur 84 ont augmenté, 27 n’ont pas bougé, 23 ont baissé.",
+  "Soldes d’hiver : du 3 au 31 janvier, dès le 2 janvier en 2027.",
+  "Où acheter : pour un set vendu partout, comparez d’abord les revendeurs.",
+  "Un set précis : sa fiche montre l’historique du prix et son prix habituel."
+ ],
  "sections": [
   {
    "h": "Ce que montrent nos relevés",
@@ -344,28 +355,27 @@ export const MORE: Guide[] = [
    ]
   },
   {
-   "h": "Revendeur ou boutique LEGO ?",
+   "h": "Revendeur ou boutique LEGO ?",
    "p": [
-    "La boutique LEGO remise rarement ses sets. Elle compense par des points de fidélité, des cadeaux offerts dès un certain montant et quelques sets exclusifs.",
     "Pour un set vendu partout, comparez d’abord les revendeurs. Pour un set exclusif, la boutique LEGO reste en général la seule option."
    ]
   },
   {
-   "h": "Suivre le prix d'un set précis",
+   "h": "Suivre le prix d’un set précis",
    "p": [
-    "Chaque fiche LEGO du site montre l'historique du prix et le prix habituel du set. Un prix bien sous ce niveau est une vraie baisse ; sinon, suivez le prix et attendez l'alerte."
+    "Chaque fiche LEGO du site montre l’historique du prix et le prix habituel du set. Un prix bien sous ce niveau est une vraie baisse ; sinon, suivez le prix et attendez l’alerte."
    ]
   }
  ],
  "questions": [
   {
-   "q": "Quand les LEGO sont-ils le moins cher ?",
+   "q": "Quand les LEGO sont-ils le moins cher ?",
    "r": "Nous suivons les prix LEGO depuis le 7 décembre 2026 : trop tôt pour désigner un mois. Comparez le prix du jour au plus bas relevé, affiché sur chaque fiche."
   }
  ],
  "sources": [
   {
-   "name": "SPF Économie : ventes en soldes",
+   "name": "SPF Économie : ventes en soldes",
    "url": "https://economie.fgov.be/fr/themes/ventes/formes-de-vente/ventes-en-soldes"
   },
   {
@@ -382,19 +392,19 @@ export const MORE: Guide[] = [
   "cat": "televiseurs",
  "silo": "tv",
   "updated": "2026-12-22",
-  "description": "Mesurez la distance entre le canapé et l’écran. Divisée par 1,2, elle donne la diagonale maximale conseillée par LG ; par 1,5, une taille plus prudente.",
-  "answer": "Mesurez la distance entre le canapé et l’écran. LG conseille de la diviser par 1,2 pour obtenir la diagonale maximale ; divisée par 1,5, elle donne une taille plus prudente. À 2,5 m, cela fait environ 82 pouces au plus, ou 65 pouces.",
+  "description": "Mesurez la distance entre le canapé et l’écran. Divisée par 1,2, elle donne la diagonale conseillée par LG : environ 82 pouces à 2,5 m, 65 pouces à 2 m.",
+  "answer": "Mesurez la distance entre le canapé et l’écran. LG conseille de la diviser par 1,2 pour obtenir la diagonale : environ 82 pouces à 2,5 m, 65 pouces à 2 m. C’est le repère d’une image de cinéma, pas une obligation.",
   "sections": [
    {
     "h": "La règle de distance",
     "p": [
-     "LG conseille de diviser la distance de visionnage par 1,2 (champ de vision de 40°) : à 2,5 m, cela donne environ 82 pouces. C’est un maximum ; diviser par 1,5 donne une taille plus prudente, 65 pouces. Avec cette seconde règle, un 55 pouces (140 cm) convient autour de 2,1 m, un 65 pouces (165 cm) vers 2,5 m et un 75 pouces (190 cm) vers 2,9 m."
+     "LG conseille de diviser la distance de visionnage par 1,2, ce qui correspond à un champ de vision de 40°. À 2,5 m, cela donne environ 82 pouces. Son tableau indique 1,5 à 1,8 m pour un écran de 50 à 59 pouces, 1,8 à 2,1 m pour 60 à 69 pouces, 2,1 à 2,3 m pour 70 à 75 pouces et 2,3 à 2,6 m pour 76 à 85 pouces."
     ]
    },
    {
     "h": "Ce qui fait renoncer à plus grand",
     "p": [
-     "Vérifiez la largeur du meuble : les pieds d’un grand modèle sont parfois placés aux extrémités. Pensez aussi à la hauteur : le centre de l’image doit rester proche du niveau des yeux."
+     "Vérifiez la largeur du meuble, car les pieds d’un grand modèle sont parfois placés aux extrémités. Pensez aussi à la hauteur : le centre de l’image doit rester proche du niveau des yeux."
     ]
    },
    {
@@ -404,7 +414,7 @@ export const MORE: Guide[] = [
     ]
    }
   ],
-  "questions": [{"q": "Quelles tailles de télévision existent ?", "r": "Les tailles courantes sont 32, 43, 50, 55, 65, 75 et 85 pouces. Un 55 pouces mesure 140 cm de diagonale, un 65 pouces 165 cm et un 75 pouces 190 cm."}, {"q": "Quelles sont les dimensions d’une TV 65 pouces ?", "r": "Environ 144 cm de large et 81 cm de haut pour la dalle seule (165 cm de diagonale, format 16:9)."}],
+  "questions": [{"q": "Quelles tailles de télévision existent ?", "r": "Les tailles courantes sont 32, 43, 50, 55, 65, 75 et 85 pouces. Un 55 pouces mesure 140 cm de diagonale, un 65 pouces 165 cm et un 75 pouces 190 cm."}, {"q": "Quelles sont les dimensions d’une TV 65 pouces ?", "r": "Environ 144 cm de large et 81 cm de haut pour la dalle seule (165 cm de diagonale, format 16:9)."}],
   "sources": [
    {
     "name": "LG Belgique, choisir la taille de son téléviseur",
@@ -420,33 +430,33 @@ export const MORE: Guide[] = [
   "cat": "televiseurs",
  "silo": "tv",
   "updated": "2026-12-22",
-  "description": "OLED pour une pièce sombre, Mini-LED pour un salon lumineux, QLED pour un petit budget : les différences expliquées simplement.",
-  "answer": "Choisissez un OLED pour une pièce sombre et les films : noirs parfaits, image belle même de côté. Choisissez un Mini-LED pour un salon lumineux : il brille bien plus fort. Un QLED simple suffit pour regarder la télévision en journée et coûte nettement moins cher.",
+  "description": "OLED pour une pièce sombre, Mini-LED pour un salon lumineux, QLED pour un petit budget : les différences expliquées simplement.",
+  "answer": "Choisissez un OLED pour une pièce sombre et les films : noirs parfaits, image belle même de côté. Choisissez un Mini-LED pour un salon lumineux : il brille bien plus fort. Un QLED simple suffit pour regarder la télévision en journée et coûte nettement moins cher.",
   "familles": ["tv-oled", "tv-lg", "tv-samsung", "tv-sony", "tv-tcl"],
   "resume": [
-   "OLED : chaque pixel s’éteint seul, d’où des noirs parfaits. Le meilleur choix dans une pièce sombre.",
-   "Mini-LED : un rétroéclairage découpé en centaines ou milliers de zones. Le plus lumineux, idéal face à une fenêtre.",
-   "QLED : un écran LED classique avec un filtre qui améliore les couleurs. Le moins cher des trois.",
+   "OLED : chaque pixel s’éteint seul, d’où des noirs parfaits. Le meilleur choix dans une pièce sombre.",
+   "Mini-LED : un rétroéclairage découpé en centaines ou milliers de zones. Le plus lumineux, idéal face à une fenêtre.",
+   "QLED : un écran LED classique avec un filtre qui améliore les couleurs. Le moins cher des trois.",
    "Jeux vidéo : cherchez un écran 120 Hz et des prises HDMI 2.1, en OLED comme en Mini-LED.",
-   "Noms de marque : « Neo QLED » désigne du Mini-LED chez Samsung, « QD-OLED » est une variante de l’OLED."
+   "Noms de marque : « Neo QLED » désigne du Mini-LED chez Samsung, « QD-OLED » est une variante de l’OLED."
   ],
   "sections": [
    {
-    "h": "OLED : les meilleurs noirs",
+    "h": "OLED : les meilleurs noirs",
     "p": [
      "Chaque pixel s’éteint seul : les noirs sont profonds et l’image reste belle de côté. En contrepartie, la luminosité sur une grande surface blanche est plus limitée, et un logo fixe affiché des heures chaque jour peut finir par marquer la dalle.",
-     "Les modèles récents limitent ce risque : ils décalent légèrement l’image et rafraîchissent les pixels pendant la veille."
+     "Les modèles récents limitent ce risque : ils décalent légèrement l’image et rafraîchissent les pixels pendant la veille."
     ]
    },
    {
-    "h": "Mini-LED : le plus lumineux",
+    "h": "Mini-LED : le plus lumineux",
     "p": [
      "Des milliers de petites diodes éclairent l’écran par zones. Plus il y a de zones, moins on voit de halos autour des objets clairs. C’est le choix logique face à une grande fenêtre.",
-     "Le nombre de zones compte plus que le nom commercial : cherchez-le dans la fiche technique quand le fabricant l’indique."
+     "Le nombre de zones compte plus que le nom commercial : cherchez-le dans la fiche technique quand le fabricant l’indique."
     ]
    },
    {
-    "h": "QLED et Crystal UHD : l’entrée de gamme",
+    "h": "QLED et Crystal UHD : l’entrée de gamme",
     "p": [
      "Un écran QLED classique améliore les couleurs, mais garde un rétroéclairage simple. C’est souvent suffisant pour regarder la télévision en journée, à un prix bien plus bas."
     ]
@@ -454,20 +464,20 @@ export const MORE: Guide[] = [
    {
     "h": "Lequel choisir selon votre pièce",
     "p": [
-     "Pièce sombre, films et séries le soir : OLED.",
-     "Salon très lumineux, sport en journée : Mini-LED.",
-     "Petit budget, chambre ou cuisine : QLED ou LED classique.",
-     "Console de jeux : OLED ou Mini-LED avec des prises HDMI 2.1 et un écran 120 Hz."
+     "Pièce sombre, films et séries le soir : OLED.",
+     "Salon très lumineux, sport en journée : Mini-LED.",
+     "Petit budget, chambre ou cuisine : QLED ou LED classique.",
+     "Console de jeux : OLED ou Mini-LED avec des prises HDMI 2.1 et un écran 120 Hz."
     ]
    },
    {
     "h": "Les noms de marque",
     "p": [
-     "Samsung appelle ses téléviseurs Mini-LED « Neo QLED ». Chez LG, « QNED » regroupe des modèles LED classiques et des Mini-LED : la fiche technique tranche. « QD-OLED », chez Samsung et Sony, est un OLED dont les couleurs passent par des boîtes quantiques."
+     "Samsung appelle ses téléviseurs Mini-LED « Neo QLED ». Chez LG, « QNED » regroupe des modèles LED classiques et des Mini-LED : la fiche technique tranche. « QD-OLED », chez Samsung et Sony, est un OLED dont les couleurs passent par des boîtes quantiques."
     ]
    }
   ],
-  "questions": [{"q": "Qu’est-ce qui est le mieux : OLED, QLED ou Mini-LED ?", "r": "Cela dépend de la pièce : OLED pour une pièce sombre et les films, Mini-LED pour un salon lumineux, QLED pour un petit budget."}, {"q": "QLED ou Mini-LED ?", "r": "Mini-LED, si le budget le permet : l’écran est éclairé par zones, donc plus lumineux et plus contrasté. Un QLED simple garde un rétroéclairage simple et coûte nettement moins cher."}],
+  "questions": [{"q": "Qu’est-ce qui est le mieux : OLED, QLED ou Mini-LED ?", "r": "Cela dépend de la pièce : OLED pour une pièce sombre et les films, Mini-LED pour un salon lumineux, QLED pour un petit budget."}, {"q": "QLED ou Mini-LED ?", "r": "Mini-LED, si le budget le permet : l’écran est éclairé par zones, donc plus lumineux et plus contrasté. Un QLED simple garde un rétroéclairage simple et coûte nettement moins cher."}],
   "sources": [
    {
     "name": "Samsung Belgique, Neo QLED avec technologie Mini LED",
@@ -489,7 +499,7 @@ export const MORE: Guide[] = [
    {
     "h": "120 Hz natifs",
     "p": [
-     "Certaines fiches affichent un chiffre commercial plus élevé que la fréquence réelle de la dalle. Cherchez la mention « 100/120 Hz natifs » dans les caractéristiques détaillées."
+     "Certaines fiches affichent un chiffre commercial plus élevé que la fréquence réelle de la dalle. Cherchez la mention « 100/120 Hz natifs » dans les caractéristiques détaillées."
     ]
    },
    {
@@ -523,6 +533,12 @@ export const MORE: Guide[] = [
   "updated": "2026-12-22",
   "description": "La gamme de l’an dernier est-elle vraiment moins chère ? Comparez la même série et la même taille au prix du jour, puis ce que vous y perdez.",
   "answer": "Seulement si l’écart de prix est là aujourd’hui : comparez la même série et la même taille dans les deux gammes, au prix du jour. Vous y perdez un processeur plus récent et une année de mises à jour.",
+  "resume": [
+   "Le nom du modèle : il indique la génération, par exemple C5 en 2025 et C6 en 2026 chez LG.",
+   "Ce que vous perdez : un processeur plus récent et une année de mises à jour.",
+   "Le tout dernier modèle : les nouvelles séries arrivent au printemps.",
+   "Le prix : comparez la même série et la même taille dans les deux gammes, au prix du jour."
+  ],
   "sections": [
    {
     "h": "Lire le nom du modèle",
@@ -558,20 +574,20 @@ export const MORE: Guide[] = [
   "topic": "Image",
   "cat": "ecrans",
   "updated": "2026-12-22",
-  "description": "En 24 pouces, le Full HD suffit ; en 27 pouces, visez le QHD. La 4K sert surtout au travail. Et l’OLED : d’où vient le marquage, comment le limiter.",
-  "answer": "En 24 pouces, le Full HD suffit. En 27 pouces, visez le QHD (2560 × 1440). La 4K prend tout son sens à partir de 27 pouces pour le travail, et demande une carte graphique puissante pour jouer.",
+  "description": "En 24 pouces, le Full HD suffit ; en 27 pouces, visez le QHD. La 4K sert surtout au travail. Et l’OLED : d’où vient le marquage, comment le limiter.",
+  "answer": "En 24 pouces, le Full HD suffit. En 27 pouces, visez le QHD (2560 × 1440). La 4K sert surtout au travail, à partir de 27 pouces, et demande une carte graphique puissante pour jouer.",
   "familles": ["ecran-samsung-odyssey", "ecran-lg-ultragear"],
   "sections": [
    {
     "h": "La densité avant la diagonale",
     "p": [
-     "Un 27 pouces Full HD affiche de gros pixels : le texte paraît moins net. Le même format en QHD reste lisible sans agrandissement."
+     "Sur un 27 pouces Full HD, les pixels sont plus gros et le texte paraît moins net. Le même format en QHD reste lisible sans agrandissement."
     ]
    },
    {
     "h": "Pour jouer",
     "p": [
-     "Plus la définition est élevée, plus la carte graphique travaille. Beaucoup de joueurs préfèrent le QHD à 144 Hz ou plus à la 4K à 60 Hz."
+     "Plus la définition est élevée, plus la carte graphique travaille. À carte graphique égale, le QHD affiche plus d’images par seconde que la 4K."
     ]
    },
    {
@@ -611,13 +627,13 @@ export const MORE: Guide[] = [
    {
     "h": "Les enceintes",
     "p": [
-     "À budget égal, une paire d’enceintes sépare mieux la gauche et la droite. Certaines acceptent directement le HDMI ; les autres passent par la sortie optique."
+     "Placées de chaque côté de l’écran, deux enceintes séparent mieux la gauche et la droite. Certaines acceptent directement le HDMI ; les autres passent par la sortie optique."
     ]
    },
    {
     "h": "Avant d’acheter",
     "p": [
-     "Mesurez la largeur du téléviseur et la hauteur disponible sous l’écran : une barre trop haute cache le capteur de la télécommande."
+     "Mesurez la largeur du téléviseur et la hauteur disponible sous l’écran. Une barre trop haute cache le capteur de la télécommande."
     ]
    }
   ],
@@ -630,20 +646,20 @@ export const MORE: Guide[] = [
   "topic": "Son",
   "cat": "ecouteurs-casques",
   "updated": "2026-12-22",
-  "description": "Le casque isole mieux et tient plus longtemps ; les écouteurs se glissent dans une poche. Et les codecs Bluetooth : à vérifier sur votre téléphone.",
+  "description": "Le casque isole mieux et tient plus longtemps ; les écouteurs se glissent dans une poche. Et les codecs Bluetooth : à vérifier sur votre téléphone.",
   "answer": "Le casque isole mieux et tient plus longtemps. Les écouteurs se glissent dans une poche et conviennent au sport. Le confort décide plus que la fiche technique.",
   "familles": ["casque-sony"],
   "sections": [
    {
     "h": "La réduction de bruit",
     "p": [
-     "Elle est très efficace contre les sons graves et réguliers : train, avion, ventilation. Elle l’est moins contre les voix. Avec des écouteurs, elle dépend aussi de l’embout : essayez toutes les tailles fournies."
+     "Elle est très efficace contre les sons graves et réguliers, comme ceux d’un train, d’un avion ou d’une ventilation. Elle l’est moins contre les voix. Avec des écouteurs, elle dépend aussi de l’embout : essayez toutes les tailles fournies."
     ]
    },
    {
     "h": "L’autonomie",
     "p": [
-     "Exemple chez Apple : les AirPods Max 2 annoncent jusqu’à 20 heures d’écoute avec la réduction de bruit, les AirPods Pro 3 jusqu’à 8 heures. Les écouteurs se rechargent ensuite dans leur boîtier."
+     "Chez Apple, par exemple, les AirPods Max 2 annoncent jusqu’à 20 heures d’écoute avec la réduction de bruit, les AirPods Pro 3 jusqu’à 8 heures. Les écouteurs se rechargent ensuite dans leur boîtier."
     ]
    },
    {
@@ -655,7 +671,7 @@ export const MORE: Guide[] = [
    {
     "h": "Les codecs Bluetooth (AAC, LDAC, aptX)",
     "p": [
-     "Un codec compresse la musique avant de l’envoyer par Bluetooth. Il ne sert que si le téléphone et les écouteurs le prennent tous les deux en charge ; sinon, ils se rabattent sur le plus simple.",
+     "Un codec compresse la musique avant de l’envoyer par Bluetooth. Il ne sert que si le téléphone et les écouteurs le prennent tous les deux en charge ; sinon, ils se rabattent sur le plus simple.",
      "Avant de payer plus cher pour le LDAC ou l’aptX, vérifiez ceux de votre téléphone."
     ]
    }
@@ -691,7 +707,7 @@ export const MORE: Guide[] = [
    {
     "h": "L’autonomie annoncée",
     "p": [
-     "Elle est mesurée à volume modéré : à volume élevé, l’enceinte tient moins longtemps."
+     "Elle est mesurée à volume modéré. À volume élevé, l’enceinte tient moins longtemps."
     ]
    },
    {
@@ -732,7 +748,7 @@ export const MORE: Guide[] = [
     ]
    }
   ],
-  "questions": [{"q": "128 Go, est-ce suffisant ?", "r": "Oui, si vous gardez vos photos en ligne. Si votre téléphone actuel utilise plus de 50 Go, prenez 256 Go : doubler l’espace utilisé dépasse alors 100 Go."}, {"q": "De combien de stockage ai-je besoin ?", "r": "Regardez l’espace utilisé sur votre téléphone actuel et doublez-le : c’est la capacité à viser."}],
+  "questions": [{"q": "128 Go, est-ce suffisant ?", "r": "Oui, si vous gardez vos photos en ligne. Si votre téléphone actuel utilise plus de 50 Go, prenez 256 Go : doubler l’espace utilisé dépasse alors 100 Go."}, {"q": "De combien de stockage ai-je besoin ?", "r": "Regardez l’espace utilisé sur votre téléphone actuel et doublez-le : c’est la capacité à viser."}],
   "sources": []
  },
  {
@@ -855,7 +871,7 @@ export const MORE: Guide[] = [
    {
     "h": "Comparer le bon prix",
     "p": [
-     "Comparez avec le prix du neuf aujourd’hui, pas avec le prix de lancement."
+     "Comparez avec le prix du neuf aujourd’hui, pas avec le prix de lancement. Le prix du jour du neuf et son plus bas relevé sont affichés sur sa fiche."
     ]
    }
   ],
@@ -874,13 +890,13 @@ export const MORE: Guide[] = [
   "topic": "Mobile",
   "cat": "smartphones",
   "updated": "2026-12-22",
-  "description": "Il se justifie pour qui lit ou travaille beaucoup sur son téléphone. Sinon, un modèle classique offre un meilleur appareil photo et plus d’autonomie.",
-  "answer": "Il se justifie pour qui lit ou travaille beaucoup sur son téléphone. Pour les autres, un modèle classique offre un meilleur appareil photo et une meilleure autonomie au même prix.",
+  "description": "Il se justifie pour qui lit ou travaille beaucoup sur son téléphone. Sinon, comparez avec un modèle classique au même prix : photo, autonomie, réparation.",
+  "answer": "Il se justifie pour qui lit ou travaille beaucoup sur son téléphone. Pour les autres, comparez avec un modèle classique au même prix : appareil photo, autonomie et coût d’une réparation.",
   "sections": [
    {
     "h": "Les points forts",
     "p": [
-     "Un grand écran qui tient dans une poche, ou un petit format qui se replie. Le confort de lecture est réel."
+     "Un grand écran qui tient dans une poche, ou un petit format qui se replie."
     ]
    },
    {
@@ -892,7 +908,7 @@ export const MORE: Guide[] = [
    {
     "h": "Le prix",
     "p": [
-     "Le plus bas prix relevé d’un pliant est affiché sur sa fiche : comparez-le au prix du jour."
+     "Le plus bas prix relevé d’un pliant est affiché sur sa fiche. Comparez-le au prix du jour et créez une alerte si l’écart est grand."
     ]
    }
   ],
@@ -905,14 +921,14 @@ export const MORE: Guide[] = [
   "topic": "Mobile",
   "cat": "montres-connectees",
   "updated": "2026-12-22",
-  "description": "Montre de sport pour s’entraîner plusieurs fois par semaine, montre connectée pour les notifications et le paiement. Et la version 4G : pour qui ?",
+  "description": "Montre de sport pour s’entraîner plusieurs fois par semaine, montre connectée pour les notifications et le paiement. Et la version 4G : pour qui ?",
   "answer": "Pour courir, pédaler ou randonner plusieurs fois par semaine, prenez une montre de sport : elle tient des jours. Pour les notifications et le paiement, une montre connectée est plus pratique.",
   "familles": ["apple-watch", "galaxy-watch", "garmin"],
   "sections": [
    {
     "h": "L’autonomie",
     "p": [
-     "Une montre connectée se recharge tous les un à trois jours. Une montre GPS tient souvent une semaine ou plus."
+     "Apple annonce de 18 à 50 heures selon le modèle d’Apple Watch. Garmin annonce jusqu’à 14 jours pour sa Forerunner 255, une montre de sport."
     ]
    },
    {
@@ -936,18 +952,18 @@ export const MORE: Guide[] = [
     ]
    }
   ],
-  "questions": [{"q": "Qu’est-ce qu’une montre de sport ?", "r": "Une montre GPS faite pour l’entraînement : elle suit vos sorties et votre fréquence cardiaque, et tient souvent une semaine ou plus sans recharge."}],
-  "sources": []
+  "questions": [{"q": "Qu’est-ce qu’une montre de sport ?", "r": "Une montre GPS faite pour l’entraînement : elle suit vos sorties et votre fréquence cardiaque, et tient plusieurs jours sans recharge."}],
+  "sources": [{"name": "Apple, comparatif des Apple Watch", "url": "https://www.apple.com/befr/watch/compare/"}, {"name": "Garmin, Forerunner 255", "url": "https://www.garmin.com/fr-BE/p/780139/"}]
  },
  {
   "slug": "pc-portable-memoire",
   "short": "Mémoire, SSD et écran",
-  "title": "PC portable : combien de mémoire, quel SSD, quel écran ?",
+  "title": "PC portable : combien de mémoire, quel SSD, quel écran ?",
   "topic": "Ordinateurs et photo",
   "cat": "ordinateurs-portables",
   "updated": "2026-12-22",
-  "description": "Prenez 16 Go de mémoire et 512 Go de SSD pour un usage courant de cinq ans. Pour l’écran : IPS ou OLED, format 16:10, dalle mate ou brillante.",
-  "answer": "Prenez 16 Go de mémoire et 512 Go de SSD pour un usage courant de cinq ans. 8 Go restent acceptables pour un Chromebook ou un usage très léger.",
+  "description": "Prenez 16 Go de mémoire et 512 Go de SSD pour un usage courant de cinq ans. Pour l’écran : IPS ou OLED, format 16:10, dalle mate ou brillante.",
+  "answer": "Prenez 16 Go de mémoire et 512 Go de SSD pour un usage courant de cinq ans. 8 Go restent acceptables pour un Chromebook ou un usage très léger. Côté écran, l’IPS convient au travail, l’OLED à la photo et aux films.",
   "sections": [
    {
     "h": "Pourquoi 16 Go",
@@ -958,13 +974,13 @@ export const MORE: Guide[] = [
    {
     "h": "Le SSD",
     "p": [
-     "Vérifiez si l’emplacement est accessible : un SSD se remplace souvent plus facilement que la mémoire."
+     "Vérifiez si l’emplacement est accessible. Un SSD se remplace souvent plus facilement que la mémoire."
     ]
    },
    {
     "h": "Pour créer ou jouer",
     "p": [
-     "Montage vidéo, machines virtuelles et jeux récents demandent 32 Go et une carte graphique dédiée."
+     "Pour le montage vidéo, les machines virtuelles et les jeux récents, visez 32 Go. Le montage et les jeux demandent aussi une carte graphique dédiée."
     ]
    },
    {
@@ -986,7 +1002,7 @@ export const MORE: Guide[] = [
   "cat": "ordinateurs-portables",
   "updated": "2026-12-22",
   "description": "En Belgique, vérifiez la mention « AZERTY » et, si possible, « belge » : le clavier français place autrement plusieurs signes.",
-  "answer": "En Belgique, vérifiez la mention « AZERTY » et, si possible, « belge ». Le clavier français place autrement plusieurs signes, et un QWERTY est parfois vendu moins cher.",
+  "answer": "En Belgique, vérifiez la mention « AZERTY » et, si possible, « belge ». Le clavier français place autrement plusieurs signes, et un QWERTY est parfois vendu moins cher.",
   "sections": [
    {
     "h": "Comment reconnaître la version",
@@ -1030,13 +1046,13 @@ export const MORE: Guide[] = [
    {
     "h": "Hors connexion",
     "p": [
-     "Les documents fonctionnent sans internet, à condition de l’avoir activé. Certains logiciels professionnels n’existent pas."
+     "Les documents fonctionnent sans internet, à condition de l’avoir activé. Certains logiciels professionnels n’existent pas sur ChromeOS."
     ]
    },
    {
     "h": "Le prix",
     "p": [
-     "À budget égal, un Chromebook paraît plus rapide qu’un PC d’entrée de gamme."
+     "Comparez la mémoire, le stockage et la date de fin des mises à jour d’un Chromebook et d’un PC Windows au même prix."
     ]
    }
   ],
@@ -1061,7 +1077,7 @@ export const MORE: Guide[] = [
    {
     "h": "Le calcul",
     "p": [
-     "En prix conseillé, 50 € séparent les deux éditions depuis le 2 avril 2026 : 649,99 € avec lecteur, 599,99 € en numérique. Les jeux en disque se revendent : quelques jeux revendus remboursent parfois l’écart."
+     "Depuis le 2 avril 2026, les prix conseillés sont de 649,99 € avec lecteur et de 599,99 € en numérique, soit 50 € d’écart. Les jeux en disque se revendent : quelques jeux revendus remboursent parfois l’écart."
     ]
    },
    {
@@ -1073,7 +1089,7 @@ export const MORE: Guide[] = [
    {
     "h": "Le stockage",
     "p": [
-     "Sans disque, tout passe par le téléchargement : prévoyez l’espace et une bonne connexion."
+     "Sans disque, tout passe par le téléchargement. Prévoyez l’espace et une bonne connexion."
     ]
    }
   ],
@@ -1087,25 +1103,25 @@ export const MORE: Guide[] = [
  {
   "slug": "switch-oled-ou-switch-2",
   "short": "Switch OLED ou Switch 2",
-  "title": "Switch OLED ou Switch 2 : laquelle acheter ?",
+  "title": "Switch OLED ou Switch 2 : laquelle acheter ?",
   "topic": "Jeux",
   "cat": "consoles",
   "familles": ["switch-2", "nintendo-switch"],
   "updated": "2026-12-22",
   "description": "La Switch 2 pour les nouveaux jeux et une image plus fine, la Switch OLED seulement si elle est nettement moins chère. Écran, jeux, manettes, prix.",
-  "answer": "Prenez la Switch 2 : elle lit la plupart des jeux Switch, reçoit toutes les nouveautés et affiche une image plus fine et plus fluide. La Switch OLED ne vaut la peine que nettement moins chère, par exemple pour un enfant qui jouera surtout aux jeux déjà sortis.",
+  "answer": "Prenez la Switch 2 : elle lit la plupart des jeux Switch, reçoit toutes les nouveautés et affiche une image plus fine et plus fluide. La Switch OLED ne vaut la peine que nettement moins chère, par exemple pour un enfant qui jouera surtout aux jeux déjà sortis.",
   "resume": [
-   "Jeux : la Switch 2 lit la plupart des jeux Switch ; les jeux Switch 2 ne tournent pas sur la Switch OLED.",
-   "Écran : 7,9 pouces en 1080p et jusqu’à 120 Hz sur la Switch 2, contre 7 pouces OLED en 720p, aux noirs plus profonds.",
-   "Sur le téléviseur : jusqu’à la 4K avec la Switch 2, 1080p avec la Switch OLED.",
-   "Stockage : 256 Go dans la Switch 2, 64 Go dans la Switch OLED.",
-   "Prix : 499,99 € sur le My Nintendo Store pour la Switch 2 depuis le 1er septembre 2026 (469,99 € à sa sortie) ; la Switch OLED doit coûter nettement moins pour valoir le coup."
+   "Jeux : la Switch 2 lit la plupart des jeux Switch ; les jeux Switch 2 ne tournent pas sur la Switch OLED.",
+   "Écran : 7,9 pouces en 1080p et jusqu’à 120 Hz sur la Switch 2, contre 7 pouces OLED en 720p, aux noirs plus profonds.",
+   "Sur le téléviseur : jusqu’à la 4K avec la Switch 2, 1080p avec la Switch OLED.",
+   "Stockage : 256 Go dans la Switch 2, 64 Go dans la Switch OLED.",
+   "Prix : 499,99 € sur le My Nintendo Store pour la Switch 2 depuis le 1er septembre 2026 (469,99 € à sa sortie) ; la Switch OLED doit coûter nettement moins pour valoir le coup."
   ],
   "sections": [
    {
     "h": "Les jeux",
     "p": [
-     "Les titres Switch 2 ne fonctionnent pas sur l’ancienne console. Dans l’autre sens, la compatibilité est large mais pas totale : Nintendo publie la liste des jeux qui posent problème.",
+     "Les titres Switch 2 ne fonctionnent pas sur l’ancienne console. Dans l’autre sens, la compatibilité est large mais pas totale : Nintendo publie la liste des jeux qui posent problème.",
      "Certains jeux Switch reçoivent une édition Switch 2 améliorée, parfois payante."
     ]
    },
@@ -1119,7 +1135,7 @@ export const MORE: Guide[] = [
     "h": "Manettes et cartes mémoire",
     "p": [
      "Les Joy-Con de la Switch 2 s’attachent par aimants et ne se fixent pas sur l’ancienne console. Les anciens Joy-Con et la manette Pro fonctionnent sans fil sur la Switch 2.",
-     "Pour ajouter du stockage à la Switch 2, il faut une carte microSD Express ; une carte microSD classique ne sert qu’aux captures d’écran."
+     "Pour ajouter du stockage à la Switch 2, il faut une carte microSD Express ; une carte microSD classique ne sert qu’aux captures d’écran."
     ]
    },
    {
@@ -1131,21 +1147,21 @@ export const MORE: Guide[] = [
    {
     "h": "Quel prix viser",
     "p": [
-     "À sa sortie en juin 2025, la Switch 2 était annoncée à 469,99 € en Europe, ou 509,99 € avec Mario Kart World ; ce pack n’est plus l’offre de référence. Depuis le 1er septembre 2026, la Switch 2 seule coûte 499,99 € sur le My Nintendo Store. En Europe, pas de hausse annoncée pour la Switch OLED. Une Switch OLED n’a d’intérêt que si l’écart reste important, par exemple en seconde main ou en promotion."
+     "À sa sortie en juin 2025, la Switch 2 était annoncée à 469,99 € en Europe, ou 509,99 € avec Mario Kart World ; ce pack n’est plus l’offre de référence. Depuis le 1er septembre 2026, la Switch 2 seule coûte 499,99 € sur le My Nintendo Store. En Europe, pas de hausse annoncée pour la Switch OLED. Une Switch OLED n’a d’intérêt que si l’écart reste important, par exemple en seconde main ou en promotion."
     ]
    },
    {
     "h": "Ce qu’on sait au 11 décembre 2026",
     "p": [
      "Officiel : la Switch 2 coûte 499,99 € sur le My Nintendo Store depuis le 1er septembre 2026. Au Japon, Nintendo a aussi augmenté la Switch OLED en mai 2026.",
-     "Rumeur : selon un seul média, Notebookcheck, Nintendo arrêterait de vendre la Switch, la Switch OLED et la Switch Lite en Europe à partir de mi-février 2027, les magasins pouvant écouler leur stock. Nintendo ne l’a pas confirmé."
+     "Rumeur : selon un seul média, Notebookcheck, Nintendo arrêterait de vendre la Switch, la Switch OLED et la Switch Lite en Europe à partir de mi-février 2027, les magasins pouvant écouler leur stock. Nintendo ne l’a pas confirmé."
     ]
    }
   ],
   "questions": [
-   {"q": "Switch OLED ou Switch 2 : laquelle choisir ?", "r": "La Switch 2 dans la plupart des cas : elle lit la plupart des jeux Switch et reçoit toutes les nouveautés. La Switch OLED ne se justifie que nettement moins chère, pour jouer surtout aux jeux déjà sortis."},
-   {"q": "Les jeux Switch 2 marchent-ils sur la Switch OLED ?", "r": "Non. Les jeux Switch 2 ne fonctionnent que sur la Switch 2. Dans l’autre sens, la Switch 2 lit la plupart des jeux Switch."},
-   {"q": "Les Joy-Con de la Switch OLED vont-ils sur la Switch 2 ?", "r": "Oui, sans fil : les anciens Joy-Con et la manette Pro fonctionnent sur la Switch 2, mais ils ne s’attachent pas à la console. Les Joy-Con de la Switch 2 ne se fixent pas sur la Switch OLED."}
+   {"q": "Switch OLED ou Switch 2 : laquelle choisir ?", "r": "La Switch 2 dans la plupart des cas : elle lit la plupart des jeux Switch et reçoit toutes les nouveautés. La Switch OLED ne se justifie que nettement moins chère, pour jouer surtout aux jeux déjà sortis."},
+   {"q": "Les jeux Switch 2 marchent-ils sur la Switch OLED ?", "r": "Non. Les jeux Switch 2 ne fonctionnent que sur la Switch 2. Dans l’autre sens, la Switch 2 lit la plupart des jeux Switch."},
+   {"q": "Les Joy-Con de la Switch OLED vont-ils sur la Switch 2 ?", "r": "Oui, sans fil : les anciens Joy-Con et la manette Pro fonctionnent sur la Switch 2, mais ils ne s’attachent pas à la console. Les Joy-Con de la Switch 2 ne se fixent pas sur la Switch OLED."}
   ],
   "sources": [
    {
@@ -1159,8 +1175,7 @@ export const MORE: Guide[] = [
    {
     "name": "Notebookcheck",
     "url": "https://www.notebookcheck.net/new-nintendo-switch-mario-kart-bundle-listed-at-eur200-defying-console-price-increases.1404055.0.html"
-   }
-  ]
+   }, {"name": "Nintendo, caractéristiques de la Switch 2", "url": "https://www.nintendo.com/fr-be/Hardware/Nintendo-Switch-2/Nintendo-Switch-2-Caracteristiques-2785627.html"}, {"name": "Nintendo, Switch – Modèle OLED", "url": "https://www.nintendo.com/fr-be/Hardware/Gamme-Nintendo-Switch/Nintendo-Switch-Modele-OLED/Nintendo-Switch-Modele-OLED-2000984.html"}]
  },
  {
   "slug": "console-portable-pc",
@@ -1175,7 +1190,7 @@ export const MORE: Guide[] = [
    {
     "h": "Le système",
     "p": [
-     "SteamOS se comporte comme une console. Windows accepte tous les magasins de jeux, mais demande plus d’entretien."
+     "Sous SteamOS, la machine se comporte comme une console. Windows accepte tous les magasins de jeux, mais demande plus d’entretien."
     ]
    },
    {
@@ -1187,7 +1202,7 @@ export const MORE: Guide[] = [
    {
     "h": "Le stockage",
     "p": [
-     "Les jeux PC dépassent souvent 50 Go. Vérifiez la capacité et la possibilité de changer le SSD."
+     "Les jeux PC récents occupent beaucoup d’espace. Vérifiez la capacité et la possibilité de changer le SSD."
     ]
    }
   ],
@@ -1201,12 +1216,12 @@ export const MORE: Guide[] = [
  {
   "slug": "appareil-photo-kit-ou-nu",
   "short": "Kit, boîtier nu et capteur",
-  "title": "Appareil photo : kit ou boîtier nu, APS-C ou plein format ?",
+  "title": "Appareil photo : kit ou boîtier nu, APS-C ou plein format ?",
   "topic": "Ordinateurs et photo",
   "cat": "appareils-photo",
   "updated": "2026-12-22",
-  "description": "Pour un premier appareil, comparez le kit au boîtier seul. Côté capteur, l’APS-C est plus léger et moins cher ; le plein format aide en faible lumière.",
-  "answer": "Pour un premier appareil, comparez le kit au boîtier seul : son objectif couvre les usages courants. Le boîtier nu s’adresse à qui possède déjà des objectifs de la même monture.",
+  "description": "Pour un premier appareil, comparez le kit au boîtier seul. Côté capteur, l’APS-C est plus léger et moins cher ; le plein format aide en faible lumière.",
+  "answer": "Pour un premier appareil, le kit convient : son objectif couvre les usages courants. Le boîtier nu s’adresse à qui possède déjà des objectifs de la même monture. Côté capteur, l’APS-C est plus léger et moins cher ; le plein format aide en faible lumière.",
   "familles": ["canon", "nikon"],
   "sections": [
    {
@@ -1224,7 +1239,7 @@ export const MORE: Guide[] = [
    {
     "h": "Le deuxième objectif",
     "p": [
-     "Une focale fixe lumineuse transforme les portraits et les photos en intérieur, pour un prix raisonnable."
+     "Une focale fixe lumineuse aide pour les portraits et les photos en intérieur."
     ]
    },
    {
@@ -1244,7 +1259,7 @@ export const MORE: Guide[] = [
   "topic": "Maison",
   "cat": "aspirateurs-robots",
   "updated": "2026-12-22",
-  "description": "La station vide le bac et, selon le modèle, lave les serpillières : utile avec des animaux ou une grande surface. Et ce qu’il faut avec des tapis.",
+  "description": "La station vide le bac et, selon le modèle, lave les serpillières : utile avec des animaux ou une grande surface. Et ce qu’il faut avec des tapis.",
   "answer": "La station vide le bac et, selon le modèle, lave et sèche les serpillières. Elle vaut le coup avec des animaux ou une grande surface ; dans un studio, un robot simple suffit.",
   "familles": ["roborock", "dreame", "roomba"],
   "sections": [
@@ -1263,7 +1278,7 @@ export const MORE: Guide[] = [
    {
     "h": "La place",
     "p": [
-     "Prévoyez une zone dégagée devant la station et une prise proche. Mesurez la hauteur : beaucoup ne passent pas sous un meuble."
+     "Prévoyez une zone dégagée devant la station et une prise proche. Mesurez la hauteur de la station : beaucoup ne passent pas sous un meuble."
     ]
    },
    {
@@ -1284,7 +1299,7 @@ export const MORE: Guide[] = [
   "topic": "Maison",
   "cat": "aspirateurs-balais",
   "updated": "2026-12-22",
-  "description": "Le robot entretient le sol tous les jours sans vous. Le balai fait les escaliers, la voiture et les coins : regardez son autonomie et sa batterie.",
+  "description": "Le robot entretient le sol tous les jours sans vous. Le balai fait les escaliers, la voiture et les coins : regardez son autonomie et sa batterie.",
   "answer": "Le robot entretient le sol tous les jours sans vous. Le balai fait les escaliers, la voiture et les coins. Avec un seul achat à faire, le balai est le plus polyvalent.",
   "familles": ["dyson", "roborock"],
   "sections": [
@@ -1311,7 +1326,7 @@ export const MORE: Guide[] = [
     "p": [
      "Regardez l’autonomie avec brosse motorisée en mode normal, pas le maximum annoncé.",
      "L’autonomie la plus longue est mesurée en mode éco, souvent sans brosse motorisée.",
-     "Une batterie amovible se remplace et se double. Vérifiez son prix : c’est la pièce qui s’use."
+     "Une batterie amovible se remplace et se double. Vérifiez son prix : c’est la pièce qui s’use."
     ]
    }
   ],
@@ -1324,7 +1339,7 @@ export const MORE: Guide[] = [
   "topic": "Maison",
   "cat": "friteuses-air",
   "updated": "2026-12-22",
-  "description": "Pour une petite quantité, l’airfryer consomme moins que le four ; pour un plat familial, l’écart se réduit. Et la capacité : un ou deux bacs ?",
+  "description": "Pour une petite quantité, l’airfryer consomme moins que le four ; pour un plat familial, l’écart se réduit. Et la capacité : un ou deux bacs ?",
   "answer": "Pour une petite quantité, oui : il chauffe un volume réduit, sans long préchauffage. Pour un plat familial, l’écart se réduit nettement.",
   "sections": [
    {
@@ -1372,8 +1387,8 @@ export const MORE: Guide[] = [
   "topic": "Maison",
   "cat": "machines-a-cafe",
   "updated": "2026-12-22",
-  "description": "La machine à capsules coûte peu à l’achat et plus cher à la tasse. Celle à grains s’amortit à partir de quelques cafés par jour. Et pour le lait ?",
-  "answer": "La machine à capsules coûte peu à l’achat et plus cher à la tasse. La machine à grains s’amortit à partir de quelques cafés par jour.",
+  "description": "La machine à capsules coûte peu à l’achat et plus cher à la tasse ; celle à grains, l’inverse. Le calcul du point d’équilibre, l’entretien et le lait.",
+  "answer": "La machine à capsules coûte peu à l’achat et plus cher à la tasse. La machine à grains coûte plus à l’achat et moins à la tasse : faites le calcul avec votre nombre de cafés.",
   "familles": ["nespresso", "delonghi", "jura"],
   "sections": [
    {
@@ -1391,7 +1406,7 @@ export const MORE: Guide[] = [
    {
     "h": "Le point d’équilibre",
     "p": [
-     "Écart de prix des machines, divisé par l’économie par tasse : vous obtenez le nombre de cafés nécessaires."
+     "Divisez l’écart de prix entre les deux machines par l’économie par tasse. Vous obtenez le nombre de cafés nécessaires pour amortir la machine à grains."
     ]
    },
    {
@@ -1407,37 +1422,37 @@ export const MORE: Guide[] = [
  {
   "slug": "consommation-electromenager",
   "short": "Consommation de l’électroménager",
-  "title": "Combien consomme votre électroménager ?",
+  "title": "Combien consomme votre électroménager ?",
   "topic": "Maison",
   "cat": "lave-linge",
   "updated": "2026-12-22",
-  "description": "En moyenne, un lave-linge récent consomme 180 kWh par an et un lave-vaisselle 220 kWh : environ 64 € et 79 € au prix moyen du kWh en Belgique.",
-  "answer": "En moyenne, un lave-linge récent consomme environ 180 kWh par an, un sèche-linge 200 kWh, un lave-vaisselle 220 kWh, un réfrigérateur combiné 190 kWh et un congélateur 215 kWh. Au prix moyen de l’électricité en Belgique (35,8 centimes le kWh), cela représente de 64 à 79 € par an et par appareil.",
+  "description": "En moyenne, un lave-linge récent consomme 180 kWh par an et un lave-vaisselle 220 kWh : environ 64 € et 79 € au prix moyen du kWh en Belgique.",
+  "answer": "En moyenne, un lave-linge récent consomme environ 180 kWh par an, un sèche-linge 200 kWh, un lave-vaisselle 220 kWh et un réfrigérateur combiné de 150 à 190 kWh. Au prix moyen de l’électricité en Belgique (35,8 centimes le kWh), cela représente de 54 à 79 € par an et par appareil.",
   "sections": [
    {
     "h": "Les moyennes par appareil",
     "p": [
-     "Lave-linge : environ 180 kWh par an. Sèche-linge à pompe à chaleur : environ 200 kWh (100 cycles). Lave-vaisselle : environ 220 kWh (5 cycles par semaine). Réfrigérateur combiné : 150 à 190 kWh. Congélateur : 180 à 250 kWh.",
-     "Un appareil ancien consomme nettement plus : un lave-vaisselle de classe C tourne autour de 380 kWh par an, un réfrigérateur combiné de classe C autour de 500 kWh."
+     "Un lave-linge consomme environ 180 kWh par an (200 cycles). Un sèche-linge : environ 200 kWh (100 cycles). Un lave-vaisselle : environ 220 kWh (5 cycles par semaine). Un réfrigérateur combiné : 150 à 190 kWh.",
+     "Un appareil ancien consomme nettement plus : environ 380 kWh par an pour un ancien lave-vaisselle et 500 kWh pour un ancien réfrigérateur combiné (classe C de l’ancienne étiquette)."
     ]
    },
    {
     "h": "Lire l’étiquette énergie",
     "p": [
-     "Depuis 2021, l’étiquette européenne va de A à G et donne la consommation en kWh : pour 100 cycles sur un lave-linge ou un lave-vaisselle, par an sur un réfrigérateur ou un congélateur. Comparez ce chiffre plutôt que la lettre seule."
+     "Depuis 2021, l’étiquette européenne va de A à G et donne la consommation en kWh, pour 100 cycles sur un lave-linge ou un lave-vaisselle et par an sur un réfrigérateur ou un congélateur. Comparez ce chiffre plutôt que la lettre seule."
     ]
    },
    {
     "h": "Ce que cela coûte chaque année",
     "p": [
-     "Multipliez les kWh par le prix de votre kWh, indiqué sur votre facture. Au prix moyen belge de 35,8 centimes (Eurostat, premier semestre 2026, taxes comprises), 180 kWh coûtent environ 64 €.",
-     "Entre deux modèles, 50 kWh d’écart par an représentent environ 18 € : sur dix ans, 180 €. Mettez ce chiffre en face de la différence de prix à l’achat."
+     "Multipliez les kWh par le prix de votre kWh, indiqué sur votre facture. Au prix moyen belge de 35,8 centimes (Eurostat, premier semestre 2026, taxes comprises), 180 kWh coûtent environ 64 €.",
+     "Entre deux modèles, 50 kWh d’écart par an représentent environ 18 € : sur dix ans, 180 €. Mettez ce chiffre en face de la différence de prix à l’achat."
     ]
    },
    {
     "h": "Réduire la facture sans changer d’appareil",
     "p": [
-     "Lavez à 30 ou 40 °C et remplissez la machine. Avec un tarif bihoraire ou dynamique, lancez les appareils aux heures où le kWh coûte le moins. Le prix de votre contrat d’électricité compte autant que la classe de l’appareil : comparez-le de temps en temps."
+     "Lavez à 30 ou 40 °C et remplissez la machine. Avec un tarif bihoraire ou dynamique, lancez les appareils aux heures où le kWh coûte le moins. Le prix de votre contrat d’électricité compte autant que la classe de l’appareil : comparez-le de temps en temps."
     ]
    }
   ],
@@ -1499,17 +1514,17 @@ export const MORE: Guide[] = [
  {
   "slug": "prix-conseille-barre",
   "short": "Prix conseillé barré",
-  "title": "Prix conseillé barré : que vaut vraiment la réduction ?",
+  "title": "Prix conseillé barré : que vaut vraiment la réduction ?",
   "topic": "Prix et promos",
   "cat": null,
   "updated": "2026-12-22",
   "description": "Le prix conseillé est suggéré par le fabricant et rarement pratiqué. En Belgique, une réduction se mesure au prix le plus bas des 30 jours précédents.",
-  "answer": "Peu de chose. Le prix conseillé, ou prix de vente conseillé, est suggéré par le fabricant et rarement pratiqué. Une réduction se mesure au prix le plus bas que le vendeur a appliqué pendant les 30 jours précédents : c’est la règle en Belgique et dans toute l’Union européenne.",
+  "answer": "Peu de chose. Le prix conseillé, ou prix de vente conseillé, est suggéré par le fabricant et rarement pratiqué. Une réduction se mesure au prix le plus bas que le vendeur a appliqué pendant les 30 jours précédents : c’est la règle en Belgique et dans toute l’Union européenne.",
   "resume": [
-   "Prix conseillé : un prix suggéré par le fabricant, pas un prix que le vendeur a réellement pratiqué.",
-   "Réduction : elle doit se calculer sur le prix le plus bas des 30 jours précédents.",
+   "Prix conseillé : un prix suggéré par le fabricant, pas un prix que le vendeur a réellement pratiqué.",
+   "Réduction : elle doit se calculer sur le prix le plus bas des 30 jours précédents.",
    "Un prix conseillé barré peut gonfler le pourcentage affiché sans que le prix ait baissé.",
-   "Le bon réflexe : comparez le prix final à son historique et aux autres marchands."
+   "Le bon réflexe : comparez le prix final à son historique et aux autres marchands."
   ],
   "sections": [
    {
@@ -1538,7 +1553,7 @@ export const MORE: Guide[] = [
     "url": "https://eur-lex.europa.eu/eli/dir/2019/2161/oj"
    },
    {
-    "name": "SPF Économie : ventes en soldes",
+    "name": "SPF Économie : ventes en soldes",
     "url": "https://economie.fgov.be/fr/themes/ventes/formes-de-vente/ventes-en-soldes"
    }
   ]
@@ -1551,12 +1566,12 @@ export const MORE: Guide[] = [
   "cat": null,
   "updated": "2026-12-22",
   "description": "Prime Day d’Amazon : comparez chaque offre au plus bas des 30 jours précédents et au prix de deux autres marchands belges avant d’acheter.",
-  "answer": "Comparez chaque offre au plus bas des 30 jours précédents et au prix de deux autres marchands belges : la meilleure offre n’est pas toujours celle d’Amazon.",
+  "answer": "Une offre vaut le coup si elle passe sous le plus bas des 30 jours précédents et sous le prix de deux autres marchands belges. La meilleure offre n’est pas toujours celle d’Amazon.",
   "sections": [
    {
     "h": "Comparer",
     "p": [
-     "Pendant l’événement, vérifiez le prix chez au moins deux autres marchands belges. La meilleure offre n’est pas toujours celle d’Amazon."
+     "Pendant l’événement, vérifiez le prix chez au moins deux autres marchands belges. Sur la fiche du produit, comparez-le aussi au plus bas relevé."
     ]
    },
    {
@@ -1568,7 +1583,7 @@ export const MORE: Guide[] = [
    {
     "h": "Le vendeur",
     "p": [
-     "Regardez qui vend et qui expédie : un vendeur tiers applique ses propres conditions."
+     "Regardez qui vend et qui expédie. Un vendeur tiers applique ses propres conditions."
     ]
    }
   ],
@@ -1631,7 +1646,7 @@ export const MORE: Guide[] = [
    {
     "h": "Quand passer son chemin",
     "p": [
-     "Comparez le prix de l’article déballé au plus bas relevé du même produit neuf, affiché sur sa fiche. S’il n’est pas en dessous, préférez le neuf."
+     "Si l’article déballé n’est pas moins cher que le plus bas relevé du même produit neuf, affiché sur sa fiche, préférez le neuf."
     ]
    }
   ],
@@ -1669,7 +1684,7 @@ export const MORE: Guide[] = [
   ],
   "sources": [
    {
-    "name": "Wikifin (FSMA), combien coûte un prêt ?",
+    "name": "Wikifin (FSMA), combien coûte un prêt ?",
     "url": "https://www.wikifin.be/fr/thematiques/emprunter/credits-la-consommation/taeg"
    }
   ]
@@ -1719,19 +1734,19 @@ export const MORE: Guide[] = [
   "cat": null,
   "rayons": ["smartphones", "tablettes"],
   "updated": "2026-12-22",
-  "description": "Parce que chaque couleur est une référence à part, avec son propre stock. Une couleur moins demandée baisse plus vite.",
-  "answer": "Parce que chaque couleur est une référence à part, avec son propre stock. Une couleur moins demandée baisse plus vite.",
+  "description": "Parce que chaque couleur est une référence à part, avec son propre stock et son propre prix. Comparez les fiches de toutes les couleurs avant d’acheter.",
+  "answer": "Parce que chaque couleur est une référence à part, avec son propre stock et son propre prix. Comparez toutes les couleurs avant d’acheter.",
   "sections": [
    {
     "h": "Comparer toutes les couleurs",
     "p": [
-     "Ouvrez chaque fiche : l’écart atteint parfois plusieurs dizaines d’euros pour un appareil identique."
+     "Ouvrez la fiche de chaque couleur. Le prix du jour et le plus bas relevé peuvent différer pour un appareil identique."
     ]
    },
    {
     "h": "La capacité aussi",
     "p": [
-     "Même logique pour le stockage : une version rare peut coûter plus cher qu’une capacité supérieure très vendue."
+     "Le stockage suit la même logique. Comparez aussi la capacité supérieure, parfois vendue au même prix ou moins cher."
     ]
    }
   ],
@@ -1788,24 +1803,24 @@ export const MORE: Guide[] = [
   "description": "Vous avez 14 jours après la réception pour renvoyer un achat en ligne sans motif. Délai, frais de retour, remboursement et exceptions en Belgique.",
   "answer": "Pour un achat en ligne auprès d’un professionnel, vous avez 14 jours à partir de la réception pour changer d’avis, sans donner de raison. Prévenez le vendeur par écrit, puis renvoyez le produit dans les 14 jours suivants. Le vendeur doit vous rembourser dans les 14 jours.",
   "resume": [
-   "Délai : 14 jours à partir du lendemain de la réception du produit.",
-   "Démarche : prévenez le vendeur par écrit, puis renvoyez le produit dans les 14 jours.",
-   "Remboursement : le prix et la livraison standard, au plus tard 14 jours après votre décision.",
-   "Frais de retour : à votre charge, sauf si le vendeur les offre ou ne vous en a pas informé.",
-   "Exceptions : produits sur mesure, logiciels ou jeux descellés, achats en magasin et entre particuliers."
+   "Délai : 14 jours à compter de la réception du produit.",
+   "Démarche : prévenez le vendeur par écrit, puis renvoyez le produit dans les 14 jours.",
+   "Remboursement : le prix et la livraison standard, au plus tard 14 jours après votre décision.",
+   "Frais de retour : à votre charge, sauf si le vendeur les offre ou ne vous en a pas informé.",
+   "Exceptions : produits sur mesure, logiciels ou jeux descellés, achats en magasin et entre particuliers."
   ],
   "sections": [
    {
     "h": "Le délai",
     "p": [
-     "Il commence le lendemain de la réception. Vous avez ensuite 14 jours pour renvoyer le produit après avoir annoncé votre décision.",
+     "Il court à compter de la réception du produit. Une fois votre décision annoncée, vous avez 14 jours pour renvoyer le produit.",
      "Si le vendeur ne vous a pas informé de ce droit, le délai est prolongé de douze mois."
     ]
    },
    {
     "h": "Comment se rétracter",
     "p": [
-     "Envoyez un message clair au vendeur, par courriel ou avec le formulaire de rétractation qu’il doit vous fournir. Gardez une trace de l’envoi : renvoyer le colis sans prévenir ne suffit pas toujours."
+     "Envoyez un message clair au vendeur, par courriel ou avec le formulaire de rétractation qu’il doit vous fournir. Gardez une trace de l’envoi : renvoyer le colis sans prévenir ne suffit pas toujours."
     ]
    },
    {
@@ -1826,8 +1841,7 @@ export const MORE: Guide[] = [
    {
     "name": "L’Europe est à vous, retours",
     "url": "https://europa.eu/youreurope/citizens/consumers/shopping/returns/index_fr.htm"
-   }
-  ]
+   }, {"name": "Centre européen des consommateurs Belgique, annuler un achat en ligne", "url": "https://www.eccbe.eu/fr/decouvrir-vos-droits/achats-sur-internet/annuler-un-achat-ou-resilier-un-abonnement-sur-internet/annuler-un-achat-conclu-sur-internet/"}]
  },
  {
   "slug": "produit-defectueux",
@@ -1922,7 +1936,7 @@ export const MORE: Guide[] = [
    {
     "h": "Le prix final",
     "p": [
-     "Vérifiez si le site affiche un prix tout compris. Sinon, le transporteur réclame les taxes et des frais de dossier à la livraison."
+     "Vérifiez si le site affiche un prix tout compris. Sinon, le transporteur réclame les taxes et des frais de dossier à la livraison. La douane belge facture aussi 2 € de frais de traitement par article."
     ]
    },
    {
@@ -1942,8 +1956,7 @@ export const MORE: Guide[] = [
    {
     "name": "Règlement (UE) 2026/382 du Conseil",
     "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX%3A32026R0382"
-   }
-  ]
+   }, {"name": "SPF Finances, frais supplémentaires sur un colis", "url": "https://fin.belgium.be/fr/particuliers/international/achats-etrangers-en-ligne/problemes-colis/frais-supplementaires"}]
  },
  {
   "slug": "reprise-ancien-appareil",
@@ -1987,7 +2000,7 @@ export const MORE: Guide[] = [
   "title": "Quel moyen de paiement choisir en ligne ?",
   "topic": "Sécurité",
   "cat": null,
-  "updated": "2026-11-29",
+  "updated": "2026-12-22",
   "description": "Préférez une carte ou un service qui permet de contester. Évitez le virement vers un vendeur inconnu : il est très difficile de récupérer l’argent.",
   "answer": "Préférez une carte ou un service qui permet de contester. Évitez le virement vers un vendeur inconnu : il est très difficile de récupérer l’argent.",
   "sections": [
@@ -2006,7 +2019,7 @@ export const MORE: Guide[] = [
    {
     "h": "Les signaux d’alerte",
     "p": [
-     "Un prix très bas, un compte à rebours, un paiement en cryptomonnaie ou en carte cadeau : passez votre chemin."
+     "Passez votre chemin devant un prix très bas, un compte à rebours ou un paiement en cryptomonnaie ou en carte cadeau."
     ]
    }
   ],
@@ -2066,7 +2079,7 @@ export const MORE: Guide[] = [
     ]
    },
    {
-    "h": "La mention « achat vérifié »",
+    "h": "La mention « achat vérifié »",
     "p": [
      "Elle indique que l’auteur a acheté le produit. Elle ne garantit pas qu’il n’a pas été récompensé pour son avis."
     ]
@@ -2080,8 +2093,8 @@ export const MORE: Guide[] = [
   "title": "Faux SMS de livraison : comment réagir ?",
   "topic": "Sécurité",
   "cat": null,
-  "updated": "2026-11-29",
-  "description": "Ne cliquez pas. Ouvrez vous-même l’application ou le site du transporteur et entrez votre numéro de suivi.",
+  "updated": "2026-12-22",
+  "description": "Ne cliquez pas. Ouvrez vous-même l’application ou le site du transporteur et entrez votre numéro de suivi. Signalez le message à Safeonweb.",
   "answer": "Ne cliquez pas. Ouvrez vous-même l’application ou le site du transporteur et entrez votre numéro de suivi. Aucun transporteur ne demande votre code bancaire par SMS.",
   "sections": [
    {
@@ -2116,7 +2129,7 @@ export const MORE: Guide[] = [
   "title": "Acheter un appareil d’occasion sans se faire avoir",
   "topic": "Sécurité",
   "cat": null,
-  "updated": "2026-11-29",
+  "updated": "2026-12-22",
   "description": "Voyez l’appareil, testez-le et payez à la remise. Un vendeur qui refuse la rencontre ou envoie un lien de paiement est un mauvais signe.",
   "answer": "Voyez l’appareil, testez-le et payez à la remise. Un vendeur qui refuse la rencontre ou envoie un lien de paiement est un mauvais signe.",
   "sections": [
@@ -2135,7 +2148,7 @@ export const MORE: Guide[] = [
    {
     "h": "Le bon prix",
     "p": [
-     "Comparez au prix du neuf en promotion : un appareil récent d’occasion est parfois proposé trop cher."
+     "Comparez au prix du jour du neuf, sur sa fiche. Un appareil récent d’occasion est parfois proposé presque au même prix."
     ]
    }
   ],
@@ -2152,10 +2165,16 @@ export const MORE: Guide[] = [
  "donnees": "iphone",
   "updated": "2026-12-22",
   "description": "L’iPhone 17 coûte 1 119 € chez Apple Belgique, contre 969 € à son lancement. Apple n’a pas daté l’iPhone 18 de base : acheter ou attendre ?",
-  "answer": "Si votre téléphone tient encore quelques mois, vous pouvez attendre : Apple n’a pas annoncé la date de l’iPhone 18 de base (les dates de la presse sont des rumeurs, non confirmées). Si vous devez changer maintenant, suivez le prix de l’iPhone 17, qu’Apple a relevé en septembre 2026.",
+  "answer": "Si votre téléphone tient encore quelques mois, vous pouvez attendre : Apple n’a pas annoncé la date de l’iPhone 18 de base (les dates de la presse sont des rumeurs, non confirmées). Si vous devez changer maintenant, suivez le prix de l’iPhone 17, qu’Apple a relevé en septembre 2026.",
+  "resume": [
+   "iPhone 18 : Apple a présenté les modèles Pro le 9 septembre 2026, sans date pour le modèle de base.",
+   "Prix de l’iPhone 17 : 969 € à son lancement, 1 119 € chez Apple Belgique en décembre 2026.",
+   "Attendre : une baisse de l’iPhone 17 à l’arrivée de l’iPhone 18 n’est pas garantie.",
+   "À faire : suivez le prix de l’iPhone 17 chez les revendeurs plutôt qu’une date."
+  ],
   "sections": [
    {
-    "h": "Où en est l’iPhone 18 ?",
+    "h": "Où en est l’iPhone 18 ?",
     "p": [
      "Apple a présenté l’iPhone 18 Pro et l’iPhone 18 Pro Max le 9 septembre 2026, mais pas le modèle de base, et n’a annoncé aucune date pour celui-ci. Les dates que donne la presse sont des rumeurs, non confirmées par Apple."
     ]
@@ -2163,19 +2182,19 @@ export const MORE: Guide[] = [
    {
     "h": "Le prix de l’iPhone 17 a augmenté",
     "p": [
-     "Lancé à 969 € en Belgique en septembre 2025, l’iPhone 17 coûte 1 119 € chez Apple (prix constaté en décembre 2026 : vérifiez-le sur le site d’Apple). Apple a relevé le prix de ses anciens modèles, à cause du coût de la mémoire. Chez les revendeurs, le prix varie : comparez-le à son historique."
+     "Lancé à 969 € en Belgique en septembre 2025, l’iPhone 17 coûte 1 119 € chez Apple (prix constaté en décembre 2026 : vérifiez-le sur le site d’Apple). Apple a relevé le prix de ses anciens modèles, à cause du coût de la mémoire. Chez les revendeurs, le prix varie : comparez-le à son historique."
     ]
    },
    {
     "h": "Ce qu’on sait au 17 décembre 2026",
     "p": [
-     "Officiel : l’iPhone 17 reste le modèle standard de la gamme, à côté des iPhone 18 Pro présentés le 9 septembre 2026."
+     "Officiel : l’iPhone 17 reste le modèle standard de la gamme, à côté des iPhone 18 Pro présentés le 9 septembre 2026."
     ]
    },
    {
-    "h": "L’attente fera-t-elle baisser l’iPhone 17 ?",
+    "h": "L’attente fera-t-elle baisser l’iPhone 17 ?",
     "p": [
-     "Pas forcément. En 2026, Apple, Sony et Nintendo ont relevé le prix de l’iPhone 17, de la PS5 et de la Switch 2. Une baisse de l’iPhone 17 à l’arrivée de l’iPhone 18 n’est pas garantie : suivez son prix plutôt qu’une date."
+     "Pas forcément. En 2026, Apple, Sony et Nintendo ont relevé le prix de l’iPhone 17, de la PS5 et de la Switch 2. Une baisse de l’iPhone 17 à l’arrivée de l’iPhone 18 n’est pas garantie : suivez son prix plutôt qu’une date."
     ]
    }
   ],
@@ -2223,16 +2242,16 @@ export const MORE: Guide[] = [
   "familles": ["ps5"],
   "updated": "2026-12-22",
   "description": "Ni date ni prix annoncés pour la PS6. Prix conseillés de la PS5 depuis le 2 avril 2026 : 649,99 € avec lecteur, 599,99 € en numérique, 899,99 € en Pro.",
-  "answer": "Achetez une PS5 si vous voulez jouer dans l’année : Sony n’a annoncé ni date ni prix pour la PS6, attendue fin 2027 ou en 2028 selon les fuites et les analystes. Visez une promotion, car le prix conseillé a encore augmenté en avril 2026.",
+  "answer": "Achetez une PS5 si vous voulez jouer dans l’année : Sony n’a annoncé ni date ni prix pour la PS6, attendue fin 2027 ou en 2028 selon les fuites et les analystes. Visez une promotion, car le prix conseillé a encore augmenté en avril 2026.",
   "resume": [
-   "PS6 : ni date ni prix annoncés par Sony ; les fuites parlent de fin 2027, d’autres estimations de 2028.",
-   "Prix conseillés de la PS5 depuis le 2 avril 2026 : 649,99 € avec lecteur, 599,99 € en numérique, 899,99 € pour la Pro.",
+   "PS6 : ni date ni prix annoncés par Sony ; les fuites parlent de fin 2027, d’autres estimations de 2028.",
+   "Prix conseillés de la PS5 depuis le 2 avril 2026 : 649,99 € avec lecteur, 599,99 € en numérique, 899,99 € pour la Pro.",
    "Le plus bas prix relevé de chaque PS5 est affiché sur sa fiche.",
    "La PS5 Pro se justifie surtout avec un téléviseur 4K récent."
   ],
   "sections": [
    {
-    "h": "Quand sort la PS6 ?",
+    "h": "Quand sort la PS6 ?",
     "p": [
      "Sony n’a fixé ni date ni prix. Les estimations varient : fin 2027 pour certaines fuites, 2028 ou plus tard pour d’autres. Rien n’est confirmé."
     ]
@@ -2240,25 +2259,25 @@ export const MORE: Guide[] = [
    {
     "h": "Le prix de la PS5 a augmenté",
     "p": [
-     "Depuis le 2 avril 2026, les prix conseillés en Europe sont de 649,99 € pour la PS5 avec lecteur, 599,99 € pour l’édition numérique et 899,99 € pour la PS5 Pro. Le plus bas prix relevé de chaque PS5 est affiché sur sa fiche."
+     "Depuis le 2 avril 2026, les prix conseillés en Europe sont de 649,99 € pour la PS5 avec lecteur, 599,99 € pour l’édition numérique et 899,99 € pour la PS5 Pro. Le plus bas prix relevé de chaque PS5 est affiché sur sa fiche."
     ]
    },
    {
     "h": "Ce qu’on sait au 11 décembre 2026",
     "p": [
-     "Officiel : Sony n’a annoncé ni date, ni prix, ni nom pour la PS6.",
-     "Rumeur : des fuites annoncent une sortie pour les fêtes 2027, d’autres estimations parlent de 2028 ou plus tard. Rien n’est confirmé.",
+     "Officiel : Sony n’a annoncé ni date, ni prix, ni nom pour la PS6.",
+     "Rumeur : des fuites annoncent une sortie pour les fêtes 2027, d’autres estimations parlent de 2028 ou plus tard. Rien n’est confirmé.",
      "La seule nouvelle machine de Sony en décembre 2026 est une PlayStation Portal avec stockage intégré, vendue au Japon seulement depuis le 10 décembre. Ce n’est ni une nouvelle PS5 ni la PS6."
     ]
    },
    {
-    "h": "PS5 ou PS5 Pro ?",
+    "h": "PS5 ou PS5 Pro ?",
     "p": [
-     "La PS5 Pro coûte 250 € de plus en prix conseillé. Elle se justifie surtout avec un téléviseur 4K récent et des jeux qui en tirent parti."
+     "La PS5 Pro coûte 250 € de plus en prix conseillé. Elle se justifie surtout avec un téléviseur 4K récent et des jeux qui en tirent parti."
     ]
    }
   ],
-  "questions": [{"q": "Faut-il attendre la PS6 pour acheter une PS5 ?", "r": "Pas si vous voulez jouer dans l’année : Sony n’a annoncé ni date ni prix pour la PS6. Le prix conseillé de la PS5, lui, a augmenté le 2 avril 2026."}],
+  "questions": [{"q": "Faut-il attendre la PS6 pour acheter une PS5 ?", "r": "Pas si vous voulez jouer dans l’année : Sony n’a annoncé ni date ni prix pour la PS6. Le prix conseillé de la PS5, lui, a augmenté le 2 avril 2026."}],
   "sources": [
    {
     "name": "PlayStation Blog",
@@ -2277,41 +2296,47 @@ export const MORE: Guide[] = [
  {
   "slug": "galaxy-s26-ou-attendre-s27",
   "short": "Galaxy S26 ou S27",
-  "title": "Acheter le Galaxy S26 maintenant ou attendre le S27 ?",
+  "title": "Acheter le Galaxy S26 maintenant ou attendre le S27 ?",
   "topic": "Mobile",
   "cat": "smartphones",
   "familles": ["samsung-galaxy-s26", "samsung-galaxy-s26-ultra", "samsung-galaxy-s25"],
   "updated": "2026-12-22",
   "description": "Samsung n’a pas annoncé le Galaxy S27. Le S26 est vendu en Belgique depuis le 11 mars 2026 : comparez son prix du jour à son plus bas relevé.",
   "answer": "Selon la presse, le Galaxy S27 serait présenté en janvier ou février 2027 ; Samsung ne l’a pas annoncé. Comparez le prix du jour du S26 à son plus bas relevé : si l’écart est faible, attendre rapporte peu.",
+  "resume": [
+   "Galaxy S27 : Samsung ne l’a pas annoncé ; la presse parle de janvier ou février 2027.",
+   "Galaxy S26 : présenté le 25 février 2026, en vente en Belgique depuis le 11 mars 2026.",
+   "À faire : comparez le prix du jour du S26 à son plus bas relevé.",
+   "Galaxy S25 : intéressant quand son prix passe nettement sous celui du S26."
+  ],
   "sections": [
    {
-    "h": "Quand sort le Galaxy S27 ?",
+    "h": "Quand sort le Galaxy S27 ?",
     "p": [
-     "Samsung ne l’a pas encore annoncé. Ses Galaxy S sont présentés en début d’année : le S25 le 22 janvier 2025, le S26 le 25 février 2026, en vente en Belgique dès le 11 mars 2026. Selon la presse spécialisée, le S27 serait présenté en janvier ou février 2027 ; ce n’est pas confirmé."
+     "Samsung ne l’a pas encore annoncé. Ses Galaxy S sont présentés en début d’année : le S26 l’a été le 25 février 2026, avant sa mise en vente en Belgique le 11 mars 2026. Selon la presse spécialisée, le S27 serait présenté en janvier ou février 2027 ; ce n’est pas confirmé."
     ]
    },
    {
     "h": "Le S26 en attendant",
     "p": [
-     "Comparez son prix du jour à son plus bas connu. Quand l’écart est faible, attendre deux mois rapporte peu.", "Les revendeurs belges le proposent déjà souvent moins cher. Une grosse baisse supplémentaire à la sortie du S27 n’est donc pas garantie."
+     "Comparez son prix du jour à son plus bas connu. Quand l’écart est faible, attendre deux mois rapporte peu.", "Une baisse à la sortie du S27 n’est pas garantie. Suivez le prix du S26 sur sa fiche et créez une alerte."
     ]
    },
    {
     "h": "Ce qu’on sait au 11 décembre 2026",
     "p": [
-     "Rumeur : selon ETNews, Samsung prévoit quatre modèles (S27, S27+, S27 Pro et S27 Ultra) pour le premier trimestre 2027. Samsung n’a rien confirmé."
+     "Rumeur : selon ETNews, Samsung prévoit quatre modèles (S27, S27+, S27 Pro et S27 Ultra) pour le premier trimestre 2027. Samsung n’a rien confirmé."
     ]
    },
    {
-    "h": "Et le S25 ?",
+    "h": "Et le S25 ?",
     "p": [
      "Le S25 reste vendu tant qu’il y a du stock. Il devient intéressant quand son prix passe nettement sous celui du S26."
     ]
    }
   ],
   "questions": [
-   {"q": "Quand sort le Galaxy S27 ?", "r": "Samsung ne l’a pas annoncé. Le Galaxy S26 a été présenté le 25 février 2026 et mis en vente en Belgique le 11 mars 2026."}
+   {"q": "Quand sort le Galaxy S27 ?", "r": "Samsung ne l’a pas annoncé. Le Galaxy S26 a été présenté le 25 février 2026 et mis en vente en Belgique le 11 mars 2026."}
   ],
   "sources": [
    {
@@ -2330,31 +2355,36 @@ export const MORE: Guide[] = [
  },
  {
   "slug": "switch-2-acheter-maintenant-ou-attendre",
-  "short": "Switch 2 : maintenant ou attendre",
-  "title": "Switch 2 : acheter maintenant ou attendre ?",
+  "short": "Switch 2 : maintenant ou attendre",
+  "title": "Switch 2 : acheter maintenant ou attendre ?",
   "topic": "Jeux",
   "cat": "consoles",
   "familles": ["switch-2"],
   "updated": "2026-12-22",
   "description": "Nintendo a relevé la Switch 2 de 469,99 € à 499,99 € en Europe le 1er septembre 2026. Aucune autre version n’est annoncée : quand l’acheter ?",
   "answer": "Achetez-la quand une promotion ou un pack la ramène vers son ancien prix : Nintendo a relevé son prix de 469,99 € à 499,99 € en Europe le 1er septembre 2026 (prix du My Nintendo Store), et aucune autre version n’est annoncée.",
+  "resume": [
+   "Prix : 499,99 € sur le My Nintendo Store depuis le 1er septembre 2026, contre 469,99 € à la sortie.",
+   "Nouveau modèle : Nintendo n’a annoncé aucune autre version.",
+   "Pack : comparez son prix au total de la console et du jeu achetés séparément."
+  ],
   "sections": [
    {
     "h": "Un prix en hausse",
     "p": [
-     "Lancée le 5 juin 2025 à 469,99 €, la Switch 2 coûte 499,99 € sur le My Nintendo Store depuis le 1er septembre 2026, soit 30 € de plus. Nintendo invoque l’évolution du marché."
+     "Lancée le 5 juin 2025 à 469,99 €, la Switch 2 coûte 499,99 € sur le My Nintendo Store depuis le 1er septembre 2026, soit 30 € de plus. Nintendo invoque l’évolution du marché."
     ]
    },
    {
-    "h": "Faut-il attendre un nouveau modèle ?",
+    "h": "Faut-il attendre un nouveau modèle ?",
     "p": [
-     "Nintendo n’a annoncé aucune autre version. La Switch OLED est arrivée plus de quatre ans après la première Switch : attendre une révision n’a pas de sens aujourd’hui."
+     "Nintendo n’a annoncé aucune autre version. La Switch OLED est arrivée plus de quatre ans après la première Switch : attendre une révision n’a pas de sens aujourd’hui."
     ]
    },
    {
-    "h": "Pack ou console seule ?",
+    "h": "Pack ou console seule ?",
     "p": [
-     "Un pack avec un jeu coûte souvent moins cher que la console et le jeu achetés séparément. Comparez le total.",
+     "Un pack avec un jeu peut coûter moins cher que la console et le jeu achetés séparément. Comparez le total.",
      "Pour connaître le prix réel de la console, soustrayez le prix actuel du jeu seul, pas son prix conseillé.",
      "Un jeu fourni sous forme de code ne se revend pas et ne se prête pas. La mention figure sur l’emballage."
     ]
@@ -2381,12 +2411,18 @@ export const MORE: Guide[] = [
  {
   "slug": "choisir-robot-patissier",
   "short": "Choisir un robot pâtissier",
-  "title": "Quel robot pâtissier choisir ?",
+  "title": "Quel robot pâtissier choisir ?",
   "topic": "Maison",
   "cat": "robots-patissiers",
   "updated": "2026-12-22",
-  "description": "Taille du bol, marque et moment d’achat : comparez Kenwood, KitchenAid, Bosch et Smeg au prix d’aujourd’hui.",
-  "answer": "Choisissez d’abord la taille du bol selon ce que vous préparez, puis comparez les gammes au prix d’aujourd’hui : l’écart de prix entre deux marques change souvent plus que leurs différences. Le tableau ci-dessous donne, pour chaque gamme, le prix du jour et le plus bas relevé.",
+  "description": "Taille du bol, marque et moment d’achat : comparez Kenwood, KitchenAid, Bosch et Smeg au prix d’aujourd’hui et au plus bas relevé.",
+  "answer": "Choisissez d’abord la taille du bol selon ce que vous préparez, puis comparez les gammes au prix d’aujourd’hui. Le tableau ci-dessous donne, pour chaque gamme, le prix du jour et le plus bas relevé.",
+  "resume": [
+   "Le bol : 4 à 5 litres pour des gâteaux et des crèmes, plus grand pour le pain ou une famille nombreuse.",
+   "Les marques : elles se distinguent par la taille du bol, les accessoires fournis et le style.",
+   "Le moment : comparez le prix du jour au plus bas relevé de la gamme.",
+   "Les packs : retirez le prix de l’accessoire pour connaître le vrai prix du robot."
+  ],
   "familles": [
    "kenwood-chef",
    "kenwood-cooking-chef",
@@ -2399,24 +2435,24 @@ export const MORE: Guide[] = [
   ],
   "sections": [
    {
-    "h": "Quelle taille de bol ?",
+    "h": "Quelle taille de bol ?",
     "p": [
      "Les bols vont d’environ 4 litres à près de 7 litres. Le Bosch MUM 5 a un bol de 3,9 litres, le KitchenAid Artisan de 4,7 litres, le Smeg SMF03 de 4,8 litres et le Kenwood Chef XL de 6,7 litres.",
      "Pour des gâteaux et des crèmes, un bol de 4 à 5 litres suffit. Pour du pain, de grosses fournées ou une famille nombreuse, un grand bol évite de pétrir en deux fois."
     ]
    },
    {
-    "h": "Kenwood, KitchenAid, Bosch ou Smeg ?",
+    "h": "Kenwood, KitchenAid, Bosch ou Smeg ?",
     "p": [
      "Les quatre marques pétrissent, fouettent et mélangent. Elles se distinguent surtout par la taille du bol, les accessoires fournis et le style.",
-     "Kenwood propose de grands bols et le Cooking Chef, qui chauffe le bol. KitchenAid et Smeg misent sur le design et les couleurs. Bosch est souvent le moins cher à taille de bol proche."
+     "Kenwood propose de grands bols et le Cooking Chef, qui chauffe le bol. KitchenAid et Smeg misent sur le design et les couleurs."
     ]
    },
    {
-    "h": "Quand acheter ?",
+    "h": "Quand acheter ?",
     "p": [
-     "Comparez le prix du jour au plus bas relevé, sur la page de la gamme ou dans le tableau en bas de ce guide.",
-     "Pour un même robot, le prix change d’une couleur à l’autre : regardez toutes les versions avant d’acheter."
+     "Comparez le prix du jour au plus bas relevé, sur la page de la gamme ou dans le tableau plus haut.",
+     "Pour un même robot, le prix change d’une couleur à l’autre : regardez toutes les versions avant d’acheter."
     ]
    },
    {
@@ -2428,19 +2464,19 @@ export const MORE: Guide[] = [
   ],
   "sources": [
    {
-    "name": "Bosch : MUM58720, bol de 3,9 L",
+    "name": "Bosch : MUM58720, bol de 3,9 L",
     "url": "https://www.bosch-home.be/fr/product/robots-de-cuisine/robots-de-cuisine-mum/robots-de-cuisine-mum-5/MUM58720"
    },
    {
-    "name": "KitchenAid : Artisan 5KSM175, bol de 4,7 L",
+    "name": "KitchenAid : Artisan 5KSM175, bol de 4,7 L",
     "url": "https://www.kitchenaid.be/fr_BE/robots-patissiers/medium/859701501230/robot-patissier-a-tete-inclinable-47-l-artisan-avec-accessoires-5ksm175-pomme-damour"
    },
    {
-    "name": "Smeg : SMF03, bol de 4,8 L",
+    "name": "Smeg : SMF03, bol de 4,8 L",
     "url": "https://www.smeg.com/fr/produits/SMF03DGEU"
    },
    {
-    "name": "Kenwood : Chef XL KVL4100S, bol de 6,7 L",
+    "name": "Kenwood : Chef XL KVL4100S, bol de 6,7 L",
     "url": "https://www.kenwoodworld.com/fr-be/p/chef-chef-xl-kvl4100s/KVL4100S.html"
    }
   ]

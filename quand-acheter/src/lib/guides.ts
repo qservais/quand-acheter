@@ -14,23 +14,25 @@ export type Guide = { slug: string; topic: string; cat?: string | null; short: s
 // Articles reliés au silo soldes (docs/seo/2026-12-16-silo-soldes-calendrier-editorial.md) : règles sourcées et conseils dans le texte,
 // chiffres seulement dans leur bloc de données (src/components/BlocSoldes.tsx), recalculés à chaque publication.
 // Site belge en français seulement : textes pas encore traduits (wanneerkopen.com) et règles belges (pas sur la variante France).
-const SPF = { name: "SPF Économie : ventes en soldes", url: "https://economie.fgov.be/fr/themes/ventes/formes-de-vente/ventes-en-soldes" };
+const SPF = { name: "SPF Économie : ventes en soldes", url: "https://economie.fgov.be/fr/themes/ventes/formes-de-vente/ventes-en-soldes" };
 const SOLDES: Guide[] = [
-  { slug: "acheter-decembre-ou-attendre-soldes", topic: "Prix et promos", short: "Décembre ou soldes de janvier ?", title: "Acheter en décembre ou attendre les soldes de janvier ?", updated: "2026-12-22", bloc: "decembre",
+  { slug: "acheter-decembre-ou-attendre-soldes", topic: "Prix et promos", short: "Décembre ou soldes de janvier ?", title: "Acheter en décembre ou attendre les soldes de janvier ?", updated: "2026-12-22", bloc: "decembre",
     description: "Ce que la loi permet en décembre, ce que les soldes changent pour le high-tech, et comment vérifier un prix sur ses 30 derniers jours.",
-    answer: "Pour le high-tech et l’électroménager, décembre n’est pas un mois perdu : la période d’attente ne vise que la mode. Achetez si le prix du jour est au plus bas des 30 derniers jours ; sinon, créez une alerte et attendez janvier.",
+    answer: "Pour le high-tech et l’électroménager, décembre n’est pas un mois perdu : la période d’attente ne vise que la mode. Achetez si le prix du jour est au plus bas des 30 derniers jours ; sinon, créez une alerte et attendez janvier.",
+    resume: ["En décembre : la période d’attente ne vise que les vêtements, les chaussures et la maroquinerie.", "En janvier : la réduction annoncée se calcule, comme en décembre, sur le prix le plus bas des 30 jours précédents.", "Avant d’acheter : comparez le prix du jour au plus bas des 30 derniers jours, sur la fiche du produit."],
     sections: [
-      { h: "Ce que la période d’attente interdit", p: ["Le mois qui précède les soldes, les vendeurs de vêtements, de chaussures et de maroquinerie ne peuvent pas annoncer de réductions. Les autres produits ne sont pas visés : un téléviseur ou un aspirateur peut baisser en décembre, si la réduction est calculée sur le prix le plus bas des 30 jours précédents."] },
+      { h: "Ce que la période d’attente interdit", p: ["Le mois qui précède les soldes, les vendeurs de vêtements, de chaussures et de maroquinerie ne peuvent pas annoncer de réductions. Les autres produits ne sont pas visés : un téléviseur ou un aspirateur peut baisser en décembre, si la réduction est calculée sur le prix le plus bas des 30 jours précédents."] },
       { h: "Ce que les soldes changent en high-tech", p: ["Les soldes d’hiver vont du 3 au 31 janvier (du 2 si le 3 est un dimanche, comme en 2027). Pour un téléviseur ou un aspirateur, la règle reste celle de décembre : la réduction annoncée se calcule sur le prix le plus bas des 30 jours précédents."] },
-      { h: "La méthode en trois gestes", p: ["Ouvrez la fiche du produit et comparez le prix du jour avec son plus bas des 30 derniers jours. S’il est à ce niveau ou dessous, acheter maintenant ne vous fait rien perdre.", "Sinon, créez une alerte de prix sur la fiche : vous serez prévenu dès qu’il baisse, soldes compris.", "Pendant les soldes, vérifiez que le prix barré est bien le plus bas des 30 jours précédents, pas un ancien prix plus haut."] }],
+      { h: "La méthode en trois gestes", p: ["Ouvrez la fiche du produit et comparez le prix du jour avec son plus bas des 30 derniers jours. S’il est à ce niveau ou en dessous, le prix est déjà bas : vous pouvez acheter sans attendre janvier.", "Sinon, créez une alerte de prix sur la fiche : vous serez prévenu dès qu’il baisse, soldes compris.", "Pendant les soldes, vérifiez que le prix barré est bien le plus bas des 30 jours précédents, pas un ancien prix plus haut."] }],
     sources: [SPF] },
-  { slug: "soldes-ou-black-friday", topic: "Prix et promos", short: "Soldes ou Black Friday ?", title: "Soldes ou Black Friday : ce que disent nos relevés", updated: "2026-12-22", bloc: "bf",
+  { slug: "soldes-ou-black-friday", topic: "Prix et promos", short: "Soldes ou Black Friday ?", title: "Soldes ou Black Friday : ce que disent nos relevés", updated: "2026-12-22", bloc: "bf",
     description: "Black Friday ou soldes de janvier : ce que nos relevés permettent de dire, produit par produit, et leurs limites.",
-    answer: "Nos relevés mesurent, pour chaque produit, son prix du Black Friday contre son plus bas des trois mois précédents, puis s’il repasse plus bas jusqu’à la fin des soldes d’hiver : les chiffres ci-dessous se mettent à jour chaque jour.",
+    answer: "Nos relevés mesurent, pour chaque produit, son prix du Black Friday contre son plus bas des trois mois précédents, puis s’il repasse plus bas jusqu’à la fin des soldes d’hiver : les chiffres ci-dessous se mettent à jour chaque jour.",
+    resume: ["Black Friday : aucune loi n’en fixe la date ; les soldes ont des dates légales en Belgique.", "Notre mesure : le prix du Black Friday de chaque produit, comparé à son plus bas des trois mois précédents.", "La suite : nous regardons s’il repasse plus bas jusqu’à la fin des soldes d’hiver.", "Black Friday raté : créez une alerte au prix du Black Friday sur la fiche du produit."],
     sections: [
-      { h: "Deux rendez-vous, deux logiques", p: ["Le Black Friday tombe le vendredi qui suit le quatrième jeudi de novembre, le Cyber Monday trois jours plus tard ; aucune loi n’en fixe les dates. Les soldes, eux, ont des dates légales en Belgique : du 3 au 31 janvier (dès le 2 janvier en 2027) et du 1er au 31 juillet."] },
+      { h: "Deux rendez-vous, deux logiques", p: ["Le Black Friday tombe le vendredi qui suit le quatrième jeudi de novembre, le Cyber Monday trois jours plus tard ; aucune loi n’en fixe les dates. Les soldes, eux, ont des dates légales en Belgique : du 3 au 31 janvier (dès le 2 janvier en 2027) et du 1er au 31 juillet."] },
       { h: "Comment nous comparons", p: ["Pour chaque produit, nous prenons le plus bas prix relevé en stock du lundi au Cyber Monday, et le comparons au plus bas des trois mois précédents. Puis nous regardons s’il repasse encore plus bas après le Cyber Monday, jusqu’à la fin des soldes d’hiver.", "Limites : avant le 29 novembre 2026, nos prix viennent d’archives publiques du web, souvent un seul point par produit. Pour 2026, le prix du Black Friday est celui des 29 et 30 novembre, pas celui du vendredi 27."] },
-      { h: "Que faire de ces chiffres", p: ["Vous avez raté le Black Friday ? Regardez la courbe du produit sur sa fiche. Si son prix du Black Friday n’a pas été battu depuis, créez une alerte à ce prix : vous serez prévenu s’il y revient pendant les soldes."] }],
+      { h: "Que faire de ces chiffres", p: ["Vous avez raté le Black Friday ? Regardez la courbe du produit sur sa fiche. Si son prix du Black Friday n’a pas été battu depuis, créez une alerte à ce prix : vous serez prévenu s’il y revient pendant les soldes."] }],
     sources: [SPF] },
   { slug: "quoi-acheter-soldes-hiver", topic: "Prix et promos", short: "Quoi acheter aux soldes d’hiver", title: "Soldes d’hiver {hiver} : quoi acheter, quoi attendre", updated: "2026-12-22", annuel: true, bloc: "quoi",
     description: "Soldes d’hiver {hiver} en Belgique : les dates, la règle des 30 jours et comment vérifier, rayon par rayon, qu’un prix soldé est une vraie baisse.",
@@ -44,20 +46,22 @@ const SOLDES: Guide[] = [
 // Article du silo écouteurs (src/lib/ecouteurs-silo.ts) : ses chiffres dans son bloc (src/components/EcouteursSilo.tsx), recalculés à chaque publication.
 // Créé seulement quand les relevés le rendent vrai (guideOk) ; site belge en français seulement, comme le silo soldes.
 const ECOUTEURS: Guide[] = [
-  { slug: GUIDE, topic: "Son", cat: "ecouteurs-casques", short: "Génération d’avant ou nouvelle ?", title: "Écouteurs : l’ancienne génération est-elle moins chère ?", updated: "2026-12-22",
-    description: "AirPods, Sony, Bose, Galaxy Buds, JBL : chaque jour, nous comparons l’ancienne et la nouvelle génération au prix le plus bas en stock.",
-    answer: "Pas toujours. L’ancienne génération reste en vente après l’arrivée de la nouvelle, mais son prix ne suit pas forcément : comparez les deux au prix du jour, en stock, avant de choisir.",
+  { slug: GUIDE, topic: "Son", cat: "ecouteurs-casques", short: "Génération d’avant ou nouvelle ?", title: "Écouteurs : l’ancienne génération est-elle moins chère ?", updated: "2026-12-22",
+    description: "AirPods, Sony, Bose, Galaxy Buds, JBL : chaque jour, nous comparons l’ancienne et la nouvelle génération au prix le plus bas en stock.",
+    answer: "Pas toujours. L’ancienne génération reste en vente après l’arrivée de la nouvelle, mais son prix ne suit pas forcément : comparez les deux au prix du jour, en stock, avant de choisir.",
+    resume: ["Ce que nous comparons : le prix en stock le plus bas de chaque génération, gamme par gamme.", "L’écart : chaque génération antérieure est comparée à la plus récente de sa gamme.", "Comment choisir : l’ancienne vaut le coup si elle est nettement moins chère et déjà à son plus bas connu."],
     sections: [
       { h: "Ce que nous comparons", p: ["Pour chaque gamme numérotée par sa marque (WH-1000XM5 puis XM6, AirPods Pro 2 puis 3, Galaxy Buds3 puis Buds4…), nous prenons le prix en stock le plus bas de chaque génération, relevé chez le magasin de chaque fiche dans les deux derniers jours. L’offre d’un autre magasin affichée sur une fiche n’entre pas dans la comparaison.", "La date donnée pour la plus récente est celle de son premier prix connu sur le site, pas une date de sortie officielle."] },
-      { h: "Lire l’écart", p: ["Chaque génération antérieure est comparée à la plus récente de sa gamme, pas à celle qui la suit directement : quand une gamme compte trois générations, la plus ancienne est marquée « 2 générations avant ».", "Le plus bas connu de chaque génération montre si son prix du jour a déjà été plus bas."] },
-      { h: "Comment choisir", p: ["Si l’ancienne est nettement moins chère et déjà à son plus bas connu, c’est le bon moment. Sinon, suivez son prix sur sa fiche : vous serez prévenu dès qu’elle baisse."] }],
+      { h: "Lire l’écart", p: ["Chaque génération antérieure est comparée à la plus récente de sa gamme, pas à celle qui la suit directement : quand une gamme compte trois générations, la plus ancienne est marquée « 2 générations avant ».", "Le plus bas connu de chaque génération montre si son prix du jour a déjà été plus bas."] },
+      { h: "Comment choisir", p: ["Si l’ancienne est nettement moins chère et déjà à son plus bas connu, c’est le bon moment. Sinon, suivez son prix sur sa fiche : vous serez prévenu dès qu’elle baisse."] }],
     sources: [{ name: "Comment nous relevons les prix", url: "/methodologie/" }] },
 ];
 // « soldes-belgique » est fusionné dans /soldes/ (redirection 301) : une seule page sur les soldes.
 const FIRST: Guide[] = [
   { slug: "vraie-promo", topic: "Prix et promos", short: "Reconnaître une vraie promo", title: "Comment reconnaître une vraie promotion ?", updated: "2026-12-22", bloc: "courbe", rayons: ["machines-a-cafe", "smartphones", "televiseurs"],
-    description: "Prix barré, règle européenne des 30 jours, historique du prix : trois vérifications à faire avant d’acheter en promotion.",
+    description: "Règle européenne des 30 jours, modèle exact, cadeaux, frais de livraison : quatre vérifications à faire avant d’acheter en promotion.",
     answer: "Une vraie promotion se mesure au prix le plus bas des 30 jours précédents, que le vendeur doit prendre comme référence en Europe. Un prix conseillé barré ne prouve pas une baisse.",
+    resume: ["Les 30 jours : une réduction se mesure au prix le plus bas des 30 jours précédents.", "Le modèle exact : vérifiez le code du produit avant de comparer deux prix.", "Cadeaux et lots : ne comptez pas leur valeur si vous ne les auriez pas achetés.", "Le panier : comparez le prix final, livraison comprise."],
     sections: [
       { h: "Regardez le prix des 30 derniers jours", p: ["La directive européenne dite Omnibus oblige le vendeur qui annonce une réduction à indiquer le prix antérieur le plus bas pratiqué pendant au moins 30 jours.", "Seul compte l’écart avec ce prix, pas l’écart avec un prix conseillé barré."] },
       { h: "Comparez le modèle exact", p: ["Deux références presque identiques peuvent différer par la mémoire, la taille ou l’année. Vérifiez le code du produit avant de comparer deux prix."] },
@@ -66,7 +70,7 @@ const FIRST: Guide[] = [
     questions: [{ q: "Comment repérer une vraie réduction sur une machine à café ?", r: "Comparez le prix du jour au plus bas des 30 jours précédents, affiché sur la fiche ; ne comptez pas le café ou les accessoires offerts." }],
     sources: [{ name: "Directive (UE) 2019/2161", url: "https://eur-lex.europa.eu/eli/dir/2019/2161/oj" }, SPF] },
   { slug: "eviter-faux-sites", topic: "Sécurité", short: "Éviter les faux sites", title: "Comment repérer une fausse boutique en ligne ?", updated: "2026-12-22",
-    description: "Prix très inférieur aux autres, paiement par virement seulement, aucun numéro d’entreprise : les signes d’un faux site, à vérifier avant de payer.",
+    description: "Prix très inférieur aux autres, paiement par virement seulement, aucun numéro d’entreprise : les signes d’un faux site, à vérifier avant de payer.",
     answer: "Méfiez-vous d’un prix très inférieur à tous les autres, d’un paiement par virement uniquement et d’un site sans adresse ni numéro d’entreprise. Vérifiez le vendeur avant de payer.",
     sections: [
       { h: "Vérifiez l’entreprise", p: ["Un vendeur belge affiche son nom, son adresse et son numéro d’entreprise. Vous pouvez chercher ce numéro dans la Banque-Carrefour des Entreprises."] },

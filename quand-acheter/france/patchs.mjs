@@ -5,6 +5,7 @@ import fs from "node:fs";
 const FICHE = "src/app/produit/[slug]/page.tsx";
 const RAYON = "src/app/meilleur-moment-pour-acheter/[cat]/page.tsx";
 const QUAND = "src/app/quand-acheter/[slug]/page.tsx";
+const REPONSE = "src/lib/reponse-prix.ts";
 export const PATCHS = [
   // Sélections à petit prix : pas de « en Belgique » dans le titre français.
   ["src/lib/collections.ts", "`${c.name} à moins de ${mx} € : prix du jour en Belgique`", "`${c.name} à moins de ${mx} € : prix du jour`"],
@@ -125,6 +126,12 @@ export const PATCHS = [
   [QUAND, "const pb = plusBas(x.p), o = best(x.p)", "const o = best(x.p), pb = plusBas(x.p, o)"],
   [QUAND, "<small>Indisponible</small>; })()", "<small>Voir les boutiques</small>; })()"],
   [QUAND, '"indisponibles"', '"voir les boutiques"'],
+  // Phrase-réponse (src/lib/reponse-prix.ts) : le prix du jour est celui des offres livrables en France ; plus bas et dernier prix restent des relevés belges, dits comme tels.
+  [REPONSE, "le prix neuf le plus bas en stock en Belgique pour", "le prix neuf le plus bas en stock, livré en France, pour"],
+  [REPONSE, "aucune offre fiable en stock chez les magasins suivis pour", "aucune offre fiable en stock chez les magasins suivis qui livrent en France pour"],
+  [REPONSE, "Dernier prix relevé :", "Dernier prix relevé en Belgique :"],
+  [REPONSE, "Le plus bas prix connu pour la famille est", "Le plus bas prix connu en Belgique pour la famille est"],
+  [REPONSE, "Le plus bas prix relevé pour la famille est", "Le plus bas prix relevé en Belgique pour la famille est"],
   [QUAND, "    {!sansMois(f.slug) && <><h2>Les mois favorables</h2>", '    {!sansBoutiques(f.cat) && <><h2>Où acheter en France</h2><Marchands requete={f.name} univers={universDe(f.cat)} zone="quand" /><p className="fr-note">{NOTE_LIENS}</p></>}\n    {!sansMois(f.slug) && <><h2>Les mois favorables</h2>'],
   // Accueil France = accueil belge (mêmes sections), titres pour la France.
   ["src/app/page.tsx", 'title: "J’achète ou j’attends ? Prix high-tech en Belgique | QuandAcheter", description: "Historique des prix et verdict « acheter maintenant ou attendre » pour les produits high-tech en Belgique."', 'title: "J’achète ou j’attends ? Historique des prix et boutiques en France | QuandAcheter", description: "Historique des prix, verdict « acheter maintenant ou attendre », soldes, French Days et Black Friday : le bon moment pour acheter en France."'],

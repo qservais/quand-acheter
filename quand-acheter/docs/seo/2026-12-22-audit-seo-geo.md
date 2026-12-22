@@ -34,6 +34,8 @@ Ce qui pèse à part : les recherches « soldes janvier 2027 belgique » gonflen
 
 **La page PS5 se contredisait** : « mois favorable : décembre », puis « le moins cher en stock : 1 089 € chez bol », alors que DreamLand la vend 599,99 €. Corrigé le 22/12 (#467) : une offre de flux à prix stable n'était jamais jugée fiable.
 
+**Rapport Pages de Google, lu le 22/12** : quandacheter.com 10 100 pages dans l'index, 21 716 « détectées, actuellement non indexées », 10 756 exclues par noindex ; wanneerkopen.com 7 720 dans l'index, 26 079 détectées non indexées, 3 045 en noindex. Sur les deux sites, Google met plus de 20 000 fiches en attente sans les lire.
+
 **Exploration** (mesuré, 60 adresses inspectées) : Google repasse chaque jour sur une douzaine de pages fortes, mais 13 fiches sur 23 tirées au sort n'ont jamais été explorées, et aucune fiche Vanden Borre n'est indexée (0 sur 9). 40 000 adresses, c'est trop pour un domaine de trois semaines : seules 30 % des fiches échantillonnées sont dans l'index.
 
 ## Trafic total : où sont passées les visites
@@ -55,7 +57,7 @@ Ce qui pèse à part : les recherches « soldes janvier 2027 belgique » gonflen
 ## wanneerkopen.com : déclassé le 9 décembre
 
 - **Mesuré.** Chute dans la fenêtre exacte de la mise à jour anti-spam. Tous les gabarits le même jour. Les pages restent indexées mais reculent de 20 à 60 rangs. Google ne lit presque plus les fiches (1 sur 29 lue depuis le 15/12).
-- **Écarté.** Doublon avec le site belge (0 canonique vers quandacheter.com sur 55 pages), action manuelle de type « spam pur » (des pages sortent encore en position 1 à 10 sur des noms de produit).
+- **Écarté.** Doublon avec le site belge (0 canonique vers quandacheter.com sur 55 pages) ; action manuelle (onglet Actions manuelles lu le 22/12 : « Aucun problème détecté »).
 - **Retenu (inférence).** Contenu traduit à grande échelle sans apport propre : 86 % des nombres d'une page néerlandaise sont ceux de sa jumelle française, et 9 fiches sur 10 n'ont qu'un prix plat chez un seul magasin.
 - **Aggravant, corrigé depuis.** Du 9 au 20 décembre, les deux sites répondaient en `http://` sans redirection ; du français restait dans les pages (corrigé par #457) ; aucun lien Awin ne sortait (corrigé le 22/12, #466).
 - **Le risque des jours qui viennent.** 13 812 fiches de plus passaient le seuil d'indexation entre le 23 et le 29 décembre, dont 54 % à prix jamais bougé.
@@ -73,7 +75,7 @@ Ce qui pèse à part : les recherches « soldes janvier 2027 belgique » gonflen
 
 | Point | Mesuré | État |
 |---|---|---|
-| Accès des robots d'IA | 24 agents × 5 gabarits : 200 partout, aucun blocage visible depuis l'extérieur | à confirmer dans Cloudflare (les vrais robots sont reconnus par leur adresse) |
+| Accès des robots d'IA | 24 agents × 5 gabarits : 200 partout ; tableau de bord Cloudflare lu le 22/12 : recherche, entraînement et agents sur « Allow » pour les deux domaines, AI Labyrinth et Bot fight mode éteints sur quandacheter.com | **vérifié** : aucun blocage |
 | Contenu lisible sans JavaScript | oui, réponse dans les 1 000 premiers caractères | — |
 | Poids des pages | 64 % de JSON de React, texte utile 2 à 7 % | à alléger |
 | Données structurées | 100/100 sur 12 pages, FAQ visible = FAQ balisée | — |
@@ -96,11 +98,11 @@ Ce qui pèse à part : les recherches « soldes janvier 2027 belgique » gonflen
 ## Reste à faire, par gain attendu
 
 1. **Décider la règle néerlandaise** (plan de reprise, point 1) avant la prochaine vague de fiches.
-2. **Vérifier Cloudflare, sur les deux domaines** : Security → Settings (ou Bots) : « Block AI bots » sur « Do not block », « AI Labyrinth » désactivé ; AI Crawl Control : chaque robot sur « Allow » ; Security → Analytics : aucune action « Block » sur GPTBot, OAI-SearchBot, ChatGPT-User, PerplexityBot, ClaudeBot, bingbot. C'est la piste la plus simple pour la disparition de ChatGPT le 18/12.
-3. **Search Console de wanneerkopen.com** : Actions manuelles, messages du 8 au 10/12, statistiques d'exploration du 6 au 12/12, rapport Pages.
+2. ~~Vérifier Cloudflare~~ : fait le 22/12, les robots d'IA sont autorisés sur les deux domaines. La disparition des visites venant de ChatGPT le 18/12 ne vient donc pas d'un blocage ; cause toujours inconnue.
+3. ~~Actions manuelles~~ : vérifié le 22/12, « Aucun problème détecté » sur wanneerkopen.com. Reste à demander l'indexation de l'accueil et des pages d'entrée, à la main, dans la Search Console.
 4. ~~Fusionner #456~~ : fait le 22/12 (robots hors du compteur de clics).
-5. **Une phrase-réponse tirée des relevés en tête de chaque page « Quand acheter »** : date, verdict, prix le plus bas en stock et magasin, plus bas relevé, lien vers la méthode. Garder « repère habituel, pas encore mesuré » une seule fois par page (5 fois aujourd'hui sur la PS5).
-6. **Dire qui édite le site** : mentions légales (39 mots aujourd'hui), page À propos, date de début des relevés dans la méthode, chaîne YouTube en `sameAs` et en pied de page. Valider les deux domaines dans Bing Webmaster Tools.
+5. ~~Phrase-réponse en tête des pages « Quand acheter » et des rayons~~ : fait le 22/12 (date, prix le plus bas en stock et magasin, plus bas relevé ou connu, source ; précaution dite une seule fois par page).
+6. **Identité de l'éditeur** : le propriétaire a choisi le 22/12 de ne rien changer aux mentions. Restent possibles sans nommer personne : la date de début des relevés dans la méthode, la chaîne YouTube en `sameAs`, la validation des deux domaines dans Bing Webmaster Tools.
 7. **Moins de fiches à explorer côté français** : 41 % des fiches indexées ont un prix plat et un seul magasin, et la moitié n'a jamais été explorée. Ne rien fermer pendant la mise à jour de janvier ; ne pas en ouvrir de nouvelles ; plan du site des fiches à part pour lire leur couverture.
 8. **Alléger les pages** (JSON de React) et découper `llms-full.txt` (10,6 Mo) par rayon.
 9. **Deux pages à créer**, parce que personne ne les occupe : « historique de prix Coolblue » et « suivre les prix en Belgique ».

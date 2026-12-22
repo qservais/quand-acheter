@@ -14,6 +14,12 @@ const ANNONCEURS = [
   { re: /\bbol\b/i, nom: "bol", reseau: "Partenaires bol", statut: "accepte" },
   { re: /amazon/i, nom: "Amazon", reseau: "Amazon Partenaires", statut: "accepte" },
   { re: /dreamland/i, nom: "DreamLand", reseau: "Awin", awin: /dreamland/i },
+  { re: /vanden ?borre/i, nom: "Vanden Borre", reseau: "Awin", awin: /vanden ?borre/i },
+  { re: /conrad/i, nom: "Conrad", reseau: "Awin", awin: /conrad/i },
+  { re: /^lg$/i, nom: "LG", reseau: "Awin", awin: /^lg\b/i },
+  // Joybuy BNL : accepté le 11 décembre 2026 (config/merchants.mjs) mais absent du relevé Awin, limité aux programmes belges.
+  { re: /joybuy/i, nom: "Joybuy", reseau: "Awin", statut: "accepte" },
+  { re: /costway/i, nom: "Costway", reseau: "Effinity", statut: "accepte" },
   { re: /zooplus/i, nom: "Zooplus", reseau: "Awin", awin: /zooplus be/i },
   { re: /maxi ?zoo/i, nom: "Maxi Zoo", reseau: "Awin", awin: /maxi ?zoo/i },
   { re: /electro ?d[ée]p[oô]t/i, nom: "Electro Dépôt", reseau: "Awin", awin: /electro ?d[ée]p[oô]t/i },

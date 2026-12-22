@@ -3,6 +3,8 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { LISTES, ORIGINE } from "../config/listes.mjs";
 import { CATEGORIES, PATISSIER } from "../config/categories.mjs";
+import { SEULS_NL } from "../config/langues.mjs";
+import { SEULS_FR } from "../config/merchants.mjs";
 import { rules } from "./offers.mjs";
 import { noter, slugify } from "./collect.mjs";
 import { same, toks } from "./match.mjs";
@@ -42,7 +44,8 @@ export function nom(n, b) { let t = String(n ?? "").replace(/&amp;/g, "&").repla
 async function main() {
   const ok = await rules(ORIGINE); if (!ok) { console.log("[vandenborre] robots.txt illisible, ignoré."); return; }
   const P = [], file = new Map(), byGtin = new Map();
-  for (const f of await fs.readdir(DIR)) { const r = await json(path.join(DIR, f)); if (!r?.history?.length) continue; file.set(r.id, f); if (r.gtin) byGtin.set(r.gtin, r.id); if (r.merchant !== "vandenborre") P.push({ id: r.id, name: r.name, brand: (r.brand || "").toLowerCase(), price: r.history.at(-1).p, cat: r.category }); }
+  // Même code-barres sur deux fiches : celle d'un autre magasin du site belge gagne, sinon la fiche Vanden Borre (lue en dernier) recevait le prix et le doublon revenait.
+  for (const f of await fs.readdir(DIR)) { const r = await json(path.join(DIR, f)); if (!r?.history?.length) continue; file.set(r.id, f); if (r.gtin && !SEULS_NL.has(r.merchant) && !SEULS_FR.has(r.merchant) && (r.merchant !== "vandenborre" || !byGtin.has(r.gtin))) byGtin.set(r.gtin, r.id); if (r.merchant !== "vandenborre") P.push({ id: r.id, name: r.name, brand: (r.brand || "").toLowerCase(), price: r.history.at(-1).p, cat: r.category }); }
   const by = {}; for (const p of P) for (const k of new Set([toks(p.name)[0], toks(p.brand)[0]].filter(Boolean))) (by[k] ||= []).push(p);
   const of = path.join(DATA, "offers.json"), db = await json(of, { seen: {}, map: {}, offers: {} }), min = Object.fromEntries(CATEGORIES.map((c) => [c.slug, c.minPrice]));
   let pages = 0, compare = 0, suivis = 0, neufs = 0, vus = new Set();

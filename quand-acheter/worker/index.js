@@ -29,8 +29,9 @@ const ROUTES = { "/api/alerte": alerte, "/api/assistant-ia": assistantIa, "/api/
 // Comme Pages Functions : onRequestGet, onRequestPost… sinon onRequest ; HEAD se sert du GET.
 // Fiches retirées (worker/retires.json) : redirection permanente, dans la langue et la variante du site. Seules les adresses sans fichier arrivent ici.
 // - slugs : les jeux PC Steam (Steam ne rémunère pas les liens) et leur ancien rayon, vers le rayon jeux vidéo ;
-// - fiches : fiches d'un magasin non partenaire, retirées le 15 décembre 2026. Par site (be : quandacheter.com, nl : wanneerkopen.com,
-//   france : exceptions de la variante /fr/, sinon be) : texte = adresse de la fiche du même produit chez un partenaire, nombre = rang du rayon
+// - fiches : adresses de fiches qui n'existent plus (slug changé, fiche réunie à celle d'un autre magasin, fiche bol absente de la variante France).
+//   Vanden Borre, retiré le 15 décembre 2026, est revenu le 21 : ses fiches de nouveau en ligne ne sont plus listées. Par site (be : quandacheter.com,
+//   nl : wanneerkopen.com, france : exceptions de la variante /fr/, sinon be) : texte = adresse de la fiche du même produit, nombre = rang du rayon
 //   dans rayons (rayonsNl pour wanneerkopen.com ; rayon vide : tous les produits).
 const RETIRES = new Set(retires.slugs), F = retires.fiches ?? { be: {}, nl: {}, france: {}, rayons: [], rayonsNl: [] };
 const retire = (p, env) => {

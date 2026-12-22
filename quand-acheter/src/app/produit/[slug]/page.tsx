@@ -205,7 +205,6 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       <div className="pp-info">
         <h1 className="pp-name"><Name name={p.name} brand={p.brand} marque /></h1>
         {fc?.fiche?.(p)}
-        {essentiel.length > 0 && <dl className="pp-key" aria-label="L’essentiel">{essentiel.map(([k, x]) => <div key={k}><dt>{k}</dt><dd>{x}</dd></div>)}</dl>}
         {populaire(p) && <p className="pp-pop" title="D’après les visites des 7 derniers jours sur le site">Parmi les plus regardés du rayon cette semaine</p>}
         <Avis juge={{ v: vf, h: p.history, cat: { bestMonths: c.bestMonths, name: c.name }, mag: m.name, actuel: act }} suite={suite} titre={<span>Notre avis</span>} icones={{ good: <Icon id="acheter" />, wait: <Icon id="attendre" /> }}
           fausse={<p><b>Fausse promo ?</b> le prix a d’abord été remonté ce mois-ci. Plus bas sur 3 mois : {eur(v.min90)}.</p>} />
@@ -225,6 +224,9 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
           <ExtensionEncart />
           {near.some(inStock) && <nav className="pp-near" aria-label="Dans le même budget, en stock"><p>Dans le même budget</p><div className="chips">{near.filter(inStock).slice(0, 3).map((x) => <a key={x.id} href={`/produit/${x.slug}/`}>{brief(x.name, 34)}<small>{eur(offers(x)[0].price)}</small></a>)}</div></nav>}
         </section>
+        {/* « L’essentiel » sous les magasins : entre le titre et l’avis, il poussait le verdict sous le premier écran du téléphone et la liste des magasins
+            (la zone la plus cliquée) à 1,2 – 2 écrans (audit du 22/12/2026). */}
+        {essentiel.length > 0 && <dl className="pp-key" aria-label="L’essentiel">{essentiel.map(([k, x]) => <div key={k}><dt>{k}</dt><dd>{x}</dd></div>)}</dl>}
         {/* Espace publicitaire après « Où l’acheter » (jamais avant les boutons d’achat) : 336 × 280, 300 × 250 sur téléphone (lib/regie).
             Fiche sans caractéristiques ni génération précédente : seule l’évolution du prix sépare l’espace du défilement (.bn, dès 901 px), pas assez :
             l’espace reste alors au téléphone, où le défilement n’est pas montré. */}

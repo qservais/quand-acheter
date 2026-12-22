@@ -1,3 +1,4 @@
+import VoirMagasin from "@/components/VoirMagasin";
 import Ariane from "@/components/Ariane";
 import Icon from "@/components/Icon";
 import Name from "@/components/Name";
@@ -38,7 +39,7 @@ export default async function Page({ params }: { params: Promise<{ rayon: string
     <h1 className="h-ic"><Icon id="soldes" className="ic-xl" /><span>{open ? `Soldes ${minuscule(c.name)} ${year} : vraies remises` : `Soldes ${minuscule(c.name)} ${year} : les prix à viser`}</span></h1>
     <p className="stat">Prix du <time dateTime={run}>{date(run)}</time>.</p>
     {LANGUE === "fr" && PAYS === "BE" && <Chiffres30 s={stats30(suivis(c.slug))} />}
-    {baisses.length > 0 ? <section><h2>Sous leur plus bas des 30 jours</h2><div className="products">{baisses.slice(0, 24).map((x) => <div key={x.p.id} className="deal"><ProductCard p={x.p} /><p><b>−{Math.round(x.off * 100)} %</b> sous le plus bas relevé depuis le {date(x.depuis)} ({eur(x.bas)})</p></div>)}</div></section>
+    {baisses.length > 0 ? <section><h2>Sous leur plus bas des 30 jours</h2><div className="products">{baisses.slice(0, 24).map((x) => <div key={x.p.id} className="deal"><ProductCard p={x.p} /><p><b>−{Math.round(x.off * 100)} %</b> sous le plus bas relevé depuis le {date(x.depuis)} ({eur(x.bas)})</p><VoirMagasin p={x.p} zone="soldes" /></div>)}</div></section>
       : <section><h2>Pas de vraie promo aujourd’hui</h2><p>Aucun produit de ce rayon n’est aujourd’hui moins cher que son plus bas prix des 30 jours précédents. Voici le prix à viser pour les produits les plus suivis.</p>
         <div className="qa-wrap" tabIndex={0} role="group" aria-label="Prix à viser"><table className="qa-table sd-t qa-et"><thead><tr><th scope="col">Produit</th><th scope="col">Aujourd’hui</th><th scope="col">Plus bas des 30 jours</th></tr></thead><tbody>{reperes.map((x) => <tr key={x.p.id}><th scope="row"><a href={`/produit/${x.p.slug}/`}><Name name={x.p.name} /></a></th><td data-l="Aujourd’hui"><b>{eur(x.prix)}</b></td><td data-l="Plus bas des 30 jours">{eur(x.bas)}<small>depuis le {date(x.depuis)}</small></td></tr>)}</tbody></table></div></section>}
     {/* Dates des soldes et règle de calcul : sous les produits, les remises d'abord. */}

@@ -1,3 +1,4 @@
+import VoirMagasin from "@/components/VoirMagasin";
 import Icon from "@/components/Icon";
 import { page as share } from "@/lib/share";
 import ProductCard from "@/components/ProductCard";
@@ -9,7 +10,7 @@ export const metadata = share({ title: "Les vraies promos du jour", description:
 export default function Page() {
   const day = meta().lastRun?.slice(0, 10) ?? "";
   const rayons = navCategories.map((c) => ({ c, l: deals.filter((x) => x.p.category === c.slug) })).filter((r) => r.l.length > 0).sort((a, b) => b.l.length - a.l.length);
-  const card = (x: (typeof deals)[number]) => <div key={x.p.id} className="deal"><ProductCard p={x.p} /><p><b>−{Math.round(x.d.off * 100)} %</b> par rapport à son prix habituel, {eur(x.d.median)}</p></div>;
+  const card = (x: (typeof deals)[number]) => <div key={x.p.id} className="deal"><ProductCard p={x.p} /><p><b>−{Math.round(x.d.off * 100)} %</b> par rapport à son prix habituel, {eur(x.d.median)}</p><VoirMagasin p={x.p} zone="baisses" /></div>;
   return (<><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson({ "@context": "https://schema.org", "@type": "ItemList", name: "Baisses de prix", itemListElement: deals.slice(0, 30).map((x, i) => ({ "@type": "ListItem", position: i + 1, name: x.p.name, url: `${SITE_URL}/produit/${x.p.slug}/` })) }) }} />
     <h1 className="h-ic"><Icon id="baisses" className="ic-xl" /><span>Les vraies promos du jour</span></h1>
     <p className="lead">{deals.length.toLocaleString("fr-BE")} produits en stock au plus bas prix connu.</p>

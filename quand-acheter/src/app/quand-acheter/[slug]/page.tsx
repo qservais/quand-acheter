@@ -22,7 +22,7 @@ import { pouces } from "@/lib/facings/tech/lire";
 import { LANGUE } from "@/lib/langue";
 import { PAYS } from "@/lib/pays-site";
 import { crumbs } from "@/lib/market";
-import { promos } from "@/lib/soldes";
+import { promos, rayonsSoldes } from "@/lib/soldes";
 import { guideOk } from "@/lib/guides-silos";
 import { GUIDES } from "@/lib/guides";
 import { category, eur, merchant, meta, MONTHS, rond } from "@/lib/data";
@@ -82,7 +82,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const enPromo = !pr ? [] : pr.mot === "soldes" ? [`Quand acheter ${f.one} en ${an} ? En soldes : −${x} % aujourd’hui`, `Quand acheter ${f.one} en ${an} ? En soldes : −${x} %`] : [`Quand acheter ${f.one} en ${an} ? En promo : −${x} % aujourd’hui`, `Quand acheter ${f.one} en ${an} ? En promo : −${x} %`];
   const ref = !pr ? "" : pr.mot === "soldes" ? `En soldes : ${brief(pr.p.name, 44)} à ${rond(pr.prix)} chez ${merchant(pr.p.merchant).name}, −${x} % par rapport au plus bas des 30 jours précédents (${rond(pr.bas)}). ` : `En promo : ${brief(pr.p.name, 44)} à ${rond(pr.prix)} chez ${merchant(pr.p.merchant).name}, −${x} % par rapport au plus bas des 30 jours précédents (${rond(pr.bas)}). `;
   const m = share({ title: enPromo.find((t) => t.length <= 70) ?? t0,
-    description: ref + `${sansMois(f.slug) ? `Prix des ${f.name} relevés chaque jour.` : `Mois habituellement favorables pour acheter ${f.one} : ${mois} (repère habituel, pas encore mesuré par nos relevés).`}${min ? ` Prix du ${jour} dès ${rond(min)}${bas ? `, ${bas} au plus bas après une baisse` : ""}.` : ""} Courbe de prix de chaque modèle.`, path: `/quand-acheter/${f.slug}/`, img: `quand-${f.slug}` });
+    // Le prix daté d’abord : après la phrase des mois, il tombait au-delà de la coupe de Google (vers 155 signes).
+    description: ref + `${min ? `Prix du ${jour} dès ${rond(min)}${bas ? `, ${bas} au plus bas après une baisse` : ""}. ` : ""}${sansMois(f.slug) ? `Prix des ${f.name} relevés chaque jour.` : `Mois habituellement favorables pour acheter ${f.one} : ${mois} (repère habituel, pas encore mesuré par nos relevés).`} Courbe de prix de chaque modèle.`, path: `/quand-acheter/${f.slug}/`, img: `quand-${f.slug}` });
   // Famille sous le seuil d’un silo (lib/indexee) : en ligne, hors index et hors plan du site.
   return indexee(f) ? m : { ...m, robots: { index: false, follow: true } };
 }
@@ -104,7 +105,8 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   // Le moins cher en neuf : un article d'occasion ou de seconde chance ne répond pas à la question.
   // D'abord les modèles que deux magasins au moins proposent (c'est là qu'on compare vraiment), du moins cher au plus cher.
   // Une annonce isolée d'un vendeur tiers de bol (un iPad de 2014 « neuf » à 130 €) ne passe plus devant ; elle complète la liste s'il manque des modèles.
-  const suivisDabord = dispoT.filter((y) => !USAGE.test(y.x.p.name)).map((y) => ({ p: y.x.p, o: y.o, n: offers(y.x.p).length > 1 ? 0 : 1 })).sort((a, b) => a.n - b.n || a.o.price - b.o.price);
+  // Seul bol a des vendeurs tiers : l'offre unique d'un magasin en direct (DreamLand, Coolblue, LG…) n'est pas « isolée ». Sinon la page PS5 annonçait 1 089 € chez bol au-dessus d'un tableau à 499,99 € chez DreamLand.
+  const suivisDabord = dispoT.filter((y) => !USAGE.test(y.x.p.name)).map((y) => ({ p: y.x.p, o: y.o, n: offers(y.x.p).length > 1 || y.o.id !== "bol" ? 0 : 1 })).sort((a, b) => a.n - b.n || a.o.price - b.o.price);
   const moins = suivisDabord[0];
   // Une annonce isolée moins chère existe : on le dit (FAQ et sous le bloc), sans la mettre en avant.
   const isolee = moins && moins.n === 0 ? suivisDabord.filter((y) => y.n === 1 && y.o.price < moins.o.price).sort((a, b) => a.o.price - b.o.price)[0] : undefined;
@@ -184,7 +186,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     {here.length > 1 && <><h2>Modèles en stock</h2><div className="products">{here.filter((x) => x.p.image).slice(0, 8).map((x) => <ProductCard key={x.p.id} p={x.p} />)}</div></>}
     {guides.length > 0 && <><h2>Bien choisir</h2><div className="gl">{guides.map((g) => <a key={g.slug} href={`/guides/${g.slug}/`}><span><b>{g.title}</b><small>{g.description}</small></span></a>)}</div></>}
     {(() => { const l = duels().filter((d) => [d.a, d.b].some((m) => m.list.some((x) => all.some((y) => y.p.id === x.id)))).slice(0, 10); return l.length > 0 && <><h2>Comparer</h2><div className="chips">{l.map((d) => <a key={d.slug} href={`/comparer/${d.slug}/`}>{d.a.full} ou {d.b.full}</a>)}</div></>; })()}
-    <h2>Voir aussi</h2><div className="chips"><a href={`/meilleur-moment-pour-acheter/${c.slug}/`}>Quand acheter {c.one}</a>{sib.map((x) => <a key={x.slug} href={`/quand-acheter/${x.slug}/`}>Quand acheter {x.one}</a>)}</div>
+    <h2>Voir aussi</h2><div className="chips"><a href={`/meilleur-moment-pour-acheter/${c.slug}/`}>Quand acheter {c.one}</a>{rayonsSoldes().some((x) => x.slug === c.slug) && <a href={`/soldes/${c.slug}/`}>Soldes {(/^.[a-zà-ÿ]/.test(c.name) ? c.name[0].toLowerCase() + c.name.slice(1) : c.name)}</a>}{sib.map((x) => <a key={x.slug} href={`/quand-acheter/${x.slug}/`}>Quand acheter {x.one}</a>)}</div>
     {estTv(f) ? <QuandSilo silo="tv" ici={`/quand-acheter/${f.slug}/`} /> : estApple(f.slug) && <QuandSilo silo="apple" ici={`/quand-acheter/${f.slug}/`} />}
   </>);
 }

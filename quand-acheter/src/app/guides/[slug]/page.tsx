@@ -1,3 +1,4 @@
+import VoirMagasin from "@/components/VoirMagasin";
 import { Fragment } from "react";
 import BonASavoir from "@/components/BonASavoir";
 import EspacePub from "@/components/EspacePub";
@@ -89,7 +90,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       {i === 0 && g.donnees && <BlocGuideSilo id={g.donnees} />}
       {i === 0 && g.slug === GUIDE_ECOUTEURS && <EcouteursGuide />}
       {i === Math.min(1, g.sections.length - 1) && <div className="bas-g"><BonASavoir page="guide" guide={g.slug} rayon={g.cat ?? undefined} /></div>}
-      {i === Math.min(2, g.sections.length - 1) && mid.length >= 2 && <aside className="g-mid" aria-label="En baisse en ce moment"><h2>En baisse en ce moment</h2><div className="products">{mid.map((x) => <div key={x.p.id} className="deal"><ProductCard p={x.p} /><p><b>−{Math.round(offreBaisse(x).off * 100)} %</b> sous son prix habituel ({eur(x.d.median)})</p></div>)}</div></aside>}
+      {i === Math.min(2, g.sections.length - 1) && mid.length >= 2 && <aside className="g-mid" aria-label="En baisse en ce moment"><h2>En baisse en ce moment</h2><div className="products">{mid.map((x) => <div key={x.p.id} className="deal"><ProductCard p={x.p} /><p><b>−{Math.round(offreBaisse(x).off * 100)} %</b> sous son prix habituel ({eur(x.d.median)})</p><VoirMagasin p={x.p} zone="guide" /></div>)}</div></aside>}
       {i === iPub && pubGuide}</Fragment>)}
     {iPub < 0 && pubGuide}
     {/* Questions telles qu’on les tape dans Google (Search Console, recherches de 4 mots ou plus) : la réponse en première ligne. */}

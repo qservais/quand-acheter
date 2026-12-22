@@ -12,6 +12,8 @@ import type { Guide } from "@/lib/guides";
 // Pages belges en français seulement (comme src/components/SoldesSilo.tsx).
 const p100 = (x: number) => `${Math.round(x * 100)} %`;
 export type Bloc = "decembre" | "courbe" | "bf" | "quoi";
+// Les mois de la colonne « Promotions habituelles » viennent du calendrier commercial (config/categories.mjs) : on le dit sous le tableau.
+const NOTE_MOIS = <p className="muted">« En baisse aujourd’hui » vient de nos relevés quotidiens. « Promotions habituelles » reprend le calendrier commercial du rayon (soldes, Black Friday, rentrée) : ce n’est pas une mesure de prix.</p>;
 // Chiffres propres à une liste de produits (rayon, magasin, tout le site) : lib/soldes-silo, stats30.
 export function Chiffres30({ s }: { s: Stats30 }) {
   const n = (x: number) => x.toLocaleString("fr-BE"), part = (x: number) => { const k = s.n ? Math.round((x / s.n) * 100) : 0; return `${n(x)} (${x > 0 && k === 0 ? "moins de 1" : k} %)`; }, court = fenetreCourte(s.depuis, s.jour);
@@ -32,13 +34,13 @@ export default function BlocSoldes({ id }: { id: Bloc }) {
     return (<aside className="g-mid" aria-label="Nos relevés"><h2>Décembre contre janvier, d’après nos relevés</h2>
       {d.ok ? <Facts items={[{ l: `Produits relevés en décembre ${y0 - 1} et pendant les soldes`, v: d.n }, { l: "Moins chers pendant les soldes", v: `${d.moins} (${pct(d.moins, d.n)} %)` }, { l: "Écart médian", v: `${d.mediane! < 0 ? "−" : "+"}${p100(Math.abs(d.mediane!))}` }]} />
         : <p>{d.n ? `Nos relevés quotidiens ne couvrent que ${d.n} produit${d.n > 1 ? "s" : ""}` : "Nos relevés quotidiens ne couvrent encore aucun produit"} à la fois en décembre {y0 - 1} et pendant les {d.edition.name.toLowerCase()} {y0} : trop peu (moins de {DJ_MIN}) pour un chiffre honnête. La comparaison s’affichera ici après les {suivante.name.toLowerCase()} {y0 + 1} ({le(suivante.from)} – {le(suivante.to)}).{r.length > 0 && " En attendant, les rayons où des prix baissent déjà :"}</p>}
-      {r.length > 0 && <div className="qa-wrap" tabIndex={0} role="group" aria-label="Baisses du jour par rayon"><table className="qa-table sd-c sd-t qa-et"><thead><tr><th scope="col">Rayon</th><th scope="col">En baisse aujourd’hui</th><th scope="col">Meilleurs mois</th></tr></thead><tbody>
-        {r.map(({ c, s }) => <tr key={c.slug}><th scope="row"><a href={`/soldes/${c.slug}/`}>{c.name}</a></th><td data-l="En baisse aujourd’hui">{s.sous + s.apresBaisse} modèle{s.sous + s.apresBaisse > 1 ? "s" : ""}<small>sur {s.n} suivis{s.mediane !== null ? `, baisse médiane −${p100(s.mediane)}` : ""}</small></td><td data-l="Meilleurs mois" className={c.bestMonths.includes(1) ? "sd-ok" : undefined}>{c.bestMonths.map((m) => MONTHS[m - 1]).join(", ")}</td></tr>)}</tbody></table></div>}</aside>); }
-  const l = rayonsSoldes(), oui = l.filter((c) => c.bestMonths.includes(1)), non = l.filter((c) => !c.bestMonths.includes(1));
-  return (<aside className="g-mid" aria-label="Par rayon"><h2>Par rayon : janvier ou un autre mois</h2>
-    <Facts items={[{ l: "Rayons où janvier est un bon mois", v: oui.length }, { l: "Rayons à acheter un autre mois", v: non.length }]} />
-    <div className="qa-wrap" tabIndex={0} role="group" aria-label="Meilleurs mois par rayon"><table className="qa-table sd-c sd-t qa-et"><thead><tr><th scope="col">Rayon</th><th scope="col">Meilleurs mois</th><th scope="col">Pendant les soldes</th></tr></thead><tbody>
-      {[...oui, ...non].map((c) => <tr key={c.slug}><th scope="row"><a href={`/soldes/${c.slug}/`}>{c.name}</a></th><td data-l="Meilleurs mois">{c.bestMonths.map((m) => MONTHS[m - 1]).join(", ")}</td><td data-l="Pendant les soldes" className={c.bestMonths.includes(1) ? "sd-ok" : "sd-mt"}>{c.bestMonths.includes(1) ? "Bon moment" : "Attendre ou comparer"}</td></tr>)}</tbody></table></div></aside>);
+      {r.length > 0 && <div className="qa-wrap" tabIndex={0} role="group" aria-label="Baisses du jour par rayon"><table className="qa-table sd-c sd-t qa-et"><thead><tr><th scope="col">Rayon</th><th scope="col">En baisse aujourd’hui</th><th scope="col">Promotions habituelles</th></tr></thead><tbody>
+        {r.map(({ c, s }) => <tr key={c.slug}><th scope="row"><a href={`/soldes/${c.slug}/`}>{c.name}</a></th><td data-l="En baisse aujourd’hui">{s.sous + s.apresBaisse} modèle{s.sous + s.apresBaisse > 1 ? "s" : ""}<small>sur {s.n} suivis{s.mediane !== null ? `, baisse médiane −${p100(s.mediane)}` : ""}</small></td><td data-l="Promotions habituelles">{c.bestMonths.map((m) => MONTHS[m - 1]).join(", ")}</td></tr>)}</tbody></table></div>}{r.length > 0 && NOTE_MOIS}</aside>); }
+  // « Quoi acheter aux soldes » : ce qui est mesuré aujourd’hui, rayon par rayon (les mois du calendrier commercial ne sont pas une mesure).
+  const l = rayonsSoldes().map((c) => ({ c, s: stats30(suivis(c.slug)) })).filter((x) => x.s.n >= 8).sort((a, b) => (b.s.sous + b.s.apresBaisse) / b.s.n - (a.s.sous + a.s.apresBaisse) / a.s.n);
+  return (<aside className="g-mid" aria-label="Par rayon"><h2>Par rayon : ce qui est déjà en baisse</h2><ChiffresSite />
+    <div className="qa-wrap" tabIndex={0} role="group" aria-label="Baisses du jour par rayon"><table className="qa-table sd-c sd-t qa-et"><thead><tr><th scope="col">Rayon</th><th scope="col">En baisse aujourd’hui</th><th scope="col">Promotions habituelles</th></tr></thead><tbody>
+      {l.map(({ c, s }) => <tr key={c.slug}><th scope="row"><a href={`/soldes/${c.slug}/`}>{c.name}</a></th><td data-l="En baisse aujourd’hui" className={s.sous + s.apresBaisse > 0 ? "sd-ok" : undefined}>{s.sous + s.apresBaisse} modèle{s.sous + s.apresBaisse > 1 ? "s" : ""}<small>sur {s.n} suivis{s.mediane !== null ? `, baisse médiane −${p100(s.mediane)}` : ""}</small></td><td data-l="Promotions habituelles">{c.bestMonths.map((m) => MONTHS[m - 1]).join(", ")}</td></tr>)}</tbody></table></div>{NOTE_MOIS}</aside>);
 }
 // Chapeau du guide calculé quand le titre pose une question chiffrée (« Soldes ou Black Friday ») : la réponse et le chiffre dès la première phrase.
 export function chapeau(g: Guide): string | null {
@@ -46,6 +48,7 @@ export function chapeau(g: Guide): string | null {
   const b = bilans()[0]; if (!b?.ok) return null;
   const avant = `au Black Friday ${b.an}, ${pct(b.moins, b.n)} % des ${b.n} produits mesurés étaient moins chers que leur plus bas des trois mois précédents`;
   if (!b.apres) return `D’après nos relevés, ${avant} ; la comparaison avec les soldes se complète à chaque relevé.`;
-  const k = pct(b.apres.plus, b.apres.n);
+  const k = pct(b.apres.plus, b.apres.n), hiver = sales(b.an + 1)[0];
+  if (b.apres.jusqua < hiver.to) return `Verdict provisoire, les soldes d’hiver (${le(hiver.from)} – ${le(hiver.to)}) ne sont pas finies : ${avant}, et ${k} % sont repassés plus bas depuis (relevés jusqu’au ${le(b.apres.jusqua)}).`;
   return `${k < 50 ? "Plutôt au Black Friday" : "Plutôt après le Black Friday"} : ${avant}, et ${k < 50 ? "seuls " : ""}${k} % sont repassés plus bas ensuite (relevés jusqu’au ${le(b.apres.jusqua)}).`;
 }

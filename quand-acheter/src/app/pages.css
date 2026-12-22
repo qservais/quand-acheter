@@ -152,6 +152,7 @@ html[data-q] #liste,html[data-q] .jump-bar,html[data-q] .site-foot{display:none!
 /* Guides : 3 vraies baisses au milieu du texte, discrètes. */
 .g-mid{margin:40px 0;padding:20px 0;border-block:1px solid var(--line)}
 .g-mid h2{margin:0 0 14px;font-size:19px}
+.g-go{display:flex;flex-wrap:wrap;gap:10px}.g-mid .muted{margin:12px 0 0;font-size:14px}
 .g-mid .products{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media (max-width:760px){.g-mid .products{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:72%;overflow-x:auto;scroll-snap-type:x mandatory}.g-mid .deal{scroll-snap-align:start}}
 /* /meilleur/ : une carte par rayon (photo, premier prix, budgets), rangées par univers comme /marque/. */

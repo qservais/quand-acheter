@@ -1,6 +1,6 @@
 {
  "jour": "2026-12-21",
- "genere": "2026-12-22T05:51:09.937Z",
+ "genere": "2026-12-22T12:51:13.180Z",
  "visites": {
   "total": 103,
   "belgique": 12,
@@ -290,14 +290,6 @@
     "nom": "KitchenAid BE"
    },
    {
-    "id": 26203,
-    "nom": "VidaXL BE"
-   },
-   {
-    "id": 26721,
-    "nom": "AEG BE"
-   },
-   {
     "id": 26722,
     "nom": "AEG Shop BE"
    },
@@ -369,6 +361,16 @@
    {
     "id": 16756,
     "nom": "Campusshop BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 26203,
+    "nom": "VidaXL BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 26721,
+    "nom": "AEG BE",
     "secteur": "Belgium"
    },
    {
@@ -1067,11 +1069,11 @@
  },
  "couverture": {
   "bol": {
-   "fiches": 26354,
+   "fiches": 26395,
    "avecOffrePayante": 0
   },
   "coolblue": {
-   "fiches": 4471,
+   "fiches": 4488,
    "avecOffrePayante": 0
   },
   "costway": {
@@ -1080,7 +1082,7 @@
   },
   "dreamland": {
    "fiches": 27,
-   "avecOffrePayante": 1
+   "avecOffrePayante": 0
   },
   "ikea": {
    "fiches": 1707,
@@ -1088,19 +1090,19 @@
   },
   "maxizoo": {
    "fiches": 160,
-   "avecOffrePayante": 6
+   "avecOffrePayante": 8
   },
   "mrbricolage": {
    "fiches": 1380,
-   "avecOffrePayante": 590
+   "avecOffrePayante": 617
   },
   "vandenborre": {
-   "fiches": 4321,
-   "avecOffrePayante": 3308
+   "fiches": 3298,
+   "avecOffrePayante": 0
   },
   "zooplus": {
    "fiches": 1221,
-   "avecOffrePayante": 295
+   "avecOffrePayante": 299
   },
   "zooplusnl": {
    "fiches": 1077,
@@ -1138,9 +1140,9 @@
   "parStatut": {
    "Open": 6
   },
-  "dernierImport": "2026-12-21T18:25:51.549Z",
+  "dernierImport": "2026-12-22T09:23:24.051Z",
   "synchro": {
-   "quand": "2026-12-21T18:25:51.549Z",
+   "quand": "2026-12-22T09:23:24.051Z",
    "etat": "ok",
    "lignes": 19
   }

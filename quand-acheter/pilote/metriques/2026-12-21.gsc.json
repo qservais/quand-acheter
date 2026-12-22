@@ -1,21 +1,21 @@
 {
- "genere": "2026-12-21T06:05:03.187Z",
+ "genere": "2026-12-22T06:05:03.109Z",
  "proprietes": {
   "quandacheter.com": {
    "propriete": "sc-domain:quandacheter.com",
    "periode": [
-    "2026-11-21",
-    "2026-12-18"
+    "2026-11-22",
+    "2026-12-19"
    ],
    "periodeAvant": [
-    "2026-10-24",
-    "2026-11-20"
+    "2026-10-25",
+    "2026-11-21"
    ],
    "total": {
-    "clics": 468,
-    "impressions": 29468,
+    "clics": 508,
+    "impressions": 32118,
     "ctr": 0.016,
-    "position": 13.5
+    "position": 13.3
    },
    "totalAvant": {
     "clics": 0,
@@ -149,23 +149,29 @@
      "clics": 44,
      "impressions": 2635,
      "position": 12.1
+    },
+    {
+     "jour": "2026-12-19",
+     "clics": 40,
+     "impressions": 2650,
+     "position": 10.9
     }
    ],
    "requetes": [
     {
      "requete": "quand acheter",
-     "clics": 6,
-     "impressions": 14,
-     "ctr": 0.429,
-     "position": 2.2,
-     "page": "https://quandacheter.com/soldes/",
+     "clics": 7,
+     "impressions": 15,
+     "ctr": 0.467,
+     "position": 2.3,
+     "page": "https://quandacheter.com/fr/",
      "avant": null
     },
     {
      "requete": "quand acheter une ps5",
      "clics": 5,
-     "impressions": 33,
-     "ctr": 0.152,
+     "impressions": 34,
+     "ctr": 0.147,
      "position": 4.6,
      "page": "https://quandacheter.com/quand-acheter/ps5/",
      "avant": null
@@ -216,6 +222,15 @@
      "avant": null
     },
     {
+     "requete": "2027 tv",
+     "clics": 2,
+     "impressions": 6,
+     "ctr": 0.333,
+     "position": 2.3,
+     "page": "https://quandacheter.com/guides/tv-attendre-ces-nouveaux-modeles/",
+     "avant": null
+    },
+    {
      "requete": "playstation 5",
      "clics": 1,
      "impressions": 33,
@@ -225,21 +240,39 @@
      "avant": null
     },
     {
+     "requete": "les soldes en belgique 2027",
+     "clics": 1,
+     "impressions": 32,
+     "ctr": 0.031,
+     "position": 8.9,
+     "page": "https://quandacheter.com/soldes/dates/",
+     "avant": null
+    },
+    {
      "requete": "soldes d'hiver 2027 belgique",
      "clics": 1,
-     "impressions": 27,
-     "ctr": 0.037,
-     "position": 8.9,
+     "impressions": 29,
+     "ctr": 0.034,
+     "position": 9,
      "page": "https://quandacheter.com/soldes/",
      "avant": null
     },
     {
      "requete": "ipad 2027 prix",
      "clics": 1,
-     "impressions": 22,
-     "ctr": 0.045,
-     "position": 6.2,
+     "impressions": 23,
+     "ctr": 0.043,
+     "position": 6.4,
      "page": "https://quandacheter.com/quand-acheter/ipad/",
+     "avant": null
+    },
+    {
+     "requete": "chicfurn",
+     "clics": 1,
+     "impressions": 21,
+     "ctr": 0.048,
+     "position": 9.8,
+     "page": "https://quandacheter.com/produit/chicfurn-canape-2-places-port-usb-poche-laterale-beige-4071302275249/",
      "avant": null
     },
     {
@@ -252,21 +285,12 @@
      "avant": null
     },
     {
-     "requete": "chicfurn",
-     "clics": 1,
-     "impressions": 18,
-     "ctr": 0.056,
-     "position": 9.5,
-     "page": "https://quandacheter.com/produit/chicfurn-canape-2-places-port-usb-poche-laterale-beige-4071302275249/",
-     "avant": null
-    },
-    {
      "requete": "pax beige",
      "clics": 1,
-     "impressions": 13,
-     "ctr": 0.077,
-     "position": 10.2,
-     "page": "https://quandacheter.com/produit/pax-caisson-d-armoire-gris-beige-75x58x201-cm-00458230/",
+     "impressions": 15,
+     "ctr": 0.067,
+     "position": 10.5,
+     "page": "https://quandacheter.com/produit/pax-armoire-d-angle-gris-beige-gris-beige-motif-chene-245-180x201-cm-s99607467/",
      "avant": null
     },
     {
@@ -276,6 +300,15 @@
      "ctr": 0.125,
      "position": 4.9,
      "page": "https://quandacheter.com/meilleur-moment-pour-acheter/televiseurs/",
+     "avant": null
+    },
+    {
+     "requete": "4242005595617",
+     "clics": 1,
+     "impressions": 7,
+     "ctr": 0.143,
+     "position": 5.6,
+     "page": "https://quandacheter.com/produit/bosch-series-4-oneflow-bhf41wm-987689/",
      "avant": null
     },
     {
@@ -306,15 +339,6 @@
      "avant": null
     },
     {
-     "requete": "4242005595617",
-     "clics": 1,
-     "impressions": 5,
-     "ctr": 0.2,
-     "position": 5.4,
-     "page": "https://quandacheter.com/produit/bosch-series-4-oneflow-bhf41wm-987689/",
-     "avant": null
-    },
-    {
      "requete": "pax / bergsbo",
      "clics": 1,
      "impressions": 5,
@@ -339,6 +363,15 @@
      "ctr": 0.2,
      "position": 2.8,
      "page": "https://quandacheter.com/quand-acheter/switch-2/",
+     "avant": null
+    },
+    {
+     "requete": "prix xbox et ps5",
+     "clics": 1,
+     "impressions": 4,
+     "ctr": 0.25,
+     "position": 4.8,
+     "page": "https://quandacheter.com/comparer/playstation-5-ou-xbox-series/",
      "avant": null
     },
     {
@@ -375,15 +408,6 @@
      "ctr": 0.333,
      "position": 8.7,
      "page": "https://quandacheter.com/quand-acheter/tv-sony/",
-     "avant": null
-    },
-    {
-     "requete": "prix xbox et ps5",
-     "clics": 1,
-     "impressions": 3,
-     "ctr": 0.333,
-     "position": 4.7,
-     "page": "https://quandacheter.com/comparer/playstation-5-ou-xbox-series/",
      "avant": null
     },
     {
@@ -441,6 +465,24 @@
      "avant": null
     },
     {
+     "requete": "meilleur smartphone moins de 400 euros",
+     "clics": 1,
+     "impressions": 2,
+     "ctr": 0.5,
+     "position": 11,
+     "page": "https://quandacheter.com/fr/meilleur/smartphones-entre-200-et-400-euros/",
+     "avant": null
+    },
+    {
+     "requete": "pax 50x60x236",
+     "clics": 1,
+     "impressions": 2,
+     "ctr": 0.5,
+     "position": 6,
+     "page": "https://quandacheter.com/produit/pax-aheim-combinaison-armoire-blanc-miroir-50x60x236-cm-s89502319/",
+     "avant": null
+    },
+    {
      "requete": "ps5 restock date",
      "clics": 1,
      "impressions": 2,
@@ -465,15 +507,6 @@
      "ctr": 0.5,
      "position": 3,
      "page": "https://quandacheter.com/comparer/playstation-5-ou-xbox-series/",
-     "avant": null
-    },
-    {
-     "requete": "2027 tv",
-     "clics": 1,
-     "impressions": 1,
-     "ctr": 1,
-     "position": 2,
-     "page": "https://quandacheter.com/guides/tv-attendre-ces-nouveaux-modeles/",
      "avant": null
     },
     {
@@ -513,12 +546,30 @@
      "avant": null
     },
     {
+     "requete": "asus vivobook 14 ryzen 5",
+     "clics": 1,
+     "impressions": 1,
+     "ctr": 1,
+     "position": 6,
+     "page": "https://quandacheter.com/meilleur-moment-pour-acheter/ordinateurs-portables/",
+     "avant": null
+    },
+    {
      "requete": "bgl8x329",
      "clics": 1,
      "impressions": 1,
      "ctr": 1,
      "position": 11,
      "page": "https://quandacheter.com/produit/bosch-serie-8-bgl8x329-890-w-aspirateur-reservoir-cylindrique-sec-4242005202805/",
+     "avant": null
+    },
+    {
+     "requete": "ex975lvc1e",
+     "clics": 1,
+     "impressions": 1,
+     "ctr": 1,
+     "position": 9,
+     "page": "https://quandacheter.com/produit/siemens-ex975lvc1e-987050/",
      "avant": null
     },
     {
@@ -558,15 +609,6 @@
      "avant": null
     },
     {
-     "requete": "meilleur smartphone moins de 400 euros",
-     "clics": 1,
-     "impressions": 1,
-     "ctr": 1,
-     "position": 11,
-     "page": "https://quandacheter.com/fr/meilleur/smartphones-entre-200-et-400-euros/",
-     "avant": null
-    },
-    {
      "requete": "meilleur tablette 2027",
      "clics": 1,
      "impressions": 1,
@@ -591,15 +633,6 @@
      "ctr": 1,
      "position": 3,
      "page": "https://quandacheter.com/quand-acheter/samsung-galaxy-s25/",
-     "avant": null
-    },
-    {
-     "requete": "pax 50x60x236",
-     "clics": 1,
-     "impressions": 1,
-     "ctr": 1,
-     "position": 2,
-     "page": "https://quandacheter.com/produit/pax-aheim-combinaison-armoire-blanc-miroir-50x60x236-cm-s89502319/",
      "avant": null
     },
     {
@@ -636,6 +669,15 @@
      "ctr": 1,
      "position": 16,
      "page": "https://quandacheter.com/quand-acheter/ps5/",
+     "avant": null
+    },
+    {
+     "requete": "quand prochaine promo",
+     "clics": 1,
+     "impressions": 1,
+     "ctr": 1,
+     "position": 1,
+     "page": "https://quandacheter.com/soldes/dates/",
      "avant": null
     },
     {
@@ -686,9 +728,9 @@
     {
      "requete": "solde janvier 2027 belgique",
      "clics": 0,
-     "impressions": 297,
+     "impressions": 328,
      "ctr": 0,
-     "position": 8.6,
+     "position": 8.8,
      "page": "https://quandacheter.com/soldes/",
      "avant": null
     },
@@ -704,36 +746,36 @@
     {
      "requete": "soldes hiver belgique 2027",
      "clics": 0,
-     "impressions": 232,
+     "impressions": 240,
      "ctr": 0,
      "position": 9.2,
-     "page": "https://quandacheter.com/soldes/",
-     "avant": null
-    },
-    {
-     "requete": "soldes hiver 2027 belgique",
-     "clics": 0,
-     "impressions": 193,
-     "ctr": 0,
-     "position": 9.2,
-     "page": "https://quandacheter.com/soldes/",
-     "avant": null
-    },
-    {
-     "requete": "soldes belgique 2027",
-     "clics": 0,
-     "impressions": 172,
-     "ctr": 0,
-     "position": 9,
      "page": "https://quandacheter.com/soldes/",
      "avant": null
     },
     {
      "requete": "solde belgique 2027",
      "clics": 0,
-     "impressions": 167,
+     "impressions": 208,
      "ctr": 0,
      "position": 8.7,
+     "page": "https://quandacheter.com/soldes/",
+     "avant": null
+    },
+    {
+     "requete": "soldes belgique 2027",
+     "clics": 0,
+     "impressions": 202,
+     "ctr": 0,
+     "position": 9.1,
+     "page": "https://quandacheter.com/soldes/",
+     "avant": null
+    },
+    {
+     "requete": "soldes hiver 2027 belgique",
+     "clics": 0,
+     "impressions": 199,
+     "ctr": 0,
+     "position": 9.3,
      "page": "https://quandacheter.com/soldes/",
      "avant": null
     },
@@ -747,6 +789,15 @@
      "avant": null
     },
     {
+     "requete": "soldes janvier 2027 belgique",
+     "clics": 0,
+     "impressions": 129,
+     "ctr": 0,
+     "position": 8.6,
+     "page": "https://quandacheter.com/soldes/",
+     "avant": null
+    },
+    {
      "requete": "acheter la télévision",
      "clics": 0,
      "impressions": 128,
@@ -756,18 +807,9 @@
      "avant": null
     },
     {
-     "requete": "soldes janvier 2027 belgique",
-     "clics": 0,
-     "impressions": 123,
-     "ctr": 0,
-     "position": 8.5,
-     "page": "https://quandacheter.com/soldes/",
-     "avant": null
-    },
-    {
      "requete": "solde hiver 2027 belgique",
      "clics": 0,
-     "impressions": 93,
+     "impressions": 96,
      "ctr": 0,
      "position": 8.3,
      "page": "https://quandacheter.com/soldes/",
@@ -794,7 +836,7 @@
     {
      "requete": "acheter la télé",
      "clics": 0,
-     "impressions": 76,
+     "impressions": 77,
      "ctr": 0,
      "position": 42.2,
      "page": "https://quandacheter.com/meilleur-moment-pour-acheter/televiseurs/",
@@ -810,11 +852,20 @@
      "avant": null
     },
     {
+     "requete": "solde 2027 belgique",
+     "clics": 0,
+     "impressions": 67,
+     "ctr": 0,
+     "position": 9.1,
+     "page": "https://quandacheter.com/soldes/",
+     "avant": null
+    },
+    {
      "requete": "soldes 2027 belgique",
      "clics": 0,
-     "impressions": 60,
+     "impressions": 65,
      "ctr": 0,
-     "position": 7.7,
+     "position": 7.8,
      "page": "https://quandacheter.com/soldes/",
      "avant": null
     },
@@ -824,24 +875,15 @@
      "impressions": 55,
      "ctr": 0,
      "position": 9.6,
-     "page": "https://quandacheter.com/magasin/vanden-borre/",
-     "avant": null
-    },
-    {
-     "requete": "solde 2027 belgique",
-     "clics": 0,
-     "impressions": 53,
-     "ctr": 0,
-     "position": 9.2,
-     "page": "https://quandacheter.com/soldes/",
+     "page": null,
      "avant": null
     },
     {
      "requete": "aspirateur balai",
      "clics": 0,
-     "impressions": 45,
+     "impressions": 47,
      "ctr": 0,
-     "position": 45.6,
+     "position": 43.9,
      "page": "https://quandacheter.com/meilleur/aspirateurs-balais-entre-150-et-300-euros/",
      "avant": null
     },
@@ -852,6 +894,15 @@
      "ctr": 0,
      "position": 6,
      "page": "https://quandacheter.com/magasin/maxi-zoo/",
+     "avant": null
+    },
+    {
+     "requete": "soldes belgique janvier 2027",
+     "clics": 0,
+     "impressions": 44,
+     "ctr": 0,
+     "position": 8.8,
+     "page": "https://quandacheter.com/soldes/",
      "avant": null
     },
     {
@@ -882,15 +933,6 @@
      "avant": null
     },
     {
-     "requete": "soldes belgique janvier 2027",
-     "clics": 0,
-     "impressions": 41,
-     "ctr": 0,
-     "position": 8.8,
-     "page": "https://quandacheter.com/soldes/",
-     "avant": null
-    },
-    {
      "requete": "solde janvier 2027",
      "clics": 0,
      "impressions": 40,
@@ -902,10 +944,19 @@
     {
      "requete": "soldes odyssey g8",
      "clics": 0,
+     "impressions": 40,
+     "ctr": 0,
+     "position": 37.1,
+     "page": "https://quandacheter.com/produit/samsung-odyssey-g8-g85sd-ls34dg850suxen-oled-incurve-955945",
+     "avant": null
+    },
+    {
+     "requete": "date soldes belgique 2027",
+     "clics": 0,
      "impressions": 39,
      "ctr": 0,
-     "position": 37.3,
-     "page": "https://quandacheter.com/produit/samsung-odyssey-g8-g85sd-ls34dg850suxen-oled-incurve-955945",
+     "position": 9.5,
+     "page": "https://quandacheter.com/soldes/",
      "avant": null
     },
     {
@@ -920,10 +971,19 @@
     {
      "requete": "soldes aspirateur balai",
      "clics": 0,
+     "impressions": 38,
+     "ctr": 0,
+     "position": 30.2,
+     "page": "https://quandacheter.com/selection/aspirateurs-balais-moins-de-300-euros/",
+     "avant": null
+    },
+    {
+     "requete": "solde hiver belgique 2027",
+     "clics": 0,
      "impressions": 36,
      "ctr": 0,
-     "position": 30.5,
-     "page": "https://quandacheter.com/selection/aspirateurs-balais-moins-de-300-euros/",
+     "position": 9.1,
+     "page": "https://quandacheter.com/soldes/",
      "avant": null
     },
     {
@@ -938,28 +998,19 @@
     {
      "requete": "aspirateur balai soldes",
      "clics": 0,
-     "impressions": 33,
+     "impressions": 34,
      "ctr": 0,
-     "position": 34.4,
+     "position": 34.8,
      "page": "https://quandacheter.com/soldes/aspirateurs-balais/",
      "avant": null
     },
     {
      "requete": "robot aspirateur soldes",
      "clics": 0,
-     "impressions": 32,
+     "impressions": 34,
      "ctr": 0,
-     "position": 45.3,
-     "page": "https://quandacheter.com/selection/aspirateurs-robots-moins-de-300-euros/",
-     "avant": null
-    },
-    {
-     "requete": "solde hiver belgique 2027",
-     "clics": 0,
-     "impressions": 32,
-     "ctr": 0,
-     "position": 9,
-     "page": "https://quandacheter.com/soldes/",
+     "position": 44.5,
+     "page": "https://quandacheter.com/soldes/aspirateurs-robots/",
      "avant": null
     },
     {
@@ -972,20 +1023,20 @@
      "avant": null
     },
     {
-     "requete": "date soldes belgique 2027",
+     "requete": "solde en belgique 2027",
      "clics": 0,
-     "impressions": 30,
+     "impressions": 31,
      "ctr": 0,
-     "position": 9.3,
+     "position": 9.5,
      "page": "https://quandacheter.com/soldes/",
      "avant": null
     },
     {
      "requete": "solde belgique",
      "clics": 0,
-     "impressions": 29,
+     "impressions": 30,
      "ctr": 0,
-     "position": 14.2,
+     "position": 14.3,
      "page": "https://quandacheter.com/guides/soldes-belgique/",
      "avant": null
     },
@@ -1006,122 +1057,85 @@
      "position": 73,
      "page": "https://quandacheter.com/guides/singles-day-cyber-monday/",
      "avant": null
-    },
-    {
-     "requete": "le vrai promo",
-     "clics": 0,
-     "impressions": 28,
-     "ctr": 0,
-     "position": 6.3,
-     "page": "https://quandacheter.com/guides/vraie-promo/",
-     "avant": null
-    },
-    {
-     "requete": "solde d'hiver 2027 belgique",
-     "clics": 0,
-     "impressions": 28,
-     "ctr": 0,
-     "position": 8.5,
-     "page": "https://quandacheter.com/soldes/",
-     "avant": null
-    },
-    {
-     "requete": "solde en belgique 2027",
-     "clics": 0,
-     "impressions": 28,
-     "ctr": 0,
-     "position": 9.5,
-     "page": "https://quandacheter.com/soldes/",
-     "avant": null
-    },
-    {
-     "requete": "prix conseillé",
-     "clics": 0,
-     "impressions": 27,
-     "ctr": 0,
-     "position": 54.3,
-     "page": "https://quandacheter.com/guides/prix-conseille-barre/",
-     "avant": null
-    },
-    {
-     "requete": "quand acheter une montre connectée au meilleur prix ?",
-     "clics": 0,
-     "impressions": 27,
-     "ctr": 0,
-     "position": 1.5,
-     "page": "https://quandacheter.com/meilleur-moment-pour-acheter/montres-connectees/",
-     "avant": null
     }
    ],
    "pages": [
     {
      "page": "https://quandacheter.com/quand-acheter/ps5/",
-     "clics": 37,
-     "impressions": 958,
-     "ctr": 0.039,
+     "clics": 39,
+     "impressions": 976,
+     "ctr": 0.04,
      "position": 5.5,
      "avant": null
     },
     {
      "page": "https://quandacheter.com/quand-acheter/ipad/",
-     "clics": 21,
-     "impressions": 358,
+     "clics": 22,
+     "impressions": 373,
      "ctr": 0.059,
      "position": 5.7,
      "avant": null
     },
     {
+     "page": "https://quandacheter.com/quand-acheter/switch-2/",
+     "clics": 15,
+     "impressions": 378,
+     "ctr": 0.04,
+     "position": 4.9,
+     "avant": null
+    },
+    {
      "page": "https://quandacheter.com/quand-acheter/samsung-galaxy-s25/",
      "clics": 14,
-     "impressions": 187,
-     "ctr": 0.075,
+     "impressions": 199,
+     "ctr": 0.07,
      "position": 5.6,
      "avant": null
     },
     {
-     "page": "https://quandacheter.com/quand-acheter/switch-2/",
-     "clics": 13,
-     "impressions": 360,
-     "ctr": 0.036,
-     "position": 5,
+     "page": "https://quandacheter.com/",
+     "clics": 12,
+     "impressions": 57,
+     "ctr": 0.211,
+     "position": 6.9,
      "avant": null
     },
     {
-     "page": "https://quandacheter.com/",
-     "clics": 11,
-     "impressions": 54,
-     "ctr": 0.204,
-     "position": 7,
+     "page": "https://quandacheter.com/guides/tv-attendre-ces-nouveaux-modeles/",
+     "clics": 10,
+     "impressions": 89,
+     "ctr": 0.112,
+     "position": 6.4,
      "avant": null
     },
     {
      "page": "https://quandacheter.com/fr/meilleur-moment-pour-acheter/televiseurs/",
-     "clics": 8,
-     "impressions": 203,
-     "ctr": 0.039,
-     "position": 5.8,
+     "clics": 9,
+     "impressions": 252,
+     "ctr": 0.036,
+     "position": 5.9,
      "avant": null
     },
     {
      "page": "https://quandacheter.com/meilleur-moment-pour-acheter/consoles/",
      "clics": 8,
-     "impressions": 230,
-     "ctr": 0.035,
+     "impressions": 234,
+     "ctr": 0.034,
      "position": 6.1,
      "avant": null
     },
     {
      "page": "https://quandacheter.com/meilleur-moment-pour-acheter/tablettes/",
      "clics": 8,
-     "impressions": 217,
-     "ctr": 0.037,
-     "position": 7.6,
+     "impressions": 231,
+     "ctr": 0.035,
+     "position": 7.4,
      "avant": null
     },
     {
      "page": "https://quandacheter.com/quand-acheter/samsung-galaxy/",
      "clics": 8,
-     "impressions": 203,
+     "impressions": 207,
      "ctr": 0.039,
      "position": 4.3,
      "avant": null
@@ -1129,128 +1143,128 @@
     {
      "page": "https://quandacheter.com/soldes/",
      "clics": 8,
-     "impressions": 2532,
+     "impressions": 2567,
      "ctr": 0.003,
-     "position": 9.1,
+     "position": 9.2,
      "avant": null
     },
     {
      "page": "https://quandacheter.com/guides/galaxy-s26-ou-attendre-s27/",
      "clics": 7,
-     "impressions": 145,
+     "impressions": 147,
      "ctr": 0.048,
      "position": 5.1,
      "avant": null
     },
     {
-     "page": "https://quandacheter.com/guides/tv-attendre-ces-nouveaux-modeles/",
+     "page": "https://quandacheter.com/meilleur-moment-pour-acheter/ordinateurs-portables/",
      "clics": 7,
-     "impressions": 45,
-     "ctr": 0.156,
-     "position": 7,
+     "impressions": 373,
+     "ctr": 0.019,
+     "position": 8.8,
      "avant": null
     },
     {
      "page": "https://quandacheter.com/quand-acheter/tv-samsung/",
      "clics": 7,
-     "impressions": 97,
-     "ctr": 0.072,
+     "impressions": 103,
+     "ctr": 0.068,
      "position": 9.4,
      "avant": null
     },
     {
      "page": "https://quandacheter.com/quand-acheter/tv-sony/",
      "clics": 7,
-     "impressions": 94,
-     "ctr": 0.074,
-     "position": 6.9,
+     "impressions": 98,
+     "ctr": 0.071,
+     "position": 6.8,
      "avant": null
     },
     {
-     "page": "https://quandacheter.com/meilleur-moment-pour-acheter/ordinateurs-portables/",
+     "page": "https://quandacheter.com/meilleur-moment-pour-acheter/appareils-photo/",
      "clics": 6,
-     "impressions": 369,
-     "ctr": 0.016,
-     "position": 8.9,
+     "impressions": 53,
+     "ctr": 0.113,
+     "position": 4.5,
+     "avant": null
+    },
+    {
+     "page": "https://quandacheter.com/quand-acheter/galaxy-tab/",
+     "clics": 6,
+     "impressions": 133,
+     "ctr": 0.045,
+     "position": 5.7,
      "avant": null
     },
     {
      "page": "https://quandacheter.com/quand-acheter/tv-lg/",
      "clics": 6,
-     "impressions": 96,
-     "ctr": 0.063,
-     "position": 6.4,
+     "impressions": 100,
+     "ctr": 0.06,
+     "position": 6.3,
      "avant": null
     },
     {
      "page": "https://quandacheter.com/soldes/televiseurs/",
      "clics": 6,
-     "impressions": 169,
-     "ctr": 0.036,
-     "position": 16.8,
+     "impressions": 182,
+     "ctr": 0.033,
+     "position": 16.3,
      "avant": null
     },
     {
      "page": "https://quandacheter.com/fr/quand-acheter/ps5/",
      "clics": 5,
-     "impressions": 161,
-     "ctr": 0.031,
-     "position": 5.9,
-     "avant": null
-    },
-    {
-     "page": "https://quandacheter.com/meilleur-moment-pour-acheter/appareils-photo/",
-     "clics": 5,
-     "impressions": 51,
-     "ctr": 0.098,
-     "position": 4.4,
+     "impressions": 210,
+     "ctr": 0.024,
+     "position": 5.8,
      "avant": null
     },
     {
      "page": "https://quandacheter.com/meilleur-moment-pour-acheter/lave-linge/",
      "clics": 5,
-     "impressions": 160,
-     "ctr": 0.031,
-     "position": 5.1,
+     "impressions": 178,
+     "ctr": 0.028,
+     "position": 5,
      "avant": null
     },
     {
      "page": "https://quandacheter.com/meilleur-moment-pour-acheter/machines-a-cafe/",
      "clics": 5,
-     "impressions": 80,
-     "ctr": 0.063,
-     "position": 5,
+     "impressions": 82,
+     "ctr": 0.061,
+     "position": 5.1,
      "avant": null
     },
     {
      "page": "https://quandacheter.com/meilleur-moment-pour-acheter/refrigerateurs/",
      "clics": 5,
-     "impressions": 163,
-     "ctr": 0.031,
-     "position": 6.7,
+     "impressions": 182,
+     "ctr": 0.027,
+     "position": 7,
      "avant": null
     },
     {
-     "page": "https://quandacheter.com/quand-acheter/galaxy-tab/",
+     "page": "https://quandacheter.com/meilleur-moment-pour-acheter/smartphones/",
      "clics": 5,
-     "impressions": 127,
-     "ctr": 0.039,
-     "position": 5.8,
+     "impressions": 406,
+     "ctr": 0.012,
+     "position": 7.5,
      "avant": null
     },
     {
      "page": "https://quandacheter.com/quand-acheter/iphone/",
      "clics": 5,
-     "impressions": 288,
+     "impressions": 302,
      "ctr": 0.017,
-     "position": 7.5,
+     "position": 7.6,
      "avant": null
     },
     {
      "page": "https://quandacheter.com/meilleur-moment-pour-acheter/friteuses-air/",
      "clics": 4,
-     "impressions": 43,
-     "ctr": 0.093,
+     "impressions": 48,
+     "ctr": 0.083,
      "position": 4.5,
      "avant": null
     },
@@ -1265,49 +1279,65 @@
     {
      "page": "https://quandacheter.com/meilleur-moment-pour-acheter/televiseurs/",
      "clics": 4,
-     "impressions": 745,
+     "impressions": 760,
      "ctr": 0.005,
-     "position": 17.6,
+     "position": 17.4,
      "avant": null
     },
     {
      "page": "https://quandacheter.com/quand-acheter/xbox-series/",
      "clics": 4,
-     "impressions": 88,
-     "ctr": 0.045,
-     "position": 5.3,
+     "impressions": 94,
+     "ctr": 0.043,
+     "position": 5.1,
+     "avant": null
+    },
+    {
+     "page": "https://quandacheter.com/fr/",
+     "clics": 3,
+     "impressions": 87,
+     "ctr": 0.034,
+     "position": 9.5,
      "avant": null
     },
     {
      "page": "https://quandacheter.com/fr/meilleur-moment-pour-acheter/refrigerateurs/",
      "clics": 3,
-     "impressions": 33,
-     "ctr": 0.091,
+     "impressions": 34,
+     "ctr": 0.088,
      "position": 4.4,
      "avant": null
     },
     {
      "page": "https://quandacheter.com/fr/meilleur/smartphones-pas-cher/",
      "clics": 3,
-     "impressions": 21,
-     "ctr": 0.143,
-     "position": 13.7,
+     "impressions": 22,
+     "ctr": 0.136,
+     "position": 14.7,
+     "avant": null
+    },
+    {
+     "page": "https://quandacheter.com/meilleur-moment-pour-acheter/lits/",
+     "clics": 3,
+     "impressions": 84,
+     "ctr": 0.036,
+     "position": 6.9,
      "avant": null
     },
     {
      "page": "https://quandacheter.com/meilleur-moment-pour-acheter/robots-cuisine/",
      "clics": 3,
-     "impressions": 25,
-     "ctr": 0.12,
-     "position": 8.2,
+     "impressions": 26,
+     "ctr": 0.115,
+     "position": 8.1,
      "avant": null
     },
     {
-     "page": "https://quandacheter.com/meilleur-moment-pour-acheter/smartphones/",
+     "page": "https://quandacheter.com/meilleur-moment-pour-acheter/stockage/",
      "clics": 3,
-     "impressions": 389,
-     "ctr": 0.008,
-     "position": 7.6,
+     "impressions": 77,
+     "ctr": 0.039,
+     "position": 11.3,
      "avant": null
     },
     {
@@ -1335,27 +1365,35 @@
      "avant": null
     },
     {
+     "page": "https://quandacheter.com/produit/smart-screen-sur-roues-tv-portable-ecran-tactile-31-5-pouces-blanc-9331498612750/",
+     "clics": 3,
+     "impressions": 6,
+     "ctr": 0.5,
+     "position": 4.3,
+     "avant": null
+    },
+    {
      "page": "https://quandacheter.com/quand-acheter/roborock/",
      "clics": 3,
-     "impressions": 54,
-     "ctr": 0.056,
+     "impressions": 55,
+     "ctr": 0.055,
      "position": 7.6,
+     "avant": null
+    },
+    {
+     "page": "https://quandacheter.com/soldes/dates/",
+     "clics": 3,
+     "impressions": 1263,
+     "ctr": 0.002,
+     "position": 8.9,
      "avant": null
     },
     {
      "page": "https://quandacheter.com/comparer/playstation-5-ou-xbox-series/",
      "clics": 2,
-     "impressions": 101,
-     "ctr": 0.02,
-     "position": 4.5,
-     "avant": null
-    },
-    {
-     "page": "https://quandacheter.com/fr/",
-     "clics": 2,
-     "impressions": 79,
-     "ctr": 0.025,
-     "position": 9.9,
+     "impressions": 118,
+     "ctr": 0.017,
+     "position": 4.6,
      "avant": null
     },
     {
@@ -1369,15 +1407,15 @@
     {
      "page": "https://quandacheter.com/fr/meilleur-moment-pour-acheter/aspirateurs-robots/",
      "clics": 2,
-     "impressions": 29,
-     "ctr": 0.069,
-     "position": 8.8,
+     "impressions": 32,
+     "ctr": 0.063,
+     "position": 8.5,
      "avant": null
     },
     {
      "page": "https://quandacheter.com/fr/meilleur-moment-pour-acheter/lave-linge/",
      "clics": 2,
-     "impressions": 92,
+     "impressions": 93,
      "ctr": 0.022,
      "position": 5.1,
      "avant": null
@@ -1385,9 +1423,9 @@
     {
      "page": "https://quandacheter.com/fr/meilleur-moment-pour-acheter/lave-vaisselle/",
      "clics": 2,
-     "impressions": 98,
-     "ctr": 0.02,
-     "position": 5.8,
+     "impressions": 111,
+     "ctr": 0.018,
+     "position": 5.7,
      "avant": null
     },
     {
@@ -1401,23 +1439,23 @@
     {
      "page": "https://quandacheter.com/fr/meilleur-moment-pour-acheter/smartphones/",
      "clics": 2,
-     "impressions": 174,
+     "impressions": 179,
      "ctr": 0.011,
-     "position": 5.6,
+     "position": 5.7,
      "avant": null
     },
     {
      "page": "https://quandacheter.com/fr/meilleur/smartphones-entre-200-et-400-euros/",
      "clics": 2,
-     "impressions": 51,
-     "ctr": 0.039,
-     "position": 8.7,
+     "impressions": 68,
+     "ctr": 0.029,
+     "position": 9,
      "avant": null
     },
     {
      "page": "https://quandacheter.com/guides/ipad-air-11-ou-13-pouces/",
      "clics": 2,
-     "impressions": 98,
+     "impressions": 101,
      "ctr": 0.02,
      "position": 6.9,
      "avant": null
@@ -1425,9 +1463,9 @@
     {
      "page": "https://quandacheter.com/guides/iphone-17-ou-attendre-iphone-18/",
      "clics": 2,
-     "impressions": 73,
+     "impressions": 74,
      "ctr": 0.027,
-     "position": 7.1,
+     "position": 7.2,
      "avant": null
     },
     {
@@ -1441,41 +1479,41 @@
     {
      "page": "https://quandacheter.com/meilleur-moment-pour-acheter/climatiseurs/",
      "clics": 2,
-     "impressions": 58,
-     "ctr": 0.034,
-     "position": 6.3,
+     "impressions": 62,
+     "ctr": 0.032,
+     "position": 6.2,
      "avant": null
     },
     {
      "page": "https://quandacheter.com/meilleur-moment-pour-acheter/congelateurs/",
      "clics": 2,
-     "impressions": 63,
-     "ctr": 0.032,
-     "position": 6.3,
+     "impressions": 78,
+     "ctr": 0.026,
+     "position": 5.8,
      "avant": null
     },
     {
      "page": "https://quandacheter.com/meilleur-moment-pour-acheter/cuisinieres/",
      "clics": 2,
-     "impressions": 53,
-     "ctr": 0.038,
-     "position": 17.3,
+     "impressions": 58,
+     "ctr": 0.034,
+     "position": 16.3,
      "avant": null
     },
     {
      "page": "https://quandacheter.com/meilleur-moment-pour-acheter/ecouteurs-casques/",
      "clics": 2,
-     "impressions": 52,
-     "ctr": 0.038,
-     "position": 5.2,
+     "impressions": 55,
+     "ctr": 0.036,
+     "position": 5.5,
      "avant": null
     },
     {
      "page": "https://quandacheter.com/meilleur-moment-pour-acheter/fours/",
      "clics": 2,
-     "impressions": 220,
+     "impressions": 221,
      "ctr": 0.009,
-     "position": 46.4,
+     "position": 46.3,
      "avant": null
     },
     {
@@ -1487,138 +1525,113 @@
      "avant": null
     },
     {
-     "page": "https://quandacheter.com/meilleur-moment-pour-acheter/lits/",
-     "clics": 2,
-     "impressions": 75,
-     "ctr": 0.027,
-     "position": 7,
-     "avant": null
-    },
-    {
      "page": "https://quandacheter.com/meilleur-moment-pour-acheter/montres-connectees/",
      "clics": 2,
-     "impressions": 44,
-     "ctr": 0.045,
-     "position": 3.8,
+     "impressions": 47,
+     "ctr": 0.043,
+     "position": 3.7,
      "avant": null
     },
     {
      "page": "https://quandacheter.com/meilleur-moment-pour-acheter/poeles/",
      "clics": 2,
-     "impressions": 68,
-     "ctr": 0.029,
-     "position": 5.6,
-     "avant": null
-    },
-    {
-     "page": "https://quandacheter.com/meilleur-moment-pour-acheter/stockage/",
-     "clics": 2,
-     "impressions": 74,
-     "ctr": 0.027,
-     "position": 11.2,
-     "avant": null
-    },
-    {
-     "page": "https://quandacheter.com/meilleur/grille-pain-pas-cher/",
-     "clics": 2,
-     "impressions": 6,
-     "ctr": 0.333,
-     "position": 11.8,
-     "avant": null
-    },
-    {
-     "page": "https://quandacheter.com/meilleur/seche-linge-entre-400-et-700-euros/",
-     "clics": 2,
-     "impressions": 100,
-     "ctr": 0.02,
-     "position": 39.6,
+     "impressions": 77,
+     "ctr": 0.026,
+     "position": 5.7,
      "avant": null
     }
    ],
    "pays": [
     {
      "pays": "fra",
-     "clics": 327,
-     "impressions": 16749,
-     "ctr": 0.02,
-     "position": 12.1
+     "clics": 352,
+     "impressions": 18199,
+     "ctr": 0.019,
+     "position": 12
     },
     {
      "pays": "bel",
-     "clics": 76,
-     "impressions": 7937,
+     "clics": 84,
+     "impressions": 8807,
      "ctr": 0.01,
-     "position": 14.5
+     "position": 14.1
     },
     {
      "pays": "can",
-     "clics": 19,
-     "impressions": 702,
-     "ctr": 0.027,
-     "position": 8.4
+     "clics": 22,
+     "impressions": 770,
+     "ctr": 0.029,
+     "position": 8.3
     },
     {
      "pays": "che",
-     "clics": 11,
-     "impressions": 381,
+     "clics": 12,
+     "impressions": 410,
      "ctr": 0.029,
-     "position": 8.6
+     "position": 8.7
     },
     {
      "pays": "nld",
-     "clics": 5,
-     "impressions": 177,
-     "ctr": 0.028,
-     "position": 12.2
+     "clics": 7,
+     "impressions": 196,
+     "ctr": 0.036,
+     "position": 11.7
     },
     {
      "pays": "deu",
      "clics": 3,
-     "impressions": 163,
+     "impressions": 167,
      "ctr": 0.018,
-     "position": 17.1
+     "position": 16.8
     },
     {
      "pays": "mar",
      "clics": 3,
-     "impressions": 175,
-     "ctr": 0.017,
-     "position": 15.9
+     "impressions": 183,
+     "ctr": 0.016,
+     "position": 15.5
     },
     {
      "pays": "reu",
      "clics": 3,
-     "impressions": 67,
-     "ctr": 0.045,
-     "position": 8
+     "impressions": 68,
+     "ctr": 0.044,
+     "position": 7.9
     },
     {
      "pays": "cmr",
      "clics": 2,
-     "impressions": 34,
-     "ctr": 0.059,
-     "position": 8.9
+     "impressions": 37,
+     "ctr": 0.054,
+     "position": 9.1
     },
     {
      "pays": "dza",
      "clics": 2,
-     "impressions": 98,
+     "impressions": 101,
      "ctr": 0.02,
-     "position": 12.9
+     "position": 12.7
+    },
+    {
+     "pays": "ita",
+     "clics": 2,
+     "impressions": 63,
+     "ctr": 0.032,
+     "position": 18.8
     },
     {
      "pays": "rou",
      "clics": 2,
-     "impressions": 7,
-     "ctr": 0.286,
-     "position": 13.6
+     "impressions": 9,
+     "ctr": 0.222,
+     "position": 11.4
     },
     {
      "pays": "usa",
      "clics": 2,
-     "impressions": 302,
-     "ctr": 0.007,
-     "position": 12
+     "impressions": 345,
+     "ctr": 0.006,
+     "position": 11.4
     },
     {
      "pays": "are",
@@ -1633,13 +1646,6 @@
      "impressions": 39,
      "ctr": 0.026,
      "position": 19.4
-    },
-    {
-     "pays": "bra",
-     "clics": 1,
-     "impressions": 104,
-     "ctr": 0.01,
-     "position": 30.6
     }
    ],
    "parPays": {
@@ -1651,14 +1657,6 @@
       "impressions": 43,
       "ctr": 0.023,
       "position": 3.1
-     },
-     {
-      "requete": "pendant les soldes, quels objets connectés baissent le plus ?",
-      "page": "https://quandacheter.com/fr/meilleur-moment-pour-acheter/maison-connectee/",
-      "clics": 0,
-      "impressions": 41,
-      "ctr": 0,
-      "position": 6
      },
      {
       "requete": "blender puissant à moins de 200 $",
@@ -1789,6 +1787,14 @@
       "position": 6.9
      },
      {
+      "requete": "aspirateur robot laveur avec station",
+      "page": "https://quandacheter.com/fr/guides/robot-avec-station/",
+      "clics": 0,
+      "impressions": 12,
+      "ctr": 0,
+      "position": 4.7
+     },
+     {
       "requete": "aspirateur traineau thomas soldes",
       "page": "https://quandacheter.com/meilleur/aspirateurs-traineaux-entre-200-et-300-euros/",
       "clics": 0,
@@ -1829,6 +1835,14 @@
       "position": 7.2
      },
      {
+      "requete": "640480 euros",
+      "page": "https://quandacheter.com/produit/61-0cm-24-full-hd-1920-x-1080-led-ips-250cd-m-8ms-178-178-1500-1-5397184821725/",
+      "clics": 0,
+      "impressions": 10,
+      "ctr": 0,
+      "position": 67
+     },
+     {
       "requete": "barre de son ou enceinte",
       "page": "https://quandacheter.com/guides/barre-de-son-ou-enceintes/",
       "clics": 0,
@@ -1851,6 +1865,14 @@
       "impressions": 10,
       "ctr": 0,
       "position": 6.8
+     },
+     {
+      "requete": "hilares",
+      "page": "https://quandacheter.com/produit/hilares-hilarisch-cadeau-spel-familiespel-kerstspel-sint-nicolaasspel-8717953195340/",
+      "clics": 0,
+      "impressions": 10,
+      "ctr": 0,
+      "position": 5.7
      },
      {
       "requete": "m850l",
@@ -1893,6 +1915,14 @@
       "position": 31.3
      },
      {
+      "requete": "chicfurn",
+      "page": "https://quandacheter.com/produit/chicfurn-lit-rembourre-chambre-a-coucher-et-chambre-d-hotel-140-x-200-cm-4071302271845/",
+      "clics": 0,
+      "impressions": 9,
+      "ctr": 0,
+      "position": 11.7
+     },
+     {
       "requete": "chiq 40d210m",
       "page": "https://quandacheter.com/produit/chiq-40d210m-non-smart-tv-40-pouces-full-hd-dolby-audio-2026-8592344206566/",
       "clics": 0,
@@ -1915,14 +1945,6 @@
       "impressions": 9,
       "ctr": 0,
       "position": 35.1
-     },
-     {
-      "requete": "hilares",
-      "page": "https://quandacheter.com/produit/hilares-hilarisch-cadeau-spel-familiespel-kerstspel-sint-nicolaasspel-8717953195340/",
-      "clics": 0,
-      "impressions": 9,
-      "ctr": 0,
-      "position": 5.4
      },
      {
       "requete": "186234 euros",
@@ -1965,6 +1987,22 @@
       "position": 7.8
      },
      {
+      "requete": "563396 euros",
+      "page": "https://quandacheter.com/produit/scan-3xs-systems-vista-rtx-5060-8-go-ryzen-5-5500-corsair-ddr4-16-go-5055948968634/",
+      "clics": 0,
+      "impressions": 8,
+      "ctr": 0,
+      "position": 68.3
+     },
+     {
+      "requete": "641618 euros",
+      "page": "https://quandacheter.com/produit/kikishop-budget-matras-180x210-polyether-afneembare-hoes-8721164807664/",
+      "clics": 0,
+      "impressions": 8,
+      "ctr": 0,
+      "position": 47.1
+     },
+     {
       "requete": "björneskogen",
       "page": "https://quandacheter.com/produit/pax-bjorneskogen-combinaison-armoire-gris-fonce-plaque-noyer-150x58x201-cm-s99575249/",
       "clics": 0,
@@ -2005,6 +2043,14 @@
       "position": 48.3
      },
      {
+      "requete": "meilleur aspirateur balai pas cher",
+      "page": "https://quandacheter.com/meilleur/aspirateurs-balais-pas-cher/",
+      "clics": 0,
+      "impressions": 8,
+      "ctr": 0,
+      "position": 35
+     },
+     {
       "requete": "meilleur blender grand format à moins de 100 $",
       "page": "https://quandacheter.com/meilleur/blenders-entre-100-et-200-euros/",
       "clics": 0,
@@ -2027,6 +2073,14 @@
       "impressions": 8,
       "ctr": 0,
       "position": 17.8
+     },
+     {
+      "requete": "4242005595617",
+      "page": "https://quandacheter.com/produit/bosch-series-4-oneflow-bhf41wm-987689/",
+      "clics": 1,
+      "impressions": 7,
+      "ctr": 0.143,
+      "position": 5.6
      },
      {
       "requete": "8720389051920",
@@ -2109,6 +2163,30 @@
       "position": 76.9
      },
      {
+      "requete": "771753 euros",
+      "page": "https://quandacheter.com/produit/playmobil-pirates-requin-geant-avec-pirate-71793-4008789717931/",
+      "clics": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 59.1
+     },
+     {
+      "requete": "840970 euros",
+      "page": "https://quandacheter.com/produit/8-7-tft-1340-x-800-bluetooth-5-3-octa-core-2-2-ghz-5100-mah-332-g-8806095361604/",
+      "clics": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 50.9
+     },
+     {
+      "requete": "achat moins cher",
+      "page": "https://quandacheter.com/moins-cher/",
+      "clics": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 53.3
+     },
+     {
       "requete": "appareil de cuisine",
       "page": "https://quandacheter.com/cuisine/",
       "clics": 0,
@@ -2123,6 +2201,14 @@
       "impressions": 7,
       "ctr": 0,
       "position": 5
+     },
+     {
+      "requete": "black friday balance de cuisine",
+      "page": "https://quandacheter.com/fr/meilleur-moment-pour-acheter/balances-cuisine/",
+      "clics": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 33
      },
      {
       "requete": "bon plan samsung qn90",
@@ -2157,12 +2243,28 @@
       "position": 41.1
      },
      {
+      "requete": "jbl 2027",
+      "page": "https://quandacheter.com/quand-acheter/jbl/",
+      "clics": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 5.6
+     },
+     {
       "requete": "lave vaisselle inventum soldes",
       "page": "https://quandacheter.com/marque/inventum/",
       "clics": 0,
       "impressions": 7,
       "ctr": 0,
       "position": 17.6
+     },
+     {
+      "requete": "matelas soldes",
+      "page": "https://quandacheter.com/fr/meilleur-moment-pour-acheter/matelas/",
+      "clics": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 19.6
      },
      {
       "requete": "oled qled mini led que choisir",
@@ -2173,116 +2275,20 @@
       "position": 8.9
      },
      {
-      "requete": "pax gris beige",
-      "page": "https://quandacheter.com/produit/pax-caisson-d-armoire-gris-beige-75x58x236-cm-20458234/",
+      "requete": "pax armoire-penderie, blanc, 175x58x201 cm",
+      "page": "https://quandacheter.com/produit/pax-armoire-penderie-blanc-150x58x236-cm-s79502560/",
       "clics": 0,
       "impressions": 7,
       "ctr": 0,
-      "position": 9.7
+      "position": 7.6
      },
      {
-      "requete": "8721103144973",
-      "page": "https://quandacheter.com/produit/lampadaire-led-philips-hue-play-divertissement-lumiere-blanche-et-8721103144973/",
-      "clics": 1,
+      "requete": "2027 tv",
+      "page": "https://quandacheter.com/guides/tv-attendre-ces-nouveaux-modeles/",
+      "clics": 2,
       "impressions": 6,
-      "ctr": 0.167,
-      "position": 6
-     },
-     {
-      "requete": "379753 euros",
-      "page": "https://quandacheter.com/produit/pompe-a-main-pompe-a-air-haute-pression-construction-en-acier-inoxydable-0040749840123/",
-      "clics": 0,
-      "impressions": 6,
-      "ctr": 0,
-      "position": 59.2
-     },
-     {
-      "requete": "398235 euros",
-      "page": "https://quandacheter.com/produit/61-0cm-24-full-hd-1920-x-1080-led-ips-250cd-m-8ms-178-178-1500-1-5397184821725/",
-      "clics": 0,
-      "impressions": 6,
-      "ctr": 0,
-      "position": 67
-     },
-     {
-      "requete": "410585 euros",
-      "page": "https://quandacheter.com/produit/scie-diamantee-makita-4100kb-125-mm-a-sec-230v-0088381851435/",
-      "clics": 0,
-      "impressions": 6,
-      "ctr": 0,
-      "position": 61.8
-     },
-     {
-      "requete": "ancien iphone",
-      "page": "https://quandacheter.com/fr/guides/iphone-ancien-ou-nouveau/",
-      "clics": 0,
-      "impressions": 6,
-      "ctr": 0,
-      "position": 10.8
-     },
-     {
-      "requete": "bjorneskogen",
-      "page": "https://quandacheter.com/produit/pax-bjorneskogen-combinaison-armoire-gris-fonce-plaque-noyer-150x58x201-cm-s99575249/",
-      "clics": 0,
-      "impressions": 6,
-      "ctr": 0,
-      "position": 7.3
-     },
-     {
-      "requete": "black friday balance de cuisine",
-      "page": "https://quandacheter.com/fr/meilleur-moment-pour-acheter/balances-cuisine/",
-      "clics": 0,
-      "impressions": 6,
-      "ctr": 0,
-      "position": 31.3
-     },
-     {
-      "requete": "chicfurn",
-      "page": "https://quandacheter.com/produit/chicfurn-lit-rembourre-chambre-a-coucher-et-chambre-d-hotel-140-x-200-cm-4071302271845/",
-      "clics": 0,
-      "impressions": 6,
-      "ctr": 0,
-      "position": 11.8
-     },
-     {
-      "requete": "dates soldes hiver 2027",
-      "page": "https://quandacheter.com/fr/soldes/",
-      "clics": 0,
-      "impressions": 6,
-      "ctr": 0,
-      "position": 10.7
-     },
-     {
-      "requete": "est-ce le bon moment pour acheter nintendo switch 2",
-      "page": "https://quandacheter.com/quand-acheter/switch-2/",
-      "clics": 0,
-      "impressions": 6,
-      "ctr": 0,
-      "position": 4.7
-     },
-     {
-      "requete": "faut-il attendre une promo pour acheter des écouteurs?",
-      "page": "https://quandacheter.com/meilleur-moment-pour-acheter/ecouteurs-casques/",
-      "clics": 0,
-      "impressions": 6,
-      "ctr": 0,
-      "position": 3.8
-     },
-     {
-      "requete": "ikea lits empilables",
-      "page": "https://quandacheter.com/produit/utaker-lit-empilable-avec-2-matelas-pin-afjall-ferme-80x200-cm-s99521510/",
-      "clics": 0,
-      "impressions": 6,
-      "ctr": 0,
-      "position": 16.5
-     },
-     {
-      "requete": "invenrum",
-      "page": "https://quandacheter.com/fr/marque/inventum/",
-      "clics": 0,
-      "impressions": 6,
-      "ctr": 0,
-      "position": 46
+      "ctr": 0.333,
+      "position": 2.3
      }
     ],
     "bel": [
@@ -2298,7 +2304,7 @@
       "requete": "soldes hiver belgique 2027",
       "page": "https://quandacheter.com/soldes/",
       "clics": 0,
-      "impressions": 209,
+      "impressions": 210,
       "ctr": 0,
       "position": 9.3
      },
@@ -2306,9 +2312,9 @@
       "requete": "soldes hiver 2027 belgique",
       "page": "https://quandacheter.com/soldes/",
       "clics": 0,
-      "impressions": 169,
+      "impressions": 172,
       "ctr": 0,
-      "position": 9.3
+      "position": 9.4
      },
      {
       "requete": "acheter un four",
@@ -2330,7 +2336,7 @@
       "requete": "soldes belgique 2027",
       "page": "https://quandacheter.com/soldes/",
       "clics": 0,
-      "impressions": 141,
+      "impressions": 142,
       "ctr": 0,
       "position": 9.1
      },
@@ -2375,10 +2381,18 @@
       "position": 8.3
      },
      {
+      "requete": "solde janvier 2027 belgique",
+      "page": "https://quandacheter.com/soldes/dates/",
+      "clics": 0,
+      "impressions": 83,
+      "ctr": 0,
+      "position": 9.3
+     },
+     {
       "requete": "acheter la télé",
       "page": "https://quandacheter.com/meilleur-moment-pour-acheter/televiseurs/",
       "clics": 0,
-      "impressions": 76,
+      "impressions": 77,
       "ctr": 0,
       "position": 42.2
      },
@@ -2399,6 +2413,14 @@
       "position": 41.6
      },
      {
+      "requete": "solde belgique 2027",
+      "page": "https://quandacheter.com/soldes/dates/",
+      "clics": 0,
+      "impressions": 61,
+      "ctr": 0,
+      "position": 8.4
+     },
+     {
       "requete": "ikea",
       "page": "https://quandacheter.com/marque/ikea/",
       "clics": 0,
@@ -2413,14 +2435,6 @@
       "impressions": 53,
       "ctr": 0,
       "position": 7.8
-     },
-     {
-      "requete": "solde janvier 2027 belgique",
-      "page": "https://quandacheter.com/soldes/dates/",
-      "clics": 0,
-      "impressions": 52,
-      "ctr": 0,
-      "position": 8.6
      },
      {
       "requete": "solde 2027 belgique",
@@ -2445,6 +2459,14 @@
       "impressions": 45,
       "ctr": 0,
       "position": 6
+     },
+     {
+      "requete": "soldes belgique 2027",
+      "page": "https://quandacheter.com/soldes/dates/",
+      "clics": 0,
+      "impressions": 45,
+      "ctr": 0,
+      "position": 9.1
      },
      {
       "requete": "soldes belgique janvier 2027",
@@ -2490,8 +2512,16 @@
       "requete": "date soldes belgique 2027",
       "page": "https://quandacheter.com/soldes/",
       "clics": 0,
-      "impressions": 23,
+      "impressions": 24,
       "ctr": 0,
+      "position": 9.1
+     },
+     {
+      "requete": "les soldes en belgique 2027",
+      "page": "https://quandacheter.com/soldes/dates/",
+      "clics": 1,
+      "impressions": 23,
+      "ctr": 0.043,
       "position": 9
      },
      {
@@ -2503,20 +2533,20 @@
       "position": 9.2
      },
      {
-      "requete": "solde belgique 2027",
-      "page": "https://quandacheter.com/soldes/dates/",
+      "requete": "aspirateur balai",
+      "page": "https://quandacheter.com/meilleur/aspirateurs-balais-pas-cher/",
       "clics": 0,
       "impressions": 22,
       "ctr": 0,
-      "position": 7.6
+      "position": 37.5
      },
      {
-      "requete": "aspirateur balai",
+      "requete": "meilleur aspirateur balai",
       "page": "https://quandacheter.com/meilleur/aspirateurs-balais-pas-cher/",
       "clics": 0,
       "impressions": 20,
       "ctr": 0,
-      "position": 40.7
+      "position": 44.9
      },
      {
       "requete": "alternate belgique",
@@ -2525,6 +2555,22 @@
       "impressions": 19,
       "ctr": 0,
       "position": 8.2
+     },
+     {
+      "requete": "soldes hiver belgique 2027",
+      "page": "https://quandacheter.com/soldes/dates/",
+      "clics": 0,
+      "impressions": 19,
+      "ctr": 0,
+      "position": 9
+     },
+     {
+      "requete": "soldes janvier 2027 belgique",
+      "page": "https://quandacheter.com/soldes/dates/",
+      "clics": 0,
+      "impressions": 19,
+      "ctr": 0,
+      "position": 9.5
      },
      {
       "requete": "aspirateur balai",
@@ -2541,6 +2587,14 @@
       "impressions": 18,
       "ctr": 0,
       "position": 9.7
+     },
+     {
+      "requete": "solde 2027 belgique",
+      "page": "https://quandacheter.com/soldes/dates/",
+      "clics": 0,
+      "impressions": 18,
+      "ctr": 0,
+      "position": 8.4
      },
      {
       "requete": "solde en belgique 2027",
@@ -2565,22 +2619,6 @@
       "impressions": 17,
       "ctr": 0,
       "position": 8.7
-     },
-     {
-      "requete": "meilleur aspirateur balai",
-      "page": "https://quandacheter.com/meilleur/aspirateurs-balais-pas-cher/",
-      "clics": 0,
-      "impressions": 17,
-      "ctr": 0,
-      "position": 45.4
-     },
-     {
-      "requete": "soldes belgique 2027",
-      "page": "https://quandacheter.com/soldes/dates/",
-      "clics": 0,
-      "impressions": 17,
-      "ctr": 0,
-      "position": 7.8
      },
      {
       "requete": "acheter un aspirateur",
@@ -2647,6 +2685,14 @@
       "position": 8.3
      },
      {
+      "requete": "quand commence les soldes",
+      "page": "https://quandacheter.com/soldes/dates/",
+      "clics": 0,
+      "impressions": 13,
+      "ctr": 0,
+      "position": 9.3
+     },
+     {
       "requete": "solde janvier 2027",
       "page": "https://quandacheter.com/soldes/dates/",
       "clics": 0,
@@ -2655,12 +2701,20 @@
       "position": 9.7
      },
      {
-      "requete": "soldes janvier 2027 belgique",
+      "requete": "date soldes belgique 2027",
       "page": "https://quandacheter.com/soldes/dates/",
       "clics": 0,
-      "impressions": 13,
+      "impressions": 12,
       "ctr": 0,
-      "position": 9
+      "position": 10.2
+     },
+     {
+      "requete": "robot aspirateur soldes",
+      "page": "https://quandacheter.com/soldes/aspirateurs-robots/",
+      "clics": 0,
+      "impressions": 12,
+      "ctr": 0,
+      "position": 35.6
      },
      {
       "requete": "soldes en belgique 2027",
@@ -2669,14 +2723,6 @@
       "impressions": 12,
       "ctr": 0,
       "position": 8.8
-     },
-     {
-      "requete": "soldes hiver belgique 2027",
-      "page": "https://quandacheter.com/soldes/dates/",
-      "clics": 0,
-      "impressions": 12,
-      "ctr": 0,
-      "position": 8.3
      },
      {
       "requete": "bella bsbs-445.1be",
@@ -2701,6 +2747,14 @@
       "impressions": 11,
       "ctr": 0,
       "position": 7.3
+     },
+     {
+      "requete": "meilleur balai électrique",
+      "page": "https://quandacheter.com/meilleur/aspirateurs-balais-pas-cher/",
+      "clics": 0,
+      "impressions": 11,
+      "ctr": 0,
+      "position": 18.8
      },
      {
       "requete": "meilleur seche linge",
@@ -2743,14 +2797,6 @@
       "position": 34.1
      },
      {
-      "requete": "meilleur balai électrique",
-      "page": "https://quandacheter.com/meilleur/aspirateurs-balais-pas-cher/",
-      "clics": 0,
-      "impressions": 10,
-      "ctr": 0,
-      "position": 17.7
-     },
-     {
       "requete": "prix air fryer",
       "page": "https://quandacheter.com/selection/friteuses-air-moins-de-150-euros/",
       "clics": 0,
@@ -2775,20 +2821,20 @@
       "position": 50.2
      },
      {
-      "requete": "robot aspirateur soldes",
-      "page": "https://quandacheter.com/soldes/aspirateurs-robots/",
-      "clics": 0,
-      "impressions": 10,
-      "ctr": 0,
-      "position": 36.5
-     },
-     {
       "requete": "soldes",
       "page": "https://quandacheter.com/soldes/",
       "clics": 0,
       "impressions": 10,
       "ctr": 0,
       "position": 22.6
+     },
+     {
+      "requete": "soldes 2027 belgique",
+      "page": "https://quandacheter.com/soldes/dates/",
+      "clics": 0,
+      "impressions": 10,
+      "ctr": 0,
+      "position": 7.7
      },
      {
       "requete": "soldes aspirateur balai",
@@ -2815,6 +2861,14 @@
       "position": 38.3
      },
      {
+      "requete": "balai aspirateur",
+      "page": "https://quandacheter.com/meilleur/aspirateurs-balais-pas-cher/",
+      "clics": 0,
+      "impressions": 9,
+      "ctr": 0,
+      "position": 6.2
+     },
+     {
       "requete": "c'est quand les soldes",
       "page": "https://quandacheter.com/guides/soldes-belgique/",
       "clics": 0,
@@ -2832,11 +2886,19 @@
      },
      {
       "requete": "les soldes en belgique 2027",
-      "page": "https://quandacheter.com/soldes/dates/",
+      "page": "https://quandacheter.com/soldes/",
       "clics": 0,
       "impressions": 9,
       "ctr": 0,
-      "position": 7.6
+      "position": 8.7
+     },
+     {
+      "requete": "magasin bosch",
+      "page": "https://quandacheter.com/fr/marque/bosch-professional/",
+      "clics": 0,
+      "impressions": 9,
+      "ctr": 0,
+      "position": 51.8
      },
      {
       "requete": "purificateur d air prix",
@@ -2863,106 +2925,50 @@
       "position": 17.4
      },
      {
-      "requete": "soldes en belgique",
-      "page": "https://quandacheter.com/guides/soldes-belgique/",
+      "requete": "soldes d'hiver",
+      "page": "https://quandacheter.com/soldes/dates/",
       "clics": 0,
       "impressions": 9,
       "ctr": 0,
-      "position": 13.4
-     },
-     {
-      "requete": "aspirateur balai prix",
-      "page": "https://quandacheter.com/meilleur/aspirateurs-balais-pas-cher/",
-      "clics": 0,
-      "impressions": 8,
-      "ctr": 0,
-      "position": 42.4
-     },
-     {
-      "requete": "aspirateur balai soldes",
-      "page": "https://quandacheter.com/soldes/aspirateurs-balais/",
-      "clics": 0,
-      "impressions": 8,
-      "ctr": 0,
-      "position": 25
-     },
-     {
-      "requete": "balai aspirateur",
-      "page": "https://quandacheter.com/meilleur/aspirateurs-balais-pas-cher/",
-      "clics": 0,
-      "impressions": 8,
-      "ctr": 0,
-      "position": 6.5
-     },
-     {
-      "requete": "cest quand les soldes",
-      "page": "https://quandacheter.com/guides/soldes-belgique/",
-      "clics": 0,
-      "impressions": 8,
-      "ctr": 0,
-      "position": 8.5
-     },
-     {
-      "requete": "coolblue",
-      "page": "https://quandacheter.com/magasin/coolblue/",
-      "clics": 0,
-      "impressions": 8,
-      "ctr": 0,
-      "position": 8.3
-     },
-     {
-      "requete": "lattiz machine prix",
-      "page": "https://quandacheter.com/produits/",
-      "clics": 0,
-      "impressions": 8,
-      "ctr": 0,
-      "position": 14.3
-     },
-     {
-      "requete": "les soldes en belgique 2027",
-      "page": "https://quandacheter.com/soldes/",
-      "clics": 0,
-      "impressions": 8,
-      "ctr": 0,
-      "position": 8.8
+      "position": 12.7
      }
     ]
    },
    "pagesFr": [
     {
      "page": "https://quandacheter.com/fr/meilleur-moment-pour-acheter/televiseurs/",
-     "clics": 8,
-     "impressions": 203,
-     "ctr": 0.039,
-     "position": 5.8
+     "clics": 9,
+     "impressions": 252,
+     "ctr": 0.036,
+     "position": 5.9
     },
     {
      "page": "https://quandacheter.com/fr/quand-acheter/ps5/",
      "clics": 5,
-     "impressions": 161,
-     "ctr": 0.031,
-     "position": 5.9
+     "impressions": 210,
+     "ctr": 0.024,
+     "position": 5.8
+    },
+    {
+     "page": "https://quandacheter.com/fr/",
+     "clics": 3,
+     "impressions": 87,
+     "ctr": 0.034,
+     "position": 9.5
     },
     {
      "page": "https://quandacheter.com/fr/meilleur-moment-pour-acheter/refrigerateurs/",
      "clics": 3,
-     "impressions": 33,
-     "ctr": 0.091,
+     "impressions": 34,
+     "ctr": 0.088,
      "position": 4.4
     },
     {
      "page": "https://quandacheter.com/fr/meilleur/smartphones-pas-cher/",
      "clics": 3,
-     "impressions": 21,
-     "ctr": 0.143,
-     "position": 13.7
-    },
-    {
-     "page": "https://quandacheter.com/fr/",
-     "clics": 2,
-     "impressions": 79,
-     "ctr": 0.025,
-     "position": 9.9
+     "impressions": 22,
+     "ctr": 0.136,
+     "position": 14.7
     },
     {
      "page": "https://quandacheter.com/fr/comparer/airpods-5-ou-airpods-4/",
@@ -2974,23 +2980,23 @@
     {
      "page": "https://quandacheter.com/fr/meilleur-moment-pour-acheter/aspirateurs-robots/",
      "clics": 2,
-     "impressions": 29,
-     "ctr": 0.069,
-     "position": 8.8
+     "impressions": 32,
+     "ctr": 0.063,
+     "position": 8.5
     },
     {
      "page": "https://quandacheter.com/fr/meilleur-moment-pour-acheter/lave-linge/",
      "clics": 2,
-     "impressions": 92,
+     "impressions": 93,
      "ctr": 0.022,
      "position": 5.1
     },
     {
      "page": "https://quandacheter.com/fr/meilleur-moment-pour-acheter/lave-vaisselle/",
      "clics": 2,
-     "impressions": 98,
-     "ctr": 0.02,
-     "position": 5.8
+     "impressions": 111,
+     "ctr": 0.018,
+     "position": 5.7
     },
     {
      "page": "https://quandacheter.com/fr/meilleur-moment-pour-acheter/pianos-numeriques/",
@@ -3002,16 +3008,16 @@
     {
      "page": "https://quandacheter.com/fr/meilleur-moment-pour-acheter/smartphones/",
      "clics": 2,
-     "impressions": 174,
+     "impressions": 179,
      "ctr": 0.011,
-     "position": 5.6
+     "position": 5.7
     },
     {
      "page": "https://quandacheter.com/fr/meilleur/smartphones-entre-200-et-400-euros/",
      "clics": 2,
-     "impressions": 51,
-     "ctr": 0.039,
-     "position": 8.7
+     "impressions": 68,
+     "ctr": 0.029,
+     "position": 9
     },
     {
      "page": "http://quandacheter.com/fr/comparer/galaxy-a18-ou-galaxy-a17/",
@@ -3044,9 +3050,9 @@
     {
      "page": "https://quandacheter.com/fr/marque/tiaki/",
      "clics": 1,
-     "impressions": 6,
-     "ctr": 0.167,
-     "position": 7.8
+     "impressions": 10,
+     "ctr": 0.1,
+     "position": 8.2
     },
     {
      "page": "https://quandacheter.com/fr/meilleur-moment-pour-acheter/barres-de-son/",
@@ -3072,16 +3078,23 @@
     {
      "page": "https://quandacheter.com/fr/meilleur-moment-pour-acheter/drones/",
      "clics": 1,
-     "impressions": 48,
-     "ctr": 0.021,
-     "position": 24.8
+     "impressions": 49,
+     "ctr": 0.02,
+     "position": 24.4
     },
     {
      "page": "https://quandacheter.com/fr/meilleur-moment-pour-acheter/fours/",
      "clics": 1,
-     "impressions": 49,
-     "ctr": 0.02,
-     "position": 4.7
+     "impressions": 52,
+     "ctr": 0.019,
+     "position": 4.6
+    },
+    {
+     "page": "https://quandacheter.com/fr/meilleur-moment-pour-acheter/friteuses-air/",
+     "clics": 1,
+     "impressions": 8,
+     "ctr": 0.125,
+     "position": 8.4
     },
     {
      "page": "https://quandacheter.com/fr/meilleur-moment-pour-acheter/imprimantes/",
@@ -3093,9 +3106,9 @@
     {
      "page": "https://quandacheter.com/fr/meilleur-moment-pour-acheter/matelas/",
      "clics": 1,
-     "impressions": 70,
-     "ctr": 0.014,
-     "position": 8.7
+     "impressions": 81,
+     "ctr": 0.012,
+     "position": 9.1
     },
     {
      "page": "https://quandacheter.com/fr/meilleur-moment-pour-acheter/micro-ondes/",
@@ -3121,9 +3134,9 @@
     {
      "page": "https://quandacheter.com/fr/meilleur-moment-pour-acheter/seche-linge/",
      "clics": 1,
-     "impressions": 96,
-     "ctr": 0.01,
-     "position": 8.8
+     "impressions": 106,
+     "ctr": 0.009,
+     "position": 8.3
     },
     {
      "page": "https://quandacheter.com/fr/meilleur-moment-pour-acheter/trottinettes/",
@@ -3142,16 +3155,23 @@
     {
      "page": "https://quandacheter.com/fr/quand-acheter/samsung-galaxy-a/",
      "clics": 1,
-     "impressions": 2,
-     "ctr": 0.5,
-     "position": 4.5
+     "impressions": 9,
+     "ctr": 0.111,
+     "position": 6.7
     },
     {
      "page": "https://quandacheter.com/fr/quand-acheter/samsung-galaxy-s/",
      "clics": 1,
-     "impressions": 2,
-     "ctr": 0.5,
-     "position": 4
+     "impressions": 5,
+     "ctr": 0.2,
+     "position": 3.4
+    },
+    {
+     "page": "https://quandacheter.com/fr/quand-acheter/tv-lg/",
+     "clics": 1,
+     "impressions": 8,
+     "ctr": 0.125,
+     "position": 5.8
     },
     {
      "page": "http://quandacheter.com/fr/comparer/apple-iphone-17-pro-max-ou-apple-iphone-16-pro-max/",
@@ -3324,9 +3344,9 @@
     {
      "page": "http://quandacheter.com/fr/meilleur/robots-cuisine-entre-300-et-600-euros/",
      "clics": 0,
-     "impressions": 8,
+     "impressions": 9,
      "ctr": 0,
-     "position": 35.3
+     "position": 31.7
     },
     {
      "page": "http://quandacheter.com/fr/meilleur/seche-cheveux-entre-150-et-400-euros/",
@@ -3334,59 +3354,45 @@
      "impressions": 3,
      "ctr": 0,
      "position": 11.3
-    },
-    {
-     "page": "http://quandacheter.com/fr/meilleur/seche-linge-entre-700-et-1000-euros/",
-     "clics": 0,
-     "impressions": 6,
-     "ctr": 0,
-     "position": 26
-    },
-    {
-     "page": "https://quandacheter.com/fr/black-friday/",
-     "clics": 0,
-     "impressions": 38,
-     "ctr": 0,
-     "position": 33.6
     }
    ],
    "appareils": [
     {
      "appareil": "MOBILE",
-     "clics": 290,
-     "impressions": 18289,
+     "clics": 318,
+     "impressions": 20138,
      "ctr": 0.016,
-     "position": 11.9
+     "position": 11.6
     },
     {
      "appareil": "DESKTOP",
-     "clics": 159,
-     "impressions": 10626,
+     "clics": 169,
+     "impressions": 11364,
      "ctr": 0.015,
      "position": 16.6
     },
     {
      "appareil": "TABLET",
-     "clics": 19,
-     "impressions": 553,
+     "clics": 21,
+     "impressions": 616,
      "ctr": 0.034,
-     "position": 6.9
+     "position": 6.8
     }
    ],
    "longues": [
     {
      "requete": "solde janvier 2027 belgique",
      "clics": 0,
-     "impressions": 297,
+     "impressions": 328,
      "ctr": 0,
-     "position": 8.6,
+     "position": 8.8,
      "page": "https://quandacheter.com/soldes/",
      "avant": null
     },
     {
      "requete": "soldes hiver belgique 2027",
      "clics": 0,
-     "impressions": 232,
+     "impressions": 240,
      "ctr": 0,
      "position": 9.2,
      "page": "https://quandacheter.com/soldes/",
@@ -3395,27 +3401,36 @@
     {
      "requete": "soldes hiver 2027 belgique",
      "clics": 0,
-     "impressions": 193,
+     "impressions": 199,
      "ctr": 0,
-     "position": 9.2,
+     "position": 9.3,
      "page": "https://quandacheter.com/soldes/",
      "avant": null
     },
     {
      "requete": "soldes janvier 2027 belgique",
      "clics": 0,
-     "impressions": 123,
+     "impressions": 129,
      "ctr": 0,
-     "position": 8.5,
+     "position": 8.6,
      "page": "https://quandacheter.com/soldes/",
      "avant": null
     },
     {
      "requete": "solde hiver 2027 belgique",
      "clics": 0,
-     "impressions": 93,
+     "impressions": 96,
      "ctr": 0,
      "position": 8.3,
+     "page": "https://quandacheter.com/soldes/",
+     "avant": null
+    },
+    {
+     "requete": "soldes belgique janvier 2027",
+     "clics": 0,
+     "impressions": 44,
+     "ctr": 0,
+     "position": 8.8,
      "page": "https://quandacheter.com/soldes/",
      "avant": null
     },
@@ -3438,11 +3453,20 @@
      "avant": null
     },
     {
-     "requete": "soldes belgique janvier 2027",
+     "requete": "date soldes belgique 2027",
      "clics": 0,
-     "impressions": 41,
+     "impressions": 39,
      "ctr": 0,
-     "position": 8.8,
+     "position": 9.5,
+     "page": "https://quandacheter.com/soldes/",
+     "avant": null
+    },
+    {
+     "requete": "solde hiver belgique 2027",
+     "clics": 0,
+     "impressions": 36,
+     "ctr": 0,
+     "position": 9.1,
      "page": "https://quandacheter.com/soldes/",
      "avant": null
     },
@@ -3458,19 +3482,19 @@
     {
      "requete": "quand acheter une ps5",
      "clics": 5,
-     "impressions": 33,
-     "ctr": 0.152,
+     "impressions": 34,
+     "ctr": 0.147,
      "position": 4.6,
      "page": "https://quandacheter.com/quand-acheter/ps5/",
      "avant": null
     },
     {
-     "requete": "solde hiver belgique 2027",
-     "clics": 0,
+     "requete": "les soldes en belgique 2027",
+     "clics": 1,
      "impressions": 32,
-     "ctr": 0,
-     "position": 9,
-     "page": "https://quandacheter.com/soldes/",
+     "ctr": 0.031,
+     "position": 8.9,
+     "page": "https://quandacheter.com/soldes/dates/",
      "avant": null
     },
     {
@@ -3483,12 +3507,30 @@
      "avant": null
     },
     {
-     "requete": "date soldes belgique 2027",
+     "requete": "solde en belgique 2027",
      "clics": 0,
-     "impressions": 30,
+     "impressions": 31,
      "ctr": 0,
-     "position": 9.3,
+     "position": 9.5,
      "page": "https://quandacheter.com/soldes/",
+     "avant": null
+    },
+    {
+     "requete": "soldes d'hiver 2027 belgique",
+     "clics": 1,
+     "impressions": 29,
+     "ctr": 0.034,
+     "position": 9,
+     "page": "https://quandacheter.com/soldes/",
+     "avant": null
+    },
+    {
+     "requete": "quand acheter une montre connectée au meilleur prix ?",
+     "clics": 0,
+     "impressions": 28,
+     "ctr": 0,
+     "position": 1.5,
+     "page": "https://quandacheter.com/meilleur-moment-pour-acheter/montres-connectees/",
      "avant": null
     },
     {
@@ -3501,30 +3543,12 @@
      "avant": null
     },
     {
-     "requete": "solde en belgique 2027",
+     "requete": "quand commence les soldes",
      "clics": 0,
-     "impressions": 28,
+     "impressions": 26,
      "ctr": 0,
-     "position": 9.5,
-     "page": "https://quandacheter.com/soldes/",
-     "avant": null
-    },
-    {
-     "requete": "soldes d'hiver 2027 belgique",
-     "clics": 1,
-     "impressions": 27,
-     "ctr": 0.037,
-     "position": 8.9,
-     "page": "https://quandacheter.com/soldes/",
-     "avant": null
-    },
-    {
-     "requete": "quand acheter une montre connectée au meilleur prix ?",
-     "clics": 0,
-     "impressions": 27,
-     "ctr": 0,
-     "position": 1.5,
-     "page": "https://quandacheter.com/meilleur-moment-pour-acheter/montres-connectees/",
+     "position": 8.8,
+     "page": "https://quandacheter.com/guides/soldes-belgique/",
      "avant": null
     },
     {
@@ -3537,21 +3561,48 @@
      "avant": null
     },
     {
+     "requete": "lave vaisselle inventum soldes",
+     "clics": 0,
+     "impressions": 25,
+     "ctr": 0,
+     "position": 18.1,
+     "page": "https://quandacheter.com/marque/inventum/",
+     "avant": null
+    },
+    {
      "requete": "micro onde pose libre ciro black friday",
      "clics": 0,
-     "impressions": 24,
+     "impressions": 25,
      "ctr": 0,
-     "position": 21.5,
+     "position": 21.1,
      "page": "https://quandacheter.com/meilleur-moment-pour-acheter/micro-ondes/",
      "avant": null
     },
     {
-     "requete": "lave vaisselle inventum soldes",
+     "requete": "dates soldes hiver 2027 belgique",
+     "clics": 0,
+     "impressions": 24,
+     "ctr": 0,
+     "position": 9.8,
+     "page": "https://quandacheter.com/soldes/",
+     "avant": null
+    },
+    {
+     "requete": "micro ondes atag black friday",
+     "clics": 0,
+     "impressions": 24,
+     "ctr": 0,
+     "position": 20.3,
+     "page": "https://quandacheter.com/meilleur-moment-pour-acheter/micro-ondes/",
+     "avant": null
+    },
+    {
+     "requete": "meilleur aspirateur balai pas cher",
      "clics": 0,
      "impressions": 23,
      "ctr": 0,
-     "position": 19.1,
-     "page": "https://quandacheter.com/marque/inventum/",
+     "position": 36.4,
+     "page": "https://quandacheter.com/meilleur/aspirateurs-balais-pas-cher/",
      "avant": null
     },
     {
@@ -3582,24 +3633,6 @@
      "avant": null
     },
     {
-     "requete": "dates soldes hiver 2027 belgique",
-     "clics": 0,
-     "impressions": 22,
-     "ctr": 0,
-     "position": 9.6,
-     "page": "https://quandacheter.com/soldes/",
-     "avant": null
-    },
-    {
-     "requete": "micro ondes atag black friday",
-     "clics": 0,
-     "impressions": 22,
-     "ctr": 0,
-     "position": 20.8,
-     "page": "https://quandacheter.com/meilleur-moment-pour-acheter/micro-ondes/",
-     "avant": null
-    },
-    {
      "requete": "quand acheter la ps5 au meilleur prix",
      "clics": 1,
      "impressions": 21,
@@ -3609,12 +3642,21 @@
      "avant": null
     },
     {
-     "requete": "meilleur aspirateur balai pas cher",
+     "requete": "date des soldes en belgique",
      "clics": 0,
      "impressions": 21,
      "ctr": 0,
-     "position": 36.1,
-     "page": "https://quandacheter.com/meilleur/aspirateurs-balais-pas-cher/",
+     "position": 12.4,
+     "page": "https://quandacheter.com/guides/soldes-belgique/",
+     "avant": null
+    },
+    {
+     "requete": "hotte atag black friday",
+     "clics": 0,
+     "impressions": 21,
+     "ctr": 0,
+     "position": 26.4,
+     "page": "https://quandacheter.com/fr/marque/atag/",
      "avant": null
     },
     {
@@ -3627,30 +3669,39 @@
      "avant": null
     },
     {
-     "requete": "hotte atag black friday",
-     "clics": 0,
-     "impressions": 20,
-     "ctr": 0,
-     "position": 26.9,
-     "page": "https://quandacheter.com/fr/marque/atag/",
-     "avant": null
-    },
-    {
-     "requete": "quand commence les soldes",
-     "clics": 0,
-     "impressions": 20,
-     "ctr": 0,
-     "position": 8.6,
-     "page": "https://quandacheter.com/guides/soldes-belgique/",
-     "avant": null
-    },
-    {
      "requete": "quel est le meilleur moment pour acheter un smartphone",
      "clics": 0,
      "impressions": 19,
      "ctr": 0,
      "position": 10.7,
      "page": "https://quandacheter.com/meilleur-moment-pour-acheter/smartphones/",
+     "avant": null
+    },
+    {
+     "requete": "bon plan odyssey oled",
+     "clics": 0,
+     "impressions": 18,
+     "ctr": 0,
+     "position": 27.4,
+     "page": "https://quandacheter.com/quand-acheter/ecran-samsung-odyssey/",
+     "avant": null
+    },
+    {
+     "requete": "four encastrable boretti soldes",
+     "clics": 0,
+     "impressions": 18,
+     "ctr": 0,
+     "position": 28.2,
+     "page": "https://quandacheter.com/meilleur-moment-pour-acheter/fours/",
+     "avant": null
+    },
+    {
+     "requete": "micro ondes atag soldes",
+     "clics": 0,
+     "impressions": 18,
+     "ctr": 0,
+     "position": 27.2,
+     "page": "https://quandacheter.com/meilleur-moment-pour-acheter/micro-ondes/",
      "avant": null
     },
     {
@@ -3672,57 +3723,48 @@
      "avant": null
     },
     {
-     "requete": "bon plan odyssey oled",
-     "clics": 0,
-     "impressions": 17,
-     "ctr": 0,
-     "position": 27.4,
-     "page": "https://quandacheter.com/quand-acheter/ecran-samsung-odyssey/",
-     "avant": null
-    },
-    {
-     "requete": "date des soldes en belgique",
-     "clics": 0,
-     "impressions": 17,
-     "ctr": 0,
-     "position": 12.9,
-     "page": "https://quandacheter.com/guides/soldes-belgique/",
-     "avant": null
-    },
-    {
-     "requete": "four encastrable boretti soldes",
-     "clics": 0,
-     "impressions": 17,
-     "ctr": 0,
-     "position": 28.6,
-     "page": "https://quandacheter.com/meilleur-moment-pour-acheter/fours/",
-     "avant": null
-    },
-    {
-     "requete": "les soldes en belgique 2027",
-     "clics": 0,
-     "impressions": 17,
-     "ctr": 0,
-     "position": 8.1,
-     "page": "https://quandacheter.com/soldes/dates/",
-     "avant": null
-    },
-    {
-     "requete": "micro ondes atag soldes",
-     "clics": 0,
-     "impressions": 17,
-     "ctr": 0,
-     "position": 27.7,
-     "page": "https://quandacheter.com/meilleur-moment-pour-acheter/micro-ondes/",
-     "avant": null
-    },
-    {
      "requete": "qled ou mini led",
      "clics": 0,
      "impressions": 17,
      "ctr": 0,
      "position": 9.7,
      "page": "https://quandacheter.com/guides/oled-qled-mini-led/",
+     "avant": null
+    },
+    {
+     "requete": "quand commencent les soldes",
+     "clics": 0,
+     "impressions": 17,
+     "ctr": 0,
+     "position": 7.6,
+     "page": "https://quandacheter.com/guides/soldes-belgique/",
+     "avant": null
+    },
+    {
+     "requete": "c'est quand les soldes",
+     "clics": 0,
+     "impressions": 16,
+     "ctr": 0,
+     "position": 8.4,
+     "page": "https://quandacheter.com/guides/soldes-belgique/",
+     "avant": null
+    },
+    {
+     "requete": "dates soldes belgique 2027",
+     "clics": 0,
+     "impressions": 16,
+     "ctr": 0,
+     "position": 12.3,
+     "page": "https://quandacheter.com/soldes/",
+     "avant": null
+    },
+    {
+     "requete": "faut-il attendre ou acheter l'ipad 11-inch maintenant ?",
+     "clics": 0,
+     "impressions": 16,
+     "ctr": 0,
+     "position": 6.9,
+     "page": "https://quandacheter.com/guides/tablette-acheter-ou-attendre/",
      "avant": null
     },
     {
@@ -3744,6 +3786,42 @@
      "avant": null
     },
     {
+     "requete": "quel est le meilleur moment pour acheter un ordinateur portable : le black friday, la rentrée ou après les fêtes ?",
+     "clics": 0,
+     "impressions": 16,
+     "ctr": 0,
+     "position": 4.8,
+     "page": "https://quandacheter.com/guides/ordinateur-portable-black-friday-ou-rentree/",
+     "avant": null
+    },
+    {
+     "requete": "vaut-il mieux attendre ou acheter une tablette maintenant ?",
+     "clics": 0,
+     "impressions": 16,
+     "ctr": 0,
+     "position": 2.9,
+     "page": null,
+     "avant": null
+    },
+    {
+     "requete": "aspirateur balai aerian soldes",
+     "clics": 0,
+     "impressions": 15,
+     "ctr": 0,
+     "position": 35.6,
+     "page": "https://quandacheter.com/selection/aspirateurs-balais-moins-de-300-euros/",
+     "avant": null
+    },
+    {
+     "requete": "aspirateur balai pas cher et puissant",
+     "clics": 0,
+     "impressions": 15,
+     "ctr": 0,
+     "position": 45,
+     "page": "https://quandacheter.com/meilleur/aspirateurs-balais-pas-cher/",
+     "avant": null
+    },
+    {
      "requete": "aspirateur traineau thomas soldes",
      "clics": 0,
      "impressions": 15,
@@ -3753,12 +3831,39 @@
      "avant": null
     },
     {
-     "requete": "faut-il attendre ou acheter l'ipad 11-inch maintenant ?",
+     "requete": "c'est quand les soldes en belgique",
      "clics": 0,
      "impressions": 15,
      "ctr": 0,
-     "position": 6.9,
-     "page": "https://quandacheter.com/quand-acheter/ipad/",
+     "position": 10.6,
+     "page": "https://quandacheter.com/soldes/dates/",
+     "avant": null
+    },
+    {
+     "requete": "cartouche d'encre inkline black friday",
+     "clics": 0,
+     "impressions": 15,
+     "ctr": 0,
+     "position": 8.5,
+     "page": "https://quandacheter.com/meilleur-moment-pour-acheter/cartouches-encre/",
+     "avant": null
+    },
+    {
+     "requete": "lave vaisselle atag soldes",
+     "clics": 0,
+     "impressions": 15,
+     "ctr": 0,
+     "position": 24.7,
+     "page": "https://quandacheter.com/fr/marque/atag/",
+     "avant": null
+    },
+    {
+     "requete": "quand acheter une tablette au meilleur prix ?",
+     "clics": 0,
+     "impressions": 15,
+     "ctr": 0,
+     "position": 3.1,
+     "page": "https://quandacheter.com/meilleur-moment-pour-acheter/tablettes/",
      "avant": null
     },
     {
@@ -3780,30 +3885,21 @@
      "avant": null
     },
     {
-     "requete": "vaut-il mieux attendre ou acheter une tablette maintenant ?",
+     "requete": "soldes balance de cuisine",
      "clics": 0,
      "impressions": 15,
      "ctr": 0,
-     "position": 3.1,
-     "page": "https://quandacheter.com/guides/tablette-acheter-ou-attendre/",
+     "position": 43.3,
+     "page": "https://quandacheter.com/fr/meilleur-moment-pour-acheter/balances-cuisine/",
      "avant": null
     },
     {
-     "requete": "aspirateur balai aerian soldes",
+     "requete": "soldes en belgique 2027",
      "clics": 0,
-     "impressions": 14,
+     "impressions": 15,
      "ctr": 0,
-     "position": 36.1,
-     "page": "https://quandacheter.com/selection/aspirateurs-balais-moins-de-300-euros/",
-     "avant": null
-    },
-    {
-     "requete": "aspirateur balai pas cher et puissant",
-     "clics": 0,
-     "impressions": 14,
-     "ctr": 0,
-     "position": 45.2,
-     "page": "https://quandacheter.com/meilleur/aspirateurs-balais-pas-cher/",
+     "position": 8.9,
+     "page": "https://quandacheter.com/soldes/",
      "avant": null
     },
     {
@@ -3816,12 +3912,30 @@
      "avant": null
     },
     {
-     "requete": "lave vaisselle atag soldes",
+     "requete": "est-ce mieux d'attendre ou d'acheter une tablette maintenant ?",
      "clics": 0,
      "impressions": 14,
      "ctr": 0,
-     "position": 24.6,
-     "page": "https://quandacheter.com/meilleur-moment-pour-acheter/lave-vaisselle/",
+     "position": 5.1,
+     "page": "https://quandacheter.com/guides/tablette-acheter-ou-attendre/",
+     "avant": null
+    },
+    {
+     "requete": "four encastrable atag soldes",
+     "clics": 0,
+     "impressions": 14,
+     "ctr": 0,
+     "position": 30.4,
+     "page": "https://quandacheter.com/meilleur-moment-pour-acheter/fours/",
+     "avant": null
+    },
+    {
+     "requete": "lave vaisselle inventum black friday",
+     "clics": 0,
+     "impressions": 14,
+     "ctr": 0,
+     "position": 24.4,
+     "page": "https://quandacheter.com/produit/inventum-vvw6046aw-lave-vaisselle-pose-libre-14-couverts-7-programmes-8712876150469/",
      "avant": null
     },
     {
@@ -3834,74 +3948,20 @@
      "avant": null
     },
     {
-     "requete": "quand acheter une tablette au meilleur prix ?",
-     "clics": 0,
-     "impressions": 14,
-     "ctr": 0,
-     "position": 3.3,
-     "page": "https://quandacheter.com/meilleur-moment-pour-acheter/tablettes/",
-     "avant": null
-    },
-    {
-     "requete": "quel est le meilleur moment pour acheter un ordinateur portable : le black friday, la rentrée ou après les fêtes ?",
-     "clics": 0,
-     "impressions": 14,
-     "ctr": 0,
-     "position": 5.1,
-     "page": "https://quandacheter.com/guides/ordinateur-portable-black-friday-ou-rentree/",
-     "avant": null
-    },
-    {
-     "requete": "soldes balance de cuisine",
-     "clics": 0,
-     "impressions": 14,
-     "ctr": 0,
-     "position": 42.1,
-     "page": "https://quandacheter.com/fr/meilleur-moment-pour-acheter/balances-cuisine/",
-     "avant": null
-    },
-    {
-     "requete": "c'est quand les soldes",
-     "clics": 0,
-     "impressions": 13,
-     "ctr": 0,
-     "position": 8.5,
-     "page": "https://quandacheter.com/guides/soldes-belgique/",
-     "avant": null
-    },
-    {
-     "requete": "cartouche d'encre inkline black friday",
-     "clics": 0,
-     "impressions": 13,
-     "ctr": 0,
-     "position": 8.5,
-     "page": "https://quandacheter.com/meilleur-moment-pour-acheter/cartouches-encre/",
-     "avant": null
-    },
-    {
-     "requete": "dates soldes belgique 2027",
-     "clics": 0,
-     "impressions": 13,
-     "ctr": 0,
-     "position": 12.8,
-     "page": "https://quandacheter.com/soldes/",
-     "avant": null
-    },
-    {
      "requete": "quand acheter un iphone",
      "clics": 0,
-     "impressions": 13,
+     "impressions": 14,
      "ctr": 0,
-     "position": 8.4,
+     "position": 9.9,
      "page": "https://quandacheter.com/quand-acheter/iphone/",
      "avant": null
     },
     {
      "requete": "quand acheter un pc portable",
      "clics": 0,
-     "impressions": 13,
+     "impressions": 14,
      "ctr": 0,
-     "position": 8.9,
+     "position": 9.1,
      "page": "https://quandacheter.com/meilleur-moment-pour-acheter/ordinateurs-portables/",
      "avant": null
     },
@@ -3915,21 +3975,30 @@
      "avant": null
     },
     {
-     "requete": "quand commencent les soldes",
-     "clics": 0,
-     "impressions": 13,
-     "ctr": 0,
-     "position": 7.4,
-     "page": "https://quandacheter.com/guides/soldes-belgique/",
-     "avant": null
-    },
-    {
      "requete": "quel est le meilleur moment pour acheter un ordinateur portable",
      "clics": 0,
      "impressions": 13,
      "ctr": 0,
      "position": 10.2,
      "page": "https://quandacheter.com/meilleur-moment-pour-acheter/ordinateurs-portables/",
+     "avant": null
+    },
+    {
+     "requete": "aspirateur robot laveur avec station",
+     "clics": 0,
+     "impressions": 12,
+     "ctr": 0,
+     "position": 4.7,
+     "page": "https://quandacheter.com/fr/guides/robot-avec-station/",
+     "avant": null
+    },
+    {
+     "requete": "balance de cuisine haepi black friday",
+     "clics": 0,
+     "impressions": 12,
+     "ctr": 0,
+     "position": 18.4,
+     "page": "https://quandacheter.com/marque/haepi/",
      "avant": null
     },
     {
@@ -3942,30 +4011,12 @@
      "avant": null
     },
     {
-     "requete": "four encastrable atag soldes",
-     "clics": 0,
-     "impressions": 12,
-     "ctr": 0,
-     "position": 33,
-     "page": "https://quandacheter.com/meilleur-moment-pour-acheter/fours/",
-     "avant": null
-    },
-    {
      "requete": "iphone 18 pro argent",
      "clics": 0,
      "impressions": 12,
      "ctr": 0,
      "position": 46.8,
      "page": "https://quandacheter.com/produit/apple-iphone-18-pro-2-to-argent-986143/",
-     "avant": null
-    },
-    {
-     "requete": "lave vaisselle inventum black friday",
-     "clics": 0,
-     "impressions": 12,
-     "ctr": 0,
-     "position": 27.3,
-     "page": "https://quandacheter.com/fr/marque/inventum/",
      "avant": null
     },
     {
@@ -3996,6 +4047,15 @@
      "avant": null
     },
     {
+     "requete": "quand commencent les soldes ?",
+     "clics": 0,
+     "impressions": 12,
+     "ctr": 0,
+     "position": 7.3,
+     "page": "https://quandacheter.com/guides/soldes-belgique/",
+     "avant": null
+    },
+    {
      "requete": "quel est le meilleur moment pour acheter un lave-linge ?",
      "clics": 0,
      "impressions": 12,
@@ -4005,12 +4065,12 @@
      "avant": null
     },
     {
-     "requete": "soldes en belgique 2027",
+     "requete": "switch 2 ou ps5",
      "clics": 0,
      "impressions": 12,
      "ctr": 0,
-     "position": 8.8,
-     "page": "https://quandacheter.com/soldes/",
+     "position": 16.3,
+     "page": "https://quandacheter.com/comparer/playstation-5-ou-nintendo-switch-2/",
      "avant": null
     },
     {
@@ -4023,12 +4083,30 @@
      "avant": null
     },
     {
+     "requete": "aspirateur balai black friday",
+     "clics": 0,
+     "impressions": 11,
+     "ctr": 0,
+     "position": 24.8,
+     "page": "https://quandacheter.com/soldes/aspirateurs-balais/",
+     "avant": null
+    },
+    {
      "requete": "aspirateur balai puissant pas cher",
      "clics": 0,
      "impressions": 11,
      "ctr": 0,
      "position": 39.8,
      "page": "https://quandacheter.com/meilleur/aspirateurs-balais-pas-cher/",
+     "avant": null
+    },
+    {
+     "requete": "black friday kitchenaid artisan",
+     "clics": 0,
+     "impressions": 11,
+     "ctr": 0,
+     "position": 17.8,
+     "page": "https://quandacheter.com/quand-acheter/kitchenaid-artisan/",
      "avant": null
     },
     {
@@ -4047,6 +4125,15 @@
      "ctr": 0,
      "position": 45.2,
      "page": "https://quandacheter.com/produit/apple-iphone-17-pro-max-2-to-bleu-969460/",
+     "avant": null
+    },
+    {
+     "requete": "pokemon battle disc showdown",
+     "clics": 0,
+     "impressions": 11,
+     "ctr": 0,
+     "position": 8.4,
+     "page": "https://quandacheter.com/produit/pokemon-battle-disc-showdown-game-pikachu-1-larvitar-with-electric-0191726947813/",
      "avant": null
     },
     {
@@ -4077,21 +4164,12 @@
      "avant": null
     },
     {
-     "requete": "aspirateur balai black friday",
+     "requete": "soldes meilleures offres disque dur",
      "clics": 0,
-     "impressions": 10,
+     "impressions": 11,
      "ctr": 0,
-     "position": 27.2,
-     "page": "https://quandacheter.com/soldes/aspirateurs-balais/",
-     "avant": null
-    },
-    {
-     "requete": "balance de cuisine haepi black friday",
-     "clics": 0,
-     "impressions": 10,
-     "ctr": 0,
-     "position": 18.9,
-     "page": "https://quandacheter.com/marque/haepi/",
+     "position": 31.5,
+     "page": "https://quandacheter.com/meilleur-moment-pour-acheter/stockage/",
      "avant": null
     },
     {
@@ -4113,12 +4191,21 @@
      "avant": null
     },
     {
-     "requete": "est-ce mieux d'attendre ou d'acheter une tablette maintenant ?",
+     "requete": "chaine hifi jvc soldes",
      "clics": 0,
      "impressions": 10,
      "ctr": 0,
-     "position": 4.5,
-     "page": "https://quandacheter.com/guides/tablette-acheter-ou-attendre/",
+     "position": 19.9,
+     "page": "https://quandacheter.com/marque/jvc/",
+     "avant": null
+    },
+    {
+     "requete": "date solde belgique 2027",
+     "clics": 0,
+     "impressions": 10,
+     "ctr": 0,
+     "position": 8.3,
+     "page": "https://quandacheter.com/soldes/",
      "avant": null
     },
     {
@@ -4140,30 +4227,30 @@
      "avant": null
     },
     {
-     "requete": "quand commencent les soldes ?",
+     "requete": "micro onde pose libre tomado black friday",
      "clics": 0,
      "impressions": 10,
      "ctr": 0,
-     "position": 6.9,
-     "page": "https://quandacheter.com/guides/soldes-belgique/",
+     "position": 8.8,
+     "page": "https://quandacheter.com/meilleur-moment-pour-acheter/micro-ondes/",
      "avant": null
     },
     {
-     "requete": "soldes meilleures offres disque dur",
+     "requete": "pax armoire-penderie, blanc, 175x58x201 cm",
      "clics": 0,
      "impressions": 10,
      "ctr": 0,
-     "position": 31.6,
-     "page": "https://quandacheter.com/meilleur-moment-pour-acheter/stockage/",
+     "position": 7.8,
+     "page": "https://quandacheter.com/produit/pax-armoire-penderie-blanc-150x58x236-cm-s79502560/",
      "avant": null
     },
     {
-     "requete": "switch 2 ou ps5",
+     "requete": "quand acheter une tv pour payer moins cher ?",
      "clics": 0,
      "impressions": 10,
      "ctr": 0,
-     "position": 15,
-     "page": "https://quandacheter.com/comparer/playstation-5-ou-nintendo-switch-2/",
+     "position": 6.4,
+     "page": "https://quandacheter.com/meilleur-moment-pour-acheter/televiseurs/",
      "avant": null
     },
     {
@@ -4194,15 +4281,6 @@
      "avant": null
     },
     {
-     "requete": "black friday kitchenaid artisan",
-     "clics": 0,
-     "impressions": 9,
-     "ctr": 0,
-     "position": 17.8,
-     "page": "https://quandacheter.com/quand-acheter/kitchenaid-artisan/",
-     "avant": null
-    },
-    {
      "requete": "black friday nettoyeur vapeur",
      "clics": 0,
      "impressions": 9,
@@ -4212,11 +4290,11 @@
      "avant": null
     },
     {
-     "requete": "c'est quand les soldes en belgique",
+     "requete": "c quand les soldes",
      "clics": 0,
      "impressions": 9,
      "ctr": 0,
-     "position": 10.4,
+     "position": 7.4,
      "page": "https://quandacheter.com/guides/soldes-belgique/",
      "avant": null
     },
@@ -4227,6 +4305,15 @@
      "ctr": 0,
      "position": 19,
      "page": "https://quandacheter.com/meilleur-moment-pour-acheter/cartouches-encre/",
+     "avant": null
+    },
+    {
+     "requete": "chauffage d'appoint duux soldes",
+     "clics": 0,
+     "impressions": 9,
+     "ctr": 0,
+     "position": 24.4,
+     "page": "https://quandacheter.com/produit/duux-dxoh10-4989038/",
      "avant": null
     },
     {
@@ -4245,6 +4332,15 @@
      "ctr": 0,
      "position": 3.4,
      "page": "https://quandacheter.com/guides/",
+     "avant": null
+    },
+    {
+     "requete": "lave vaisselle atag black friday",
+     "clics": 0,
+     "impressions": 9,
+     "ctr": 0,
+     "position": 26.2,
+     "page": "https://quandacheter.com/fr/marque/atag/",
      "avant": null
     },
     {
@@ -4275,21 +4371,12 @@
      "avant": null
     },
     {
-     "requete": "pokemon battle disc showdown",
+     "requete": "micro ondes encastrable atag soldes",
      "clics": 0,
      "impressions": 9,
      "ctr": 0,
-     "position": 8.3,
-     "page": "https://quandacheter.com/produit/pokemon-battle-disc-showdown-game-pikachu-1-larvitar-with-electric-0191726947813/",
-     "avant": null
-    },
-    {
-     "requete": "quand acheter une tv pour payer moins cher ?",
-     "clics": 0,
-     "impressions": 9,
-     "ctr": 0,
-     "position": 6,
-     "page": "https://quandacheter.com/meilleur-moment-pour-acheter/televiseurs/",
+     "position": 26.8,
+     "page": "https://quandacheter.com/fr/marque/atag/",
      "avant": null
     },
     {
@@ -4334,7 +4421,7 @@
      "impressions": 9,
      "ctr": 0,
      "position": 30,
-     "page": "https://quandacheter.com/meilleur/televiseurs-entre-1200-et-2000-euros/",
+     "page": null,
      "avant": null
     },
     {
@@ -4347,30 +4434,39 @@
      "avant": null
     },
     {
-     "requete": "c quand les soldes",
+     "requete": "balance de cuisine haepi soldes",
      "clics": 0,
      "impressions": 8,
      "ctr": 0,
-     "position": 7.5,
+     "position": 16.5,
+     "page": "https://quandacheter.com/marque/haepi/",
+     "avant": null
+    },
+    {
+     "requete": "c est quand les soldes en belgique",
+     "clics": 0,
+     "impressions": 8,
+     "ctr": 0,
+     "position": 11.3,
      "page": "https://quandacheter.com/guides/soldes-belgique/",
      "avant": null
     },
     {
-     "requete": "chaine hifi jvc soldes",
+     "requete": "chaine hi fi jvc black friday",
      "clics": 0,
      "impressions": 8,
      "ctr": 0,
-     "position": 20,
+     "position": 24.3,
      "page": "https://quandacheter.com/marque/jvc/",
      "avant": null
     },
     {
-     "requete": "chauffage d'appoint duux soldes",
+     "requete": "combien coûtent les appareils intelligents par rapport aux modèles classiques ?",
      "clics": 0,
      "impressions": 8,
      "ctr": 0,
-     "position": 24.9,
-     "page": "https://quandacheter.com/produit/duux-dxoh10-4989038/",
+     "position": 1.4,
+     "page": "https://quandacheter.com/guides/appareil-connecte-ou-classique/",
      "avant": null
     },
     {
@@ -4380,15 +4476,6 @@
      "ctr": 0,
      "position": 10.3,
      "page": "https://quandacheter.com/guides/droit-de-retractation/",
-     "avant": null
-    },
-    {
-     "requete": "date solde belgique 2027",
-     "clics": 0,
-     "impressions": 8,
-     "ctr": 0,
-     "position": 8.1,
-     "page": "https://quandacheter.com/soldes/",
      "avant": null
     },
     {
@@ -4410,6 +4497,24 @@
      "avant": null
     },
     {
+     "requete": "frigo inventum black friday",
+     "clics": 0,
+     "impressions": 8,
+     "ctr": 0,
+     "position": 18.6,
+     "page": "https://quandacheter.com/produit/inventum-ikv0822d-6162059/?langue=1",
+     "avant": null
+    },
+    {
+     "requete": "hotte inventum black friday",
+     "clics": 0,
+     "impressions": 8,
+     "ctr": 0,
+     "position": 9,
+     "page": "https://quandacheter.com/produit/inventum-aki6015rvs-932252/",
+     "avant": null
+    },
+    {
      "requete": "jbl tour one m2 vs m3",
      "clics": 0,
      "impressions": 8,
@@ -4419,12 +4524,21 @@
      "avant": null
     },
     {
-     "requete": "lave vaisselle atag black friday",
+     "requete": "les soldes commencent quand",
      "clics": 0,
      "impressions": 8,
      "ctr": 0,
-     "position": 26,
-     "page": "https://quandacheter.com/fr/marque/atag/",
+     "position": 9.5,
+     "page": "https://quandacheter.com/soldes/dates/",
+     "avant": null
+    },
+    {
+     "requete": "meilleur aspirateur laveur balai",
+     "clics": 0,
+     "impressions": 8,
+     "ctr": 0,
+     "position": 10.6,
+     "page": "https://quandacheter.com/meilleur/aspirateurs-balais-pas-cher/",
      "avant": null
     },
     {
@@ -4464,15 +4578,6 @@
      "avant": null
     },
     {
-     "requete": "micro onde pose libre tomado black friday",
-     "clics": 0,
-     "impressions": 8,
-     "ctr": 0,
-     "position": 7.5,
-     "page": "https://quandacheter.com/produit/tomado-tms2003w-micro-ondes-solo-20-litres-5-puissances-700-watts-8712876501872/",
-     "avant": null
-    },
-    {
      "requete": "micro ondes encastrable atag black friday",
      "clics": 0,
      "impressions": 8,
@@ -4500,12 +4605,57 @@
      "avant": null
     },
     {
+     "requete": "quand acheter une tablette au meilleur prix au canada ?",
+     "clics": 0,
+     "impressions": 8,
+     "ctr": 0,
+     "position": 2.8,
+     "page": "https://quandacheter.com/meilleur-moment-pour-acheter/tablettes/",
+     "avant": null
+    },
+    {
+     "requete": "quand acheter une tele",
+     "clics": 0,
+     "impressions": 8,
+     "ctr": 0,
+     "position": 8.4,
+     "page": "https://quandacheter.com/meilleur-moment-pour-acheter/televiseurs/",
+     "avant": null
+    },
+    {
+     "requete": "quand commence les solde",
+     "clics": 0,
+     "impressions": 8,
+     "ctr": 0,
+     "position": 8.8,
+     "page": "https://quandacheter.com/guides/soldes-belgique/",
+     "avant": null
+    },
+    {
+     "requete": "quand sont les prochaines soldes",
+     "clics": 0,
+     "impressions": 8,
+     "ctr": 0,
+     "position": 25.5,
+     "page": "https://quandacheter.com/soldes/dates/",
+     "avant": null
+    },
+    {
      "requete": "quand sont les soldes",
      "clics": 0,
      "impressions": 8,
      "ctr": 0,
      "position": 8,
      "page": "https://quandacheter.com/guides/soldes-belgique/",
+     "avant": null
+    },
+    {
+     "requete": "quel est le meilleur moment de l'année pour acheter de l'électronique ?",
+     "clics": 0,
+     "impressions": 8,
+     "ctr": 0,
+     "position": 8.6,
+     "page": "https://quandacheter.com/guides/meilleur-mois-electronique/",
      "avant": null
     },
     {
@@ -4554,6 +4704,15 @@
      "avant": null
     },
     {
+     "requete": "taque de cuisson electrique atag black friday",
+     "clics": 0,
+     "impressions": 8,
+     "ctr": 0,
+     "position": 27.8,
+     "page": null,
+     "avant": null
+    },
+    {
      "requete": "apple watch ultra 3 pas cher",
      "clics": 0,
      "impressions": 7,
@@ -4570,159 +4729,6 @@
      "position": 34.9,
      "page": "https://quandacheter.com/meilleur/aspirateurs-balais-pas-cher/",
      "avant": null
-    },
-    {
-     "requete": "caisson pax ikea 75x58x201",
-     "clics": 0,
-     "impressions": 7,
-     "ctr": 0,
-     "position": 10.3,
-     "page": "https://quandacheter.com/produit/pax-caisson-d-armoire-gris-beige-75x58x201-cm-00458230/",
-     "avant": null
-    },
-    {
-     "requete": "chaine hi fi jvc black friday",
-     "clics": 0,
-     "impressions": 7,
-     "ctr": 0,
-     "position": 25,
-     "page": "https://quandacheter.com/marque/jvc/",
-     "avant": null
-    },
-    {
-     "requete": "combien coûtent les appareils intelligents par rapport aux modèles classiques ?",
-     "clics": 0,
-     "impressions": 7,
-     "ctr": 0,
-     "position": 1.4,
-     "page": "https://quandacheter.com/guides/appareil-connecte-ou-classique/",
-     "avant": null
-    },
-    {
-     "requete": "comment repérer une vraie réduction sur une machine à café ?",
-     "clics": 0,
-     "impressions": 7,
-     "ctr": 0,
-     "position": 6.3,
-     "page": "https://quandacheter.com/guides/vraie-promo/",
-     "avant": null
-    },
-    {
-     "requete": "frigo inventum black friday",
-     "clics": 0,
-     "impressions": 7,
-     "ctr": 0,
-     "position": 18.1,
-     "page": "https://quandacheter.com/produit/inventum-ikv0822d-6162059/?langue=1",
-     "avant": null
-    },
-    {
-     "requete": "guide achat television oled",
-     "clics": 0,
-     "impressions": 7,
-     "ctr": 0,
-     "position": 41.1,
-     "page": "https://quandacheter.com/quand-acheter/tv-oled/",
-     "avant": null
-    },
-    {
-     "requete": "hotte inventum black friday",
-     "clics": 0,
-     "impressions": 7,
-     "ctr": 0,
-     "position": 8.9,
-     "page": "https://quandacheter.com/produit/inventum-aki6015rvs-932252/",
-     "avant": null
-    },
-    {
-     "requete": "ipad air 11 ou 13 pouces : quelle grandeur choisir ?",
-     "clics": 0,
-     "impressions": 7,
-     "ctr": 0,
-     "position": 6.7,
-     "page": "https://quandacheter.com/comparer/apple-ipad-air-13-inch-ou-apple-ipad-air-11-inch/",
-     "avant": null
-    },
-    {
-     "requete": "iphone 18 pro max 512 go",
-     "clics": 0,
-     "impressions": 7,
-     "ctr": 0,
-     "position": 30.4,
-     "page": "https://quandacheter.com/fr/produit/apple-iphone-18-pro-max-512-go-noir-986149/",
-     "avant": null
-    },
-    {
-     "requete": "meilleur purificateur d air",
-     "clics": 0,
-     "impressions": 7,
-     "ctr": 0,
-     "position": 26.9,
-     "page": "https://quandacheter.com/meilleur/purificateurs-air-entre-250-et-500-euros/",
-     "avant": null
-    },
-    {
-     "requete": "micro ondes encastrable atag soldes",
-     "clics": 0,
-     "impressions": 7,
-     "ctr": 0,
-     "position": 27.1,
-     "page": "https://quandacheter.com/fr/marque/atag/",
-     "avant": null
-    },
-    {
-     "requete": "micro ondes proline soldes",
-     "clics": 0,
-     "impressions": 7,
-     "ctr": 0,
-     "position": 35.4,
-     "page": "https://quandacheter.com/marque/proline/",
-     "avant": null
-    },
-    {
-     "requete": "pax caisson d'armoire, blanc, 75x58x236 cm",
-     "clics": 0,
-     "impressions": 7,
-     "ctr": 0,
-     "position": 6,
-     "page": "https://quandacheter.com/produit/pax-caisson-d-armoire-blanc-75x58x236-cm-90458235/",
-     "avant": null
-    },
-    {
-     "requete": "quand acheter un smartphone au meilleur prix",
-     "clics": 0,
-     "impressions": 7,
-     "ctr": 0,
-     "position": 5.3,
-     "page": "https://quandacheter.com/meilleur-moment-pour-acheter/smartphones/",
-     "avant": null
-    },
-    {
-     "requete": "quand acheter une tablette au meilleur prix au canada ?",
-     "clics": 0,
-     "impressions": 7,
-     "ctr": 0,
-     "position": 2.4,
-     "page": "https://quandacheter.com/meilleur-moment-pour-acheter/tablettes/",
-     "avant": null
-    },
-    {
-     "requete": "quand acheter une tele",
-     "clics": 0,
-     "impressions": 7,
-     "ctr": 0,
-     "position": 8.4,
-     "page": "https://quandacheter.com/meilleur-moment-pour-acheter/televiseurs/",
-     "avant": null
-    },
-    {
-     "requete": "quand commence les solde",
-     "clics": 0,
-     "impressions": 7,
-     "ctr": 0,
-     "position": 8.6,
-     "page": "https://quandacheter.com/guides/soldes-belgique/",
-     "avant": null
     }
    ],
    "pistes": {
@@ -4730,9 +4736,9 @@
      {
       "requete": "solde janvier 2027 belgique",
       "clics": 0,
-      "impressions": 297,
+      "impressions": 328,
       "ctr": 0,
-      "position": 8.6,
+      "position": 8.8,
       "page": "https://quandacheter.com/soldes/",
       "avant": null
      },
@@ -4748,52 +4754,52 @@
      {
       "requete": "soldes hiver belgique 2027",
       "clics": 0,
-      "impressions": 232,
+      "impressions": 240,
       "ctr": 0,
       "position": 9.2,
-      "page": "https://quandacheter.com/soldes/",
-      "avant": null
-     },
-     {
-      "requete": "soldes hiver 2027 belgique",
-      "clics": 0,
-      "impressions": 193,
-      "ctr": 0,
-      "position": 9.2,
-      "page": "https://quandacheter.com/soldes/",
-      "avant": null
-     },
-     {
-      "requete": "soldes belgique 2027",
-      "clics": 0,
-      "impressions": 172,
-      "ctr": 0,
-      "position": 9,
       "page": "https://quandacheter.com/soldes/",
       "avant": null
      },
      {
       "requete": "solde belgique 2027",
       "clics": 0,
-      "impressions": 167,
+      "impressions": 208,
       "ctr": 0,
       "position": 8.7,
       "page": "https://quandacheter.com/soldes/",
       "avant": null
      },
      {
+      "requete": "soldes belgique 2027",
+      "clics": 0,
+      "impressions": 202,
+      "ctr": 0,
+      "position": 9.1,
+      "page": "https://quandacheter.com/soldes/",
+      "avant": null
+     },
+     {
+      "requete": "soldes hiver 2027 belgique",
+      "clics": 0,
+      "impressions": 199,
+      "ctr": 0,
+      "position": 9.3,
+      "page": "https://quandacheter.com/soldes/",
+      "avant": null
+     },
+     {
       "requete": "soldes janvier 2027 belgique",
       "clics": 0,
-      "impressions": 123,
+      "impressions": 129,
       "ctr": 0,
-      "position": 8.5,
+      "position": 8.6,
       "page": "https://quandacheter.com/soldes/",
       "avant": null
      },
      {
       "requete": "solde hiver 2027 belgique",
       "clics": 0,
-      "impressions": 93,
+      "impressions": 96,
       "ctr": 0,
       "position": 8.3,
       "page": "https://quandacheter.com/soldes/",
@@ -4818,11 +4824,20 @@
       "avant": null
      },
      {
+      "requete": "solde 2027 belgique",
+      "clics": 0,
+      "impressions": 67,
+      "ctr": 0,
+      "position": 9.1,
+      "page": "https://quandacheter.com/soldes/",
+      "avant": null
+     },
+     {
       "requete": "soldes 2027 belgique",
       "clics": 0,
-      "impressions": 60,
+      "impressions": 65,
       "ctr": 0,
-      "position": 7.7,
+      "position": 7.8,
       "page": "https://quandacheter.com/soldes/",
       "avant": null
      },
@@ -4832,16 +4847,7 @@
       "impressions": 55,
       "ctr": 0,
       "position": 9.6,
-      "page": "https://quandacheter.com/magasin/vanden-borre/",
-      "avant": null
-     },
-     {
-      "requete": "solde 2027 belgique",
-      "clics": 0,
-      "impressions": 53,
-      "ctr": 0,
-      "position": 9.2,
-      "page": "https://quandacheter.com/soldes/",
+      "page": null,
       "avant": null
      },
      {
@@ -4851,6 +4857,15 @@
       "ctr": 0,
       "position": 6,
       "page": "https://quandacheter.com/magasin/maxi-zoo/",
+      "avant": null
+     },
+     {
+      "requete": "soldes belgique janvier 2027",
+      "clics": 0,
+      "impressions": 44,
+      "ctr": 0,
+      "position": 8.8,
+      "page": "https://quandacheter.com/soldes/",
       "avant": null
      },
      {
@@ -4881,15 +4896,6 @@
       "avant": null
      },
      {
-      "requete": "soldes belgique janvier 2027",
-      "clics": 0,
-      "impressions": 41,
-      "ctr": 0,
-      "position": 8.8,
-      "page": "https://quandacheter.com/soldes/",
-      "avant": null
-     },
-     {
       "requete": "solde janvier 2027",
       "clics": 0,
       "impressions": 40,
@@ -4899,10 +4905,28 @@
       "avant": null
      },
      {
+      "requete": "date soldes belgique 2027",
+      "clics": 0,
+      "impressions": 39,
+      "ctr": 0,
+      "position": 9.5,
+      "page": "https://quandacheter.com/soldes/",
+      "avant": null
+     },
+     {
+      "requete": "solde hiver belgique 2027",
+      "clics": 0,
+      "impressions": 36,
+      "ctr": 0,
+      "position": 9.1,
+      "page": "https://quandacheter.com/soldes/",
+      "avant": null
+     },
+     {
       "requete": "quand acheter une ps5",
       "clics": 5,
-      "impressions": 33,
-      "ctr": 0.152,
+      "impressions": 34,
+      "ctr": 0.147,
       "position": 4.6,
       "page": "https://quandacheter.com/quand-acheter/ps5/",
       "avant": null
@@ -4917,12 +4941,12 @@
       "avant": null
      },
      {
-      "requete": "solde hiver belgique 2027",
-      "clics": 0,
+      "requete": "les soldes en belgique 2027",
+      "clics": 1,
       "impressions": 32,
-      "ctr": 0,
-      "position": 9,
-      "page": "https://quandacheter.com/soldes/",
+      "ctr": 0.031,
+      "position": 8.9,
+      "page": "https://quandacheter.com/soldes/dates/",
       "avant": null
      },
      {
@@ -4935,21 +4959,30 @@
       "avant": null
      },
      {
-      "requete": "date soldes belgique 2027",
+      "requete": "solde en belgique 2027",
       "clics": 0,
-      "impressions": 30,
+      "impressions": 31,
       "ctr": 0,
-      "position": 9.3,
+      "position": 9.5,
       "page": "https://quandacheter.com/soldes/",
       "avant": null
      },
      {
       "requete": "solde belgique",
       "clics": 0,
-      "impressions": 29,
+      "impressions": 30,
       "ctr": 0,
-      "position": 14.2,
+      "position": 14.3,
       "page": "https://quandacheter.com/guides/soldes-belgique/",
+      "avant": null
+     },
+     {
+      "requete": "soldes d'hiver 2027 belgique",
+      "clics": 1,
+      "impressions": 29,
+      "ctr": 0.034,
+      "position": 9,
+      "page": "https://quandacheter.com/soldes/",
       "avant": null
      },
      {
@@ -4969,33 +5002,6 @@
       "position": 8.5,
       "page": "https://quandacheter.com/soldes/",
       "avant": null
-     },
-     {
-      "requete": "solde en belgique 2027",
-      "clics": 0,
-      "impressions": 28,
-      "ctr": 0,
-      "position": 9.5,
-      "page": "https://quandacheter.com/soldes/",
-      "avant": null
-     },
-     {
-      "requete": "soldes d'hiver 2027 belgique",
-      "clics": 1,
-      "impressions": 27,
-      "ctr": 0.037,
-      "position": 8.9,
-      "page": "https://quandacheter.com/soldes/",
-      "avant": null
-     },
-     {
-      "requete": "soldes belgique",
-      "clics": 0,
-      "impressions": 24,
-      "ctr": 0,
-      "position": 19,
-      "page": "https://quandacheter.com/soldes/",
-      "avant": null
      }
     ],
     "peuCliquees": [
@@ -5013,9 +5019,9 @@
      {
       "requete": "solde janvier 2027 belgique",
       "clics": 0,
-      "impressions": 297,
+      "impressions": 328,
       "ctr": 0,
-      "position": 8.6,
+      "position": 8.8,
       "page": "https://quandacheter.com/soldes/",
       "avant": null
      },
@@ -5031,36 +5037,36 @@
      {
       "requete": "soldes hiver belgique 2027",
       "clics": 0,
-      "impressions": 232,
+      "impressions": 240,
       "ctr": 0,
       "position": 9.2,
-      "page": "https://quandacheter.com/soldes/",
-      "avant": null
-     },
-     {
-      "requete": "soldes hiver 2027 belgique",
-      "clics": 0,
-      "impressions": 193,
-      "ctr": 0,
-      "position": 9.2,
-      "page": "https://quandacheter.com/soldes/",
-      "avant": null
-     },
-     {
-      "requete": "soldes belgique 2027",
-      "clics": 0,
-      "impressions": 172,
-      "ctr": 0,
-      "position": 9,
       "page": "https://quandacheter.com/soldes/",
       "avant": null
      },
      {
       "requete": "solde belgique 2027",
       "clics": 0,
-      "impressions": 167,
+      "impressions": 208,
       "ctr": 0,
       "position": 8.7,
+      "page": "https://quandacheter.com/soldes/",
+      "avant": null
+     },
+     {
+      "requete": "soldes belgique 2027",
+      "clics": 0,
+      "impressions": 202,
+      "ctr": 0,
+      "position": 9.1,
+      "page": "https://quandacheter.com/soldes/",
+      "avant": null
+     },
+     {
+      "requete": "soldes hiver 2027 belgique",
+      "clics": 0,
+      "impressions": 199,
+      "ctr": 0,
+      "position": 9.3,
       "page": "https://quandacheter.com/soldes/",
       "avant": null
      },
@@ -5074,6 +5080,15 @@
       "avant": null
      },
      {
+      "requete": "soldes janvier 2027 belgique",
+      "clics": 0,
+      "impressions": 129,
+      "ctr": 0,
+      "position": 8.6,
+      "page": "https://quandacheter.com/soldes/",
+      "avant": null
+     },
+     {
       "requete": "acheter la télévision",
       "clics": 0,
       "impressions": 128,
@@ -5083,18 +5098,9 @@
       "avant": null
      },
      {
-      "requete": "soldes janvier 2027 belgique",
-      "clics": 0,
-      "impressions": 123,
-      "ctr": 0,
-      "position": 8.5,
-      "page": "https://quandacheter.com/soldes/",
-      "avant": null
-     },
-     {
       "requete": "solde hiver 2027 belgique",
       "clics": 0,
-      "impressions": 93,
+      "impressions": 96,
       "ctr": 0,
       "position": 8.3,
       "page": "https://quandacheter.com/soldes/",
@@ -5121,7 +5127,7 @@
      {
       "requete": "acheter la télé",
       "clics": 0,
-      "impressions": 76,
+      "impressions": 77,
       "ctr": 0,
       "position": 42.2,
       "page": "https://quandacheter.com/meilleur-moment-pour-acheter/televiseurs/",
@@ -5137,11 +5143,20 @@
       "avant": null
      },
      {
+      "requete": "solde 2027 belgique",
+      "clics": 0,
+      "impressions": 67,
+      "ctr": 0,
+      "position": 9.1,
+      "page": "https://quandacheter.com/soldes/",
+      "avant": null
+     },
+     {
       "requete": "soldes 2027 belgique",
       "clics": 0,
-      "impressions": 60,
+      "impressions": 65,
       "ctr": 0,
-      "position": 7.7,
+      "position": 7.8,
       "page": "https://quandacheter.com/soldes/",
       "avant": null
      },
@@ -5160,24 +5175,15 @@
       "impressions": 55,
       "ctr": 0,
       "position": 9.6,
-      "page": "https://quandacheter.com/magasin/vanden-borre/",
-      "avant": null
-     },
-     {
-      "requete": "solde 2027 belgique",
-      "clics": 0,
-      "impressions": 53,
-      "ctr": 0,
-      "position": 9.2,
-      "page": "https://quandacheter.com/soldes/",
+      "page": null,
       "avant": null
      },
      {
       "requete": "aspirateur balai",
       "clics": 0,
-      "impressions": 45,
+      "impressions": 47,
       "ctr": 0,
-      "position": 45.6,
+      "position": 43.9,
       "page": "https://quandacheter.com/meilleur/aspirateurs-balais-entre-150-et-300-euros/",
       "avant": null
      },
@@ -5188,6 +5194,15 @@
       "ctr": 0,
       "position": 6,
       "page": "https://quandacheter.com/magasin/maxi-zoo/",
+      "avant": null
+     },
+     {
+      "requete": "soldes belgique janvier 2027",
+      "clics": 0,
+      "impressions": 44,
+      "ctr": 0,
+      "position": 8.8,
+      "page": "https://quandacheter.com/soldes/",
       "avant": null
      },
      {
@@ -5218,15 +5233,6 @@
       "avant": null
      },
      {
-      "requete": "soldes belgique janvier 2027",
-      "clics": 0,
-      "impressions": 41,
-      "ctr": 0,
-      "position": 8.8,
-      "page": "https://quandacheter.com/soldes/",
-      "avant": null
-     },
-     {
       "requete": "solde janvier 2027",
       "clics": 0,
       "impressions": 40,
@@ -5242,18 +5248,18 @@
   "wanneerkopen.com": {
    "propriete": "sc-domain:wanneerkopen.com",
    "periode": [
-    "2026-11-21",
-    "2026-12-18"
+    "2026-11-22",
+    "2026-12-19"
    ],
    "periodeAvant": [
-    "2026-10-24",
-    "2026-11-20"
+    "2026-10-25",
+    "2026-11-21"
    ],
    "total": {
     "clics": 59,
-    "impressions": 3600,
+    "impressions": 3621,
     "ctr": 0.016,
-    "position": 21.8
+    "position": 21.9
    },
    "totalAvant": {
     "clics": 0,
@@ -5375,6 +5381,12 @@
      "clics": 2,
      "impressions": 16,
      "position": 11.3
+    },
+    {
+     "jour": "2026-12-19",
+     "clics": 0,
+     "impressions": 21,
+     "position": 31.1
     }
    ],
    "requetes": [
@@ -6291,8 +6303,8 @@
     {
      "page": "https://wanneerkopen.com/wanneer-kopen/macbook/",
      "clics": 3,
-     "impressions": 24,
-     "ctr": 0.125,
+     "impressions": 25,
+     "ctr": 0.12,
      "position": 7.4,
      "avant": null
     },
@@ -6347,16 +6359,16 @@
     {
      "page": "https://wanneerkopen.com/wanneer-kopen/ipad/",
      "clics": 2,
-     "impressions": 26,
-     "ctr": 0.077,
-     "position": 18,
+     "impressions": 27,
+     "ctr": 0.074,
+     "position": 17.7,
      "avant": null
     },
     {
      "page": "https://wanneerkopen.com/wanneer-kopen/ps5/",
      "clics": 2,
-     "impressions": 67,
-     "ctr": 0.03,
+     "impressions": 68,
+     "ctr": 0.029,
      "position": 11.5,
      "avant": null
     },
@@ -6403,9 +6415,9 @@
     {
      "page": "https://wanneerkopen.com/beste-moment-om-te-kopen/harde-schijven-en-ssds/",
      "clics": 1,
-     "impressions": 5,
-     "ctr": 0.2,
-     "position": 10.6,
+     "impressions": 6,
+     "ctr": 0.167,
+     "position": 10,
      "avant": null
     },
     {
@@ -6459,9 +6471,9 @@
     {
      "page": "https://wanneerkopen.com/gidsen/iphone-17-of-wachten-op-iphone-18/",
      "clics": 1,
-     "impressions": 96,
+     "impressions": 97,
      "ctr": 0.01,
-     "position": 10.5,
+     "position": 11.2,
      "avant": null
     },
     {
@@ -6547,8 +6559,8 @@
     {
      "page": "https://wanneerkopen.com/product/tornello-sports-squat-rack-halterrek-voor-squats-bench-press-en-6154316468437/",
      "clics": 1,
-     "impressions": 1,
-     "ctr": 1,
+     "impressions": 2,
+     "ctr": 0.5,
      "position": 1,
      "avant": null
     },
@@ -6765,23 +6777,23 @@
     {
      "pays": "nld",
      "clics": 36,
-     "impressions": 1899,
+     "impressions": 1909,
      "ctr": 0.019,
      "position": 18.1
     },
     {
      "pays": "bel",
      "clics": 22,
-     "impressions": 1241,
+     "impressions": 1248,
      "ctr": 0.018,
-     "position": 23.1
+     "position": 23.3
     },
     {
      "pays": "usa",
      "clics": 1,
-     "impressions": 34,
-     "ctr": 0.029,
-     "position": 15.7
+     "impressions": 38,
+     "ctr": 0.026,
+     "position": 14.3
     },
     {
      "pays": "abw",
@@ -8159,16 +8171,16 @@
     {
      "appareil": "MOBILE",
      "clics": 43,
-     "impressions": 2156,
+     "impressions": 2164,
      "ctr": 0.02,
      "position": 18.8
     },
     {
      "appareil": "DESKTOP",
      "clics": 14,
-     "impressions": 1381,
+     "impressions": 1394,
      "ctr": 0.01,
-     "position": 27.1
+     "position": 27.2
     },
     {
      "appareil": "TABLET",
@@ -8402,6 +8414,15 @@
      "ctr": 0,
      "position": 10.7,
      "page": "https://wanneerkopen.com/product/concept-for-life-veterinary-diet-weight-control-kattenvoer-6-x-200-g-7441693/",
+     "avant": null
+    },
+    {
+     "requete": "elektrische onderdeken 9 standen",
+     "clics": 0,
+     "impressions": 3,
+     "ctr": 0,
+     "position": 57.7,
+     "page": "https://wanneerkopen.com/product/elektrisch-deken-5-timer-settings-9-warmtestanden-hele-oppervlak-190-x-80-cm-8721161762379/",
      "avant": null
     },
     {
@@ -8720,15 +8741,6 @@
      "avant": null
     },
     {
-     "requete": "elektrische onderdeken 9 standen",
-     "clics": 0,
-     "impressions": 2,
-     "ctr": 0,
-     "position": 54,
-     "page": "https://wanneerkopen.com/product/elektrisch-deken-5-timer-settings-9-warmtestanden-hele-oppervlak-190-x-80-cm-8721161762379/",
-     "avant": null
-    },
-    {
      "requete": "galaxy a26 vs a27",
      "clics": 0,
      "impressions": 2,
@@ -8981,6 +8993,15 @@
      "avant": null
     },
     {
+     "requete": "verschil iphone 15 en 15 pro",
+     "clics": 0,
+     "impressions": 2,
+     "ctr": 0,
+     "position": 67,
+     "page": "https://wanneerkopen.com/vergelijken/apple-iphone-15-pro-of-apple-iphone-15/",
+     "avant": null
+    },
+    {
      "requete": "verschil iphone 18 pro en iphone 18 pro max",
      "clics": 0,
      "impressions": 2,
@@ -8996,6 +9017,15 @@
      "ctr": 0,
      "position": 9,
      "page": "https://wanneerkopen.com/gidsen/switch-oled-of-switch-2/",
+     "avant": null
+    },
+    {
+     "requete": "verschil s25 en s25 fe",
+     "clics": 0,
+     "impressions": 2,
+     "ctr": 0,
+     "position": 52.5,
+     "page": "https://wanneerkopen.com/vergelijken/samsung-galaxy-s25-of-samsung-galaxy-s25-fe/",
      "avant": null
     },
     {
@@ -9509,24 +9539,6 @@
      "ctr": 0,
      "position": 52,
      "page": "https://wanneerkopen.com/beste-moment-om-te-kopen/elektrische-dekens/",
-     "avant": null
-    },
-    {
-     "requete": "e reader black friday",
-     "clics": 0,
-     "impressions": 1,
-     "ctr": 0,
-     "position": 11,
-     "page": "https://wanneerkopen.com/beste-moment-om-te-kopen/e-readers/",
-     "avant": null
-    },
-    {
-     "requete": "eos r10 18-150 / 3.5-6.3 rf-s is stm",
-     "clics": 0,
-     "impressions": 1,
-     "ctr": 0,
-     "position": 19,
-     "page": "https://wanneerkopen.com/product/canon-eos-r10-rf-s-18-150-mm-f-3-5-6-3-is-stm-908515/",
      "avant": null
     }
    ],

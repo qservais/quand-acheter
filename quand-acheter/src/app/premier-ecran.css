@@ -110,7 +110,10 @@
 @media (max-width:1000px){
   .qa-top{display:flex;flex-direction:column}.qa-top .qa-l{display:contents}
   .qa-top .qa-l>*{order:3}.qa-top .qa-h1{order:0}.qa-top .qa-vd{order:1}.qa-top .qa-3{order:2;margin:0 0 20px}
+  .qa-top .qa-rep{order:0}
 }
+/* Phrase-réponse sous le titre (lib/reponse-prix) : avant le verdict du mois, sur téléphone aussi. */
+.qa-rep+.qa-vd,.qa-rep+.lead{margin-top:16px}
 @media (max-width:760px){.qa-3{padding:16px 14px}.qa-3 h2{font-size:18px;margin-bottom:12px}.qa-3 img{width:64px;height:64px}.qa-3 a{padding:8px}.qa-3 .qa-go{padding:0 14px}.qa-3 li{padding-right:8px}}
 .qa-vd+.lead{margin-top:0}
 /* Résumés chiffrés des pages coffrets et soldes : sous les produits. */

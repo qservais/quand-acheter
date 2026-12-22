@@ -1,4 +1,5 @@
 import Facts from "@/components/Facts";
+import Legende from "@/components/Legende";
 import CycleAnnee, { type Phase, type Repere } from "@/components/CycleAnnee";
 import TechTailles from "@/components/facings/tech-tailles";
 import { eur, type Product } from "@/lib/data";
@@ -39,6 +40,8 @@ export const REPERE = "repère habituel, pas encore mesuré par nos relevés";
 // Réponse d'une famille sans son préfixe « Repère habituel, pas encore mesuré par nos relevés : », là où la mention est déjà dite juste à côté
 // (sous le titre, cartes du hub) ; la suite reprend sa majuscule. Le motif reconnaît aussi les deux tournures du site néerlandais.
 export const sansRepere = (t: string) => { const x = t.replace(/^(?:Repère habituel|Gebruikelijke? richt(?:punt|lijn))[^:.]{0,70}: /i, ""); return x === t ? t : x[0].toUpperCase() + x.slice(1); };
+// Ailleurs que sous le calendrier des mois, la précaution n'est pas répétée : « Repère habituel : … » suffit à dire que ce n'est pas une mesure.
+export const repereCourt = (t: string) => t.replace(/(Repère habituel|Gebruikelijke? richt(?:punt|lijn))[^:.]{0,70}?(\s?: )/i, "$1$2");
 // Le chiffre des paires, toujours avec ce qu'il compte (nombre de paires, marques, technologie, séries) et ses années réelles.
 const ecartPaires = (g: GroupePaires) => <>sur {g.texte} vendues dans les deux gammes à la même taille, la gamme {g.a0} coûte en médiane {p100(g.mediane!)} {g.mediane! < 0 ? "de moins" : "de plus"} que la {g.a1}</>;
 
@@ -131,7 +134,7 @@ function AppleFille({ f }: { f: Family }) {
   if (!g.length && !mac.length && !ms.length) return null;
   return (<section aria-labelledby="qa-gen"><h2 id="qa-gen">{f.name} : générations et prix relevés</h2>
     <Generations l={g} titre="Les générations suivies" />
-    {mac.length > 0 && <><h3>Même configuration, puce d’avant ou nouvelle</h3><div className="qa-wrap" tabIndex={0} role="group" aria-label="Écarts entre générations de puce"><table className="qa-table sd-t qa-et"><thead><tr><th scope="col">Configuration</th><th scope="col">Puce d’avant</th><th scope="col">Nouvelle puce</th><th scope="col">Écart</th></tr></thead><tbody>
+    {mac.length > 0 && <><h3>Même configuration, puce d’avant ou nouvelle</h3><div className="qa-wrap" tabIndex={0} role="group" aria-label="Écarts entre générations de puce"><table className="qa-table sd-t qa-et"><Legende t="Écarts entre générations de puce" /><thead><tr><th scope="col">Configuration</th><th scope="col">Puce d’avant</th><th scope="col">Nouvelle puce</th><th scope="col">Écart</th></tr></thead><tbody>
       {mac.map((x) => <tr key={x.cle}><th scope="row">{x.cle}</th><td data-l="Puce d’avant"><a href={`/produit/${x.ancien.p.slug}/`}>{x.ancien.nom}</a> {eur(x.ancien.prix)}</td><td data-l="Nouvelle puce"><a href={`/produit/${x.nouveau.p.slug}/`}>{x.nouveau.nom}</a> {eur(x.nouveau.prix)}</td><td data-l="Écart">{x.ecart > 0 ? `${eur(x.ecart)} de plus` : x.ecart < 0 ? `${eur(-x.ecart)} de moins` : "même prix"}</td></tr>)}</tbody></table></div></>}
     {ip.length > 0 && <ul>{ip.map((x) => <li key={x.nom}>{x.noeuds.map((y, k) => <span key={y.slug}>{k > 0 && " · "}<a href={`/produit/${y.slug}/`}>{y.nom}</a> {eur(y.prix)}</span>)}{x.v && ` (${x.v})`}{x.noeuds.at(-2)?.moins ? <> : la génération d’avant coûte <b>{eur(x.noeuds.at(-2)!.moins!)} de moins</b></> : null}</li>)}</ul>}
     {ms.length >= 4 && <Fourchette ps={ms} label={`Prix du jour des ${f.name} en stock, toutes configurations des générations suivies`} />}

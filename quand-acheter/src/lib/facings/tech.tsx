@@ -83,7 +83,7 @@ export const tech: Facing = {
     const pp = t ? des(t.l) : null, plus = pp != null ? ` Premier prix en ${t!.x.l} : ${eur(pp)}.` : g > 0 ? ` Génération précédente : jusqu’à ${eur(g)} de moins.` : "";
     return { title: ECRAN.has(c.slug) ? titreQuand(c, "Prix par taille d’écran") : titreQuand(c, "Prix par génération"),
       // Téléviseurs : chaque taille est une fiche, donc pas des « modèles » (la page compte les modèles, tailles réunies, à part).
-      description: `Mois habituellement favorables pour acheter ${c.one} : ${mois(c.bestMonths)} (repère habituel, pas encore mesuré). ${n} ${c.slug === "televiseurs" ? "téléviseurs en stock (chaque taille compte)" : "modèles en stock"}, prix relevés chaque jour en Belgique.${plus}` };
+      description: `Mois habituellement favorables pour acheter ${c.one} : ${mois(c.bestMonths)} (repère habituel). ${n} ${c.slug === "televiseurs" ? "téléviseurs en stock (chaque taille compte)" : "modèles en stock"}, prix relevés chaque jour en Belgique.${plus}` };
   },
   reperes: reperesDe,
   carte: (p) => {

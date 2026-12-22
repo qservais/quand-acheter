@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import Legende from "@/components/Legende";
 import { LANGUE } from "@/lib/langue";
 import { eur } from "@/lib/data";
 import { families } from "@/lib/families";
@@ -36,7 +37,7 @@ export default function GalaxySilo({ slug }: { slug: string }) {
       <p>{b.suite ? <>Premier prix du Galaxy S{b.suite.g} dans nos relevés et archives{" "}: {le(b.suite.depuis)}. Pour chaque version du S{b.g}, son plus bas prix connu en stock dans les {AVANT} jours qui précèdent (relevés et archives), contre son prix du jour.</>
         : <>Pour chaque version, son plus bas prix connu en stock pendant ses {AVANT} premiers jours (relevés et archives), contre son prix du jour.</>}
         {b.ok && b.mediane != null && Math.abs(b.mediane) >= 0.005 && <> {b.mediane > 0 ? "Baisse" : "Hausse"} médiane{" "}: <b>{b.mediane > 0 ? `−${pc(b.mediane)}` : `+${pc(-b.mediane)}`}</b> sur {bl.length} versions.</>}</p>
-      <div className="qa-wrap" tabIndex={0} role="group" aria-label="Baisse mesurée par version"><table className="qa-table qa-et"><thead><tr><th scope="col">Version</th><th scope="col">Avant</th><th scope="col">Aujourd’hui</th><th scope="col">Écart</th></tr></thead>
+      <div className="qa-wrap" tabIndex={0} role="group" aria-label="Baisse mesurée par version"><table className="qa-table qa-et"><Legende t="Baisse mesurée par version" /><thead><tr><th scope="col">Version</th><th scope="col">Avant</th><th scope="col">Aujourd’hui</th><th scope="col">Écart</th></tr></thead>
         <tbody>{bl.map((x) => <tr key={x.nom}><th scope="row"><a href={`/produit/${x.slug}/`}>{x.nom}</a></th><td data-l="Avant">{eur(x.avant)}<small>{le(x.le)}{x.archive ? ", archive" : ""}</small></td><td data-l="Aujourd’hui"><b>{eur(x.prix)}</b><small>{x.chez}</small></td><td data-l="Écart">{x.off >= 0.005 ? `−${pc(x.off)}` : x.off <= -0.005 ? `+${pc(-x.off)}` : "="}</td></tr>)}</tbody></table></div>
     </section>}
     {e && <section aria-labelledby="gs-ecart-t"><h2 id="gs-ecart-t">{e.prix.map((x) => x.nom.replace(`Galaxy S${e.g}`, `S${e.g}`)).join(", ").replace(/, ([^,]+)$/, " ou $1")} : l’écart du jour en {e.go >= 1024 ? `${e.go / 1024} To` : `${e.go} Go`}</h2>
@@ -44,13 +45,13 @@ export default function GalaxySilo({ slug }: { slug: string }) {
         {i > 0 && <small className="tc-tag plus">{eur(x.prix - e.prix[0].prix)} de plus que le {nomLigne(e.g, "S")}</small>}</a></li>)}</ol>
     </section>}
     {duels.length > 0 && <section aria-labelledby="gs-duel-t"><h2 id="gs-duel-t">Génération d’avant ou plus récente, au même stockage</h2>
-      <div className="qa-wrap" tabIndex={0} role="group" aria-label="Génération d’avant ou plus récente"><table className="qa-table qa-et"><thead><tr><th scope="col">Génération d’avant</th><th scope="col">Plus récente</th><th scope="col">Écart du jour</th></tr></thead>
+      <div className="qa-wrap" tabIndex={0} role="group" aria-label="Génération d’avant ou plus récente"><table className="qa-table qa-et"><Legende t="Génération d’avant ou plus récente" /><thead><tr><th scope="col">Génération d’avant</th><th scope="col">Plus récente</th><th scope="col">Écart du jour</th></tr></thead>
         <tbody>{duels.map((d) => <tr key={d.vieux.nom}><th scope="row"><a href={`/produit/${d.vieux.slug}/`}>{d.vieux.nom}</a><small>{eur(d.vieux.prix)}</small></th><td data-l="Plus récente"><a href={`/produit/${d.neuf.slug}/`}>{d.neuf.nom}</a><small>{eur(d.neuf.prix)}</small></td>
           <td data-l="Écart du jour">{Math.abs(d.moins) < 1 ? "même prix" : d.moins > 0 ? `${eur(d.moins)} de moins pour l’ancienne` : `${eur(-d.moins)} de plus pour l’ancienne`}</td></tr>)}</tbody></table></div>
     </section>}
     {vs.length > 0 && <section aria-labelledby="gs-bas-t"><h2 id="gs-bas-t">Plus bas relevé par version</h2>
       <p className="muted">Tous magasins suivis confondus, une ligne par génération, modèle et stockage (couleurs regroupées). Archives de prix publics comprises, signalées.</p>
-      <div className="qa-wrap" tabIndex={0} role="group" aria-label="Plus bas relevé par version"><table className="qa-table qa-et"><thead><tr><th scope="col">Version</th><th scope="col">Aujourd’hui</th><th scope="col">Plus bas relevé</th><th scope="col">Écart</th></tr></thead>
+      <div className="qa-wrap" tabIndex={0} role="group" aria-label="Plus bas relevé par version"><table className="qa-table qa-et"><Legende t="Plus bas relevé par version" /><thead><tr><th scope="col">Version</th><th scope="col">Aujourd’hui</th><th scope="col">Plus bas relevé</th><th scope="col">Écart</th></tr></thead>
         <tbody>{vs.map((v) => <tr key={v.nom}><th scope="row"><a href={`/produit/${v.slug}/`}>{v.nom}</a><small>{v.fiches} {v.fiches > 1 ? "fiches" : "fiche"}</small></th><td data-l="Aujourd’hui"><b>{eur(v.prix!)}</b><small>{v.chez}</small></td>
           <td data-l="Plus bas relevé">{eur(Math.min(v.bas, v.prix!))}<small>{v.prix! < v.bas ? "aujourd’hui" : `le ${le(v.basLe)}${v.archive ? ", archive" : ""}`} · depuis le {le(v.depuis)}</small></td>
           <td data-l="Écart">{v.etat === "bas" ? <span className="lowtag">Au plus bas</span> : v.etat === "stable" ? "Prix stable" : v.etat === "recent" ? <small>Suivi récent</small> : `+${pc(v.prix! / v.bas - 1)}`}</td></tr>)}</tbody></table></div>

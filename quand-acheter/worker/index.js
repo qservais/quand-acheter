@@ -43,6 +43,8 @@ const retire = (p, env) => {
     if (typeof c === "string") return nl ? `/product/${c}/` : `${fr}/produit/${c}/`;
     if (typeof c === "number") { const r = (nl ? F.rayonsNl : F.rayons)[c]; return nl ? (r ? `/beste-moment-om-te-kopen/${r}/` : "/producten/") : r ? `${fr}/meilleur-moment-pour-acheter/${r}/` : `${fr}/produits/`; }
   }
+  // Variante France : une page « Quand acheter » fermée par un seuil (PS5 : 161 affichages en position 5,9 avant sa fermeture) mène à sa jumelle belge au lieu d'un 404.
+  const q = fr && p.match(/^\/fr(\/quand-acheter\/[a-z0-9-]+)\/?$/); if (q) return `${q[1]}/`;
   return /^(?:\/fr)?\/(?:meilleur-moment-pour-acheter\/jeux-pc|beste-moment-om-te-kopen\/pc-games)\/?$/.test(p) ? rayon : null;
 };
 const gestion = (m, mod) => mod[`onRequest${m[0]}${m.slice(1).toLowerCase()}`] ?? (m === "HEAD" ? mod.onRequestGet : undefined) ?? mod.onRequest;

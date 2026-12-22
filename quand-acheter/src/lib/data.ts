@@ -7,6 +7,7 @@ import { SEULS_NL } from "../../config/langues.mjs";
 import { couleursFr, motsFr, propre, virguleTete } from "../../config/noms-nl.mjs";
 import { verdict, type Ailleurs, type Verdict } from "./score";
 import { PAYS } from "./pays-site";
+import { uneParSlug } from "./doublons";
 
 export type Point = { d: string; p: number; s: number; a?: 1 }; // a: prix archivé
 export type Product = {
@@ -69,6 +70,10 @@ export function allProducts(): Product[] {
     .filter((p) => !SEULS_NL.has(p.merchant)).map((p) => calme(pending({ ...p, name: propre(p.merchant === "bol" ? nomBol(p) : p.name.replace(/\s+/g, " ")) })))
     .filter((p) => p.history?.length)
     .sort((a, b) => a.name.localeCompare(b.name, "fr"));
+  // Un relevé peut recréer une seconde fiche pour une adresse déjà prise : une seule est publiée, sans arrêter la construction.
+  const { gardees, ecartees } = uneParSlug(cache);
+  if (ecartees.length) console.warn(`[fiches] ${ecartees.length} adresse(s) portée(s) par deux fiches, la plus récemment relevée est gardée (scripts/vandenborre-doublons.mjs) : ${ecartees.slice(0, 5).map((p) => `${p.slug} (${p.id})`).join(", ")}${ecartees.length > 5 ? "…" : ""}`);
+  cache = gardees;
   // Photo d'un partenaire affilié (bol, Coolblue…) plutôt que celle d'un magasin non partenaire, pour le même produit (même code EAN).
   const ean = (g: string | null) => (g && /^\d{8,14}$/.test(g) ? g.padStart(14, "0") : null), photo = new Map<string, string>();
   // Défini ici : allProducts() est appelé dès le chargement du module, avant `partenaire` plus bas.

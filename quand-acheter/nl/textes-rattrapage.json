@@ -642,5 +642,6 @@
 "src/components/CycleAnnee.tsx::avr.": "apr.",
 "src/components/CycleAnnee.tsx::juil.": "juli",
 "src/components/CycleAnnee.tsx::sept.": "sep.",
-"src/components/CycleAnnee.tsx::oct.": "okt."
+"src/components/CycleAnnee.tsx::oct.": "okt.",
+"[fiches] {0} adresse(s) portée(s) par deux fiches, la plus récemment relevée est gardée (scripts/vandenborre-doublons.mjs) : {1}{2}": "[fiches] {0} adres(sen) gedragen door twee fiches, de laatst gemeten fiche blijft (scripts/vandenborre-doublons.mjs): {1}{2}"
 }

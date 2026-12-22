@@ -17,7 +17,9 @@ const lettres = (t) => /[A-Za-zÀ-ÿ]{2}|à|^\d+ j$/.test(t.replace(/\{\d+\}/g, 
 // Un texte montré au visiteur : phrase, mot accentué ou mot à majuscule initiale. Le reste (classes, clés, codes) n'est pas traduit.
 const code = /^(use client|\(function.*|[A-Z][a-zA-Z]+List|Content-Type|.*charset=.*|\(.*(?:width|motion).*|[.#][\w-].*|M?\d*[MmLlHhVvCcSsZz0-9 .,-]+)$/;
 const visible = (t) => /^\d+ j$/.test(t) || lettres(t) && !code.test(t) && !/^https?:\/\//.test(t) && !/^[a-z0-9:_/.?=&#-]+$/.test(t) && (/[À-ÿ’]/.test(t) || /\s\S/.test(t.trim()) || /^\s*[A-ZÀ-Ý][a-zà-ÿ]/.test(t) || /^ /.test(t));
-function chercher(f, k, force) { if (f === 'config/icons.mjs' || f === 'src/lib/logos-marques.ts') return undefined; const t = TEXTES[`${f}::${k}`] ?? TEXTES[k]; if (t !== undefined) { vus.add(k); return t; } if (force || visible(k)) { if (!manque.has(k)) manque.set(k, f); } return undefined; }
+// Une espace insécable ajoutée en français (« : », « ? », « € ») ne détache pas un texte de sa traduction : la clé est aussi cherchée sans elles.
+const SANS_INSECABLE = new Map(Object.entries(TEXTES).map(([k, v]) => [k.replaceAll("\u00a0", " "), v]));
+function chercher(f, k, force) { if (f === 'config/icons.mjs' || f === 'src/lib/logos-marques.ts') return undefined; const t = TEXTES[`${f}::${k}`] ?? TEXTES[k] ?? (k.includes("\u00a0") ? SANS_INSECABLE.get(k.replaceAll("\u00a0", " ")) : undefined); if (t !== undefined) { vus.add(k); return t; } if (force || visible(k)) { if (!manque.has(k)) manque.set(k, f); } return undefined; }
 const jsxNet = (t) => { const l = t.split(/\r\n|\n|\r/); if (l.length === 1) return t; return l.map((x, i) => { let y = x.replace(/\t/g, " "); if (i > 0) y = y.replace(/^ +/, ""); if (i < l.length - 1) y = y.replace(/ +$/, ""); return y; }).filter(Boolean).join(" "); };
 function transformer(f, src) {
   for (const [fi, a, b] of PATCHS) if (fi === f) { if (!src.includes(a)) throw new Error(`nl/patchs.mjs : « ${a.slice(0, 80)} » introuvable dans ${f}`); src = src.replaceAll(a, b); }

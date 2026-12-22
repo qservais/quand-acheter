@@ -28,7 +28,9 @@ test("prix anormal : plus de 1,5 fois le plus bas, dit comme tel", () => {
 
 test("archive : « plus bas connu (archive du …) », jamais « relevé »", () => {
   const t = reponse({ ...base, offre, plancher: { prix: "349,00 €", jour: "21 novembre 2025", archive: true, ratio: 1.72 } });
-  assert.match(t, /Le plus bas prix connu pour la famille est 349,00 € \(archive du 21 novembre 2025\) : .* par rapport au plus bas connu\.$/);
+  assert.match(t, /Le plus bas prix connu pour la famille est 349,00 € \(archive du 21 novembre 2025\) : le prix du jour est 72 % au-dessus\.$/);
+  // Une archive ancienne ne suffit pas à dire « anormalement haut » : seul l'écart est donné.
+  assert.doesNotMatch(t, /anormalement|relevé pour la famille/);
   assert.doesNotMatch(t, /plus bas (prix )?relevé/);
 });
 

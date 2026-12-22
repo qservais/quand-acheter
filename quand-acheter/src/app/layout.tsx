@@ -95,7 +95,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <nav aria-label="Informations"><p>Le site</p><a href="/ajouter/">Faire suivre un produit</a><a href="/mes-produits/">Mes produits</a><a href="/a-propos/">À propos</a><a href="/methodologie/">Notre méthode</a><a href="/contact/">Contact</a><a href="/robot/">Robot</a><a href="https://www.google.com/preferences/source?q=quandacheter.com" target="_blank" rel="noopener">Nous ajouter à vos sources Google</a>{OUVERT && <a data-langue="" suppressHydrationWarning href={`${AUTRE}/#langue`} hrefLang={LANGUE === "fr" ? "nl" : "fr"} lang={LANGUE === "fr" ? "nl" : "fr"}>Nederlands</a>}<a href="/confidentialite/">Confidentialité</a><a href="/mentions-legales/">Mentions légales</a></nav>
             <PiedRayons />
           </div>
-          <p className="foot-aff">Certains liens, dont ceux vers Coolblue (réseau Awin) et Bol, sont affiliés et nous rapportent une commission.</p>
+          <p className="foot-aff">Certains liens, dont ceux vers Coolblue (réseau Awin), Bol et Amazon.fr, sont affiliés et nous rapportent une commission. En tant que Partenaire Amazon, nous réalisons un bénéfice sur les achats remplissant les conditions requises.</p>
           {run && <p className="foot-aff">Prix relevés par {SITE_NAME}, mis à jour le <time dateTime={maj}>{new Date(run).toLocaleDateString("fr-BE", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Brussels" })}</time>.</p>}
           <Wordmark className="foot-mark" />
         </footer>

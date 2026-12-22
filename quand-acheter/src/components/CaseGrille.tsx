@@ -11,7 +11,7 @@ const eur = (v: number) => v.toLocaleString("fr-BE", { style: "currency", curren
 function Test({ x, n }: { x: Case; n: number }) {
   const t = x.test!, m = (x.ext ?? "").toLowerCase(), cle = `ab-${m}`;
   const deal = t.produits?.[0], remise = deal ? [...t.paliers].reverse().find(([seuil]) => deal.p >= seuil)?.[1] : undefined;
-  const lien = (v: string) => ({ href: x.href, rel: "sponsored nofollow noopener", target: "_blank", "data-m": x.ext, "data-z": `grille-${m}-${v}`, "data-n": n });
+  const lien = (v: string) => ({ href: x.href, rel: "sponsored nofollow noopener", target: "_blank", "data-m": x.ext, "data-z": `grille-${m}-${v.toLowerCase()}`, "data-n": n });
   const logo = <span className="ab-lg"><img src={t.logo} alt={x.ext} width={132} height={36} loading="lazy" /></span>;
   const titre = (s: string) => <strong className="ab-ti">{s}<span>.</span></strong>;
   return (<aside className="cg ab" aria-label="Offre partenaire" data-v="A" data-ab={cle} data-b={deal && remise ? "1" : undefined}>

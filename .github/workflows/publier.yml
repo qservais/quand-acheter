@@ -108,6 +108,10 @@ jobs:
           if [ "$N" -gt "$MAX_FICHIERS" ]; then echo "::error title=Plafond de fichiers Cloudflare::quandacheter.com : $N fichiers pour 100 000 permis par Cloudflare Workers. Publication refusée avant le dépôt."; exit 1; fi
           if [ "$N" -gt "$ALERTE_FICHIERS" ]; then echo "::warning title=Plafond de fichiers Cloudflare::quandacheter.com : $N fichiers sur les 100 000 permis par Cloudflare Workers (refus au-delà de $MAX_FICHIERS)."; fi
           GROS=$(find out -type f -size +25M | head -3 | tr '\n' ' '); if [ -n "$GROS" ]; then echo "::error title=Fichier trop lourd pour Cloudflare::quandacheter.com : plus de 25 Mio, refusé par Cloudflare Workers : $GROS"; exit 1; fi
+          # Deux autres plafonds qui approchent, signalés avant d'être atteints : 25 Mio par fichier (/api/products.json grossit avec le catalogue)
+          # et 50 000 adresses par fichier sitemap.xml (au-delà, Google refuse le fichier entier).
+          LOURD=$(find out -type f -size +21M | head -3 | tr '\n' ' '); if [ -n "$LOURD" ]; then echo "::warning title=Fichier bientôt trop lourd pour Cloudflare::quandacheter.com : plus de 21 Mio pour 25 permis : $LOURD"; fi
+          U=$(grep -o '<loc>' out/sitemap.xml 2>/dev/null | wc -l); if [ "$U" -gt 45000 ]; then echo "::warning title=Plan du site::quandacheter.com : $U adresses dans sitemap.xml pour 50 000 permises par fichier."; fi
         env: { SITE_URL: "https://quandacheter.com", NODE_OPTIONS: "--max-old-space-size=6144", NEXT_CPUS: "4", PARTAGE_CACHE: "${{ runner.temp }}/partage", FRANCE_EN_LIGNE: "${{ needs.neuf.outputs.france }}" }
       # L'envoi à Cloudflare Workers (réseau) se fait pendant l'élagage et la sauvegarde des images de partage.
       - name: Déposer sur Cloudflare Workers (en arrière-plan)
@@ -193,6 +197,10 @@ jobs:
           if [ "$N" -gt "$MAX_FICHIERS" ]; then echo "::error title=Plafond de fichiers Cloudflare::wanneerkopen.com : $N fichiers pour 100 000 permis par Cloudflare Workers. Publication refusée avant le dépôt."; exit 1; fi
           if [ "$N" -gt "$ALERTE_FICHIERS" ]; then echo "::warning title=Plafond de fichiers Cloudflare::wanneerkopen.com : $N fichiers sur les 100 000 permis par Cloudflare Workers (refus au-delà de $MAX_FICHIERS)."; fi
           GROS=$(find .nl/out -type f -size +25M | head -3 | tr '\n' ' '); if [ -n "$GROS" ]; then echo "::error title=Fichier trop lourd pour Cloudflare::wanneerkopen.com : plus de 25 Mio, refusé par Cloudflare Workers : $GROS"; exit 1; fi
+          # Deux autres plafonds qui approchent, signalés avant d'être atteints : 25 Mio par fichier (/api/products.json grossit avec le catalogue)
+          # et 50 000 adresses par fichier sitemap.xml (au-delà, Google refuse le fichier entier).
+          LOURD=$(find .nl/out -type f -size +21M | head -3 | tr '\n' ' '); if [ -n "$LOURD" ]; then echo "::warning title=Fichier bientôt trop lourd pour Cloudflare::wanneerkopen.com : plus de 21 Mio pour 25 permis : $LOURD"; fi
+          U=$(grep -o '<loc>' .nl/out/sitemap.xml 2>/dev/null | wc -l); if [ "$U" -gt 45000 ]; then echo "::warning title=Plan du site::wanneerkopen.com : $U adresses dans sitemap.xml pour 50 000 permises par fichier."; fi
         env: { NODE_OPTIONS: "--max-old-space-size=6144", NEXT_CPUS: "4", PARTAGE_CACHE: "${{ runner.temp }}/partage", FRANCE_EN_LIGNE: "${{ needs.neuf.outputs.france }}" }
       - name: Déposer sur Cloudflare Workers (en arrière-plan)
         env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_DEPLOY_TOKEN }}", CLOUDFLARE_ACCOUNT_ID: "${{ secrets.CLOUDFLARE_ACCOUNT_ID }}", WRANGLER_SEND_METRICS: "false" }
@@ -255,6 +263,10 @@ jobs:
           if [ "$N" -gt "$MAX_FICHIERS" ]; then echo "::error title=Plafond de fichiers Cloudflare::quandacheter.com/fr/ : $N fichiers pour 100 000 permis par Cloudflare Workers. Publication refusée avant le dépôt."; exit 1; fi
           if [ "$N" -gt "$ALERTE_FICHIERS" ]; then echo "::warning title=Plafond de fichiers Cloudflare::quandacheter.com/fr/ : $N fichiers sur les 100 000 permis par Cloudflare Workers (refus au-delà de $MAX_FICHIERS)."; fi
           GROS=$(find .france/out -type f -size +25M | head -3 | tr '\n' ' '); if [ -n "$GROS" ]; then echo "::error title=Fichier trop lourd pour Cloudflare::quandacheter.com/fr/ : plus de 25 Mio, refusé par Cloudflare Workers : $GROS"; exit 1; fi
+          # Deux autres plafonds qui approchent, signalés avant d'être atteints : 25 Mio par fichier (/api/products.json grossit avec le catalogue)
+          # et 50 000 adresses par fichier sitemap.xml (au-delà, Google refuse le fichier entier).
+          LOURD=$(find .france/out -type f -size +21M | head -3 | tr '\n' ' '); if [ -n "$LOURD" ]; then echo "::warning title=Fichier bientôt trop lourd pour Cloudflare::quandacheter.com/fr/ : plus de 21 Mio pour 25 permis : $LOURD"; fi
+          U=$(grep -o '<loc>' .france/out/fr/sitemap.xml 2>/dev/null | wc -l); if [ "$U" -gt 45000 ]; then echo "::warning title=Plan du site::quandacheter.com/fr/ : $U adresses dans sitemap.xml pour 50 000 permises par fichier."; fi
         env: { SITE_URL: "https://quandacheter.com", NODE_OPTIONS: "--max-old-space-size=6144", NEXT_CPUS: "4" }
       - name: Déposer sur Cloudflare Workers
         env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_DEPLOY_TOKEN }}", CLOUDFLARE_ACCOUNT_ID: "${{ secrets.CLOUDFLARE_ACCOUNT_ID }}", WRANGLER_SEND_METRICS: "false" }

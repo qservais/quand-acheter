@@ -80,12 +80,6 @@ jobs:
         continue-on-error: true
         timeout-minutes: 85
         run: node scripts/listes.mjs
-      - name: Rayons animaux
-        id: animaux
-        if: ${{ !inputs.offres_seules && !inputs.repasse && steps.fait.outputs.oui != '1' && steps.serveur.outputs.animaux != '1' }}
-        continue-on-error: true
-        timeout-minutes: 35
-        run: node scripts/animaux.mjs
       - name: Prix des autres marchands
         id: offres
         if: ${{ !inputs.repasse && steps.fait.outputs.oui != '1' && steps.serveur.outputs.offres != '1' }}
@@ -128,20 +122,6 @@ jobs:
         timeout-minutes: 60
         run: node scripts/collect.mjs
         env: { REPASSE: "1", MAX_MINUTES: "45" }
-      - name: Bricolage (second passage, pour ne pas retarder les prix du matin)
-        id: bricolage
-        if: ${{ inputs.repasse }}
-        continue-on-error: true
-        timeout-minutes: 60
-        run: node scripts/bricolage.mjs
-        env: { BRICO_MINUTES: "50" }
-      - name: IKEA (meubles)
-        id: ikea
-        if: ${{ inputs.repasse }}
-        continue-on-error: true
-        timeout-minutes: 50
-        run: node scripts/ikea.mjs
-        env: { IKEA_MINUTES: "40" }
       - name: Noms néerlandais (wanneerkopen.com)
         id: noms-nl
         if: ${{ inputs.repasse }}
@@ -172,7 +152,7 @@ jobs:
         name: Bilan du relevé par magasin
         if: ${{ !inputs.offres_seules && !inputs.repasse && steps.fait.outputs.oui != '1' }}
         continue-on-error: true
-        run: node scripts/bilan-releve.mjs --sauf ikea,mrbricolage
+        run: node scripts/bilan-releve.mjs
       - name: Commit des nouveaux prix (la publication suit)
         if: ${{ steps.fait.outputs.oui != '1' }}
         run: |

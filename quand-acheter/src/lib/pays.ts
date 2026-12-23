@@ -12,9 +12,8 @@ export { PAYS, type Pays };
 export const AVEC_BOUTIQUES_FR = true;
 type Livre = { id: string; livre?: string[] };
 export const livre = (id: string, pays: Pays = PAYS) => !!([...MERCHANTS, ...SELLERS] as Livre[]).find((m) => m.id === id && m.livre)?.livre?.includes(pays);
-// Meubles IKEA et jeux dématérialisés : aucune autre boutique ne vend ce modèle.
-export const IKEA = new Set(["armoires-dressings", "canapes", "matelas", "lits", "bureaux"]);
-export const sansBoutiques = (cat: string) => cat === "jeux-pc" || IKEA.has(cat);
+// Jeux dématérialisés : aucune autre boutique ne vend ce modèle.
+export const sansBoutiques = (cat: string) => cat === "jeux-pc";
 type Univers = keyof typeof PAR_UNIVERS;
 const UNIVERS: Record<string, Univers> = { "Gros électroménager": "maison", "Maison et cuisine": "maison", "Soin et beauté": "maison", "Bricolage et jardin": "brico", "Meubles": "meubles", "Animaux": "animaux", "Jouets": "jeux", "Cartes à collectionner (TCG)": "jeux", "Sport et loisirs": "sport" };
 const INFO = new Set(["ordinateurs-portables", "ecrans", "pc-bureau", "claviers-souris", "stockage", "routeurs", "imprimantes", "cartes-memoire", "casques-gaming", "jeux-pc"]), MOBILE = new Set(["smartphones", "tablettes", "montres-connectees"]);

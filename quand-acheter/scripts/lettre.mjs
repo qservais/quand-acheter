@@ -77,7 +77,13 @@ for (const langue of ["fr", "nl"]) {
     const l = await brevo("GET", `/contacts/lists/${cfg.liste}`).catch(() => null);
     if (l && (l.totalSubscribers ?? l.uniqueSubscribers) === 0) { console.log(`[lettre] ${langue} : liste Brevo vide, pas d'envoi`); continue; }
   }
-  const c = await brevo("POST", "/emailCampaigns", { name: SOLDES ? `Lettre ${langue} soldes ${auj}` : `Lettre ${langue} ${semaine()}`, subject: sujet, previewText: apercu, sender: { name: T[langue].nom, email: cfg.expediteur }, htmlContent: html, recipients: { listIds: [cfg.liste] } }).catch((e) => { if (/no contacts associated/.test(String(e))) return null; throw e; });
+  // Une seule lettre par nom : l'horloge de secours puis le planificateur GitHub servent parfois le même horaire (deux envois le 17 décembre 2026).
+  const nom = SOLDES ? `Lettre ${langue} soldes ${auj}` : `Lettre ${langue} ${semaine()}`;
+  if (!ESSAI) {
+    const l = await brevo("GET", "/emailCampaigns?type=classic&limit=100&sort=desc&excludeHtmlContent=true").catch((e) => { console.log(`::warning::[lettre] ${langue} : campagnes Brevo illisibles (${e.message}), envoi sans contrôle de doublon`); return null; });
+    if (l?.campaigns?.some((x) => x.name === nom && ["sent", "queued", "in_process"].includes(x.status))) { console.log(`[lettre] ${langue} : « ${nom} » déjà partie, pas de second envoi`); continue; }
+  }
+  const c = await brevo("POST", "/emailCampaigns", { name: nom, subject: sujet, previewText: apercu, sender: { name: T[langue].nom, email: cfg.expediteur }, htmlContent: html, recipients: { listIds: [cfg.liste] } }).catch((e) => { if (/no contacts associated/.test(String(e))) return null; throw e; });
   if (!c) { console.log(`[lettre] ${langue} : aucun abonné dans la liste, pas d'envoi`); continue; }
   if (ESSAI) { await brevo("POST", `/emailCampaigns/${c.id}/sendTest`, { emailTo: [ESSAI] }); console.log(`[lettre] ${langue} : test envoyé (campagne ${c.id})`); continue; }
   await brevo("POST", `/emailCampaigns/${c.id}/sendNow`); console.log(`[lettre] ${langue} : campagne ${c.id} envoyée — « ${sujet} »`);

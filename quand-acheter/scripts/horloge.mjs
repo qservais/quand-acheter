@@ -48,6 +48,30 @@ function tombe(c, d) {
   return c.libreJ ? j && s : j || s; // comme cron : jour du mois OU de la semaine quand les deux sont donnés
 }
 
+// Garde « horaire déjà servi » : node scripts/horloge.mjs deja <fichier du workflow> "<cron>"   (GH_TOKEN, R, GITHUB_RUN_ID, GITHUB_OUTPUT)
+// Le planificateur de GitHub livre parfois un horaire 5 à 20 heures après que cette horloge l'a servi. En première étape d'un passage
+// « schedule », la garde écrit oui=1 si un lancement de l'horloge pour ce même cron (titre de l'exécution « … (horloge <cron>) », donné par
+// run-name dans le workflow), créé depuis la dernière échéance du cron, a réussi ou tourne encore : le passage en retard ne refait rien.
+// Au moindre doute (cron illisible, API muette, titre absent), elle n'écrit rien et le passage a lieu : un doublon vaut mieux qu'un passage manqué.
+if (process.argv[2] === "deja") {
+  const f = process.argv[3], cron = (process.argv[4] ?? "").trim();
+  try {
+    const c = lireCron(cron);
+    let du = null;
+    for (let t = Math.floor(MAINTENANT / MIN) * MIN, n = 0; !du && n < 400 * 24 * 60; t -= MIN, n++) if (tombe(c, new Date(t))) du = new Date(t);
+    if (!du) throw new Error("aucune échéance trouvée");
+    const runs = JSON.parse(gh("api", `repos/${R}/actions/workflows/${f}/runs?per_page=30&event=workflow_dispatch&created=${encodeURIComponent(`>=${du.toISOString().slice(0, 19)}Z`)}`,
+      "--jq", "[.workflow_runs[] | {id, status, conclusion, created_at, display_title}]"));
+    const servi = runs.find((r) => String(r.id) !== String(process.env.GITHUB_RUN_ID) && new Date(r.created_at) >= du
+      && String(r.display_title ?? "").includes(`(horloge ${cron})`) && (r.status !== "completed" || r.conclusion === "success"));
+    if (servi) {
+      console.log(`Horaire « ${cron} » (échéance ${jhm(du)} UTC) déjà servi par l'horloge de secours à ${hm(new Date(servi.created_at))} UTC (exécution ${servi.id}) : ce passage en retard ne fait rien.`);
+      if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, "oui=1\n");
+    } else console.log(`Horaire « ${cron} » (échéance ${jhm(du)} UTC) : pas servi par l'horloge de secours, le passage a lieu.`);
+  } catch (e) { console.log(`Garde « déjà servi » sans réponse (${String(e.stderr || e.message).trim().split("\n")[0]}) : le passage a lieu.`); }
+  process.exit(0);
+}
+
 // Planificateur de GitHub : vivant s'il a lancé quelque chose ces dernières heures.
 let dernierHoraire = "";
 try { dernierHoraire = gh("api", `repos/${R}/actions/runs?event=schedule&per_page=1`, "--jq", ".workflow_runs[0].created_at // \"\""); } catch {}

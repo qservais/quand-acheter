@@ -1,4 +1,6 @@
 name: Alertes de baisse (e-mails)
+# Titre de l'exécution : un lancement de l'horloge de secours porte l'horaire qu'il remplace, lu par la garde « déjà servi » (scripts/horloge.mjs deja).
+run-name: "Alertes de baisse${{ inputs.horloge && format(' (horloge {0})', inputs.horloge) || '' }}"
 # Chaque matin à 8 h 15 (heure belge d'hiver) : e-mails d'alerte de baisse des produits suivis (scripts/alertes.mjs), par Brevo.
 # La clé Brevo est celle des secrets du dépôt (comme les rappels du mois) ; les notifications du navigateur partent du serveur OVH (serveur/alertes.sh).
 # Lancement manuel : « apercu » coché = liste ce qui partirait, sans rien envoyer ni modifier.
@@ -8,7 +10,8 @@ on:
     inputs:
       apercu: { description: "Aperçu seulement (rien n'est envoyé)", type: boolean, default: true }
       horloge: { description: "Horaire remplacé (cron), rempli par l'horloge de secours : passage traité comme programmé", default: "" }
-permissions: { contents: read }
+# actions: read : la garde « déjà servi » lit les exécutions de ce workflow.
+permissions: { contents: read, actions: read }
 concurrency: { group: alertes, cancel-in-progress: false }
 jobs:
   envoyer:
@@ -19,7 +22,17 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
+      # Le planificateur de GitHub livre parfois cet horaire 5 à 20 heures après que l'horloge de secours l'a servi : ce passage en retard
+      # ne renvoie pas d'e-mails en pleine journée. Sans réponse de la garde, le passage a lieu.
+      - name: Horaire déjà servi par l'horloge de secours ?
+        id: deja
+        if: github.event_name == 'schedule'
+        continue-on-error: true
+        timeout-minutes: 2
+        run: node scripts/horloge.mjs deja alertes.yml "$CRON"
+        env: { GH_TOKEN: "${{ github.token }}", R: "${{ github.repository }}", CRON: "${{ github.event.schedule }}" }
       - run: node scripts/alertes.mjs
+        if: steps.deja.outputs.oui != '1'
         env:
           BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
           APERCU: ${{ !inputs.horloge && inputs.apercu || '' }}

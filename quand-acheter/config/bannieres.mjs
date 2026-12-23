@@ -17,6 +17,13 @@
 // Awin n’a pas de bannière Simbye en français (seulement anglais et allemand) : on garde notre case en français.
 // Page mazout et offres hors shopping (énergie, crédit…) : config/partenaires.mjs (carte « Bon à savoir »).
 export const PROMOS = [
+  // Acer BE (Awin 63342) : offres de Noël de sa boutique belge, « jusqu'à 500 € de remise », fin le 5 janvier 2027 à 9 h (relevé sur la page le 23/12/2026).
+  // Avant Joybuy : la première offre prend la première case de la grille. Rayons de l'offre seulement ; pas dans les fiches (ne pas détourner l'achat d'une autre marque).
+  { emplacements: ["rayon", "grille"], du: "2026-12-23", au: "2027-01-04",
+    rayons: ["ordinateurs-portables", "pc-bureau", "ecrans", "projecteurs"],
+    accroche: "−500 €", sous: "remise maximale", etiquette: "Partenaire Acer · jusqu’au 4 janv.", titre: "Les offres de Noël de la boutique Acer",
+    detail: "Portables, PC, écrans et projecteurs, livraison standard gratuite", image: "/bannieres/acer.svg",
+    lien: "https://www.awin1.com/cread.php?awinmid=63342&awinaffid=3171293&ued=https%3A%2F%2Fstore.acer.com%2Ffr-be%2Foffres-speciales", marchand: "Acer", bouton: "Voir les offres", pays: ["BE"] },
   // Joybuy (Awin 123930) : campagne de Noël, coupons −10 € dès 49 € et −49 € dès 199 € sur une sélection, jusqu'au 24 décembre 2026
   // (montants relevés sur la page de la campagne le 15/12). joybuy.nl sert aussi la Belgique : ?language=fr_FR l'ouvre en français.
   // Ciblage : les univers que cite l'offre (high-tech, jouets, beauté, électroménager).

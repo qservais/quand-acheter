@@ -7,7 +7,7 @@ import os from "node:os";
 import path from "node:path";
 import { moinsChere } from "../src/lib/prix-actuel.ts";
 import { lireJson } from "../src/lib/lire-json.ts";
-import { estSuivi } from "../config/merchants.mjs";
+import { estSuivi, lienRemunere } from "../config/merchants.mjs";
 
 // Les listes sont dans l'ordre de offers() : rémunéré d'abord (ordre du bouton d'achat), puis en stock, puis prix.
 test("maxizoo-1340566 : 24,99 € en stock chez Maxi Zoo (non rémunéré), bol à 36,31 € : le moins cher est Maxi Zoo, pas la première de la liste", () => {
@@ -42,6 +42,7 @@ test("lireJson : fichier absent → repli ; fichier abîmé → erreur qui nomme
 test("estSuivi : lien Awin d'une création (bannières LG), et rien de plus large", () => {
   assert.ok(estSuivi("https://www.awin1.com/cread.php?s=5033298&v=129095&q=626856&r=3171293"));
   assert.ok(estSuivi("https://www.awin1.com/cread.php?awinmid=85165&awinaffid=3171293&ued=https%3A%2F%2Fwww.coolblue.be%2Ffr%2Fproduit%2F1"));
+  assert.ok(estSuivi(lienRemunere("acer", "https://store.acer.com/fr-be/offres-speciales")));
   assert.equal(estSuivi("https://www.awin1.com/cread.php?s=5033298&v=129095"), false); // sans notre identifiant (r)
   assert.equal(estSuivi("https://www.awin1.com/cread.php?ued=https%3A%2F%2Fx.be%2F%3Fs%3D1%26v%3D2%26r%3D3"), false);
   assert.equal(estSuivi("https://www.lg.com/be_fr/"), false);

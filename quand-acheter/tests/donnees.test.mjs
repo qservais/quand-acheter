@@ -43,11 +43,12 @@ test("code : les zéros de tête ne font pas deux produits", () => {
   assert.equal(code("0017817852470"), code("17817852470")); assert.equal(code(17817852470), "17817852470");
   assert.notEqual(code("8715946728711"), code("8715946728712")); assert.equal(code(null), null); assert.equal(code(""), "");
 });
-test("vraisemblable : entre la moitié et le double du prix de la fiche", () => {
+test("vraisemblable : entre 0,4 et 2,5 fois le prix de la fiche", () => {
   assert.equal(vraisemblable(0.9, 27.39), false); // litière chez Conrad contre Maxi Zoo
   assert.equal(vraisemblable(949000, 545.7), false); // lave-linge LG
-  assert.equal(vraisemblable(88, 99), true); assert.equal(vraisemblable(50, 100), true); assert.equal(vraisemblable(200, 100), true);
-  assert.equal(vraisemblable(49.99, 100), false); assert.equal(vraisemblable(200.01, 100), false);
+  assert.equal(vraisemblable(88, 99), true); assert.equal(vraisemblable(40, 100), true); assert.equal(vraisemblable(250, 100), true);
+  assert.equal(vraisemblable(153, 319), true); // Electrolux chez un vendeur de bol contre le prix catalogue : écart vrai
+  assert.equal(vraisemblable(39.99, 100), false); assert.equal(vraisemblable(250.01, 100), false);
   assert.equal(vraisemblable(10, undefined), true); // fiche sans prix : rien à comparer
   assert.equal(prixFiche({ history: [{ d: "2026-12-01", p: 80 }, { d: "2026-12-20", p: 99 }, { d: "2025-01-01", p: 10, a: 1 }] }), 99); // un ancien prix d'archive ne sert pas de repère
 });

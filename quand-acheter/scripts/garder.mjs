@@ -17,7 +17,8 @@ export const code = (e) => e ? String(e).replace(/^0+/, "") : e;
 // Prix d'un autre magasin posé sur une fiche par le code-barres : entre la moitié et le double du prix de la fiche. Au-delà, c'est un autre
 // conditionnement sous le même code ou une erreur du flux (litière à 0,90 € contre 27,39 €, lave-linge à 949 000 €) : l'offre n'est pas posée,
 // et celle déjà posée est retirée. Même ordre que offers.mjs (0,55 à 1,8 pour un rapprochement par le nom). Fiche sans prix : rien à comparer.
-export const BORNES = [0.5, 2], prixFiche = (r) => r?.history?.findLast((h) => !h.a)?.p;
+// 0,4 à 2,5 : entre 0,4 et 0,5 les écarts sont souvent vrais (vendeur de bol contre prix catalogue) ; les erreurs nettes sont en dessous (mesure du 23/12/2026 : 41 offres écartées sur 18 508).
+export const BORNES = [0.4, 2.5], prixFiche = (r) => r?.history?.findLast((h) => !h.a)?.p;
 export const vraisemblable = (prix, ref) => !(ref > 0) || (prix >= ref * BORNES[0] && prix <= ref * BORNES[1]);
 export async function ouvrir(marchands) {
   const P = new Map(), gtin = new Map(), OF = path.join(DATA, "offers.json"), db = await lire(OF, { seen: {}, map: {}, offers: {} }), n = { suivis: 0, neufs: 0, compares: 0, ecartes: 0 };

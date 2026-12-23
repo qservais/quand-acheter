@@ -13,6 +13,10 @@ Pages plafonne un site à 20 000 fichiers ; le site en compte près de 20 000. W
 3. Secrets : on les range dans GitHub (`BOL_CLIENT_ID`, `BOL_CLIENT_SECRET` pour le catalogue, `BOL_RAPPORT_ID`, `BOL_RAPPORT_SECRET` pour les ventes, `BREVO_API_KEY`, `PILOTE_MOT_DE_PASSE`), puis le workflow « Secrets des Workers » les recopie dans les deux Workers. Il demande d'abord un jeton à bol pour chaque paire et la range selon sa portée (catalogue ou rapports) : une paire mise sous le mauvais nom ne casse rien.
 4. Domaines : routes `quandacheter.com/*` et `wanneerkopen.com/*` vers les Workers (wrangler.jsonc), faites le 8 décembre 2026 ; les projets Pages ne servent plus et seront supprimés.
 
+## Images de partage sur R2 (23 décembre 2026)
+
+Les aperçus des fiches (`/partage/produit-*.png`, `/delen/produit-*.png`) sont dans le bucket R2 privé `quandacheter-partage` (dossiers `be/` et `nl/`), lus par `worker/index.js` (liaison `PARTAGE`). `publier.yml` les envoie avant le dépôt (`scripts/partage-r2.mjs`, avec `CLOUDFLARE_DEPLOY_TOKEN`), puis les retire de la construction. Si l'envoi échoue, avertissement et images déposées avec le site. Forfait gratuit : 10 Go et un million d'écritures par mois.
+
 ## Fin du secours Cloudflare Pages (15 décembre 2026)
 
 Jusqu'au 14 décembre 2026 inclus (UTC), chaque publication dépose aussi une archive des pages dans la version « site » du dépôt et le commit « Publication du … » fait reconstruire les projets Pages à partir de cette archive (`scripts/publier.mjs`). Les images de partage (`/partage`, `/delen`) ne sont plus dans l'archive : elles pèsent ~1 Go par site.

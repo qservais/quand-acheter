@@ -32,9 +32,12 @@ for (const r of [...P.values()].filter((x) => RETIRES.has(x.merchant))) {
   P.delete(r.id); effacees.push(r.id);
   if (deja) { T.be[vieux.slug] = deja.slug; const b = vieux.nl && slugNl(deja); if (vieux.nl) T.nl[vieux.nl] = b || rang(r.category); n.reunies++; oublier(r.id); continue; }
   if (choix) {
-    const [m, o] = choix, id = idChez(m, r, o), h = [...(o.h ?? []).filter(([d]) => d < o.d).map(([d, p]) => ({ d, p, s: 1 })), { d: o.d, p: o.p, s: 1 }];
+    const [m, o] = choix, id = idChez(m, r, o), courbe = m === "bol" ? bol[r.id]?.h ?? [] : [], jours = new Map([...courbe, ...(o.h ?? []), [o.d, o.p]].map(([d, p]) => [d, p])), h = [...jours].filter(([d]) => d <= o.d).sort(([a], [b]) => a.localeCompare(b)).map(([d, p]) => ({ d, p, s: 1 }));
     const y = { id, slug: r.slug, merchant: m, url: o.u, category: r.category, firstSeen: h[0].d, history: h, name: r.name, brand: r.brand, image: null, gtin: r.gtin, lastSeen: o.d };
     const reste = Object.fromEntries(Object.entries(l).filter(([k]) => k !== m && !RETIRES.has(k)));
+    // Prix d'archives et courbe bol relevés chez les magasins qui restent : rangés sous la nouvelle fiche.
+    for (const t of [an, ar.vu ?? {}]) for (const [k, v] of Object.entries(t)) if (k.startsWith(`${r.id}|`)) { const q = k.slice(r.id.length + 1); if (!RETIRES.has(q)) t[q === m ? id : `${id}|${q}`] ??= v; }
+    if (m !== "bol" && bol[r.id]) bol[id] ??= bol[r.id];
     oublier(r.id); if (Object.keys(reste).length) O[id] = reste;
     if (vieux.nl) T.nl[vieux.nl] = rang(r.category);
     P.set(id, y); if (y.gtin) G.set(code(y.gtin), y); ecrites.push(y); n.reprises[m] = (n.reprises[m] ?? 0) + 1; continue;

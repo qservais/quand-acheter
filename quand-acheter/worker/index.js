@@ -50,6 +50,16 @@ const gestion = (m, mod) => mod[`onRequest${m[0]}${m.slice(1).toLowerCase()}`] ?
 // Fiche retirée : 301 gardé une heure seulement par le navigateur (sans Cache-Control, il peut le garder des mois), car une fiche peut revenir
 // (Vanden Borre, retiré le 15 décembre 2026, est revenu le 21).
 const CACHE_RETRAIT = "public, max-age=3600";
+// Images de partage des fiches (og:image) : sur R2 depuis le 23 décembre 2026 (scripts/partage-r2.mjs), pour rester sous le plafond de fichiers
+// de Workers. Image absente ou R2 en panne : celle de l'accueil, gardée peu de temps.
+const IMAGE = /^\/(?:partage|delen)\/(produit-[^/]+\.png)$/;
+async function image(nom, u, request, env) {
+  const o = await env.PARTAGE.get(`${env.LANGUE === "nl" ? "nl" : "be"}/${nom}`).catch((e) => { console.error(JSON.stringify({ m: "partage", nom, e: String(e) })); return null; });
+  const secours = o ? null : await env.ASSETS.fetch(new Request(new URL(u.pathname.replace(nom, "accueil.png"), u)));
+  if (secours && secours.status !== 200) return new Response(null, { status: 404 });
+  const h = { "Content-Type": "image/png", "Cache-Control": `public, max-age=${o ? 86400 : 600}`, "X-Content-Type-Options": "nosniff" }; if (o) h.ETag = o.httpEtag;
+  return new Response(request.method === "HEAD" ? null : (o ?? secours).body, { headers: h });
+}
 async function repondre(request, env, ctx) {
     const u = new URL(request.url), chemin = u.pathname.replace(/\/+$/, "") || "/", mod = ROUTES[chemin];
     if (!mod) {
@@ -57,6 +67,7 @@ async function repondre(request, env, ctx) {
       // Variante France : une jumelle fermée par un seuil (moins de 3 fiches livrables en France, src/lib/france.ts) mène à la page belge au lieu d'un 404.
       // /fr/quand-acheter/ps5/, que Google servait à la France depuis le 16/12/2026, répondait 404. En 302 : la jumelle peut rouvrir.
       const j = env.PAYS === "FR" && u.pathname.match(/^\/fr(\/(?:quand-acheter|comparer|produit)\/[a-z0-9-]+)\/?$/); if (j) return Response.redirect(new URL(`${j[1]}/`, u).href, 302);
+      const img = u.pathname.match(IMAGE); if (img && env.PARTAGE && /^(GET|HEAD)$/.test(request.method)) return image(img[1], u, request, env);
       // Aucun fichier à cette adresse (wrangler.jsonc : pas de not_found_handling, sinon Cloudflare sert la page 404 sans appeler ce script,
       // et les redirections ci-dessus ne partent jamais) : notre page 404 (celle de /fr/ sur la variante France), avec le code 404.
       const rep = await env.ASSETS.fetch(request); if (rep.status !== 404) return rep;

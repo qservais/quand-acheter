@@ -64,3 +64,13 @@ test("une fonction connue est toujours servie (POST /api/clic sans base : 204)",
   const g = await voir("https://quandacheter.com/api/clic");
   assert.equal(g.status, 405);
 });
+
+test("image de partage d'une fiche : lue dans R2, sinon celle de l'accueil", { skip }, async () => {
+  const lues = [], PARTAGE = { get: async (k) => { lues.push(k); if (k.includes("panne")) throw new Error("R2"); return k.includes("connue") ? { body: "png", httpEtag: '"e"' } : null; } };
+  const ASSETS = { fetch: async (r) => new URL(r.url).pathname.endsWith("/accueil.png") ? new Response("accueil") : new Response("absent", { status: 404 }) };
+  const r = await voir("https://quandacheter.com/partage/produit-connue.png?v=20261223", { PARTAGE, ASSETS });
+  assert.equal(r.status, 200); assert.equal(await r.text(), "png"); assert.equal(r.headers.get("Content-Type"), "image/png"); assert.equal(r.headers.get("Cache-Control"), "public, max-age=86400");
+  await voir("https://wanneerkopen.com/delen/produit-connue.png", { PARTAGE, ASSETS, LANGUE: "nl" });
+  assert.deepEqual(lues, ["be/produit-connue.png", "nl/produit-connue.png"]);
+  for (const n of ["absente", "panne"]) { const s = await voir(`https://quandacheter.com/partage/produit-${n}.png`, { PARTAGE, ASSETS }); assert.equal(await s.text(), "accueil"); assert.equal(s.headers.get("Cache-Control"), "public, max-age=600"); }
+});

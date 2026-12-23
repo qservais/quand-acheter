@@ -105,15 +105,24 @@ jobs:
           kill $VEILLE; echo "Mémoire utilisée au plus fort : $(sort -n /tmp/memoire.log | tail -1) Mo sur $(free -m | awk '/Mem/{print $2}') Mo"
           N=$(find out -type f | wc -l); echo "$N fichiers, $(du -sh out | cut -f1)"
           if [ "$N" -lt 3000 ] || [ ! -f out/index.html ]; then echo "Construction incomplète."; exit 1; fi
-          # Plafond Cloudflare Workers (env du workflow) : refus ici, avant tout dépôt, pour que l'ancienne version reste en ligne entière.
-          if [ "$N" -gt "$MAX_FICHIERS" ]; then echo "::error title=Plafond de fichiers Cloudflare::quandacheter.com : $N fichiers pour 100 000 permis par Cloudflare Workers. Publication refusée avant le dépôt."; exit 1; fi
-          if [ "$N" -gt "$ALERTE_FICHIERS" ]; then echo "::warning title=Plafond de fichiers Cloudflare::quandacheter.com : $N fichiers sur les 100 000 permis par Cloudflare Workers (refus au-delà de $MAX_FICHIERS)."; fi
           GROS=$(find out -type f -size +25M | head -3 | tr '\n' ' '); if [ -n "$GROS" ]; then echo "::error title=Fichier trop lourd pour Cloudflare::quandacheter.com : plus de 25 Mio, refusé par Cloudflare Workers : $GROS"; exit 1; fi
           # Deux autres plafonds qui approchent, signalés avant d'être atteints : 25 Mio par fichier (/api/products.json grossit avec le catalogue)
           # et 50 000 adresses par fichier sitemap.xml (au-delà, Google refuse le fichier entier).
           LOURD=$(find out -type f -size +21M | head -3 | tr '\n' ' '); if [ -n "$LOURD" ]; then echo "::warning title=Fichier bientôt trop lourd pour Cloudflare::quandacheter.com : plus de 21 Mio pour 25 permis : $LOURD"; fi
           U=$(grep -o '<loc>' out/sitemap.xml 2>/dev/null | wc -l); if [ "$U" -gt 45000 ]; then echo "::warning title=Plan du site::quandacheter.com : $U adresses dans sitemap.xml pour 50 000 permises par fichier."; fi
         env: { SITE_URL: "https://quandacheter.com", NODE_OPTIONS: "--max-old-space-size=6144", NEXT_CPUS: "4", PARTAGE_CACHE: "${{ runner.temp }}/partage", FRANCE_EN_LIGNE: "${{ needs.neuf.outputs.france }}" }
+      # Images de partage des fiches : sur R2, hors du plafond de fichiers. Un échec les laisse dans le site (scripts/partage-r2.mjs).
+      - name: Images de partage des fiches vers R2
+        continue-on-error: true
+        timeout-minutes: 25
+        env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_DEPLOY_TOKEN }}", CLOUDFLARE_ACCOUNT_ID: "${{ secrets.CLOUDFLARE_ACCOUNT_ID }}" }
+        run: node scripts/partage-r2.mjs be out/partage
+      - name: Plafond de fichiers
+        run: |
+          N=$(find out -type f | wc -l); echo "$N fichiers à déposer"
+          # Plafond Cloudflare Workers (env du workflow) : refus ici, avant tout dépôt, pour que l'ancienne version reste en ligne entière.
+          if [ "$N" -gt "$MAX_FICHIERS" ]; then echo "::error title=Plafond de fichiers Cloudflare::quandacheter.com : $N fichiers pour 100 000 permis par Cloudflare Workers. Publication refusée avant le dépôt."; exit 1; fi
+          if [ "$N" -gt "$ALERTE_FICHIERS" ]; then echo "::warning title=Plafond de fichiers Cloudflare::quandacheter.com : $N fichiers sur les 100 000 permis par Cloudflare Workers (refus au-delà de $MAX_FICHIERS)."; fi
       # L'envoi à Cloudflare Workers (réseau) se fait pendant l'élagage et la sauvegarde des images de partage.
       - name: Déposer sur Cloudflare Workers (en arrière-plan)
         env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_DEPLOY_TOKEN }}", CLOUDFLARE_ACCOUNT_ID: "${{ secrets.CLOUDFLARE_ACCOUNT_ID }}", WRANGLER_SEND_METRICS: "false" }
@@ -194,15 +203,24 @@ jobs:
           kill $VEILLE; echo "Mémoire utilisée au plus fort : $(sort -n /tmp/memoire.log | tail -1) Mo sur $(free -m | awk '/Mem/{print $2}') Mo"
           N=$(find .nl/out -type f | wc -l); echo "$N fichiers, $(du -sh .nl/out | cut -f1)"
           if [ "$N" -le 3000 ] || [ ! -f .nl/out/index.html ] || [ ! -d .nl/worker ]; then echo "Construction incomplète."; exit 1; fi
-          # Plafond Cloudflare Workers (env du workflow) : refus ici, avant tout dépôt, pour que l'ancienne version reste en ligne entière.
-          if [ "$N" -gt "$MAX_FICHIERS" ]; then echo "::error title=Plafond de fichiers Cloudflare::wanneerkopen.com : $N fichiers pour 100 000 permis par Cloudflare Workers. Publication refusée avant le dépôt."; exit 1; fi
-          if [ "$N" -gt "$ALERTE_FICHIERS" ]; then echo "::warning title=Plafond de fichiers Cloudflare::wanneerkopen.com : $N fichiers sur les 100 000 permis par Cloudflare Workers (refus au-delà de $MAX_FICHIERS)."; fi
           GROS=$(find .nl/out -type f -size +25M | head -3 | tr '\n' ' '); if [ -n "$GROS" ]; then echo "::error title=Fichier trop lourd pour Cloudflare::wanneerkopen.com : plus de 25 Mio, refusé par Cloudflare Workers : $GROS"; exit 1; fi
           # Deux autres plafonds qui approchent, signalés avant d'être atteints : 25 Mio par fichier (/api/products.json grossit avec le catalogue)
           # et 50 000 adresses par fichier sitemap.xml (au-delà, Google refuse le fichier entier).
           LOURD=$(find .nl/out -type f -size +21M | head -3 | tr '\n' ' '); if [ -n "$LOURD" ]; then echo "::warning title=Fichier bientôt trop lourd pour Cloudflare::wanneerkopen.com : plus de 21 Mio pour 25 permis : $LOURD"; fi
           U=$(grep -o '<loc>' .nl/out/sitemap.xml 2>/dev/null | wc -l); if [ "$U" -gt 45000 ]; then echo "::warning title=Plan du site::wanneerkopen.com : $U adresses dans sitemap.xml pour 50 000 permises par fichier."; fi
         env: { NODE_OPTIONS: "--max-old-space-size=6144", NEXT_CPUS: "4", PARTAGE_CACHE: "${{ runner.temp }}/partage", FRANCE_EN_LIGNE: "${{ needs.neuf.outputs.france }}" }
+      # Images de partage des fiches : sur R2, hors du plafond de fichiers. Un échec les laisse dans le site (scripts/partage-r2.mjs).
+      - name: Images de partage des fiches vers R2
+        continue-on-error: true
+        timeout-minutes: 25
+        env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_DEPLOY_TOKEN }}", CLOUDFLARE_ACCOUNT_ID: "${{ secrets.CLOUDFLARE_ACCOUNT_ID }}" }
+        run: node scripts/partage-r2.mjs nl .nl/out/delen
+      - name: Plafond de fichiers
+        run: |
+          N=$(find .nl/out -type f | wc -l); echo "$N fichiers à déposer"
+          # Plafond Cloudflare Workers (env du workflow) : refus ici, avant tout dépôt, pour que l'ancienne version reste en ligne entière.
+          if [ "$N" -gt "$MAX_FICHIERS" ]; then echo "::error title=Plafond de fichiers Cloudflare::wanneerkopen.com : $N fichiers pour 100 000 permis par Cloudflare Workers. Publication refusée avant le dépôt."; exit 1; fi
+          if [ "$N" -gt "$ALERTE_FICHIERS" ]; then echo "::warning title=Plafond de fichiers Cloudflare::wanneerkopen.com : $N fichiers sur les 100 000 permis par Cloudflare Workers (refus au-delà de $MAX_FICHIERS)."; fi
       - name: Déposer sur Cloudflare Workers (en arrière-plan)
         env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_DEPLOY_TOKEN }}", CLOUDFLARE_ACCOUNT_ID: "${{ secrets.CLOUDFLARE_ACCOUNT_ID }}", WRANGLER_SEND_METRICS: "false" }
         run: |

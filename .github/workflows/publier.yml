@@ -49,12 +49,13 @@ jobs:
             ATTENDU=""
             for i in $(seq 1 24); do
               F=$(gh run list -R "$R" -w flux-journee.yml -L 5 --json status --jq '[.[] | select(.status == "in_progress")] | length' 2>/dev/null || echo 0)
-              [ "$F" = 0 ] && break
+              case "$F" in [1-9]*) ;; *) break ;; esac
               [ -z "$ATTENDU" ] && echo "Flux en cours : attente de leur fin."; ATTENDU=1; sleep 15
             done
             if [ -n "$ATTENDU" ]; then sleep 5; git pull -q --ff-only origin main || echo "::warning::main n'a pas pu être relu après les flux : publication du commit lu au départ."; fi
             Q=$(gh run list -R "$R" -w publier.yml -L 10 --json status --jq '[.[] | select(.status == "queued" or .status == "pending" or .status == "waiting" or .status == "requested")] | length' 2>/dev/null || echo 0)
-            if [ "$Q" != 0 ]; then echo "Une autre publication attend déjà son tour : elle publiera main tel qu'il est."; echo "non=1" >> "$GITHUB_OUTPUT"; exit 0; fi
+            # Seul un nombre d'au moins 1 fait laisser la main : une réponse vide ou illisible ne doit jamais empêcher de publier.
+            case "$Q" in [1-9]*) echo "Une autre publication attend déjà son tour : elle publiera main tel qu'il est."; echo "non=1" >> "$GITHUB_OUTPUT"; exit 0 ;; esac
           fi
           SRC=$(git log -1 --format=%H -- quand-acheter ':!quand-acheter/publication.json' ':!quand-acheter/pilote')
           DERNIERE=$(node -p 'JSON.parse(require("fs").readFileSync("quand-acheter/publication.json","utf8")).source ?? ""')

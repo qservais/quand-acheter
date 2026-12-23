@@ -59,6 +59,7 @@ if (age < 26) {
 } else console.log(flux ? `::warning::[flux bol] relevé trop ancien (${flux.genere}), ignoré` : "::warning::[flux bol] pas de relevé du serveur");
 // Flux Awin : un annonceur par marchand du site (champ awin de config/merchants.mjs).
 const awin = await json(path.join(DOSSIER, "awin-flux.json"), null), ageA = awin ? (Date.now() - Date.parse(awin.genere)) / 36e5 : Infinity;
+const PLAFOND = Object.fromEntries(MERCHANTS.filter((m) => m.plafond).map((m) => [m.id, m.plafond]));
 const PAR_MID = Object.fromEntries(MERCHANTS.filter((m) => m.awin && !m.disabled).map((m) => [m.awin, m.id]));
 // Un relevé sans v ≥ 2 a été lu avant que les flux d'occasion soient écartés : il peut mêler prix reconditionnés et neufs.
 if (ageA < 26 && awin.v >= 2) {
@@ -72,7 +73,7 @@ if (ageA < 26 && awin.v >= 2) {
         if (noter(r, { price: prix, inStock: !!stock })) fiches++;
         await fs.writeFile(path.join(DIR, `${r.id}.json`), JSON.stringify(r)); continue;
       }
-      if (!vraisemblable(prix, prixFiche(r))) { ecarter(db, r, m, prix); continue; }
+      if (!vraisemblable(prix, prixFiche(r)) || prix > prixFiche(r) * (PLAFOND[m] ?? Infinity)) { ecarter(db, r, m, prix); continue; }
       const o = db.offers[r.id]?.[m], u = url || o?.u; if (!u) continue;
       (db.offers[r.id] ||= {})[m] = { u, p: prix, s: stock ? 1 : 0, d: today, h: point(o?.h ?? [], prix, 120) }; offres++;
     }

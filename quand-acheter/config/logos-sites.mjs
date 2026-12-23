@@ -4,7 +4,7 @@
 // Écartées après coup, icône floue ou sans rapport : Calor, EA, Elica, Nilfisk, Nothing, Fritel, Medisana, Melitta, Hoover, Rowenta.
 export const MARCHANDS_SITES = {
   dreamland: "dreamland.be", cdiscount: "cdiscount.com", fnac: "fnac.com", darty: "darty.com", boulanger: "boulanger.com",
-  ldlc: "ldlc.com", manomano: "manomano.fr", backmarket: "backmarket.fr", lego: "lego.com", lotana: "lotana.be",
+  ldlc: "ldlc.com", manomano: "manomano.fr", backmarket: "backmarket.fr", lego: "lego.com", lotana: "lotana.be", tink: "tink.be", acer: "acer.com",
 };
 export const MARQUES_SITES = {
   smeg: "smeg.com", philips: "philips.com", aeg: "aeg.com", liebherr: "home.liebherr.com", canon: "canon.be", miele: "miele.be", ryobi: "ryobitools.eu",

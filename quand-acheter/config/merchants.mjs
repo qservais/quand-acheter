@@ -85,10 +85,15 @@ export const MERCHANTS = [
   // Ses prix s'ajoutent, par code-barres, aux fiches existantes (téléviseurs, écrans, électroménager LG) ; aucune fiche créée.
   { id: "lg", livre: ["BE"], name: "LG", country: "BE", origin: "https://www.lg.com", listOnly: true, sansCreation: true, awin: "129095", productUrl: /lg\.com\/be_(fr|nl)\//,
     affiliate: (url) => `https://www.awin1.com/cread.php?awinmid=129095&awinaffid=${process.env.AWIN_AFFID || "3171293"}&ued=${encodeURIComponent(url)}` },
-  // Acer BE (boutique en ligne d'Acer en Belgique, annonceur Awin 63342, accepté le 23 décembre 2026) : pas encore de flux produits chez Awin ce jour-là,
-  // et son site coupe la connexion à notre robot (refus respecté, aucune lecture). Dès qu'un flux paraît, ses prix s'ajoutent, par code-barres, aux fiches existantes.
+  // Acer BE (boutique en ligne d'Acer en Belgique, annonceur Awin 63342, accepté le 23 décembre 2026) : seulement par son flux Awin,
+  // son site coupe la connexion à notre robot (refus respecté, aucune lecture). Ses prix s'ajoutent, par code-barres, aux fiches existantes ; aucune fiche créée.
   { id: "acer", livre: ["BE"], name: "Acer", country: "BE", origin: "https://store.acer.com", listOnly: true, sansCreation: true, awin: "63342", productUrl: /store\.acer\.com\/(fr|nl)-be\//,
     affiliate: (url) => `https://www.awin1.com/cread.php?awinmid=63342&awinaffid=${process.env.AWIN_AFFID || "3171293"}&ued=${encodeURIComponent(url)}` },
+  // tink BE (maison connectée, annonceur Awin 86417) : branché le 23 décembre 2026, seulement par son flux Awin, aucune lecture de son site.
+  // Ses prix s'ajoutent, par code-barres, aux fiches existantes ; aucune fiche créée (site en néerlandais seulement).
+  // plafond : il vend des lots sous le code-barres d'un seul de leurs produits ; au-delà de 1,5 fois le prix de la fiche, l'offre est écartée.
+  { id: "tink", livre: ["BE"], name: "tink", country: "BE", origin: "https://www.tink.be", listOnly: true, sansCreation: true, awin: "86417", plafond: 1.5, productUrl: /tink\.be\/p\//,
+    affiliate: (url) => `https://www.awin1.com/cread.php?awinmid=86417&awinaffid=${process.env.AWIN_AFFID || "3171293"}&ued=${encodeURIComponent(url)}` },
   { id: "steam", livre: ["BE", "FR"], name: "Steam", country: "BE", origin: "https://store.steampowered.com", listOnly: true, productUrl: /store\.steampowered\.com\/app\//, affiliate: (u) => u },
   // Costway (meubles, jardin, jouets, puériculture, animalerie ; Effinity, programme « Costway - Standard & Network », accepté le 10 décembre 2026) : livre la France, pas la Belgique.
   // Fiches France seulement (SEULS_FR) : sur quandacheter.com/fr/ uniquement. Prix et nouvelles fiches par son flux produits Effinity

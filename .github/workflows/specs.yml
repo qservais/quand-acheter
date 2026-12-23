@@ -29,6 +29,8 @@ jobs:
         run: |
           git config user.name "quandacheter-bot"
           git config user.email "actions@users.noreply.github.com"
+          # Rien d'abîmé ne part sur main : chaque JSON de data/ se lit et aucun n'a perdu plus de 20 % de ses entrées (scripts/verifier-donnees.mjs).
+          node scripts/verifier-donnees.mjs
           git add data/specs
           if git diff --cached --quiet; then echo "Aucune fiche neuve."; exit 0; fi
           git commit -qm "[CF-Pages-Skip] Fiches techniques bol $(date -u +%FT%H:%MZ)"

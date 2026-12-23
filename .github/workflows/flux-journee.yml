@@ -58,6 +58,8 @@ jobs:
         run: |
           git config user.name "quandacheter-bot"
           git config user.email "actions@users.noreply.github.com"
+          # Rien d'abîmé ne part sur main : chaque JSON de data/ se lit et aucun n'a perdu plus de 20 % de ses entrées (scripts/verifier-donnees.mjs).
+          node scripts/verifier-donnees.mjs
           git add data
           # meta.json seul (heure du flux lu) : rien de neuf à publier.
           if git diff --cached --quiet -- . ':!data/meta.json'; then echo "Aucun prix changé."; exit 0; fi

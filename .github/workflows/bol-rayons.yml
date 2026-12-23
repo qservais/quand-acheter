@@ -25,6 +25,8 @@ jobs:
         run: |
           git config user.name "quandacheter-bot"
           git config user.email "actions@users.noreply.github.com"
+          # Rien d'abîmé ne part sur main : chaque JSON de data/ se lit et aucun n'a perdu plus de 20 % de ses entrées (scripts/verifier-donnees.mjs).
+          node scripts/verifier-donnees.mjs
           git add data
           git diff --cached --quiet || (git commit -m "[CF-Pages-Skip] Rayons bol : $RAYONS")
           # Un ajout manuel (bol-rayons.yml) peut tourner en même temps que le relevé : en cas de conflit sur un même fichier, on garde la version de ce passage.

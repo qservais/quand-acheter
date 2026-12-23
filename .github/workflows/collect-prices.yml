@@ -167,11 +167,19 @@ jobs:
         if: ${{ steps.fait.outputs.oui != '1' }}
         continue-on-error: true
         run: node scripts/snapshot.mjs
+      # Bilan par magasin : sortie 1 si le relevé du jour est vide (aucune fiche revue), signalée par l'étape finale ; un magasin tombé de plus de la moitié est dit par la veille.
+      - id: bilan
+        name: Bilan du relevé par magasin
+        if: ${{ !inputs.offres_seules && !inputs.repasse && steps.fait.outputs.oui != '1' }}
+        continue-on-error: true
+        run: node scripts/bilan-releve.mjs --sauf ikea,mrbricolage
       - name: Commit des nouveaux prix (la publication suit)
         if: ${{ steps.fait.outputs.oui != '1' }}
         run: |
           git config user.name "quandacheter-bot"
           git config user.email "actions@users.noreply.github.com"
+          # Rien d'abîmé ne part sur main : chaque JSON de data/ se lit et aucun n'a perdu plus de 20 % de ses entrées (scripts/verifier-donnees.mjs).
+          node scripts/verifier-donnees.mjs
           git add data
           git diff --cached --quiet || (git commit -m "[CF-Pages-Skip] Relevé des prix $(date -u +%F)")
           # Un ajout manuel (bol-rayons.yml) peut tourner en même temps que le relevé : en cas de conflit sur un même fichier, on garde la version de ce passage.

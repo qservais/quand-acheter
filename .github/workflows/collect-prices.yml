@@ -22,21 +22,25 @@ jobs:
         with: { node-version: 22 }
       - id: fait
         name: Déjà relevé aujourd'hui ?
+        # PROGRAMME : passage programmé (horaire de GitHub ou horloge de secours).
+        env: { PROGRAMME: "${{ (github.event_name == 'schedule' || inputs.horloge != '') && '1' || '' }}" }
         run: |
           J=$(node -p "try{JSON.parse(require('fs').readFileSync('data/meta.json')).lastRun.slice(0,10)}catch{''}")
-          if { [ "${{ github.event_name }}" = "schedule" ] || [ -n "${{ inputs.horloge }}" ]; } && [ "$J" = "$(date -u +%F)" ]; then echo "oui=1" >> $GITHUB_OUTPUT; echo "Relevé du jour déjà fait."; fi
+          if [ -n "$PROGRAMME" ] && [ "$J" = "$(date -u +%F)" ]; then echo "oui=1" >> $GITHUB_OUTPUT; echo "Relevé du jour déjà fait."; fi
       - name: Demandes des visiteurs
+        id: demandes
         if: ${{ !inputs.offres_seules && !inputs.repasse && steps.fait.outputs.oui != '1' }}
         continue-on-error: true
         timeout-minutes: 8
         run: node scripts/demandes.mjs
       - name: Prix des flux marchands bol et Awin (lus chaque nuit par le serveur OVH, branche donnees-bol)
+        id: flux
         if: ${{ !inputs.offres_seules && !inputs.repasse && steps.fait.outputs.oui != '1' }}
         continue-on-error: true
         timeout-minutes: 10
         run: |
           D=$RUNNER_TEMP/donnees-bol
-          git fetch -q --depth 1 origin donnees-bol || { echo "Pas de branche donnees-bol."; exit 0; }
+          git fetch -q --depth 1 origin donnees-bol || { echo "::warning title=Flux bol et Awin::Branche donnees-bol illisible : les prix des flux ne sont pas appliqués à ce relevé."; exit 0; }
           git worktree add -q --detach "$D" FETCH_HEAD
           node scripts/bol-flux-appliquer.mjs "$D"
           # Codes-barres suivis et lecteur à jour pour la nuit suivante.
@@ -47,6 +51,7 @@ jobs:
       # Flux produits Effinity (Costway…) : lus ici, GitHub atteint products.effinity.fr ; rien à installer sur le serveur. Prix du jour et nouvelles fiches
       # (France seulement pour Costway). Un refus de l'API (même demande deux fois dans l'heure) est repris en journée par flux-journee.yml.
       - name: Flux produits Effinity (Costway, fiches France seulement)
+        id: effinity
         if: ${{ !inputs.offres_seules && !inputs.repasse && steps.fait.outputs.oui != '1' }}
         continue-on-error: true
         timeout-minutes: 10
@@ -61,7 +66,7 @@ jobs:
         timeout-minutes: 10
         run: |
           D=$RUNNER_TEMP/donnees-releve
-          git fetch -q --depth 1 origin donnees-releve || { echo "Pas de branche donnees-releve."; exit 0; }
+          git fetch -q --depth 1 origin donnees-releve || { echo "::warning title=Relevés du serveur::Branche donnees-releve illisible : relevés du serveur non repris, GitHub les refait lui-même."; exit 0; }
           git worktree add -q --detach "$D" FETCH_HEAD
           node scripts/releve-fusion.mjs "$D"
       - id: releve
@@ -70,33 +75,39 @@ jobs:
         run: node scripts/collect.mjs
         env: { DISCOVER: "${{ inputs.decouverte && '1' || '' }}", PER_CATEGORY: "60", MAX_MINUTES: "105" }
       - name: Vanden Borre (pages de rayon)
+        id: vandenborre
         if: ${{ !inputs.offres_seules && !inputs.repasse && steps.fait.outputs.oui != '1' }}
         continue-on-error: true
         timeout-minutes: 85
         run: node scripts/listes.mjs
       - name: Rayons animaux
+        id: animaux
         if: ${{ !inputs.offres_seules && !inputs.repasse && steps.fait.outputs.oui != '1' && steps.serveur.outputs.animaux != '1' }}
         continue-on-error: true
         timeout-minutes: 35
         run: node scripts/animaux.mjs
       - name: Prix des autres marchands
+        id: offres
         if: ${{ !inputs.repasse && steps.fait.outputs.oui != '1' && steps.serveur.outputs.offres != '1' }}
         continue-on-error: true
         timeout-minutes: 50
         run: node scripts/offers.mjs
         env: { DISCOVER: "${{ inputs.decouverte && '1' || '' }}", OFFER_MINUTES: "35" }
       - name: Rayons bol (catalogue)
+        id: bol
         if: ${{ !inputs.offres_seules && !inputs.repasse && steps.fait.outputs.oui != '1' }}
         continue-on-error: true
         timeout-minutes: 30
         run: node scripts/bol.mjs
       - name: Historique bol
+        id: bolhist
         if: ${{ !inputs.offres_seules && !inputs.repasse && steps.fait.outputs.oui != '1' && steps.serveur.outputs.bolhist != '1' }}
         continue-on-error: true
         timeout-minutes: 40
         run: node scripts/bolhist.mjs
       # Photos bol trouvées chaque heure par le serveur OVH (serveur/photos.sh) : reprises d'abord, pour ne pas les redemander.
       - name: Photos bol du serveur (branche donnees-photos)
+        id: photos-serveur
         if: ${{ !inputs.offres_seules && !inputs.repasse && steps.fait.outputs.oui != '1' }}
         continue-on-error: true
         run: |
@@ -105,46 +116,54 @@ jobs:
           git worktree add -q --detach "$D" FETCH_HEAD
           node scripts/photos-fusion.mjs "$D"
       - name: Photos en grand (bol, Vanden Borre)
+        id: photos
         if: ${{ !inputs.offres_seules && !inputs.repasse && steps.fait.outputs.oui != '1' }}
         continue-on-error: true
         timeout-minutes: 15
         run: node scripts/photos.mjs
       - name: Second passage Coolblue
+        id: repasse
         if: ${{ inputs.repasse }}
         continue-on-error: true
         timeout-minutes: 60
         run: node scripts/collect.mjs
         env: { REPASSE: "1", MAX_MINUTES: "45" }
       - name: Bricolage (second passage, pour ne pas retarder les prix du matin)
+        id: bricolage
         if: ${{ inputs.repasse }}
         continue-on-error: true
         timeout-minutes: 60
         run: node scripts/bricolage.mjs
         env: { BRICO_MINUTES: "50" }
       - name: IKEA (meubles)
+        id: ikea
         if: ${{ inputs.repasse }}
         continue-on-error: true
         timeout-minutes: 50
         run: node scripts/ikea.mjs
         env: { IKEA_MINUTES: "40" }
       - name: Noms néerlandais (wanneerkopen.com)
+        id: noms-nl
         if: ${{ inputs.repasse }}
         continue-on-error: true
         timeout-minutes: 25
         run: node scripts/noms-nl.mjs
         env: { NL_MINUTES: "18" }
       - name: Prix maximum officiel du mazout (SPF Économie, Statbel)
+        id: mazout
         if: ${{ steps.fait.outputs.oui != '1' }}
         continue-on-error: true
         timeout-minutes: 5
         run: node scripts/mazout.mjs
       # Dates des prochaines sorties de cartes à collectionner, relues sur les pages officielles des éditeurs (data/tcg-sorties.json).
       - name: Prochaines sorties des cartes à collectionner
+        id: tcg
         if: ${{ steps.fait.outputs.oui != '1' }}
         continue-on-error: true
         timeout-minutes: 5
         run: node scripts/tcg-sorties.mjs
       - name: Photographie du baromètre
+        id: barometre
         if: ${{ steps.fait.outputs.oui != '1' }}
         continue-on-error: true
         run: node scripts/snapshot.mjs
@@ -167,6 +186,13 @@ jobs:
         continue-on-error: true
         run: gh workflow run relance.yml -R "$GITHUB_REPOSITORY" --ref main
         env: { GH_TOKEN: "${{ github.token }}" }
+      # Chaque étape de relevé continue après une erreur (continue-on-error : une source en panne n'empêche ni les autres sources ni l'enregistrement),
+      # mais le passage finit en échec, avec le nom des étapes tombées, si l'une d'elles a échoué ou dépassé son délai (avant : seule l'étape
+      # « releve » comptait, les autres pouvaient tomber sans que rien ne le montre). Seules les étapes qui portent un id comptent, pas le ménage de fin.
       - name: Signaler un relevé raté
-        if: steps.releve.outcome == 'failure'
-        run: exit 1
+        if: ${{ !cancelled() }}
+        env: { ETAPES: "${{ toJSON(steps) }}" }
+        run: |
+          RATEES=$(echo "$ETAPES" | jq -r '[to_entries[] | select(.value.outcome == "failure") | .key] | join(", ")')
+          if [ -n "$RATEES" ]; then echo "::error title=Relevé incomplet::Étapes en échec : $RATEES. Les autres prix sont enregistrés."; exit 1; fi
+          echo "Aucune étape de relevé en échec."

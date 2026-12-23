@@ -34,4 +34,6 @@ jobs:
           git commit -qm "[CF-Pages-Skip] Fiches techniques bol $(date -u +%FT%H:%MZ)"
           # Les flux (bol-flux-appliquer.mjs) écrivent aussi dans data/specs (descriptions et infos des magasins) : en cas de conflit sur une même ligne,
           # la version de ce passage est gardée (elle reprend ces champs tels qu'ils étaient lus ; le passage suivant des flux les remet à jour).
-          for i in 1 2 3 4; do { git pull -q --rebase --autostash || { git rebase --abort 2>/dev/null; git pull -q --rebase -X theirs --autostash; }; } && git push -q && break; sleep 15; done
+          # Quatre essais ratés : échec visible (avant, le passage finissait vert sans avoir rien enregistré).
+          for i in 1 2 3 4; do { git pull -q --rebase --autostash || { git rebase --abort 2>/dev/null; git pull -q --rebase -X theirs --autostash; }; } && git push -q && exit 0; sleep 15; done
+          echo "::error title=Fiches techniques non enregistrées::git push refusé quatre fois."; exit 1

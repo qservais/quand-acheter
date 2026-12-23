@@ -24,6 +24,25 @@ Le bilan du lundi ajoute : les 5 chiffres sur 7 jours comparés à la semaine d'
 
 ---
 
+## 2026-12-23 — normal
+
+**État** : ✅ tout tourne. Relevé fait (`lastRun` 23/12 04:13, 4 relevés réussis depuis hier), flux bol (07:45) et flux bol/Awin appliqués, publications réussies (4, plus 4 annulées par la suivante, normal), les deux sites en 200. Aucun ticket `alerte`.
+**Chiffres d'hier (22/12)** : 179 visites BE dans Web Analytics (12 la veille ; 173 en « direct », et 317 visites d'Allemagne : surtout des robots) · **18 clics** (8 la veille) · 100 % payés (bol 9, Amazon.fr 4, DreamLand 3, Coolblue 1, Vanden Borre 1) · relevé ok · publication ok. 17 clics viennent de quandacheter.com, 1 de wanneerkopen.com. Awin : 0 vente sur 7 jours. bol : 7 ventes ouvertes sur 7 jours, rapport importé hier (22:46). Daisycon : LEGO et Lotana acceptés, 8 en attente, 0 vente. Objectif ×3 : 18 clics payés (base 56 : ×0,32 ; cible 170) ; 7 ventes sur 7 jours (base 8 : ×0,9 ; cible 24). Premier jour complet avec le compteur sans robots (#456).
+**Le propriétaire a fusionné 9 PR depuis hier matin** (#456, #471 à #482) : compteur sans robots, guides étoffés, Vanden Borre une fiche par produit, audit SEO-GEO, pages d'entrée (bouton marchand sur `/baisses/`, `/soldes/dates/` devient le calendrier des périodes suivantes), images de partage sur R2, lettre du jeudi, et retrait des magasins sans affiliation (IKEA, Zooplus, Maxi Zoo, Mr Bricolage, #482).
+**Contrôle des actions passées** :
+- #408 titre « Décrivez votre besoin » — attendu : `#bs-t` sort des clics morts — constaté : absent des frustrations du 16 au 22/12 (tenu).
+- #469 Amazon.fr — 4 clics hier (11 par jour avant le 21/12). Contrôle : 26/12 (pas encore).
+- #466 liens Awin sur wanneerkopen.com — 1 clic depuis wanneerkopen.com hier. Contrôle : 29/12 (pas encore).
+- #460 verdict cliquable — `div.pp-call` : 12 morts + 2 rageurs sur 7 jours (18 + 2 hier), en baisse. Contrôle : 27/12.
+- #461 / #455 liens bol NL — contrôle : 26/12 et 27/12. #437 Conrad BE — contrôle : 24/12. #185 pages soldes — positions le 24/12.
+**Fait aujourd'hui** : pas de PR. Le premier candidat de `OBJECTIFS.md` (`/soldes/dates/`) a été retravaillé par le propriétaire cette nuit (d6911b27c), et fiches, soldes, guides et pages d'entrée ont tous changé en 48 h : on mesure d'abord. #463 fermé (réponse du propriétaire : il reste affilié en France, Amazon.fr est revenu par #469).
+**En attente du propriétaire** : rien.
+**Réponses au propriétaire** : #463 — « France je suis tjrs affilié » : lu, rien à changer, ticket fermé. Aucune demande sur la page pilote.
+**À noter** : la liste Awin du relevé met La Redoute, Fnac, AEG BE et Maxi Zoo en « refusés » (déjà le 21/12), alors que `OBJECTIFS.md` (section 2) les dit encore en attente. Le pilote ne modifie pas cette section ; à corriger par le propriétaire s'il le souhaite.
+**Usage** : inutilisable cette semaine. 1 018 entrées « directes » sur wanneerkopen.com, et sur ordinateur 87,5 % de rebond avec 79,8 % des vues « lues jusqu'en bas » en 8 secondes : ce sont des robots, que le compteur d'usage ne filtre pas encore (#456 ne filtre que les clics). Sur téléphone, plus fiable : 669 vues, rebond 28,7 %, 36,7 % des clics des fiches au premier écran (32,6 % le 19/12). 3 clics morts sur `#__next_error__` de `/produits/` : non reproduit (3 adresses testées sans erreur).
+**Recherche** : 508 clics en 28 jours sur quandacheter.com (468 hier), position 13,3 ; wanneerkopen.com 59. « solde janvier 2027 belgique » : 328 affichages, position 8,8, et 4 autres recherches « soldes … 2027 » entre 8,7 et 9,2. « ikea belgique » (288 affichages) ne sert plus : IKEA est retiré.
+**Prochaine idée** : demain 24/12, contrôle des positions des recherches « soldes » (#185, #371) et de Conrad (#437) ; si le compteur d'usage reste envahi de robots, proposer d'y appliquer le même filtre que #456.
+
 ## 2026-12-22 — normal (premier jour)
 
 **État** : ✅ tout tourne. Relevé fait (`lastRun` 22/12 02:51, relevé de 07:50 réussi), flux bol (07:45) et flux bol/Awin appliqués (06:45), publications réussies (05:53, 06:50, 06:54 ; plusieurs annulées par la suivante, normal), les deux sites en 200.

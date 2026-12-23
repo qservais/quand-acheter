@@ -4,12 +4,13 @@
 // Le serveur OVH en lit aussi 150 par heure (serveur/photos.sh).
 import fs from "node:fs/promises";
 import path from "node:path";
-import { DATA, json, sleep } from "./garder.mjs";
+import { DATA, sleep } from "./garder.mjs";
+import { ecrire as ecrireFichier, lire } from "./fichiers.mjs";
 const FICHIER = path.join(DATA, "photos.json"), BASE = process.env.BOL_URL || "https://quandacheter.com/api/bol";
 const BUDGET = Number(process.env.BOL_PHOTOS ?? 300), FIN = Date.now() + 10 * 60e3;
-const db = await json(FICHIER, {}), produits = [];
+const db = await lire(FICHIER, {}), produits = [];
 for (const f of await fs.readdir(path.join(DATA, "products"))) if (f.endsWith(".json")) produits.push(JSON.parse(await fs.readFile(path.join(DATA, "products", f), "utf8")));
-const ecrire = () => fs.writeFile(FICHIER, JSON.stringify(Object.fromEntries(Object.entries(db).sort(([a], [b]) => a.localeCompare(b)))) + "\n");
+const ecrire = () => ecrireFichier(FICHIER, JSON.stringify(Object.fromEntries(Object.entries(db).sort(([a], [b]) => a.localeCompare(b)))) + "\n");
 
 // bol : par paquets de 10 codes-barres, une pause de 1,5 s entre deux paquets (appels comptés par bol).
 const bol = produits.filter((p) => p.merchant === "bol" && /^\d{13}$/.test(p.gtin ?? "") && !(p.id in db)).slice(0, BUDGET);

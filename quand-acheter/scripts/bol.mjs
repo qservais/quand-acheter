@@ -10,7 +10,8 @@ import { PRIORITAIRES } from "../config/bol-prioritaires.mjs";
 import { JOYBUY } from "../config/bol-joybuy.mjs";
 import { CATEGORIES } from "../config/categories.mjs";
 import { pasNeuf, sameBol } from "./match-bol.mjs";
-import { DATA, json, ouvrir, sleep, today } from "./garder.mjs";
+import { DATA, ouvrir, sleep, today } from "./garder.mjs";
+import { ecrire, lire } from "./fichiers.mjs";
 const BASE = process.env.BOL_URL || "https://quandacheter.com/api/bol", NL = path.join(DATA, "nl.json"), ETAT = path.join(DATA, "bol-rayons.json");
 // BOL_RAYONS=dessertes,lego : seulement ces rayons (passage manuel, workflow bol-rayons.yml), lus même s'ils l'ont déjà été aujourd'hui.
 const SEULS = new Set((process.env.BOL_RAYONS || "").split(",").map((x) => x.trim()).filter(Boolean));
@@ -21,7 +22,7 @@ const erreur = async (r) => (r.status === 503 ? ` (${(r.code = (await r.json().c
 // Arrêt du passage : notre plafond, pause demandée par bol, jeton refusé, ou clé absente (204). « indisponible » : on passe à la suite.
 const arreter = (r) => r.status === 204 || (r.status === 503 && r.code !== "indisponible");
 async function main() {
-  const { P, garder, fermer, n } = await ouvrir(["bol"]), db = await json(NL, { rayons: {}, p: {} }), etat = await json(ETAT, {}); db.p ??= {};
+  const { P, garder, fermer, n } = await ouvrir(["bol"]), db = await lire(NL, { rayons: {}, p: {} }), etat = await lire(ETAT, {}); db.p ??= {};
   // Noms des fiches des autres marchands, par rayon.
   const ailleurs = new Map(); for (const p of P.values()) if (p.merchant !== "bol") (ailleurs.get(p.category) ?? ailleurs.set(p.category, []).get(p.category)).push(p.name);
   const L = Object.entries(RAYONS_BOL).flatMap(([r, x]) => x.cats.map((c) => [r, c, x])).filter(([r, c]) => SEULS.size ? SEULS.has(r) : etat[`${r}|${c}`] !== today).sort(([a, b], [c, d]) => (etat[`${a}|${b}`] ?? "").localeCompare(etat[`${c}|${d}`] ?? ""));
@@ -98,7 +99,7 @@ async function main() {
     if (gardes >= max || complet) etat[`${cat}|${bcat}`] = today;
   }
   await fermer(); await fs.writeFile(ETAT, JSON.stringify(Object.fromEntries(Object.entries(etat).sort()), null, 0).replace(/,"/g, ',\n"') + "\n");
-  if (noms) await fs.writeFile(NL, JSON.stringify({ rayons: db.rayons, p: Object.fromEntries(Object.entries(db.p).sort(([a], [b]) => a.localeCompare(b))) }, null, 0).replace(/(\],|\{)"(?=[a-z]+-)/g, '$1\n"') + "\n");
+  if (noms) await ecrire(NL, JSON.stringify({ rayons: db.rayons, p: Object.fromEntries(Object.entries(db.p).sort(([a], [b]) => a.localeCompare(b))) }, null, 0).replace(/(\],|\{)"(?=[a-z]+-)/g, '$1\n"') + "\n");
   console.log(`[bol] ${pages} pages, ${lus} produits gardés, ${n.suivis} relevés dont ${n.neufs} nouveaux, ${n.compares} ajoutés à une fiche existante (code-barres), ${doublons} déjà suivis ailleurs, ${ecartes} écartés, ${noms} noms néerlandais${stop ? ", arrêt (bol indisponible ou limite)" : ""}`);
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === new URL(import.meta.url).pathname) main().catch((x) => { console.error(x); process.exit(1); });

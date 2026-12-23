@@ -1,7 +1,7 @@
 // Analyse des liens envoyés par les visiteurs. Chaque lien est revérifié ici : la file publique n'est jamais crue sur parole.
 import fs from "node:fs/promises";
 import path from "node:path";
-import { MERCHANTS } from "../config/merchants.mjs";
+import { estRemunere, MERCHANTS } from "../config/merchants.mjs";
 import { categorize, CATEGORIES, EXCLUDE } from "../config/categories.mjs";
 import { parseLink } from "../config/links.mjs";
 import { extractProduct, idOf, robots, slugify } from "./collect.mjs";
@@ -50,6 +50,8 @@ async function main() {
     // Même adresse déjà comparée pour un produit suivi.
     const jumeau = Object.entries(offers.map?.[l.shop] ?? {}).find(([, us]) => us.some((u) => parseLink(u).id === id))?.[0], rj = jumeau && await json(path.join(DATA, "products", `${jumeau}.json`), null); if (rj) { db[id] = { s: "suivi", slug: rj.slug, d: today }; continue; }
     if (ajoutes >= PAR_JOUR || lus >= PAR_JOUR * 2 || suivis + ajoutes >= TOTAL) { db[id] ??= { s: "attente", d: today }; continue; }
+    // Pas de fiche chez un magasin qui ne nous rémunère pas (décision du propriétaire, 23 décembre 2026).
+    if (!estRemunere(m.id)) { db[id] = { s: "refus", r: "fiche", d: today }; continue; }
     const ok = (regles[m.id] ??= await robots(m.origin)); if (!ok || !ok(l.url)) { db[id] = { s: "refus", r: "robots", d: today }; continue; }
     const { html, finale } = await page(l.url); lus++; await sleep(1500);
     if (!html) { const t = (vu?.t ?? 0) + 1; db[id] = t >= 3 ? { s: "refus", r: "fiche", d: today } : { s: "attente", t, d: today }; continue; }

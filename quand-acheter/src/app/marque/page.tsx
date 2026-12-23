@@ -8,7 +8,7 @@ type M = { c: Collection; n: number; from: number };
 // Les marques d'un groupe de rayons, les mieux fournies d'abord.
 const dans = (l: Collection[], cats: Set<string>, max: number): M[] => l.map((c) => { const ici = facts(c.items).here.filter((p) => cats.has(p.category)); return { c, n: ici.length, from: Math.min(...ici.map(price)) }; }).filter((x) => x.n > 0).toSorted((a, b) => Number(!phare(a)) - Number(!phare(b)) || b.n - a.n).slice(0, max);
 // Les marques que les gens cherchent d'abord ; les autres suivent, les mieux fournies en tête.
-const PHARES = ["apple", "samsung", "sony", "lg", "dyson", "philips", "bose", "garmin", "nintendo", "microsoft", "hp", "lenovo", "asus", "canon", "bosch", "de-longhi", "miele", "ikea", "xiaomi", "jbl", "google", "dji", "nespresso", "krups", "seb", "tefal", "braun", "makita", "royal-canin"];
+const PHARES = ["apple", "samsung", "sony", "lg", "dyson", "philips", "bose", "garmin", "nintendo", "microsoft", "hp", "lenovo", "asus", "canon", "bosch", "de-longhi", "miele", "xiaomi", "jbl", "google", "dji", "nespresso", "krups", "seb", "tefal", "braun", "makita", "royal-canin"];
 const rang = (slug: string) => { const i = PHARES.indexOf(slug); return i < 0 ? 99 : i; };
 // Une marque connue passe devant seulement si le rayon en a assez.
 const phare = (m: M) => rang(m.c.slug) < 99 && m.n >= 5;

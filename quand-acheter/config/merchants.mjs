@@ -20,6 +20,10 @@ export const daisycon = (programme, chemin) => suiviDaisycon(DAISYCON.find((x) =
 // Domaines de suivi Daisycon admis dans SUIVI : ceux déjà vus, plus ceux des programmes acceptés.
 const HOTES_DAISYCON = [...new Set(["jdt8.net", "bdt9.net", ...DAISYCON.map((x) => { try { return new URL(String(x.lien).replace(/^\/\//, "https://")).hostname; } catch { return ""; } })])].filter((h) => /^[a-z0-9.-]+\.[a-z]+$/.test(h)).map((h) => h.replace(/\./g, "\\."));
 
+// Magasins retirés le 23 décembre 2026 : aucun lien rémunéré chez eux (décision du propriétaire : pas de fiche sans affiliation). Leurs fiches et leurs
+// offres sont ôtées par scripts/retirer-magasins.mjs, et un ancien dépôt du serveur ne les remet pas (scripts/releve-fusion.mjs). Un programme
+// accepté (Zooplus BE et Maxi Zoo sont en attente chez Awin) : les ôter d'ici, puis brancher leur flux comme les autres annonceurs Awin.
+export const RETIRES = new Set(["zooplus", "zooplusnl", "maxizoo", "ikea", "mrbricolage"]);
 // livre : pays où le magasin livre, d’après sa page de livraison officielle (france/LISEZMOI.md). En cas de doute, le pays n’y est pas.
 // Une offre n’apparaît sur une fiche que si le magasin livre le pays de la fiche (src/lib/pays.ts).
 export const MERCHANTS = [
@@ -48,14 +52,6 @@ export const MERCHANTS = [
   { id: "gomibo", livre: ["BE", "FR"], name: "Gomibo", country: "BE", origin: "https://www.gomibo.be", requestOnly: true, productUrl: /gomibo\.be\/fr\//, affiliate: (u) => u },
   // Alternate passe par Daisycon (programme 12698) : lien de suivi dès que l'inscription est acceptée.
   { id: "alternate", livre: ["BE"], name: "Alternate", country: "BE", origin: "https://fr.alternate.be", requestOnly: true, productUrl: /alternate\.be\/.*html\/product\//, affiliate: daisycon(12698) },
-  // Lus par scripts/animaux.mjs.
-  { id: "zooplus", livre: ["BE"], name: "Zooplus", country: "BE", origin: "https://www.zooplus.be", listOnly: true, productUrl: /zooplus\.be\/shop\/p\//, affiliate: (u) => u },
-  // Zooplus en néerlandais (livre en Belgique) : fiches propres, affichées seulement sur wanneerkopen.com.
-  { id: "zooplusnl", livre: ["BE"], name: "Zooplus", country: "BE", origin: "https://www.zooplus.nl", listOnly: true, productUrl: /zooplus\.nl\/shop\//, affiliate: (u) => u },
-  { id: "maxizoo", livre: ["BE"], name: "Maxi Zoo", country: "BE", origin: "https://www.maxizoo.be", listOnly: true, productUrl: /maxizoo\.be\/fr\/p\//, affiliate: (u) => u },
-  { id: "mrbricolage", livre: ["BE"], name: "Mr Bricolage", country: "BE", origin: "https://www.mr-bricolage.be", listOnly: true, productUrl: /mr-bricolage\.be\//, affiliate: (u) => u },
-  // IKEA : lu par scripts/ikea.mjs (fiches de meubles).
-  { id: "ikea", livre: ["BE"], name: "IKEA", country: "BE", origin: "https://www.ikea.com", listOnly: true, productUrl: /ikea\.com\/be\/fr\/p\//, affiliate: (u) => u },
   // bol : lu par scripts/bol.mjs (rayons alimentés par son catalogue, config/bol.mjs). Lien partenaire bol.
   { id: "bol", livre: ["BE"], name: "Bol", country: "BE", origin: "https://www.bol.com", listOnly: true, productUrl: /bol\.com\/be\/(fr|nl)\/p\//,
     affiliate: (u) => `https://partner.bol.com/click/click?p=2&t=url&s=1565503&f=TXL&url=${encodeURIComponent(u)}&name=fiche` },

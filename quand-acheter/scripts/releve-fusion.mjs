@@ -6,6 +6,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { ecrire, lire } from "./fichiers.mjs";
+import { RETIRES } from "../config/merchants.mjs";
 const RACINE = path.resolve(path.dirname(new URL(import.meta.url).pathname), ".."), DATA = process.env.QA_DONNEES || path.join(RACINE, "data"); // QA_DONNEES : données fabriquées (tests)
 const json = async (f, d) => { try { return JSON.parse(await fs.readFile(f, "utf8")); } catch { return d; } };
 const recent = (r) => r?.seenAt ?? r?.lastSeen ?? "";
@@ -58,8 +59,8 @@ async function main() {
   // offre et chaque point la donnée la plus récente gagne, rien ne disparaît, et GitHub refait quand même ses relevés du jour.
   const frais = age < 20, jour = etat.genere.slice(0, 10), vendeurs = new Set(frais && etat.scripts?.offres === "ok" ? etat.vendeurs ?? [] : []), n = { fiches: 0, neuves: 0, retirees: 0, autres: [] };
   const SRC = path.join(DOSSIER, "data");
-  // Relevés retirés (Steam, 9 décembre 2026) : un dépôt du serveur plus ancien ne les remet pas dans le site.
-  const RETIRE = (f) => f.startsWith("steam-") || f === "steam.json";
+  // Relevés retirés (Steam, 9 décembre 2026 ; magasins sans affiliation, RETIRES) : un dépôt du serveur plus ancien ne les remet pas dans le site.
+  const RETIRE = (f) => f.startsWith("steam-") || f === "steam.json" || RETIRES.has(f.split("-")[0]);
   for (const f of await fs.readdir(path.join(SRC, "products")).catch(() => [])) {
     if (RETIRE(f)) continue;
     const b = await json(path.join(SRC, "products", f), null); if (!b?.id) continue;
@@ -71,6 +72,7 @@ async function main() {
   for (const f of await fs.readdir(SRC).catch(() => [])) {
     if (!f.endsWith(".json") || RETIRE(f)) continue;
     const b = await json(path.join(SRC, f), null), cible = path.join(DATA, f); if (!b) continue;
+    for (const l of f === "offers.json" ? Object.values(b.offers ?? {}) : []) for (const m of RETIRES) delete l[m];
     if (f === "offers.json") await ecrire(cible, JSON.stringify(offres(await lire(cible, { seen: {}, map: {}, offers: {} }), b, vendeurs, jour)));
     else if (f === "bol.json") { const a = await lire(cible, {}); await ecrire(cible, JSON.stringify(frais ? courbes(a, b) : courbes(b, a))); } // même jour : le point du second gagne
     else if (f === "nl.json") { const a = await lire(cible, { rayons: {}, p: {} }), r = { ...b.rayons, ...a.rayons }; for (const [k, v] of Object.entries(b.rayons ?? {})) if ((v?.d ?? "") > (a.rayons?.[k]?.d ?? "")) r[k] = v;

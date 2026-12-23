@@ -106,8 +106,6 @@
 /nikon/ /quand-acheter/nikon/ 301
 /nintendo-switch /quand-acheter/nintendo-switch/ 301
 /nintendo-switch/ /quand-acheter/nintendo-switch/ 301
-/pax /quand-acheter/pax/ 301
-/pax/ /quand-acheter/pax/ 301
 /ps5 /quand-acheter/ps5/ 301
 /ps5/ /quand-acheter/ps5/ 301
 /roborock /quand-acheter/roborock/ 301
@@ -136,3 +134,18 @@
 /meilleur-moment-pour-acheter /calendrier/ 301
 /comparer/apple-ipad-air-13-inch-ou-apple-ipad-air-11-inch/ /guides/ipad-air-11-ou-13-pouces/ 301
 /comparer/apple-ipad-air-13-inch-ou-apple-ipad-air-11-inch /guides/ipad-air-11-ou-13-pouces/ 301
+# Magasins sans affiliation retirés le 23 décembre 2026 (RETIRES, config/merchants.mjs).
+/pax /meilleur-moment-pour-acheter/armoires-dressings/ 301
+/pax/ /meilleur-moment-pour-acheter/armoires-dressings/ 301
+/quand-acheter/pax /meilleur-moment-pour-acheter/armoires-dressings/ 301
+/quand-acheter/pax/ /meilleur-moment-pour-acheter/armoires-dressings/ 301
+/marque/ikea /meilleur-moment-pour-acheter/armoires-dressings/ 301
+/marque/ikea/ /meilleur-moment-pour-acheter/armoires-dressings/ 301
+/magasin/ikea /meilleur-moment-pour-acheter/armoires-dressings/ 301
+/magasin/ikea/ /meilleur-moment-pour-acheter/armoires-dressings/ 301
+/magasin/zooplus /meilleur-moment-pour-acheter/croquettes-chien/ 301
+/magasin/zooplus/ /meilleur-moment-pour-acheter/croquettes-chien/ 301
+/magasin/maxi-zoo /meilleur-moment-pour-acheter/croquettes-chien/ 301
+/magasin/maxi-zoo/ /meilleur-moment-pour-acheter/croquettes-chien/ 301
+/magasin/mr-bricolage /produits/ 301
+/magasin/mr-bricolage/ /produits/ 301

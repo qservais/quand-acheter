@@ -32,7 +32,8 @@ Marchands qui paient aujourd'hui (`config/merchants.mjs`, `estRemunere`) : **Coo
 En attente chez Awin (liste à jour chaque matin dans `metriques/<jour>.json`, champ `awin`) : La Redoute, Fnac, Zooplus BE, Startselect, Kenwood, De'Longhi, Back Market, KitchenAid, AEG, AEG Shop, Electro Depot, Sony, Maxi Zoo, Pro Breeze. Acceptés mais pas encore branchés : tink BE (86417), Honor BENELUX (130001).
 **Refusé** (21 décembre 2026) : Amazon Belgique (programme Partenaires d'Amazon.com.be). Les liens Amazon.com.be, .nl et .de sont masqués (`AMAZON_MASQUE` dans `config/merchants.mjs`) ; le pilote ne distingue pas les domaines et compte encore leurs anciens clics comme payés.
 Vanden Borre, refusé le 7 décembre 2026 et retiré du site le 15, est revenu le 21 décembre par Awin (annonceur 12677, #464) : ses fiches sont de nouveau en ligne.
-Sans commission (aucun lien sortant émis, règle `lienRemunere` de `config/merchants.mjs`) : IKEA, Steam, Mr Bricolage, Maxi Zoo, Zooplus FR, Gomibo, Alternate.
+Sans commission (aucun lien sortant émis, règle `lienRemunere` de `config/merchants.mjs`) : Steam, Zooplus FR, Gomibo, Alternate.
+**Règle du propriétaire (23 décembre 2026) : pas de fiche chez un magasin sans affiliation.** IKEA, Zooplus, Maxi Zoo et Mr Bricolage sont retirés du site (`RETIRES` dans `config/merchants.mjs`, `scripts/retirer-magasins.mjs`). Ne pas les remettre tant que leur programme n'est pas accepté.
 
 Commissions Amazon BE : 14 % mode, montres, bagagerie ; 10 % maison, jouets, animaux, bricolage, beauté, sport, bébé ; 6 % électronique et le reste.
 

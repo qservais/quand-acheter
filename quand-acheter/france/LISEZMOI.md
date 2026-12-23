@@ -29,6 +29,7 @@ Principe : un acheteur veut le moins cher qu'il peut **se faire livrer**. Chaque
 | IKEA (Belgique) | BE | https://www.ikea.com/be/fr/customer-service/services/delivery/ |
 | Bol | BE | https://www.bol.com/be/fr/klantenservice/bezorgen/ |
 | DreamLand | BE | https://www.dreamland.be/fr/service-clients/livraison |
+| tink (Belgique) | BE | https://www.tink.be/l/info-shipping |
 | Lotana | BE, FR | https://www.lotana.be/fr/livraison |
 | LEGO.com (flux Daisycon, lien vers lego.com/fr-be) | BE | boutique belge lego.com/fr-be ; page de livraison non lue (lego.com refuse les robots) |
 | Steam | BE, FR | https://store.steampowered.com/subscriber_agreement/ (produit dématérialisé) |

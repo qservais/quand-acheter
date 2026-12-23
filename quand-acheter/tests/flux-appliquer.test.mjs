@@ -26,7 +26,7 @@ function monter() {
   fs.writeFileSync(path.join(data, "bol.json"), "{}");
   const genere = iso(Date.now() - 36e5);
   fs.writeFileSync(path.join(flux, "bol-flux.json"), JSON.stringify({ genere, groupes: {}, p: { "17817852470": [90, "B", "https://www.bol.com/be/nl/p/enceinte/1/"], "4000000000017": [0.9, "B", "https://www.bol.com/be/nl/p/litiere/2/"], "4966376403073": [188.99, "B", "https://www.bol.com/be/nl/p/x/3/"] } }));
-  fs.writeFileSync(path.join(flux, "awin-flux.json"), JSON.stringify({ genere, v: 2, flux: {}, p: { "05000000000025": { [awin("conrad")]: [545, 1, "https://www.conrad.be/x"], [awin("dreamland")]: [95, 1, "https://www.dreamland.be/y"] } } }));
+  fs.writeFileSync(path.join(flux, "awin-flux.json"), JSON.stringify({ genere, v: 2, flux: {}, p: { "05000000000025": { [awin("conrad")]: [545, 1, "https://www.conrad.be/x"], [awin("dreamland")]: [95, 1, "https://www.dreamland.be/y"], [awin("tink")]: [160, 1, "https://www.tink.be/p/lot"] }, "17817852470": { [awin("tink")]: [89, 1, "https://www.tink.be/p/enceinte"] } } }));
   const lancer = () => spawnSync(process.execPath, [SCRIPT, flux], { env: { ...process.env, QA_DONNEES: data }, encoding: "utf8" });
   const lire = (f) => JSON.parse(fs.readFileSync(path.join(data, f), "utf8")), brut = (id) => fs.readFileSync(path.join(data, "products", `${id}.json`), "utf8");
   return { data, lancer, lire, brut };
@@ -44,7 +44,9 @@ test("flux appliqués : zéros de tête, prix sans rapport écartés, doute lais
   assert.equal(o["zooplus-1"].bol, undefined); assert.equal(o["zooplus-1"].lego.p, 25); assert.equal(lire("bol.json")["zooplus-1"], undefined);
   // Flux Awin, code avec un zéro de plus : Dreamland à 95 € posé, Conrad à 545 € (contre 100 €) écarté.
   assert.equal(o["coolblue-2"].dreamland.p, 95); assert.equal(o["coolblue-2"].conrad, undefined);
-  assert.match(r.stdout, /2 prix écartés/); assert.match(r.stdout, /zooplus-1 : bol 0\.9 € contre 27\.39 €/);
+  // tink : lot à 160 € écarté (plafond de 1,5 fois le prix de la fiche), produit seul à 89 € posé.
+  assert.equal(o["coolblue-2"].tink, undefined); assert.equal(o["coolblue-953959"].tink.p, 89);
+  assert.match(r.stdout, /3 prix écartés/); assert.match(r.stdout, /zooplus-1 : bol 0\.9 € contre 27\.39 €/);
   // Doute noté après ce relevé du flux : la fiche n'est pas réécrite (ni son heure, ni une confirmation par le même relevé).
   assert.equal(brut("bol-4966376403073"), doute);
   // Second passage, flux non relu : aucune fiche ne change.

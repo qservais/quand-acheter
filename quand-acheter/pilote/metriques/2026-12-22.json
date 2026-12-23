@@ -1,6 +1,6 @@
 {
  "jour": "2026-12-22",
- "genere": "2026-12-23T05:50:50.800Z",
+ "genere": "2026-12-23T12:30:32.666Z",
  "visites": {
   "total": 575,
   "belgique": 179,
@@ -50,83 +50,7 @@
    "CA": 2,
    "AU": 1
   },
-  "pagesBE": [
-   {
-    "site": "quandacheter.com",
-    "page": "/quand-acheter/ps5/",
-    "visites": 14
-   },
-   {
-    "site": "quandacheter.com",
-    "page": "/produit/playstation-5-modele-slim-0711719577171/",
-    "visites": 13
-   },
-   {
-    "site": "quandacheter.com",
-    "page": "/",
-    "visites": 13
-   },
-   {
-    "site": "quandacheter.com",
-    "page": "/produits/",
-    "visites": 9
-   },
-   {
-    "site": "quandacheter.com",
-    "page": "/baisses/",
-    "visites": 9
-   },
-   {
-    "site": "quandacheter.com",
-    "page": "/soldes/",
-    "visites": 8
-   },
-   {
-    "site": "wanneerkopen.com",
-    "page": "/product/sonos-ace-zwart-948054/",
-    "visites": 6
-   },
-   {
-    "site": "quandacheter.com",
-    "page": "/comparer/playstation-5-ou-xbox-series/",
-    "visites": 6
-   },
-   {
-    "site": "quandacheter.com",
-    "page": "/produit/playstation-5-slim-digital-edition-941836/",
-    "visites": 6
-   },
-   {
-    "site": "wanneerkopen.com",
-    "page": "/",
-    "visites": 5
-   },
-   {
-    "site": "quandacheter.com",
-    "page": "/meilleur-moment-pour-acheter/televiseurs/",
-    "visites": 5
-   },
-   {
-    "site": "quandacheter.com",
-    "page": "/magasin/vanden-borre/",
-    "visites": 4
-   },
-   {
-    "site": "quandacheter.com",
-    "page": "/meilleur/pokemon-evolutions-prismatiques/",
-    "visites": 4
-   },
-   {
-    "site": "quandacheter.com",
-    "page": "/pilote/admin",
-    "visites": 4
-   },
-   {
-    "site": "quandacheter.com",
-    "page": "/fr/soldes/",
-    "visites": 4
-   }
-  ],
+  "pagesBE": [],
   "sourcesBE": [
    {
     "source": "(direct)",
@@ -258,6 +182,10 @@
     "nom": "DreamLand BE"
    },
    {
+    "id": 40178,
+    "nom": "Figopet BE"
+   },
+   {
     "id": 85165,
     "nom": "Coolblue BE"
    },
@@ -322,10 +250,6 @@
    {
     "id": 31173,
     "nom": "Electro Depot BE"
-   },
-   {
-    "id": 40178,
-    "nom": "Figopet BE"
    },
    {
     "id": 63342,
@@ -1095,11 +1019,11 @@
  },
  "couverture": {
   "bol": {
-   "fiches": 26690,
+   "fiches": 27651,
    "avecOffrePayante": 0
   },
   "coolblue": {
-   "fiches": 4470,
+   "fiches": 4504,
    "avecOffrePayante": 0
   },
   "costway": {
@@ -1110,28 +1034,8 @@
    "fiches": 27,
    "avecOffrePayante": 0
   },
-  "ikea": {
-   "fiches": 1707,
-   "avecOffrePayante": 0
-  },
-  "maxizoo": {
-   "fiches": 160,
-   "avecOffrePayante": 8
-  },
-  "mrbricolage": {
-   "fiches": 1378,
-   "avecOffrePayante": 616
-  },
   "vandenborre": {
-   "fiches": 3385,
-   "avecOffrePayante": 0
-  },
-  "zooplus": {
-   "fiches": 1246,
-   "avecOffrePayante": 306
-  },
-  "zooplusnl": {
-   "fiches": 1155,
+   "fiches": 3395,
    "avecOffrePayante": 0
   }
  },
@@ -1166,9 +1070,9 @@
   "parStatut": {
    "Open": 7
   },
-  "dernierImport": "2026-12-22T22:46:51.073Z",
+  "dernierImport": "2026-12-23T06:10:57.597Z",
   "synchro": {
-   "quand": "2026-12-22T22:46:51.073Z",
+   "quand": "2026-12-23T06:10:57.597Z",
    "etat": "ok",
    "lignes": 20
   }

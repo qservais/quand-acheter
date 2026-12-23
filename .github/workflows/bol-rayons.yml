@@ -5,7 +5,7 @@ on:
     inputs:
       rayons: { description: "Rayons, séparés par des virgules (ex. dessertes,lego)", default: "dessertes" }
       pages: { description: "Pages bol au plus (50 produits par page)", default: "20" }
-permissions: { contents: write, actions: write }
+permissions: { contents: write }
 # File à part : un ajout demandé démarre tout de suite, sans attendre la fin du relevé (concurrence « collect »).
 concurrency: { group: bol-manuel, cancel-in-progress: false }
 jobs:
@@ -21,10 +21,13 @@ jobs:
         run: node scripts/bol.mjs
         env: { BOL_RAYONS: "${{ inputs.rayons }}", BOL_PAGES: "${{ inputs.pages }}" }
       - name: Commit des fiches (la publication suit)
+        env: { RAYONS: "${{ inputs.rayons }}" }
         run: |
           git config user.name "quandacheter-bot"
           git config user.email "actions@users.noreply.github.com"
+          # Rien d'abîmé ne part sur main : chaque JSON de data/ se lit et aucun n'a perdu plus de 20 % de ses entrées (scripts/verifier-donnees.mjs).
+          node scripts/verifier-donnees.mjs
           git add data
-          git diff --cached --quiet || (git commit -m "[CF-Pages-Skip] Rayons bol : ${{ inputs.rayons }}")
+          git diff --cached --quiet || (git commit -m "[CF-Pages-Skip] Rayons bol : $RAYONS")
           # Un ajout manuel (bol-rayons.yml) peut tourner en même temps que le relevé : en cas de conflit sur un même fichier, on garde la version de ce passage.
           for i in 1 2 3 4; do { git pull --rebase --autostash || { git rebase --abort 2>/dev/null; git pull --rebase -X theirs --autostash; }; } && git push && exit 0; sleep 15; done; exit 1

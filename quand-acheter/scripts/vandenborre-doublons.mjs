@@ -4,6 +4,9 @@
 //     déjà ce code-barres : fusion des historiques (même magasin) ou offre seulement (autre magasin).
 //  2. Même adresse pour une fiche Vanden Borre et sa reprise bol ou Coolblue du 15/12 : la reprise reste, sauf si elle est périmée
 //     (plus relevée depuis 10 jours, src/lib/data.ts) alors que Vanden Borre est en stock.
+//  3. Même code-barres sur plusieurs fiches belges, zéros de tête ignorés (« 0017817852470 » chez bol, « 17817852470 » chez Coolblue) : une seule
+//     reste. D'abord une fiche encore relevée (10 jours), puis l'historique le plus long, puis le relevé le plus récent. Les relevés ne recréent
+//     plus ces doublons : ils rapprochent les codes sans leurs zéros (code, scripts/garder.mjs).
 // La fiche supprimée devient une offre de la fiche gardée (data/offers.json, h plafonné à 120 comme listes.mjs). Une offre vue il y a plus de
 // 8 jours serait purgée par les relevés : ses prix vont alors dans data/anciens.json (« fiche|magasin », jamais purgé), avec ses prix d'archives.
 // node scripts/vandenborre-doublons.mjs [--dry] [copie de la branche donnees-bol]
@@ -11,16 +14,18 @@
 import fs from "node:fs";
 import path from "node:path";
 import { idOf, slugify } from "./collect.mjs";
+import { prixFiche, vraisemblable } from "./garder.mjs";
 import { MARCHANDS_NL, SEULS_NL, slugDe } from "../config/langues.mjs";
 import { MERCHANTS, SEULS_FR } from "../config/merchants.mjs";
-const RACINE = path.resolve(path.dirname(new URL(import.meta.url).pathname), ".."), DATA = path.join(RACINE, "data"), DIR = path.join(DATA, "products");
+// QA_DONNEES : dossier data/ fabriqué pour les tests (tests/doublons-codes.test.mjs), avec worker/retires.json à côté.
+const RACINE = process.env.QA_DONNEES ? path.dirname(process.env.QA_DONNEES) : path.resolve(path.dirname(new URL(import.meta.url).pathname), ".."), DATA = path.join(RACINE, "data"), DIR = path.join(DATA, "products");
 const args = process.argv.slice(2), DRY = args.includes("--dry"), FLUX = args.find((a) => !a.startsWith("--"));
 // Lecture sans valeur de secours : un fichier illisible arrête tout, plutôt que d'être réécrit vide.
 const F = Object.fromEntries(["offers", "anciens", "archives", "bol", "nl", "photos"].map((k) => [k, path.join(DATA, `${k}.json`)])), WF = path.join(RACINE, "worker", "retires.json");
 const lire = (f) => JSON.parse(fs.readFileSync(f, "utf8"));
 const of = lire(F.offers), O = of.offers, an = lire(F.anciens), ar = lire(F.archives), bol = lire(F.bol), nl = lire(F.nl), ph = lire(F.photos), W = lire(WF);
 const P = new Map(); for (const f of fs.readdirSync(DIR)) { const r = lire(path.join(DIR, f)); if (f === `${r.id}.json`) P.set(r.id, r); }
-const n = { renommees: 0, fusionnees: 0, offres: 0, sansCode: 0, corrigees: 0, pointsRetires: 0, nonVerifiees: 0, reprisesGardees: 0, vandenborreGardees: 0, sansOffreVive: 0, prolongees: 0, photos: 0, redirections: 0, redirectionsNl: 0, nonTraites: 0 };
+const n = { renommees: 0, fusionnees: 0, offres: 0, sansCode: 0, corrigees: 0, pointsRetires: 0, nonVerifiees: 0, reprisesGardees: 0, vandenborreGardees: 0, sansOffreVive: 0, prolongees: 0, photos: 0, redirections: 0, redirectionsNl: 0, nonTraites: 0, codesOffres: 0, codesFusionnes: 0, codesEcartPrix: 0 };
 const touchees = new Set(), supprimees = new Set();
 const code = (g) => String(g ?? "").replace(/^0+/, ""), belge = (r) => !SEULS_NL.has(r.merchant) && !SEULS_FR.has(r.merchant);
 const perime = (d, jours) => Date.now() - Date.parse(d) > jours * 864e5;
@@ -70,6 +75,12 @@ function absorber(x, y) {
   if (O[y.id] && !Object.keys(O[y.id]).length) delete O[y.id];
   P.delete(x.id); supprimees.add(x.id); touchees.add(y.id); rediriger(vieux, y);
 }
+// La fiche r disparaît dans la fiche y du même magasin : un point par jour, celui de la fiche en place gagne.
+function fusionner(r, y) {
+  const vieux = { slug: r.slug, nl: slugNl(r) }, jours = new Set(y.history.map((h) => h.d)); y.history = [...y.history, ...r.history.filter((h) => !jours.has(h.d))].sort((a, b) => a.d.localeCompare(b.d));
+  if (r.firstSeen < y.firstSeen) y.firstSeen = r.firstSeen; if (r.lastSeen > y.lastSeen) { y.lastSeen = r.lastSeen; y.seenAt = r.seenAt; }
+  reporter(r.id, y); P.delete(r.id); supprimees.add(r.id); touchees.add(y.id); rediriger(vieux, y);
+}
 const doubles = () => [...Map.groupBy(P.values(), (r) => r.slug).values()].filter((l) => l.length > 1);
 const fautives = () => [...P.values()].filter((r) => r.merchant === "vandenborre" && !/^vandenborre-\d{13}$/.test(r.id));
 const avant = { doubles: doubles().length, fautives: fautives().length, fiches: P.size };
@@ -94,10 +105,8 @@ for (const r of fautives()) {
   const vieux = { id: r.id, slug: r.slug, nl: slugNl(r) }, nid = `vandenborre-${g13}`, autre = ailleurs.get(code(g13)), deja = P.get(nid);
   if (autre) { absorber(r, autre); n.offres++; }
   else if (deja) {
-    // Même produit déjà suivi sous le bon id : un point par jour, celui de la fiche en place gagne.
-    const jours = new Set(deja.history.map((h) => h.d)); deja.history = [...deja.history, ...r.history.filter((h) => !jours.has(h.d))].sort((a, b) => a.d.localeCompare(b.d));
-    if (r.firstSeen < deja.firstSeen) deja.firstSeen = r.firstSeen; if (r.lastSeen > deja.lastSeen) { deja.lastSeen = r.lastSeen; deja.seenAt = r.seenAt; }
-    reporter(r.id, deja); P.delete(r.id); supprimees.add(r.id); touchees.add(nid); rediriger(vieux, deja); n.fusionnees++;
+    // Même produit déjà suivi sous le bon id.
+    fusionner(r, deja); n.fusionnees++;
   } else {
     P.delete(r.id); supprimees.add(r.id); Object.assign(r, { id: nid, slug: `${slugify(r.name)}-${g13.slice(-7)}`, gtin: g13 });
     P.set(nid, r); touchees.add(nid); reporter(vieux.id, r); rediriger(vieux, r); n.renommees++;
@@ -111,6 +120,22 @@ for (const l of doubles()) {
   if (perime(k.lastSeen, 10) && !perime(v.lastSeen, 10) && v.history.at(-1).s) { absorber(k, v); n.vandenborreGardees++; } else { absorber(v, k); n.reprisesGardees++; }
 }
 
+// 3. Un code-barres, plusieurs fiches belges.
+const points = (r) => r.history.filter((h) => !h.a).length, memeCode = () => [...Map.groupBy([...P.values()].filter((r) => r.gtin && belge(r) && r.history?.length), (r) => code(r.gtin)).values()].filter((l) => l.length > 1);
+const codesAvant = memeCode().length, exemples = [];
+for (const l of memeCode()) {
+  l.sort((a, b) => Number(perime(a.lastSeen, 10)) - Number(perime(b.lastSeen, 10)) || points(b) - points(a) || b.lastSeen.localeCompare(a.lastSeen) || a.id.localeCompare(b.id));
+  const y = l[0];
+  for (const x of l.slice(1)) {
+    // Prix sans rapport (vraisemblable, garder.mjs) : autre conditionnement sous le même code, les deux fiches restent et rien n'est comparé.
+    if (!vraisemblable(prixFiche(x), prixFiche(y))) { n.codesEcartPrix++; console.log(`[doublons] non réuni, prix sans rapport : ${x.id} (${prixFiche(x)} €) et ${y.id} (${prixFiche(y)} €)`); continue; }
+    exemples.push(`${x.id} (${points(x)} points, vu le ${x.lastSeen}, ${prixFiche(x)} €) -> ${y.id} (${points(y)} points, vu le ${y.lastSeen}, ${prixFiche(y)} €)`);
+    if (x.merchant === y.merchant) { fusionner(x, y); n.codesFusionnes++; } else { absorber(x, y); n.codesOffres++; }
+  }
+}
+// Une ancienne adresse qui menait à une fiche retirée à ce passage mène tout droit à la fiche gardée (un seul saut).
+for (const t of [W.fiches.be, W.fiches.nl]) for (const [k, v] of Object.entries(t)) if (t[v] && t[v] !== k) t[k] = t[v];
+
 const ecrit = !DRY && (touchees.size > 0 || supprimees.size > 0);
 if (ecrit) {
   for (const id of touchees) if (P.has(id)) fs.writeFileSync(path.join(DIR, `${id}.json`), JSON.stringify(P.get(id)));
@@ -122,6 +147,7 @@ if (ecrit) {
   fs.writeFileSync(F.photos, JSON.stringify(trie(ph)) + "\n");
   fs.writeFileSync(WF, JSON.stringify(W).replace(/,"/g, ',\n"'));
 }
-console.log(`[doublons] ${DRY ? "à blanc" : ecrit ? "écrit" : "rien à faire"} : fiches ${avant.fiches} -> ${P.size}, adresses en double ${avant.doubles} -> ${doubles().length}, ids fautifs ${avant.fautives} -> ${fautives().length}`);
+console.log(`[doublons] ${DRY ? "à blanc" : ecrit ? "écrit" : "rien à faire"} : fiches ${avant.fiches} -> ${P.size}, adresses en double ${avant.doubles} -> ${doubles().length}, ids fautifs ${avant.fautives} -> ${fautives().length}, codes-barres en double ${codesAvant} -> ${memeCode().length}`);
+if (exemples.length) console.log(`[doublons] fiche retirée -> fiche gardée (10 sur ${exemples.length}) :\n  ${exemples.filter((_, i) => i % Math.ceil(exemples.length / 10) === 0).slice(0, 10).join("\n  ")}`);
 console.log(`[doublons] ${JSON.stringify(n)}`);
 if (n.nonVerifiees) console.log(`[doublons] ${n.nonVerifiees} fiches à l'id tronqué non vérifiées${FLUX ? " (absentes du flux)" : " : relancer avec la copie de la branche donnees-bol"}`);

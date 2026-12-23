@@ -31,10 +31,22 @@ export default function EncartForm({ rayons, annoncer }: { rayons: string[]; ann
     return () => io.disconnect();
   }, [plie, ok]);
   useEffect(() => { if (dit.current) return; dit.current = true; annoncer(TITRE); mesure("encart-vu"); }, [annoncer]);
-  // Échap ferme l'encart quand le focus y est, ou nulle part ailleurs (jamais pendant une saisie dans la page ou un menu ouvert).
+  // Focus clavier sous l'encart (WCAG 2.4.11) : un élément déjà à l'écran ne fait pas défiler la page, la marge de défilement (encart.css) ne joue pas.
+  // L'encart s'efface donc tant que l'élément qui a le focus clavier se trouve dessous, et revient quand le focus passe ailleurs.
+  // Revu aussi pendant le défilement : le navigateur fait défiler la page après l'événement de focus, et l'élément peut finir sous l'encart.
+  const [sous, setSous] = useState(false);
+  useEffect(() => {
+    let img = 0;
+    const f = () => { img = 0; const a = document.activeElement, m = moi.current; if (!m || !a || a === document.body || m.contains(a) || !a.matches(":focus-visible")) return setSous(false);
+      const r = a.getBoundingClientRect(), b = m.getBoundingClientRect(); setSous(r.width > 0 && r.left < b.right && r.right > b.left && r.top < b.bottom && r.bottom > b.top); };
+    const defile = () => { img ||= requestAnimationFrame(f); };
+    addEventListener("focusin", f); addEventListener("scroll", defile, { passive: true });
+    return () => { removeEventListener("focusin", f); removeEventListener("scroll", defile); cancelAnimationFrame(img); };
+  }, []);
+  // Échap ferme l'encart affiché, où que soit le focus : sauf pendant une saisie ou un choix dans la page (champ, liste, élément déplié) et sous un menu ou une boîte de dialogue ouverts.
   useEffect(() => {
     const k = (e: KeyboardEvent) => { const a = document.activeElement; if (e.key !== "Escape" || e.defaultPrevented || etat !== "la") return;
-      if (moi.current?.contains(a) || !a || a === document.body || a.id === "contenu") { e.preventDefault(); fermerIci(); } };
+      if (moi.current?.contains(a) || (!cache && !sous && !a?.matches("input,textarea,select,[contenteditable],[role=combobox],[aria-expanded=true]") && !document.querySelector(":popover-open,dialog[open]"))) { e.preventDefault(); fermerIci(); } };
     addEventListener("keydown", k); return () => removeEventListener("keydown", k);
   });
   const ouvrir = () => { setPlie(false); requestAnimationFrame(() => champ.current?.focus()); };
@@ -53,7 +65,7 @@ export default function EncartForm({ rayons, annoncer }: { rayons: string[]; ann
     finally { setBusy(false); }
   };
   if (etat === "parti") return null;
-  return (<aside ref={moi} className="enc" aria-labelledby="enc-t" data-plie={plie && !ok ? "" : undefined} data-part={etat === "part" ? "" : undefined} data-cache={cache ? "" : undefined}>
+  return (<aside ref={moi} className="enc" aria-labelledby="enc-t" data-plie={plie && !ok ? "" : undefined} data-part={etat === "part" ? "" : undefined} data-cache={cache || sous ? "" : undefined}>
     <p id="enc-t" className="enc-t">{tel && plie && !ok ? COURT : TITRE}</p>
     {plie && !ok && <button type="button" className="enc-o" aria-expanded="false" aria-controls="enc-c" onClick={ouvrir}>S’inscrire</button>}
     <button type="button" className="enc-x" aria-label="Fermer" onClick={fermerIci}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button>

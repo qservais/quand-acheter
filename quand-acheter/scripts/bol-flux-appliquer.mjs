@@ -11,7 +11,8 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { idOf, noter, slugify } from "./collect.mjs";
-import { DATA, DIR, json, ouvrir, today } from "./garder.mjs";
+import { BORNES, DATA, DIR, code, json, ouvrir, prixFiche, today, vraisemblable } from "./garder.mjs";
+import { ecrire, lire } from "./fichiers.mjs";
 import { CATEGORIES, categorize } from "../config/categories.mjs";
 import { SEULS_NL } from "../config/langues.mjs";
 import { MERCHANTS, SEULS_FR } from "../config/merchants.mjs";
@@ -20,59 +21,66 @@ const DOSSIER = process.argv[2];
 if (!DOSSIER) { console.error("usage : node scripts/bol-flux-appliquer.mjs <copie de la branche donnees-bol>"); process.exit(1); }
 // Un point par jour : le dernier prix lu remplace celui du même jour.
 // Prix du jour déjà noté : remplacé seulement s'il a changé (prix ou stock) et que le flux a été lu après lui (flux relu toutes les deux heures).
-// Code-barres sans ses zéros de tête : « 0196214144064 » (bol) et « 196214144064 » (flux Awin) sont le même produit.
-const code = (e) => e ? String(e).replace(/^0+/, "") : e;
-const aJour = (r, prix, stock, genere) => { const h = r.history.at(-1); return h?.d === today && ((h.p === prix && h.s === stock) || (r.seenAt ? Date.parse(r.seenAt) : 0) >= Date.parse(genere)); };
+// Prix en doute (écart de plus de 40 %, noter dans collect.mjs) noté depuis ce relevé du flux : seul un flux relu peut le confirmer. Sans cela le même
+// relevé réécrivait l'heure de la fiche à chaque passage (une publication complète pour rien), puis confirmait seul son propre prix deux heures après.
+const aJour = (r, prix, stock, genere) => { const h = r.history.at(-1); return (h?.d === today && ((h.p === prix && h.s === stock) || (r.seenAt ? Date.parse(r.seenAt) : 0) >= Date.parse(genere))) || (r.doubt != null && Date.parse(r.doubtAt ?? 0) >= Date.parse(genere)); };
+// Les flux sont lus par le code-barres sans zéros de tête (code, garder.mjs) : le serveur ne garde qu'une écriture par produit.
+const parCode = (p) => new Map(Object.entries(p ?? {}).map(([e, x]) => [code(e), x]));
+// Prix sans rapport avec celui de la fiche (vraisemblable, garder.mjs) : pas d'offre, celle déjà posée s'en va, et le journal le dit.
+const ecartes = [], ecarter = (db, r, m, prix) => { delete db.offers[r.id]?.[m]; ecartes.push(`${r.id} : ${m} ${prix} € contre ${prixFiche(r)} €`); };
 const point = (h, prix, n) => h.at(-1)?.[1] === prix ? h : [...h.filter(([d]) => d !== today), [today, prix]].slice(-n);
 // Lien belge en français : le flux donne la page néerlandaise.
 const be = (u) => u && /^https:\/\/www\.bol\.com\//.test(u) ? u.replace(/^https:\/\/www\.bol\.com\/(nl|be)\/(nl|fr)\//, "https://www.bol.com/be/fr/") : null;
 const flux = await json(path.join(DOSSIER, "bol-flux.json"), null), age = flux ? (Date.now() - Date.parse(flux.genere)) / 36e5 : Infinity;
 const P = []; for (const f of await fs.readdir(DIR)) { const r = await json(path.join(DIR, f)); if (r?.gtin && !SEULS_NL.has(r.merchant) && !SEULS_FR.has(r.merchant)) P.push(r); } // fiches du site néerlandais seul ou de la France seule : jamais comparées (comme garder.mjs)
 if (age < 26) {
-  const OF = path.join(DATA, "offers.json"), BJ = path.join(DATA, "bol.json"), db = await json(OF, { seen: {}, map: {}, offers: {} }), bol = await json(BJ, {});
+  const OF = path.join(DATA, "offers.json"), BJ = path.join(DATA, "bol.json"), db = await lire(OF, { seen: {}, map: {}, offers: {} }), bol = await lire(BJ, {}), lus = parCode(flux.p);
   let fiches = 0, offres = 0, courbes = 0;
   for (const r of P) {
-    const x = flux.p[r.gtin]; if (!x) continue;
+    const x = lus.get(code(r.gtin)); if (!x) continue;
     const [prix, vendeur, url] = x;
     if (r.merchant === "bol") {
       if (aJour(r, prix, 1, flux.genere)) continue;
       if (noter(r, { price: prix, inStock: true })) fiches++;
       await fs.writeFile(path.join(DIR, `${r.id}.json`), JSON.stringify(r)); continue;
     }
+    if (!vraisemblable(prix, prixFiche(r))) { ecarter(db, r, "bol", prix); continue; }
     const o = db.offers[r.id]?.bol, u = o?.u ?? be(url);
     if (u) { const h = o?.h ?? []; (db.offers[r.id] ||= {}).bol = { u, p: prix, s: 1, d: today, h: point(h, prix, 120) }; offres++; }
     // Courbe : seulement le prix de bol lui-même, pas celui d'un vendeur partenaire (comme bolhist.mjs).
     if (vendeur === "B") { const c = (bol[r.id] ||= { h: [] }); c.v = today; c.h = point(c.h, prix, 200); courbes++; }
   }
-  await fs.writeFile(OF, JSON.stringify(db)); await fs.writeFile(BJ, JSON.stringify(bol));
+  await ecrire(OF, JSON.stringify(db)); await ecrire(BJ, JSON.stringify(bol));
   // Codes-barres trouvés dans le flux, pour bolhist.mjs (il saute ces produits) : écrits une fois par jour, au premier passage.
   // bolhist passe une fois par jour, et une liste changée seule ne doit pas relancer de publication (flux-journee.yml).
   const FE = path.join(DATA, "bol-flux-eans.json");
   if ((await json(FE, null))?.d !== today) await fs.writeFile(FE, JSON.stringify({ genere: flux.genere, d: today, e: Object.keys(flux.p).sort() }).replace(/","/g, '",\n"') + "\n");
   console.log(`[flux bol] relevé de ${flux.genere} : ${fiches} fiches bol, ${offres} prix bol sur d'autres fiches, ${courbes} courbes`);
-} else console.log(flux ? `[flux bol] relevé trop ancien (${flux.genere}), ignoré` : "[flux bol] pas encore de relevé du serveur");
+} else console.log(flux ? `::warning::[flux bol] relevé trop ancien (${flux.genere}), ignoré` : "::warning::[flux bol] pas de relevé du serveur");
 // Flux Awin : un annonceur par marchand du site (champ awin de config/merchants.mjs).
 const awin = await json(path.join(DOSSIER, "awin-flux.json"), null), ageA = awin ? (Date.now() - Date.parse(awin.genere)) / 36e5 : Infinity;
 const PAR_MID = Object.fromEntries(MERCHANTS.filter((m) => m.awin && !m.disabled).map((m) => [m.awin, m.id]));
 // Un relevé sans v ≥ 2 a été lu avant que les flux d'occasion soient écartés : il peut mêler prix reconditionnés et neufs.
 if (ageA < 26 && awin.v >= 2) {
-  const OF = path.join(DATA, "offers.json"), db = await json(OF, { seen: {}, map: {}, offers: {} });
+  const OF = path.join(DATA, "offers.json"), db = await lire(OF, { seen: {}, map: {}, offers: {} }), lus = parCode(awin.p);
   let fiches = 0, offres = 0;
   for (const r of P) {
-    for (const [mid, [prix, stock, url]] of Object.entries(awin.p[r.gtin] ?? {})) {
+    for (const [mid, [prix, stock, url]] of Object.entries(lus.get(code(r.gtin)) ?? {})) {
       const m = PAR_MID[mid]; if (!m) continue;
       if (r.merchant === m) {
         if (aJour(r, prix, stock ? 1 : 0, awin.genere)) continue;
         if (noter(r, { price: prix, inStock: !!stock })) fiches++;
         await fs.writeFile(path.join(DIR, `${r.id}.json`), JSON.stringify(r)); continue;
       }
+      if (!vraisemblable(prix, prixFiche(r))) { ecarter(db, r, m, prix); continue; }
       const o = db.offers[r.id]?.[m], u = url || o?.u; if (!u) continue;
       (db.offers[r.id] ||= {})[m] = { u, p: prix, s: stock ? 1 : 0, d: today, h: point(o?.h ?? [], prix, 120) }; offres++;
     }
   }
-  await fs.writeFile(OF, JSON.stringify(db));
+  await ecrire(OF, JSON.stringify(db));
   console.log(`[flux awin] relevé de ${awin.genere} : ${fiches} fiches, ${offres} prix sur d'autres fiches`);
-} else console.log(awin ? `[flux awin] relevé ${ageA < 26 ? "lu avant le tri des flux d'occasion" : "trop ancien"} (${awin.genere}), ignoré` : "[flux awin] pas encore de relevé du serveur");
+} else console.log(awin ? `::warning::[flux awin] relevé ${ageA < 26 ? "lu avant le tri des flux d'occasion" : "trop ancien"} (${awin.genere}), ignoré` : "::warning::[flux awin] pas de relevé du serveur");
+if (ecartes.length) console.log(`[flux] ${ecartes.length} prix écartés, hors de ${BORNES[0]} à ${BORNES[1]} fois le prix de la fiche (les 10 premiers) :\n  ${ecartes.slice(0, 10).join("\n  ")}`);
 // Nom sans type de produit (« AEG OSK5O10ES ») : la catégorie du marchand range la fiche (config/categories-flux.mjs),
 // au prix minimum du rayon, sauf accessoire évident.
 const MIN = Object.fromEntries(CATEGORIES.map((c) => [c.slug, c.minPrice ?? 0]));
@@ -85,9 +93,9 @@ const cat = await json(path.join(DOSSIER, "catalogue.json"), null), ageC = cat ?
 if (ageC < 26) {
   const { P: TOUT, garder, fermer, n } = await ouvrir([]), LOT = / \+ |\bset\b|omnidesk|\bomen \d+l\b|desktop|mini ?pc|\bpc de bureau|objectif|\d+ ?mm f\//i;
   const NB = Number(process.env.FLUX_NOUVELLES ?? 400), MAX = Object.fromEntries(CATEGORIES.map((c) => [c.slug, 2 * (c.max ?? 40)]));
-  const pris = new Set([...TOUT.values()].filter((r) => !SEULS_FR.has(r.merchant)).map((r) => code(r.gtin)).filter(Boolean)), parRayon = {}, rejet = new Set(await json(path.join(DATA, "rejected.json"), []));
+  const pris = new Set([...TOUT.values()].filter((r) => !SEULS_FR.has(r.merchant)).map((r) => code(r.gtin)).filter(Boolean)), parRayon = {}, rejet = new Set(await lire(path.join(DATA, "rejected.json"), []));
   for (const r of TOUT.values()) parRayon[`${r.merchant}/${r.category}`] = (parRayon[`${r.merchant}/${r.category}`] ?? 0) + 1;
-  const NLF = path.join(DATA, "nl.json"), nl = await json(NLF, { rayons: {}, p: {} }), crees = {};
+  const NLF = path.join(DATA, "nl.json"), nl = await lire(NLF, { rayons: {}, p: {} }), crees = {};
   // Plafond par jour (l'étape repasse dans la journée, flux-journee.yml) : les fiches de ces marchands nées aujourd'hui comptent déjà.
   const marchands = new Set(Object.values(PAR_MID)), deja = [...TOUT.values()].filter((r) => r.firstSeen === today && marchands.has(r.merchant)).length;
   let relies = 0, codes = 0, prix = 0, total = 0, marques = 0;
@@ -130,7 +138,7 @@ if (ageC < 26) {
     }
   }
   await fermer();
-  if (total) await fs.writeFile(NLF, JSON.stringify({ rayons: nl.rayons ?? {}, p: Object.fromEntries(Object.entries(nl.p ?? {}).sort(([a], [b]) => a.localeCompare(b))) }, null, 0).replace(/(\],|\{)"(?=[a-z]+-)/g, '$1\n"') + "\n");
+  if (total) await ecrire(NLF, JSON.stringify({ rayons: nl.rayons ?? {}, p: Object.fromEntries(Object.entries(nl.p ?? {}).sort(([a], [b]) => a.localeCompare(b))) }, null, 0).replace(/(\],|\{)"(?=[a-z]+-)/g, '$1\n"') + "\n");
   console.log(`[catalogue] relevé de ${cat.genere} : ${relies} fiches reliées par leur lien, ${prix} prix, ${codes} codes-barres ajoutés, ${marques} marques ajoutées, ${total} nouvelles fiches${total ? ` (${Object.entries(crees).map(([k, v]) => `${k} ${v}`).join(", ")})` : ""}`);
 } else console.log(cat ? `[catalogue] relevé trop ancien (${cat.genere}), ignoré` : "[catalogue] pas encore de catalogue du serveur");
 // 5. Descriptions des marchands Awin (awin-desc.json) : champ « a » de data/specs/NN.json, montré quand bol n'a pas de description.
@@ -138,7 +146,7 @@ if (ageC < 26) {
 {
   const desc = await json(path.join(DOSSIER, "awin-desc.json"), null), paquets = new Map(); let n = 0;
   const treize = (e0) => { const e = String(e0).replace(/\D/g, "").padStart(13, "0"); return /^\d{13}$/.test(e) && !/^0+$/.test(e) ? e : null; };
-  const paquet = async (e) => { const k = e.slice(-2); if (!paquets.has(k)) paquets.set(k, await json(path.join(DATA, "specs", `${k}.json`), {})); return paquets.get(k); };
+  const paquet = async (e) => { const k = e.slice(-2); if (!paquets.has(k)) paquets.set(k, await lire(path.join(DATA, "specs", `${k}.json`), {})); return paquets.get(k); };
   for (const [e0, d] of Object.entries(desc ?? {})) {
     const e = treize(e0); if (!e || typeof d !== "string") continue;
     const db = await paquet(e); if (db[e]?.a === d) continue; db[e] = { ...db[e], a: d }; n++;
@@ -146,7 +154,7 @@ if (ageC < 26) {
   // 6. Fiche produit des flux (awin-infos.json, scripts/awin-flux.mjs) : champ « w » de data/specs/NN.json (marque, couleur, dimensions,
   //    caractéristiques, modèle, note, et par magasin du site délai et frais de livraison), montré sur la fiche (src/lib/specs.ts).
   //    Photos supplémentaires d'un magasin : galerie de sa propre fiche (data/photos.json), si elle n'en a pas déjà une.
-  const infos = await json(path.join(DOSSIER, "awin-infos.json"), null), PF = path.join(DATA, "photos.json"), galeries = infos ? await json(PF, {}) : {};
+  const infos = await json(path.join(DOSSIER, "awin-infos.json"), null), PF = path.join(DATA, "photos.json"), galeries = infos ? await lire(PF, {}) : {};
   const parCode = new Map(); for (const r of P) { const e = treize(r.gtin); if (e) (parCode.get(e) ?? parCode.set(e, []).get(e)).push(r); }
   let w = 0, g = 0;
   for (const [e0, x] of Object.entries(infos ?? {})) {
@@ -160,14 +168,14 @@ if (ageC < 26) {
     if (Object.keys(o).length) v.o = o; if (!Object.keys(v).length) continue;
     const db = await paquet(e); if (JSON.stringify(db[e]?.w) === JSON.stringify(v)) continue; db[e] = { ...db[e], w: v }; w++; n++;
   }
-  if (g) await fs.writeFile(PF, JSON.stringify(Object.fromEntries(Object.entries(galeries).sort(([a], [b]) => a.localeCompare(b)))) + "\n");
+  if (g) await ecrire(PF, JSON.stringify(Object.fromEntries(Object.entries(galeries).sort(([a], [b]) => a.localeCompare(b)))) + "\n");
   console.log(infos ? `[fiches des flux] ${w} fiches produit des magasins ajoutées ou changées, ${g} galeries de photos` : "[fiches des flux] pas encore d'awin-infos.json du serveur");
   if (n) { await fs.mkdir(path.join(DATA, "specs"), { recursive: true });
     for (const [k, db] of paquets) await fs.writeFile(path.join(DATA, "specs", `${k}.json`), `{\n${Object.entries(db).sort(([a], [b]) => a.localeCompare(b)).map(([e, x]) => `${JSON.stringify(e)}:${JSON.stringify(x)}`).join(",\n")}\n}\n`); }
   console.log(desc ? `[descriptions] ${n} descriptions Awin ajoutées ou changées` : "[descriptions] pas encore de descriptions du serveur");
 }
 // Heure de lecture des flux appliqués (mesure de l'âge des prix en ligne ; un changement de meta.json seul ne republie pas).
-const MF = path.join(DATA, "meta.json"), meta = await json(MF, {});
+const MF = path.join(DATA, "meta.json"), meta = await lire(MF, {});
 meta.flux = { ...meta.flux, ...(age < 26 ? { bol: flux.genere } : {}), ...(ageA < 26 && awin.v >= 2 ? { awin: awin.genere } : {}) };
 await fs.writeFile(MF, JSON.stringify(meta, null, 1));
 await fs.writeFile(path.join(DOSSIER, "eans.txt"), [...new Set(P.map((r) => r.gtin))].sort().join("\n") + "\n");

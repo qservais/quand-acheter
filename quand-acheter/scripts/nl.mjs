@@ -51,7 +51,13 @@ function transformer(f, src) {
       }
       if (ts.isStringLiteral(n) || ts.isNoSubstitutionTemplateLiteral(n)) {
         const p = n.parent, attr = p && ts.isJsxAttribute(p) ? p.name.getText() : "";
+        // Jamais traduits non plus : les attributs qui citent un id (id lui-même n'est pas traduit). Avec « "ou": "of" » au dictionnaire,
+        // <section aria-labelledby="ou"> devenait aria-labelledby="of" sur chaque fiche néerlandaise, sans aucun id="of" dans la page.
+        // Vaut aussi pour une valeur conditionnelle : aria-describedby={err ? "enc-m" : undefined}, href={x ? "#qa-prix" : "#qa-modeles"}.
         if (/^(className|id|type|rel|name|role|d|viewBox|fill|stroke|method|target|as)$/.test(attr)) return n;
+        let a = p; while (a && (ts.isConditionalExpression(a) || ts.isParenthesizedExpression(a) || ts.isJsxExpression(a))) a = a.parent;
+        const ref = a && ts.isJsxAttribute(a) ? a.name.getText() : "";
+        if (/^(aria-labelledby|aria-describedby|aria-controls|aria-owns|aria-activedescendant|htmlFor|for|popoverTarget|commandfor)$/.test(ref) || ref === "href" && n.text.startsWith("#")) return n;
         // Types schema.org (« "@type": "Article" ») : des noms fixes, jamais traduits (« Artikel » n'existe pas pour Google).
         if (p && ts.isPropertyAssignment(p) && p.initializer === n && ts.isStringLiteral(p.name) && /^@(type|context)$/.test(p.name.text)) return n;
         // « LANGUE === "fr" » : la comparaison garde le code de langue d'origine, sinon elle devient vraie sur ce site (textes.json traduit "fr" en "nl").

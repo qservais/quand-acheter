@@ -113,7 +113,9 @@ export const MERCHANTS = [
 ];
 // Liens rémunérés : règle unique du site. Un lien vers un magasin n'est émis que s'il est réellement un lien de suivi
 // (Awin, bol partenaires, Daisycon accepté, Effinity, Amazon avec notre tag, Sovrn). Sinon : aucun lien sortant (le prix peut rester en texte).
-export const SUIVI = new RegExp(String.raw`^https:\/\/(?:www\.awin1\.com\/cread\.php\?(?=.*awinmid=\d)(?=.*awinaffid=\d)|partner\.bol\.com\/click\/|(?:${HOTES_DAISYCON.join("|")})\/c\/\?(?=.*si=\d)|track\.effiliation\.com\/servlet\/effi\.redir\?id_compteur=\d|www\.amazon\.(?:com\.be|fr|nl|de)\/[^#]*[?&]tag=[\w-]+|sovrn\.co\/)`);
+// Awin a deux formats : le lien profond (awinmid = annonceur, awinaffid = nous) et le lien d'une création, celui des bannières (config/bannieres.mjs :
+// s = visuel, v = annonceur, r = nous). Sans le second, les bannières LG passaient pour des liens non payés.
+export const SUIVI = new RegExp(String.raw`^https:\/\/(?:www\.awin1\.com\/cread\.php\?(?:(?=.*awinmid=\d)(?=.*awinaffid=\d)|(?=(?:.*&)?s=\d)(?=.*&v=\d)(?=.*&r=\d))|partner\.bol\.com\/click\/|(?:${HOTES_DAISYCON.join("|")})\/c\/\?(?=.*si=\d)|track\.effiliation\.com\/servlet\/effi\.redir\?id_compteur=\d|www\.amazon\.(?:com\.be|fr|nl|de)\/[^#]*[?&]tag=[\w-]+|sovrn\.co\/)`);
 // Amazon.com.be, .nl et .de masqués depuis le refus du programme Partenaires Amazon Belgique du 21/12/2026.
 // Amazon.fr (compte Partenaires français, tag quandachete0c-21) reste actif : le propriétaire l'a confirmé le 22/12/2026 (ticket #463).
 // Remettre false pour tout faire réapparaître (public/france.js règle Amazon.fr avec sa variable AMAZON).

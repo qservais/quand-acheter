@@ -27,7 +27,7 @@ jobs:
         if: steps.pret.outputs.oui == '1'
         run: |
           D=$RUNNER_TEMP/donnees-bol
-          git fetch -q --depth 1 origin donnees-bol || { echo "Pas de branche donnees-bol."; exit 0; }
+          git fetch -q --depth 1 origin donnees-bol || { echo "::warning title=Flux bol et Awin::Branche donnees-bol illisible : les prix des flux ne sont pas appliqués à ce passage."; exit 0; }
           git worktree add -q --detach "$D" FETCH_HEAD
           node scripts/bol-flux-appliquer.mjs "$D"
       # Flux produits Effinity (Costway…) : lus une fois par jour par le relevé du matin ; s'il n'a pas pu (refus de l'API, panne), repris ici à l'heure suivante.
@@ -58,13 +58,25 @@ jobs:
         run: |
           git config user.name "quandacheter-bot"
           git config user.email "actions@users.noreply.github.com"
+          # Rien d'abîmé ne part sur main : chaque JSON de data/ se lit et aucun n'a perdu plus de 20 % de ses entrées (scripts/verifier-donnees.mjs).
+          node scripts/verifier-donnees.mjs
           git add data
           # meta.json seul (heure du flux lu) : rien de neuf à publier.
           if git diff --cached --quiet -- . ':!data/meta.json'; then echo "Aucun prix changé."; exit 0; fi
           # Photos ou fiches techniques seules (150 et 200 de plus chaque heure) : enregistrées, publiées avec la prochaine publication, sans en lancer une.
-          PRIX=1; git diff --cached --quiet -- . ':!data/meta.json' ':!data/photos.json' ':!data/specs' && PRIX=""
-          git commit -qm "[CF-Pages-Skip] $([ -n "$PRIX" ] && echo "Prix des flux bol et Awin" || echo "Photos et fiches techniques bol") $(date -u +%FT%H:%MZ)"
-          for i in 1 2 3 4; do git pull -q --rebase --autostash && git push -q && break; sleep 15; done
+          # De même pour l'heure du relevé seule (« seenAt » d'une fiche, réécrit même quand le flux n'a pas été relu) : un tiers des publications
+          # lancées ici ne changeaient ni prix, ni stock, ni offre (15 sur 45 du 20 au 22 décembre 2026). Chaque fichier de data/products tient sur une
+          # ligne : une ligne retirée et une ligne ajoutée qui redeviennent identiques une fois seenAt ôté ne comptent pas (sort | uniq -u les écarte).
+          PRIX=""
+          if git diff --cached -U0 -- . ':!data/meta.json' ':!data/photos.json' ':!data/specs' | grep '^[+-][^+-]' | sed -E 's/^[+-]//; s/"seenAt":"[^"]*",?//' | sort | uniq -u | grep -q .; then PRIX=1; fi
+          git commit -qm "[CF-Pages-Skip] $([ -n "$PRIX" ] && echo "Prix des flux bol et Awin" || echo "Photos, fiches techniques et heures de relevé bol") $(date -u +%FT%H:%MZ)"
+          # Les fiches techniques (specs.yml) écrivent aussi dans data/specs à la même heure : en cas de conflit sur une même ligne, la version de ce passage
+          # est gardée, comme dans specs.yml et collect-prices.yml. Quatre essais ratés : échec, et surtout pas de publication sans les prix.
+          for i in 1 2 3 4; do
+            { git pull -q --rebase --autostash || { git rebase --abort 2>/dev/null; git pull -q --rebase -X theirs --autostash; }; } && git push -q && break
+            if [ "$i" = 4 ]; then echo "::error title=Prix des flux non enregistrés::git push refusé quatre fois : les prix de ce passage ne sont pas dans main, aucune publication lancée."; exit 1; fi
+            sleep 15
+          done
           [ -n "$PRIX" ] || exit 0
           # Publication tout de suite, sauf si une autre attend déjà son tour (elle prendra ces prix) ; publier.yml n'en fait qu'une à la fois.
           if [ -n "$(gh run list -R "$R" -w publier.yml -L 10 --json status --jq '.[] | select(.status == "queued" or .status == "pending" or .status == "waiting" or .status == "requested") | .status')" ]; then echo "Publication déjà en attente."; else gh workflow run publier.yml -R "$R" --ref main; fi

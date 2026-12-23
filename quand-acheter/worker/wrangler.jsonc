@@ -11,7 +11,9 @@
   "name": "quand-acheter",
   "main": "index.js",
   "compatibility_date": "2026-11-29",
-  "workers_dev": true,
+  // Adresses *.workers.dev fermées (hérité par nl) : elles servaient une copie indexable du site et des /api hors des règles de la zone.
+  // Elles n'ont servi qu'à vérifier la bascule depuis Pages (8 décembre 2026) ; plus rien dans le dépôt ne les appelle.
+  "workers_dev": false,
   "routes": [{ "pattern": "quandacheter.com/*", "zone_name": "quandacheter.com" }],
   "preview_urls": false,
   "keep_vars": true,

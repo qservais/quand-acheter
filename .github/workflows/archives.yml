@@ -8,7 +8,7 @@ on:
       minutes: { description: "Durée en minutes (lecture ici, serveur muet ou source choisie)", default: "290" }
       source: { description: "cc, wayback, ikea (fiches IKEA une à une) ou vide", default: "" }
       horloge: { description: "Horaire remplacé (cron), rempli par l'horloge de secours : passage traité comme programmé", default: "" }
-permissions: { contents: write, actions: write }
+permissions: { contents: write }
 concurrency: { group: archives, cancel-in-progress: false }
 jobs:
   import:
@@ -38,6 +38,8 @@ jobs:
         run: |
           git config user.name "quandacheter-bot"
           git config user.email "actions@users.noreply.github.com"
+          # Rien d'abîmé ne part sur main : chaque JSON de data/ se lit et aucun n'a perdu plus de 20 % de ses entrées (scripts/verifier-donnees.mjs).
+          node scripts/verifier-donnees.mjs
           git add data/anciens.json data/archives.json
           git diff --cached --quiet && exit 0
           git commit -m "[CF-Pages-Skip] Anciens prix retrouvés dans les archives"

@@ -4,6 +4,8 @@
 // node scripts/veille.mjs <copie de donnees-bol> <date du dernier dépôt de donnees-archives>   (GH_TOKEN, GITHUB_REPOSITORY)
 import fs from "node:fs/promises";
 import path from "node:path";
+import { alertes, bilan } from "./bilan-releve.mjs";
+import { MERCHANTS } from "../config/merchants.mjs";
 const [BOL, ARCH] = process.argv.slice(2);
 const REPO = process.env.GITHUB_REPOSITORY || "qservais/quand-acheter", TOKEN = process.env.GH_TOKEN, ESSAI = process.env.VEILLE_ESSAI === "1";
 const TITRE = "Veille : quelque chose ne tourne plus", MOI = "@qservais";
@@ -72,11 +74,17 @@ if (!releves.some((r) => r.status !== "completed")) try {
 // 3 bis. Chaque marchand : la moitié de ses fiches au moins relevées ces 5 derniers jours (une fiche sans prix depuis 10 jours quitte le site).
 // Un marchand dont plus aucune fiche n'est à jour (refus du site, programme arrêté) n'est plus qu'une note : il n'y a rien à relancer.
 try {
-  const D = new URL("../data/products/", import.meta.url), t = {};
+  const D = new URL("../data/products/", import.meta.url), t = {}, fiches = [];
   for (const f of await fs.readdir(D)) {
     const r = JSON.parse(await fs.readFile(new URL(f, D), "utf8")), x = (t[r.merchant] ||= { n: 0, j5: 0, j10: 0, dernier: "" }), j = heures(r.lastSeen ?? 0) / 24;
     x.n++; if (j < 5) x.j5++; if (j < 10) x.j10++; if ((r.lastSeen ?? "") > x.dernier) x.dernier = r.lastSeen;
+    fiches.push({ merchant: r.merchant, history: r.history });
   }
+  // 3 ter. Hier, journée complète : un magasin tombé de plus de la moitié (fiches relevées, offres revues), signalé dès le lendemain
+  // (scripts/bilan-releve.mjs). Le relevé du matin restait vert quand un magasin entier était sauté. Magasins arrêtés exprès : pas d'alerte.
+  const hier = new Date(Date.now() - 864e5).toISOString().slice(0, 10), arretes = new Set(MERCHANTS.filter((m) => m.disabled).map((m) => m.id));
+  const offres = JSON.parse(await fs.readFile(new URL("../data/offers.json", import.meta.url), "utf8")).offers;
+  for (const a of alertes(bilan(fiches, offres, hier), hier, arretes)) pb.push(`Relevé : ${a}.`);
   for (const [m, x] of Object.entries(t)) {
     if (x.n < 100 || x.j5 >= x.n / 2) continue;
     if (!x.j10) notes.push(`${m} : plus relevé depuis le ${x.dernier} (${x.n} fiches hors ligne)`);

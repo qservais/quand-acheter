@@ -1,7 +1,8 @@
 // Phrase-réponse des pages « Quand acheter » (src/lib/reponse-prix.ts) : en stock, rupture, prix anormal, archive, famille sans prix.
+// Pages de rayon (reponseRayon) : la réponse à « quand » d'abord, comme repère habituel, puis la mesure datée. Descriptions (tenir) : 155 signes, phrases entières.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { reponse } from "../src/lib/reponse-prix.ts";
+import { DESC_MAX, enPhrases, reponse, reponseRayon, tenir } from "../src/lib/reponse-prix.ts";
 
 const base = { un: "une PS5", jour: "22 décembre 2026" }, offre = { prix: "599,99 €", magasin: "DreamLand", modele: "PlayStation 5 Slim" };
 const releve = (ratio) => ({ prix: "549,00 €", jour: "29 novembre 2026", archive: false, ratio });
@@ -53,4 +54,40 @@ test("40 à 80 mots avec la source, cas usuel et cas le plus long", () => {
   const mots = (x) => x.match(/[\p{L}\p{N}][\p{L}\p{N},’'-]*/gu).length, n = mots(t); assert.ok(n >= 40 && n <= 80, `${n} mots`);
   for (const x of [{ ...base, offre, enStock: 1 }, { ...base, dernier: { prix: "849,00 €", magasin: "Bol", modele: "PS5 Slim", jour: "19 décembre 2026" } }]) { const m = mots(`${reponse(x)} Source : relevés quotidiens de QuandAcheter (notre méthode).`); assert.ok(m >= 40, `${m} mots`); }
   const usuel = mots(`${reponse({ ...base, offre, plancher: releve(1.09) })} Source : relevés quotidiens de QuandAcheter (notre méthode).`); assert.ok(usuel >= 40 && usuel <= 80, `${usuel} mots`);
+});
+
+const tv = { un: "une TV", jour: "22 décembre 2026", enStock: 576, bas: 33, belgique: true,
+  periodes: [{ mois: "janvier 2027", nom: "Soldes d’hiver" }, { mois: "mars 2027", nom: "Nouvelles gammes" }, { mois: "novembre 2027", nom: "Black Friday" }] };
+
+test("rayon : répond d'abord à « quand », comme repère habituel, puis donne la mesure datée", () => {
+  assert.equal(reponseRayon(tv),
+    "Les périodes habituellement favorables pour acheter une TV sont janvier 2027 (soldes d’hiver), mars 2027 (nouvelles gammes) et novembre 2027 (Black Friday) : un repère habituel, pas encore mesuré par nos relevés. Au 22 décembre 2026, 33 des 576 fiches en stock chez les magasins suivis en Belgique sont à leur plus bas prix relevé après une baisse.");
+  // Le calendrier n'est jamais présenté comme une mesure : aucun prix, aucun pourcentage dans la phrase des périodes.
+  assert.doesNotMatch(reponseRayon(tv).split(". Au ")[0], /€|%/);
+});
+
+test("rayon : une seule période, une fiche au plus bas, aucune, hors Belgique", () => {
+  assert.match(reponseRayon({ ...tv, periodes: [tv.periodes[2]], bas: 1 }), /^La période habituellement favorable pour acheter une TV est novembre 2027 \(Black Friday\) : un repère habituel, pas encore mesuré par nos relevés\. Au 22 décembre 2026, une des 576 fiches en stock chez les magasins suivis en Belgique est à son plus bas prix relevé après une baisse\.$/);
+  assert.match(reponseRayon({ ...tv, bas: 0, belgique: false }), /\. Au 22 décembre 2026, nos relevés comptent 576 fiches en stock chez les magasins suivis\.$/);
+  // Rayon sans mois saisi : la mesure seule, pas de phrase vide.
+  assert.equal(reponseRayon({ ...tv, periodes: [], bas: 0 }), "Au 22 décembre 2026, nos relevés comptent 576 fiches en stock chez les magasins suivis en Belgique.");
+});
+
+test("description : 155 signes au plus, phrases entières, la première écriture qui tient", () => {
+  const prix = "Prix du 21 déc. dès 219 €, 5 au plus bas après une baisse.", long = "Mois habituellement favorables pour acheter une TV Samsung : janvier, mars et novembre (repère habituel).", court = "Mois habituellement favorables : janvier, mars et novembre (repère habituel).";
+  const d = tenir([prix, [long, court], "Courbe de prix de chaque modèle."]);
+  assert.equal(d, `${prix} ${court}`); assert.ok(d.length <= DESC_MAX, `${d.length} signes`);
+  // Tout tient : rien n'est retiré, l'écriture longue est gardée.
+  assert.equal(tenir(["Prix du 21 déc. dès 219 €.", [long, court]]), `Prix du 21 déc. dès 219 €. ${long}`);
+  // Une phrase trop longue est laissée de côté en entier, la suivante est gardée si elle tient ; les entrées vides ne laissent pas d'espace.
+  assert.equal(tenir(["", "x".repeat(149) + ".", "y".repeat(160) + ".", "Fin."]), `${"x".repeat(149)}. Fin.`);
+  assert.equal(tenir(["z".repeat(200)]), "");
+});
+
+test("description d'un facing : coupée entre deux phrases, jamais dans une date abrégée ni un prix", () => {
+  const t = "Mois habituellement favorables pour acheter une TV : janvier, mars et novembre (repère habituel). 576 téléviseurs en stock (chaque taille compte), prix relevés chaque jour en Belgique. Premier prix en 48 à 55″ : 1 299,95 €.";
+  assert.deepEqual(enPhrases(t).length, 3);
+  assert.equal(tenir(enPhrases(t)), "Mois habituellement favorables pour acheter une TV : janvier, mars et novembre (repère habituel). Premier prix en 48 à 55″ : 1 299,95 €.");
+  assert.deepEqual(enPhrases("Prix du 22 déc. dès 219 €. Courbe de prix."), ["Prix du 22 déc. dès 219 €.", "Courbe de prix."]);
+  assert.deepEqual(enPhrases("Plus bas relevé le 7 déc. 2026. 12 modèles en stock."), ["Plus bas relevé le 7 déc. 2026.", "12 modèles en stock."]);
 });

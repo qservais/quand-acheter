@@ -14,7 +14,8 @@ import { indexee } from "@/lib/indexee";
 import Ariane from "@/components/Ariane";
 import BlocSilos, { faqSilo, repereCourt, sansRepere } from "@/components/BlocSilos";
 import Legende from "@/components/Legende";
-import { ANORMAL, reponse } from "@/lib/reponse-prix";
+import { ANORMAL, reponse, tenir } from "@/lib/reponse-prix";
+import { sansMarque } from "@/lib/titres";
 import QuandSilo from "@/components/QuandSilo";
 import { estApple, HUB, PARENT, suivies } from "@/lib/apple";
 import { estTv } from "@/lib/tv-silo";
@@ -27,7 +28,7 @@ import { crumbs } from "@/lib/market";
 import { promos, rayonsSoldes } from "@/lib/soldes";
 import { guideOk } from "@/lib/guides-silos";
 import { GUIDES } from "@/lib/guides";
-import { category, eur, merchant, meta, MONTHS, rond } from "@/lib/data";
+import { category, eur, merchant, MONTHS, rond } from "@/lib/data";
 import { brief, modeleCourt } from "@/lib/title";
 const court = (d?: string) => d ? new Date(d).toLocaleDateString("fr-BE", { day: "numeric", month: "short", timeZone: "UTC" }) : "";
 import { ldJson, set } from "@/lib/market";
@@ -35,7 +36,7 @@ import { verdictMois } from "@/lib/verdict-mois";
 import { FillePc } from "@/components/SiloPcPortables";
 import SiloElectro from "@/components/SiloElectro";
 import { EcouteursFille } from "@/components/EcouteursSilo";
-import { SITE_URL } from "../../../../config/site.mjs";
+import { SITE_NAME, SITE_URL } from "../../../../config/site.mjs";
 import { ConsolesFille } from "@/components/ConsolesSilo";
 import GalaxySilo from "@/components/GalaxySilo";
 import { mereGs, sansMois } from "@/lib/galaxy-s";
@@ -57,6 +58,16 @@ const USAGE = /traces d.utilisation|refurb|reconditionn|occasion|seconde? ?(main
 // L'offre affichée en stock suffit (offreFiable), même si le magasin de la fiche est épuisé : sinon le « dès … » du titre pouvait dépasser le prix de la phrase-réponse.
 const accroche = (all: ReturnType<typeof rows>, connues = false) => { const neuf = all.filter((x) => offreFiable(x.p, best(x.p)) && !USAGE.test(x.p.name) && (!connues || x.known)), lo = Math.min(...all.filter((x) => x.known && !USAGE.test(x.p.name)).map((x) => x.lo));
   return neuf.filter((x) => !Number.isFinite(lo) || best(x.p).price <= lo * ANORMAL); };
+// Offres d'entrée d'une page, du moins cher au plus cher : neuves, en stock, à prix fiable (lib/prix-fiable). Une seule liste pour le titre, la description,
+// la phrase-réponse, « Les moins chers en stock » et la FAQ : le 22/12/2026, le titre de « TV Samsung » annonçait « dès 189 € », une annonce isolée que la FAQ écartait (219 €).
+// D'abord les modèles que deux magasins au moins proposent (c'est là qu'on compare vraiment).
+// Une annonce isolée d'un vendeur tiers de bol (un iPad de 2014 « neuf » à 130 €) ne passe plus devant ; elle complète la liste s'il manque des modèles.
+// Seul bol a des vendeurs tiers : l'offre unique d'un magasin en direct (DreamLand, Coolblue, LG…) n'est pas « isolée ». Sinon la page PS5 annonçait 1 089 € chez bol au-dessus d'un tableau à 499,99 € chez DreamLand.
+const entrees = (tete: Row[]) => tete.map((x) => ({ p: x.p, o: best(x.p) })).filter((y) => y.o.stock && offreFiable(y.p, y.o) && !USAGE.test(y.p.name))
+  .map((y) => ({ ...y, n: offers(y.p).length > 1 || y.o.id !== "bol" ? 0 : 1 })).sort((a, b) => a.n - b.n || a.o.price - b.o.price);
+// Le « dès … » (titre, description, fourchette « Prix ») : la première offre d'entrée, celle de la phrase-réponse, avec sa date, si elle peut porter une accroche
+// (accroche : pas plus de 1,5 fois le plus bas connu ; silo Galaxy S, fiche connue) ; sinon la page ne donne aucun « dès … ».
+const entreeDes = (tete: Row[], connues: boolean) => { const e = entrees(tete)[0]; return e && accroche(tete, connues).some((x) => x.p.id === e.p.id) ? e : undefined; };
 const nb = (t: string) => t.replace(/ ([?!:;])/g, "\u00a0$1");
 // Silos TV et Apple : l'ensemble qui fait les chiffres de tête (titre, description, « En stock », prix, au plus bas), le même que les blocs du silo (BlocSilos) :
 // TV, les fiches dont la diagonale se lit (un support mural rangé avec les OLED n'en fait pas le prix d'entrée) ; Apple, les générations suivies (lib/apple, suivies).
@@ -72,21 +83,22 @@ const fil = (f: Family): [string, string][] => { const c = category(f.cat)!, m =
   return [["Quand acheter", "/quand-acheter/"], [c.name, `/meilleur-moment-pour-acheter/${c.slug}/`], ...(g ? [[g.name, `/quand-acheter/${g.slug}/`]] as [string, string][] : [])]; };
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const f = get((await params).slug); if (!f) return {};
-  // Titre : l'année et le prix du jour ; description : les mois, le prix daté et ce que la page montre en plus.
-  // Le prix d'entrée est le meilleur prix fiable en stock du jour (comme les blocs du silo et « Prix »), pas le prix de la fiche d'origine.
-  // Silo Galaxy S et sœur : une seule règle de prix par page. Si la page montre en stock un prix plus bas que l'accroche (offre d'un autre magasin,
-  // fiche suivie depuis peu), ni le title ni la description ne donnent de « dès … ».
-  const rs = cadre(f, lignes(f)), r = accroche(rs, sansMois(f.slug)), min0 = r.length ? Math.min(...r.map((x) => best(x.p).price)) : 0;
-  const vu = sansMois(f.slug) ? Math.min(...rs.filter((x) => offreFiable(x.p, best(x.p)) && !USAGE.test(x.p.name)).map((x) => best(x.p).price)) : Infinity, min = vu < min0 - 0.5 ? 0 : min0, bas = auPlusBasDe(f, rs).length;
-  const an = new Date().getMonth() === 11 ? new Date().getFullYear() + 1 : new Date().getFullYear(), jour = court(meta().lastRun);
+  // Titre : l'année et le prix du jour ; description : le prix daté, les mois et ce que la page montre en plus.
+  // Une seule règle de prix par page (entreeDes) : le « dès … » est le prix de la phrase-réponse et de la FAQ, à la date de cette offre ; sinon ni le title ni la description n'en donnent.
+  const rs = cadre(f, lignes(f)), e = entreeDes(rs, sansMois(f.slug)), min = e ? e.o.price : 0, bas = auPlusBasDe(f, rs).length;
+  const an = new Date().getMonth() === 11 ? new Date().getFullYear() + 1 : new Date().getFullYear(), jour = court(e?.o.date);
   const mois = f.months.toSorted((a, b) => a - b).map((x) => MONTHS[x - 1]).join(", ").replace(/, ([^,]+)$/, " et $1");
   // Un modèle en vraie promo (au moins 5 % sous son plus bas des 30 jours précédents) : le titre le dit, la description donne la référence.
-  const pr = promos(estTv(f) || estApple(f.slug) ? rs.map((y) => y.p) : membres(f))[0], x = pr ? Math.round(pr.off * 100) : 0, t0 = min ? `Quand acheter ${f.one} en ${an} ? Meilleur moment, dès ${rond(min)}` : `Quand acheter ${f.one} en ${an} ? Meilleur moment pour acheter`;
+  // Titre : 60 signes au plus, la première écriture qui tient ; le nom du site n'est ajouté que s'il tient aussi (lib/titres, sansMarque).
+  const pr = promos(estTv(f) || estApple(f.slug) ? rs.map((y) => y.p) : membres(f))[0], x = pr ? Math.round(pr.off * 100) : 0;
+  const t0 = min ? [`Quand acheter ${f.one} en ${an} ? Meilleur moment, dès ${rond(min)}`, `Quand acheter ${f.one} en ${an} ? Dès ${rond(min)}`, `Quand acheter ${f.one} ? Dès ${rond(min)}`] : [`Quand acheter ${f.one} en ${an} ? Meilleur moment pour acheter`, `Quand acheter ${f.one} en ${an} ? Meilleur moment`];
   const enPromo = !pr ? [] : pr.mot === "soldes" ? [`Quand acheter ${f.one} en ${an} ? En soldes : −${x} % aujourd’hui`, `Quand acheter ${f.one} en ${an} ? En soldes : −${x} %`] : [`Quand acheter ${f.one} en ${an} ? En promo : −${x} % aujourd’hui`, `Quand acheter ${f.one} en ${an} ? En promo : −${x} %`];
-  const ref = !pr ? "" : pr.mot === "soldes" ? `En soldes : ${brief(pr.p.name, 44)} à ${rond(pr.prix)} chez ${merchant(pr.p.merchant).name}, −${x} % par rapport au plus bas des 30 jours précédents (${rond(pr.bas)}). ` : `En promo : ${brief(pr.p.name, 44)} à ${rond(pr.prix)} chez ${merchant(pr.p.merchant).name}, −${x} % par rapport au plus bas des 30 jours précédents (${rond(pr.bas)}). `;
-  const m = share({ title: enPromo.find((t) => t.length <= 70) ?? t0,
-    // Le prix daté d’abord : après la phrase des mois, il tombait au-delà de la coupe de Google (vers 155 signes).
-    description: ref + `${min ? `Prix du ${jour} dès ${rond(min)}${bas ? `, ${bas} au plus bas après une baisse` : ""}. ` : ""}${sansMois(f.slug) ? `Prix des ${f.name} relevés chaque jour.` : `Mois habituellement favorables pour acheter ${f.one} : ${mois} (repère habituel).`} Courbe de prix de chaque modèle.`, path: `/quand-acheter/${f.slug}/`, img: `quand-${f.slug}` });
+  const ref = !pr ? "" : pr.mot === "soldes" ? `En soldes : ${brief(pr.p.name, 44)} à ${rond(pr.prix)} chez ${merchant(pr.p.merchant).name}, −${x} % par rapport au plus bas des 30 jours précédents (${rond(pr.bas)}).` : `En promo : ${brief(pr.p.name, 44)} à ${rond(pr.prix)} chez ${merchant(pr.p.merchant).name}, −${x} % par rapport au plus bas des 30 jours précédents (${rond(pr.bas)}).`;
+  const title = [...enPromo, ...t0].find((t) => t.length <= 60) ?? `Quand acheter ${f.one} en ${an} ?`;
+  const m = share({ title, absolute: sansMarque(title, SITE_NAME),
+    // 155 signes au plus, par phrases entières (lib/reponse-prix, tenir) : la promo, le prix daté, les mois, puis la courbe si elle tient encore.
+    description: tenir([ref, min ? [`Prix du ${jour} dès ${rond(min)}${bas ? `, ${bas} au plus bas après une baisse` : ""}.`, `Prix du ${jour} dès ${rond(min)}.`] : "",
+      sansMois(f.slug) ? `Prix des ${f.name} relevés chaque jour.` : [`Mois habituellement favorables pour acheter ${f.one} : ${mois} (repère habituel).`, `Mois habituellement favorables : ${mois} (repère habituel).`], "Courbe de prix de chaque modèle."]), path: `/quand-acheter/${f.slug}/`, img: `quand-${f.slug}` });
   // Famille sous le seuil d’un silo (lib/indexee) : en ligne, hors index et hors plan du site.
   return indexee(f) ? m : { ...m, robots: { index: false, follow: true } };
 }
@@ -95,21 +107,18 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   // TV : la page entière sur les téléviseurs (cadre) ; Apple : toutes les fiches de la famille restent listées, les chiffres de tête suivent le cadre.
   const c = category(f.cat)!, all = estTv(f) ? cadre(f, lignes(f)) : lignes(f), tete = cadre(f, all), pr = promos(estTv(f) || estApple(f.slug) ? tete.map((x) => x.p) : membres(f))[0], m = new Date().getMonth() + 1;
   // En stock chez au moins un magasin, à son meilleur prix : un modèle épuisé chez le magasin de sa fiche mais vendu ailleurs (DreamLand, Bol…) compte aussi.
-  // « En stock » : les fiches du cadre en stock ; « Prix » (fourchette) : les offres qui peuvent porter le « dès … » du titre (accroche : fiables, neuves,
-  // pas plus de 1,5 fois le plus bas connu) ; moins chers et FAQ : offres fiables (lib/prix-fiable).
-  const dispo = all.map((x) => ({ x, o: best(x.p) })).filter((y) => y.o.stock), here = dispo.map((y) => y.x), enStock = tete.filter((x) => best(x.p).stock).length, prices = accroche(tete, sansMois(f.slug)).map((x) => best(x.p).price).sort((a, b) => a - b);
+  // « En stock » : les fiches du cadre en stock ; « Prix » (fourchette) : à partir du « dès … » du titre (entreeDes), le prix de la phrase-réponse ;
+  // moins chers et FAQ : la même liste d'offres d'entrée (entrees).
+  const dispo = all.map((x) => ({ x, o: best(x.p) })).filter((y) => y.o.stock), here = dispo.map((y) => y.x), enStock = tete.filter((x) => best(x.p).stock).length, des = entreeDes(tete, sansMois(f.slug))?.o.price ?? 0;
   const day = all.map((x) => x.p.lastSeen).sort().at(-1)!, date = (d: string) => new Date(d).toLocaleDateString("fr-BE", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
   // Moins cher du jour et plus bas connu : sur le cadre (silos TV et Apple) ; ailleurs le cadre est la famille entière. Un « plus bas connu » au-dessus du prix du jour ne se dit pas.
   const dispoT = tete.map((x) => ({ x, o: best(x.p) })).filter((y) => y.o.stock && offreFiable(y.x.p, y.o)), silo = estTv(f) || estApple(f.slug);
-  // Fourchette « Prix » : du prix d'accroche (prices[0]) au plus cher des modèles neufs en stock à prix fiable de toute la page (tableau « Prix par modèle »),
+  // Fourchette « Prix » : du prix d'accroche (des, le « dès … » du titre) au plus cher des modèles neufs en stock à prix fiable de toute la page (tableau « Prix par modèle »),
   // et non de la seule sélection d'accroche (pas plus de 1,5 fois le plus bas connu), qui annonçait « 809 € à 1 109 € » au-dessus d'un tableau allant bien plus haut.
-  const prixMax = Math.max(prices.at(-1) ?? 0, ...dispo.filter((y) => offreFiable(y.x.p, y.o) && !USAGE.test(y.x.p.name)).map((y) => y.o.price));
-  const cheap = [...dispoT].sort((a, b) => a.o.price - b.o.price)[0], f0 = tete.filter((x) => x.known && !USAGE.test(x.p.name)).sort((a, b) => a.lo - b.lo)[0], floor = silo && f0 && prices.length && f0.lo > prices[0] ? undefined : f0;
-  // Le moins cher en neuf : un article d'occasion ou de seconde chance ne répond pas à la question.
-  // D'abord les modèles que deux magasins au moins proposent (c'est là qu'on compare vraiment), du moins cher au plus cher.
-  // Une annonce isolée d'un vendeur tiers de bol (un iPad de 2014 « neuf » à 130 €) ne passe plus devant ; elle complète la liste s'il manque des modèles.
-  // Seul bol a des vendeurs tiers : l'offre unique d'un magasin en direct (DreamLand, Coolblue, LG…) n'est pas « isolée ». Sinon la page PS5 annonçait 1 089 € chez bol au-dessus d'un tableau à 499,99 € chez DreamLand.
-  const suivisDabord = dispoT.filter((y) => !USAGE.test(y.x.p.name)).map((y) => ({ p: y.x.p, o: y.o, n: offers(y.x.p).length > 1 || y.o.id !== "bol" ? 0 : 1 })).sort((a, b) => a.n - b.n || a.o.price - b.o.price);
+  const prixMax = Math.max(des, ...dispo.filter((y) => offreFiable(y.x.p, y.o) && !USAGE.test(y.x.p.name)).map((y) => y.o.price));
+  const cheap = [...dispoT].sort((a, b) => a.o.price - b.o.price)[0], f0 = tete.filter((x) => x.known && !USAGE.test(x.p.name)).sort((a, b) => a.lo - b.lo)[0], floor = silo && f0 && des && f0.lo > des ? undefined : f0;
+  // Le moins cher en neuf (entrees) : un article d'occasion ou de seconde chance ne répond pas à la question ; les modèles vendus par plusieurs magasins d'abord.
+  const suivisDabord = entrees(tete);
   const moins = suivisDabord[0];
   // Une annonce isolée moins chère existe : on le dit (FAQ et sous le bloc), sans la mettre en avant.
   const isolee = moins && moins.n === 0 ? suivisDabord.filter((y) => y.n === 1 && y.o.price < moins.o.price).sort((a, b) => a.o.price - b.o.price)[0] : undefined;
@@ -163,12 +172,12 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     <p className="lead">{repereCourt(v ? sansRepere(f.answer) : f.answer)}</p>
     {pr && (pr.mot === "soldes" ? <p className="stat">Soldes vérifiés : <a href={`/produit/${pr.p.slug}/`}>{pr.p.name}</a> à {eur(pr.prix)} chez {merchant(pr.p.merchant).name}, −{Math.round(pr.off * 100)} % par rapport au plus bas des 30 jours précédents ({eur(pr.bas)}).</p>
       : <p className="stat">Promo vérifiée : <a href={`/produit/${pr.p.slug}/`}>{pr.p.name}</a> à {eur(pr.prix)} chez {merchant(pr.p.merchant).name}, −{Math.round(pr.off * 100)} % par rapport au plus bas des 30 jours précédents ({eur(pr.bas)}).</p>)}
-    {here.length > 0 && enStock > 0 && <Facts items={[{ l: "En stock", v: enStock }, ...(prices.length ? [{ l: "Prix", v: prices[0] >= prixMax ? rond(prices[0]) : <>{rond(prices[0])} à {rond(prixMax)}</> }] : []), ...(atLow.length ? [{ l: "Au plus bas après une baisse", v: atLow.length }] : []), { l: "Prix du", v: <time dateTime={day}>{date(day)}</time> }]} />}
+    {here.length > 0 && enStock > 0 && <Facts items={[{ l: "En stock", v: enStock }, ...(des ? [{ l: "Prix", v: des >= prixMax ? rond(des) : <>{rond(des)} à {rond(prixMax)}</> }] : []), ...(atLow.length ? [{ l: "Au plus bas après une baisse", v: atLow.length }] : []), { l: "Prix du", v: <time dateTime={day}>{date(day)}</time> }]} />}
     {!sansMois(f.slug) && <Remind id={f.slug} months={f.months} />}
     </div>
     {trois.length > 0 && <aside id="qa-prix" className="qa-3" aria-labelledby="qa-3-t"><h2 id="qa-3-t">Les moins chers en stock</h2>
       {/* Accès direct au magasin le moins cher (data-z="quand" : clics comptés dans le pilote) ; la carte mène toujours à la fiche et à son historique. */}
-      <ol role="list">{trois.map(({ p, o }) => <li key={p.id}><a href={`/produit/${p.slug}/`}><img src={p.image!} srcSet={set(p.image!)} sizes="80px" alt="" width={80} height={80} /><span><b>{brief(p.name, 64)}</b><small><strong>{eur(o.price)}</strong> chez {o.name}</small></span></a><a className="qa-go" href={o.url} rel={`${o.aff ? "sponsored " : ""}nofollow noopener`} target="_blank" data-m={o.name} data-z="quand" aria-label={`Voir chez ${o.name}`}>Voir ↗</a></li>)}</ol>
+      <ol role="list">{trois.map(({ p, o }) => <li key={p.id}><a href={`/produit/${p.slug}/`}><img src={p.image!} srcSet={set(p.image!)} sizes="80px" alt="" width={80} height={80} /><span><b>{brief(p.name, 64)}</b><small><strong>{eur(o.price)}</strong> chez {o.name}</small></span></a>{o.url && <a className="qa-go" href={o.url} rel={`${o.aff ? "sponsored " : ""}nofollow noopener`} target="_blank" data-m={o.name} data-z="quand" aria-label={`Voir chez ${o.name}`}>Voir ↗</a>}</li>)}</ol>
       <p className="muted">Prix du <time dateTime={day}>{date(day)}</time>, en neuf.</p>
       {isolee && <p className="muted">D’abord les modèles vendus par plusieurs magasins.</p>}
       {trois.some((x) => x.o.aff) && <p className="muted">Liens rémunérés : certains magasins nous versent une commission, sans changer votre prix.</p>}</aside>}

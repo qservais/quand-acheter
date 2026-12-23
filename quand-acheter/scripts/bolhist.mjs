@@ -6,11 +6,12 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { noter } from "./collect.mjs";
+import { ecrire, lire } from "./fichiers.mjs";
 import { SEULS_FR } from "../config/merchants.mjs"; // fiches France seulement : bol ne livre pas la France
 const DATA = path.join(path.resolve(path.dirname(new URL(import.meta.url).pathname), ".."), "data"), today = new Date().toISOString().slice(0, 10);
 const MAX = Number(process.env.BOL_MAX || 330), BASE = process.env.BOL_URL || "https://quandacheter.com/api/bol", sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const json = async (f, d) => { try { return JSON.parse(await fs.readFile(f, "utf8")); } catch { return d; } };
-const file = path.join(DATA, "bol.json"), db = await json(file, {}), P = [];
+const file = path.join(DATA, "bol.json"), db = await lire(file, {}), P = [];
 // Liste du flux ignorée s'il a plus de 48 heures : bolhist reprend alors tous les produits.
 const fe = await json(path.join(DATA, "bol-flux-eans.json"), null), flux = new Set(fe && Date.now() - Date.parse(fe.genere) < 48 * 36e5 ? fe.e : []);
 const hier = new Date(Date.now() - 864e5).toISOString().slice(0, 10);
@@ -47,5 +48,5 @@ for (const p of L) {
         if (b.prix > 0 && !b.vendeur) { o.v = today; if (o.h.at(-1)?.[1] !== b.prix) o.h = [...o.h, [today, b.prix]].slice(-200); delete o.n; ok++; } else { o.n = today; sans++; } } } } catch { ko++; }
   await sleep(5000);
 }
-await fs.writeFile(file, JSON.stringify(db));
+await ecrire(file, JSON.stringify(db));
 console.log(`[bol] ${n} produits lus sur ${P.length} hors du flux (${flux.size} codes-barres dans le flux), ${ok} prix dont ${okBol} de fiches bol, ${sans} sans prix de bol (laissés 14 jours)`);

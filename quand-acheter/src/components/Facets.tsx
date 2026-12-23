@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import Select, { type Opt } from "./Select";
 import type { Item } from "./Search";
+import { modale } from "@/lib/feuille-modale";
 // Filtres des résultats de recherche : colonne à gauche sur ordinateur, panneau sur téléphone.
 export type F = { tri: string; stock: boolean; baisse: boolean; min: number; max: number; marques: string[] };
 export const VIDE: F = { tri: "", stock: false, baisse: false, min: 0, max: 0, marques: [] };
@@ -38,7 +39,7 @@ function Corps({ all, f, set }: { all: Item[]; f: F; set: (f: F) => void }) {
 }
 export default function Facets({ all, n, f, set, children }: { all: Item[]; n: number; f: F; set: (f: F) => void; children: React.ReactNode }) {
   const pan = useRef<HTMLDivElement>(null), on = actifs(f), clear = () => set({ ...VIDE, tri: f.tri }), count = `${n} produit${n > 1 ? "s" : ""}`;
-  useEffect(() => { pan.current?.setAttribute("autofocus", ""); }, []);
+  useEffect(() => { const p = pan.current; if (!p) return; p.setAttribute("autofocus", ""); return modale(p); }, []);
   const nom = new Map(all.map((i) => [key(i.b), i.b])), puces: [string, F][] = [...(f.stock ? [["En stock", { ...f, stock: false }] as [string, F]] : []), ...(f.baisse ? [["Sous son plus haut prix", { ...f, baisse: false }] as [string, F]] : []), ...(f.min || f.max ? [[!f.min ? `Moins de ${nb(f.max)} €` : !f.max ? `${nb(f.min)} € et plus` : `${nb(f.min)} à ${nb(f.max)} €`, { ...f, min: 0, max: 0 }] as [string, F]] : []), ...f.marques.map((m): [string, F] => [nom.get(m) ?? m, { ...f, marques: f.marques.filter((z) => z !== m) }])];
   return (<>
     <div className="fb"><button type="button" popoverTarget="filtres" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9" /><circle cx="16" cy="7" r="2.5" /><circle cx="8" cy="17" r="2.5" /></svg>Trier et filtrer{on > 0 && <b><span className="sr">, choix actifs : </span>{on}</b>}</button><span>{count}</span></div>

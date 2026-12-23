@@ -17,7 +17,9 @@
       s.textContent = alt ? "Vous êtes en France ? Cette page pour la France" : "Vous êtes en France ? Dates et boutiques françaises";
     }
     // Fiche belge qui propose déjà Amazon.fr (boutiques françaises qui livrent la Belgique) : le lien Amazon.com.be est masqué, pas recopié.
-    var dejaFr = d.querySelector('.pp-else a[data-m="Amazon.fr"]');
+    // La fiche le place dans sa propre liste (ul.po.pp-amz, data-z="amazon"), plus dans « Comparer aussi » (.pp-else) : chercher là seulement laissait dejaFr vide,
+    // et la barre d'achat du visiteur français restait sur un magasin belge qui ne le livre pas (audit des clics du 23/12/2026).
+    var dejaFr = d.querySelector('a[data-z="amazon"][data-m="Amazon.fr"], .pp-else a[data-m="Amazon.fr"]');
     d.querySelectorAll('a[href*="amazon.com.be/"]').forEach(function (a) {
       if (dejaFr && a.closest(".pp-else")) { a.parentNode.hidden = true; return; }
       try {
@@ -36,8 +38,9 @@
       a.rel = "sponsored nofollow noopener"; a.dataset.m = "Amazon.fr"; a.textContent = "Amazon.fr ↗"; a.setAttribute("aria-label", "Chercher " + nom.textContent + " chez Amazon.fr");
       if (prix) prix.append(" en Belgique");
     });
-    // Fiches : Amazon.fr juste avant la liste des magasins belges, et dans la barre d'achat. Éléments ajoutés à côté de ceux de React, jamais modifiés dedans.
-    var liste = d.querySelector("ul.po"), barre = d.querySelector(".buybar"), achat = barre && barre.querySelector("a.pp-buy");
+    // Fiches : Amazon.fr juste avant la liste des magasins belges, et dans la barre d'achat (fixe au téléphone, .buybar ; sous le titre à l'ordinateur, .pp-achat).
+    // Éléments ajoutés à côté de ceux de React, jamais modifiés dedans.
+    var liste = d.querySelector("ul.po");
     if (!dejaFr) return;
     function lien(zone, classe) { var a = d.createElement("a"); a.href = dejaFr.href; a.rel = dejaFr.rel; a.target = "_blank"; a.className = classe; a.dataset.m = "Amazon.fr"; a.dataset.z = zone; a.textContent = "Chercher chez Amazon.fr ↗"; return a; }
     if (liste) {
@@ -45,12 +48,14 @@
       var haut = lien("liste", "pp-buy"); haut.style.marginBottom = "8px";
       liste.before(note, haut);
     }
-    if (achat && !LIVRE.test(achat.dataset.m)) {
+    d.querySelectorAll(".buybar, .pp-achat").forEach(function (barre) {
+      var achat = barre.querySelector("a.pp-buy");
+      if (!achat || LIVRE.test(achat.dataset.m)) return;
       var texte = d.createElement("div"), b = d.createElement("b"), s2 = d.createElement("small");
       b.textContent = "En France"; s2.textContent = "Prix à vérifier"; texte.append(b, s2);
       barre.firstElementChild.style.display = achat.style.display = "none";
-      barre.prepend(texte, lien("barre", "pp-buy"));
-    }
+      barre.prepend(texte, lien(barre.className === "buybar" ? "barre" : "barre-haut", "pp-buy"));
+    });
   }
   // Après React seulement : une page modifiée avant son hydratation est refaite par React (erreur 418) et l'adaptation disparaît.
   // Le pied de page est hydraté en dernier ; sans React au bout de 10 s, on applique quand même.

@@ -47,11 +47,13 @@ const retire = (p, env) => {
 };
 const gestion = (m, mod) => mod[`onRequest${m[0]}${m.slice(1).toLowerCase()}`] ?? (m === "HEAD" ? mod.onRequestGet : undefined) ?? mod.onRequest;
 
-export default {
-  async fetch(request, env, ctx) {
+// Fiche retirée : 301 gardé une heure seulement par le navigateur (sans Cache-Control, il peut le garder des mois), car une fiche peut revenir
+// (Vanden Borre, retiré le 15 décembre 2026, est revenu le 21).
+const CACHE_RETRAIT = "public, max-age=3600";
+async function repondre(request, env, ctx) {
     const u = new URL(request.url), chemin = u.pathname.replace(/\/+$/, "") || "/", mod = ROUTES[chemin];
     if (!mod) {
-      const r = retire(u.pathname, env); if (r) return Response.redirect(new URL(r, u).href, 301);
+      const r = retire(u.pathname, env); if (r) return new Response(null, { status: 301, headers: { Location: new URL(r, u).href, "Cache-Control": CACHE_RETRAIT } });
       // Variante France : une jumelle fermée par un seuil (moins de 3 fiches livrables en France, src/lib/france.ts) mène à la page belge au lieu d'un 404.
       // /fr/quand-acheter/ps5/, que Google servait à la France depuis le 16/12/2026, répondait 404. En 302 : la jumelle peut rouvrir.
       const j = env.PAYS === "FR" && u.pathname.match(/^\/fr(\/(?:quand-acheter|comparer|produit)\/[a-z0-9-]+)\/?$/); if (j) return Response.redirect(new URL(`${j[1]}/`, u).href, 302);
@@ -65,6 +67,17 @@ export default {
     const contexte = { request, env, params: {}, data: {}, waitUntil: (p) => ctx.waitUntil(p), passThroughOnException: () => {},
       next: async () => (h ? h(contexte) : new Response("Méthode non permise.", { status: 405, headers: { Allow: "GET, POST" } })) };
     return chemin.startsWith("/pilote") ? garde.onRequest(contexte) : contexte.next();
+}
+
+export default {
+  // Une exception (fonction, garde du pilote, base D1, fichiers) laisse une trace dans les journaux Workers (wrangler.jsonc, observability)
+  // au lieu d'une page d'erreur Cloudflare 1101 sans rien d'écrit.
+  async fetch(request, env, ctx) {
+    try { return await repondre(request, env, ctx); }
+    catch (e) {
+      console.error(JSON.stringify({ m: "worker", chemin: new URL(request.url).pathname, methode: request.method, e: String(e?.stack ?? e) }));
+      return new Response("Erreur.", { status: 500, headers: { "Cache-Control": "no-store", "Content-Type": "text/plain; charset=utf-8" } });
+    }
   },
   // Déclencheur (wrangler.jsonc, « triggers ») : ventes bol lues par l'API de rapports, sur quandacheter.com seulement (ni wanneerkopen.com ni la variante France).
   async scheduled(event, env, ctx) {

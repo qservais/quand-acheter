@@ -1,8 +1,10 @@
 name: Publier le site
-# Construit les pages ici (6 heures possibles, contre 20 minutes chez Cloudflare), les dépose sur Cloudflare Workers et dans la version « site » du dépôt,
-# puis un commit de publication prévient Cloudflare Pages (secours), qui télécharge et vérifie le dépôt (scripts/publier.mjs).
-# Secours Pages arrêté à partir du 15 décembre 2026 (UTC) : condition « FIN_PAGES » du job neuf ; pour la retirer, supprimer la sortie pages,
-# les étapes « Archive de secours » et l'objet fichier/sha256/nl de publication.json (scripts/publier.mjs n'en a plus besoin).
+# Construit les pages ici (6 heures possibles, contre 20 minutes chez Cloudflare) et les dépose sur Cloudflare Workers ; un commit
+# « Publication du … » note dans publication.json le commit construit.
+# Secours Cloudflare Pages arrêté le 15 décembre 2026 : ses étapes (archives dans la version « site » du dépôt) ont été retirées d'ici.
+# Les deux projets Pages existent encore et construisent à chaque fusion : scripts/publier.mjs y lit « pages: false » dans publication.json
+# et ne fait qu'une page. Tant qu'ils ne sont pas supprimés chez Cloudflare, garder « pages: false », [CF-Pages-Skip] et scripts/publier.mjs.
+# Avant toute construction : les tests (node --test). Avant tout dépôt : le nombre de fichiers, plafonné par Cloudflare (MAX_FICHIERS).
 # Images de partage (/partage, /delen) : gardées d'une publication à l'autre (actions/cache, PARTAGE_CACHE, src/app/partage/[file]/route.tsx).
 # Quand : à chaque fusion de code (les données seules ne comptent pas), après chaque flux appliqué (flux-journee.yml) et toutes les 3 heures,
 # de 7 h 15 à 22 h 15 (heure belge), s'il y a du neuf.
@@ -15,41 +17,62 @@ on:
   workflow_dispatch:
     inputs:
       horloge: { description: "Horaire remplacé (cron), rempli par l'horloge de secours : passage traité comme programmé", default: "" }
-permissions: { contents: write, actions: write }
+# Lecture seule par défaut : les jobs qui installent les paquets et construisent n'ont aucun droit d'écriture. Seul le job publier écrit.
+permissions: { contents: read }
 # Une publication à la fois. Une fusion de code (push) arrête la publication en cours, déjà dépassée, au lieu d'attendre sa fin
 # (jusqu'à 27 minutes gagnées) : chaque publication construit main tel qu'il est. Les passages programmés ou après un flux
 # n'arrêtent rien : ils attendent leur tour.
 concurrency: { group: publier, cancel-in-progress: "${{ github.event_name == 'push' }}" }
-env: { GH_TOKEN: "${{ github.token }}", R: "${{ github.repository }}" }
+# WRANGLER : version exacte (celle des dépôts réussis du 22 décembre 2026), pour qu'une version neuve ne casse ni ne détourne une publication ;
+# à relever à la main. Plafond Cloudflare Workers : 100 000 fichiers par version et 25 Mio par fichier (forfait payant,
+# https://developers.cloudflare.com/workers/platform/limits/#static-assets) : avertissement au-delà d'ALERTE_FICHIERS, refus avant le dépôt au-delà de MAX_FICHIERS.
+env: { R: "${{ github.repository }}", WRANGLER: "wrangler@4.176.1", ALERTE_FICHIERS: "90000", MAX_FICHIERS: "99000" }
 jobs:
   # Rien de changé depuis la dernière publication (hors page pilote) : la publication programmée est sautée.
   neuf:
     runs-on: ubuntu-latest
-    outputs: { non: "${{ steps.v.outputs.non }}", src: "${{ steps.v.outputs.src }}", sha: "${{ steps.v.outputs.sha }}", pages: "${{ steps.v.outputs.pages }}", france: "${{ steps.v.outputs.france }}" }
+    # actions: read : lit l'état des flux et des autres publications.
+    permissions: { contents: read, actions: read }
+    outputs: { non: "${{ steps.v.outputs.non }}", src: "${{ steps.v.outputs.src }}", sha: "${{ steps.v.outputs.sha }}", france: "${{ steps.v.outputs.france }}" }
     steps:
       - uses: actions/checkout@v4
         with: { ref: main, fetch-depth: 300 }
       - id: v
+        # PROGRAMME : passage programmé (horaire de GitHub ou horloge de secours), par opposition à une fusion ou à un lancement après un flux.
+        env: { GH_TOKEN: "${{ github.token }}", PROGRAMME: "${{ (github.event_name == 'schedule' || inputs.horloge != '') && '1' || '' }}" }
         run: |
+          # L'horloge de secours lance en même temps les flux (flux-journee.yml) et cette publication ; trois minutes plus tard les flux poussaient
+          # leurs prix et lançaient une seconde publication : deux constructions de suite, 1,9 fois par jour. Un passage programmé attend donc la fin
+          # des flux en cours (6 minutes au plus ; des flux qui attendent derrière le relevé ne comptent pas), puis laisse la main à la publication
+          # qu'ils ont lancée, ou, s'ils n'en ont pas lancé, publie lui-même main tel qu'il est devenu. Sans réponse de GitHub : comme avant.
+          if [ -n "$PROGRAMME" ]; then
+            ATTENDU=""
+            for i in $(seq 1 24); do
+              F=$(gh run list -R "$R" -w flux-journee.yml -L 5 --json status --jq '[.[] | select(.status == "in_progress")] | length' 2>/dev/null || echo 0)
+              case "$F" in [1-9]*) ;; *) break ;; esac
+              [ -z "$ATTENDU" ] && echo "Flux en cours : attente de leur fin."; ATTENDU=1; sleep 15
+            done
+            if [ -n "$ATTENDU" ]; then sleep 5; git pull -q --ff-only origin main || echo "::warning::main n'a pas pu être relu après les flux : publication du commit lu au départ."; fi
+            Q=$(gh run list -R "$R" -w publier.yml -L 10 --json status --jq '[.[] | select(.status == "queued" or .status == "pending" or .status == "waiting" or .status == "requested")] | length' 2>/dev/null || echo 0)
+            # Seul un nombre d'au moins 1 fait laisser la main : une réponse vide ou illisible ne doit jamais empêcher de publier.
+            case "$Q" in [1-9]*) echo "Une autre publication attend déjà son tour : elle publiera main tel qu'il est."; echo "non=1" >> "$GITHUB_OUTPUT"; exit 0 ;; esac
+          fi
           SRC=$(git log -1 --format=%H -- quand-acheter ':!quand-acheter/publication.json' ':!quand-acheter/pilote')
           DERNIERE=$(node -p 'JSON.parse(require("fs").readFileSync("quand-acheter/publication.json","utf8")).source ?? ""')
           # Les deux sites sont construits à partir de ce même commit (SHA), même si main avance entre-temps.
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"; echo "src=$SRC" >> "$GITHUB_OUTPUT"
-          # FIN_PAGES : secours Cloudflare Pages (archives + construction chez Pages) jusqu'au 14 décembre 2026 inclus.
-          FIN_PAGES=2026-12-15; if [[ "$(date -u +%F)" < "$FIN_PAGES" ]]; then echo "pages=1" >> "$GITHUB_OUTPUT"; else echo "Secours Pages arrêté depuis le $FIN_PAGES."; fi
           # Variante France en ligne (Worker « quand-acheter-france » sur quandacheter.com/fr/*) ? Fichier témoin écrit par « france.mjs apres ».
           # Oui : le site belge pointe vers toutes les jumelles /fr/ (hreflang fr-FR, bandeau). Non : seulement vers les pages /fr/ qu'il construit (src/lib/france.ts).
           # Un changement d'état suffit à reconstruire : la France vient d'arriver (le site belge l'annonce) ou elle est tombée (il cesse d'y renvoyer).
           FRANCE=0; if curl -fsS --max-time 20 https://quandacheter.com/fr/france-en-ligne.txt 2>/dev/null | grep -qx "quand-acheter-france"; then FRANCE=1; fi
           AVANT=$(node -p 'JSON.parse(require("fs").readFileSync("quand-acheter/publication.json","utf8")).france ?? 0')
           echo "France en ligne : $FRANCE (dernière publication : $AVANT)"; echo "france=$FRANCE" >> "$GITHUB_OUTPUT"
-          if { [ "${{ github.event_name }}" = "schedule" ] || [ -n "${{ inputs.horloge }}" ]; } && [ "$DERNIERE" = "$SRC" ] && [ "$FRANCE" = "$AVANT" ]; then echo "Rien de neuf depuis la dernière publication."; echo "non=1" >> "$GITHUB_OUTPUT"; fi
+          if [ -n "$PROGRAMME" ] && [ "$DERNIERE" = "$SRC" ] && [ "$FRANCE" = "$AVANT" ]; then echo "Rien de neuf depuis la dernière publication."; echo "non=1" >> "$GITHUB_OUTPUT"; fi
   fr:
     needs: neuf
     if: needs.neuf.outputs.non != '1'
     runs-on: ubuntu-latest
     timeout-minutes: 90
-    outputs: { fichier: "${{ steps.archive.outputs.fichier }}", sha256: "${{ steps.archive.outputs.sha256 }}" }
     defaults: { run: { working-directory: quand-acheter } }
     steps:
       - uses: actions/checkout@v4
@@ -57,6 +80,10 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm, cache-dependency-path: quand-acheter/package-lock.json }
       - run: npm ci
+      # Tests (moins de deux secondes) : un échec arrête la publication avant toute construction, le site en ligne reste tel quel.
+      # Les trois sites lancent les mêmes tests sur le même commit : ils passent ou échouent ensemble.
+      - name: Tests
+        run: node --test tests/*.test.mjs
       - name: Offres des annonceurs Awin (codes promo, promotions)
         run: node scripts/awin-offres.mjs
         env: { AWIN_API_TOKEN: "${{ secrets.AWIN_API_TOKEN }}" }
@@ -78,28 +105,31 @@ jobs:
           kill $VEILLE; echo "Mémoire utilisée au plus fort : $(sort -n /tmp/memoire.log | tail -1) Mo sur $(free -m | awk '/Mem/{print $2}') Mo"
           N=$(find out -type f | wc -l); echo "$N fichiers, $(du -sh out | cut -f1)"
           if [ "$N" -lt 3000 ] || [ ! -f out/index.html ]; then echo "Construction incomplète."; exit 1; fi
+          # Plafond Cloudflare Workers (env du workflow) : refus ici, avant tout dépôt, pour que l'ancienne version reste en ligne entière.
+          if [ "$N" -gt "$MAX_FICHIERS" ]; then echo "::error title=Plafond de fichiers Cloudflare::quandacheter.com : $N fichiers pour 100 000 permis par Cloudflare Workers. Publication refusée avant le dépôt."; exit 1; fi
+          if [ "$N" -gt "$ALERTE_FICHIERS" ]; then echo "::warning title=Plafond de fichiers Cloudflare::quandacheter.com : $N fichiers sur les 100 000 permis par Cloudflare Workers (refus au-delà de $MAX_FICHIERS)."; fi
+          GROS=$(find out -type f -size +25M | head -3 | tr '\n' ' '); if [ -n "$GROS" ]; then echo "::error title=Fichier trop lourd pour Cloudflare::quandacheter.com : plus de 25 Mio, refusé par Cloudflare Workers : $GROS"; exit 1; fi
+          # Deux autres plafonds qui approchent, signalés avant d'être atteints : 25 Mio par fichier (/api/products.json grossit avec le catalogue)
+          # et 50 000 adresses par fichier sitemap.xml (au-delà, Google refuse le fichier entier).
+          LOURD=$(find out -type f -size +21M | head -3 | tr '\n' ' '); if [ -n "$LOURD" ]; then echo "::warning title=Fichier bientôt trop lourd pour Cloudflare::quandacheter.com : plus de 21 Mio pour 25 permis : $LOURD"; fi
+          U=$(grep -o '<loc>' out/sitemap.xml 2>/dev/null | wc -l); if [ "$U" -gt 45000 ]; then echo "::warning title=Plan du site::quandacheter.com : $U adresses dans sitemap.xml pour 50 000 permises par fichier."; fi
         env: { SITE_URL: "https://quandacheter.com", NODE_OPTIONS: "--max-old-space-size=6144", NEXT_CPUS: "4", PARTAGE_CACHE: "${{ runner.temp }}/partage", FRANCE_EN_LIGNE: "${{ needs.neuf.outputs.france }}" }
-      # L'envoi à Cloudflare Workers (réseau) et l'archive de secours (calcul) se font en même temps.
+      # L'envoi à Cloudflare Workers (réseau) se fait pendant l'élagage et la sauvegarde des images de partage.
       - name: Déposer sur Cloudflare Workers (en arrière-plan)
         env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_DEPLOY_TOKEN }}", CLOUDFLARE_ACCOUNT_ID: "${{ secrets.CLOUDFLARE_ACCOUNT_ID }}", WRANGLER_SEND_METRICS: "false" }
         run: |
           rm -f /tmp/workers.code
-          ( cd worker && npx -y wrangler@4 deploy --env="" > /tmp/workers.log 2>&1; echo $? > /tmp/workers.code ) &
-      - name: Archive de secours (Cloudflare Pages)
-        id: archive
-        if: needs.neuf.outputs.pages == '1'
-        run: |
-          F="site-${{ github.run_id }}.tar.gz"; Z=$(command -v pigz || echo gzip)
-          tar --sort=name --mtime=@0 --owner=0 --group=0 --exclude=./partage --exclude=./delen -cf - -C out . | $Z -n > "/tmp/$F"
-          gh release view site -R "$R" >/dev/null 2>&1 || gh release create site -R "$R" --prerelease --title "Pages du site" --notes "Pages construites automatiquement, reprises par Cloudflare Pages."
-          for i in 1 2 3; do gh release upload site "/tmp/$F" -R "$R" --clobber && break; [ $i = 3 ] && exit 1; sleep 15; done
-          echo "fichier=$F" >> "$GITHUB_OUTPUT"; echo "sha256=$(sha256sum "/tmp/$F" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
-      # Cartes plus utilisées depuis 7 jours retirées ; sauvegarde seulement s'il y en a assez de nouvelles (une sauvegarde pèse ~1 Go).
+          ( cd worker && npx -y "$WRANGLER" deploy --env="" > /tmp/workers.log 2>&1; echo $? > /tmp/workers.code ) &
+      # Cartes plus utilisées depuis 2 jours retirées (une carte reprise voit sa date rafraîchie, src/app/partage/[file]/route.tsx) ; sauvegarde
+      # seulement s'il y en a assez de nouvelles. 2 jours et non plus 7 : au-delà d'environ 123 000 fichiers dans ce dossier, actions/cache ne sait
+      # plus le sauvegarder (« Maximum call stack size exceeded » : @actions/glob étale la liste du dossier en arguments d'un seul appel), et chaque
+      # publication repartait d'un cache de plus en plus vieux. À 2 jours : environ 65 000 fichiers et 2,5 Go par site.
       - name: Élaguer les images de partage
         id: partage
         run: |
-          P="${{ runner.temp }}/partage"; find "$P" -name '*.tmp' -delete; find "$P" -name '*.png' -mtime +7 -delete
-          N=$(ls "$P" | sort | comm -13 /tmp/partage-avant - | wc -l); echo "$N nouvelles images de partage, $(ls "$P" | wc -l) en tout, $(du -sh "$P" | cut -f1)"
+          P="${{ runner.temp }}/partage"; find "$P" -name '*.tmp' -delete; find "$P" -name '*.png' -mmin +2880 -delete
+          T=$(ls "$P" | wc -l); N=$(ls "$P" | sort | comm -13 /tmp/partage-avant - | wc -l); echo "$N nouvelles images de partage, $T en tout, $(du -sh "$P" | cut -f1)"
+          if [ "$T" -gt 110000 ]; then echo "::warning title=Cache des images de partage::$T images gardées : au-delà d'environ 123 000, la sauvegarde échoue et les images sont redessinées à chaque publication."; fi
           echo "nouvelles=$N" >> "$GITHUB_OUTPUT"; df -h / | tail -1
       - name: Garder les images de partage
         if: steps.partage.outputs.nouvelles >= 200
@@ -116,7 +146,6 @@ jobs:
     if: needs.neuf.outputs.non != '1'
     runs-on: ubuntu-latest
     timeout-minutes: 90
-    outputs: { nl: "${{ steps.archive.outputs.nl }}" }
     defaults: { run: { working-directory: quand-acheter } }
     steps:
       - uses: actions/checkout@v4
@@ -124,6 +153,10 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm, cache-dependency-path: quand-acheter/package-lock.json }
       - run: npm ci
+      # Tests (moins de deux secondes) : un échec arrête la publication avant toute construction, le site en ligne reste tel quel.
+      # Les trois sites lancent les mêmes tests sur le même commit : ils passent ou échouent ensemble.
+      - name: Tests
+        run: node --test tests/*.test.mjs
       - name: Offres des annonceurs Awin (codes promo, promotions)
         run: node scripts/awin-offres.mjs
         env: { AWIN_API_TOKEN: "${{ secrets.AWIN_API_TOKEN }}" }
@@ -136,6 +169,23 @@ jobs:
       - name: Images de partage déjà dessinées
         uses: actions/cache/restore@v4
         with: { path: "${{ runner.temp }}/partage", key: "partage-nl-${{ github.run_id }}", restore-keys: "partage-nl-" }
+      # Phrases françaises sans traduction dans nl/textes*.json (une phrase modifiée en français perd la sienne) : elles sortiraient en français sur
+      # wanneerkopen.com. Avertissement visible sur la page de la publication, sans bloquer : un mot non traduit ne doit pas empêcher de publier des prix.
+      # (STRICT=1 node scripts/nl.mjs, lui, bloque ; il n'est pas activé ici.) La construction relance scripts/nl.mjs juste après : une seconde de plus.
+      - name: Textes non traduits (avertissement, sans bloquer)
+        continue-on-error: true
+        timeout-minutes: 3
+        env: { NL_TOUT: "40" }
+        run: |
+          node scripts/nl.mjs > /tmp/nl.log 2>&1 || true
+          L=$(grep -m1 -E '^\[nl\] [0-9]+ textes traduits, [0-9]+ manquants' /tmp/nl.log || true)
+          M=$(echo "$L" | sed -E 's/.*, ([0-9]+) manquants.*/\1/')
+          if [ -z "$L" ]; then tail -5 /tmp/nl.log; echo "::warning title=Traductions néerlandaises::Bilan de scripts/nl.mjs illisible : nombre de textes non traduits inconnu."; exit 0; fi
+          echo "$L"
+          if [ "$M" != 0 ]; then
+            grep -A 40 -E '^\[nl\] [0-9]+ textes traduits' /tmp/nl.log | tail -n +2
+            echo "::warning title=Traductions néerlandaises::$M texte(s) français sans traduction : ils sortent en français sur wanneerkopen.com (liste dans le journal de l'étape « Textes non traduits », à traduire dans nl/textes.json)."
+          fi
       - name: Construire wanneerkopen.com
         run: |
           mkdir -p "$PARTAGE_CACHE"; ls "$PARTAGE_CACHE" | sort > /tmp/partage-avant
@@ -144,25 +194,30 @@ jobs:
           kill $VEILLE; echo "Mémoire utilisée au plus fort : $(sort -n /tmp/memoire.log | tail -1) Mo sur $(free -m | awk '/Mem/{print $2}') Mo"
           N=$(find .nl/out -type f | wc -l); echo "$N fichiers, $(du -sh .nl/out | cut -f1)"
           if [ "$N" -le 3000 ] || [ ! -f .nl/out/index.html ] || [ ! -d .nl/worker ]; then echo "Construction incomplète."; exit 1; fi
+          # Plafond Cloudflare Workers (env du workflow) : refus ici, avant tout dépôt, pour que l'ancienne version reste en ligne entière.
+          if [ "$N" -gt "$MAX_FICHIERS" ]; then echo "::error title=Plafond de fichiers Cloudflare::wanneerkopen.com : $N fichiers pour 100 000 permis par Cloudflare Workers. Publication refusée avant le dépôt."; exit 1; fi
+          if [ "$N" -gt "$ALERTE_FICHIERS" ]; then echo "::warning title=Plafond de fichiers Cloudflare::wanneerkopen.com : $N fichiers sur les 100 000 permis par Cloudflare Workers (refus au-delà de $MAX_FICHIERS)."; fi
+          GROS=$(find .nl/out -type f -size +25M | head -3 | tr '\n' ' '); if [ -n "$GROS" ]; then echo "::error title=Fichier trop lourd pour Cloudflare::wanneerkopen.com : plus de 25 Mio, refusé par Cloudflare Workers : $GROS"; exit 1; fi
+          # Deux autres plafonds qui approchent, signalés avant d'être atteints : 25 Mio par fichier (/api/products.json grossit avec le catalogue)
+          # et 50 000 adresses par fichier sitemap.xml (au-delà, Google refuse le fichier entier).
+          LOURD=$(find .nl/out -type f -size +21M | head -3 | tr '\n' ' '); if [ -n "$LOURD" ]; then echo "::warning title=Fichier bientôt trop lourd pour Cloudflare::wanneerkopen.com : plus de 21 Mio pour 25 permis : $LOURD"; fi
+          U=$(grep -o '<loc>' .nl/out/sitemap.xml 2>/dev/null | wc -l); if [ "$U" -gt 45000 ]; then echo "::warning title=Plan du site::wanneerkopen.com : $U adresses dans sitemap.xml pour 50 000 permises par fichier."; fi
         env: { NODE_OPTIONS: "--max-old-space-size=6144", NEXT_CPUS: "4", PARTAGE_CACHE: "${{ runner.temp }}/partage", FRANCE_EN_LIGNE: "${{ needs.neuf.outputs.france }}" }
       - name: Déposer sur Cloudflare Workers (en arrière-plan)
         env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_DEPLOY_TOKEN }}", CLOUDFLARE_ACCOUNT_ID: "${{ secrets.CLOUDFLARE_ACCOUNT_ID }}", WRANGLER_SEND_METRICS: "false" }
         run: |
           rm -f /tmp/workers.code
-          ( cd .nl/worker && npx -y wrangler@4 deploy --env nl > /tmp/workers.log 2>&1; echo $? > /tmp/workers.code ) &
-      - name: Archive de secours (Cloudflare Pages)
-        id: archive
-        if: needs.neuf.outputs.pages == '1'
-        run: |
-          G="site-nl-${{ github.run_id }}.tar.gz"; Z=$(command -v pigz || echo gzip)
-          tar --sort=name --mtime=@0 --owner=0 --group=0 --exclude=./partage --exclude=./delen -cf - -C .nl/out . | $Z -n > "/tmp/$G"
-          for i in 1 2 3; do gh release upload site "/tmp/$G" -R "$R" --clobber && echo "nl={\"fichier\":\"$G\",\"sha256\":\"$(sha256sum "/tmp/$G" | cut -d' ' -f1)\"}" >> "$GITHUB_OUTPUT" && break; sleep 15; done
-      # Cartes plus utilisées depuis 7 jours retirées ; sauvegarde seulement s'il y en a assez de nouvelles (une sauvegarde pèse ~1 Go).
+          ( cd .nl/worker && npx -y "$WRANGLER" deploy --env nl > /tmp/workers.log 2>&1; echo $? > /tmp/workers.code ) &
+      # Cartes plus utilisées depuis 2 jours retirées (une carte reprise voit sa date rafraîchie, src/app/partage/[file]/route.tsx) ; sauvegarde
+      # seulement s'il y en a assez de nouvelles. 2 jours et non plus 7 : au-delà d'environ 123 000 fichiers dans ce dossier, actions/cache ne sait
+      # plus le sauvegarder (« Maximum call stack size exceeded » : @actions/glob étale la liste du dossier en arguments d'un seul appel), et chaque
+      # publication repartait d'un cache de plus en plus vieux. À 2 jours : environ 65 000 fichiers et 2,5 Go par site.
       - name: Élaguer les images de partage
         id: partage
         run: |
-          P="${{ runner.temp }}/partage"; find "$P" -name '*.tmp' -delete; find "$P" -name '*.png' -mtime +7 -delete
-          N=$(ls "$P" | sort | comm -13 /tmp/partage-avant - | wc -l); echo "$N nouvelles images de partage, $(ls "$P" | wc -l) en tout, $(du -sh "$P" | cut -f1)"
+          P="${{ runner.temp }}/partage"; find "$P" -name '*.tmp' -delete; find "$P" -name '*.png' -mmin +2880 -delete
+          T=$(ls "$P" | wc -l); N=$(ls "$P" | sort | comm -13 /tmp/partage-avant - | wc -l); echo "$N nouvelles images de partage, $T en tout, $(du -sh "$P" | cut -f1)"
+          if [ "$T" -gt 110000 ]; then echo "::warning title=Cache des images de partage::$T images gardées : au-delà d'environ 123 000, la sauvegarde échoue et les images sont redessinées à chaque publication."; fi
           echo "nouvelles=$N" >> "$GITHUB_OUTPUT"; df -h / | tail -1
       - name: Garder les images de partage
         if: steps.partage.outputs.nouvelles >= 200
@@ -187,6 +242,10 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm, cache-dependency-path: quand-acheter/package-lock.json }
       - run: npm ci
+      # Tests (moins de deux secondes) : un échec arrête la publication avant toute construction, le site en ligne reste tel quel.
+      # Les trois sites lancent les mêmes tests sur le même commit : ils passent ou échouent ensemble.
+      - name: Tests
+        run: node --test tests/*.test.mjs
       # Fiches les plus regardées de la semaine (pastille sur la fiche) : visites Cloudflare Web Analytics ; sans réponse, aucune pastille.
       - name: Fiches les plus regardées
         run: node scripts/populaires.mjs
@@ -200,46 +259,52 @@ jobs:
           kill $VEILLE; echo "Mémoire utilisée au plus fort : $(sort -n /tmp/memoire.log | tail -1) Mo sur $(free -m | awk '/Mem/{print $2}') Mo"
           N=$(find .france/out/fr -type f | wc -l); echo "$N fichiers, $(du -sh .france/out | cut -f1)"
           if [ "$N" -le 3000 ] || [ ! -f .france/out/fr/index.html ] || [ ! -d .france/out/fr/_next ] || [ ! -f .france/out/fr/sitemap.xml ] || [ ! -d .france/worker ]; then echo "Construction incomplète."; exit 1; fi
+          N=$(find .france/out -type f | wc -l)
+          # Plafond Cloudflare Workers (env du workflow) : refus ici, avant tout dépôt, pour que l'ancienne version reste en ligne entière.
+          if [ "$N" -gt "$MAX_FICHIERS" ]; then echo "::error title=Plafond de fichiers Cloudflare::quandacheter.com/fr/ : $N fichiers pour 100 000 permis par Cloudflare Workers. Publication refusée avant le dépôt."; exit 1; fi
+          if [ "$N" -gt "$ALERTE_FICHIERS" ]; then echo "::warning title=Plafond de fichiers Cloudflare::quandacheter.com/fr/ : $N fichiers sur les 100 000 permis par Cloudflare Workers (refus au-delà de $MAX_FICHIERS)."; fi
+          GROS=$(find .france/out -type f -size +25M | head -3 | tr '\n' ' '); if [ -n "$GROS" ]; then echo "::error title=Fichier trop lourd pour Cloudflare::quandacheter.com/fr/ : plus de 25 Mio, refusé par Cloudflare Workers : $GROS"; exit 1; fi
+          # Deux autres plafonds qui approchent, signalés avant d'être atteints : 25 Mio par fichier (/api/products.json grossit avec le catalogue)
+          # et 50 000 adresses par fichier sitemap.xml (au-delà, Google refuse le fichier entier).
+          LOURD=$(find .france/out -type f -size +21M | head -3 | tr '\n' ' '); if [ -n "$LOURD" ]; then echo "::warning title=Fichier bientôt trop lourd pour Cloudflare::quandacheter.com/fr/ : plus de 21 Mio pour 25 permis : $LOURD"; fi
+          U=$(grep -o '<loc>' .france/out/fr/sitemap.xml 2>/dev/null | wc -l); if [ "$U" -gt 45000 ]; then echo "::warning title=Plan du site::quandacheter.com/fr/ : $U adresses dans sitemap.xml pour 50 000 permises par fichier."; fi
         env: { SITE_URL: "https://quandacheter.com", NODE_OPTIONS: "--max-old-space-size=6144", NEXT_CPUS: "4" }
       - name: Déposer sur Cloudflare Workers
         env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_DEPLOY_TOKEN }}", CLOUDFLARE_ACCOUNT_ID: "${{ secrets.CLOUDFLARE_ACCOUNT_ID }}", WRANGLER_SEND_METRICS: "false" }
         run: |
-          cd .france/worker && npx -y wrangler@4 deploy --env france > /tmp/workers.log 2>&1; C=$?
+          cd .france/worker && npx -y "$WRANGLER" deploy --env france > /tmp/workers.log 2>&1; C=$?
           grep -v "^Uploaded [0-9]* of" /tmp/workers.log || true
           [ "$C" = 0 ] || { echo "Dépôt de quandacheter.com/fr/ sur Workers raté."; exit 1; }
-  # publication.json : les archives de secours et le commit construit ; ce commit prévient Cloudflare Pages (jusqu'au 14 décembre 2026).
+  # publication.json : le commit construit, lu par le job neuf au passage suivant.
   publier:
     needs: [neuf, fr, nl, france]
     if: always() && needs.fr.result == 'success'
     runs-on: ubuntu-latest
+    # Seul job qui écrit : le commit de publication (contents) et le ménage des sauvegardes d'images (actions).
+    permissions: { contents: write, actions: write }
     defaults: { run: { working-directory: quand-acheter } }
     steps:
       - uses: actions/checkout@v4
         with: { ref: main }
-      - name: Prévenir Cloudflare
-        env: { NLNEUF: "${{ needs.nl.result == 'success' && needs.nl.outputs.nl || '' }}", PAGES: "${{ needs.neuf.outputs.pages }}" }
+      - name: Noter le commit publié (publication.json)
+        env: { SRC: "${{ needs.neuf.outputs.src }}", FRANCE: "${{ needs.neuf.outputs.france || 0 }}" }
         run: |
           git config user.name "quandacheter-bot"
           git config user.email "actions@users.noreply.github.com"
           for i in 1 2 3 4; do
             git pull -q --rebase --autostash
-            # Site néerlandais pas reconstruit : l'ancienne archive reste.
-            NL=${NLNEUF:-$(node -p 'JSON.stringify(JSON.parse(require("fs").readFileSync("publication.json","utf8")).nl ?? null)')}
-            if [ "$PAGES" = 1 ]; then
-              echo "{\"fichier\":\"${{ needs.fr.outputs.fichier }}\",\"sha256\":\"${{ needs.fr.outputs.sha256 }}\",\"nl\":$NL,\"source\":\"${{ needs.neuf.outputs.src }}\",\"france\":${{ needs.neuf.outputs.france || 0 }}}" > publication.json; M=""
-            else
-              # Secours Pages arrêté : publication.json ne garde que le commit construit (lu par le job neuf), Pages ne construit plus rien.
-              echo "{\"pages\":false,\"source\":\"${{ needs.neuf.outputs.src }}\",\"france\":${{ needs.neuf.outputs.france || 0 }}}" > publication.json; M=" [CF-Pages-Skip]"
-            fi
-            git add publication.json && git commit -qm "Publication du $(date -u '+%F %H:%M')$M" && git push -q && exit 0
+            # « pages: false » et [CF-Pages-Skip] : pour les projets Cloudflare Pages, qui existent encore (scripts/publier.mjs ne fait alors qu'une page).
+            echo "{\"pages\":false,\"source\":\"$SRC\",\"france\":$FRANCE}" > publication.json
+            git add publication.json
+            # Même commit et même état de la France qu'à la publication précédente (deux publications de suite) : rien à noter, et ce n'est pas un échec.
+            if git diff --cached --quiet; then echo "Déjà publié tel quel : publication.json inchangé."; exit 0; fi
+            git commit -qm "Publication du $(date -u '+%F %H:%M') [CF-Pages-Skip]" && git push -q && exit 0
             git reset -q --hard origin/main; sleep 10
           done; exit 1
-      - name: Garder les trois derniers dépôts
-        continue-on-error: true
-        run: gh release view site -R "$R" --json assets --jq '(.assets|map(select(.name|startswith("site-nl-")))|sort_by(.createdAt)|reverse|.[3:][].name),(.assets|map(select(.name|startswith("site-nl-")|not))|sort_by(.createdAt)|reverse|.[3:][].name)' | while read -r n; do gh release delete-asset site "$n" -R "$R" -y; done
-      # Une seule sauvegarde des images de partage par site (~1 Go chacune) : les plus anciennes sont effacées.
+      # Une seule sauvegarde des images de partage par site (2,5 Go environ chacune, 10 Go permis par dépôt) : les plus anciennes sont effacées.
       - name: Garder la dernière sauvegarde des images de partage
         continue-on-error: true
+        env: { GH_TOKEN: "${{ github.token }}" }
         run: for s in fr nl; do gh cache list -R "$R" --key "partage-$s-" --sort created_at --order desc --limit 50 --json id --jq '.[1:][].id' | while read -r i; do gh cache delete "$i" -R "$R"; done; done
       - name: Échec du site néerlandais
         if: needs.nl.result != 'success'

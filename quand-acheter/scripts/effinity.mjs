@@ -70,7 +70,7 @@ else {
   let t = "", etat = 0, liste = null;
   try { const r = await fetch(`https://apiv2.effiliation.com/apiv2/productfeeds.json?filter=mines&key=${encodeURIComponent(CLE)}`, { signal: AbortSignal.timeout(60000) }); etat = r.status; t = await r.text(); } catch (e) { t = e.message; }
   try { liste = JSON.parse(t).feeds; } catch { /* refus (« too many request ») ou panne : texte brut */ }
-  if (!Array.isArray(liste)) { console.log(`[effinity] liste des flux indisponible (${etat}) : ${masquer(t).slice(0, 200)}`); process.exit(0); }
+  if (!Array.isArray(liste)) { console.log(`::warning::[effinity] liste des flux indisponible (${etat}) : ${masquer(t).slice(0, 200)}`); process.exit(0); }
   for (const f of liste) {
     const m = MERCHANTS.find((x) => x.effinity && String(x.effinity) === String(f.id_affilieur) && !x.disabled);
     if (!m) { console.log(`[effinity] flux sans marchand : « ${f.nomprogramme} » (annonceur ${f.id_affilieur}, ${f.url_affilieur}) — à ajouter dans config/merchants.mjs et config/effinity.mjs`); continue; }
@@ -118,7 +118,7 @@ for (const f of flux) {
       const remise = prix(x.price_norebate) > p ? 1 - p / prix(x.price_norebate) : 0;
       (candidats[g.rayon] ||= []).push({ id, name: nom, brand: m.name, image: x.image_link, gtin: ean, url, price: p, inStock: true, remise, modele: modele(nom), max: g.max });
     }
-  } catch (e) { console.log(`[effinity] ${m.id} : lecture interrompue après ${produits} produits (${masquer(e.message)})`); continue; }
+  } catch (e) { console.log(`::warning::[effinity] ${m.id} : lecture interrompue après ${produits} produits (${masquer(e.message)})`); continue; }
   lus++;
   // Nouvelles fiches : un rayon à tour de rôle, d'abord les produits en promotion ; un modèle déjà suivi (même nom, autre coloris) n'en a pas une deuxième.
   let crees = 0; const parRayon = {}, faits = new Set(), parModele = {};

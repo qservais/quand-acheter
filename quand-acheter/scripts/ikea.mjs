@@ -6,6 +6,7 @@ import { rayonIkea } from "../config/ikea.mjs";
 import { CATEGORIES } from "../config/categories.mjs";
 import { extractProduct, robots } from "./collect.mjs";
 import { DATA, UA, json, ouvrir, sleep, today } from "./garder.mjs";
+import { ecrire, lire } from "./fichiers.mjs";
 const O = "https://www.ikea.com", ETAT = path.join(DATA, "ikea.json"), NL = path.join(DATA, "nl.json"), started = Date.now(), MAX = Number(process.env.IKEA_MINUTES || 40), DELAY = 3000;
 let refus = 0;
 async function page(u, lang = "fr-BE,fr;q=0.9") { for (let i = 0; i < 2; i++) { try { const r = await fetch(u, { headers: { "User-Agent": UA, "Accept-Language": lang }, signal: AbortSignal.timeout(60000) }); if ([401, 403, 429].includes(r.status)) { refus++; return null; } if (r.ok) { refus = 0; return await r.text(); } if (r.status === 404 || r.status === 410) return null; } catch {} await sleep(5000); } return null; }
@@ -32,7 +33,7 @@ async function main() {
       Object.assign(e, { vu: new Date().toISOString(), urls, nl: Object.keys(nl).length > 200 ? nl : e.nl }); await fs.writeFile(ETAT, JSON.stringify(e));
     }
   }
-  const { P, garder, fermer, n } = await ouvrir(["ikea"]), db = await json(NL, { rayons: {}, p: {} }); db.p ??= {};
+  const { P, garder, fermer, n } = await ouvrir(["ikea"]), db = await lire(NL, { rayons: {}, p: {} }); db.p ??= {};
   let lus = 0, rates = 0, noms = 0;
   // Fiches jamais lues d'abord (armoires PAX en tête), puis les plus anciennes.
   const rang = (x) => (P.get(x[2])?.lastSeen ?? (/\/p\/(skytta-)?pax-/.test(x[0]) ? "0" : "1"));
@@ -52,7 +53,7 @@ async function main() {
     }
   }
   await fermer();
-  if (noms) await fs.writeFile(NL, JSON.stringify({ rayons: db.rayons, p: Object.fromEntries(Object.entries(db.p).sort(([a], [b]) => a.localeCompare(b))) }, null, 0).replace(/(\],|\{)"(?=[a-z]+-)/g, '$1\n"') + "\n");
+  if (noms) await ecrire(NL, JSON.stringify({ rayons: db.rayons, p: Object.fromEntries(Object.entries(db.p).sort(([a], [b]) => a.localeCompare(b))) }, null, 0).replace(/(\],|\{)"(?=[a-z]+-)/g, '$1\n"') + "\n");
   console.log(`[ikea] ${lus} fiches lues sur ${L.length}, ${n.suivis} relevés dont ${n.neufs} nouveaux, ${noms} noms néerlandais, ${rates} illisibles${refus >= 3 ? ", accès refusé" : ""}`);
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === new URL(import.meta.url).pathname) main().catch((x) => { console.error(x); process.exit(1); });

@@ -5,6 +5,7 @@ import { MERCHANTS } from "../config/merchants.mjs";
 import { categorize, CATEGORIES, EXCLUDE } from "../config/categories.mjs";
 import { parseLink } from "../config/links.mjs";
 import { extractProduct, idOf, robots, slugify } from "./collect.mjs";
+import { lire } from "./fichiers.mjs";
 const DATA = path.join(path.resolve(path.dirname(new URL(import.meta.url).pathname), ".."), "data"), UA = "QuandAcheterBot/1.0 (+https://quandacheter.com/robot; suivi d'historique de prix)";
 const SOURCE = process.env.DEMANDES_URL || "https://quandacheter.com/api/demande", PAR_JOUR = 15, TOTAL = 300, today = new Date().toISOString().slice(0, 10);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms)), json = async (f, d) => { try { return JSON.parse(await fs.readFile(f, "utf8")); } catch { return d; } };
@@ -40,7 +41,7 @@ async function main() {
   const r = await fetch(SOURCE, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(15000) }); if (!r.ok) { console.log("[demandes] file indisponible :", r.status); return; }
   const txt = await r.text(); if (txt.length > 60000) { console.log("[demandes] file trop grosse, ignorée."); return; }
   const brut = JSON.parse(txt).file; if (!Array.isArray(brut)) return;
-  const f = path.join(DATA, "demandes.json"), db = await json(f, {}), tracked = await json(path.join(DATA, "tracked.json"), {}), offers = await json(path.join(DATA, "offers.json"), { map: {} }), rejected = new Set(await json(path.join(DATA, "rejected.json"), []));
+  const f = path.join(DATA, "demandes.json"), db = await json(f, {}), tracked = await lire(path.join(DATA, "tracked.json"), {}), offers = await json(path.join(DATA, "offers.json"), { map: {} }), rejected = new Set(await lire(path.join(DATA, "rejected.json"), []));
   const suivis = Object.values(db).filter((x) => x.s === "suivi" && x.n).length, regles = {}; let lus = 0, ajoutes = 0;
   for (const x of brut.slice(0, 200)) {
     const l = parseLink(x?.u); if (!l.ok) continue; const m = MERCHANTS.find((k) => k.id === l.shop && !k.disabled); if (!m) continue;

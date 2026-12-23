@@ -5,7 +5,8 @@
 // par le serveur, dont il a la liste à jour), courbes bol (réunies par date), noms néerlandais (ceux du site d'abord).
 import fs from "node:fs/promises";
 import path from "node:path";
-const RACINE = path.resolve(path.dirname(new URL(import.meta.url).pathname), ".."), DATA = path.join(RACINE, "data");
+import { ecrire, lire } from "./fichiers.mjs";
+const RACINE = path.resolve(path.dirname(new URL(import.meta.url).pathname), ".."), DATA = process.env.QA_DONNEES || path.join(RACINE, "data"); // QA_DONNEES : données fabriquées (tests)
 const json = async (f, d) => { try { return JSON.parse(await fs.readFile(f, "utf8")); } catch { return d; } };
 const recent = (r) => r?.seenAt ?? r?.lastSeen ?? "";
 
@@ -51,8 +52,11 @@ async function main() {
   const etat = await json(path.join(DOSSIER, "etat.json"), null);
   if (!etat) { console.log("[serveur] pas de relevé du serveur"); return; }
   const age = (Date.now() - Date.parse(etat.genere)) / 36e5;
-  if (!(age < 20)) { console.log(`[serveur] relevé du ${etat.genere} trop ancien, ignoré : GitHub fait ces relevés lui-même`); return; }
-  const jour = etat.genere.slice(0, 10), vendeurs = new Set(etat.scripts?.offres === "ok" ? etat.vendeurs ?? [] : []), n = { fiches: 0, neuves: 0, autres: [] };
+  if (!(age < 30)) { console.log(`::warning::[serveur] relevé du ${etat.genere} trop ancien, ignoré : GitHub fait ces relevés lui-même`); return; }
+  // Entre 20 et 30 heures, c'est le relevé de la nuit d'avant : le serveur (04:30, heure belge) n'a pas fini quand GitHub passe tôt. Il était jeté
+  // (18, 19 et 20/12/2026), et les vendeurs qui refusent GitHub n'étaient plus rafraîchis. Il est maintenant réuni sans faire foi : pour chaque
+  // offre et chaque point la donnée la plus récente gagne, rien ne disparaît, et GitHub refait quand même ses relevés du jour.
+  const frais = age < 20, jour = etat.genere.slice(0, 10), vendeurs = new Set(frais && etat.scripts?.offres === "ok" ? etat.vendeurs ?? [] : []), n = { fiches: 0, neuves: 0, retirees: 0, autres: [] };
   const SRC = path.join(DOSSIER, "data");
   // Relevés retirés (Steam, 9 décembre 2026) : un dépôt du serveur plus ancien ne les remet pas dans le site.
   const RETIRE = (f) => f.startsWith("steam-") || f === "steam.json";
@@ -60,20 +64,23 @@ async function main() {
     if (RETIRE(f)) continue;
     const b = await json(path.join(SRC, "products", f), null); if (!b?.id) continue;
     const cible = path.join(DATA, "products", f), a = await json(cible, null);
+    // Fiche absente du site alors qu'elle existait avant ce relevé : le site l'a retirée depuis (doublon réuni, produit sorti du suivi). Pas recréée.
+    if (!a && (b.firstSeen ?? "") < jour) { n.retirees++; continue; }
     await fs.writeFile(cible, JSON.stringify(fiche(a, b))); n.fiches++; if (!a) n.neuves++;
   }
   for (const f of await fs.readdir(SRC).catch(() => [])) {
     if (!f.endsWith(".json") || RETIRE(f)) continue;
     const b = await json(path.join(SRC, f), null), cible = path.join(DATA, f); if (!b) continue;
-    if (f === "offers.json") await fs.writeFile(cible, JSON.stringify(offres(await json(cible, { seen: {}, map: {}, offers: {} }), b, vendeurs, jour)));
-    else if (f === "bol.json") await fs.writeFile(cible, JSON.stringify(courbes(await json(cible, {}), b)));
-    else if (f === "nl.json") { const a = await json(cible, { rayons: {}, p: {} }), r = { ...b.rayons, ...a.rayons }; for (const [k, v] of Object.entries(b.rayons ?? {})) if ((v?.d ?? "") > (a.rayons?.[k]?.d ?? "")) r[k] = v;
-      const p = { ...b.p, ...a.p }; await fs.writeFile(cible, JSON.stringify({ rayons: r, p: Object.fromEntries(Object.entries(p).sort(([x], [y]) => x.localeCompare(y))) }, null, 0).replace(/(\],|\{)"(?=[a-z]+-)/g, '$1\n"') + "\n"); }
-    else { await fs.copyFile(path.join(SRC, f), cible); } // état d'un relevé : écrit par lui seul
+    if (f === "offers.json") await ecrire(cible, JSON.stringify(offres(await lire(cible, { seen: {}, map: {}, offers: {} }), b, vendeurs, jour)));
+    else if (f === "bol.json") { const a = await lire(cible, {}); await ecrire(cible, JSON.stringify(frais ? courbes(a, b) : courbes(b, a))); } // même jour : le point du second gagne
+    else if (f === "nl.json") { const a = await lire(cible, { rayons: {}, p: {} }), r = { ...b.rayons, ...a.rayons }; for (const [k, v] of Object.entries(b.rayons ?? {})) if ((v?.d ?? "") > (a.rayons?.[k]?.d ?? "")) r[k] = v;
+      const p = { ...b.p, ...a.p }; await ecrire(cible, JSON.stringify({ rayons: r, p: Object.fromEntries(Object.entries(p).sort(([x], [y]) => x.localeCompare(y))) }, null, 0).replace(/(\],|\{)"(?=[a-z]+-)/g, '$1\n"') + "\n"); }
+    else if (frais) await fs.copyFile(path.join(SRC, f), cible); // état d'un relevé : écrit par lui seul
+    else continue; // état de la veille : GitHub a le sien, plus récent
     n.autres.push(f);
   }
   const ok = Object.entries(etat.scripts ?? {}).filter(([, v]) => v === "ok").map(([k]) => k);
-  console.log(`[serveur] relevé du ${etat.genere} (${ok.join(", ") || "aucun réussi"}) : ${n.fiches} fiches réunies dont ${n.neuves} nouvelles, ${n.autres.join(", ") || "aucun autre fichier"}`);
-  if (process.env.GITHUB_OUTPUT) await fs.appendFile(process.env.GITHUB_OUTPUT, ok.map((k) => `${k}=1\n`).join(""));
+  console.log(`[serveur] relevé du ${etat.genere} (${ok.join(", ") || "aucun réussi"})${frais ? "" : `, vieux de ${Math.round(age)} h, réuni sans sauter les relevés de GitHub`} : ${n.fiches} fiches réunies dont ${n.neuves} nouvelles${n.retirees ? `, ${n.retirees} retirées du site depuis et pas recréées` : ""}, ${n.autres.join(", ") || "aucun autre fichier"}`);
+  if (frais && process.env.GITHUB_OUTPUT) await fs.appendFile(process.env.GITHUB_OUTPUT, ok.map((k) => `${k}=1\n`).join(""));
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === new URL(import.meta.url).pathname) main().catch((e) => { console.error(e); process.exit(1); });

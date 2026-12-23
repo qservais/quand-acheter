@@ -7,6 +7,8 @@ import { SEULS_NL } from "../config/langues.mjs";
 import { SEULS_FR } from "../config/merchants.mjs";
 import { rules } from "./offers.mjs";
 import { noter, slugify } from "./collect.mjs";
+import { BORNES, code, vraisemblable } from "./garder.mjs";
+import { ecrire, lire } from "./fichiers.mjs";
 import { same, toks } from "./match.mjs";
 const DATA = path.join(path.resolve(path.dirname(new URL(import.meta.url).pathname), ".."), "data"), DIR = path.join(DATA, "products");
 const UA = "QuandAcheterBot/1.0 (+https://quandacheter.com/robot; suivi d'historique de prix)", today = new Date().toISOString().slice(0, 10), started = Date.now();
@@ -42,13 +44,13 @@ const mot = (w) => TITRE[w] ?? (HAUT.has(w) || /\d/.test(w) || !/^[A-ZÀ-Ý'’&
 export const marque = (b) => String(b ?? "").trim().split(/\s+/).map(mot).join(" ") || null;
 export function nom(n, b) { let t = String(n ?? "").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/\s+/g, " ").trim(); if (b && !t.toUpperCase().startsWith(String(b).toUpperCase())) t = `${b} ${t}`; return t.split(" ").map(mot).join(" ").replace(/^(\S+(?: \S+)?) \1\b/i, "$1").replace(/®|™/g, "").replace(/^(\S+) - /, "$1 ").replace(/ - (?=[A-Z0-9/.-]*\d[A-Z0-9/.-]*$)/, " "); }
 async function main() {
-  const ok = await rules(ORIGINE); if (!ok) { console.log("[vandenborre] robots.txt illisible, ignoré."); return; }
+  const ok = await rules(ORIGINE); if (!ok) { console.log("::warning::[vandenborre] robots.txt illisible : rayons Vanden Borre non relevés à ce passage."); return; }
   const P = [], file = new Map(), byGtin = new Map();
   // Même code-barres sur deux fiches : celle d'un autre magasin du site belge gagne, sinon la fiche Vanden Borre (lue en dernier) recevait le prix et le doublon revenait.
-  for (const f of await fs.readdir(DIR)) { const r = await json(path.join(DIR, f)); if (!r?.history?.length) continue; file.set(r.id, f); if (r.gtin && !SEULS_NL.has(r.merchant) && !SEULS_FR.has(r.merchant) && (r.merchant !== "vandenborre" || !byGtin.has(r.gtin))) byGtin.set(r.gtin, r.id); if (r.merchant !== "vandenborre") P.push({ id: r.id, name: r.name, brand: (r.brand || "").toLowerCase(), price: r.history.at(-1).p, cat: r.category }); }
+  for (const f of await fs.readdir(DIR)) { const r = await json(path.join(DIR, f)); if (!r?.history?.length) continue; file.set(r.id, f); if (r.gtin && !SEULS_NL.has(r.merchant) && !SEULS_FR.has(r.merchant) && (r.merchant !== "vandenborre" || !byGtin.has(code(r.gtin)))) byGtin.set(code(r.gtin), r.id); if (r.merchant !== "vandenborre") P.push({ id: r.id, name: r.name, brand: (r.brand || "").toLowerCase(), price: r.history.at(-1).p, cat: r.category }); }
   const by = {}; for (const p of P) for (const k of new Set([toks(p.name)[0], toks(p.brand)[0]].filter(Boolean))) (by[k] ||= []).push(p);
-  const of = path.join(DATA, "offers.json"), db = await json(of, { seen: {}, map: {}, offers: {} }), min = Object.fromEntries(CATEGORIES.map((c) => [c.slug, c.minPrice]));
-  let pages = 0, compare = 0, suivis = 0, neufs = 0, vus = new Set();
+  const of = path.join(DATA, "offers.json"), db = await lire(of, { seen: {}, map: {}, offers: {} }), prixDe = new Map(P.map((p) => [p.id, p.price])), min = Object.fromEntries(CATEGORIES.map((c) => [c.slug, c.minPrice]));
+  let pages = 0, compare = 0, suivis = 0, neufs = 0, ecartes = 0, vus = new Set();
   const k = Math.floor(Date.now() / 864e5) % LISTES.length;
   loop: for (const [chemin, cat, cree] of [...LISTES.slice(k), ...LISTES.slice(0, k)]) {
     if (process.env.RAYONS && !process.env.RAYONS.split(",").includes(cat)) continue;
@@ -61,10 +63,12 @@ async function main() {
       for (const x of fresh) {
         if (vus.has(x.gtin)) continue; vus.add(x.gtin);
         // Un produit déjà suivi ailleurs : même code-barres, sinon même modèle.
-        let id = byGtin.get(x.gtin); if (id?.startsWith("vandenborre-")) id = undefined;
+        let id = byGtin.get(code(x.gtin)); if (id?.startsWith("vandenborre-")) id = undefined;
         if (!id) { const pool = new Set(toks(x.name).slice(0, 3).flatMap((w) => by[w] ?? [])), hits = [...pool].filter((p) => x.price >= p.price * 0.55 && x.price <= p.price * 1.8 && same(p.name, x.name) && kit(p.name) === kit(x.name)); if (hits.length === 1) id = hits[0].id; else if (hits.length > 1) continue; }
+        // Même code-barres mais prix sans rapport avec la fiche (vraisemblable, garder.mjs) : ni offre ni nouvelle fiche.
+        if (id && !vraisemblable(x.price, prixDe.get(id))) { delete db.offers[id]?.vandenborre; ecartes++; continue; }
         if (id) {
-          const rf = path.join(DIR, file.get(id)), r = await json(rf); if (r && !r.gtin && !byGtin.has(x.gtin)) { r.gtin = x.gtin; byGtin.set(x.gtin, id); await fs.writeFile(rf, JSON.stringify(r)); }
+          const rf = path.join(DIR, file.get(id)), r = await json(rf); if (r && !r.gtin && !byGtin.has(code(x.gtin))) { r.gtin = x.gtin; byGtin.set(code(x.gtin), id); await fs.writeFile(rf, JSON.stringify(r)); }
           const l = (db.offers[id] ||= {}), o = l.vandenborre, hist = o?.h ?? []; l.vandenborre = { u: x.url, p: x.price, s: x.stock ? 1 : 0, d: today, h: hist.length && hist.at(-1)[1] === x.price ? hist : [...hist, [today, x.price]].slice(-120) }; compare++; continue;
         }
         if (!cree || x.price < (min[cat] ?? 0) || !x.image) continue;
@@ -73,14 +77,14 @@ async function main() {
         if (out.history.at(-1)?.d === today) continue;
         Object.assign(out, { name: x.name, brand: x.brand, image: x.image, gtin: x.gtin, url: x.url, category: rayonDe(x.url, out.category) });
         const neuf = noter(out, { price: x.price, inStock: x.stock }); await fs.writeFile(nf, JSON.stringify(out)); if (!neuf) continue;
-        file.set(nid, `${nid}.json`); byGtin.set(x.gtin, nid); suivis++; if (!rec) neufs++;
+        file.set(nid, `${nid}.json`); byGtin.set(code(x.gtin), nid); suivis++; if (!rec) neufs++;
       }
       if (!fresh.length || seen.size >= total || list.length < 20) break;
     }
   }
   // Offre comparée plus vue depuis 8 jours : retirée.
   for (const l of Object.values(db.offers)) if (l.vandenborre && Date.now() - Date.parse(l.vandenborre.d) > 8 * 864e5) delete l.vandenborre;
-  await fs.writeFile(of, JSON.stringify(db));
-  console.log(`[vandenborre] ${pages} pages, ${compare} prix comparés, ${suivis} fiches relevées dont ${neufs} nouvelles${refus >= 3 ? ", accès refusé" : ""}`);
+  await ecrire(of, JSON.stringify(db));
+  console.log(`[vandenborre] ${pages} pages, ${compare} prix comparés, ${suivis} fiches relevées dont ${neufs} nouvelles${ecartes ? `, ${ecartes} prix écartés (hors de ${BORNES[0]} à ${BORNES[1]} fois le prix de la fiche)` : ""}${refus >= 3 ? ", accès refusé" : ""}`);
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === new URL(import.meta.url).pathname) main().catch((e) => { console.error(e); process.exit(1); });

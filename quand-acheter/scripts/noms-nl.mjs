@@ -4,6 +4,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { LISTES, ORIGINE } from "../config/listes.mjs";
 import { rules } from "./offers.mjs";
+import { ecrire as ecrireFichier, lire } from "./fichiers.mjs";
 const DATA = path.join(path.resolve(path.dirname(new URL(import.meta.url).pathname), ".."), "data"), DIR = path.join(DATA, "products"), SORTIE = path.join(DATA, "nl.json");
 const UA = "QuandAcheterBot/1.0 (+https://quandacheter.com/robot; suivi d'historique de prix)", today = new Date().toISOString().slice(0, 10), t0 = Date.now(), MAX = Number(process.env.NL_MINUTES || 45);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms)), json = async (f, d) => { try { return JSON.parse(await fs.readFile(f, "utf8")); } catch { return d; } };
@@ -20,10 +21,10 @@ function liste(html) {
     try { const d = JSON.parse(m[1].replace(/,(\s*[}\]])/g, "$1").replace(/[\u0000-\u001f]+/g, " ")); return { total: Number(d.numberOfItems) || 0, list: (d.itemListElement ?? []).map((x) => x.item).filter((x) => /^\d{13}$/.test(x?.gtin13 ?? "") && /^https:\/\/www\.vandenborre\.be\//.test(x.url ?? "") && !/\/fr\//.test(x.url)) }; } catch {} }
   return { total: 0, list: [] };
 }
-const db = await json(SORTIE, { rayons: {}, p: {} }); db.rayons ??= {}; db.p ??= {};
+const db = await lire(SORTIE, { rayons: {}, p: {} }); db.rayons ??= {}; db.p ??= {};
 const byGtin = new Map(), maxi = [];
 for (const f of await fs.readdir(DIR)) { const r = await json(path.join(DIR, f)); if (!r?.id) continue; if (r.merchant === "vandenborre" && r.gtin) byGtin.set(r.gtin, r.id); if (r.merchant === "maxizoo" && !db.p[r.id]) maxi.push(r); }
-const enc = () => (Date.now() - t0) / 60000 < MAX && refus < 3, ecrire = () => fs.writeFile(SORTIE, JSON.stringify({ rayons: db.rayons, p: Object.fromEntries(Object.entries(db.p).sort(([a], [b]) => a.localeCompare(b))) }, null, 0).replace(/(\],|\{)"(?=[a-z]+-)/g, '$1\n"') + "\n");
+const enc = () => (Date.now() - t0) / 60000 < MAX && refus < 3, ecrire = () => ecrireFichier(SORTIE, JSON.stringify({ rayons: db.rayons, p: Object.fromEntries(Object.entries(db.p).sort(([a], [b]) => a.localeCompare(b))) }, null, 0).replace(/(\],|\{)"(?=[a-z]+-)/g, '$1\n"') + "\n");
 let n = 0, ok = await rules(ORIGINE);
 for (const [chemin] of ok ? LISTES : []) {
   if (!enc()) break; const r = db.rayons[chemin] ??= {}; if (r.d && Date.parse(today) - Date.parse(r.d) < 7 * 864e5) continue;

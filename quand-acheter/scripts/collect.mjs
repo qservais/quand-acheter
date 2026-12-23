@@ -6,6 +6,7 @@ import path from "node:path";
 import { MERCHANTS } from "../config/merchants.mjs";
 import { parseLink } from "../config/links.mjs";
 import { CATEGORIES, categorize } from "../config/categories.mjs";
+import { lire } from "./fichiers.mjs";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const DATA = path.join(ROOT, "data");
@@ -35,9 +36,9 @@ export async function robots(origin) {
   try {
     const r = await fetch(origin + "/robots.txt", { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(20000) });
     // Sans robots.txt lisible (403, 5xx…), on ne relève rien. Un 404 signifie « pas de règles ».
-    if (r.ok) txt = await r.text(); else if (r.status !== 404) { console.log(`[robots] ${origin} : HTTP ${r.status}, marchand ignoré.`); return null; }
-  } catch { console.log(`[robots] ${origin} injoignable, marchand ignoré.`); return null; }
-  if (/<html/i.test(txt)) { console.log(`[robots] ${origin} : réponse invalide, marchand ignoré.`); return null; }
+    if (r.ok) txt = await r.text(); else if (r.status !== 404) { console.log(`::warning::[robots] ${origin} : HTTP ${r.status}, marchand ignoré.`); return null; }
+  } catch { console.log(`::warning::[robots] ${origin} injoignable, marchand ignoré.`); return null; }
+  if (/<html/i.test(txt)) { console.log(`::warning::[robots] ${origin} : réponse invalide, marchand ignoré.`); return null; }
   const rules = []; let applies = false, inAgents = false;
   for (const raw of txt.split("\n")) {
     const line = raw.replace(/#.*/, "").trim();
@@ -165,7 +166,7 @@ async function repasser() {
     if (JSON.stringify([r.history.at(-1)?.p, r.history.at(-1)?.s, r.doubt]) !== av) { changes++; console.log(`[change] ${r.name} : ${JSON.parse(av)[0]} -> ${p.price}`); }
     await fs.writeFile(path.join(DATA, "products", f), JSON.stringify(r));
   }
-  const mf = path.join(DATA, "meta.json"), meta = await readJson(mf, {});
+  const mf = path.join(DATA, "meta.json"), meta = await lire(mf, {});
   await fs.writeFile(mf, JSON.stringify({ ...meta, repasse: new Date().toISOString() }, null, 1));
   if (rates > lus) process.exitCode = 2;
   console.log(`Second passage : ${lus} fiches relues sur ${L.length}, ${changes} changements, ${rates} échecs.`);
@@ -174,9 +175,10 @@ export const idOf = (m, url) => m.requestOnly ? parseLink(url).id ?? `${m.id}-${
 
 async function main() {
   await fs.mkdir(path.join(DATA, "products"), { recursive: true });
-  const tracked = await readJson(path.join(DATA, "tracked.json"), {});
-  const rejected = new Set(await readJson(path.join(DATA, "rejected.json"), [])); // { merchantId: { cat: [urls] } }
-  const avant = await readJson(path.join(DATA, "meta.json"), {}), state = avant.discovered ?? {};
+  // Fichiers réécrits en entier à la fin : illisibles, ils arrêtent le relevé au lieu d'être lus comme vides (scripts/fichiers.mjs).
+  const tracked = await lire(path.join(DATA, "tracked.json"), {});
+  const rejected = new Set(await lire(path.join(DATA, "rejected.json"), [])); // { merchantId: { cat: [urls] } }
+  const avant = await lire(path.join(DATA, "meta.json"), {}), state = avant.discovered ?? {};
   let updated = 0, failed = 0, gone = 0, doneToday = false;
 
   const actifs = MERCHANTS.filter((m) => !m.disabled && !m.listOnly);
@@ -238,6 +240,7 @@ async function main() {
   if (failed + updated > 20 && failed > updated) process.exitCode = 2;
   // Seuls les marchands dont on lit encore les pages comptent (Coolblue passe par son flux Awin).
   if (!updated && !doneToday && aSuivre) process.exitCode = 2;
-  console.log(`Terminé : ${updated} prix relevés, ${failed} échecs.`);
+  // Sans fiche à lire page par page, « 0 prix relevés » ne dit rien du relevé : les prix viennent des flux et des pages de rayon (scripts/bilan-releve.mjs).
+  console.log(aSuivre ? `Terminé : ${updated} prix relevés, ${failed} échecs.` : "Terminé : aucune fiche à lire page par page (prix relevés par les flux et les pages de rayon).");
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === new URL(import.meta.url).pathname) (process.env.REPASSE === "1" ? repasser : main)().catch((e) => { console.error(e); process.exit(1); });

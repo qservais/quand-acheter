@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Select, { type Opt } from "./Select";
 import { rangs } from "@/lib/tri";
+import { modale } from "@/lib/feuille-modale";
 // Nombre de fiches montrées d'abord, puis à chaque « Voir plus ».
 const PAS = 24;
 const TRI: Opt[] = [{ v: "", l: "Conseillés" }, { v: "prix", l: "Prix croissant" }, { v: "cher", l: "Prix décroissant" }, { v: "baisse", l: "Plus fortes baisses" }];
@@ -44,7 +45,7 @@ export default function Sort({ brands, id, tri: premier, reperes = [], total }: 
     setN(keep.length); }, [ready, by, brand, stock, max, id, lim, rep]);
   const pan = useRef<HTMLDivElement>(null);
   // Le panneau lui-même prend le focus à l'ouverture : pas d'anneau sur « Fermer ».
-  useEffect(() => { pan.current?.setAttribute("autofocus", ""); }, [ready]);
+  useEffect(() => { const p = pan.current; if (!p) return; p.setAttribute("autofocus", ""); return modale(p); }, [ready]);
   // Avant hydratation : une réserve de la hauteur de la barre, pour que la grille ne saute pas sous le premier écran.
   if (!ready) return <div className="sort-attente" aria-hidden="true" />;
   // Paliers de budget répartis entre le moins cher et le plus cher de la liste (une page « entre 100 et 200 € » propose 110, 120, 140…, pas 0 à 200),

@@ -67,6 +67,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         {OUVERT && <script dangerouslySetInnerHTML={{ __html: SUIVRE }} />}
         <script dangerouslySetInnerHTML={{ __html: VUE }} />
+        {/* Photos : 98 % viennent de media.s-bol.com (data/photos.json), dont l'image principale des fiches et des listes ; Coolblue ensuite. */}
+        <link rel="preconnect" href="https://media.s-bol.com" />
         <link rel="preconnect" href="https://image.coolblue.nl" />
         <link rel="alternate" type="application/rss+xml" title="Baisses de prix vérifiées" href="/baisses.xml" />
         {/* Invitation d'installation (Chrome, Edge) : gardée pour « Mes produits » au lieu de s'afficher toute seule (lib/installer). */}
@@ -76,9 +78,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             // Entité reconnaissable par les moteurs et les assistants : le nom de domaine comme autre nom (« quand acheter » est une expression courante), le site jumeau, les langues.
             alternateName: [new URL(SITE_URL).hostname], knowsLanguage: ["fr", "nl"], sameAs: [SITE_URL.includes("wanneerkopen") ? "https://quandacheter.com/" : "https://wanneerkopen.com/"] },
           { "@type": "WebSite", "@id": `${SITE_URL}/#site`, name: SITE_NAME, url: `${SITE_URL}/`, inLanguage: "fr-BE", potentialAction: { "@type": "SearchAction", target: `${SITE_URL}/produits/?q={search_term_string}`, "query-input": "required name=search_term_string" }, publisher: { "@id": `${SITE_URL}/#org` }, ...(maj ? { dateModified: maj } : {}) }] }) }} />
+        {/* Lien d'évitement avant le bandeau : premier arrêt de tabulation de la page. */}
+        <a className="skip" href="#contenu">Aller au contenu</a>
         <Bandeau />
         <header className="site-head">
-          <a className="skip" href="#contenu">Aller au contenu</a>
           <Burger />
           <button type="button" className="hd-b hd-m" popoverTarget="menu" aria-haspopup="dialog" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16" /></svg></button>
           <a href="/" aria-label={`${SITE_NAME}, accueil`} className="brand"><Logo /></a>

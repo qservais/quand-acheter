@@ -8,6 +8,7 @@ import { couleursFr, motsFr, propre, virguleTete } from "../../config/noms-nl.mj
 import { verdict, type Ailleurs, type Verdict } from "./score";
 import { PAYS } from "./pays-site";
 import { uneParSlug } from "./doublons";
+import { lireJson } from "./lire-json";
 
 export type Point = { d: string; p: number; s: number; a?: 1 }; // a: prix archivé
 export type Product = {
@@ -25,7 +26,7 @@ const pending = (p: Product): Product => { const l = p.history?.at(-1); return l
 type Ancien = [string, number, number];
 let an: Record<string, Ancien[]> | undefined;
 export function anciens(k: string): Ancien[] {
-  if (!an) try { an = JSON.parse(fs.readFileSync(path.join(process.cwd(), "data", "anciens.json"), "utf8")) as Record<string, Ancien[]>; } catch { an = {}; }
+  an ??= lireJson<Record<string, Ancien[]>>(path.join(process.cwd(), "data", "anciens.json"), {});
   return an[k] ?? [];
 }
 function avecAnciens(p: Product): Product {
@@ -52,8 +53,8 @@ let titresNl: Record<string, [string | null, string]> | null = null;
 let nomsFr: Record<string, [string, string]> | null = null;
 const LOT = /\b(?:bundel|bundle)\b/i, DIT_LOT = /\b(?:pack|lot|bundle|bundel|coffret|ensemble|avec|kit)\b|\+/i;
 function nomBol(p: Product): string {
-  titresNl ??= (() => { try { return JSON.parse(fs.readFileSync(path.join(process.cwd(), "data", "nl.json"), "utf8")).p ?? {}; } catch { return {}; } })();
-  nomsFr ??= (() => { try { return JSON.parse(fs.readFileSync(path.join(process.cwd(), "config", "noms-fr.json"), "utf8")); } catch { return {}; } })();
+  titresNl ??= lireJson<{ p?: Record<string, [string | null, string]> }>(path.join(process.cwd(), "data", "nl.json"), {}).p ?? {};
+  nomsFr ??= lireJson<Record<string, [string, string]>>(path.join(process.cwd(), "config", "noms-fr.json"), {});
   const brut = virguleTete(couleursFr(p.name)), tr = nomsFr![p.id], n = tr && tr[0] === propre(brut) ? tr[1] : motsFr(propre(brut)), nl = titresNl![p.id]?.[0];
   return nl && LOT.test(nl) && !DIT_LOT.test(n) ? `Pack ${n}` : n;
 }
@@ -81,7 +82,7 @@ export function allProducts(): Product[] {
   for (const p of cache) { const k = ean(p.gtin); if (k && p.image && aff(p.merchant) && !photo.has(k)) photo.set(k, p.image); }
   cache = cache.map((p) => { const k = aff(p.merchant) ? null : ean(p.gtin), im = k ? photo.get(k) : undefined; return im ? { ...p, image: im } : p; });
   // Fiche sans photo (fiche reprise d'un magasin retiré, en attente de sa photo) : la première de data/photos.json (scripts/photos.mjs), si elle y est.
-  if (cache.some((p) => !p.image)) { let ph: Record<string, unknown> = {}; try { ph = JSON.parse(fs.readFileSync(path.join(process.cwd(), "data", "photos.json"), "utf8")); } catch { /* sans photos */ }
+  if (cache.some((p) => !p.image)) { const ph = lireJson<Record<string, unknown>>(path.join(process.cwd(), "data", "photos.json"), {});
     cache = cache.map((p) => { const l = p.image || IMAGES_BLOQUEES.test(p.url) ? null : ph[p.id]; return Array.isArray(l) && typeof l[0] === "string" ? { ...p, image: l[0] } : p; }); }
   return cache;
 }
@@ -148,9 +149,10 @@ function early(p: Product, v: Verdict): Verdict {
 type Brut = { p: number; s: number; d: string };
 type Bruts = { o: Record<string, Record<string, Brut>>; b: Record<string, { v?: string; h?: [string, number][] }> };
 let autres: Bruts | null = null;
-const lire = (f: string) => { try { return JSON.parse(fs.readFileSync(path.join(process.cwd(), "data", f), "utf8")); } catch { return {}; } };
+// Absent : {} ; présent mais illisible : la construction échoue (lib/lire-json).
+const lire = <T>(f: string) => lireJson<T>(path.join(process.cwd(), "data", f), {} as T);
 const frais = (d?: string) => !!d && Date.now() - Date.parse(d) < 3 * 864e5;
-const bruts = (): Bruts => autres ??= { o: lire("offers.json").offers ?? {}, b: lire("bol.json") };
+const bruts = (): Bruts => autres ??= { o: lire<{ offers?: Bruts["o"] }>("offers.json").offers ?? {}, b: lire<Bruts["b"]>("bol.json") };
 const nomMagasin = (id: string) => (SELLERS as { id: string; name: string }[]).find((s) => s.id === id)?.name ?? MERCHANTS.find((m) => m.id === id)?.name ?? id;
 // Magasin dont l'offre compte sur les pages de ce site : sur la variante France, seulement s'il livre la France (même règle que src/lib/fiche-pays.ts).
 // (src/lib/pays.ts lit data.ts : sa règle « livre » est reprise ici plutôt qu'importée.)
@@ -191,7 +193,7 @@ function juger(p: Product): Product & { v: Verdict } {
   return { ...p, v: early(p, verdict(p.history, cat, autre)) };
 }
 let m0: { lastRun?: string } | null = null;
-export const meta = (): { lastRun?: string } => m0 ??= (() => { try { return JSON.parse(fs.readFileSync(path.join(process.cwd(), "data", "meta.json"), "utf8")); } catch { return {}; } })();
+export const meta = (): { lastRun?: string } => m0 ??= lireJson<{ lastRun?: string }>(path.join(process.cwd(), "data", "meta.json"), {});
 export const indexable = (p: Product) => !stale(p) && new Set(p.history.map((h) => h.d)).size >= 3;
 // Formateurs créés une seule fois : toLocaleString en recrée un à chaque appel (lent sur des dizaines de milliers de pages).
 const EUR = new Intl.NumberFormat("fr-BE", { style: "currency", currency: "EUR" }), EUR0 = new Intl.NumberFormat("fr-BE", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });

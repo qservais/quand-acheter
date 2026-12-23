@@ -16,3 +16,7 @@ export function prixActuel(list: Offre[], dernier: { p: number; name: string; da
 export function avecBol(a: Actuel, bol: BolDirect | null | undefined, jour: string): Actuel {
   return bol && bol.prix > 0 && (!a.stock || bol.prix < a.p) ? { p: bol.prix, name: bol.nom, date: jour, stock: true, own: false } : a;
 }
+// Offre qui dit « le moins cher », « dès » et « indisponible » partout sur le site (lib/offers, best) : la moins chère en stock, tous magasins.
+// À prix égal, l'ordre de la liste est gardé (le partenaire d'abord) ; sans stock nulle part, la première de la liste.
+// La liste, elle, reste triée « rémunéré d'abord » : c'est l'ordre du bouton d'achat, pas celui des prix.
+export const moinsChere = <T extends { price: number; stock: boolean }>(list: T[]): T => list.filter((x) => x.stock).sort((a, b) => a.price - b.price)[0] ?? list[0];

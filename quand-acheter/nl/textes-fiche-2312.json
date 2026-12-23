@@ -1,0 +1,7 @@
+{
+  "Prix relevé, pas de lien vers ce magasin": "Genoteerde prijs, geen link naar deze winkel",
+  "Indisponible chez {0}": "Niet beschikbaar bij {0}",
+  "Voir le prix chez {0} {1}": "Bekijk de prijs bij {0} {1}",
+  "[données] {0} est illisible ({1}) : construction arrêtée, le site ne doit pas sortir sans ces données.": "[données] {0} est illisible ({1}) : construction arrêtée, le site ne doit pas sortir sans ces données.",
+  "[données] {0} n'est pas un JSON valide ({1}) : fichier abîmé ou écriture coupée. Construction arrêtée ; restaurer le fichier (git checkout) avant de relancer.": "[données] {0} n'est pas un JSON valide ({1}) : fichier abîmé ou écriture coupée. Construction arrêtée ; restaurer le fichier (git checkout) avant de relancer."
+}

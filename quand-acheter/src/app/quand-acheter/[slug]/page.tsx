@@ -177,7 +177,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     </div>
     {trois.length > 0 && <aside id="qa-prix" className="qa-3" aria-labelledby="qa-3-t"><h2 id="qa-3-t">Les moins chers en stock</h2>
       {/* Accès direct au magasin le moins cher (data-z="quand" : clics comptés dans le pilote) ; la carte mène toujours à la fiche et à son historique. */}
-      <ol role="list">{trois.map(({ p, o }) => <li key={p.id}><a href={`/produit/${p.slug}/`}><img src={p.image!} srcSet={set(p.image!)} sizes="80px" alt="" width={80} height={80} /><span><b>{brief(p.name, 64)}</b><small><strong>{eur(o.price)}</strong> chez {o.name}</small></span></a><a className="qa-go" href={o.url} rel={`${o.aff ? "sponsored " : ""}nofollow noopener`} target="_blank" data-m={o.name} data-z="quand" aria-label={`Voir chez ${o.name}`}>Voir ↗</a></li>)}</ol>
+      <ol role="list">{trois.map(({ p, o }) => <li key={p.id}><a href={`/produit/${p.slug}/`}><img src={p.image!} srcSet={set(p.image!)} sizes="80px" alt="" width={80} height={80} /><span><b>{brief(p.name, 64)}</b><small><strong>{eur(o.price)}</strong> chez {o.name}</small></span></a>{o.url && <a className="qa-go" href={o.url} rel={`${o.aff ? "sponsored " : ""}nofollow noopener`} target="_blank" data-m={o.name} data-z="quand" aria-label={`Voir chez ${o.name}`}>Voir ↗</a>}</li>)}</ol>
       <p className="muted">Prix du <time dateTime={day}>{date(day)}</time>, en neuf.</p>
       {isolee && <p className="muted">D’abord les modèles vendus par plusieurs magasins.</p>}
       {trois.some((x) => x.o.aff) && <p className="muted">Liens rémunérés : certains magasins nous versent une commission, sans changer votre prix.</p>}</aside>}

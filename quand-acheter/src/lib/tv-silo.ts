@@ -2,7 +2,7 @@
 // (marques, OLED, tailles d'écran), guide « faut-il attendre le CES ». Tout est calculé sur les prix relevés ; aucune date ni année écrite ici.
 import { CES, PHASES } from "../../config/tv-cycle.mjs";
 import { byCategory, inStock, type Product } from "./data";
-import { best } from "./offers";
+import { best, offers } from "./offers";
 import { annee, pouces } from "./facings/tech/lire";
 import { families, members, type Family } from "./families";
 // « Au plus bas » après une vraie baisse et « prix stable » : définition commune à tous les silos (lib/prix-fiable).
@@ -19,7 +19,9 @@ const med = (l: number[]) => { const a = l.toSorted((x, y) => x - y), k = a.leng
 // seulement les fiches dont la diagonale se lit (un support mural ou un câble rangé avec les téléviseurs ne fait ni le prix d'entrée ni le plus bas).
 export function chiffres(tous: Product[]) {
   const ps = tous.filter((p) => p.category === "televiseurs" && pouces(p.name, "televiseurs") != null);
-  const st = ps.filter((p) => best(p).stock), prix = st.filter((p) => offreFiable(p)).map((p) => best(p).price).sort((a, b) => a - b), suivis = st.filter(suivi), bas = suivis.filter(auPlusBas).sort((a, b) => best(a).price - best(b).price);
+  const st = ps.filter((p) => best(p).stock), fiables = st.filter((p) => offreFiable(p)), nets = fiables.filter((p) => offers(p).length > 1 || best(p).id !== "bol"),
+    // Même règle que le « dès … » de la page (quand-acheter, entrees) : l'annonce isolée d'un vendeur tiers de bol ne fait pas le prix d'entrée s'il existe autre chose.
+    prix = (nets.length ? nets : fiables).map((p) => best(p).price).sort((a, b) => a - b), suivis = st.filter(suivi), bas = suivis.filter(auPlusBas).sort((a, b) => best(a).price - best(b).price);
   // Plus bas relevé : le prix le plus bas jamais vu sur ces fiches (archives comprises) ou aujourd'hui (offre fiable en stock), avec sa fiche
   // et la PREMIÈRE date à ce prix (un prix resté au même niveau plusieurs jours est daté du jour où il a été atteint).
   const pb = [...ps.flatMap((f) => f.history.map((h) => ({ f, d: h.d, prix: h.p }))), ...st.filter((p) => offreFiable(p)).map((f) => ({ f, d: f.lastSeen.slice(0, 10), prix: best(f).price }))].sort((a, b) => a.prix - b.prix || a.d.localeCompare(b.d))[0];

@@ -11,6 +11,16 @@
   Cache-Control: public, max-age=21600
 /sw.js
   Cache-Control: no-cache
+/clics.js
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/usage.js
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/bannieres/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/marchands/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/marques/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 /icones.svg
   Cache-Control: public, max-age=31536000, immutable
 /partage/*

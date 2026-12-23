@@ -9,7 +9,7 @@ html:has(:popover-open) .enc{visibility:hidden}html:has(dialog[open]) .enc{visib
 @media (hover:hover){.enc-x:hover{background:var(--sand);color:var(--ink)}}
 .enc-c,.enc-ok{grid-column:1/-1;padding-right:14px}.enc-c{transition:opacity .22s var(--ease)}@starting-style{.enc-c{opacity:0}}
 .enc-p{margin:6px 0 14px;text-wrap:pretty;font-size:15px;line-height:1.45;color:var(--muted)}
-.enc-f{display:flex;gap:8px}.enc-f input{flex:1;min-width:0;height:48px;padding:0 18px;border:0;border-radius:var(--pill);background:var(--sand);font:inherit;font-size:16px;color:var(--ink)}.enc-f input::placeholder{color:var(--muted);opacity:1}
+.enc-f{display:flex;gap:8px}.enc-f input{flex:1;min-width:0;height:48px;padding:0 18px;border:0;border-radius:var(--pill);background:var(--sand);box-shadow:inset 0 0 0 1px var(--bord);font:inherit;font-size:16px;color:var(--ink)}.enc-f input::placeholder{color:var(--muted);opacity:1}
 .enc-f input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}.enc-f input[aria-invalid]{box-shadow:inset 0 0 0 2px #b3140a}
 .enc-f .btn{flex:none;min-height:48px;padding:0 20px;border:0;font:inherit;font-size:15px;font-weight:500;cursor:pointer}.enc-f .btn:disabled{background:var(--fog);color:var(--muted);cursor:default}
 .enc-m{margin:0;font-size:14px;line-height:1.4}.enc-m:not(:empty){margin-top:10px}.enc-m b{color:#b3140a;font-weight:600}

@@ -18,3 +18,22 @@ export function reponse({ un, jour, offre, isolee, plancher, dernier, enStock }:
   const haut = k !== undefined && k > ANORMAL ? (plancher.archive ? "" : ", un prix anormalement haut par rapport au plus bas relevé") : "";
   return tete + note + bas + (k === undefined ? "." : pc < 1 ? " : le prix du jour est à ce niveau." : ` : le prix du jour est ${pc} % au-dessus${haut}.`);
 }
+// Phrase-réponse des pages de rayon (« Quand acheter une TV ? ») : d'abord la réponse à « quand », avec le calendrier des périodes de promotion du rayon
+// (lib/when, periods), dit comme un repère habituel et jamais comme une mesure ; puis la mesure datée de nos relevés (fiches en stock, au plus bas après une baisse).
+// Le nom d'une période s'écrit en minuscules dans la phrase, sauf un nom propre (« Black Friday »).
+export type ReponseRayon = { un: string; periodes: { mois: string; nom: string }[]; jour: string; enStock: number; bas: number; belgique?: boolean };
+export function reponseRayon({ un, periodes, jour, enStock, bas, belgique }: ReponseRayon): string {
+  const l = periodes.map((p) => `${p.mois} (${p.nom.replace(/^(?!Black )\p{Lu}/u, (x) => x.toLowerCase())})`), lieu = belgique ? " en Belgique" : "";
+  const quand = !l.length ? "" : l.length === 1 ? `La période habituellement favorable pour acheter ${un} est ${l[0]} : un repère habituel, pas encore mesuré par nos relevés. `
+    : `Les périodes habituellement favorables pour acheter ${un} sont ${l.slice(0, -1).join(", ")} et ${l.at(-1)} : un repère habituel, pas encore mesuré par nos relevés. `;
+  return quand + (bas > 1 ? `Au ${jour}, ${bas} des ${enStock} fiches en stock chez les magasins suivis${lieu} sont à leur plus bas prix relevé après une baisse.`
+    : bas === 1 ? `Au ${jour}, une des ${enStock} fiches en stock chez les magasins suivis${lieu} est à son plus bas prix relevé après une baisse.`
+    : `Au ${jour}, nos relevés comptent ${enStock} fiches en stock chez les magasins suivis${lieu}.`);
+}
+// Description d'une page (155 signes au plus) : les phrases dans l'ordre de priorité, chacune gardée entière si elle tient encore, sinon laissée de côté.
+// Rien n'est coupé au milieu d'un mot ni d'un prix. Une entrée peut proposer plusieurs écritures, de la plus complète à la plus courte : la première qui tient.
+export const DESC_MAX = 155;
+export const tenir = (phrases: (string | string[])[], max = DESC_MAX): string => phrases.reduce<string>((t, p) => { const x = [p].flat().find((y) => y && t.length + (t ? 1 : 0) + y.length <= max); return x ? (t ? `${t} ${x}` : x) : t; }, "");
+// Phrases d'une description déjà écrite (facings de rayon) : coupe après un point suivi d'une majuscule ou d'un chiffre (« … (repère habituel). 576 téléviseurs… »),
+// jamais après un mois abrégé (« 22 déc. dès 219 € », « 7 déc. 2026 ») ni dans un prix (« 1 299,99 € »).
+export const enPhrases = (t: string): string[] => t.split(/(?<=[.?!])(?<!\b(?:janv|févr|avr|juil|sept|oct|nov|déc|jan|feb|mrt|apr|jun|jul|aug|sep|okt|dec)\.) (?=[\p{Lu}\d])/u);

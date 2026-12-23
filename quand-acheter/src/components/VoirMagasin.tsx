@@ -5,5 +5,7 @@ import type { Product } from "@/lib/data";
 // Sans offre rémunérée en stock : rien, la carte mène à la fiche comme avant.
 export default function VoirMagasin({ p, zone, nom }: { p: Product; zone: string; nom?: string }) {
   const o = best(p); if (!o.stock || !o.url || !o.aff) return null;
-  return <a className="voir-mag" href={o.url} rel="sponsored nofollow noopener" target="_blank" data-m={o.name} data-z={zone}>Voir {nom ? `${nom} ` : ""}chez {o.name} ↗</a>;
+  // Sous une carte, le bouton garde son texte court ; son nom accessible ajoute le produit (WCAG 2.4.4 : 87 liens « Voir chez Coolblue » identiques sur /baisses/).
+  // Avec `nom` (duels), le produit est déjà dans le texte visible.
+  return <a className="voir-mag" href={o.url} rel="sponsored nofollow noopener" target="_blank" data-m={o.name} data-z={zone} aria-label={nom ? undefined : `Voir chez ${o.name} : ${p.name} (nouvel onglet)`}>Voir {nom ? `${nom} ` : ""}chez {o.name} ↗</a>;
 }

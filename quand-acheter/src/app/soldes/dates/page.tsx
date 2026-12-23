@@ -7,15 +7,22 @@ import { joursJusqua, nextSales, sales } from "@/lib/events";
 import { crumbs, ldJson } from "@/lib/market";
 import { page as share } from "@/lib/share";
 import { soldesFr } from "@/lib/soldes-fr";
-import { editions, jourLong, le, plage, saison } from "@/lib/soldes-silo";
+import { editions, jourLong, le, plage } from "@/lib/soldes-silo";
+import { tenir } from "@/lib/reponse-prix";
 import { sansMarque } from "@/lib/titres";
 import { SITE_NAME } from "../../../../config/site.mjs";
 // Fille du silo soldes : les dates, calculées pour chaque édition (lib/events), jamais écrites à la main.
-// Cible : « calendrier des soldes <année> et <année+1> », « fin des soldes », « prochaines soldes », « soldes <année+1> », règle de calcul.
-// La mère /soldes/ garde « soldes d’hiver <année> Belgique » et la question « quand commencent les soldes <année> » : pas de doublon ici.
-const s = nextSales(), y = s.from.slice(0, 4), sa = saison(s);
-const y2 = Number(y) + 1, titre = `Calendrier des soldes ${y} et ${y2} en Belgique : début et fin`;
-export const metadata = share({ title: titre, absolute: sansMarque(titre, SITE_NAME), description: `Début et fin des soldes en Belgique : ${s.name.toLowerCase()} ${y} jusqu’au ${le(s.to)}, puis les éditions ${y} et ${y2}, la règle de calcul et les dates en France.`, path: "/soldes/dates/", img: "soldes" });
+// Cible : « calendrier des soldes », « prochaines soldes », « soldes d’été <année> », « soldes <année+1> », « fin des soldes », règle de calcul.
+// La mère /soldes/ porte l'édition en cours ou à venir (« soldes d’hiver 2027 Belgique », « soldes janvier 2027 », « quand commencent les soldes ») : jusqu'au 22/12/2026,
+// le titre, la description et le premier paragraphe d'ici redonnaient ses dates et les deux pages sortaient sur les mêmes recherches. Cette page est le calendrier
+// des périodes suivantes : titre, description, H1 et premier paragraphe partent de l'édition d'après (suite), celle de la mère n'a plus qu'une phrase et un lien.
+const s = nextSales(), y = s.from.slice(0, 4), suite = editions(3).slice(1), [p1, p2] = suite;
+// « du 1er au 31 juillet », « du 30 juin au 31 juillet ».
+const du = (x: { from: string; to: string }) => `du ${plage(x.from, x.to).replace("-", " au ")}`;
+// « été 2027 et 2028 » (été 2027, hiver et été 2028) ; quand la suivante est un hiver : « 2028 et 2029 ».
+const portee = `${p1.hiver ? "" : "été "}${p1.an} et ${Number(p1.an) + 1}`, titre = `Calendrier des soldes en Belgique : ${portee}`;
+export const metadata = share({ title: titre, absolute: sansMarque(titre, SITE_NAME), description: tenir([`${p1.name} ${p1.an} en Belgique : ${du(p1)}.`, `${p2.name} ${p2.an} : ${du(p2)}.`, "Période d’attente, règle légale et dates en France."]), path: "/soldes/dates/", img: "soldes" });
+const MOIS = new Intl.DateTimeFormat("fr-BE", { month: "long", timeZone: "UTC" });
 export default function Page() {
   const run = meta().lastRun?.slice(0, 10) ?? "", t = new Date().toISOString().slice(0, 10), open = t >= s.from, n = open ? joursJusqua(s.to) + 1 : joursJusqua(s.from);
   const l = editions(4), at = l[0].attente, h = l.find((x) => x.hiver)!, hy = Number(h.an), h2 = sales(hy + 1)[0], e = l.find((x) => !x.hiver)!;
@@ -30,9 +37,9 @@ export default function Page() {
     { q: "Les soldes en ligne suivent-ils les mêmes dates ?", a: "Oui. Les dates légales s’appliquent à tous les vendeurs qui s’adressent aux consommateurs belges, en magasin comme sur internet." }];
   return (<><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson([crumbs(["Soldes", "/soldes/"], ["Calendrier des soldes", "/soldes/dates/"]), { "@context": "https://schema.org", "@type": "FAQPage", ...(run ? { dateModified: run } : {}), mainEntity: faq.map((x) => ({ "@type": "Question", name: x.q, acceptedAnswer: { "@type": "Answer", text: x.a } })) }]) }} />
     <Ariane l={[["Soldes", "/soldes/"], ["Calendrier des soldes", "/soldes/dates/"]]} />
-    <h1 className="h-ic"><Icon id="soldes" className="ic-xl" /><span>Calendrier des soldes {y} et {y2} en Belgique</span></h1>
-    <div className="sd-top"><p className="sd-n"><b>{n}</b><span>{open ? (n === 1 ? "dernier jour des soldes" : "jours de soldes restants") : n === 1 ? "jour avant les soldes" : "jours avant les soldes"}</span></p>
-      <p className="lead">{`Les ${s.name.toLowerCase()} ${y} commencent le ${jourLong(s.from)} et se terminent le ${jourLong(s.to)}.`}{l[0].veille && ` Un jour plus tôt que d’habitude : le ${le(new Date(Date.parse(s.from) + 864e5).toISOString().slice(0, 10))} tombe un dimanche.`}{!open && t >= at.from && ` La période d’attente est en cours jusqu’au ${le(at.to)}.`}</p></div>
+    <h1 className="h-ic"><Icon id="soldes" className="ic-xl" /><span>Calendrier des soldes en Belgique{"\u00a0"}: {portee}</span></h1>
+    {/* Le compte à rebours et les dates de l'édition en cours sont sur la mère /soldes/ : ici, les périodes suivantes d'abord, puis une phrase et un lien vers elle. */}
+    <p className="lead">{`Les prochaines périodes de soldes en Belgique : les ${p1.name.toLowerCase()} ${p1.an}, du ${jourLong(p1.from)} au ${jourLong(p1.to)}${veille(p1)}, puis les ${p2.name.toLowerCase()} ${p2.an}, du ${jourLong(p2.from)} au ${jourLong(p2.to)}${veille(p2)}.`} {open ? "En ce moment" : "Avant cela"}{"\u00a0"}: les <a href="/soldes/">soldes de {MOIS.format(new Date(s.to))} {y}</a>, {du(s)}{!open && t >= at.from && `, après la période d’attente en cours jusqu’au ${le(at.to)}`}.</p>
     <Frise etapes={[{ nom: "Période d’attente", from: at.from, to: at.to, ton: "attente" }, { nom: `${s.name} ${y}`, from: s.from, to: s.to, ton: "soldes" }]} reperes={[{ d: fr(l[0]).from, nom: "Début en France" }]} label={`Période d’attente et ${s.name.toLowerCase()} ${y} en Belgique, à l’échelle des jours.`} />
     <div className="g-sum"><h2>L’essentiel</h2><ul>
       <li><b>{s.name} {y}</b>{" "}: du {jourLong(s.from)} au {jourLong(s.to)} inclus.</li>

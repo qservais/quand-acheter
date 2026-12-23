@@ -30,9 +30,9 @@ import { periods, questions, seen } from "@/lib/when";
 import { crumbs, date, ldJson, set } from "@/lib/market";
 import { RACINE, RAYONS_CUISINE } from "@/lib/cuisine";
 import { inStock, categories, navCategories, category, byCategory, withVerdict, MONTHS, rond, groups, meta } from "@/lib/data";
-import { auPlusBas, des, offreFiable } from "@/lib/prix-fiable";
+import { auPlusBas, des } from "@/lib/prix-fiable";
+import { enPhrases, reponseRayon, tenir } from "@/lib/reponse-prix";
 import { PAYS } from "@/lib/pays-site";
-import { modeleCourt } from "@/lib/title";
 import Ariane from "@/components/Ariane";
 import Besoin from "@/components/Besoin";
 import { BESOINS, lireBatterie, type Item } from "@/lib/besoin";
@@ -55,12 +55,15 @@ export const dynamicParams = false;
 export function generateStaticParams() { return categories.map((c) => ({ cat: c.slug })); }
 export async function generateMetadata({ params }: { params: Promise<{ cat: string }> }): Promise<Metadata> {
   const c = category((await params).cat); if (!c) return {};
-  const m = facing(c.slug)?.meta?.(c); if (m) return share({ ...m, absolute: sansMarque(m.title, SITE_NAME), path: `/meilleur-moment-pour-acheter/${c.slug}/`, img: `rayon-${c.slug}` });
+  // Descriptions : 155 signes au plus, par phrases entières (lib/reponse-prix, tenir) ; celle d'un facing est écrite d'un bloc, ses phrases sont gardées dans l'ordre tant qu'elles tiennent.
+  const m = facing(c.slug)?.meta?.(c); if (m) return share({ ...m, description: tenir(enPhrases(m.description)), absolute: sansMarque(m.title, SITE_NAME), path: `/meilleur-moment-pour-acheter/${c.slug}/`, img: `rayon-${c.slug}` });
   return share({ title: titreQuand(c, "Meilleurs mois et prix du jour"), absolute: sansMarque(titreQuand(c), SITE_NAME),
     // « dès … » : offres fiables seulement ; « au plus bas » : après une vraie baisse (lib/prix-fiable). Mois : repère habituel, pas une mesure.
     description: (() => { const st = byCategory(c.slug).filter(inStock), min = des(st) ?? 0, bas = st.filter(auPlusBas).length, d = meta().lastRun;
       // Le prix daté d’abord, comme sur « Quand acheter » : après la phrase des mois, il tombait au-delà de la coupe de Google.
-      return `${min && d ? `Prix du ${new Date(d).toLocaleDateString("fr-BE", { day: "numeric", month: "short", timeZone: "UTC" })} dès ${rond(min)}${bas ? `, ${bas} modèles au plus bas après une baisse` : ""}. ` : ""}Mois habituellement favorables pour acheter ${c.one} : ${c.bestMonths.map((x) => MONTHS[x - 1]).join(", ").replace(/, ([^,]+)$/, " et $1")} (repère habituel). Baisses déjà vues et prochaines dates.`; })(),
+      const mois = c.bestMonths.map((x) => MONTHS[x - 1]).join(", ").replace(/, ([^,]+)$/, " et $1");
+      return tenir([min && d ? `Prix du ${new Date(d).toLocaleDateString("fr-BE", { day: "numeric", month: "short", timeZone: "UTC" })} dès ${rond(min)}${bas ? `, ${bas} modèles au plus bas après une baisse` : ""}.` : "",
+        [`Mois habituellement favorables pour acheter ${c.one} : ${mois} (repère habituel).`, `Mois habituellement favorables : ${mois} (repère habituel).`], "Baisses déjà vues et prochaines dates."]); })(),
     path: `/meilleur-moment-pour-acheter/${c.slug}/`, img: `rayon-${c.slug}` });
 }
 export default async function Page({ params }: { params: Promise<{ cat: string }> }) {
@@ -79,9 +82,9 @@ export default async function Page({ params }: { params: Promise<{ cat: string }
   const fil: [string, string][] = [["Produits", "/produits/"], ...(RAYONS_CUISINE.has(c.slug) ? [["Cuisine", RACINE]] as [string, string][] : [])];
   const hab = f?.habille && f.Haut ? null : univers(c.slug);
   const when = periods(c), drops = seen(ps), faq = day ? questions(c, ps, day) : [];
-  // Phrase-réponse datée sous le titre : les nombres du bandeau (fiches en stock, au plus bas après une baisse) et le « dès … » de la description (offre fiable).
-  const bon = here.filter((p) => offreFiable(p)).map((p) => ({ p, o: best(p) })).sort((a, b) => a.o.price - b.o.price)[0], nBas = here.filter(auPlusBas).length;
-  const rep = here.length > 2 && <p className="lead">{`Au ${date(day)}, le rayon ${c.name} compte ${here.length} fiches en stock chez les magasins suivis${PAYS === "BE" ? " en Belgique" : ""}.`}{bon && ` La moins chère à prix fiable coûte ${rond(bon.o.price)} chez ${bon.o.name} (${modeleCourt(bon.p.name)}).`}{nBas > 1 ? ` ${nBas} fiches sont à leur plus bas prix relevé après une baisse.` : nBas === 1 && " Une fiche est à son plus bas prix relevé après une baisse."} Source : relevés quotidiens de QuandAcheter (<a href="/methodologie/">notre méthode</a>).</p>;
+  // Phrase-réponse sous le titre (lib/reponse-prix, reponseRayon) : d'abord « quand » (les périodes du calendrier du rayon, plus bas dans la page, comme repère habituel),
+  // puis la mesure datée de nos relevés : les nombres du bandeau (fiches en stock, au plus bas après une baisse).
+  const rep = here.length > 2 && <p className="lead">{reponseRayon({ un: c.one, periodes: when.map((w) => ({ mois: w.month[0].toLowerCase() + w.month.slice(1), nom: w.title })), jour: date(day), enStock: here.length, bas: here.filter(auPlusBas).length, belgique: PAYS === "BE" })} Source : relevés quotidiens de QuandAcheter (<a href="/methodologie/">notre méthode</a>).</p>;
   // Un mois avant les soldes et pendant : lien vers les soldes du rayon (ou la page soldes), recalculé à chaque publication.
   const sp = (() => { const x = soldesProches(); if (!x) return null; const href = rayonsSoldes().some((r) => r.slug === c.slug) ? `/soldes/${c.slug}/` : "/soldes/";
     return { href, texte: joursJusqua(x.from) <= 0 ? `${x.name} en cours` : `${x.name} dès le ${new Date(x.from).toLocaleDateString("fr-BE", { day: "numeric", month: "long", timeZone: "UTC" })}` }; })();

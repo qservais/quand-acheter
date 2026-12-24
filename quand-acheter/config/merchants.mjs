@@ -65,6 +65,9 @@ export const MERCHANTS = [
   { id: "lotana", livre: ["BE", "FR"], name: "Lotana", country: "BE", origin: "https://www.lotana.be", listOnly: true, sansCreation: true, awin: "d17333", productUrl: /lotana\.be\/(fr|nl)\//,
     // Lien de suivi Daisycon (identifiants publics du lien du flux) ; dl = chemin sur lotana.be, pas l'adresse complète (sinon page 404).
     affiliate: (url) => { try { const u = new URL(url); return /(^|\.)lotana\.be$/.test(u.hostname) ? `https://jdt8.net/c/?si=17333&li=1760419&wi=458049&ws=&dl=${encodeURIComponent(u.pathname.replace(/^\//, "") + u.search)}` : url; } catch { return url; } } },
+  // Valhalla Board Games (jeux de société et puzzles, Daisycon 16834, accepté le 24 décembre 2026) : seulement par son flux Daisycon (scripts/awin-flux.mjs, « d16834 »).
+  // Ses prix s'ajoutent, par code-barres, aux fiches existantes ; aucune fiche créée (site et flux en néerlandais, jeux en néerlandais ou en anglais).
+  { id: "valhalla", livre: ["BE", "FR"], name: "Valhalla", country: "NL", origin: "https://www.valhallaboardgames.nl", listOnly: true, sansCreation: true, awin: "d16834", productUrl: /valhallaboardgames\.nl\/nl\//, affiliate: daisycon(16834) },
   // LEGO.com (boutique officielle, Daisycon 18488 « LEGO (EU) », accepté le 17 décembre 2026) : seulement par son flux Daisycon (scripts/awin-flux.mjs, « d18488 ») ;
   // lego.com refuse notre robot (403) : aucune lecture de son site. Ses prix s'ajoutent, par code-barres, aux fiches existantes ; aucune fiche créée.
   // Désactivé tant que le programme n'est pas dans data/daisycon.json (ni prix, ni lien). Les offres gardent le lien produit du flux (déjà suivi).

@@ -38,10 +38,11 @@ export const dims = (f: string): [number, number] => f.split("x").map(Number) as
 const DEFIL: Record<Page, string> = { accueil: "accueil", rayon: "rayon", selection: "rayon", fiche: "fiche", guide: "fiche" };
 // Visuel pris pour un format, dans l'ordre. Bandeau du téléphone (320 × 50) : le visuel 728 × 90, affiché sur la largeur de l'écran, reste net
 // sur un écran à haute densité (le 300 × 50 des annonceurs n'existe qu'en simple résolution, flou sur téléphone) ; sinon le 300 × 50.
-const PROCHE: Partial<Record<Format, string[]>> = { "320x50": ["728x90", "300x50"] };
+// Grands formats absents chez l'annonceur (Prime Video) : le format juste en dessous.
+const PROCHE: Partial<Record<Format, string[]>> = { "970x90": ["970x90", "728x90"], "336x280": ["336x280", "300x250"], "320x50": ["728x90", "300x50"] };
 
 // Pas de littéral "fr" ici : scripts/nl.mjs le traduirait en "nl".
-type Visuel = { fr: [number, string]; nl: [number, string] };
+type Visuel = { fr: [number, string]; nl?: [number, string] };
 type Campagne = { id: string; marchand: string; marque?: string; du: string; au: string; pays?: string[]; pages: string[]; rayons: string[]; lien: string; alt: string; mention?: string; visuels: Record<string, Visuel> };
 // id : identifiant court de la création (data-c), pour la mesure.
 export type Creation =
@@ -93,8 +94,8 @@ export function creation(page: Page, format: Format, x: Contexte = {}, j = jour(
   // 1. Campagne : accueil, ou page d'un rayon ciblé ; sur une fiche, de la marque ou sans offre rémunérée ; visuel au format (ou au format proche).
   for (const c of campagnes(j)) {
     if (!c.pages.includes(page) || (page !== "accueil" && !(cat && c.rayons.includes(cat))) || !marqueOk(c, produit) || vu.marchands.has(c.marchand)) continue;
-    const pris = [...(PROCHE[format] ?? []), format].find((f) => c.visuels[f]), v = pris ? c.visuels[pris] : undefined; if (!v || !pris) continue;
-    const [id, src] = nl() ? v.nl : v.fr;
+    const pris = [...(PROCHE[format] ?? []), format].find((f) => c.visuels[f]), v = pris ? c.visuels[pris] : undefined, vl = nl() ? v?.nl : v?.fr; if (!vl || !pris) continue;
+    const [id, src] = vl;
     return { k: "visuel", id: c.id, campagne: c.id, marchand: c.marchand, href: c.lien.replace("{id}", String(id)), src, format: pris, alt: c.alt, mention: c.mention };
   }
   // Hors de leur cible, les annonceurs d'une campagne ne passent pas en création maison.

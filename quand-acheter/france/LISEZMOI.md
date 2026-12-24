@@ -31,6 +31,7 @@ Principe : un acheteur veut le moins cher qu'il peut **se faire livrer**. Chaque
 | DreamLand | BE | https://www.dreamland.be/fr/service-clients/livraison |
 | tink (Belgique) | BE | https://www.tink.be/l/info-shipping |
 | Lotana | BE, FR | https://www.lotana.be/fr/livraison |
+| Valhalla | BE, FR | https://www.valhallaboardgames.nl/nl/service/shipping-returns/ |
 | LEGO.com (flux Daisycon, lien vers lego.com/fr-be) | BE | boutique belge lego.com/fr-be ; page de livraison non lue (lego.com refuse les robots) |
 | Steam | BE, FR | https://store.steampowered.com/subscriber_agreement/ (produit dématérialisé) |
 | MediaMarkt (Belgique) | BE | https://www.mediamarkt.be/fr/content/service/livraison |

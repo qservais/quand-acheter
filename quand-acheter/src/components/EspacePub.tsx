@@ -6,8 +6,7 @@ import "./espace-pub.css";
 // Contenu choisi par la régie (lib/regie) : visuel officiel d'un annonceur (image locale + lien de suivi), sinon création maison dessinée ici
 // au même format : promotion d'un partenaire (lien rémunéré) ou baisse du moment (lien vers notre fiche, étiquetée comme telle, pas comme une publicité).
 // Classes en tableaux : un gabarit « a b${x} » passerait pour une phrase à traduire (scripts/nl.mjs).
-// « Partenaire » : seulement sur les créations maison, qui ressemblent au site (la publicité doit être reconnaissable, art. XII.12 du Code de droit économique).
-// Un visuel officiel se reconnaît seul : pas d'étiquette (choix du propriétaire, 24/12/2026).
+// Pas d'étiquette « Partenaire » (choix du propriétaire, 24/12/2026) : chaque création maison nomme l'annonceur, pour rester reconnaissable comme publicité (art. XII.12 du Code de droit économique).
 // Place réservée (hauteur fixe) : rien ne bouge au chargement. Mesure : data-z = pub-<page>-<format> (clics et carte de chaleur),
 // data-c = identifiant court de la création (campagne, promo ou baisse), relevé par la carte de chaleur (public/usage.js).
 // ecrans : seulement ces écrans (pages pauvres, ou espace posé à des endroits différents selon l'écran) ; n : espace glissé dans la grille d'un rayon
@@ -43,7 +42,7 @@ export default function EspacePub({ page, ecrans, n, ...ctx }: { page: Page; ecr
   return (<div className={["pub", `pub-${page}`, n ? "pub-rg" : "", n ? `pub-rg-${n}` : ""].join(" ").trim()} data-n={n}>
     {l.map(({ f, e, x }) => { const pub = x!.k !== "baisse", z = `pub-${page}-${x!.k === "visuel" ? x!.format : f}`;
       return (<aside key={f} className={["pub-v", `pub-sur-${e}`].join(" ")} aria-label={pub ? "Publicité" : "Baisse du moment"}>
-        {x!.k !== "visuel" && <span className={["pub-e", pub ? "" : "pub-e-b"].join(" ").trim()}>{pub ? "Partenaire" : "Baisse du moment"}</span>}
+        {!pub && <span className="pub-e pub-e-b">Baisse du moment</span>}
         {x!.k === "visuel" ? <Visuel x={x!} z={z} /> : <Maison x={x!} f={f} z={z} />}
       </aside>); })}
   </div>);

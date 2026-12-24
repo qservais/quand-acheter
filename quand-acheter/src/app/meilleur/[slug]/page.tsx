@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import Listing from "@/components/Listing";
-import { meta, rond } from "@/lib/data";
+import { meta, pluriel, rond } from "@/lib/data";
 import { kind, off, price, type Item } from "@/lib/collections";
 import { choix, duRayon, euros, reperes, tranche, tranches } from "@/lib/tranches";
 import { GUIDES } from "@/lib/guides";
@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const slug = (await params).slug, x = pasCher(slug); if (x) return metaPasCher(x);
   const g = pageTcg(slug); if (g) return metaTcg(g);
   const t = tranche(slug); if (!t) return {}; const k = choix(t);
-  return { ...share({ title: t.title, description: `${k.n} ${t.c.name.toLowerCase()} en stock entre ${euros(t.a)} et ${euros(t.b)} € en Belgique${k.affaire ? `. Notre choix du jour : ${k.affaire.name} à ${rond(price(k.affaire))}` : ""}. Prix comparés entre marchands, avec le plus bas connu.`, path: t.path, img: `meilleur-${t.slug}` }), robots: { index: t.ok, follow: true } };
+  return { ...share({ title: t.title, description: `${k.n} ${pluriel(t.c)} en stock entre ${euros(t.a)} et ${euros(t.b)} € en Belgique${k.affaire ? `. Notre choix du jour : ${k.affaire.name} à ${rond(price(k.affaire))}` : ""}. Prix comparés entre marchands, avec le plus bas connu.`, path: t.path, img: `meilleur-${t.slug}` }), robots: { index: t.ok, follow: true } };
 }
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const slug = (await params).slug, x = pasCher(slug); if (x) return <PasCherPage x={x} />;
@@ -27,7 +27,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const t = tranche(slug); if (!t) notFound();
   const k = choix(t), c = t.c, day = meta().lastRun?.slice(0, 10) ?? "", rep = reperes(t);
   const pourquoi = (p: Item) => pct(p) >= 5 ? `${pct(p)} % sous son prix habituel, au plus bas connu` : p.v.reason;
-  const reponse = `${day ? `Au ${date(day)}, ` : ""}${k.n} ${c.name.toLowerCase()} entre ${euros(t.a)} et ${euros(t.b)} € sont en stock chez les marchands belges que nous suivons.`
+  const reponse = `${day ? `Au ${date(day)}, ` : ""}${k.n} ${pluriel(c)} entre ${euros(t.a)} et ${euros(t.b)} € sont en stock chez les marchands belges que nous suivons.`
     + (k.affaire ? ` Notre choix du moment : ${k.affaire.name}, à ${rond(price(k.affaire))} chez ${k.chez(k.affaire)} (${pourquoi(k.affaire).replace(/\.$/, "")}).` : "")
     + (k.bas ? ` Le moins cher : ${k.bas.name}, à ${rond(price(k.bas))}.` : "")
     + (k.marques.length > 1 ? ` Marques les plus présentes : ${liste(k.marques)}.` : "");

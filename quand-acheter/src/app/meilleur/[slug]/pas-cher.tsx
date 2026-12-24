@@ -1,6 +1,6 @@
 // « Meilleur airfryer pas cher » (/meilleur/friteuses-air-pas-cher/) : le classement du tiers le moins cher du rayon, d'après les prix relevés.
 import Listing from "@/components/Listing";
-import { meta, rond } from "@/lib/data";
+import { meta, pluriel, rond } from "@/lib/data";
 import { kind, price } from "@/lib/collections";
 import { duRayon, euros, reperesEntre } from "@/lib/tranches";
 import { rayonsSoldes } from "@/lib/soldes";
@@ -9,12 +9,12 @@ import { page as share } from "@/lib/share";
 import type { PasCher } from "@/lib/pas-cher";
 export const metaPasCher = (x: PasCher) => {
   const n1 = x.top[0], bas = Math.min(...x.liste.map((k) => price(k.p)));
-  return { ...share({ title: x.title, description: `Classement de ${x.liste.length} ${x.c.name.toLowerCase()} à moins de ${euros(x.max)} €, d’après leurs prix en Belgique. N° 1 du jour : ${n1.p.name} à ${rond(price(n1.p))} chez ${n1.chez}. Dès ${rond(bas)}.`, path: x.path, img: `meilleur-${x.slug}` }), robots: { index: x.ok, follow: true } };
+  return { ...share({ title: x.title, description: `Classement de ${x.liste.length} ${pluriel(x.c)} à moins de ${euros(x.max)} €, d’après leurs prix en Belgique. N° 1 du jour : ${n1.p.name} à ${rond(price(n1.p))} chez ${n1.chez}. Dès ${rond(bas)}.`, path: x.path, img: `meilleur-${x.slug}` }), robots: { index: x.ok, follow: true } };
 };
 export default function PasCherPage({ x }: { x: PasCher }) {
   const c = x.c, n = x.top.length, n1 = x.top[0], day = meta().lastRun?.slice(0, 10) ?? "", rep = reperesEntre(x.cat, 0, x.max);
   const bas = x.liste.toSorted((a, b) => price(a.p) - price(b.p))[0];
-  const reponse = `${day ? `Au ${date(day)}, ` : ""}nous classons ${x.liste.length} ${c.name.toLowerCase()} à moins de ${euros(x.max)} €, le tiers le moins cher des ${x.total} modèles en stock du rayon.`
+  const reponse = `${day ? `Au ${date(day)}, ` : ""}nous classons ${x.liste.length} ${pluriel(c)} à moins de ${euros(x.max)} €, le tiers le moins cher des ${x.total} modèles en stock du rayon.`
     + ` Notre n° 1 : ${n1.p.name}, à ${rond(price(n1.p))} chez ${n1.chez} (${n1.raisons[0]}).`
     + (bas && bas !== n1 ? ` Le moins cher du classement : ${bas.p.name}, à ${rond(price(bas.p))}.` : "");
   const methode = "Nous ne testons pas les appareils ; le classement se fonde sur les prix relevés chaque jour chez les marchands belges : baisse sous le prix habituel, plus bas prix connu et écart avec les autres magasins. Un produit au prix haut n’y figure pas, ni un produit suivi depuis trop peu de temps pour être situé.";

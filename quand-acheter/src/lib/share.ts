@@ -1,4 +1,4 @@
-import { allProducts, categories, deal, eur, meta, stale, withVerdict } from "./data";
+import { allProducts, categories, deal, eur, meta, pluriel, stale, withVerdict } from "./data";
 import { best, listed, offers } from "./offers";
 import { deals } from "./deals";
 import { families, rows } from "./families";
@@ -57,7 +57,7 @@ const extra = (): [string, () => Card][] => [
   // Soldes d'un rayon : les dates et les plus fortes remises sur le plus bas des 30 jours précédents.
   ...rayonsSoldes().map((c): [string, () => Card] => [`soldes-${c.slug}`, () => { const s = nextSales(), b = soldesRayon(c.slug).baisses; return { over: `${s.name} ${s.from.slice(0, 4)}`, title: nb(`${c.name} : vraies remises`), sub: `Du ${fr(s.from)} au ${fr(s.to)}`, list: b.length ? b.slice(0, 2).map((x) => ({ name: split(x.p.name).base, price: eur(x.prix), off: pct(x.off) })) : undefined }; }]),
   // Budgets : le choix du jour (sinon le plus complet) et le moins cher, repris de la page.
-  ...tranches().map((t): [string, () => Card] => [`meilleur-${t.slug}`, () => { const k = choix(t); return { over: `${k.n} ${t.c.name.toLowerCase()} en stock`, title: t.h1, list: [k.affaire ?? k.haut, k.bas].filter((p): p is Item => !!p).map((p) => ligne(p)) }; }]),
+  ...tranches().map((t): [string, () => Card] => [`meilleur-${t.slug}`, () => { const k = choix(t); return { over: `${k.n} ${pluriel(t.c)} en stock`, title: t.h1, list: [k.affaire ?? k.haut, k.bas].filter((p): p is Item => !!p).map((p) => ligne(p)) }; }]),
   ...pasChers().map((x): [string, () => Card] => [`meilleur-${x.slug}`, () => ({ over: `${x.c.name} à moins de ${euros(x.max)} €`, title: nb(x.h1), list: x.top.slice(0, 2).map((k, i) => ({ name: `${i + 1}. ${split(k.p.name).base}`, price: eur(price(k.p)), off: "" })) })]),
   ...cartesFr(),
   // Coffrets cadeaux : le nombre en stock et le premier prix, comme les sélections.

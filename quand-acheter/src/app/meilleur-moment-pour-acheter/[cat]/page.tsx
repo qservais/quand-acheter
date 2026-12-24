@@ -29,7 +29,7 @@ import { GUIDES } from "@/lib/guides";
 import { periods, questions, seen } from "@/lib/when";
 import { crumbs, date, ldJson, set } from "@/lib/market";
 import { RACINE, RAYONS_CUISINE } from "@/lib/cuisine";
-import { inStock, categories, navCategories, category, byCategory, withVerdict, MONTHS, rond, groups, meta } from "@/lib/data";
+import { inStock, categories, navCategories, category, byCategory, withVerdict, MONTHS, pluriel, rond, groups, meta } from "@/lib/data";
 import { auPlusBas, des } from "@/lib/prix-fiable";
 import { enPhrases, reponseRayon, tenir } from "@/lib/reponse-prix";
 import { PAYS } from "@/lib/pays-site";
@@ -136,7 +136,7 @@ export default async function Page({ params }: { params: Promise<{ cat: string }
     {cartes.length > 240 && <details className="az"><summary>Tous les modèles suivis ({cartes.length})</summary>
       {Object.entries(cartes.slice(240).reduce<Record<string, typeof cartes>>((g, p) => { (g[p.brand || "Autres"] ??= []).push(p); return g; }, {})).sort(([a], [b]) => a.localeCompare(b, "fr")).map(([m, xs]) => <div key={m}><h3>{m}</h3><ul>{xs.map((p) => <li key={p.id}><a href={`/produit/${p.slug}/`}>{p.name}</a></li>)}</ul></div>)}</details>}
     <section id="quand" className="cat-q"><h2>Quel est le meilleur moment pour acheter {c.one}{"\u00a0"}?</h2>
-      <p className="lead">Mois habituellement favorables pour acheter des {c.name.toLowerCase()} : {c.bestMonths.map((x) => MONTHS[x - 1]).join(", ").replace(/, ([^,]+)$/, " et $1")} (repère habituel). {fine(c.why)}</p>
+      <p className="lead">Mois habituellement favorables pour acheter des {pluriel(c)} : {c.bestMonths.map((x) => MONTHS[x - 1]).join(", ").replace(/, ([^,]+)$/, " et $1")} (repère habituel). {fine(c.why)}</p>
       <ol className="when" aria-label="Les bons moments">{when.map((w) => <li key={w.month} className={w.on ? "now" : undefined}><Icon id={w.icon} /><small>{w.month}{w.on && ", ce mois-ci"}</small><b>{w.title}</b><span>{fine(w.text)}</span></li>)}</ol>
       {c.slug === "televiseurs" && <TvCycle />}
       {here.length > 2 && <Facts items={[{ l: c.slug === "televiseurs" ? "Modèles en stock, tailles réunies" : "En stock", v: cartes.filter((p) => best(p).stock).length }, { l: "Prix", v: <>{rond(prices[0])} à {rond(prices.at(-1)!)}</> }, { l: "La moitié à moins de", v: rond(prices[Math.floor(prices.length / 2)]) }, { l: "Prix du", v: <time dateTime={day}>{date(day)}</time> }]} />}

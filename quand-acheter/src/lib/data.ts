@@ -15,7 +15,9 @@ export type Product = {
   id: string; slug: string; merchant: string; url: string; category: string; name: string;
   brand: string | null; image: string | null; gtin: string | null; firstSeen: string; lastSeen: string; history: Point[]; seenAt?: string; doubt?: number; doubtDay?: string;
 };
-export type Category = { slug: string; name: string; one: string; bestMonths: number[]; why: string; minPrice: number };
+export type Category = { slug: string; name: string; one: string; plur?: string; bestMonths: number[]; why: string; minPrice: number };
+// « des … » dans une phrase : le nom du rayon, sauf quand il n'est pas un pluriel (« Maison connectée » → « objets connectés »).
+export const pluriel = (c: Category) => c.plur ?? c.name.toLowerCase();
 
 const DIR = path.join(process.cwd(), "data", "products");
 let cache: Product[] | null = null;

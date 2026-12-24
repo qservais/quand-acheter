@@ -16,7 +16,7 @@ const since = (h: Point[], days: number) => {
   const t = Date.now() - days * 864e5;
   return h.filter((x) => new Date(x.d).getTime() >= t);
 };
-export function verdict(h: Point[], cat?: { bestMonths: number[]; name: string }, ailleurs?: Ailleurs): Verdict {
+export function verdict(h: Point[], cat?: { bestMonths: number[]; name: string; plur?: string }, ailleurs?: Ailleurs): Verdict {
   const own = h.some((x) => !x.a) ? h.filter((x) => !x.a) : h;
   const current = own.at(-1)!.p;
   const ps = (a: Point[]) => a.map((x) => x.p);
@@ -50,11 +50,11 @@ export function verdict(h: Point[], cat?: { bestMonths: number[]; name: string }
     reason: a ? `${eur(x)} chez ${a.name}, proche du plus bas relevé (${ecart} % au-dessus).` : `Proche du plus bas relevé (${ecart} % au-dessus).` };
   return { ...base, label: "Attendre", tone: "wait",
     reason: (a ? `${eur(x)} chez ${a.name}, ${ecart} % au-dessus du plus bas relevé.` : `Le prix est ${ecart} % au-dessus du plus bas relevé.`) +
-      (nextMonth ? ` Pour les ${cat!.name.toLowerCase()}, la période la plus favorable est généralement ${MOIS[nextMonth - 1]}.` : "") };
+      (nextMonth ? ` Pour les ${cat!.plur ?? cat!.name.toLowerCase()}, la période la plus favorable est généralement ${MOIS[nextMonth - 1]}.` : "") };
 }
 // Données de l'avis calculé à la publication (lib/data, juger), pour le refaire dans le navigateur avec le prix bol en direct.
 // actuel : prix actuel de la fiche (lib/prix-actuel) ; bol ne compte que s'il le remplace (même règle qu'avecBol : en stock et moins cher, ou seul en stock).
-export type Juge = { v: Verdict; h: Point[]; cat?: { bestMonths: number[]; name: string }; mag: string; actuel: { p: number; stock: boolean } };
+export type Juge = { v: Verdict; h: Point[]; cat?: { bestMonths: number[]; name: string; plur?: string }; mag: string; actuel: { p: number; stock: boolean } };
 // Avis refait avec le prix bol en direct, mêmes règles qu'à la publication (lib/data : juger, early, compare) :
 // - 14 jours de relevés ou plus : le verdict de lib/score, avec bol comme offre jugée (« X € chez Bol, … ») ;
 // - moins de 14 jours : « Moins cher ailleurs » si bol est au moins 5 % sous le dernier prix du magasin de la fiche ; sinon l'avis attend

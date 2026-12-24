@@ -61,7 +61,7 @@ export function offresRayon(cat: string): CaseOffre[] {
     const d = dire(o); if (!d && !nl()) continue;
     const titre = nl() ? o.titre : d!.titre, image = photo(r[1], d?.mots ?? [], o.mid); if (!image) continue;
     const marchand = o.marchand.replace(/ BE$/, "");
-    cases.push({ cle: `awin-${o.id}`, href: suivi(o, versFr(o.url)), ext: marchand, gauche: d?.gauche ?? "Promo", sous: `chez ${marchand}`, etiquette: `Partenaire · ${jusqua(o.au)}`,
+    cases.push({ cle: `awin-${o.id}`, href: suivi(o, versFr(o.url)), ext: marchand, gauche: d?.gauche ?? "Promo", sous: `chez ${marchand}`, etiquette: `${marchand} · ${jusqua(o.au)}`,
       titre, bas: "Remise appliquée sur le site du marchand, dans la limite des stocks", image, bouton: "Voir l’offre",
       poids: /^−(\d+)/.test(d?.gauche ?? "") ? Number(d!.gauche.match(/\d+/)![0]) : d?.gauche === "Offert" ? 20 : 10, fin: o.au, cle2: `${o.mid}|${d?.gauche}|${o.au.slice(0, 10)}`, themes: d?.themes });
   }

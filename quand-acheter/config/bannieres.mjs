@@ -21,7 +21,7 @@ export const PROMOS = [
   // Avant Joybuy : la première offre prend la première case de la grille. Rayons de l'offre seulement ; pas dans les fiches (ne pas détourner l'achat d'une autre marque).
   { emplacements: ["rayon", "grille"], du: "2026-12-23", au: "2027-01-04",
     rayons: ["ordinateurs-portables", "pc-bureau", "ecrans", "projecteurs"],
-    accroche: "−500 €", sous: "remise maximale", etiquette: "Partenaire Acer · jusqu’au 4 janv.", titre: "Les offres de Noël de la boutique Acer",
+    accroche: "−500 €", sous: "remise maximale", etiquette: "Acer · jusqu’au 4 janv.", titre: "Les offres de Noël de la boutique Acer",
     detail: "Portables, PC, écrans et projecteurs, livraison standard gratuite", image: "/bannieres/acer.svg",
     lien: "https://www.awin1.com/cread.php?awinmid=63342&awinaffid=3171293&ued=https%3A%2F%2Fstore.acer.com%2Ffr-be%2Foffres-speciales", marchand: "Acer", bouton: "Voir les offres", pays: ["BE"] },
   // Joybuy (Awin 123930) : campagne de Noël, coupons −10 € dès 49 € et −49 € dès 199 € sur une sélection, jusqu'au 24 décembre 2026
@@ -29,14 +29,14 @@ export const PROMOS = [
   // Ciblage : les univers que cite l'offre (high-tech, jouets, beauté, électroménager).
   { emplacements: ["accueil", "rayon", "fiche", "grille"], du: "2026-12-14", au: "2026-12-24",
     univers: ["High-tech", "Jouets", "Soin et beauté", "Gros électroménager", "Maison et cuisine"],
-    accroche: "−49 €", sous: "coupon de Noël, jusqu’au 24 déc.", etiquette: "Partenaire Joybuy", titre: "−10 € dès 49 €, −49 € dès 199 €",
+    accroche: "−49 €", sous: "coupon de Noël, jusqu’au 24 déc.", etiquette: "Joybuy", titre: "−10 € dès 49 €, −49 € dès 199 €",
     detail: "Sur une sélection high-tech, jouets, beauté, électroménager", image: "/bannieres/joybuy.png",
     lien: "https://www.awin1.com/cread.php?awinmid=123930&awinaffid=3171293&ued=https%3A%2F%2Fwww.joybuy.nl%2Fcampaign%2Factive%2F2kjmE7bfrcXeqLk9WdC9ec9EwN6s%3Flanguage%3Dfr_FR", marchand: "Joybuy", bouton: "Voir les coupons", pays: ["BE"],
     // Test A/B/C dans la grille des rayons (CaseGrille). Clics : data-z « grille-joybuy-A|B|C ».
     // A vitrine (produits Joybuy en photo), B deal du jour (un produit Joybuy en stock, coupon déduit), C coupons géants.
     test: { logo: "/bannieres/joybuy-logo.png", fin: "jusqu’au 24 déc.", coupons: [["−10 €", "dès 49 € d’achat"], ["−49 €", "dès 199 € d’achat"]], paliers: [[49, 10], [199, 49]], vitrine: ["https://image.coolblue.nl/500x500/products/2158047", "https://image.coolblue.nl/500x500/products/507813307", "https://image.coolblue.nl/500x500/products/2213106"],
       a: ["Noël chez Joybuy", "Les coupons sont tombés.", "Jusqu’à −49 €", "Je découvre"], b: ["Deal de Noël", "Le coupon −{0} € fait le reste.", "J’en profite", "Coupon appliqué au panier"], c: ["Coupons de Noël", "Jusqu’au 24 décembre.", "Appliqués au panier", "Voir les coupons"] },
-    nl: { accroche: "−49 €", sous: "kerstcoupon, tot 24 dec.", etiquette: "Partner Joybuy", titre: "−10 € vanaf 49 €, −49 € vanaf 199 €",
+    nl: { accroche: "−49 €", sous: "kerstcoupon, tot 24 dec.", etiquette: "Joybuy", titre: "−10 € vanaf 49 €, −49 € vanaf 199 €",
       detail: "Op geselecteerde elektronica, speelgoed, beauty en huishouden", bouton: "Bekijk de coupons",
       test: { logo: "/bannieres/joybuy-logo.png", fin: "tot 24 dec.", coupons: [["−10 €", "vanaf 49 € aankoop"], ["−49 €", "vanaf 199 € aankoop"]], paliers: [[49, 10], [199, 49]], vitrine: ["https://image.coolblue.nl/500x500/products/2158047", "https://image.coolblue.nl/500x500/products/507813307", "https://image.coolblue.nl/500x500/products/2213106"],
         a: ["Kerst bij Joybuy", "De coupons zijn er.", "Tot −49 €", "Ontdek"], b: ["Kerstdeal", "De coupon van −{0} € doet de rest.", "Profiteer nu", "Coupon toegepast in je winkelmand"], c: ["Kerstcoupons", "Tot 24 december.", "Toegepast in je winkelmand", "Bekijk de coupons"] },
@@ -45,7 +45,7 @@ export const PROMOS = [
   // Ciblage : les rayons de l'équipement de voyage (téléphone, tablette, montre, batterie, routeur, GPS, valise).
   { emplacements: ["accueil", "rayon"], du: "2026-12-07", au: "2027-12-31",
     rayons: ["smartphones", "tablettes", "montres-connectees", "powerbanks", "routeurs", "gps", "valises"],
-    accroche: "dès 1,95 €", sous: "sans contrat, prépayé", etiquette: "Partenaire · eSIM voyage", titre: "Internet à l’étranger, dans plus de 190 pays",
+    accroche: "dès 1,95 €", sous: "sans contrat, prépayé", etiquette: "Simbye · eSIM voyage", titre: "Internet à l’étranger, dans plus de 190 pays",
     detail: "Code QR reçu tout de suite, sans frais d’itinérance", image: "/bannieres/esim.svg",
     lien: "https://www.awin1.com/cread.php?awinmid=107814&awinaffid=3171293&ued=https%3A%2F%2Fsimbye.com%2Ffr", marchand: "Simbye", bouton: "Voir les forfaits" },
 ];

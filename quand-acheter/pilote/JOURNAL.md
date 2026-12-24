@@ -24,6 +24,27 @@ Le bilan du lundi ajoute : les 5 chiffres sur 7 jours comparés à la semaine d'
 
 ---
 
+## 2026-12-24 — normal
+
+**État** : ⚠️ le site tourne, deux envois d'e-mails ont échoué ce matin. Relevé fait (`lastRun` 24/12 04:16, relevés de 05:50 et 07:50 réussis), flux bol (07:46) et flux bol/Awin appliqués, publications réussies (05:54, 06:50, 07:27 ; une en cours à 07:52), les deux sites en 200. Échecs : « Lettre du jeudi » (05:50, Brevo a répondu 503 à l'envoi de la campagne 11) et « Alertes de baisse » (07:50, délai de connexion dépassé vers Cloudflare). Deux pannes réseau passagères. Le pilote ne les relance pas : les deux envoient des e-mails, et une relance pourrait faire un double envoi si Brevo a quand même parti la lettre. À vérifier par le propriétaire dans Brevo (campagne 11 envoyée ou non).
+**Chiffres d'hier (23/12)** : 55 visites BE dans Web Analytics (179 la veille, dont beaucoup de robots ; 52 en « direct ») · **22 clics** (18 la veille) · 100 % payés (bol 7, Amazon.fr 6, DreamLand 5, Coolblue 2, Vanden Borre 1, Joybuy 1) · relevé ok · publication ok. 20 clics depuis quandacheter.com, 2 depuis wanneerkopen.com. Awin : 0 vente sur 7 jours. bol : 4 ventes ouvertes sur 7 jours, rapport importé ce matin (05:46). Daisycon : 4 programmes acceptés (Prime Video et Valhalla en plus de LEGO et Lotana), 6 en attente, 0 vente. Objectif ×3 : 22 clics payés (base 56 : ×0,39 ; cible 170) ; 4 ventes sur 7 jours (base 8 : ×0,5 ; cible 24).
+**Le propriétaire a fusionné 5 PR depuis hier** (#483 à #487) : Acer BE et tink BE branchés, Valhalla (prix), bannières Prime Video et Figo, nom de l'annonceur à la place de « Partenaire » sur les bannières et cases.
+**Contrôle des actions passées** :
+- #185 / #371 pages soldes — attendu : `/soldes/` monte en première page sur « soldes … 2027 belgique » — constaté : positions 8,0 à 9,6 (8,6 à 9,2 le 22/12), « solde janvier 2027 belgique » 394 affichages (328), 0 clic sur les 13 grandes requêtes ; 1 clic sur « soldes d'hiver 2027 belgique » et 1 sur `/soldes/dates/` (pas encore ; 2ᵉ contrôle le 8/01, quand les soldes auront commencé).
+- #437 Conrad BE — attendu : environ 3 clics par jour — constaté : 0 clic du 18 au 23/12, 1 le 17/12 (raté, une première fois). Conrad n'avait aucun lien sur wanneerkopen.com avant #466 (22/12) ; nouveau contrôle le 31/12 avant de proposer quoi que ce soit.
+- #469 Amazon.fr — 6 clics hier (4 la veille ; 11 par jour avant le 21/12). Contrôle : 26/12.
+- #466 liens Awin sur wanneerkopen.com — 2 clics depuis wanneerkopen.com hier (1 la veille). Contrôle : 29/12.
+- #460 verdict cliquable — `div.pp-call` : 3 clics morts sur 7 jours (12 + 2 rageurs le 22/12) (tenu, à confirmer le 27/12).
+- #461 / #455 liens bol NL — contrôle : 26/12 et 27/12.
+**Fait aujourd'hui** :
+- #489 (fusionnée ; la branche `pilote/usage-robots` reste, sa suppression est refusée par le proxy) — compteur d'usage : ne plus compter les robots (même filtre que #456 pour les clics, plus les grands hébergeurs). Pourquoi : sur ordinateur, 2 077 vues sur 7 jours, rebond 93,1 %, 88 % des vues « lues jusqu'en bas » en 6 secondes ; 1 857 entrées des États-Unis contre 138 de Belgique. Effet attendu : au relevé du 31/12, rebond ordinateur sous 50 % et entrées des États-Unis divisées par 5 au moins. Contrôle : 31/12.
+- Pas d'autre tâche : le propriétaire a changé bannières, partenaires et marchands ce matin ; on mesure d'abord.
+**En attente du propriétaire** : vérifier dans Brevo si la lettre du jeudi (campagne 11) est partie, et relancer le workflow « Lettre du jeudi » seulement si elle n'est pas partie.
+**Réponses au propriétaire** : aucun commentaire, aucune demande sur la page pilote.
+**Usage** : toujours envahi de robots (voir ci-dessus). Sur téléphone : 464 vues, rebond 26,4 % ; 30,1 % des clics des fiches au premier écran (36,7 % la veille). 6 clics rageurs sur `.po a` des fiches (liens des offres) : à surveiller une fois les robots écartés.
+**Recherche** : 544 clics en 28 jours sur quandacheter.com (508 hier), position 13 ; wanneerkopen.com 60. « ikea belgique » (288 affichages) ne sert plus depuis le retrait d'IKEA.
+**Prochaine idée** : après la fusion du filtre, relire l'usage des fiches sur ordinateur ; le 26/12, contrôle Amazon.fr et liens bol NL.
+
 ## 2026-12-23 — normal
 
 **État** : ✅ tout tourne. Relevé fait (`lastRun` 23/12 04:13, 4 relevés réussis depuis hier), flux bol (07:45) et flux bol/Awin appliqués, publications réussies (4, plus 4 annulées par la suivante, normal), les deux sites en 200. Aucun ticket `alerte`.

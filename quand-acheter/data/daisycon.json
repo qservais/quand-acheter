@@ -1,7 +1,13 @@
 {
- "maj": "2026-12-23",
+ "maj": "2026-12-24",
  "media": 458049,
  "acceptes": [
+  {
+   "id": 20280,
+   "nom": "Amazon Prime Video (EU)",
+   "lien": "//glp8.net/c/?si=20280&li=1865356&wi=458049&ws=#SUB_ID#",
+   "liensProfonds": true
+  },
   {
    "id": 18488,
    "nom": "LEGO (EU)",
@@ -12,6 +18,12 @@
    "id": 17333,
    "nom": "Lotana",
    "lien": "//jdt8.net/c/?si=17333&li=1749185&wi=458049&ws=#SUB_ID#",
+   "liensProfonds": true
+  },
+  {
+   "id": 16834,
+   "nom": "Valhallaboardgames.nl",
+   "lien": "//jf79.net/c/?si=16834&li=1725207&wi=458049&ws=#SUB_ID#",
    "liensProfonds": true
   }
  ]

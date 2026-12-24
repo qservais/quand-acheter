@@ -5,7 +5,7 @@
 (function () {
   var d = document, TAG = "quandachete0c-21", AMAZON = true, // Amazon.fr actif (compte Partenaires français) ; false le masque. Amazon.com.be reste masqué (config/merchants.mjs, AMAZON_MASQUE)
     FR = /^(FR|MC|RE|GP|MQ|GF|YT)$/;
-  var LIVRE = /^(Gomibo|Lotana|Steam|Costway|Amazon\.fr)$/; // magasins suivis qui livrent la France (config/merchants.mjs, livre)
+  var LIVRE = /^(Gomibo|Lotana|Valhalla|Steam|Costway|Amazon\.fr)$/; // magasins suivis qui livrent la France (config/merchants.mjs, livre)
   if (d.documentElement.lang !== "fr-BE" || location.pathname.indexOf("/fr/") === 0) return;
   function appliquer(p) {
     if (!FR.test(p)) return;

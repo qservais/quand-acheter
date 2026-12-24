@@ -55,7 +55,7 @@ export const PROMOS = [
 // pages : types de page où la campagne passe ; rayons : rayons ciblés (fiches et pages de ces rayons) ; l'accueil n'a pas de rayon.
 // marque : sur une fiche, le visuel passe seulement si la fiche est de cette marque, ou si elle n'a aucune offre rémunérée en stock
 // (le visuel ne doit pas détourner le clic d'achat d'une autre marque vers une page d'inscription).
-// visuels : par format, [numéro du visuel Awin, image copiée dans public/bannieres/] en français et en néerlandais ; lien : {id} = numéro du visuel.
+// visuels : par format, [numéro du visuel Awin ou Daisycon, image copiée dans public/bannieres/] en français et en néerlandais (langue absente : la campagne n'y passe pas) ; lien : {id} = numéro du visuel.
 // mention : rappel court des conditions, sous les formats où le visuel ne les porte pas (le 300 × 600 les porte, il n'est pas utilisé faute de colonne latérale).
 // Un format sans visuel (320 × 50 : on prend le 300 × 50) ou une page hors cible reçoit une création maison (promotions des partenaires, puis baisses).
 export const CAMPAGNES = [
@@ -73,5 +73,37 @@ export const CAMPAGNES = [
       "336x280": { fr: [5033296, "/bannieres/lg-noel-336x280-fr.jpg"], nl: [5033274, "/bannieres/lg-noel-336x280-nl.jpg"] },
       "300x250": { fr: [5033293, "/bannieres/lg-noel-300x250-fr.jpg"], nl: [5033271, "/bannieres/lg-noel-300x250-nl.jpg"] },
       "300x50": { fr: [5033292, "/bannieres/lg-noel-300x50-fr.jpg"], nl: [5033270, "/bannieres/lg-noel-300x50-nl.jpg"] },
+    } },
+  // Figo BE (Awin 40178, accepté le 23 décembre 2026) : assurance santé des animaux. Visuels relevés chez Awin le 24 décembre 2026.
+  { id: "figo-chat", marchand: "Figo", marque: "Figo", du: "2026-12-24", au: "2027-12-31", pays: ["BE"],
+    pages: ["rayon", "selection", "fiche", "guide"], rayons: ["croquettes-chat", "patees-chat", "litieres-chat", "bacs-litiere", "arbres-chat", "fontaines-distributeurs"],
+    lien: "https://www.awin1.com/cread.php?s={id}&v=40178&q=454144&r=3171293",
+    alt: "Figo : assurance santé pour chat et chaton", mention: "Conditions et exclusions sur figopet.be",
+    visuels: {
+      "970x90": { fr: [4935242, "/bannieres/figo-chat-970x90-fr.jpg"], nl: [4935081, "/bannieres/figo-chat-970x90-nl.jpg"] },
+      "728x90": { fr: [4935241, "/bannieres/figo-chat-728x90-fr.jpg"], nl: [4935080, "/bannieres/figo-chat-728x90-nl.jpg"] },
+      "336x280": { fr: [4935237, "/bannieres/figo-chat-336x280-fr.jpg"], nl: [4935077, "/bannieres/figo-chat-336x280-nl.jpg"] },
+      "300x250": { fr: [4935229, "/bannieres/figo-chat-300x250-fr.jpg"], nl: [4935070, "/bannieres/figo-chat-300x250-nl.jpg"] },
+    } },
+  { id: "figo-chien", marchand: "Figo", marque: "Figo", du: "2026-12-24", au: "2027-12-31", pays: ["BE"],
+    pages: ["rayon", "selection", "fiche", "guide"], rayons: ["croquettes-chien", "couchages-animaux", "transport-animaux"],
+    lien: "https://www.awin1.com/cread.php?s={id}&v=40178&q=454144&r=3171293",
+    alt: "Figo : assurance santé pour chien et chiot", mention: "Conditions et exclusions sur figopet.be",
+    visuels: {
+      "970x90": { fr: [4935132, "/bannieres/figo-chien-970x90-fr.jpg"], nl: [4935057, "/bannieres/figo-chien-970x90-nl.jpg"] },
+      "728x90": { fr: [4935131, "/bannieres/figo-chien-728x90-fr.jpg"], nl: [4935056, "/bannieres/figo-chien-728x90-nl.jpg"] },
+      "336x280": { fr: [4935127, "/bannieres/figo-chien-336x280-fr.jpg"], nl: [4935053, "/bannieres/figo-chien-336x280-nl.jpg"] },
+      "300x250": { fr: [4935108, "/bannieres/figo-chien-300x250-fr.jpg"], nl: [4935040, "/bannieres/figo-chien-300x250-nl.jpg"] },
+    } },
+  // Amazon Prime Video (Daisycon 20280, accepté le 24 décembre 2026) : visuels français de Daisycon, pas de version néerlandaise (rien sur wanneerkopen.com).
+  // Après LG : LG garde ses rayons et l'accueil jusqu'à la fin de sa campagne. Essai de 30 jours et suite payante relevés sur primevideo.com (Belgique) le 24/12/2026.
+  { id: "prime-video", marchand: "Prime Video", marque: "Prime Video", du: "2026-12-24", au: "2027-12-31", pays: ["BE"],
+    pages: ["accueil", "rayon", "selection", "fiche", "guide"],
+    rayons: ["televiseurs", "barres-de-son", "projecteurs", "lecteurs-multimedia", "tablettes"],
+    lien: "https://glp8.net/c/?si=20280&li={id}&wi=458049&ws=",
+    alt: "Prime Video : films et séries en streaming, essai gratuit de 30 jours", mention: "Essai gratuit pour les nouveaux clients, puis abonnement payant, résiliable à tout moment",
+    visuels: {
+      "728x90": { fr: [1865432, "/bannieres/prime-video-728x90-fr.gif"] },
+      "300x250": { fr: [1865434, "/bannieres/prime-video-300x250-fr.gif"] },
     } },
 ];

@@ -30,3 +30,8 @@ test("LEGO.com : pas de lien de secours hors flux, offres du flux gardées", asy
   assert.equal(lienRemunere("lego", flux), flux);
   assert.equal(estRemunere("lego"), !lego.disabled);
 });
+test("Valhalla : lien de suivi vers la page du magasin", async () => {
+  const { lienRemunere } = await import("../config/merchants.mjs");
+  const l = lienRemunere("valhalla", "https://www.valhallaboardgames.nl/nl/azul-mini-nl.html");
+  assert.match(l, /si=16834&.*wi=458049&.*dl=nl%2Fazul-mini-nl\.html$/);
+});

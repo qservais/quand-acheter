@@ -200,6 +200,9 @@ for (const f of actifs) {
 const DAISYCON = [
   { programme: 17333, nom: "Lotana", flux: [["nl", 1]], port: true,
     adresse: (x) => { const dl = new URL(x.link).searchParams.get("dl"); return dl ? new URL(decodeURIComponent(dl).replace(/^\//, "").replace(/^nl\//, "fr/"), "https://www.lotana.be/").href : ""; } },
+  // Valhalla : même principe que Lotana. Site en néerlandais, allemand et anglais : page néerlandaise gardée. Port du flux : celui des Pays-Bas, pas repris.
+  { programme: 16834, nom: "Valhalla", flux: [["nl", 1]], port: false,
+    adresse: (x) => { const dl = new URL(x.link).searchParams.get("dl"); return dl ? new URL(dl.replace(/^\//, ""), "https://www.valhallaboardgames.nl/").href : ""; } },
   { programme: 18488, nom: "LEGO", flux: [["fr", 5], ["nl", 1]], port: false,
     adresse: (x) => {
       const u = new URL(x.link), dl = u.searchParams.get("dl") ?? "";

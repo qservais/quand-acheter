@@ -12,7 +12,7 @@ const { CLOUDFLARE_API_TOKEN: CF, CLOUDFLARE_ACCOUNT_ID: ACC, AWIN_API_TOKEN: AW
 const D1 = "0370363f-79f1-4157-b4c7-3db010b64a5c", AWIN_ID = "3171293";
 // Marchands dont le lien rapporte une commission (config/merchants.mjs, estRemunere). À compléter quand un programme est accepté,
 // avec ANNONCEURS (functions/pilote/stats.js) et paye() plus bas.
-const PAYANTS = [/coolblue/i, /\bbol\b/i, /amazon/i, /dreamland/i, /lotana/i, /lego/i, /vanden ?borre/i, /conrad/i, /joybuy/i, /^lg$/i, /costway/i];
+const PAYANTS = [/coolblue/i, /\bbol\b/i, /amazon/i, /dreamland/i, /lotana/i, /valhalla/i, /lego/i, /vanden ?borre/i, /conrad/i, /joybuy/i, /^lg$/i, /costway/i, /^prime video$/i, /^figo$/i];
 
 const sortie = { jour, genere: new Date().toISOString(), visites: null, clics: null, sections: null, awin: null, daisycon: null, couverture: null, manque: [], erreurs: [] };
 const dir = new URL("./metriques/", import.meta.url);
@@ -131,7 +131,7 @@ async function ventesBol() {
 // Couverture : fiches à jour par marchand, et combien ont aussi un prix récent chez un marchand qui paie (bol…).
 function couverture() {
   const racine = new URL("../data/", import.meta.url), off = JSON.parse(readFileSync(new URL("offers.json", racine), "utf8")).offers ?? {};
-  const paye = (id) => ["coolblue", "bol", "amazon", "vandenborre", "dreamland", "lotana", "lego", "joybuy", "conrad", "lg", "costway"].includes(id), recent = (d) => Date.now() - Date.parse(d) < 8 * 864e5;
+  const paye = (id) => ["coolblue", "bol", "amazon", "vandenborre", "dreamland", "lotana", "valhalla", "lego", "joybuy", "conrad", "lg", "costway"].includes(id), recent = (d) => Date.now() - Date.parse(d) < 8 * 864e5;
   const c = {};
   for (const f of readdirSync(new URL("products/", racine))) {
     const p = JSON.parse(readFileSync(new URL(`products/${f}`, racine), "utf8"));

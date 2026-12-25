@@ -24,6 +24,23 @@ Le bilan du lundi ajoute : les 5 chiffres sur 7 jours comparés à la semaine d'
 
 ---
 
+## 2026-12-25 — normal
+
+**État** : ✅ tout tourne. Relevé fait (`lastRun` 25/12 05:48, relevés de 04:17, 04:50 et 06:50 réussis), flux bol (07:46) et flux bol/Awin appliqués, publications réussies (05:56, 06:50, 06:53), « Alertes de baisse » réussie ce matin, les deux sites en 200. Le ticket `alerte` #488 (veille de Francky : relevé de nuit « animaux » raté le 24/12, refait par GitHub) est ouvert depuis hier ; il se ferme seul, rien à faire côté pilote.
+**Chiffres d'hier (24/12)** : 24 visites BE dans Web Analytics (55 la veille ; 19 en « direct », 3 depuis chatgpt.com, 2 depuis Google ; 4 sur `/pilote/admin`) · **20 clics** (22 la veille) · 100 % payés (DreamLand 10, bol 6, Amazon.fr 2, Coolblue 2) · relevé ok · publication ok. **16 clics depuis wanneerkopen.com** (2 la veille), dont 12 sur la fiche PS5 Slim Digital, contre 4 depuis quandacheter.com. Awin : 0 vente sur 7 jours. bol : 3 ventes ouvertes sur 7 jours, rapport importé hier (20:09). Daisycon : 4 programmes acceptés, 6 en attente, 0 vente. Objectif ×3 : 20 clics payés (base 56 : ×0,36 ; cible 170) ; 3 ventes sur 7 jours (base 8 : ×0,38 ; cible 24).
+**Le propriétaire a fusionné 2 PR hier** : #490 (rayons : pluriels et dates des soldes France) et #491 (hub Apple : renvoi vers les guides de Hello Cupertino).
+**Contrôle des actions passées** :
+- #466 liens Awin sur wanneerkopen.com — attendu : des clics Awin depuis wanneerkopen.com (0 avant le 22/12) — constaté : 16 clics depuis wanneerkopen.com hier, surtout DreamLand sur la fiche PS5 (pas encore ; bon signe, contrôle le 29/12 sur 7 jours).
+- #469 Amazon.fr — 2 clics hier (6 la veille). Contrôle : 26/12.
+- #489 compteur d'usage sans robots — fusionnée hier ; la fenêtre de 7 jours contient encore surtout des robots (ordinateur : 2 170 vues, rebond 94,4 %). Contrôle : 31/12.
+- #460, #461 / #455, #437, #185 : dates de contrôle pas encore arrivées (26/12 à 8/01).
+**Fait aujourd'hui** : rien. Jour de Noël, le propriétaire a changé rayons et hub Apple hier, l'usage n'est pas encore lisible : on mesure. La branche `pilote/usage-robots` (#489, fusionnée) existe encore : sa suppression est toujours refusée par le proxy.
+**En attente du propriétaire** : rien. La lettre du jeudi est bien partie : le passage programmé de 12:40 hier a vu la campagne fr « déjà partie » et n'a rien renvoyé (liste nl vide).
+**Réponses au propriétaire** : aucun commentaire, aucune demande sur la page pilote.
+**Usage** : encore envahi de robots (2 373 entrées sur 7 jours, dont 1 613 « directes » sur wanneerkopen.com et seulement 66 engagées). Sur téléphone : 348 vues, rebond 25,1 %, 0,92 clic par vue. Rien à conclure avant que la fenêtre ne soit propre.
+**Recherche** : 546 clics en 28 jours sur quandacheter.com (544 hier), position 13 ; wanneerkopen.com 60. « solde janvier 2027 belgique » 394 affichages, position 8,9, toujours 0 clic ; « ikea belgique » (288 affichages) mène à une page de magasin retiré.
+**Prochaine idée** : demain 26/12, contrôles Amazon.fr (#469) et liens bol NL (#461) ; regarder pourquoi la fiche PS5 de wanneerkopen.com attire autant de clics, pour faire de même sur d'autres fiches très demandées.
+
 ## 2026-12-24 — normal
 
 **État** : ⚠️ le site tourne, deux envois d'e-mails ont échoué ce matin. Relevé fait (`lastRun` 24/12 04:16, relevés de 05:50 et 07:50 réussis), flux bol (07:46) et flux bol/Awin appliqués, publications réussies (05:54, 06:50, 07:27 ; une en cours à 07:52), les deux sites en 200. Échecs : « Lettre du jeudi » (05:50, Brevo a répondu 503 à l'envoi de la campagne 11) et « Alertes de baisse » (07:50, délai de connexion dépassé vers Cloudflare). Deux pannes réseau passagères. Le pilote ne les relance pas : les deux envoient des e-mails, et une relance pourrait faire un double envoi si Brevo a quand même parti la lettre. À vérifier par le propriétaire dans Brevo (campagne 11 envoyée ou non).

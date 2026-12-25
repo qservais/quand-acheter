@@ -1,6 +1,6 @@
 {
  "jour": "2026-12-24",
- "genere": "2026-12-25T05:50:39.925Z",
+ "genere": "2026-12-25T12:25:04.725Z",
  "visites": {
   "total": 92,
   "belgique": 24,
@@ -1086,11 +1086,11 @@
  },
  "couverture": {
   "bol": {
-   "fiches": 27562,
+   "fiches": 27673,
    "avecOffrePayante": 0
   },
   "coolblue": {
-   "fiches": 4484,
+   "fiches": 4485,
    "avecOffrePayante": 0
   },
   "costway": {
@@ -1137,9 +1137,9 @@
   "parStatut": {
    "Open": 3
   },
-  "dernierImport": "2026-12-24T20:09:14.838Z",
+  "dernierImport": "2026-12-25T06:10:57.814Z",
   "synchro": {
-   "quand": "2026-12-24T20:09:14.838Z",
+   "quand": "2026-12-25T06:10:57.814Z",
    "etat": "ok",
    "lignes": 21
   }

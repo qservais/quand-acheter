@@ -1,13 +1,13 @@
 {
- "genere": "2026-12-24T12:38:55.593Z",
+ "genere": "2026-12-25T05:50:39.925Z",
  "debut": "2026-11-29",
- "fin": "2026-12-23",
+ "fin": "2026-12-24",
  "total": {
-  "jours": 25,
-  "visites": 10850,
-  "belgique": 1551,
-  "clics": 1325,
-  "payes": 1039
+  "jours": 26,
+  "visites": 10942,
+  "belgique": 1575,
+  "clics": 1345,
+  "payes": 1059
  },
  "mois": {
   "2026-11": {
@@ -18,25 +18,25 @@
    "payes": 0
   },
   "2026-12": {
-   "jours": 23,
-   "visites": 10770,
-   "belgique": 1516,
-   "clics": 1325,
-   "payes": 1039
+   "jours": 24,
+   "visites": 10862,
+   "belgique": 1540,
+   "clics": 1345,
+   "payes": 1059
   }
  },
  "sourcesBE": [
   {
    "source": "(direct)",
-   "visites": 1229
+   "visites": 1248
   },
   {
    "source": "www.google.com",
-   "visites": 81
+   "visites": 83
   },
   {
    "source": "chatgpt.com",
-   "visites": 71
+   "visites": 74
   },
   {
    "source": "wanneerkopen.com",

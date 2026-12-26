@@ -1,19 +1,19 @@
 {
- "genere": "2026-12-25T06:05:03.479Z",
+ "genere": "2026-12-26T06:05:03.693Z",
  "proprietes": {
   "quandacheter.com": {
    "propriete": "sc-domain:quandacheter.com",
    "periode": [
-    "2026-11-25",
-    "2026-12-22"
+    "2026-11-26",
+    "2026-12-23"
    ],
    "periodeAvant": [
-    "2026-10-28",
-    "2026-11-24"
+    "2026-10-29",
+    "2026-11-25"
    ],
    "total": {
-    "clics": 547,
-    "impressions": 35139,
+    "clics": 550,
+    "impressions": 35204,
     "ctr": 0.016,
     "position": 13
    },
@@ -173,6 +173,12 @@
      "clics": 1,
      "impressions": 87,
      "position": 11.9
+    },
+    {
+     "jour": "2026-12-23",
+     "clics": 3,
+     "impressions": 65,
+     "position": 23.8
     }
    ],
    "requetes": [
@@ -708,6 +714,15 @@
      "avant": null
     },
     {
+     "requete": "samsung a17 5g",
+     "clics": 1,
+     "impressions": 1,
+     "ctr": 1,
+     "position": 2,
+     "page": "https://quandacheter.com/meilleur-moment-pour-acheter/smartphones/",
+     "avant": null
+    },
+    {
      "requete": "sony playstation 5 pro",
      "clics": 1,
      "impressions": 1,
@@ -818,9 +833,9 @@
     {
      "requete": "acheter un four",
      "clics": 0,
-     "impressions": 158,
+     "impressions": 159,
      "ctr": 0,
-     "position": 56.7,
+     "position": 56.8,
      "page": "https://quandacheter.com/meilleur-moment-pour-acheter/fours/",
      "avant": null
     },
@@ -1066,22 +1081,13 @@
      "position": 44.5,
      "page": "https://quandacheter.com/soldes/aspirateurs-robots/",
      "avant": null
-    },
-    {
-     "requete": "switch oled ou switch 2",
-     "clics": 0,
-     "impressions": 32,
-     "ctr": 0,
-     "position": 9.3,
-     "page": null,
-     "avant": null
     }
    ],
    "pages": [
     {
      "page": "https://quandacheter.com/quand-acheter/ps5/",
      "clics": 42,
-     "impressions": 1001,
+     "impressions": 1005,
      "ctr": 0.042,
      "position": 5.5,
      "avant": null
@@ -1105,16 +1111,16 @@
     {
      "page": "https://quandacheter.com/",
      "clics": 14,
-     "impressions": 64,
-     "ctr": 0.219,
-     "position": 8.3,
+     "impressions": 65,
+     "ctr": 0.215,
+     "position": 9.6,
      "avant": null
     },
     {
      "page": "https://quandacheter.com/quand-acheter/samsung-galaxy-s25/",
      "clics": 14,
-     "impressions": 210,
-     "ctr": 0.067,
+     "impressions": 211,
+     "ctr": 0.066,
      "position": 5.5,
      "avant": null
     },
@@ -1129,7 +1135,7 @@
     {
      "page": "https://quandacheter.com/fr/meilleur-moment-pour-acheter/televiseurs/",
      "clics": 11,
-     "impressions": 329,
+     "impressions": 330,
      "ctr": 0.033,
      "position": 6,
      "avant": null
@@ -1145,9 +1151,9 @@
     {
      "page": "https://quandacheter.com/meilleur-moment-pour-acheter/consoles/",
      "clics": 8,
-     "impressions": 258,
-     "ctr": 0.031,
-     "position": 6.1,
+     "impressions": 263,
+     "ctr": 0.03,
+     "position": 6,
      "avant": null
     },
     {
@@ -1183,6 +1189,14 @@
      "avant": null
     },
     {
+     "page": "https://quandacheter.com/meilleur-moment-pour-acheter/smartphones/",
+     "clics": 7,
+     "impressions": 425,
+     "ctr": 0.016,
+     "position": 7.3,
+     "avant": null
+    },
+    {
      "page": "https://quandacheter.com/quand-acheter/tv-samsung/",
      "clics": 7,
      "impressions": 105,
@@ -1209,7 +1223,7 @@
     {
      "page": "https://quandacheter.com/meilleur-moment-pour-acheter/lave-linge/",
      "clics": 6,
-     "impressions": 193,
+     "impressions": 195,
      "ctr": 0.031,
      "position": 5,
      "avant": null
@@ -1233,9 +1247,9 @@
     {
      "page": "https://quandacheter.com/quand-acheter/iphone/",
      "clics": 6,
-     "impressions": 334,
+     "impressions": 336,
      "ctr": 0.018,
-     "position": 7.4,
+     "position": 7.5,
      "avant": null
     },
     {
@@ -1249,9 +1263,9 @@
     {
      "page": "https://quandacheter.com/soldes/televiseurs/",
      "clics": 6,
-     "impressions": 204,
+     "impressions": 208,
      "ctr": 0.029,
-     "position": 15.8,
+     "position": 16.9,
      "avant": null
     },
     {
@@ -1275,14 +1289,6 @@
      "clics": 5,
      "impressions": 206,
      "ctr": 0.024,
-     "position": 7.4,
-     "avant": null
-    },
-    {
-     "page": "https://quandacheter.com/meilleur-moment-pour-acheter/smartphones/",
-     "clics": 5,
-     "impressions": 421,
-     "ctr": 0.012,
      "position": 7.4,
      "avant": null
     },
@@ -1321,9 +1327,9 @@
     {
      "page": "https://quandacheter.com/fr/",
      "clics": 3,
-     "impressions": 92,
-     "ctr": 0.033,
-     "position": 9.2,
+     "impressions": 94,
+     "ctr": 0.032,
+     "position": 9,
      "avant": null
     },
     {
@@ -1345,9 +1351,9 @@
     {
      "page": "https://quandacheter.com/meilleur-moment-pour-acheter/lits/",
      "clics": 3,
-     "impressions": 111,
-     "ctr": 0.027,
-     "position": 8.7,
+     "impressions": 114,
+     "ctr": 0.026,
+     "position": 8.6,
      "avant": null
     },
     {
@@ -1473,9 +1479,9 @@
     {
      "page": "https://quandacheter.com/fr/meilleur-moment-pour-acheter/lave-vaisselle/",
      "clics": 2,
-     "impressions": 124,
+     "impressions": 125,
      "ctr": 0.016,
-     "position": 5.4,
+     "position": 6,
      "avant": null
     },
     {
@@ -1562,36 +1568,36 @@
    "pays": [
     {
      "pays": "fra",
-     "clics": 380,
-     "impressions": 19678,
+     "clics": 382,
+     "impressions": 19717,
      "ctr": 0.019,
-     "position": 11.8
+     "position": 11.9
     },
     {
      "pays": "bel",
-     "clics": 91,
-     "impressions": 10048,
+     "clics": 92,
+     "impressions": 10059,
      "ctr": 0.009,
      "position": 13.7
     },
     {
      "pays": "can",
      "clics": 25,
-     "impressions": 837,
+     "impressions": 839,
      "ctr": 0.03,
      "position": 8.1
     },
     {
      "pays": "che",
      "clics": 12,
-     "impressions": 432,
+     "impressions": 433,
      "ctr": 0.028,
      "position": 8.6
     },
     {
      "pays": "nld",
      "clics": 8,
-     "impressions": 211,
+     "impressions": 212,
      "ctr": 0.038,
      "position": 11.6
     },
@@ -1647,7 +1653,7 @@
     {
      "pays": "usa",
      "clics": 2,
-     "impressions": 387,
+     "impressions": 388,
      "ctr": 0.005,
      "position": 10.9
     },
@@ -1720,9 +1726,9 @@
       "requete": "hilares",
       "page": "https://quandacheter.com/produit/hilares-hilarisch-cadeau-spel-familiespel-kerstspel-sint-nicolaasspel-8717953195340/",
       "clics": 0,
-      "impressions": 20,
+      "impressions": 21,
       "ctr": 0,
-      "position": 6.6
+      "position": 6.3
      },
      {
       "requete": "quand acheter la ps5",
@@ -2346,9 +2352,9 @@
       "requete": "acheter un four",
       "page": "https://quandacheter.com/meilleur-moment-pour-acheter/fours/",
       "clics": 0,
-      "impressions": 158,
+      "impressions": 159,
       "ctr": 0,
-      "position": 56.7
+      "position": 56.8
      },
      {
       "requete": "ikea belgique",
@@ -2956,7 +2962,7 @@
     {
      "page": "https://quandacheter.com/fr/meilleur-moment-pour-acheter/televiseurs/",
      "clics": 11,
-     "impressions": 329,
+     "impressions": 330,
      "ctr": 0.033,
      "position": 6
     },
@@ -2970,9 +2976,9 @@
     {
      "page": "https://quandacheter.com/fr/",
      "clics": 3,
-     "impressions": 92,
-     "ctr": 0.033,
-     "position": 9.2
+     "impressions": 94,
+     "ctr": 0.032,
+     "position": 9
     },
     {
      "page": "https://quandacheter.com/fr/meilleur-moment-pour-acheter/refrigerateurs/",
@@ -3019,9 +3025,9 @@
     {
      "page": "https://quandacheter.com/fr/meilleur-moment-pour-acheter/lave-vaisselle/",
      "clics": 2,
-     "impressions": 124,
+     "impressions": 125,
      "ctr": 0.016,
-     "position": 5.4
+     "position": 6
     },
     {
      "page": "https://quandacheter.com/fr/meilleur-moment-pour-acheter/pianos-numeriques/",
@@ -3377,22 +3383,22 @@
    "appareils": [
     {
      "appareil": "MOBILE",
-     "clics": 344,
-     "impressions": 22274,
-     "ctr": 0.015,
+     "clics": 346,
+     "impressions": 22307,
+     "ctr": 0.016,
      "position": 11.3
     },
     {
      "appareil": "DESKTOP",
-     "clics": 179,
-     "impressions": 12181,
+     "clics": 180,
+     "impressions": 12211,
      "ctr": 0.015,
      "position": 16.5
     },
     {
      "appareil": "TABLET",
      "clics": 24,
-     "impressions": 684,
+     "impressions": 686,
      "ctr": 0.035,
      "position": 6.9
     }
@@ -4011,6 +4017,15 @@
      "avant": null
     },
     {
+     "requete": "chaine hi fi jvc black friday",
+     "clics": 0,
+     "impressions": 13,
+     "ctr": 0,
+     "position": 29.6,
+     "page": "https://quandacheter.com/marque/jvc/",
+     "avant": null
+    },
+    {
      "requete": "quand commence les soldes en belgique",
      "clics": 0,
      "impressions": 13,
@@ -4071,15 +4086,6 @@
      "ctr": 0,
      "position": 9,
      "page": "https://quandacheter.com/guides/soldes-belgique/",
-     "avant": null
-    },
-    {
-     "requete": "chaine hi fi jvc black friday",
-     "clics": 0,
-     "impressions": 12,
-     "ctr": 0,
-     "position": 29.1,
-     "page": "https://quandacheter.com/marque/jvc/",
      "avant": null
     },
     {
@@ -5091,9 +5097,9 @@
      {
       "requete": "acheter un four",
       "clics": 0,
-      "impressions": 158,
+      "impressions": 159,
       "ctr": 0,
-      "position": 56.7,
+      "position": 56.8,
       "page": "https://quandacheter.com/meilleur-moment-pour-acheter/fours/",
       "avant": null
      },
@@ -5266,18 +5272,18 @@
   "wanneerkopen.com": {
    "propriete": "sc-domain:wanneerkopen.com",
    "periode": [
-    "2026-11-25",
-    "2026-12-22"
+    "2026-11-26",
+    "2026-12-23"
    ],
    "periodeAvant": [
-    "2026-10-28",
-    "2026-11-24"
+    "2026-10-29",
+    "2026-11-25"
    ],
    "total": {
     "clics": 63,
-    "impressions": 3701,
+    "impressions": 3732,
     "ctr": 0.017,
-    "position": 22
+    "position": 22.1
    },
    "totalAvant": {
     "clics": 0,
@@ -5423,15 +5429,21 @@
      "clics": 3,
      "impressions": 29,
      "position": 25.9
+    },
+    {
+     "jour": "2026-12-23",
+     "clics": 0,
+     "impressions": 31,
+     "position": 38.7
     }
    ],
    "requetes": [
     {
      "requete": "ipad 2027 prijs",
      "clics": 1,
-     "impressions": 6,
-     "ctr": 0.167,
-     "position": 6.5,
+     "impressions": 7,
+     "ctr": 0.143,
+     "position": 6.7,
      "page": "https://wanneerkopen.com/wanneer-kopen/ipad/",
      "avant": null
     },
@@ -5472,6 +5484,15 @@
      "avant": null
     },
     {
+     "requete": "dampkap kiezen",
+     "clics": 0,
+     "impressions": 13,
+     "ctr": 0,
+     "position": 95,
+     "page": "https://wanneerkopen.com/beste-moment-om-te-kopen/dampkappen/",
+     "avant": null
+    },
+    {
      "requete": "samsung odyssey",
      "clics": 0,
      "impressions": 13,
@@ -5508,6 +5529,15 @@
      "avant": null
     },
     {
+     "requete": "welke dampkap kopen",
+     "clics": 0,
+     "impressions": 11,
+     "ctr": 0,
+     "position": 83.2,
+     "page": "https://wanneerkopen.com/beste/dampkappen-goedkoop/",
+     "avant": null
+    },
+    {
      "requete": "wanneer wordt de ps5 goedkoper",
      "clics": 0,
      "impressions": 10,
@@ -5523,15 +5553,6 @@
      "ctr": 0,
      "position": 9.4,
      "page": "https://wanneerkopen.com/product/kodak-mini-2-retro-cadeauset-met-draagbare-bluetooth-instantfotoprinter-5-3-x-8--0192143006510/",
-     "avant": null
-    },
-    {
-     "requete": "dampkap kiezen",
-     "clics": 0,
-     "impressions": 9,
-     "ctr": 0,
-     "position": 94.4,
-     "page": "https://wanneerkopen.com/beste/dampkappen-goedkoop/",
      "avant": null
     },
     {
@@ -5568,15 +5589,6 @@
      "ctr": 0,
      "position": 18.8,
      "page": "https://wanneerkopen.com/selectie/steelstofzuigers-minder-dan-300-euro/",
-     "avant": null
-    },
-    {
-     "requete": "welke dampkap kopen",
-     "clics": 0,
-     "impressions": 9,
-     "ctr": 0,
-     "position": 83.4,
-     "page": "https://wanneerkopen.com/beste/dampkappen-goedkoop/",
      "avant": null
     },
     {
@@ -5892,6 +5904,15 @@
      "ctr": 0,
      "position": 43,
      "page": "https://wanneerkopen.com/beste-moment-om-te-kopen/keukenrobots/",
+     "avant": null
+    },
+    {
+     "requete": "tigerino kattenbakvulling",
+     "clics": 0,
+     "impressions": 5,
+     "ctr": 0,
+     "position": 30.2,
+     "page": "https://wanneerkopen.com/beste-moment-om-te-kopen/kattenbakvulling/",
      "avant": null
     },
     {
@@ -6316,15 +6337,6 @@
      "position": 47.3,
      "page": "https://wanneerkopen.com/merk/bissell/",
      "avant": null
-    },
-    {
-     "requete": "black and decker",
-     "clics": 0,
-     "impressions": 3,
-     "ctr": 0,
-     "position": 32.3,
-     "page": "https://wanneerkopen.com/merk/black-decker/",
-     "avant": null
     }
    ],
    "pages": [
@@ -6339,9 +6351,9 @@
     {
      "page": "https://wanneerkopen.com/wanneer-kopen/ps5/",
      "clics": 4,
-     "impressions": 71,
+     "impressions": 72,
      "ctr": 0.056,
-     "position": 11.1,
+     "position": 10.9,
      "avant": null
     },
     {
@@ -6379,9 +6391,9 @@
     {
      "page": "https://wanneerkopen.com/beste-moment-om-te-kopen/tablets/",
      "clics": 2,
-     "impressions": 25,
-     "ctr": 0.08,
-     "position": 8.1,
+     "impressions": 26,
+     "ctr": 0.077,
+     "position": 7.9,
      "avant": null
     },
     {
@@ -6403,9 +6415,9 @@
     {
      "page": "https://wanneerkopen.com/wanneer-kopen/ipad/",
      "clics": 2,
-     "impressions": 27,
-     "ctr": 0.074,
-     "position": 17.7,
+     "impressions": 28,
+     "ctr": 0.071,
+     "position": 17.4,
      "avant": null
     },
     {
@@ -6531,8 +6543,8 @@
     {
      "page": "https://wanneerkopen.com/product/aluminium-huishoud-en-professionele-trapladder-6-treden-5430001251050/",
      "clics": 1,
-     "impressions": 2,
-     "ctr": 0.5,
+     "impressions": 3,
+     "ctr": 0.333,
      "position": 1,
      "avant": null
     },
@@ -6611,8 +6623,8 @@
     {
      "page": "https://wanneerkopen.com/product/tornello-sports-squat-rack-halterrek-voor-squats-bench-press-en-6154316468437/",
      "clics": 1,
-     "impressions": 2,
-     "ctr": 0.5,
+     "impressions": 3,
+     "ctr": 0.333,
      "position": 1,
      "avant": null
     },
@@ -6785,6 +6797,14 @@
      "avant": null
     },
     {
+     "page": "http://wanneerkopen.com/product/babyliss-5917pe-0202823/",
+     "clics": 0,
+     "impressions": 1,
+     "ctr": 0,
+     "position": 8,
+     "avant": null
+    },
+    {
      "page": "http://wanneerkopen.com/product/braun-multiquick-5-pro-mq55-755m-staafmixer-met-foodprocessor-en-8021098003966/",
      "clics": 0,
      "impressions": 1,
@@ -6799,30 +6819,22 @@
      "ctr": 0,
      "position": 1,
      "avant": null
-    },
-    {
-     "page": "http://wanneerkopen.com/product/vatnestrom-pocketveringmatras-middelhard-naturel-90x200-cm-10476422/",
-     "clics": 0,
-     "impressions": 3,
-     "ctr": 0,
-     "position": 10,
-     "avant": null
     }
    ],
    "pays": [
     {
      "pays": "nld",
      "clics": 37,
-     "impressions": 1941,
+     "impressions": 1955,
      "ctr": 0.019,
      "position": 18.2
     },
     {
      "pays": "bel",
      "clics": 25,
-     "impressions": 1273,
-     "ctr": 0.02,
-     "position": 23.6
+     "impressions": 1286,
+     "ctr": 0.019,
+     "position": 24.1
     },
     {
      "pays": "usa",
@@ -7577,6 +7589,14 @@
       "position": 5.7
      },
      {
+      "requete": "dampkap kiezen",
+      "page": "https://wanneerkopen.com/beste-moment-om-te-kopen/dampkappen/",
+      "clics": 0,
+      "impressions": 8,
+      "ctr": 0,
+      "position": 95.6
+     },
+     {
       "requete": "droogkast kopen",
       "page": "https://wanneerkopen.com/beste/droogkasten-tussen-700-en-1000-euro/",
       "clics": 0,
@@ -7777,14 +7797,6 @@
       "position": 81
      },
      {
-      "requete": "dampkap kiezen",
-      "page": "https://wanneerkopen.com/beste-moment-om-te-kopen/dampkappen/",
-      "clics": 0,
-      "impressions": 4,
-      "ctr": 0,
-      "position": 95
-     },
-     {
       "requete": "dampkap kopen",
       "page": "https://wanneerkopen.com/beste/dampkappen-goedkoop/",
       "clics": 0,
@@ -7807,6 +7819,14 @@
       "impressions": 4,
       "ctr": 0,
       "position": 8.5
+     },
+     {
+      "requete": "welke dampkap kopen",
+      "page": "https://wanneerkopen.com/beste-moment-om-te-kopen/dampkappen/",
+      "clics": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 81
      },
      {
       "requete": "aerofit pro vs aerofit 2",
@@ -8185,20 +8205,12 @@
       "position": 8.5
      },
      {
-      "requete": "kleine microgolf",
-      "page": "https://wanneerkopen.com/beste/microgolfovens-goedkoop/",
+      "requete": "keuze dampkap",
+      "page": "https://wanneerkopen.com/beste-moment-om-te-kopen/dampkappen/",
       "clics": 0,
       "impressions": 2,
       "ctr": 0,
-      "position": 87
-     },
-     {
-      "requete": "koelkast goedkoop",
-      "page": "https://wanneerkopen.com/beste/koelkasten-goedkoop/",
-      "clics": 0,
-      "impressions": 2,
-      "ctr": 0,
-      "position": 39
+      "position": 90.5
      }
     ]
    },
@@ -8207,22 +8219,22 @@
     {
      "appareil": "MOBILE",
      "clics": 46,
-     "impressions": 2202,
+     "impressions": 2217,
      "ctr": 0.021,
      "position": 18.8
     },
     {
      "appareil": "DESKTOP",
      "clics": 15,
-     "impressions": 1436,
+     "impressions": 1451,
      "ctr": 0.01,
-     "position": 27.5
+     "position": 27.8
     },
     {
      "appareil": "TABLET",
      "clics": 2,
-     "impressions": 63,
-     "ctr": 0.032,
+     "impressions": 64,
+     "ctr": 0.031,
      "position": 9.7
     }
    ],
@@ -9602,6 +9614,15 @@
       "avant": null
      },
      {
+      "requete": "dampkap kiezen",
+      "clics": 0,
+      "impressions": 13,
+      "ctr": 0,
+      "position": 95,
+      "page": "https://wanneerkopen.com/beste-moment-om-te-kopen/dampkappen/",
+      "avant": null
+     },
+     {
       "requete": "samsung odyssey",
       "clics": 0,
       "impressions": 13,
@@ -9635,6 +9656,15 @@
       "ctr": 0,
       "position": 11.4,
       "page": "https://wanneerkopen.com/product/hp-laptop-15-fd1952nd-973370/",
+      "avant": null
+     },
+     {
+      "requete": "welke dampkap kopen",
+      "clics": 0,
+      "impressions": 11,
+      "ctr": 0,
+      "position": 83.2,
+      "page": "https://wanneerkopen.com/beste/dampkappen-goedkoop/",
       "avant": null
      },
      {

@@ -1,6 +1,6 @@
 {
  "jour": "2026-12-25",
- "genere": "2026-12-26T05:50:47.008Z",
+ "genere": "2026-12-26T11:48:09.362Z",
  "visites": {
   "total": 121,
   "belgique": 19,
@@ -1083,15 +1083,15 @@
  },
  "couverture": {
   "bol": {
-   "fiches": 27287,
+   "fiches": 27749,
    "avecOffrePayante": 0
   },
   "coolblue": {
-   "fiches": 4497,
+   "fiches": 4498,
    "avecOffrePayante": 0
   },
   "costway": {
-   "fiches": 294,
+   "fiches": 295,
    "avecOffrePayante": 0
   },
   "dreamland": {
@@ -1099,7 +1099,7 @@
    "avecOffrePayante": 0
   },
   "vandenborre": {
-   "fiches": 3483,
+   "fiches": 3487,
    "avecOffrePayante": 0
   }
  },
@@ -1134,9 +1134,9 @@
   "parStatut": {
    "Open": 2
   },
-  "dernierImport": "2026-12-25T14:10:47.139Z",
+  "dernierImport": "2026-12-26T06:10:57.799Z",
   "synchro": {
-   "quand": "2026-12-25T14:10:47.139Z",
+   "quand": "2026-12-26T06:10:57.799Z",
    "etat": "ok",
    "lignes": 21
   }

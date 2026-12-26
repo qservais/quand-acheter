@@ -24,6 +24,22 @@ Le bilan du lundi ajoute : les 5 chiffres sur 7 jours comparés à la semaine d'
 
 ---
 
+## 2026-12-26 — normal
+
+**État** : ✅ tout tourne. Relevé fait (`lastRun` 26/12 04:20, relevés de 04:19 et 06:50 réussis), flux bol (07:46) et flux bol/Awin appliqués (05:50, 06:50, 07:50), publications réussies (06:50, 06:53), « Alertes de baisse » réussie, les deux sites en 200. Le ticket `alerte` #488 (veille de Francky, 24/12) est toujours ouvert, sans nouveau commentaire ; il se ferme seul.
+**Chiffres d'hier (25/12)** : 19 visites BE dans Web Analytics (24 la veille ; 18 en « direct », 1 depuis Google) · **35 clics** (20 la veille), le plus haut depuis que les robots sont écartés (22/12) · 100 % payés (DreamLand 15, Coolblue 8, Amazon.fr 6, bol 4, Vanden Borre 2) · relevé ok · publication ok. 21 clics depuis quandacheter.com, 14 depuis wanneerkopen.com. Les deux fiches PS5 Slim font 15 clics à elles seules (8 sur wanneerkopen.com, 7 sur quandacheter.com). Awin : 0 vente sur 7 jours. bol : 2 ventes ouvertes sur 7 jours (19 au 25/12), rapport importé hier (14:10). Daisycon : 4 programmes acceptés, 6 en attente, 0 vente. Objectif ×3 : 35 clics payés (base 56 : ×0,63 ; cible 170) ; 2 ventes sur 7 jours (base 8 : ×0,25 ; cible 24).
+**Contrôle des actions passées** :
+- #469 Amazon.fr — attendu : les clics Amazon.fr reviennent (11 par jour avant le 21/12, robots compris) — constaté : 4, 6, 2 et 6 clics du 22 au 25/12, soit 4,5 par jour (tenu : ils sont revenus ; le niveau d'avant comptait des robots, écartés depuis le 22/12).
+- #455 / #461 liens bol en néerlandais — attendu : des clics bol depuis wanneerkopen.com — constaté : les métriques donnent les clics par site et par marchand, pas les deux croisés ; wanneerkopen.com fait 14 clics hier, surtout DreamLand (pas mesurable ainsi ; les liens restent bons, vérifiés le 20 et le 21/12).
+- #466 liens Awin sur wanneerkopen.com — 14 clics depuis wanneerkopen.com hier (16 la veille, 0 à 2 avant le 22/12). Contrôle : 29/12.
+- #460 verdict cliquable — contrôle : 27/12. #489 usage sans robots — contrôle : 31/12. #437 Conrad — contrôle : 31/12. #185 soldes — 8/01.
+**Fait aujourd'hui** : rien. Lendemain de Noël, aucune demande, et l'usage reste illisible jusqu'au 31/12 (fenêtre encore pleine de robots). On mesure.
+**En attente du propriétaire** : rien.
+**Réponses au propriétaire** : aucun commentaire, aucune demande sur la page pilote (`decisions.json` : dernière entrée le 22/12).
+**Usage** : toujours envahi de robots (ordinateur : 2 119 vues sur 7 jours, rebond 95 %). Sur téléphone : 311 vues, rebond 25,3 %, 1,03 clic par vue. Rien à conclure.
+**Recherche** : 547 clics en 28 jours sur quandacheter.com (546 hier), position 13 ; wanneerkopen.com 63 (60). « solde janvier 2027 belgique » : 394 affichages, position 8,9, 0 clic. « ikea belgique » (288 affichages) arrive sur `/magasin/ikea/`, qui renvoie maintenant (301) vers le guide armoires et dressings : rien à faire.
+**Prochaine idée** : demain 27/12, contrôle du verdict cliquable (#460) ; comparer les deux fiches PS5 Slim (15 clics hier) aux autres fiches consoles pour voir ce qui les rend si cliquées.
+
 ## 2026-12-25 — normal
 
 **État** : ✅ tout tourne. Relevé fait (`lastRun` 25/12 05:48, relevés de 04:17, 04:50 et 06:50 réussis), flux bol (07:46) et flux bol/Awin appliqués, publications réussies (05:56, 06:50, 06:53), « Alertes de baisse » réussie ce matin, les deux sites en 200. Le ticket `alerte` #488 (veille de Francky : relevé de nuit « animaux » raté le 24/12, refait par GitHub) est ouvert depuis hier ; il se ferme seul, rien à faire côté pilote.

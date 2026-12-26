@@ -80,6 +80,12 @@ jobs:
         continue-on-error: true
         timeout-minutes: 85
         run: node scripts/listes.mjs
+      - name: Brickworld (sets LEGO, liste publique de la boutique)
+        id: brickworld
+        if: ${{ !inputs.offres_seules && !inputs.repasse && steps.fait.outputs.oui != '1' }}
+        continue-on-error: true
+        timeout-minutes: 10
+        run: node scripts/brickworld.mjs
       - name: Prix des autres marchands
         id: offres
         if: ${{ !inputs.repasse && steps.fait.outputs.oui != '1' && steps.serveur.outputs.offres != '1' }}

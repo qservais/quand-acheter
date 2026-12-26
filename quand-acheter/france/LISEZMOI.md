@@ -30,6 +30,7 @@ Principe : un acheteur veut le moins cher qu'il peut **se faire livrer**. Chaque
 | Bol | BE | https://www.bol.com/be/fr/klantenservice/bezorgen/ |
 | DreamLand | BE | https://www.dreamland.be/fr/service-clients/livraison |
 | tink (Belgique) | BE | https://www.tink.be/l/info-shipping |
+| Brickworld (Belgique) | BE, FR | https://brickworld.be/fr/policies/shipping-policy (« uniquement au sein de l'Europe », relevé le 26/12/2026) |
 | Lotana | BE, FR | https://www.lotana.be/fr/livraison |
 | Valhalla | BE, FR | https://www.valhallaboardgames.nl/nl/service/shipping-returns/ |
 | LEGO.com (flux Daisycon, lien vers lego.com/fr-be) | BE | boutique belge lego.com/fr-be ; page de livraison non lue (lego.com refuse les robots) |

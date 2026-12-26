@@ -8,11 +8,14 @@
 //  3. Nouvelle fiche (rayon LEGO) : seulement pour un set absent du catalogue LEGO.com (retiré, exclusif, cadeau d'achat…), en stock, avec photo,
 //     au prix minimum du rayon. Un set encore vendu par LEGO.com n'a pas de fiche Brickworld : il arrive par bol, avec son code-barres.
 //     Catalogue LEGO.com illisible ce jour-là : aucune fiche créée (rien ne dit si le set est encore vendu), le reste est fait.
+//  4. wanneerkopen.com : le nom néerlandais de chaque fiche Brickworld vient de la même liste en néerlandais (products.json, mêmes produits, mêmes adresses
+//     sans « /fr/ ») et va dans data/nl.json, une fois pour toutes (il fait l'adresse publiée). Liste néerlandaise illisible : aucune fiche créée ce jour-là.
 import fs from "node:fs/promises";
 import path from "node:path";
 import { noter, slugify } from "./collect.mjs";
 import { BORNES, DIR, UA, ouvrir, prixFiche, sleep, today, vraisemblable } from "./garder.mjs";
 import { rules } from "./offers.mjs";
+import { ecrire, lire as lireFichier } from "./fichiers.mjs";
 import { CATEGORIES } from "../config/categories.mjs";
 import { daisyconAccepte } from "../config/merchants.mjs";
 const ORIGINE = "https://brickworld.be", RAYON = "lego", PAGES = 10;
@@ -34,13 +37,20 @@ export const numeroFiche = (nom) => { const n = new Set(String(nom ?? "").match(
 
 async function main() {
   const ok = await rules(ORIGINE); if (!ok) { console.log("::warning::[brickworld] robots.txt illisible : Brickworld non relevé à ce passage."); return; }
-  const lus = [];
-  for (let n = 1; n <= PAGES; n++) {
-    const u = `${ORIGINE}/fr/products.json?limit=250&page=${n}`; if (!ok(u)) break;
-    let l = null; try { const r = await fetch(u, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(60000) }); if (r.ok) l = (await r.json()).products; else console.log(`::warning::[brickworld] page ${n} refusée (${r.status})`); } catch (e) { console.log(`::warning::[brickworld] page ${n} : ${e.message}`); }
-    if (!Array.isArray(l)) return; // liste incomplète : rien n'est écrit, les prix d'hier restent
-    lus.push(...l); if (l.length < 250) break; await sleep(2500);
-  }
+  // Liste entière dans une langue (« fr/ » ou « » pour le néerlandais), ou null si une page manque.
+  const liste = async (langue) => {
+    const tout = [];
+    for (let n = 1; n <= PAGES; n++) {
+      const u = `${ORIGINE}/${langue}products.json?limit=250&page=${n}`; if (!ok(u)) break;
+      let l = null; try { const r = await fetch(u, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(60000) }); if (r.ok) l = (await r.json()).products; else console.log(`::warning::[brickworld] page ${n} refusée (${r.status})`); } catch (e) { console.log(`::warning::[brickworld] page ${n} : ${e.message}`); }
+      await sleep(2500); if (!Array.isArray(l)) return null;
+      tout.push(...l); if (l.length < 250) break;
+    }
+    return tout;
+  };
+  const lus = await liste("fr/"); if (!lus) return; // liste incomplète : rien n'est écrit, les prix d'hier restent
+  const enNl = await liste(""), nomsNl = new Map((enNl ?? []).map((p) => [String(p.id), lire(p)?.name]));
+  if (!enNl) console.log("::warning::[brickworld] liste néerlandaise illisible : aucune nouvelle fiche à ce passage.");
   // Catalogue LEGO.com : numéro de set → code-barres.
   let actuels = null;
   if (daisyconAccepte(18488)) try {
@@ -56,7 +66,9 @@ async function main() {
   const min = CATEGORIES.find((c) => c.slug === RAYON)?.minPrice ?? 0;
   // Une fiche par numéro de set : la boutique liste parfois deux fois le même (« Super Robot - 31124 », le 26/12/2026).
   const pris = new Set([...TOUT.values()].filter((r) => r.merchant === "brickworld").map((r) => r.name.match(/\d+$/)?.[0]));
-  let produits = 0, offres = 0, prixDuJour = 0, ecartes = 0;
+  const NL = path.join(DIR, "..", "nl.json"), nl = await lireFichier(NL, { rayons: {}, p: {} }); nl.p ??= {};
+  let produits = 0, offres = 0, prixDuJour = 0, ecartes = 0, nommees = 0;
+  const nommer = (id) => { const nom = nomsNl.get(id.replace("brickworld-", "")); if (nom && !nl.p[id]) { nl.p[id] = [nom, ""]; nommees++; } return !!nl.p[id]; };
   for (const p of lus) {
     const x = lire(p); if (!x) continue; produits++;
     const autre = parNumero.get(x.numero), id = `brickworld-${x.ref}`, rec = TOUT.get(id), s = x.inStock ? 1 : 0;
@@ -68,12 +80,14 @@ async function main() {
       if (o?.d === today && o.u !== x.url && (o.s > s || (o.s === s && o.p <= x.price))) continue;
       l.brickworld = { u: x.url, p: x.price, s, d: today, h: h.at(-1)?.[1] === x.price ? h : [...h.filter(([d]) => d !== today), [today, x.price]].slice(-120) }; offres++; continue;
     }
-    if (rec) { if (noter(rec, x)) prixDuJour++; rec.url = x.url; await fs.writeFile(path.join(DIR, `${id}.json`), JSON.stringify(rec)); continue; }
-    if (!actuels || actuels.has(x.numero) || pris.has(x.numero) || !x.inStock || !x.image || x.price < min) continue;
+    if (rec) { nommer(id); if (noter(rec, x)) prixDuJour++; rec.url = x.url; await fs.writeFile(path.join(DIR, `${id}.json`), JSON.stringify(rec)); continue; }
+    if (!actuels || actuels.has(x.numero) || pris.has(x.numero) || !x.inStock || !x.image || x.price < min || !nommer(id)) continue;
     pris.add(x.numero);
     await garder({ id, slug: `${slugify(x.name)}-${x.ref.slice(-7)}`, name: x.name, brand: "LEGO", image: x.image, url: x.url, price: x.price, inStock: true }, "brickworld", RAYON);
   }
   await fermer();
-  console.log(`[brickworld] ${lus.length} produits lus, ${produits} sets : ${offres} prix sur d'autres fiches, ${prixDuJour} prix du jour, ${n.neufs} nouvelles fiches${ecartes ? `, ${ecartes} prix écartés (hors de ${BORNES[0]} à ${BORNES[1]} fois le prix de la fiche)` : ""}`);
+  // Même mise en forme que scripts/noms-nl.mjs : une fiche par ligne.
+  if (nommees) await ecrire(NL, JSON.stringify({ rayons: nl.rayons ?? {}, p: Object.fromEntries(Object.entries(nl.p).sort(([a], [b]) => a.localeCompare(b))) }, null, 0).replace(/(\],|\{)"(?=[a-z]+-)/g, '$1\n"') + "\n");
+  console.log(`[brickworld] ${lus.length} produits lus, ${produits} sets : ${offres} prix sur d'autres fiches, ${prixDuJour} prix du jour, ${n.neufs} nouvelles fiches, ${nommees} noms néerlandais${ecartes ? `, ${ecartes} prix écartés (hors de ${BORNES[0]} à ${BORNES[1]} fois le prix de la fiche)` : ""}`);
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === new URL(import.meta.url).pathname) main().catch((e) => { console.error(e); process.exit(1); });

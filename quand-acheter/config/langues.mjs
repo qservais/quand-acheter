@@ -5,12 +5,13 @@ export const SITE_FR = "https://quandacheter.com", SITE_NL = "https://wanneerkop
 // Les liens entre les deux sites ne s'affichent qu'une fois le second en ligne.
 export const OUVERT = true;
 // Magasins qui vendent en néerlandais. Mr Bricolage n'a pas de boutique néerlandophone ; Zooplus a la sienne (zooplus.nl, qui livre en Belgique).
-export const MARCHANDS_NL = new Set(["coolblue", "vandenborre", "maxizoo", "steam", "zooplusnl", "ikea", "bol"]);
+// Brickworld : même boutique, en néerlandais sans « /fr/ » dans l'adresse ; nom néerlandais posé par son relevé (scripts/brickworld.mjs).
+export const MARCHANDS_NL = new Set(["coolblue", "vandenborre", "maxizoo", "steam", "zooplusnl", "ikea", "bol", "brickworld"]);
 // Fiches relevées seulement pour le site néerlandais (noms déjà en néerlandais).
 export const SEULS_NL = new Set(["zooplusnl"]);
 const slugify = (t) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/&/g, " ").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 80);
-// Maxi Zoo, IKEA et bol : seulement les fiches dont le nom néerlandais est connu.
-export const enNeerlandais = (p, db) => MARCHANDS_NL.has(p.merchant) && (!["maxizoo", "ikea", "bol"].includes(p.merchant) || !!db?.p?.[p.id]);
+// Maxi Zoo, IKEA, bol et Brickworld : seulement les fiches dont le nom néerlandais est connu.
+export const enNeerlandais = (p, db) => MARCHANDS_NL.has(p.merchant) && (!["maxizoo", "ikea", "bol", "brickworld"].includes(p.merchant) || !!db?.p?.[p.id]);
 // db : data/nl.json { p: { id: [nom publié ou null, chemin] } }
 // L'adresse se calcule sur le nom brut (une adresse publiée ne change pas) ; le nom affiché a une ponctuation propre.
 const brut = (p, db) => SEULS_NL.has(p.merchant) ? p.name : db?.p?.[p.id]?.[0] || nomNl(p.name, p.merchant);
@@ -25,9 +26,10 @@ export function urlDe(p, db) {
   // bol sans adresse néerlandaise dans data/nl.json : même page en néerlandais (bol garde l'identifiant numérique et redirige le reste du chemin).
   if (p.merchant === "bol") return c ? `https://www.bol.com/${c}` : offreNl(p.url);
   if (p.merchant === "steam") return `${p.url}?l=dutch`;
+  if (p.merchant === "brickworld") return offreNl(p.url);
   return p.url;
 }
-export const offreNl = (u) => u.replace(/^https:\/\/fr\.alternate\.be\//, "https://www.alternate.be/").replace(/^https:\/\/www\.bol\.com\/be\/fr\//, "https://www.bol.com/be/nl/");
+export const offreNl = (u) => u.replace(/^https:\/\/fr\.alternate\.be\//, "https://www.alternate.be/").replace(/^https:\/\/www\.bol\.com\/be\/fr\//, "https://www.bol.com/be/nl/").replace(/^https:\/\/brickworld\.be\/fr\//, "https://brickworld.be/");
 const inv = (o) => Object.fromEntries(Object.entries(o).map(([a, b]) => [b, a])), F = { vers: SEGMENTS, r: RAYONS, g: GUIDES, f: FAMILLES }, N = { vers: inv(SEGMENTS), r: inv(RAYONS), g: inv(GUIDES), f: inv(FAMILLES) };
 const SEULES = new Set(["produits", "newsletter", "baisses", "barometre", "quand-acheter", "moins-cher", "soldes", "idees-cadeaux", "cuisine", "comparer", "marque", "guides", "calendrier", "ajouter", "confidentialite", "mentions-legales", "cyber-monday", "black-friday", "contact", "a-propos", "methodologie", "robot", "meilleur", "prochaines-sorties"]);
 // « machines-a-cafe-entre-100-et-300-euros » <-> « koffiemachines-tussen-100-en-300-euro » ; « friteuses-air-pas-cher » <-> « airfryers-goedkoop ».

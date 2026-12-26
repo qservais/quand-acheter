@@ -97,6 +97,10 @@ export const MERCHANTS = [
   // plafond : il vend des lots sous le code-barres d'un seul de leurs produits ; au-delà de 1,5 fois le prix de la fiche, l'offre est écartée.
   { id: "tink", livre: ["BE"], name: "tink", country: "BE", origin: "https://www.tink.be", listOnly: true, sansCreation: true, awin: "86417", plafond: 1.5, productUrl: /tink\.be\/p\//,
     affiliate: (url) => `https://www.awin1.com/cread.php?awinmid=86417&awinaffid=${process.env.AWIN_AFFID || "3171293"}&ued=${encodeURIComponent(url)}` },
+  // Brickworld (boutique belge de sets LEGO, annonceur Awin 132015, accepté le 26 décembre 2026) : lu par scripts/brickworld.mjs (sa liste publique de produits),
+  // pas par son flux Awin, qui n'a pas de codes-barres. Ses prix se relient aux fiches par le numéro du set ; fiches créées seulement pour les sets absents de LEGO.com.
+  { id: "brickworld", livre: ["BE", "FR"], name: "Brickworld", country: "BE", origin: "https://brickworld.be", listOnly: true, productUrl: /brickworld\.be\/fr\/products\//,
+    affiliate: (url) => `https://www.awin1.com/cread.php?awinmid=132015&awinaffid=${process.env.AWIN_AFFID || "3171293"}&ued=${encodeURIComponent(url)}` },
   { id: "steam", livre: ["BE", "FR"], name: "Steam", country: "BE", origin: "https://store.steampowered.com", listOnly: true, productUrl: /store\.steampowered\.com\/app\//, affiliate: (u) => u },
   // Costway (meubles, jardin, jouets, puériculture, animalerie ; Effinity, programme « Costway - Standard & Network », accepté le 10 décembre 2026) : livre la France, pas la Belgique.
   // Fiches France seulement (SEULS_FR) : sur quandacheter.com/fr/ uniquement. Prix et nouvelles fiches par son flux produits Effinity

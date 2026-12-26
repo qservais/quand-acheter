@@ -19,6 +19,7 @@ const ANNONCEURS = [
   { re: /^lg$/i, nom: "LG", reseau: "Awin", awin: /^lg\b/i },
   { re: /^acer$/i, nom: "Acer", reseau: "Awin", awin: /^acer be/i },
   { re: /^tink$/i, nom: "tink", reseau: "Awin", awin: /^tink be/i },
+  { re: /^brickworld$/i, nom: "Brickworld", reseau: "Awin", awin: /^brickworld/i },
   // Joybuy BNL : accepté le 11 décembre 2026 (config/merchants.mjs) mais absent du relevé Awin, limité aux programmes belges.
   { re: /joybuy/i, nom: "Joybuy", reseau: "Awin", statut: "accepte" },
   { re: /costway/i, nom: "Costway", reseau: "Effinity", statut: "accepte" },

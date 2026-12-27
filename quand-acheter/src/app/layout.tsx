@@ -12,7 +12,7 @@ import Search from "@/components/Search";
 import { souvent } from "@/lib/souvent";
 import EncartLettre from "@/components/EncartLettre";
 import Suivis from "@/components/Suivis";
-import Menu, { Burger, PiedRayons } from "@/components/Menu";
+import Menu, { Burger } from "@/components/Menu";
 import Bande from "@/components/Bande";
 import Espace from "@/components/Espace";
 import { VUE } from "@/lib/vue";
@@ -98,7 +98,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <nav aria-label="Payer moins cher, pied de page"><p>Payer moins cher</p><a href="/baisses/">Baisses du jour</a><a href="/moins-cher/">Moins cher ailleurs</a><a href="/magasin/">Par magasin</a><a href="/comparer/">Comparer deux modèles</a><a href="/meilleur/">Par budget</a>{LETTRE.fr.liste > 0 && <a href="/newsletter/">La lettre du jeudi</a>}<a href="/barometre/">Baromètre des prix</a><a href="/soldes/">Soldes</a><a href="/black-friday/">Black Friday</a><a href="/cyber-monday/">Cyber Monday</a><a href="/idees-cadeaux/">Idées cadeaux</a><a href="/cuisine/">Équiper sa cuisine</a></nav>
             <nav aria-label="Guides, pied de page"><p>Guides</p><a href="/quand-acheter/">Quand acheter</a><a href="/calendrier/">Calendrier des achats</a>{LANGUE === "fr" && <a href="/fr/" hrefLang="fr-FR">Acheter en France</a>}{FEATURED.slice(0, 4).map((g) => <a key={g.slug} href={`/guides/${g.slug}/`}>{g.short}</a>)}<a href="/guides/">Tous les guides</a></nav>
             <nav aria-label="Informations"><p>Le site</p><a href="/ajouter/">Faire suivre un produit</a><a href="/mes-produits/">Mes produits</a><a href="/a-propos/">À propos</a><a href="/methodologie/">Notre méthode</a><a href="/contact/">Contact</a><a href="/robot/">Robot</a><a href="https://www.google.com/preferences/source?q=quandacheter.com" target="_blank" rel="noopener">Nous ajouter à vos sources Google</a>{OUVERT && <a data-langue="" suppressHydrationWarning href={`${AUTRE}/#langue`} hrefLang={LANGUE === "fr" ? "nl" : "fr"} lang={LANGUE === "fr" ? "nl" : "fr"}>Nederlands</a>}<a href="/confidentialite/">Confidentialité</a><a href="/mentions-legales/">Mentions légales</a></nav>
-            <PiedRayons />
           </div>
           <p className="foot-aff">Certains liens, dont ceux vers Coolblue (réseau Awin), Bol et Amazon.fr, sont affiliés et nous rapportent une commission. En tant que Partenaire Amazon, nous réalisons un bénéfice sur les achats remplissant les conditions requises.</p>
           {run && <p className="foot-aff">Prix relevés par {SITE_NAME}, mis à jour le <time dateTime={maj}>{new Date(run).toLocaleDateString("fr-BE", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Brussels" })}</time>.</p>}

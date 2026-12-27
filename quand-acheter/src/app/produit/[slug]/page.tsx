@@ -101,7 +101,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       : `${brief(p.name, 44)} : indisponible. Prix le plus bas : ${rond(v.minAll)}. Historique des prix et bons mois pour acheter.`,
     path: `/produit/${p.slug}/`, img: listed(p) ? `produit-${p.slug}` : `rayon-${p.category}` }),
     title: { absolute: title },
-    robots: { index: ficheOuverte(p), follow: true }, // quandacheter.com : 3 dates de prix (archives comprises) ou 2 magasins en stock (lib/offers, listed) ; wanneerkopen.com : règle plus stricte (lib/fiche-nl)
+    robots: { index: ficheOuverte(p), follow: true }, // quandacheter.com : prix qui a bougé et 2 magasins en stock (lib/fiche-ouverte) ; wanneerkopen.com : en plus, 14 jours et un nom néerlandais (lib/fiche-nl)
   };
 }
 

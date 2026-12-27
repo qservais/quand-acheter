@@ -24,6 +24,23 @@ Le bilan du lundi ajoute : les 5 chiffres sur 7 jours comparés à la semaine d'
 
 ---
 
+## 2026-12-27 — normal
+
+**État** : ✅ tout tourne. Relevé fait (`lastRun` 27/12 01:00, relevés de 04:50 et 06:50 réussis), flux bol (07:47) et flux bol/Awin appliqués (05:50, 06:50, 07:50), publications réussies (05:53, 06:50, 06:53, 07:52), « Alertes de baisse » réussie, les deux sites en 200. Le ticket `alerte` #488 (veille de Francky, 24/12) est toujours ouvert, sans nouveau commentaire ; il se ferme seul.
+**Chiffres d'hier (26/12)** : 28 visites BE dans Web Analytics (19 la veille ; 16 sur quandacheter.com, 12 sur wanneerkopen.com) · **40 clics** (35 la veille), nouveau plus haut depuis que les robots sont écartés · 100 % payés (DreamLand 21, bol 9, Amazon.fr 5, Coolblue 4, Vanden Borre 1) · relevé ok · publication ok. **21 clics depuis wanneerkopen.com**, 19 depuis quandacheter.com : première fois que le site néerlandais passe devant. La fiche PS5 Slim Digital de wanneerkopen.com en fait 11 à elle seule, `/wanneer-kopen/ps5/` 5. Awin : 0 vente sur 7 jours. bol : 3 ventes ouvertes sur 7 jours (20 au 26/12), rapport importé ce matin (05:38). Daisycon : 4 programmes acceptés, 6 en attente, 0 vente. Objectif ×3 : 40 clics payés (base 56 : ×0,71 ; cible 170) ; 3 ventes sur 7 jours (base 8 : ×0,38 ; cible 24).
+**Le propriétaire a fusionné 2 PR hier soir** : #492 (Brickworld branché : prix LEGO par numéro de set) et #493 (Brickworld sur wanneerkopen.com). Awin 132015 apparaît dans `awin.rejoints`.
+**Contrôle des actions passées** :
+- #460 verdict cliquable — attendu : `div.pp-call` sort des clics morts — constaté : absent des frustrations du 20 au 26/12 (28 morts + 3 rageurs du 14 au 20/12) (tenu).
+- #466 liens Awin sur wanneerkopen.com — 21 clics depuis wanneerkopen.com hier (14 la veille, 0 à 2 avant le 22/12), surtout DreamLand. Contrôle : 29/12.
+- #489 usage sans robots — la fenêtre du 20 au 26/12 compte encore 1 915 entrées des États-Unis et un rebond ordinateur de 95,5 % ; elle contient 4 jours d'avant le filtre. Contrôle : 31/12.
+- #437 Conrad — contrôle : 31/12. #185 soldes — 8/01.
+**Fait aujourd'hui** : rien. Brickworld vient d'être branché par le propriétaire (#492, #493) : on mesure d'abord. L'usage reste illisible jusqu'au 31/12.
+**En attente du propriétaire** : rien.
+**Réponses au propriétaire** : aucun commentaire, aucune demande sur la page pilote (`decisions.json` : dernière entrée le 22/12).
+**Usage** : encore envahi de robots (ordinateur : 2 051 vues, rebond 95,5 %). Sur téléphone : 301 vues, rebond 19,6 %, 1,14 clic par vue ; 40,2 % des clics des fiches au premier écran (30,1 % le 24/12). La fiche PS5 Slim Digital de wanneerkopen.com : 35 vues, rebond 6,1 %, 1,91 clic par vue.
+**Recherche** : 550 clics en 28 jours sur quandacheter.com (547 hier), position 13 ; wanneerkopen.com 63 (63). « solde janvier 2027 belgique » : 394 affichages, position 8,9, toujours 0 clic ; ça devrait bouger quand les soldes commencent.
+**Prochaine idée** : le 29/12, contrôle des clics Awin de wanneerkopen.com (#466) sur 7 jours ; regarder si les clics Brickworld arrivent ; le champ `couverture.avecOffrePayante` des métriques vaut 0 pour tous les marchands depuis au moins le 22/12, à vérifier.
+
 ## 2026-12-26 — normal
 
 **État** : ✅ tout tourne. Relevé fait (`lastRun` 26/12 04:20, relevés de 04:19 et 06:50 réussis), flux bol (07:46) et flux bol/Awin appliqués (05:50, 06:50, 07:50), publications réussies (06:50, 06:53), « Alertes de baisse » réussie, les deux sites en 200. Le ticket `alerte` #488 (veille de Francky, 24/12) est toujours ouvert, sans nouveau commentaire ; il se ferme seul.

@@ -1,6 +1,6 @@
 {
  "jour": "2026-12-26",
- "genere": "2026-12-27T05:50:45.935Z",
+ "genere": "2026-12-27T11:55:13.331Z",
  "visites": {
   "total": 130,
   "belgique": 28,
@@ -1119,7 +1119,7 @@
  },
  "couverture": {
   "bol": {
-   "fiches": 27541,
+   "fiches": 27566,
    "avecOffrePayante": 0
   },
   "brickworld": {
@@ -1127,7 +1127,7 @@
    "avecOffrePayante": 0
   },
   "coolblue": {
-   "fiches": 4500,
+   "fiches": 4503,
    "avecOffrePayante": 0
   },
   "costway": {
@@ -1174,9 +1174,9 @@
   "parStatut": {
    "Open": 3
   },
-  "dernierImport": "2026-12-27T05:38:39.357Z",
+  "dernierImport": "2026-12-27T06:10:57.173Z",
   "synchro": {
-   "quand": "2026-12-27T05:38:39.357Z",
+   "quand": "2026-12-27T06:10:57.173Z",
    "etat": "ok",
    "lignes": 22
   }

@@ -1,4 +1,4 @@
-import { byCategory, univers, inStock, navCategories } from "@/lib/data";
+import { byCategory, univers, inStock } from "@/lib/data";
 import { deals } from "@/lib/deals";
 import { gaps, kind } from "@/lib/collections";
 import { indexees } from "@/lib/indexee";
@@ -24,10 +24,6 @@ export const rayons = () => memo ??= univers.map((g) => ({ name: g.name, subs: g
 // Ordre des listes du menu : pages les plus vues d'abord (mesure d'usage, 30 jours au 9 décembre 2026 ; pilote/usage-lecture.mjs). Mêmes liens qu'avant, seul l'ordre change.
 const POP = ["ps5", "ipad", "samsung-galaxy", "switch-2", "iphone", "google-pixel", "macbook", "airpods", "apple-watch", "dyson"];
 const BR = ["apple", "samsung", "sony", "lg", "garmin", "bose", "jura", "hp"];
-// Rayons du pied de page : les six premiers de chaque grande famille, dans l'ordre du site.
-const ordre = (slug: string) => navCategories.findIndex((c) => c.slug === slug);
-// Dans un <details> : tous les liens restent dans la page (lus par Google), seul l’affichage est replié.
-export const PiedRayons = () => <details className="foot-d"><summary>Voir tous les rayons</summary><nav className="foot-r" aria-label="Rayons, pied de page">{rayons().map((g) => <div key={g.name}><p>{g.name}</p>{g.subs.flatMap((s) => s.list).toSorted((a, b) => ordre(a.slug) - ordre(b.slug)).slice(0, 6).map((c) => <a key={c.slug} href={`/meilleur-moment-pour-acheter/${c.slug}/`}><Nom t={c.name} /></a>)}</div>)}<div><p>Tout le site</p><a href="/produits/">Tous les rayons</a><a href="/marque/">Toutes les marques</a><a href="/quand-acheter/">Tous les modèles</a></div></nav></details>;
 // Menu modal : voir lib/menu-modal (inerte autour, aria-modal seulement pendant l'ouverture, focus rendu à l'ouvreur).
 // Menu complet. S'ouvre et se ferme sans JavaScript (popover natif).
 export const Burger = () => <button type="button" className="burger" popoverTarget="menu" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16" /></svg><span>Menu</span></button>;

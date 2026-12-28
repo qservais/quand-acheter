@@ -1,6 +1,6 @@
 {
  "jour": "2026-12-27",
- "genere": "2026-12-28T05:50:40.929Z",
+ "genere": "2026-12-28T14:35:45.527Z",
  "visites": {
   "total": 183,
   "belgique": 31,
@@ -45,12 +45,12 @@
   "pagesBE": [
    {
     "site": "quandacheter.com",
-    "page": "/produit/playstation-5-slim-digital-edition-941836/",
+    "page": "/produit/set-de-casseroles-demeyere-industry-5-4-pieces-acier-inoxydable-5412191670040/",
     "visites": 5
    },
    {
     "site": "quandacheter.com",
-    "page": "/produit/set-de-casseroles-demeyere-industry-5-4-pieces-acier-inoxydable-5412191670040/",
+    "page": "/produit/playstation-5-slim-digital-edition-941836/",
     "visites": 5
    },
    {
@@ -64,13 +64,13 @@
     "visites": 3
    },
    {
-    "site": "quandacheter.com",
-    "page": "/",
+    "site": "wanneerkopen.com",
+    "page": "/beste/pokemon-30th-anniversary/",
     "visites": 2
    },
    {
-    "site": "wanneerkopen.com",
-    "page": "/beste/pokemon-30th-anniversary/",
+    "site": "quandacheter.com",
+    "page": "/",
     "visites": 2
    },
    {
@@ -79,13 +79,8 @@
     "visites": 2
    },
    {
-    "site": "quandacheter.com",
-    "page": "/produit/samsung-32-qled-fhd-q5f-2025-984083/",
-    "visites": 1
-   },
-   {
     "site": "wanneerkopen.com",
-    "page": "/winkel/vanden-borre/",
+    "page": "/wanneer-kopen/iphone/",
     "visites": 1
    },
    {
@@ -94,18 +89,13 @@
     "visites": 1
    },
    {
-    "site": "wanneerkopen.com",
-    "page": "/wanneer-kopen/iphone/",
-    "visites": 1
-   },
-   {
-    "site": "quandacheter.com",
-    "page": "/meilleur-moment-pour-acheter/mixeurs/",
-    "visites": 1
-   },
-   {
     "site": "quandacheter.com",
     "page": "/produit/jbl-partybox-stage-320-black-0008764/",
+    "visites": 1
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/produit/samsung-32-qled-fhd-q5f-2025-984083/",
     "visites": 1
    },
    {
@@ -116,6 +106,16 @@
    {
     "site": "wanneerkopen.com",
     "page": "/product/playstation-5-slim-digital-edition-941836/",
+    "visites": 1
+   },
+   {
+    "site": "quandacheter.com",
+    "page": "/meilleur-moment-pour-acheter/mixeurs/",
+    "visites": 1
+   },
+   {
+    "site": "wanneerkopen.com",
+    "page": "/winkel/vanden-borre/",
     "visites": 1
    }
   ],
@@ -1113,7 +1113,7 @@
  },
  "couverture": {
   "bol": {
-   "fiches": 27896,
+   "fiches": 28084,
    "avecOffrePayante": 0
   },
   "brickworld": {
@@ -1121,7 +1121,7 @@
    "avecOffrePayante": 0
   },
   "coolblue": {
-   "fiches": 4318,
+   "fiches": 4324,
    "avecOffrePayante": 0
   },
   "costway": {
@@ -1133,7 +1133,7 @@
    "avecOffrePayante": 0
   },
   "vandenborre": {
-   "fiches": 3471,
+   "fiches": 3457,
    "avecOffrePayante": 0
   }
  },
@@ -1168,9 +1168,9 @@
   "parStatut": {
    "Open": 3
   },
-  "dernierImport": "2026-12-27T22:14:21.328Z",
+  "dernierImport": "2026-12-28T14:10:47.135Z",
   "synchro": {
-   "quand": "2026-12-27T22:14:21.328Z",
+   "quand": "2026-12-28T14:10:47.135Z",
    "etat": "ok",
    "lignes": 22
   }

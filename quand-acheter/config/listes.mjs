@@ -93,3 +93,11 @@ export const LISTES = [
   ...S("lave-vitres", "aspirateur-nettoyage/lave-vitres"),
   ...C("gsm-smartphone/apple-iphone", "gsm-smartphone/smartphone-samsung", "gsm-smartphone/smartphone", "appareils-photo/appareil-photo-hybride", "aspirateur-nettoyage/aspirateur-balai", "aspirateur-nettoyage/aspirateur-robot", "cafe/machine-a-dosettes-capsules", "cafe/machine-a-expresso", "cafe/machine-a-expresso-full-automatique", "cuisson-friteuse/airfryer", "home-cinema/soundbar", "imprimante-scanner/imprimante", "imprimante-scanner/imprimante-laser", "hygiene-bucco-dentaire/brosse-a-dents-electrique", "ecrans-pc/ecran-pc-gaming", "gaming/console-de-jeux", "montre-connectee-bracelet-connecte/montre-connectee-activity-tracker-ou-montre-de-sport", "montre-connectee-bracelet-connecte/montre-de-sport", "creation-de-contenu/camera-sport-ou-360", "television/televiseur-oled", "television/tv-lcd-led-oled", "mini-chaine-enceinte-sans-fil/enceinte-bluetooth", "mini-chaine-enceinte-sans-fil/enceinte-sans-fil-multiroom-ou-wi-fi", "mp3-casque-ecouteurs/casque", "mp3-casque-ecouteurs/ecouteurs", "ordinateurs-laptops-desktops/laptop-tablette-pc-ou-hybride-convertible", "tablette-liseuse/apple-ipad", "tablette-liseuse/tablette-samsung"),
 ];
+// Le premier mot de l'adresse d'une fiche Vanden Borre donne son vrai rayon ; son nom trompe (« K 4003 » passait pour une TV Sony, « casque-tv » pour une TV).
+const ADRESSES = {
+  ...Object.fromEntries(LISTES.filter(([, , cree]) => cree).map(([chemin, rayon]) => [chemin.split("/").at(-1), rayon])),
+  "frigo-1-porte": "refrigerateurs", "frigo-1-porte-encastrable": "refrigerateurs", "casque-tv": "ecouteurs-casques", "tablette-multimedia": "tablettes",
+  "montre-connectee-activity-tracker-ou-montre-de-sport": "montres-connectees", "aspirateur-robot": "aspirateurs-robots",
+};
+/** Rayon d'après l'adresse : null pour un accessoire (pas de fiche), undefined si l'adresse ne dit rien. */
+export const rayonAdresse = (url) => { const s = url.split("/fr/")[1]?.split("/")[0] ?? ""; return /^(autres-)?accessoires-/.test(s) ? null : ADRESSES[s]; };

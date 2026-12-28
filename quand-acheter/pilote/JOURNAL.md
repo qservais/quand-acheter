@@ -24,6 +24,38 @@ Le bilan du lundi ajoute : les 5 chiffres sur 7 jours comparés à la semaine d'
 
 ---
 
+## 2026-12-28 — normal
+
+**État** : ✅ tout tourne. Relevé fait (`lastRun` 28/12 01:36, relevés de 05:50 et 07:50 réussis), flux bol (07:48) et flux bol/Awin appliqués (05:50, 06:50, 07:50), publications réussies (05:53, 07:00, 07:53), « Alertes de baisse » réussie, les deux sites en 200. « Liens directs Amazon.fr » a échoué à 07:05 puis réussi à 07:07. Le ticket `alerte` #488 (veille de Francky, 24/12) est toujours ouvert, sans nouveau commentaire.
+**Chiffres d'hier (27/12)** : 31 visites BE dans Web Analytics (28 la veille ; 29 sur téléphone) · **28 clics** (40 la veille) · 100 % payés (Amazon.fr 12, DreamLand 8, bol 6, Coolblue 2) · relevé ok · publication ok. 25 clics depuis quandacheter.com, 3 depuis wanneerkopen.com (21 la veille). **Awin : 1 vente en attente sur 7 jours (DreamLand)**, la première depuis le 17/12. bol : 3 ventes ouvertes sur 7 jours, rapport importé hier (22:14). Daisycon : 4 programmes acceptés, 6 en attente, 0 vente. Aucun clic Brickworld encore (branché le 26/12 au soir).
+**Contrôle des actions passées** :
+- `couverture.avecOffrePayante` à 0 pour tous les marchands (vu hier) — vérifié dans `metriques.mjs` : ce chiffre ne compte que les fiches d'un magasin qui ne paie pas ; depuis le retrait des magasins sans affiliation (#482, 23/12), il n'en reste plus, donc 0 est normal. Petit défaut : la liste des payants de ce script n'a pas Brickworld, Acer ni tink (sans effet aujourd'hui).
+- #466 liens Awin sur wanneerkopen.com — contrôle demain 29/12. #489 usage sans robots — 31/12. #437 Conrad — 31/12. #185 soldes — 8/01.
+**Fait aujourd'hui** : rien. Pas de panne, pas de demande, et les soldes commencent le 2/01 sur des pages fraîchement retouchées : on mesure.
+**En attente du propriétaire** : rien.
+**Réponses au propriétaire** : aucun commentaire, aucune demande sur la page pilote (`decisions.json` : dernière entrée le 22/12).
+**Usage** : la fenêtre du 21 au 27/12 reste envahie de robots (ordinateur : 1 894 vues, rebond 96,1 % ; 1 758 entrées des États-Unis, en baisse lente). Sur téléphone : 327 vues, rebond 20 %, 1,35 clic par vue ; 43,2 % des clics des fiches au premier écran (40,2 % hier, 35 % avant le 22/12). Nouveau : 12 clics morts sur le chapeau (`p.lead`) des pages « Quand acheter », tous sur une journée : probablement un seul visiteur, à revoir si ça dure.
+**Recherche** : 552 clics en 28 jours sur quandacheter.com (550 hier), position 13 ; wanneerkopen.com 63 (63). « solde janvier 2027 belgique » 394 affichages, position 8,9, 0 clic.
+
+### Bilan de la semaine (21 au 27/12, comparé au 14 au 20/12)
+
+| # | Chiffre | Semaine | Semaine d'avant | Cible 4 janv. |
+|---|---|---|---|---|
+| 1 | Visites BE (moyenne par jour) | 50 (348) | 87 (608) | 450 |
+| 2 | Clics marchands (par jour) | 24 (171) | 84 (588) | taux 7 % |
+| 3 | Part payée | 100 % | 89 % | 60 % |
+| 4 | Ventes sur 7 jours | Awin 1, bol 3 | Awin 0, bol 9 | — |
+| 5 | Santé | 7 jours sur 7 | 7 jours sur 7 | 7 sur 7 |
+
+Attention à la rupture : depuis le 22/12, les robots sont écartés du compteur de clics, et la semaine d'avant contenait aussi le pic d'avant Noël. Les deux semaines ne se comparent pas terme à terme.
+Objectif ×3 (base du 10/12 : 56 clics payés par jour, 8 ventes par semaine) : 24 clics payés par jour (×0,43), 4 ventes (×0,5). Le terme le plus faible reste le nombre de visites.
+Ce qui a marché : tous les clics vont vers un marchand qui paie (100 % depuis le 23/12, cible de mars dépassée) ; wanneerkopen.com envoie enfin des clics Awin (57 clics sur la semaine contre 0 à 2 par jour avant #466), surtout DreamLand sur la PS5 ; une vente Awin est revenue.
+Ce qui n'a pas marché : Conrad (0 clic depuis le 17/12) ; aucun clic sur les recherches « soldes 2027 » malgré 394 affichages en position 9 ; l'usage reste illisible à cause des robots.
+Pages à portée de la première page (relevé du 22/12 → aujourd'hui, 28 jours) : `/soldes/` 2 567 → 2 978 affichages, 8 → 9 clics, position 9,2 → 9,2 ; `/soldes/dates/` 1 263 → 1 937, 3 clics, 8,9 → 9,1 ; `/meilleur-moment-pour-acheter/televiseurs/` 760 → 769, 4 clics, 17,4 → 17,2 ; `/meilleur-moment-pour-acheter/ordinateurs-portables/` 373 → 387, 7 clics, 8,8 → 8,7 ; `/soldes/televiseurs/` 182 → 208, 6 clics, 16,3 → 16,9 ; `/quand-acheter/tv-samsung/` 103 → 105, 7 clics, 9,4. Rien ne bouge encore ; pas de retouche avant le 5/01.
+Priorités de la semaine : 1) que rien ne casse pendant le lancement des soldes (2/01) ; 2) contrôles du 29/12 (#466) et du 31/12 (#489, #437 Conrad) ; 3) dès que l'usage est propre (31/12), choisir la première retouche d'interface sur les fiches téléphone.
+
+**Prochaine idée** : demain 29/12, contrôle des clics Awin de wanneerkopen.com (#466) sur 7 jours, et des premiers clics Brickworld.
+
 ## 2026-12-27 — normal
 
 **État** : ✅ tout tourne. Relevé fait (`lastRun` 27/12 01:00, relevés de 04:50 et 06:50 réussis), flux bol (07:47) et flux bol/Awin appliqués (05:50, 06:50, 07:50), publications réussies (05:53, 06:50, 06:53, 07:52), « Alertes de baisse » réussie, les deux sites en 200. Le ticket `alerte` #488 (veille de Francky, 24/12) est toujours ouvert, sans nouveau commentaire ; il se ferme seul.

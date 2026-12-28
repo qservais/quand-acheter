@@ -6,7 +6,7 @@ export const AWIN_EDITEUR = 3171293;
 // livre : pays où la boutique livre elle-même, d'après sa page de livraison ou ses CGV (tableau et sources : france/LISEZMOI.md).
 // En cas de doute, le pays n'y est pas. Les boutiques qui livrent la Belgique apparaissent aussi dans « Comparer aussi » des fiches belges.
 export const MARCHANDS_FR = [
-  { id: "amazonfr", site: "https://www.amazon.fr/", nom: "Amazon.fr", recherche: (q) => `https://www.amazon.fr/s?k=${q}`, tag: "quandachete0c-21", actif: true, livre: ["FR", "BE"] },
+  { id: "amazonfr", site: "https://www.amazon.fr/", nom: "Amazon.fr", recherche: (q) => `https://www.amazon.fr/s?k=${q}`, fiche: (asin) => `https://www.amazon.fr/dp/${asin}`, tag: "quandachete0c-21", actif: true, livre: ["FR", "BE"] },
   { id: "cdiscount", site: "https://www.cdiscount.com/", nom: "Cdiscount", recherche: (q) => `https://www.cdiscount.com/search/10/${q}.html`, awin: 6948, actif: false, livre: ["FR", "BE"] },
   { id: "fnac", site: "https://www.fnac.com/", nom: "Fnac", recherche: (q) => `https://www.fnac.com/SearchResult/ResultList.aspx?Search=${q}`, awin: 12665, actif: false, livre: ["FR"] },
   { id: "darty", site: "https://www.darty.com/", nom: "Darty", recherche: (q) => `https://www.darty.com/nav/recherche?text=${q}`, awin: 7735, actif: false, livre: ["FR"] },
@@ -33,9 +33,9 @@ export const PAR_UNIVERS = {
 };
 // Lien de sortie : affilié si le programme est actif, sinon la recherche telle quelle. Le site n'affiche que les liens affiliés
 // (estSuivi de config/merchants.mjs : src/lib/pays.ts, src/app/fr/commun.tsx).
-// Sans requête : la page d'accueil du marchand.
-export function lienFr(m, requete) {
-  const u = requete ? m.recherche(encodeURIComponent(requete).replace(/%20/g, "+")) : m.site;
+// Sans requête : la page d'accueil du marchand. ref : référence du produit chez lui (ASIN d'Amazon, data/amazon.json), le lien mène alors à sa page.
+export function lienFr(m, requete, ref) {
+  const u = ref && m.fiche ? m.fiche(ref) : requete ? m.recherche(encodeURIComponent(requete).replace(/%20/g, "+")) : m.site;
   if (!m.actif) return { url: u, rel: "nofollow noopener" };
   if (m.tag) return { url: `${u}${u.includes("?") ? "&" : "?"}tag=${m.tag}`, rel: "sponsored nofollow noopener" };
   if (m.effi) return { url: `https://track.effiliation.com/servlet/effi.redir?id_compteur=${m.effi}&url=${encodeURIComponent(u)}`, rel: "sponsored nofollow noopener" };

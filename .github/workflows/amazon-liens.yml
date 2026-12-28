@@ -1,0 +1,33 @@
+name: Liens directs Amazon.fr
+# Cherche la page exacte des produits chez Amazon.fr (scripts/amazon.mjs) et n'en garde que la référence. La publication suivante (publier.yml) s'en sert.
+on:
+  schedule: [{ cron: "23 22 * * *" }]
+  workflow_dispatch:
+    inputs:
+      minutes: { description: "Durée au plus, en minutes", default: "120" }
+permissions: { contents: write }
+concurrency: { group: amazon-liens, cancel-in-progress: false }
+jobs:
+  liens:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    defaults: { run: { working-directory: quand-acheter } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Pages Amazon.fr
+        run: node scripts/amazon.mjs
+        env: { AMAZON_CLIENT_ID: "${{ secrets.AMAZON_CLIENT_ID }}", AMAZON_CLIENT_SECRET: "${{ secrets.AMAZON_CLIENT_SECRET }}", AMAZON_MINUTES: "${{ inputs.minutes || '120' }}" }
+      - name: Commit des références
+        # Même après un arrêt en cours de route (limite d'appels, panne) : ce qui est trouvé est gardé.
+        if: ${{ !cancelled() }}
+        run: |
+          git config user.name "quandacheter-bot"
+          git config user.email "actions@users.noreply.github.com"
+          node scripts/verifier-donnees.mjs
+          [ -f data/amazon.json ] || exit 0
+          git add data/amazon.json
+          git diff --cached --quiet && exit 0
+          git commit -m "[CF-Pages-Skip] Références Amazon.fr $(date -u +%F)"
+          for i in 1 2 3 4; do git pull --rebase --autostash && git push && exit 0; sleep 15; done; exit 1

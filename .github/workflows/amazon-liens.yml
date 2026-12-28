@@ -17,7 +17,11 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - name: Pages Amazon.fr
-        run: node scripts/amazon.mjs
+        # Compte pas encore éligible chez Amazon (10 ventes sur 30 jours) : pas une panne, on réessaie la nuit suivante. Toute autre erreur fait échouer la tâche.
+        run: |
+          code=0; node scripts/amazon.mjs > "$RUNNER_TEMP/amazon.log" || code=$?
+          if grep -q AssociateNotEligible "$RUNNER_TEMP/amazon.log"; then echo "::notice::Amazon n'ouvre pas encore l'accès à ce compte (10 ventes sur 30 jours demandées)."; exit 0; fi
+          cat "$RUNNER_TEMP/amazon.log"; exit $code
         env: { AMAZON_CLIENT_ID: "${{ secrets.AMAZON_CLIENT_ID }}", AMAZON_CLIENT_SECRET: "${{ secrets.AMAZON_CLIENT_SECRET }}", AMAZON_MINUTES: "${{ inputs.minutes || '120' }}" }
       - name: Commit des références
         # Même après un arrêt en cours de route (limite d'appels, panne) : ce qui est trouvé est gardé.

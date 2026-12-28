@@ -153,6 +153,6 @@ Refusée le 10 décembre 2026 : Cultura FR (113876), « l'annonceur ne travaille
 
 Une fois accepté : `actif: true` sur la ligne du marchand.
 
-Partenaires Amazon.fr : inscrit le 8 décembre 2026, identifiant de suivi `quandachete0c-21`, liens actifs. Compte provisoire : Amazon vérifie le site après trois ventes (dans les 180 jours). Informations fiscales et de paiement à remplir par le propriétaire du compte.
+Partenaires Amazon.fr : inscrit le 8 décembre 2026, identifiant de suivi `quandachete0c-21`, liens actifs. API Creators reçue le 28 décembre 2026 : elle sert seulement à trouver la page exacte des produits (`scripts/amazon.mjs`, `data/amazon.json`). Aucun prix Amazon affiché ni gardé : les règles du programme refusent le suivi et les alertes de prix sans leur accord. Compte provisoire : Amazon vérifie le site après trois ventes (dans les 180 jours). Informations fiscales et de paiement à remplir par le propriétaire du compte.
 
 Boulanger et LDLC ne sont pas sur Awin. Effiliation, Kwanko, Rakuten Advertising, CJ et TradeDoubler : pas de compte ouvert pour l'instant.

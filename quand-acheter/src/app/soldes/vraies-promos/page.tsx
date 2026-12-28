@@ -38,7 +38,7 @@ export default function Page() {
     {(ex.vraie || ex.fausse) && <><h2>Le test sur un vrai produit</h2>{ex.vraie && <Courbe30 r={ex.vraie} cas="vraie" />}{ex.fausse && <Courbe30 r={ex.fausse} cas="fausse" />}</>}
     <h2>Le test sur tous nos produits aujourd’hui</h2><ChiffresSite />
     {l.length > 0 ? <section><h2>{open ? "Les vraies promos des soldes aujourd’hui" : "Les vraies promos aujourd’hui"}</h2><p className="stat">Prix du <time dateTime={run}>{le(run)}</time>, la plus forte remise d’abord.</p>
-      <div className="products">{l.slice(0, 36).map((x) => <div key={x.p.id} className="deal"><ProductCard p={x.p} /><p><b>−{Math.round(x.off * 100)} %</b> sous le plus bas relevé depuis le {le(x.depuis)} ({eur(x.bas)})</p></div>)}</div></section>
+      <div className="products">{l.slice(0, 36).map((x) => <div key={x.p.id} className="deal"><ProductCard type p={x.p} /><p><b>−{Math.round(x.off * 100)} %</b> sous le plus bas relevé depuis le {le(x.depuis)} ({eur(x.bas)})</p></div>)}</div></section>
       : <section><h2>Pas assez de vraies promos aujourd’hui</h2><p>Moins de {VP_MIN} produits passent le test aujourd’hui. Revenez pendant les soldes, ou suivez <a href="/baisses/">les baisses du jour</a>.</p></section>}
     <div className="chips"><a href="/guides/vraie-promo/">Reconnaître une vraie promo</a><a href="/guides/soldes-ou-black-friday/">Soldes ou Black Friday ?</a><a href="/guides/retour-article-solde/">Rendre un article soldé</a><a href="/baisses/">Les baisses du jour</a></div>
     <section className="pp-faq qa-faq"><h2>Questions fréquentes</h2>{faq.map((x, i) => <details key={x.q} className="acc" open={i === 0}><summary>{x.q.replace(/ \?/g, " ?")}</summary><p>{x.a}</p></details>)}</section>

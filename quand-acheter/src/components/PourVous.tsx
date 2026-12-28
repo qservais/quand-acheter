@@ -5,6 +5,7 @@ import { lire } from "@/lib/suivi";
 import { nouvelles, prix } from "@/lib/prix";
 import { suggestions, type Suggestions, type Carte } from "@/lib/suggestions";
 import Name from "./Name";
+import { enListe } from "../../config/types-produit.mjs";
 const eur = (n: number) => n.toLocaleString("fr-BE", { style: "currency", currency: "EUR" });
 type Rayon = { nom: string; produits: [string, string, string, number, 0 | 1][] };
 // « Depuis votre visite du … » : les produits suivis qui ont une vraie promo pas encore vue (même règle que la pastille).
@@ -28,7 +29,7 @@ export default function PourVous() {
   if (!l && !d) return null;
   const carte = (x: Carte, suivi = false) => (<a key={x.s} href={`/produit/${x.s}/`} className="product">
     <span className="shot"><img src={x.img} alt="" width={300} height={300} loading="lazy" decoding="async" />{x.tag && <span className={`tag ${x.stock ? "good" : "none"}`}>{x.tag}</span>}</span>
-    <span className="line1"><Name name={x.nom} /><b>{eur(x.prix)}</b></span>
+    <span className="line1"><Name {...((n) => ({ type: n.type, name: n.nom }))(enListe(x.nom, x.c, true))} /><b>{eur(x.prix)}</b></span>
     {suivi ? <span className="delta down">{x.baisse ? `▼ ${eur(x.baisse)} depuis votre suivi` : `−${x.pct} % sous son prix habituel`}</span>
       : x.baisse ? <span className="delta down">▼ {eur(x.baisse)} depuis votre visite</span> : x.avant ? <span className="via">au lieu de {eur(x.avant)} d’habitude</span> : null}
   </a>);

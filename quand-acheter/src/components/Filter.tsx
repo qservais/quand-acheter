@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { query, score, search, words } from "@/lib/search";
 import { split } from "@/lib/title";
+import { enListe } from "../../config/types-produit.mjs";
 import Facets, { VIDE, ecrire, garde, lire, range, type F } from "./Facets";
 import { index, parModele, type Db } from "./Search";
 import type { Souvent } from "@/lib/souvent";
@@ -38,6 +39,6 @@ export default function Filter({ total, vide, souvent }: { total: number; vide?:
     {pg.length > 0 && <div className="chips">{pg.map((p) => <a key={p.href} href={p.href}>{p.label}</a>)}</div>}</form>
     {n === 0 && <><section className="lot lot-full" aria-labelledby="vide-s"><h2 id="vide-s">Souvent cherchés</h2><div className="chips">{souvent.map(([s, l]) => <a key={s} href={`/quand-acheter/${s}/`}>{l}</a>)}</div></section>{vide}</>}
     {r && cats.length > 1 && <div className="chips rayons" role="group" aria-label="Filtrer par catégorie"><button type="button" aria-pressed={!pick} onClick={() => rayon("")}>Tout <small>{parModele(r.list).length}</small></button>{cats.map(([c, k]) => <button key={c} type="button" aria-pressed={pick === c} onClick={() => rayon(pick === c ? "" : c)}>{c} <small>{k}</small></button>)}</div>}
-    {r && n! > 0 && <Facets all={base} n={k} f={f} set={change}><div className="products edge full found">{shown.slice(0, more).map((i) => { const s = split(i.n > 1 ? i.gb! : i.name); if (i.n > 1) s.specs.push(`${i.n} versions`); return <a key={i.slug} href={`/produit/${i.slug}/`} className="product"><span className="shot">{i.img && <img src={i.img} alt="" width={300} height={300} loading="lazy" decoding="async" />}{!i.stock && <span className="tag none">Indisponible</span>}</span><span className="line1"><span className="nm"><span className="nm-b">{s.base}</span>{s.specs.length > 0 && <>{" "}<small>{s.specs.join(", ")}</small></>}</span><b>{i.n > 1 && (!f.tri || f.tri === "prix") && <small className="des">dès </small>}{i.price}</b></span>{i.via && <span className="via">chez {i.via}</span>}</a>; })}</div>
+    {r && n! > 0 && <Facets all={base} n={k} f={f} set={change}><div className="products edge full found">{shown.slice(0, more).map((i) => { const l = enListe(i.n > 1 ? i.gb! : i.name, i.c, !pick && cats.length > 1), s = split(l.nom); if (i.n > 1) s.specs.push(`${i.n} versions`); return <a key={i.slug} href={`/produit/${i.slug}/`} className="product"><span className="shot">{i.img && <img src={i.img} alt="" width={300} height={300} loading="lazy" decoding="async" />}{!i.stock && <span className="tag none">Indisponible</span>}</span><span className="line1"><span className="nm"><span className="nm-b">{l.type ? `${l.type} ${s.base}` : s.base}</span>{s.specs.length > 0 && <>{" "}<small>{s.specs.join(", ")}</small></>}</span><b>{i.n > 1 && (!f.tri || f.tri === "prix") && <small className="des">dès </small>}{i.price}</b></span>{i.via && <span className="via">chez {i.via}</span>}</a>; })}</div>
     {shown.length > more && <p className="all"><button type="button" className="btn" onClick={() => setMore(more + 60)}>Voir plus <small>{more} sur {k}</small></button></p>}</Facets>}</>);
 }

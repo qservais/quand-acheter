@@ -27,7 +27,7 @@ export default function Page() {
       </ol>
       <p className="aj-chiffres"><b>{n.toLocaleString("fr-BE")}</b><span>produits déjà suivis chaque jour</span><b>{navCategories.length}</b><span>rayons suivis</span><a className="btn" href="/produits/">Voir les rayons</a></p>
     </section>
-    {l.length > 0 && <section><h2>Ajoutés grâce aux visiteurs</h2><div className="products">{l.map((p) => <ProductCard key={p.id} p={p} />)}</div></section>}
+    {l.length > 0 && <section><h2>Ajoutés grâce aux visiteurs</h2><div className="products">{l.map((p) => <ProductCard type key={p.id} p={p} />)}</div></section>}
     <section className="pp-faq qa-faq"><h2>Questions fréquentes</h2>
       <details className="acc" open><summary>C’est gratuit ?</summary><p>Oui. Aucun compte et aucune adresse e-mail ne sont demandés.</p></details>
       <details className="acc"><summary>Quels produits sont acceptés ?</summary><p>Ceux des rayons déjà suivis : high-tech, électroménager, maison, jouets, sport… Un produit d’un autre type est refusé, sans frais.</p></details>

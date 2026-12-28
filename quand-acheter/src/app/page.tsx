@@ -97,7 +97,7 @@ export default function Home() {
     <section className="tabs full" aria-label="Produits par catégorie">
       {tabs.map((t, i) => <input key={t.id} className="sr" type="radio" name="rayon" id={`t-${t.id}`} defaultChecked={i === 0} />)}
       <div className="tab-head"><h2>Les prix du moment</h2><div tabIndex={0} role="group" aria-label="Choisir une catégorie">{tabs.map((t) => <label key={t.id} htmlFor={`t-${t.id}`}>{t.name}</label>)}</div><Arrows of=".panels .row" label="Faire défiler les produits" /></div>
-      <div className="panels">{tabs.map((t) => <div key={t.id} className="row" tabIndex={0} role="group" aria-label={t.name}>{t.items.map((p) => <ProductCard key={p.id} p={p} modele={"modele" in t} />)}</div>)}</div>
+      <div className="panels">{tabs.map((t) => <div key={t.id} className="row" tabIndex={0} role="group" aria-label={t.name}>{t.items.map((p) => <ProductCard key={p.id} p={p} modele={"modele" in t} type={!("modele" in t)} />)}</div>)}</div>
       <p className="all pad"><a className="btn" href="/baisses/">Voir toutes les promos du jour</a>{soon && <a className="btn ghost" href={soon.href}>{soon.name}</a>}</p>
     </section>
     <PourVous />

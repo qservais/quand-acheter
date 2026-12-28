@@ -5,7 +5,8 @@ import type { Souvent } from "@/lib/souvent";
 import { ouvrir, tel } from "@/lib/ouvrir";
 import { long, photo, type Compact } from "@/lib/index-recherche";
 import { fine } from "@/lib/typo";
-export type Item = { slug: string; name: string; price: string; cat: string; stock: boolean; img: string; via: string; p: number; b: string; d: number; g?: string; gb?: string };
+import { typeDe } from "../../config/types-produit.mjs";
+export type Item = { slug: string; name: string; price: string; cat: string; type: string; c: string; stock: boolean; img: string; via: string; p: number; b: string; d: number; g?: string; gb?: string };
 export type Page = { href: string; label: string; keys: string };
 export type Db = { items: Item[]; pages: Page[] };
 // Une ligne par modèle : la première version rencontrée, avec le nombre de versions de la liste.
@@ -24,7 +25,7 @@ export function sansDoublons<T extends Item & { n: number }>(l: T[]): T[] {
 }
 // Un seul formateur pour toutes les lignes : toLocaleString en recrée un par prix (près d'une demi-seconde pour l'index entier).
 const EUR = new Intl.NumberFormat("fr-BE", { style: "currency", currency: "EUR" });
-const ouvrirIndex = (c: Compact): Db => ({ pages: c.pages, items: c.lignes.map(([name, s, p, r, st, i, via, b, d, g, gb]) => ({ name, slug: long(name, s), p, price: EUR.format(p), cat: c.rayons[r], stock: st === 1, img: photo(i), via, b: c.marques[b], d, g, gb })) });
+const ouvrirIndex = (c: Compact): Db => ({ pages: c.pages, items: c.lignes.map(([name, s, p, r, st, i, via, b, d, g, gb]) => ({ name, slug: long(name, s), p, price: EUR.format(p), cat: c.rayons[r], type: typeDe(gb ?? name, c.slugs[r]), c: c.slugs[r], stock: st === 1, img: photo(i), via, b: c.marques[b], d, g, gb })) });
 let load: Promise<Db> | null = null;
 export const index = () => (load ??= fetch("/api/recherche.json").then((r) => r.json() as Promise<Compact>).then(ouvrirIndex).catch((e) => { load = null; throw e; }));
 const NONE: Db = { items: [], pages: [] };
@@ -73,7 +74,7 @@ export default function Search({ id = "q", souvent = [] }: { id?: string; souven
     {!link && w.length > 0 && !idx && <ul role="list" className="s-sk" aria-busy="true"><li className="sr" role="status">Recherche en cours…</li>{[0, 1, 2, 3].slice(0, pop ? 4 : 3).map((k) => <li key={k} aria-hidden="true"><span>{vignettes && <i className="sk sk-img" />}<i className="sk sk-t" /><i className="sk sk-p" /></span></li>)}</ul>}
     {!link && w.length > 0 && idx && <ul role="list" onMouseDown={garde} onTouchMove={() => { if (pop) (document.activeElement as HTMLElement)?.blur(); }}>{pg.map((p) => <li key={p.href} className="pg"><a href={p.href}><span>{p.label}</span></a></li>)}
       {!exact && list.length > 0 && <li className="empty">Pas de résultat exact. Les plus proches :</li>}
-      {list.slice(0, max - pg.length).map((i) => <li key={i.slug}><a href={`/produit/${i.slug}/`} onClick={va(`/produit/${i.slug}/`, i.n > 1 ? i.gb ?? i.name : i.name)}>{vignettes && <i className="s-i">{i.img && <img src={i.img} alt="" width={48} height={48} loading="lazy" />}</i>}<span>{i.n > 1 ? i.gb : i.name}{i.n > 1 && <small> {i.n} versions</small>}</span><b>{i.stock ? i.price : "Indisponible"}</b></a></li>)}
+      {list.slice(0, max - pg.length).map((i) => <li key={i.slug}><a href={`/produit/${i.slug}/`} onClick={va(`/produit/${i.slug}/`, i.n > 1 ? i.gb ?? i.name : i.name)}>{vignettes && <i className="s-i">{i.img && <img src={i.img} alt="" width={48} height={48} loading="lazy" />}</i>}<span>{i.type && `${i.type} `}{i.n > 1 ? i.gb : i.name}{i.n > 1 && <small> {i.n} versions</small>}</span><b>{i.stock ? i.price : "Indisponible"}</b></a></li>)}
       {list.length > max - pg.length && <li className="pg"><a href={`/produits/?q=${encodeURIComponent(q.trim())}`}><span>Voir les {list.length} résultats</span></a></li>}
       {!list.length && !pg.length && <li className="empty">Aucun produit suivi ne correspond.</li>}{!list.length && !pg.length && <li className="pg"><a href="/ajouter/"><span>Faire suivre un produit</span></a></li>}</ul>}
   </form>);

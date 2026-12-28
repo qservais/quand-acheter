@@ -18,7 +18,7 @@ function Vide() {
   const grands = navCategories.toSorted((a, b) => byCategory(b.slug).length - byCategory(a.slug).length), vus = new Set<string>();
   const pop = [...chefs(live().filter(populaire).map(withVerdict).filter((p) => best(p).stock)), ...grands.map((c) => pick(c.slug)[0]).filter(Boolean)].filter((p) => !vus.has(p.id) && vus.add(p.id)).slice(0, 12);
   return (<><section className="lot lot-full" aria-labelledby="vide-r"><h2 id="vide-r">Parcourir un rayon</h2><div className="chips">{grands.slice(0, 10).map((c) => <a key={c.slug} href={`/meilleur-moment-pour-acheter/${c.slug}/`}>{c.name}</a>)}</div></section>
-    <section className="lot lot-full" aria-labelledby="vide-p"><h2 id="vide-p">Produits populaires</h2><div className="products edge full">{pop.map((p) => <ProductCard key={p.id} p={p} modele />)}</div></section></>);
+    <section className="lot lot-full" aria-labelledby="vide-p"><h2 id="vide-p">Produits populaires</h2><div className="products edge full">{pop.map((p) => <ProductCard type key={p.id} p={p} modele />)}</div></section></>);
 }
 // Recherche dans l'adresse (?q=…) : le catalogue complet ne doit pas s'afficher puis disparaître (décalage de mise en page de 0,8 à 1440 px).
 // Ce script, lu avant le catalogue, le masque dès le premier affichage (html[data-q], pages.css) ; Filter retire l'attribut quand les résultats sont là.

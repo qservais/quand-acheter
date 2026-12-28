@@ -17,6 +17,7 @@ import { CATEGORIES, categorize } from "../config/categories.mjs";
 import { SEULS_NL } from "../config/langues.mjs";
 import { MERCHANTS, SEULS_FR } from "../config/merchants.mjs";
 import { CATEGORIES_FLUX, LOT_FLUX } from "../config/categories-flux.mjs";
+import { rayonAdresse } from "../config/listes.mjs";
 const DOSSIER = process.argv[2];
 if (!DOSSIER) { console.error("usage : node scripts/bol-flux-appliquer.mjs <copie de la branche donnees-bol>"); process.exit(1); }
 // Un point par jour : le dernier prix lu remplace celui du même jour.
@@ -123,7 +124,7 @@ if (ageC < 26) {
       // pas déjà vendu sur une autre fiche (son prix y est déjà comparé).
       if (!stock || !nom || !image || rejet.has(url) || (ean && pris.has(code(ean))) || LOT.test(nom)) continue;
       if (LOT_FLUX.test(nom)) continue;
-      const k = categorize(`${slugify(nom)} ${url}`, p) ?? parFlux(m.id, catFlux, nom, p); if (!k || m.creerDans && !m.creerDans.test(k)) continue;
+      let k = categorize(`${slugify(nom)} ${url}`, p) ?? parFlux(m.id, catFlux, nom, p); if (k && g13) { const a = rayonAdresse(url); if (a !== undefined) k = a; } if (!k || m.creerDans && !m.creerDans.test(k)) continue;
       (attente[k] ||= []).push({ id, name: nom, brand: marque || null, image: image.replace(/\/max\/\d+x\d+\//, "/500x500/"), gtin: g13 ?? (ean || null), url, price: p, inStock: true, nl: ean ? cat.nl?.[ean] : null, ...(g13 ? { slug: `${slugify(nom)}-${g13.slice(-7)}` } : {}) });
     }
     // Un produit par rayon à tour de rôle : les créations du jour ne vont pas toutes au même rayon.

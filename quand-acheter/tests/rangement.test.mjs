@@ -1,0 +1,21 @@
+// Fiches Vanden Borre et Coolblue mal rangées dans le rayon TV (22 décembre 2026) : frigos Miele « K 4003 », casques TV, PC OLED, accessoires.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { categorize } from "../config/categories.mjs";
+import { rayonAdresse } from "../config/listes.mjs";
+const V = "https://www.vandenborre.be/fr/";
+
+test("mots-clés : un frigo, un casque TV ou un PC OLED n'est pas une TV", () => {
+  for (const t of ["miele-k-4003-d-ws " + V + "frigo-1-porte/k-4003-d-ws", "sennheiser-rs-2000 " + V + "casque-tv/rs-2000", "lg-fs22ta " + V + "autres-accessoires-tv/fs22ta", "Neomounts PLASMA-M1800E TV Trolley Argent"]) assert.equal(categorize(t), null, t);
+  assert.equal(categorize("HP OMEN Max OLED 16-ah0985nd"), "ordinateurs-portables");
+  for (const t of ["Sony K-55XR80", "Sony Bravia 8 K-65XR80", "Proline PRO32M10 " + V + "tv-petite-taille/pro32m10", "LG OLED55C5"]) assert.equal(categorize(t), "televiseurs", t);
+});
+
+test("Vanden Borre : l'adresse donne le rayon, pas de fiche pour un accessoire", () => {
+  assert.equal(rayonAdresse(V + "frigo-1-porte/k-4003-d-ws"), "refrigerateurs");
+  assert.equal(rayonAdresse(V + "casque-tv/rs-2000"), "ecouteurs-casques");
+  assert.equal(rayonAdresse(V + "tablette-multimedia/redmi-pad-2"), "tablettes");
+  assert.equal(rayonAdresse(V + "lave-linge/x"), "lave-linge"); // tiré de LISTES
+  assert.equal(rayonAdresse(V + "autres-accessoires-tv/fs22ta"), null);
+  assert.equal(rayonAdresse(V + "tv-lcd-led-oled/x"), undefined);
+});

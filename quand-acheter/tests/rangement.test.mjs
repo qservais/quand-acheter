@@ -6,8 +6,9 @@ import { rayonAdresse } from "../config/listes.mjs";
 const V = "https://www.vandenborre.be/fr/";
 
 test("mots-clés : un frigo, un casque TV ou un PC OLED n'est pas une TV", () => {
-  for (const t of ["miele-k-4003-d-ws " + V + "frigo-1-porte/k-4003-d-ws", "sennheiser-rs-2000 " + V + "casque-tv/rs-2000", "lg-fs22ta " + V + "autres-accessoires-tv/fs22ta", "Neomounts PLASMA-M1800E TV Trolley Argent", "Moulinex Cookeo Extra Crisp Airfryer EZ150800", "Jura Professional Fine Foam Frother G2"]) assert.equal(categorize(t), null, t);
+  for (const t of ["miele-k-4003-d-ws " + V + "frigo-1-porte/k-4003-d-ws", "sennheiser-rs-2000 " + V + "casque-tv/rs-2000", "lg-fs22ta " + V + "autres-accessoires-tv/fs22ta", "Neomounts PLASMA-M1800E TV Trolley Argent", "Moulinex Cookeo Extra Crisp Airfryer EZ150800", "Jura Professional Fine Foam Frother G2", "ORAL-B IO GENTLE CARE WHITE x6", "ORAL-B PRO SENSITIVE CLEAN X8", "PHILIPS Sonicare Premium Plaque Defence HX9045/87"]) assert.equal(categorize(t), null, t);
   assert.equal(categorize("HP OMEN Max OLED 16-ah0985nd"), "ordinateurs-portables");
+  assert.equal(categorize("Oral-B iO 9 Noir"), "brosses-a-dents");
   for (const t of ["Sony K-55XR80", "Sony Bravia 8 K-65XR80", "Proline PRO32M10 " + V + "tv-petite-taille/pro32m10", "LG OLED55C5"]) assert.equal(categorize(t), "televiseurs", t);
 });
 

@@ -39,7 +39,7 @@ export const CATEGORIES = [
     minPrice: 50, bestMonths: [8, 11], why: "Rentrée et Black Friday sont les périodes les plus promotionnelles." },
   { slug: "projecteurs", one: "un projecteur", name: "Projecteurs", match: /(projecteur|beamer|xgimi|nebula-)/i,
     minPrice: 150, bestMonths: [7, 11], why: "Prime Day et Black Friday donnent souvent les plus fortes remises." },
-  { slug: "brosses-a-dents", one: "une brosse à dents électrique", name: "Brosses à dents électriques", match: /^(?!.*(\d-pieces|flosser|jet-dentaire|hydropulseur)).*(oral-b|sonicare|brosse-a-dents)/i,
+  { slug: "brosses-a-dents", one: "une brosse à dents électrique", name: "Brosses à dents électriques", match: /^(?!.*(\d-pieces|flosser|jet-dentaire|hydropulseur|gentle-care|ultimate-clean|sensitive-clean-x\d|plaque-defen[cs]e|\bhx90\d\d)).*(oral-b|sonicare|brosse-a-dents)/i,
     minPrice: 40, bestMonths: [7, 11], why: "Prime Day et Black Friday donnent souvent les plus fortes remises." },
   { slug: "lave-linge", one: "un lave-linge", name: "Lave-linge", match: /(?!)/, liste: true,
     minPrice: 200, bestMonths: [1, 7, 11], why: "Soldes de janvier et de juillet et Black Friday sont les trois grands moments de remise sur l’électroménager." },

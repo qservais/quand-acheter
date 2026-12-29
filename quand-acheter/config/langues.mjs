@@ -6,12 +6,13 @@ export const SITE_FR = "https://quandacheter.com", SITE_NL = "https://wanneerkop
 export const OUVERT = true;
 // Magasins qui vendent en néerlandais. Mr Bricolage n'a pas de boutique néerlandophone ; Zooplus a la sienne (zooplus.nl, qui livre en Belgique).
 // Brickworld : même boutique, en néerlandais sans « /fr/ » dans l'adresse ; nom néerlandais posé par son relevé (scripts/brickworld.mjs).
-export const MARCHANDS_NL = new Set(["coolblue", "vandenborre", "maxizoo", "steam", "zooplusnl", "ikea", "bol", "brickworld"]);
+// Joybuy : fiches Apple de config/joybuy-fiches.mjs, page du magasin déjà en néerlandais.
+export const MARCHANDS_NL = new Set(["coolblue", "vandenborre", "maxizoo", "steam", "zooplusnl", "ikea", "bol", "brickworld", "joybuy"]);
 // Fiches relevées seulement pour le site néerlandais (noms déjà en néerlandais).
 export const SEULS_NL = new Set(["zooplusnl"]);
 const slugify = (t) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/&/g, " ").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 80);
-// Maxi Zoo, IKEA, bol et Brickworld : seulement les fiches dont le nom néerlandais est connu.
-export const enNeerlandais = (p, db) => MARCHANDS_NL.has(p.merchant) && (!["maxizoo", "ikea", "bol", "brickworld"].includes(p.merchant) || !!db?.p?.[p.id]);
+// Maxi Zoo, IKEA, bol, Brickworld et Joybuy : seulement les fiches dont le nom néerlandais est connu.
+export const enNeerlandais = (p, db) => MARCHANDS_NL.has(p.merchant) && (!["maxizoo", "ikea", "bol", "brickworld", "joybuy"].includes(p.merchant) || !!db?.p?.[p.id]);
 // db : data/nl.json { p: { id: [nom publié ou null, chemin] } }
 // L'adresse se calcule sur le nom brut (une adresse publiée ne change pas) ; le nom affiché a une ponctuation propre.
 const brut = (p, db) => SEULS_NL.has(p.merchant) ? p.name : db?.p?.[p.id]?.[0] || nomNl(p.name, p.merchant);

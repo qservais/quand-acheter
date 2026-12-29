@@ -1,6 +1,6 @@
 {
  "jour": "2026-12-28",
- "genere": "2026-12-29T05:50:39.149Z",
+ "genere": "2026-12-29T13:44:35.074Z",
  "visites": {
   "total": 119,
   "belgique": 34,
@@ -88,17 +88,17 @@
    },
    {
     "site": "wanneerkopen.com",
+    "page": "/product/gopro-mission-1-pro-981240/",
+    "visites": 1
+   },
+   {
+    "site": "wanneerkopen.com",
     "page": "/product/playstation-5-slim-digital-edition-941836/",
     "visites": 1
    },
    {
     "site": "quandacheter.com",
     "page": "/produit/playstation-5-slim-digital-edition-941836/",
-    "visites": 1
-   },
-   {
-    "site": "wanneerkopen.com",
-    "page": "/product/gopro-mission-1-pro-981240/",
     "visites": 1
    },
    {
@@ -391,10 +391,6 @@
     "nom": "Moulinex BE"
    },
    {
-    "id": 81521,
-    "nom": "Medpets BE"
-   },
-   {
     "id": 125388,
     "nom": "Pro Breeze (BE)"
    }
@@ -443,6 +439,11 @@
    {
     "id": 68696,
     "nom": "Maxi Zoo BE",
+    "secteur": "Belgium"
+   },
+   {
+    "id": 81521,
+    "nom": "Medpets BE",
     "secteur": "Belgium"
    },
    {
@@ -1132,15 +1133,15 @@
  },
  "couverture": {
   "bol": {
-   "fiches": 28050,
+   "fiches": 28881,
    "avecOffrePayante": 0
   },
   "brickworld": {
-   "fiches": 277,
+   "fiches": 278,
    "avecOffrePayante": 0
   },
   "coolblue": {
-   "fiches": 4346,
+   "fiches": 4358,
    "avecOffrePayante": 0
   },
   "costway": {
@@ -1152,7 +1153,7 @@
    "avecOffrePayante": 0
   },
   "vandenborre": {
-   "fiches": 3456,
+   "fiches": 3468,
    "avecOffrePayante": 0
   }
  },
@@ -1187,9 +1188,9 @@
   "parStatut": {
    "Open": 3
   },
-  "dernierImport": "2026-12-28T20:27:34.290Z",
+  "dernierImport": "2026-12-29T10:51:51.575Z",
   "synchro": {
-   "quand": "2026-12-28T20:27:34.290Z",
+   "quand": "2026-12-29T10:51:51.575Z",
    "etat": "ok",
    "lignes": 22
   }

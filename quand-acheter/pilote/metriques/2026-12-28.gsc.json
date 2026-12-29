@@ -1,19 +1,19 @@
 {
- "genere": "2026-12-28T06:05:03.244Z",
+ "genere": "2026-12-29T06:05:03.671Z",
  "proprietes": {
   "quandacheter.com": {
    "propriete": "sc-domain:quandacheter.com",
    "periode": [
-    "2026-11-28",
-    "2026-12-25"
+    "2026-11-29",
+    "2026-12-26"
    ],
    "periodeAvant": [
-    "2026-10-31",
-    "2026-11-27"
+    "2026-11-01",
+    "2026-11-28"
    ],
    "total": {
     "clics": 552,
-    "impressions": 35270,
+    "impressions": 35302,
     "ctr": 0.016,
     "position": 13
    },
@@ -21,15 +21,9 @@
     "clics": 0,
     "impressions": 0,
     "ctr": 0,
-    "position": null
+    "position": 0
    },
    "jours": [
-    {
-     "jour": "2026-11-28",
-     "clics": 0,
-     "impressions": 0,
-     "position": 0
-    },
     {
      "jour": "2026-11-29",
      "clics": 1,
@@ -191,6 +185,12 @@
      "clics": 0,
      "impressions": 31,
      "position": 25.8
+    },
+    {
+     "jour": "2026-12-26",
+     "clics": 0,
+     "impressions": 32,
+     "position": 16.7
     }
    ],
    "requetes": [
@@ -1123,16 +1123,16 @@
     {
      "page": "https://quandacheter.com/",
      "clics": 15,
-     "impressions": 66,
-     "ctr": 0.227,
-     "position": 9.4,
+     "impressions": 68,
+     "ctr": 0.221,
+     "position": 9.3,
      "avant": null
     },
     {
      "page": "https://quandacheter.com/quand-acheter/samsung-galaxy-s25/",
      "clics": 14,
-     "impressions": 217,
-     "ctr": 0.065,
+     "impressions": 219,
+     "ctr": 0.064,
      "position": 5.5,
      "avant": null
     },
@@ -1211,8 +1211,8 @@
     {
      "page": "https://quandacheter.com/quand-acheter/iphone/",
      "clics": 7,
-     "impressions": 339,
-     "ctr": 0.021,
+     "impressions": 342,
+     "ctr": 0.02,
      "position": 7.4,
      "avant": null
     },
@@ -1339,7 +1339,7 @@
     {
      "page": "https://quandacheter.com/fr/",
      "clics": 3,
-     "impressions": 94,
+     "impressions": 95,
      "ctr": 0.032,
      "position": 9,
      "avant": null
@@ -1427,8 +1427,8 @@
     {
      "page": "https://quandacheter.com/quand-acheter/roborock/",
      "clics": 3,
-     "impressions": 57,
-     "ctr": 0.053,
+     "impressions": 58,
+     "ctr": 0.052,
      "position": 7.6,
      "avant": null
     },
@@ -1581,14 +1581,14 @@
     {
      "pays": "fra",
      "clics": 383,
-     "impressions": 19744,
+     "impressions": 19761,
      "ctr": 0.019,
      "position": 11.9
     },
     {
      "pays": "bel",
      "clics": 93,
-     "impressions": 10073,
+     "impressions": 10078,
      "ctr": 0.009,
      "position": 13.7
     },
@@ -1651,9 +1651,9 @@
     {
      "pays": "ita",
      "clics": 2,
-     "impressions": 66,
+     "impressions": 67,
      "ctr": 0.03,
-     "position": 18.3
+     "position": 18.1
     },
     {
      "pays": "rou",
@@ -1665,7 +1665,7 @@
     {
      "pays": "usa",
      "clics": 2,
-     "impressions": 392,
+     "impressions": 394,
      "ctr": 0.005,
      "position": 11.1
     },
@@ -2988,7 +2988,7 @@
     {
      "page": "https://quandacheter.com/fr/",
      "clics": 3,
-     "impressions": 94,
+     "impressions": 95,
      "ctr": 0.032,
      "position": 9
     },
@@ -3396,14 +3396,14 @@
     {
      "appareil": "MOBILE",
      "clics": 347,
-     "impressions": 22347,
+     "impressions": 22366,
      "ctr": 0.016,
      "position": 11.3
     },
     {
      "appareil": "DESKTOP",
      "clics": 181,
-     "impressions": 12234,
+     "impressions": 12247,
      "ctr": 0.015,
      "position": 16.5
     },
@@ -3831,6 +3831,15 @@
      "avant": null
     },
     {
+     "requete": "lave vaisselle atag soldes",
+     "clics": 0,
+     "impressions": 17,
+     "ctr": 0,
+     "position": 26.1,
+     "page": "https://quandacheter.com/fr/marque/atag/",
+     "avant": null
+    },
+    {
      "requete": "les soldes en belgique",
      "clics": 0,
      "impressions": 17,
@@ -3855,15 +3864,6 @@
      "ctr": 0,
      "position": 2.9,
      "page": "https://quandacheter.com/meilleur-moment-pour-acheter/tablettes/",
-     "avant": null
-    },
-    {
-     "requete": "lave vaisselle atag soldes",
-     "clics": 0,
-     "impressions": 16,
-     "ctr": 0,
-     "position": 25.2,
-     "page": "https://quandacheter.com/fr/marque/atag/",
      "avant": null
     },
     {
@@ -3939,6 +3939,15 @@
      "avant": null
     },
     {
+     "requete": "chaine hi fi jvc black friday",
+     "clics": 0,
+     "impressions": 15,
+     "ctr": 0,
+     "position": 30.4,
+     "page": "https://quandacheter.com/marque/jvc/",
+     "avant": null
+    },
+    {
      "requete": "quand acheter un iphone",
      "clics": 0,
      "impressions": 15,
@@ -3990,15 +3999,6 @@
      "ctr": 0,
      "position": 11,
      "page": "https://quandacheter.com/produit/pax-caisson-d-armoire-gris-fonce-100x58x201-cm-10458201/",
-     "avant": null
-    },
-    {
-     "requete": "chaine hi fi jvc black friday",
-     "clics": 0,
-     "impressions": 14,
-     "ctr": 0,
-     "position": 30.1,
-     "page": "https://quandacheter.com/marque/jvc/",
      "avant": null
     },
     {
@@ -5284,18 +5284,18 @@
   "wanneerkopen.com": {
    "propriete": "sc-domain:wanneerkopen.com",
    "periode": [
-    "2026-11-28",
-    "2026-12-25"
+    "2026-11-29",
+    "2026-12-26"
    ],
    "periodeAvant": [
-    "2026-10-31",
-    "2026-11-27"
+    "2026-11-01",
+    "2026-11-28"
    ],
    "total": {
-    "clics": 64,
-    "impressions": 3785,
-    "ctr": 0.017,
-    "position": 22.5
+    "clics": 67,
+    "impressions": 3809,
+    "ctr": 0.018,
+    "position": 22.7
    },
    "totalAvant": {
     "clics": 0,
@@ -5459,6 +5459,12 @@
      "clics": 1,
      "impressions": 24,
      "position": 41.1
+    },
+    {
+     "jour": "2026-12-26",
+     "clics": 3,
+     "impressions": 24,
+     "position": 47
     }
    ],
    "requetes": [
@@ -5510,18 +5516,18 @@
     {
      "requete": "dampkap kiezen",
      "clics": 0,
-     "impressions": 17,
+     "impressions": 21,
      "ctr": 0,
-     "position": 95.5,
+     "position": 95.4,
      "page": "https://wanneerkopen.com/beste-moment-om-te-kopen/dampkappen/",
      "avant": null
     },
     {
      "requete": "welke dampkap kopen",
      "clics": 0,
-     "impressions": 16,
+     "impressions": 17,
      "ctr": 0,
-     "position": 84.7,
+     "position": 84.3,
      "page": "https://wanneerkopen.com/beste-moment-om-te-kopen/dampkappen/",
      "avant": null
     },
@@ -5760,6 +5766,15 @@
      "avant": null
     },
     {
+     "requete": "keuze dampkap",
+     "clics": 0,
+     "impressions": 6,
+     "ctr": 0,
+     "position": 89.8,
+     "page": "https://wanneerkopen.com/beste-moment-om-te-kopen/dampkappen/",
+     "avant": null
+    },
+    {
      "requete": "mini led vs qled",
      "clics": 0,
      "impressions": 6,
@@ -5919,15 +5934,6 @@
      "ctr": 0,
      "position": 82.2,
      "page": "https://wanneerkopen.com/wanneer-kopen/iphone/",
-     "avant": null
-    },
-    {
-     "requete": "keuze dampkap",
-     "clics": 0,
-     "impressions": 5,
-     "ctr": 0,
-     "position": 90.2,
-     "page": "https://wanneerkopen.com/beste-moment-om-te-kopen/dampkappen/",
      "avant": null
     },
     {
@@ -6309,6 +6315,15 @@
      "avant": null
     },
     {
+     "requete": "yaber beamer solden",
+     "clics": 0,
+     "impressions": 4,
+     "ctr": 0,
+     "position": 39.8,
+     "page": "https://wanneerkopen.com/merk/yaber/",
+     "avant": null
+    },
+    {
      "requete": "15-fd1952nd",
      "clics": 0,
      "impressions": 3,
@@ -6352,32 +6367,23 @@
      "position": 51.7,
      "page": "https://wanneerkopen.com/merk/atag/",
      "avant": null
-    },
-    {
-     "requete": "beste airfryer onder 100 euro",
-     "clics": 0,
-     "impressions": 3,
-     "ctr": 0,
-     "position": 15.3,
-     "page": "https://wanneerkopen.com/selectie/airfryers-minder-dan-100-euro/",
-     "avant": null
     }
    ],
    "pages": [
     {
      "page": "https://wanneerkopen.com/wanneer-kopen/ps5/",
      "clics": 5,
-     "impressions": 78,
-     "ctr": 0.064,
-     "position": 10.2,
+     "impressions": 79,
+     "ctr": 0.063,
+     "position": 10.1,
      "avant": null
     },
     {
      "page": "https://wanneerkopen.com/beste-moment-om-te-kopen/wasmachines/",
      "clics": 4,
-     "impressions": 37,
-     "ctr": 0.108,
-     "position": 12.7,
+     "impressions": 38,
+     "ctr": 0.105,
+     "position": 12.5,
      "avant": null
     },
     {
@@ -6386,6 +6392,14 @@
      "impressions": 26,
      "ctr": 0.115,
      "position": 9.8,
+     "avant": null
+    },
+    {
+     "page": "https://wanneerkopen.com/",
+     "clics": 2,
+     "impressions": 3,
+     "ctr": 0.667,
+     "position": 1,
      "avant": null
     },
     {
@@ -6479,9 +6493,9 @@
     {
      "page": "https://wanneerkopen.com/beste-moment-om-te-kopen/droogkasten/",
      "clics": 1,
-     "impressions": 12,
-     "ctr": 0.083,
-     "position": 31.8,
+     "impressions": 13,
+     "ctr": 0.077,
+     "position": 35.5,
      "avant": null
     },
     {
@@ -6541,6 +6555,14 @@
      "avant": null
     },
     {
+     "page": "https://wanneerkopen.com/contact/",
+     "clics": 1,
+     "impressions": 11,
+     "ctr": 0.091,
+     "position": 2.5,
+     "avant": null
+    },
+    {
      "page": "https://wanneerkopen.com/gidsen/iphone-17-of-wachten-op-iphone-18/",
      "clics": 1,
      "impressions": 97,
@@ -6582,6 +6604,14 @@
     },
     {
      "page": "https://wanneerkopen.com/product/draadloos-warmtedeken-elektrisch-infrarood-deken-oplaadbaar-fibromylagie-180-x-1-8721122416341/",
+     "clics": 1,
+     "impressions": 1,
+     "ctr": 1,
+     "position": 1,
+     "avant": null
+    },
+    {
+     "page": "https://wanneerkopen.com/product/extreme-portable-ssd-externe-harde-schijf-4tb-6156953622678/",
      "clics": 1,
      "impressions": 1,
      "ctr": 1,
@@ -6819,53 +6849,29 @@
      "ctr": 0,
      "position": 1,
      "avant": null
-    },
-    {
-     "page": "http://wanneerkopen.com/product/babyliss-5917pe-0202823/",
-     "clics": 0,
-     "impressions": 1,
-     "ctr": 0,
-     "position": 8,
-     "avant": null
-    },
-    {
-     "page": "http://wanneerkopen.com/product/braun-multiquick-5-pro-mq55-755m-staafmixer-met-foodprocessor-en-8021098003966/",
-     "clics": 0,
-     "impressions": 1,
-     "ctr": 0,
-     "position": 51,
-     "avant": null
-    },
-    {
-     "page": "http://wanneerkopen.com/product/elektrische-onderdeken-tijdfunctie-sinterklaas-cadeau-extra-snel-warm-180-x-90-c-6979195384612/",
-     "clics": 0,
-     "impressions": 1,
-     "ctr": 0,
-     "position": 1,
-     "avant": null
     }
    ],
    "pays": [
     {
      "pays": "nld",
-     "clics": 37,
-     "impressions": 1967,
+     "clics": 38,
+     "impressions": 1976,
      "ctr": 0.019,
-     "position": 18.4
+     "position": 18.6
     },
     {
      "pays": "bel",
-     "clics": 26,
-     "impressions": 1315,
-     "ctr": 0.02,
-     "position": 24.9
+     "clics": 28,
+     "impressions": 1325,
+     "ctr": 0.021,
+     "position": 25.1
     },
     {
      "pays": "usa",
      "clics": 1,
-     "impressions": 51,
-     "ctr": 0.02,
-     "position": 11.3
+     "impressions": 52,
+     "ctr": 0.019,
+     "position": 11.2
     },
     {
      "pays": "abw",
@@ -6905,9 +6911,9 @@
     {
      "pays": "aut",
      "clics": 0,
-     "impressions": 52,
+     "impressions": 53,
      "ctr": 0,
-     "position": 43.3
+     "position": 42.5
     },
     {
      "pays": "bgd",
@@ -7608,9 +7614,17 @@
       "requete": "dampkap kiezen",
       "page": "https://wanneerkopen.com/beste-moment-om-te-kopen/dampkappen/",
       "clics": 0,
-      "impressions": 12,
+      "impressions": 16,
       "ctr": 0,
-      "position": 96.2
+      "position": 95.8
+     },
+     {
+      "requete": "welke dampkap kopen",
+      "page": "https://wanneerkopen.com/beste-moment-om-te-kopen/dampkappen/",
+      "clics": 0,
+      "impressions": 10,
+      "ctr": 0,
+      "position": 84.2
      },
      {
       "requete": "laptop deals",
@@ -7619,14 +7633,6 @@
       "impressions": 9,
       "ctr": 0,
       "position": 5.7
-     },
-     {
-      "requete": "welke dampkap kopen",
-      "page": "https://wanneerkopen.com/beste-moment-om-te-kopen/dampkappen/",
-      "clics": 0,
-      "impressions": 9,
-      "ctr": 0,
-      "position": 84.9
      },
      {
       "requete": "droogkast kopen",
@@ -7805,6 +7811,14 @@
       "position": 10
      },
      {
+      "requete": "keuze dampkap",
+      "page": "https://wanneerkopen.com/beste-moment-om-te-kopen/dampkappen/",
+      "clics": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 89.4
+     },
+     {
       "requete": "steelstofzuiger aanbieding",
       "page": "http://wanneerkopen.com/selectie/steelstofzuigers-minder-dan-300-euro/",
       "clics": 0,
@@ -7859,14 +7873,6 @@
       "impressions": 4,
       "ctr": 0,
       "position": 8.5
-     },
-     {
-      "requete": "keuze dampkap",
-      "page": "https://wanneerkopen.com/beste-moment-om-te-kopen/dampkappen/",
-      "clics": 0,
-      "impressions": 4,
-      "ctr": 0,
-      "position": 89.8
      },
      {
       "requete": "aerofit pro vs aerofit 2",
@@ -8242,17 +8248,17 @@
    "appareils": [
     {
      "appareil": "MOBILE",
-     "clics": 47,
-     "impressions": 2234,
+     "clics": 48,
+     "impressions": 2240,
      "ctr": 0.021,
      "position": 18.8
     },
     {
      "appareil": "DESKTOP",
-     "clics": 15,
-     "impressions": 1487,
-     "ctr": 0.01,
-     "position": 28.7
+     "clics": 17,
+     "impressions": 1505,
+     "ctr": 0.011,
+     "position": 29
     },
     {
      "appareil": "TABLET",
@@ -8900,6 +8906,15 @@
      "ctr": 0,
      "position": 91,
      "page": "https://wanneerkopen.com/vergelijken/iphone-16-of-iphone-15/",
+     "avant": null
+    },
+    {
+     "requete": "iphone 18 pro of iphone 18 pro max",
+     "clics": 0,
+     "impressions": 2,
+     "ctr": 0,
+     "position": 68.5,
+     "page": "https://wanneerkopen.com/vergelijken/iphone-18-pro-max-of-iphone-18-pro/",
      "avant": null
     },
     {
@@ -9603,15 +9618,6 @@
      "position": 50,
      "page": "https://wanneerkopen.com/merk/corsair/",
      "avant": null
-    },
-    {
-     "requete": "corsair xeneon edge kopen",
-     "clics": 0,
-     "impressions": 1,
-     "ctr": 0,
-     "position": 34,
-     "page": "https://wanneerkopen.com/product/corsair-xeneon-edge-14-5-inch-touchscreen-extra-monitor-gaming-dashboard-0840440489887/",
-     "avant": null
     }
    ],
    "pistes": {
@@ -9640,18 +9646,18 @@
      {
       "requete": "dampkap kiezen",
       "clics": 0,
-      "impressions": 17,
+      "impressions": 21,
       "ctr": 0,
-      "position": 95.5,
+      "position": 95.4,
       "page": "https://wanneerkopen.com/beste-moment-om-te-kopen/dampkappen/",
       "avant": null
      },
      {
       "requete": "welke dampkap kopen",
       "clics": 0,
-      "impressions": 16,
+      "impressions": 17,
       "ctr": 0,
-      "position": 84.7,
+      "position": 84.3,
       "page": "https://wanneerkopen.com/beste-moment-om-te-kopen/dampkappen/",
       "avant": null
      },

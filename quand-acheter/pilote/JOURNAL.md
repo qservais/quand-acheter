@@ -24,6 +24,22 @@ Le bilan du lundi ajoute : les 5 chiffres sur 7 jours comparés à la semaine d'
 
 ---
 
+## 2026-12-29 — normal
+
+**État** : ✅ tout tourne. Relevé fait (`lastRun` 29/12 04:28, relevé de 07:50 réussi ; celui de 05:50 annulé, doublon), flux bol (07:46) et flux bol/Awin appliqués (05:50, 06:50, 07:50), publications réussies (06:50, 06:54, 07:54), « Alertes de baisse » et « Liens directs Amazon.fr » réussis, veille de Francky réussie (03:01), les deux sites en 200. Le ticket `alerte` #488 (24/12) est toujours ouvert, sans nouveau commentaire.
+**Chiffres d'hier (28/12)** : 34 visites BE dans Web Analytics (31 la veille) · **44 clics** (28 la veille), nouveau plus haut depuis que les robots sont écartés · 100 % payés (DreamLand 15, Amazon.fr 12, bol 9, Coolblue 6, Joybuy 1, Vanden Borre 1) · relevé ok · publication ok. 35 clics depuis quandacheter.com, 9 depuis wanneerkopen.com. Awin : 1 vente en attente sur 7 jours (DreamLand). bol : 3 ventes ouvertes sur 7 jours (22 au 28/12), rapport importé hier (20:27). Daisycon : 4 programmes acceptés, 0 vente. Objectif ×3 : 44 clics payés (base 56 : ×0,79 ; cible 170) ; 4 ventes sur 7 jours (base 8 : ×0,5 ; cible 24).
+**Contrôle des actions passées** :
+- #466 liens Awin sur wanneerkopen.com — attendu : des clics Awin depuis wanneerkopen.com (0 avant le 22/12) — constaté : 66 clics depuis wanneerkopen.com du 22 au 28/12 (1, 2, 16, 14, 21, 3, 9), surtout DreamLand sur la PS5 Slim (tenu).
+- Contrôle du 29/12 fixé dans `OBJECTIFS.md` (#466 à #473) : zones `baisses`, `soldes`, `comparer`, `guide` — 0 clic sur 7 jours, contre 34 pour `quand`. Les boutons sont bien en ligne (108 sur `/baisses/`, 12 sur `/soldes/`), mais ces pages ont eu 1 à 6 vues chacune sur 7 jours : rien à conclure (pas mesurable ; 2ᵉ contrôle le 5/01, soldes ouvertes). Zone `quand` : la page PS5 met bien DreamLand en tête (tenu).
+- Brickworld (#492, #493) : 82 offres et 278 fiches en ligne, 0 clic depuis le 26/12 (pas encore ; peu de visites sur le rayon LEGO).
+- #489 usage sans robots — 31/12. #437 Conrad — 31/12. #185 soldes — 8/01.
+**Fait aujourd'hui** : rien. Pas de panne, pas de demande ; les soldes commencent le 2/01 et les pages retouchées le 22/12 sont en mesure jusqu'au 5/01.
+**En attente du propriétaire** : rien.
+**Réponses au propriétaire** : aucun commentaire, aucune demande sur la page pilote (`decisions.json` : 14 entrées, dernière le 22/12).
+**Usage** : ordinateur encore envahi de robots (1 616 vues, rebond 95,6 %). Sur téléphone : 357 vues, rebond 15,2 % (20 % hier), 1,43 clic par vue (1,35) ; 46,4 % des clics des fiches au premier écran (43,2 % hier, 35 % avant le 22/12). Pages « Quand acheter » : 71 vues, 1,17 clic par vue (0,69 la semaine d'avant). Les 12 clics morts sur `p.lead` restent dans la fenêtre (une seule journée).
+**Recherche** : 552 clics en 28 jours sur quandacheter.com (552 hier), position 13 ; wanneerkopen.com 64 (63). « solde janvier 2027 belgique » 394 affichages, position 8,9, 0 clic ; « les soldes en belgique 2027 » 52 affichages, 1 clic.
+**Prochaine idée** : le 31/12, contrôles #489 (usage propre ?) et #437 (Conrad) ; si l'usage est lisible, choisir la première retouche des fiches sur téléphone.
+
 ## 2026-12-28 — normal
 
 **État** : ✅ tout tourne. Relevé fait (`lastRun` 28/12 01:36, relevés de 05:50 et 07:50 réussis), flux bol (07:48) et flux bol/Awin appliqués (05:50, 06:50, 07:50), publications réussies (05:53, 07:00, 07:53), « Alertes de baisse » réussie, les deux sites en 200. « Liens directs Amazon.fr » a échoué à 07:05 puis réussi à 07:07. Le ticket `alerte` #488 (veille de Francky, 24/12) est toujours ouvert, sans nouveau commentaire.

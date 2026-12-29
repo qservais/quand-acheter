@@ -168,9 +168,10 @@ for (const f of actifs) {
       if (devise && devise !== "EUR") return;
       if (/used|second|refurb|occasion|reconditionn/i.test(v("etat")[0] ?? "")) return;
       const prix = Math.min(...v("prix").map(montant).filter((x) => x > 0)); if (!(prix > 0 && prix < Infinity)) return;
+      // Format Google : « in stock » ou « in_stock » selon l'annonceur (Joybuy, Simbye).
       // Sans colonne de stock (flux Coolblue), le délai de livraison en tient lieu : « livré demain » oui, « Pre-order » non.
       const st = v("stock").join(" "), liv = v("livraison").join(" ");
-      const stock = col.stock.length ? (/^(1|yes|true|y)$|in ?stock|available|disponible|leverbaar|op voorraad/i.test(st) && !/out ?of ?stock|unavailable|niet/i.test(st) ? 1 : 0)
+      const stock = col.stock.length ? (/^(1|yes|true|y)$|in[ _]?stock|available|disponible|leverbaar|op voorraad/i.test(st) && !/out[ _]?of[ _]?stock|unavailable|niet/i.test(st) ? 1 : 0)
         : liv && !/pre-?order|pr[ée]commande|rupture|indisponible|niet (meer )?leverbaar|uitverkocht|binnenkort/i.test(liv) ? 1 : 0;
       if (belge(f)) {
         const mid = v("mid")[0] || f.mid, nom = v("nom")[0], u = v("lien")[0];

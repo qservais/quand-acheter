@@ -18,6 +18,7 @@ import { SEULS_NL } from "../config/langues.mjs";
 import { MERCHANTS, SEULS_FR } from "../config/merchants.mjs";
 import { CATEGORIES_FLUX, LOT_FLUX } from "../config/categories-flux.mjs";
 import { rayonAdresse } from "../config/listes.mjs";
+import { JOYBUY_FICHES } from "../config/joybuy-fiches.mjs";
 const DOSSIER = process.argv[2];
 if (!DOSSIER) { console.error("usage : node scripts/bol-flux-appliquer.mjs <copie de la branche donnees-bol>"); process.exit(1); }
 // Un point par jour : le dernier prix lu remplace celui du même jour.
@@ -143,6 +144,24 @@ if (ageC < 26) {
   if (total) await ecrire(NLF, JSON.stringify({ rayons: nl.rayons ?? {}, p: Object.fromEntries(Object.entries(nl.p ?? {}).sort(([a], [b]) => a.localeCompare(b))) }, null, 0).replace(/(\],|\{)"(?=[a-z]+-)/g, '$1\n"') + "\n");
   console.log(`[catalogue] relevé de ${cat.genere} : ${relies} fiches reliées par leur lien, ${prix} prix, ${codes} codes-barres ajoutés, ${marques} marques ajoutées, ${total} nouvelles fiches${total ? ` (${Object.entries(crees).map(([k, v]) => `${k} ${v}`).join(", ")})` : ""}`);
 } else console.log(cat ? `[catalogue] relevé trop ancien (${cat.genere}), ignoré` : "[catalogue] pas encore de catalogue du serveur");
+// 4 bis. Fiches Apple de Joybuy (config/joybuy-fiches.mjs) : créées une fois, quand le flux donne prix, stock et photo ; ensuite relevées à l'étape 2.
+// Un code-barres pris entre-temps par la fiche d'un autre magasin : Joybuy y est une offre, pas de seconde fiche.
+if (ageA < 26 && awin.v >= 2) {
+  const joybuy = MERCHANTS.find((x) => x.id === "joybuy" && !x.disabled), { P: TOUT, garder, fermer, n, trouver } = await ouvrir([]);
+  const manquants = joybuy ? JOYBUY_FICHES.filter(([, ean]) => !trouver("joybuy", ean) && !TOUT.has(`joybuy-${ean}`)) : [];
+  if (manquants.length) {
+    const lus = parCode(awin.p), infos = parCode(await json(path.join(DOSSIER, "awin-infos.json"), {})), NLF = path.join(DATA, "nl.json"), nl = await lire(NLF, { rayons: {}, p: {} });
+    for (const [rayon, ean, nom, nomNl] of manquants) {
+      const [prix, stock, url] = lus.get(code(ean))?.[joybuy.awin] ?? [], image = infos.get(code(ean))?.o?.[joybuy.awin]?.i?.[0], id = `joybuy-${ean}`;
+      if (!(prix > 0) || !stock || !image || !joybuy.productUrl.test(url ?? "")) continue;
+      await garder({ id, slug: `${slugify(nom)}-${ean.slice(-7)}`, name: nom, brand: "Apple", image, gtin: ean, url, price: prix, inStock: true }, "joybuy", rayon);
+      if (TOUT.has(id)) { (nl.p ??= {})[id] ??= [nomNl, ""]; P.push(TOUT.get(id)); }
+    }
+    await fermer();
+    if (n.neufs) await ecrire(NLF, JSON.stringify({ rayons: nl.rayons ?? {}, p: Object.fromEntries(Object.entries(nl.p).sort(([a], [b]) => a.localeCompare(b))) }, null, 0).replace(/(\],|\{)"(?=[a-z]+-)/g, '$1\n"') + "\n");
+  }
+  console.log(`[joybuy] ${n.neufs} fiches Apple créées, ${manquants.length - n.neufs} en attente du flux`);
+}
 // 5. Descriptions des marchands Awin (awin-desc.json) : champ « a » de data/specs/NN.json, montré quand bol n'a pas de description.
 //    Puis (6) le reste de la fiche produit des flux (awin-infos.json).
 {
@@ -180,5 +199,5 @@ if (ageC < 26) {
 const MF = path.join(DATA, "meta.json"), meta = await lire(MF, {});
 meta.flux = { ...meta.flux, ...(age < 26 ? { bol: flux.genere } : {}), ...(ageA < 26 && awin.v >= 2 ? { awin: awin.genere } : {}) };
 await fs.writeFile(MF, JSON.stringify(meta, null, 1));
-await fs.writeFile(path.join(DOSSIER, "eans.txt"), [...new Set(P.map((r) => r.gtin))].sort().join("\n") + "\n");
+await fs.writeFile(path.join(DOSSIER, "eans.txt"), [...new Set([...P.map((r) => r.gtin), ...JOYBUY_FICHES.map(([, ean]) => ean)])].sort().join("\n") + "\n");
 for (const f of ["bol-flux.mjs", "awin-flux.mjs"]) await fs.copyFile(path.join(path.dirname(new URL(import.meta.url).pathname), f), path.join(DOSSIER, f));

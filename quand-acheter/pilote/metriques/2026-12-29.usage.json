@@ -1,0 +1,1534 @@
+{
+ "jour": "2026-12-29",
+ "genere": "2026-12-30T05:50:57.159Z",
+ "periode": [
+  "2026-12-23",
+  "2026-12-29"
+ ],
+ "comparaison": [
+  "2026-12-16",
+  "2026-12-22"
+ ],
+ "manque": [],
+ "erreurs": [],
+ "total": {
+  "vues": 1294,
+  "entrees": 1120,
+  "rebond": 73.9,
+  "d50": 62.4,
+  "d75": 59,
+  "d100": 58.2,
+  "secondesParVue": 10,
+  "clicsParVue": 0.56,
+  "morts": 61,
+  "rageurs": 2
+ },
+ "totalAvant": {
+  "vues": 2268,
+  "entrees": 1979,
+  "rebond": 72.1,
+  "d50": 62.3,
+  "d75": 58.9,
+  "d100": 56.5,
+  "secondesParVue": 11,
+  "clicsParVue": 0.48,
+  "morts": 103,
+  "rageurs": 11
+ },
+ "appareils": {
+  "tablette": {
+   "vues": 8,
+   "entrees": 6,
+   "rebond": 0,
+   "d50": 12.5,
+   "d75": 0,
+   "d100": 0,
+   "secondesParVue": 21,
+   "clicsParVue": 1.75,
+   "morts": 0,
+   "rageurs": 0
+  },
+  "ordinateur": {
+   "vues": 907,
+   "entrees": 847,
+   "rebond": 93.2,
+   "d50": 84.6,
+   "d75": 81.8,
+   "d100": 81.3,
+   "secondesParVue": 6,
+   "clicsParVue": 0.2,
+   "morts": 37,
+   "rageurs": 0
+  },
+  "telephone": {
+   "vues": 379,
+   "entrees": 267,
+   "rebond": 14.6,
+   "d50": 10.3,
+   "d75": 5.8,
+   "d100": 4.2,
+   "secondesParVue": 21,
+   "clicsParVue": 1.41,
+   "morts": 24,
+   "rageurs": 2
+  }
+ },
+ "modeles": [
+  {
+   "modele": "/produit/*",
+   "pages": 852,
+   "vues": 1007,
+   "entrees": 895,
+   "rebond": 80.1,
+   "d50": 68.1,
+   "d75": 66,
+   "d100": 65.3,
+   "secondesParVue": 9,
+   "clicsParVue": 0.46,
+   "morts": 27,
+   "rageurs": 2,
+   "avant": {
+    "vues": 1768,
+    "rebond": 77.5,
+    "d75": 66.7,
+    "clicsParVue": 0.43
+   }
+  },
+  {
+   "modele": "/quand-acheter/*",
+   "pages": 26,
+   "vues": 95,
+   "entrees": 86,
+   "rebond": 17.4,
+   "d50": 10.5,
+   "d75": 2.1,
+   "d100": 1.1,
+   "secondesParVue": 21,
+   "clicsParVue": 1.19,
+   "morts": 17,
+   "rageurs": 0,
+   "avant": {
+    "vues": 60,
+    "rebond": 27.5,
+    "d75": 6.7,
+    "clicsParVue": 0.55
+   }
+  },
+  {
+   "modele": "/meilleur-moment-pour-acheter/*",
+   "pages": 20,
+   "vues": 45,
+   "entrees": 41,
+   "rebond": 87.8,
+   "d50": 80,
+   "d75": 77.8,
+   "d100": 75.6,
+   "secondesParVue": 10,
+   "clicsParVue": 0.64,
+   "morts": 14,
+   "rageurs": 0,
+   "avant": {
+    "vues": 90,
+    "rebond": 35.1,
+    "d75": 15.6,
+    "clicsParVue": 0.86
+   }
+  },
+  {
+   "modele": "autre",
+   "pages": 40,
+   "vues": 42,
+   "entrees": 33,
+   "rebond": 87.9,
+   "d50": 66.7,
+   "d75": 61.9,
+   "d100": 61.9,
+   "secondesParVue": 14,
+   "clicsParVue": 0.26,
+   "morts": 0,
+   "rageurs": 0,
+   "avant": {
+    "vues": 138,
+    "rebond": 73.1,
+    "d75": 59.4,
+    "clicsParVue": 0.51
+   }
+  },
+  {
+   "modele": "/",
+   "pages": 2,
+   "vues": 30,
+   "entrees": 24,
+   "rebond": 29.2,
+   "d50": 6.7,
+   "d75": 6.7,
+   "d100": 6.7,
+   "secondesParVue": 9,
+   "clicsParVue": 0.87,
+   "morts": 1,
+   "rageurs": 0,
+   "avant": {
+    "vues": 73,
+    "rebond": 42.6,
+    "d75": 4.1,
+    "clicsParVue": 0.67
+   }
+  },
+  {
+   "modele": "/produits/",
+   "pages": 1,
+   "vues": 20,
+   "entrees": 0,
+   "rebond": null,
+   "d50": 95,
+   "d75": 70,
+   "d100": 65,
+   "secondesParVue": 26,
+   "clicsParVue": 2.45,
+   "morts": 1,
+   "rageurs": 0,
+   "avant": {
+    "vues": 18,
+    "rebond": 0,
+    "d75": 83.3,
+    "clicsParVue": 1.33
+   }
+  },
+  {
+   "modele": "/meilleur/*",
+   "pages": 10,
+   "vues": 17,
+   "entrees": 14,
+   "rebond": 35.7,
+   "d50": 35.3,
+   "d75": 5.9,
+   "d100": 5.9,
+   "secondesParVue": 12,
+   "clicsParVue": 0.53,
+   "morts": 0,
+   "rageurs": 0,
+   "avant": {
+    "vues": 21,
+    "rebond": 47.4,
+    "d75": 19,
+    "clicsParVue": 0.43
+   }
+  },
+  {
+   "modele": "/marque/*",
+   "pages": 13,
+   "vues": 13,
+   "entrees": 13,
+   "rebond": 76.9,
+   "d50": 76.9,
+   "d75": 76.9,
+   "d100": 76.9,
+   "secondesParVue": 6,
+   "clicsParVue": 0,
+   "morts": 0,
+   "rageurs": 0,
+   "avant": {
+    "vues": 3,
+    "rebond": 100,
+    "d75": 66.7,
+    "clicsParVue": 0.33
+   }
+  },
+  {
+   "modele": "/soldes/*",
+   "pages": 4,
+   "vues": 5,
+   "entrees": 5,
+   "rebond": 80,
+   "d50": 60,
+   "d75": 60,
+   "d100": 60,
+   "secondesParVue": 4,
+   "clicsParVue": 0,
+   "morts": 0,
+   "rageurs": 0,
+   "avant": {
+    "vues": 17,
+    "rebond": 60,
+    "d75": 52.9,
+    "clicsParVue": 0.12
+   }
+  },
+  {
+   "modele": "/comparer/*",
+   "pages": 4,
+   "vues": 5,
+   "entrees": 5,
+   "rebond": 40,
+   "d50": 60,
+   "d75": 40,
+   "d100": 40,
+   "secondesParVue": 20,
+   "clicsParVue": 0.8,
+   "morts": 0,
+   "rageurs": 0,
+   "avant": {
+    "vues": 14,
+    "rebond": 53.8,
+    "d75": 35.7,
+    "clicsParVue": 0.36
+   }
+  },
+  {
+   "modele": "/baisses/",
+   "pages": 1,
+   "vues": 4,
+   "entrees": 0,
+   "rebond": null,
+   "d50": 0,
+   "d75": 0,
+   "d100": 0,
+   "secondesParVue": 24,
+   "clicsParVue": 1.5,
+   "morts": 1,
+   "rageurs": 0,
+   "avant": {
+    "vues": 5,
+    "rebond": null,
+    "d75": 20,
+    "clicsParVue": 0.6
+   }
+  },
+  {
+   "modele": "/guides/*",
+   "pages": 3,
+   "vues": 3,
+   "entrees": 2,
+   "rebond": 50,
+   "d50": 0,
+   "d75": 0,
+   "d100": 0,
+   "secondesParVue": 32,
+   "clicsParVue": 0.33,
+   "morts": 0,
+   "rageurs": 0,
+   "avant": {
+    "vues": 27,
+    "rebond": 25,
+    "d75": 33.3,
+    "clicsParVue": 1.04
+   }
+  },
+  {
+   "modele": "/selection/*",
+   "pages": 2,
+   "vues": 2,
+   "entrees": 2,
+   "rebond": 100,
+   "d50": 50,
+   "d75": 50,
+   "d100": 50,
+   "secondesParVue": 5,
+   "clicsParVue": 0,
+   "morts": 0,
+   "rageurs": 0,
+   "avant": {
+    "vues": 16,
+    "rebond": 42.9,
+    "d75": 18.8,
+    "clicsParVue": 0.75
+   }
+  },
+  {
+   "modele": "/soldes/",
+   "pages": 1,
+   "vues": 1,
+   "entrees": 0,
+   "rebond": null,
+   "d50": 0,
+   "d75": 0,
+   "d100": 0,
+   "secondesParVue": 9,
+   "clicsParVue": 2,
+   "morts": 0,
+   "rageurs": 0,
+   "avant": {
+    "vues": 4,
+    "rebond": 25,
+    "d75": 0,
+    "clicsParVue": 0.5
+   }
+  },
+  {
+   "modele": "/quand-acheter/",
+   "pages": 1,
+   "vues": 1,
+   "entrees": 0,
+   "rebond": null,
+   "d50": 100,
+   "d75": 100,
+   "d100": 0,
+   "secondesParVue": 38,
+   "clicsParVue": 6,
+   "morts": 0,
+   "rageurs": 0,
+   "avant": {
+    "vues": 1,
+    "rebond": null,
+    "d75": 0,
+    "clicsParVue": 2
+   }
+  },
+  {
+   "modele": "/moins-cher/",
+   "pages": 1,
+   "vues": 1,
+   "entrees": 0,
+   "rebond": null,
+   "d50": 0,
+   "d75": 0,
+   "d100": 0,
+   "secondesParVue": 1,
+   "clicsParVue": 0,
+   "morts": 0,
+   "rageurs": 0,
+   "avant": null
+  },
+  {
+   "modele": "/methodologie/",
+   "pages": 1,
+   "vues": 1,
+   "entrees": 0,
+   "rebond": null,
+   "d50": 100,
+   "d75": 100,
+   "d100": 100,
+   "secondesParVue": 77,
+   "clicsParVue": 0,
+   "morts": 0,
+   "rageurs": 0,
+   "avant": {
+    "vues": 1,
+    "rebond": 100,
+    "d75": 0,
+    "clicsParVue": 0
+   }
+  },
+  {
+   "modele": "/mes-produits/",
+   "pages": 1,
+   "vues": 1,
+   "entrees": 0,
+   "rebond": null,
+   "d50": 100,
+   "d75": 100,
+   "d100": 100,
+   "secondesParVue": 1,
+   "clicsParVue": 1,
+   "morts": 0,
+   "rageurs": 0,
+   "avant": {
+    "vues": 2,
+    "rebond": null,
+    "d75": 100,
+    "clicsParVue": 1.5
+   }
+  },
+  {
+   "modele": "/contact/",
+   "pages": 1,
+   "vues": 1,
+   "entrees": 0,
+   "rebond": null,
+   "d50": 0,
+   "d75": 0,
+   "d100": 0,
+   "secondesParVue": 3,
+   "clicsParVue": 0,
+   "morts": 0,
+   "rageurs": 0,
+   "avant": null
+  }
+ ],
+ "pagesRebond": [
+  {
+   "site": "wanneerkopen.com",
+   "page": "/beste-moment-om-te-kopen/kledingkasten/",
+   "modele": "/meilleur-moment-pour-acheter/*",
+   "vues": 10,
+   "entrees": 10,
+   "rebond": 90,
+   "d50": 100,
+   "d75": 100,
+   "d100": 100,
+   "secondesParVue": 7,
+   "clicsParVue": 0,
+   "morts": 0,
+   "rageurs": 0
+  },
+  {
+   "site": "wanneerkopen.com",
+   "page": "/wanneer-kopen/switch-2/",
+   "modele": "/quand-acheter/*",
+   "vues": 6,
+   "entrees": 6,
+   "rebond": 33.3,
+   "d50": 0,
+   "d75": 0,
+   "d100": 0,
+   "secondesParVue": 6,
+   "clicsParVue": 0.67,
+   "morts": 0,
+   "rageurs": 0
+  },
+  {
+   "site": "quandacheter.com",
+   "page": "/produit/sony-playstation-5-slim-noir-blanc-16384-mo-gddr6-448-go-s-amd-0711719581116/",
+   "modele": "/produit/*",
+   "vues": 9,
+   "entrees": 8,
+   "rebond": 25,
+   "d50": 11.1,
+   "d75": 0,
+   "d100": 0,
+   "secondesParVue": 12,
+   "clicsParVue": 1.11,
+   "morts": 1,
+   "rageurs": 0
+  },
+  {
+   "site": "quandacheter.com",
+   "page": "/",
+   "modele": "/",
+   "vues": 25,
+   "entrees": 20,
+   "rebond": 20,
+   "d50": 4,
+   "d75": 4,
+   "d100": 4,
+   "secondesParVue": 9,
+   "clicsParVue": 0.96,
+   "morts": 1,
+   "rageurs": 0
+  },
+  {
+   "site": "wanneerkopen.com",
+   "page": "/wanneer-kopen/samsung-galaxy-s26-ultra/",
+   "modele": "/quand-acheter/*",
+   "vues": 5,
+   "entrees": 5,
+   "rebond": 20,
+   "d50": 20,
+   "d75": 0,
+   "d100": 0,
+   "secondesParVue": 10,
+   "clicsParVue": 0.6,
+   "morts": 0,
+   "rageurs": 0
+  },
+  {
+   "site": "quandacheter.com",
+   "page": "/quand-acheter/iphone/",
+   "modele": "/quand-acheter/*",
+   "vues": 5,
+   "entrees": 5,
+   "rebond": 20,
+   "d50": 0,
+   "d75": 0,
+   "d100": 0,
+   "secondesParVue": 9,
+   "clicsParVue": 0.8,
+   "morts": 0,
+   "rageurs": 0
+  },
+  {
+   "site": "quandacheter.com",
+   "page": "/produit/xgimi-mogo-4-965677/",
+   "modele": "/produit/*",
+   "vues": 6,
+   "entrees": 6,
+   "rebond": 16.7,
+   "d50": 0,
+   "d75": 0,
+   "d100": 0,
+   "secondesParVue": 4,
+   "clicsParVue": 0.83,
+   "morts": 0,
+   "rageurs": 0
+  },
+  {
+   "site": "quandacheter.com",
+   "page": "/meilleur/coffret-dresseur-elite-pokemon/",
+   "modele": "/meilleur/*",
+   "vues": 6,
+   "entrees": 6,
+   "rebond": 16.7,
+   "d50": 33.3,
+   "d75": 0,
+   "d100": 0,
+   "secondesParVue": 15,
+   "clicsParVue": 0.5,
+   "morts": 0,
+   "rageurs": 0
+  },
+  {
+   "site": "wanneerkopen.com",
+   "page": "/product/playstation-5-slim-digital-edition-941836/",
+   "modele": "/produit/*",
+   "vues": 47,
+   "entrees": 43,
+   "rebond": 4.7,
+   "d50": 8.5,
+   "d75": 6.4,
+   "d100": 2.1,
+   "secondesParVue": 23,
+   "clicsParVue": 1.91,
+   "morts": 5,
+   "rageurs": 1
+  },
+  {
+   "site": "wanneerkopen.com",
+   "page": "/wanneer-kopen/ps5/",
+   "modele": "/quand-acheter/*",
+   "vues": 32,
+   "entrees": 32,
+   "rebond": 3.1,
+   "d50": 6.3,
+   "d75": 0,
+   "d100": 0,
+   "secondesParVue": 17,
+   "clicsParVue": 1.25,
+   "morts": 4,
+   "rageurs": 0
+  },
+  {
+   "site": "quandacheter.com",
+   "page": "/produit/playstation-5-slim-digital-edition-941836/",
+   "modele": "/produit/*",
+   "vues": 15,
+   "entrees": 11,
+   "rebond": 0,
+   "d50": 13.3,
+   "d75": 0,
+   "d100": 0,
+   "secondesParVue": 45,
+   "clicsParVue": 1.73,
+   "morts": 0,
+   "rageurs": 0
+  },
+  {
+   "site": "wanneerkopen.com",
+   "page": "/wanneer-kopen/iphone-17/",
+   "modele": "/quand-acheter/*",
+   "vues": 6,
+   "entrees": 6,
+   "rebond": 0,
+   "d50": 16.7,
+   "d75": 0,
+   "d100": 0,
+   "secondesParVue": 42,
+   "clicsParVue": 1.67,
+   "morts": 0,
+   "rageurs": 0
+  },
+  {
+   "site": "quandacheter.com",
+   "page": "/quand-acheter/ps5/",
+   "modele": "/quand-acheter/*",
+   "vues": 12,
+   "entrees": 6,
+   "rebond": 0,
+   "d50": 25,
+   "d75": 0,
+   "d100": 0,
+   "secondesParVue": 27,
+   "clicsParVue": 2.75,
+   "morts": 13,
+   "rageurs": 0
+  },
+  {
+   "site": "quandacheter.com",
+   "page": "/produit/pokemon-30e-anniversaire-elite-trainer-box-fr-02416700/",
+   "modele": "/produit/*",
+   "vues": 8,
+   "entrees": 5,
+   "rebond": 0,
+   "d50": 0,
+   "d75": 0,
+   "d100": 0,
+   "secondesParVue": 11,
+   "clicsParVue": 1.38,
+   "morts": 0,
+   "rageurs": 0
+  }
+ ],
+ "pagesVues": [
+  {
+   "site": "wanneerkopen.com",
+   "page": "/product/playstation-5-slim-digital-edition-941836/",
+   "modele": "/produit/*",
+   "vues": 47,
+   "entrees": 43,
+   "rebond": 4.7,
+   "d50": 8.5,
+   "d75": 6.4,
+   "d100": 2.1,
+   "secondesParVue": 23,
+   "clicsParVue": 1.91,
+   "morts": 5,
+   "rageurs": 1
+  },
+  {
+   "site": "wanneerkopen.com",
+   "page": "/wanneer-kopen/ps5/",
+   "modele": "/quand-acheter/*",
+   "vues": 32,
+   "entrees": 32,
+   "rebond": 3.1,
+   "d50": 6.3,
+   "d75": 0,
+   "d100": 0,
+   "secondesParVue": 17,
+   "clicsParVue": 1.25,
+   "morts": 4,
+   "rageurs": 0
+  },
+  {
+   "site": "quandacheter.com",
+   "page": "/",
+   "modele": "/",
+   "vues": 25,
+   "entrees": 20,
+   "rebond": 20,
+   "d50": 4,
+   "d75": 4,
+   "d100": 4,
+   "secondesParVue": 9,
+   "clicsParVue": 0.96,
+   "morts": 1,
+   "rageurs": 0
+  },
+  {
+   "site": "quandacheter.com",
+   "page": "/produits/",
+   "modele": "/produits/",
+   "vues": 20,
+   "entrees": 0,
+   "rebond": null,
+   "d50": 95,
+   "d75": 70,
+   "d100": 65,
+   "secondesParVue": 26,
+   "clicsParVue": 2.45,
+   "morts": 1,
+   "rageurs": 0
+  },
+  {
+   "site": "quandacheter.com",
+   "page": "/produit/playstation-5-slim-digital-edition-941836/",
+   "modele": "/produit/*",
+   "vues": 15,
+   "entrees": 11,
+   "rebond": 0,
+   "d50": 13.3,
+   "d75": 0,
+   "d100": 0,
+   "secondesParVue": 45,
+   "clicsParVue": 1.73,
+   "morts": 0,
+   "rageurs": 0
+  },
+  {
+   "site": "quandacheter.com",
+   "page": "/quand-acheter/ps5/",
+   "modele": "/quand-acheter/*",
+   "vues": 12,
+   "entrees": 6,
+   "rebond": 0,
+   "d50": 25,
+   "d75": 0,
+   "d100": 0,
+   "secondesParVue": 27,
+   "clicsParVue": 2.75,
+   "morts": 13,
+   "rageurs": 0
+  },
+  {
+   "site": "wanneerkopen.com",
+   "page": "/beste-moment-om-te-kopen/kledingkasten/",
+   "modele": "/meilleur-moment-pour-acheter/*",
+   "vues": 10,
+   "entrees": 10,
+   "rebond": 90,
+   "d50": 100,
+   "d75": 100,
+   "d100": 100,
+   "secondesParVue": 7,
+   "clicsParVue": 0,
+   "morts": 0,
+   "rageurs": 0
+  },
+  {
+   "site": "quandacheter.com",
+   "page": "/produit/sony-playstation-5-slim-noir-blanc-16384-mo-gddr6-448-go-s-amd-0711719581116/",
+   "modele": "/produit/*",
+   "vues": 9,
+   "entrees": 8,
+   "rebond": 25,
+   "d50": 11.1,
+   "d75": 0,
+   "d100": 0,
+   "secondesParVue": 12,
+   "clicsParVue": 1.11,
+   "morts": 1,
+   "rageurs": 0
+  },
+  {
+   "site": "quandacheter.com",
+   "page": "/produit/pokemon-30e-anniversaire-elite-trainer-box-fr-02416700/",
+   "modele": "/produit/*",
+   "vues": 8,
+   "entrees": 5,
+   "rebond": 0,
+   "d50": 0,
+   "d75": 0,
+   "d100": 0,
+   "secondesParVue": 11,
+   "clicsParVue": 1.38,
+   "morts": 0,
+   "rageurs": 0
+  },
+  {
+   "site": "quandacheter.com",
+   "page": "/produit/set-de-casseroles-demeyere-industry-5-4-pieces-acier-inoxydable-5412191670040/",
+   "modele": "/produit/*",
+   "vues": 7,
+   "entrees": 2,
+   "rebond": 0,
+   "d50": 0,
+   "d75": 0,
+   "d100": 0,
+   "secondesParVue": 11,
+   "clicsParVue": 1,
+   "morts": 0,
+   "rageurs": 0
+  },
+  {
+   "site": "quandacheter.com",
+   "page": "/meilleur/coffret-dresseur-elite-pokemon/",
+   "modele": "/meilleur/*",
+   "vues": 6,
+   "entrees": 6,
+   "rebond": 16.7,
+   "d50": 33.3,
+   "d75": 0,
+   "d100": 0,
+   "secondesParVue": 15,
+   "clicsParVue": 0.5,
+   "morts": 0,
+   "rageurs": 0
+  },
+  {
+   "site": "quandacheter.com",
+   "page": "/produit/xgimi-mogo-4-965677/",
+   "modele": "/produit/*",
+   "vues": 6,
+   "entrees": 6,
+   "rebond": 16.7,
+   "d50": 0,
+   "d75": 0,
+   "d100": 0,
+   "secondesParVue": 4,
+   "clicsParVue": 0.83,
+   "morts": 0,
+   "rageurs": 0
+  },
+  {
+   "site": "wanneerkopen.com",
+   "page": "/product/playstation-5-disc-edition-slim-bundel-met-2-dualsense-draadloze-0711719581116/",
+   "modele": "/produit/*",
+   "vues": 6,
+   "entrees": 0,
+   "rebond": null,
+   "d50": 16.7,
+   "d75": 0,
+   "d100": 0,
+   "secondesParVue": 30,
+   "clicsParVue": 1.67,
+   "morts": 0,
+   "rageurs": 0
+  },
+  {
+   "site": "wanneerkopen.com",
+   "page": "/wanneer-kopen/iphone-17/",
+   "modele": "/quand-acheter/*",
+   "vues": 6,
+   "entrees": 6,
+   "rebond": 0,
+   "d50": 16.7,
+   "d75": 0,
+   "d100": 0,
+   "secondesParVue": 42,
+   "clicsParVue": 1.67,
+   "morts": 0,
+   "rageurs": 0
+  },
+  {
+   "site": "wanneerkopen.com",
+   "page": "/wanneer-kopen/switch-2/",
+   "modele": "/quand-acheter/*",
+   "vues": 6,
+   "entrees": 6,
+   "rebond": 33.3,
+   "d50": 0,
+   "d75": 0,
+   "d100": 0,
+   "secondesParVue": 6,
+   "clicsParVue": 0.67,
+   "morts": 0,
+   "rageurs": 0
+  },
+  {
+   "site": "quandacheter.com",
+   "page": "/produit/samsung-galaxy-watch-ultra-2-lte-argent-vert-titane-47-mm-982094/",
+   "modele": "/produit/*",
+   "vues": 5,
+   "entrees": 2,
+   "rebond": 50,
+   "d50": 0,
+   "d75": 0,
+   "d100": 0,
+   "secondesParVue": 9,
+   "clicsParVue": 0.6,
+   "morts": 0,
+   "rageurs": 0
+  },
+  {
+   "site": "quandacheter.com",
+   "page": "/quand-acheter/iphone/",
+   "modele": "/quand-acheter/*",
+   "vues": 5,
+   "entrees": 5,
+   "rebond": 20,
+   "d50": 0,
+   "d75": 0,
+   "d100": 0,
+   "secondesParVue": 9,
+   "clicsParVue": 0.8,
+   "morts": 0,
+   "rageurs": 0
+  },
+  {
+   "site": "wanneerkopen.com",
+   "page": "/",
+   "modele": "/",
+   "vues": 5,
+   "entrees": 4,
+   "rebond": 75,
+   "d50": 20,
+   "d75": 20,
+   "d100": 20,
+   "secondesParVue": 9,
+   "clicsParVue": 0.4,
+   "morts": 0,
+   "rageurs": 0
+  },
+  {
+   "site": "wanneerkopen.com",
+   "page": "/wanneer-kopen/samsung-galaxy-s26-ultra/",
+   "modele": "/quand-acheter/*",
+   "vues": 5,
+   "entrees": 5,
+   "rebond": 20,
+   "d50": 20,
+   "d75": 0,
+   "d100": 0,
+   "secondesParVue": 10,
+   "clicsParVue": 0.6,
+   "morts": 0,
+   "rageurs": 0
+  },
+  {
+   "site": "quandacheter.com",
+   "page": "/baisses/",
+   "modele": "/baisses/",
+   "vues": 4,
+   "entrees": 0,
+   "rebond": null,
+   "d50": 0,
+   "d75": 0,
+   "d100": 0,
+   "secondesParVue": 24,
+   "clicsParVue": 1.5,
+   "morts": 1,
+   "rageurs": 0
+  }
+ ],
+ "zones": [
+  {
+   "modele": "/produit/*",
+   "cible": "z:liste",
+   "clics": 96
+  },
+  {
+   "modele": "/produit/*",
+   "cible": "button.pp-fl",
+   "clics": 49
+  },
+  {
+   "modele": "/produit/*",
+   "cible": ".pp-thumbs button",
+   "clics": 47
+  },
+  {
+   "modele": "/quand-acheter/*",
+   "cible": "z:quand",
+   "clics": 47
+  },
+  {
+   "modele": "/produit/*",
+   "cible": "z:barre",
+   "clics": 35
+  },
+  {
+   "modele": "/produit/*",
+   "cible": "a.pp-vers",
+   "clics": 26
+  },
+  {
+   "modele": "/produit/*",
+   "cible": ".pp-opt a",
+   "clics": 25
+  },
+  {
+   "modele": "/produit/*",
+   "cible": "z:amazon",
+   "clics": 25
+  },
+  {
+   "modele": "/produits/",
+   "cible": "a.product",
+   "clics": 23
+  },
+  {
+   "modele": "/produit/*",
+   "cible": ".qc-ranges button",
+   "clics": 16
+  },
+  {
+   "modele": "/produits/",
+   "cible": "#f",
+   "clics": 14
+  },
+  {
+   "modele": "/quand-acheter/*",
+   "cible": ".acc summary",
+   "clics": 14
+  },
+  {
+   "modele": "/produit/*",
+   "cible": "button.pp-zoom",
+   "clics": 12
+  },
+  {
+   "modele": "/",
+   "cible": "#q",
+   "clics": 11
+  },
+  {
+   "modele": "/produit/*",
+   "cible": "button.hd-b",
+   "clics": 10
+  },
+  {
+   "modele": "/produit/*",
+   "cible": "div.qc-plot",
+   "clics": 10
+  },
+  {
+   "modele": "/quand-acheter/*",
+   "cible": "a.product",
+   "clics": 10
+  },
+  {
+   "modele": "/produit/*",
+   "cible": "#dq",
+   "clics": 9
+  },
+  {
+   "modele": "/quand-acheter/*",
+   "cible": "#qa-prix a",
+   "clics": 9
+  },
+  {
+   "modele": "/produit/*",
+   "cible": "a.pp-gauge",
+   "clics": 8
+  },
+  {
+   "modele": "/produit/*",
+   "cible": "z:barre-haut",
+   "clics": 8
+  },
+  {
+   "modele": "/quand-acheter/*",
+   "cible": "div.qa-wrap",
+   "clics": 8
+  },
+  {
+   "modele": "/meilleur-moment-pour-acheter/*",
+   "cible": ".sel button",
+   "clics": 6
+  },
+  {
+   "modele": "/produit/*",
+   "cible": ".acc summary",
+   "clics": 6
+  },
+  {
+   "modele": "/produit/*",
+   "cible": "button.pp-x",
+   "clics": 6
+  },
+  {
+   "modele": "/produit/*",
+   "cible": "z:phrase",
+   "clics": 6
+  },
+  {
+   "modele": "/produit/*",
+   "cible": "#f-dq a",
+   "clics": 5
+  },
+  {
+   "modele": "/produit/*",
+   "cible": ".bandeau a",
+   "clics": 5
+  },
+  {
+   "modele": "/",
+   "cible": "#hq",
+   "clics": 4
+  },
+  {
+   "modele": "/meilleur/*",
+   "cible": "a.product",
+   "clics": 4
+  },
+  {
+   "modele": "/produit/*",
+   "cible": "button.enc-x",
+   "clics": 4
+  },
+  {
+   "modele": "/quand-acheter/",
+   "cible": ".uv-r label",
+   "clics": 4
+  },
+  {
+   "modele": "/comparer/*",
+   "cible": ".acc summary",
+   "clics": 3
+  },
+  {
+   "modele": "/meilleur/*",
+   "cible": ".dv a",
+   "clics": 3
+  },
+  {
+   "modele": "/produit/*",
+   "cible": "#hq",
+   "clics": 3
+  },
+  {
+   "modele": "/produit/*",
+   "cible": ".chips a",
+   "clics": 3
+  },
+  {
+   "modele": "/produit/*",
+   "cible": "a.brand",
+   "clics": 3
+  },
+  {
+   "modele": "/produit/*",
+   "cible": "button.menu-x",
+   "clics": 3
+  },
+  {
+   "modele": "/produit/*",
+   "cible": "div.qc-table",
+   "clics": 3
+  },
+  {
+   "modele": "/produits/",
+   "cible": ".fb button",
+   "clics": 3
+  }
+ ],
+ "jamaisClics": [
+  {
+   "modele": "/produit/*",
+   "cible": ".foot a",
+   "affichages": 207
+  },
+  {
+   "modele": "/produit/*",
+   "cible": "a.product",
+   "affichages": 207
+  },
+  {
+   "modele": "/produit/*",
+   "cible": "a.skip",
+   "affichages": 207
+  },
+  {
+   "modele": "/produit/*",
+   "cible": ".pp-crumb a",
+   "affichages": 206
+  },
+  {
+   "modele": "/produit/*",
+   "cible": ".pp-facts a",
+   "affichages": 206
+  },
+  {
+   "modele": "/produit/*",
+   "cible": ".pp-next a",
+   "affichages": 206
+  },
+  {
+   "modele": "/produit/*",
+   "cible": ".pp-preuve a",
+   "affichages": 206
+  },
+  {
+   "modele": "/produit/*",
+   "cible": ".foot-d summary",
+   "affichages": 180
+  },
+  {
+   "modele": "/produit/*",
+   "cible": ".foot-r a",
+   "affichages": 178
+  },
+  {
+   "modele": "/produit/*",
+   "cible": "#f-hq label",
+   "affichages": 149
+  },
+  {
+   "modele": "/produit/*",
+   "cible": "a.bd-b",
+   "affichages": 149
+  },
+  {
+   "modele": "/produit/*",
+   "cible": "a.bd-s",
+   "affichages": 149
+  },
+  {
+   "modele": "/produit/*",
+   "cible": "button.dock-b",
+   "affichages": 149
+  },
+  {
+   "modele": "/produit/*",
+   "cible": ".bn-dots button",
+   "affichages": 148
+  },
+  {
+   "modele": "/produit/*",
+   "cible": "a.bn-s",
+   "affichages": 148
+  },
+  {
+   "modele": "/produit/*",
+   "cible": "button.on",
+   "affichages": 148
+  },
+  {
+   "modele": "/produit/*",
+   "cible": "button.bd-p",
+   "affichages": 142
+  },
+  {
+   "modele": "/produit/*",
+   "cible": "button.enc-o",
+   "affichages": 130
+  },
+  {
+   "modele": "/produit/*",
+   "cible": "z:banniere-fiche",
+   "affichages": 106
+  },
+  {
+   "modele": "/produit/*",
+   "cible": ".pp-fam a",
+   "affichages": 55
+  },
+  {
+   "modele": "/quand-acheter/*",
+   "cible": ".bandeau a",
+   "affichages": 18
+  },
+  {
+   "modele": "/quand-acheter/*",
+   "cible": ".chips a",
+   "affichages": 18
+  },
+  {
+   "modele": "/quand-acheter/*",
+   "cible": ".foot a",
+   "affichages": 18
+  },
+  {
+   "modele": "/quand-acheter/*",
+   "cible": ".pp-crumb a",
+   "affichages": 18
+  },
+  {
+   "modele": "/quand-acheter/*",
+   "cible": "a.brand",
+   "affichages": 18
+  }
+ ],
+ "frustrations": [
+  {
+   "modele": "/meilleur-moment-pour-acheter/*",
+   "cible": "p.lead",
+   "morts": 14,
+   "rageurs": 0
+  },
+  {
+   "modele": "/quand-acheter/*",
+   "cible": "p.lead",
+   "morts": 12,
+   "rageurs": 0
+  },
+  {
+   "modele": "/produit/*",
+   "cible": "html.lo2LrW_variable",
+   "morts": 9,
+   "rageurs": 2
+  },
+  {
+   "modele": "/produit/*",
+   "cible": "div.pp-info",
+   "morts": 5,
+   "rageurs": 0
+  },
+  {
+   "modele": "/produit/*",
+   "cible": "header.site-head",
+   "morts": 3,
+   "rageurs": 0
+  },
+  {
+   "modele": "/quand-acheter/*",
+   "cible": "p.qa-vd",
+   "morts": 3,
+   "rageurs": 0
+  },
+  {
+   "modele": "/produit/*",
+   "cible": "#contenu",
+   "morts": 2,
+   "rageurs": 0
+  },
+  {
+   "modele": "/produit/*",
+   "cible": "div.pp-thumbs",
+   "morts": 2,
+   "rageurs": 0
+  },
+  {
+   "modele": "/produit/*",
+   "cible": "img.pp-g",
+   "morts": 2,
+   "rageurs": 0
+  },
+  {
+   "modele": "/",
+   "cible": "section.hero",
+   "morts": 1,
+   "rageurs": 0
+  },
+  {
+   "modele": "/baisses/",
+   "cible": "div.products",
+   "morts": 1,
+   "rageurs": 0
+  },
+  {
+   "modele": "/produit/*",
+   "cible": "div.pp",
+   "morts": 1,
+   "rageurs": 0
+  },
+  {
+   "modele": "/produit/*",
+   "cible": "figure.qc",
+   "morts": 1,
+   "rageurs": 0
+  },
+  {
+   "modele": "/produit/*",
+   "cible": "nav.pp-crumb",
+   "morts": 1,
+   "rageurs": 0
+  },
+  {
+   "modele": "/produit/*",
+   "cible": "ul.qc-legend",
+   "morts": 1,
+   "rageurs": 0
+  }
+ ],
+ "hauteurs": [
+  {
+   "modele": "/produit/*",
+   "appareil": "telephone",
+   "clics": 352,
+   "premierEcran": 47.2,
+   "deuxiemeEcran": 37.8,
+   "ecrans3a4": 12.8,
+   "auDela": 2.3
+  },
+  {
+   "modele": "/produit/*",
+   "appareil": "ordinateur",
+   "clics": 80,
+   "premierEcran": 57.5,
+   "deuxiemeEcran": 38.8,
+   "ecrans3a4": 2.5,
+   "auDela": 1.3
+  },
+  {
+   "modele": "/quand-acheter/*",
+   "appareil": "telephone",
+   "clics": 76,
+   "premierEcran": 59.2,
+   "deuxiemeEcran": 6.6,
+   "ecrans3a4": 14.5,
+   "auDela": 19.7
+  },
+  {
+   "modele": "/produits/",
+   "appareil": "telephone",
+   "clics": 36,
+   "premierEcran": 80.6,
+   "deuxiemeEcran": 13.9,
+   "ecrans3a4": 5.6,
+   "auDela": 0
+  },
+  {
+   "modele": "/quand-acheter/*",
+   "appareil": "ordinateur",
+   "clics": 19,
+   "premierEcran": 31.6,
+   "deuxiemeEcran": 0,
+   "ecrans3a4": 5.3,
+   "auDela": 63.2
+  },
+  {
+   "modele": "/",
+   "appareil": "telephone",
+   "clics": 17,
+   "premierEcran": 94.1,
+   "deuxiemeEcran": 0,
+   "ecrans3a4": 5.9,
+   "auDela": 0
+  },
+  {
+   "modele": "/meilleur-moment-pour-acheter/*",
+   "appareil": "ordinateur",
+   "clics": 14,
+   "premierEcran": 50,
+   "deuxiemeEcran": 14.3,
+   "ecrans3a4": 21.4,
+   "auDela": 14.3
+  },
+  {
+   "modele": "/produits/",
+   "appareil": "ordinateur",
+   "clics": 12,
+   "premierEcran": 25,
+   "deuxiemeEcran": 33.3,
+   "ecrans3a4": 25,
+   "auDela": 16.7
+  },
+  {
+   "modele": "autre",
+   "appareil": "telephone",
+   "clics": 11,
+   "premierEcran": 54.5,
+   "deuxiemeEcran": 9.1,
+   "ecrans3a4": 9.1,
+   "auDela": 27.3
+  }
+ ],
+ "pays": {
+  "top": [
+   {
+    "pays": "US",
+    "entrees": 763
+   },
+   {
+    "pays": "BE",
+    "entrees": 139
+   },
+   {
+    "pays": "FR",
+    "entrees": 127
+   },
+   {
+    "pays": "NL",
+    "entrees": 53
+   },
+   {
+    "pays": "IE",
+    "entrees": 22
+   },
+   {
+    "pays": "SE",
+    "entrees": 2
+   },
+   {
+    "pays": "CN",
+    "entrees": 2
+   },
+   {
+    "pays": "TH",
+    "entrees": 1
+   },
+   {
+    "pays": "RO",
+    "entrees": 1
+   },
+   {
+    "pays": "PL",
+    "entrees": 1
+   }
+  ],
+  "entreesBE": {
+   "quandacheter.com": {
+    "periode": 68,
+    "jour": 7
+   },
+   "wanneerkopen.com": {
+    "periode": 71,
+    "jour": 18
+   }
+  }
+ },
+ "provenances": [
+  {
+   "site": "wanneerkopen.com",
+   "source": "directe",
+   "entrees": 786,
+   "engagees": 109
+  },
+  {
+   "site": "quandacheter.com",
+   "source": "directe",
+   "entrees": 241,
+   "engagees": 140
+  }
+ ]
+}

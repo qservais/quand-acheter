@@ -24,6 +24,20 @@ Le bilan du lundi ajoute : les 5 chiffres sur 7 jours comparés à la semaine d'
 
 ---
 
+## 2026-12-30 — normal
+
+**État** : ✅ tout tourne. Relevé fait (`lastRun` 30/12 02:07, relevés de 05:50 et 07:50 réussis), flux bol (07:46) et flux bol/Awin appliqués (05:50, 06:50, 07:50), publications réussies (05:54, 06:50, 06:53, 07:54), « Alertes de baisse » et « Liens directs Amazon.fr » réussis, veille de Francky réussie (01:22), aucun échec d'Actions depuis hier, les deux sites en 200. Le ticket `alerte` #488 (24/12) reste ouvert, sans nouveau commentaire.
+**Chiffres d'hier (29/12)** : 39 visites BE dans Web Analytics (34 la veille ; 21 sur wanneerkopen.com, 18 sur quandacheter.com) · **31 clics** (44 la veille) · 100 % payés (DreamLand 19, bol 9, Amazon.fr 3) · relevé ok · publication ok. 22 clics depuis wanneerkopen.com, dont 9 sur `/wanneer-kopen/ps5/` et 7 sur la fiche PS5 Slim Digital ; 9 depuis quandacheter.com. **Awin : 4 ventes en attente sur 7 jours (Coolblue 3, DreamLand 1)**, contre 1 hier. bol : 2 ventes ouvertes sur 7 jours (23 au 29/12), rapport importé hier soir (23:36). Daisycon : 4 programmes acceptés, 0 vente. Objectif ×3 : 31 clics payés (base 56 : ×0,55 ; cible 170) ; 6 ventes sur 7 jours (base 8 : ×0,75 ; cible 24).
+**Contrôle des actions passées** : aucune date de contrôle aujourd'hui. #489 usage sans robots et #437 Conrad — 31/12. #185 soldes — 8/01. Pages retouchées le 22/12 — 5/01.
+**Fait aujourd'hui** :
+- #505 (fusionnée ; la branche reste, sa suppression est refusée par le proxy) — `pilote/metriques.mjs` compte Brickworld, Acer et tink parmi les marchands payants. Pourquoi : défaut noté le 28/12 ; au premier clic vers l'un d'eux, la part payée aurait baissé à tort. Effet attendu : part payée toujours à 100 % quand ces clics arrivent. Contrôle : au premier clic Brickworld, Acer ou tink.
+- Pas d'autre tâche : soldes le 2/01, pages en mesure jusqu'au 5/01, usage encore illisible jusqu'au 31/12.
+**En attente du propriétaire** : rien.
+**Réponses au propriétaire** : aucun commentaire, aucune demande sur la page pilote (`decisions.json` : 14 entrées, dernière le 22/12).
+**Usage** : ordinateur encore envahi de robots (907 vues, rebond 93,2 %, 763 entrées des États-Unis sur 7 jours, 1 758 il y a deux jours). Sur téléphone : 379 vues, rebond 14,6 %, 1,41 clic par vue ; 47,2 % des clics des fiches au premier écran (46,4 % hier). Pages « Quand acheter » : 95 vues, rebond 17,4 % (27,5 % la semaine d'avant), 1,19 clic par vue (0,55). Les clics morts sur `p.lead` apparaissent aussi sur « Meilleur moment » (14), mais ce modèle est surtout vu par des robots (rebond 87,8 %, 10 s par vue) : rien à conclure.
+**Recherche** : 552 clics en 28 jours sur quandacheter.com (552), position 13 ; wanneerkopen.com 67 (64). « solde janvier 2027 belgique » 394 affichages, position 8,9, 0 clic ; « soldes hiver belgique 2027 » 296, position 9,1, 0 clic.
+**Prochaine idée** : demain 31/12, contrôles #489 (usage propre ?) et #437 (Conrad) ; si l'usage est lisible, regarder les clics morts sur `p.lead` des pages « Quand acheter ».
+
 ## 2026-12-29 — normal
 
 **État** : ✅ tout tourne. Relevé fait (`lastRun` 29/12 04:28, relevé de 07:50 réussi ; celui de 05:50 annulé, doublon), flux bol (07:46) et flux bol/Awin appliqués (05:50, 06:50, 07:50), publications réussies (06:50, 06:54, 07:54), « Alertes de baisse » et « Liens directs Amazon.fr » réussis, veille de Francky réussie (03:01), les deux sites en 200. Le ticket `alerte` #488 (24/12) est toujours ouvert, sans nouveau commentaire.

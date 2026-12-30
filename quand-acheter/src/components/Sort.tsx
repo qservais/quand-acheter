@@ -19,11 +19,11 @@ export type Repere = { id: string; nom: string; opts: Opt[] };
 // total : nombre de modèles du rayon quand la grille n'en montre qu'une partie (240 au plus), pour ne pas contredire les compteurs du haut.
 export default function Sort({ brands, id, tri: premier, reperes = [], total }: { brands: string[]; id: string; tri?: string; reperes?: Repere[]; total?: number }) {
   const [rep, setRep] = useState<Record<string, string>>({}), tri = premier ? [{ v: "", l: premier }, ...TRI.slice(1)] : TRI;
-  const [ready, setReady] = useState(false), [by, setBy] = useState(""), [brand, setBrand] = useState(""), [stock, setStock] = useState(false), [max, setMax] = useState(0), [n, setN] = useState(0), [prix, setPrix] = useState<number[]>([]), [lim, setLim] = useState(PAS), [plus, setPlus] = useState<HTMLElement | null>(null);
+  const [ready, setReady] = useState(false), [by, setBy] = useState(""), [brand, setBrand] = useState(""), [stock, setStock] = useState(false), [max, setMax] = useState(0), [n, setN] = useState(0), [prix, setPrix] = useState<number[]>([]), [montres, setMontres] = useState(0), [lim, setLim] = useState(PAS), [plus, setPlus] = useState<HTMLElement | null>(null);
   useEffect(() => { const q = new URLSearchParams(location.search), t = q.get("tri") ?? "", m = q.get("marque") ?? "", x = Number(q.get("max")) || 0, r: Record<string, string> = {};
     for (const p of reperes) { const v = q.get(p.id); if (v && p.opts.some((o) => o.v === v)) r[p.id] = v; }
     if (TRI.some((o) => o.v === t)) setBy(t); if (brands.includes(m)) setBrand(m); if (x > 0) setMax(x); setStock(q.get("stock") === "1"); setRep(r);
-    setReady(true); setPlus(document.getElementById(`${id}-plus`)); const ps = [...document.querySelectorAll<HTMLElement>(`#${id} .product`)].map((e) => Number(e.dataset.p)); setPrix(ps.filter((x) => x > 0).sort((a, b) => a - b)); }, [id]);
+    setReady(true); setPlus(document.getElementById(`${id}-plus`)); const ps = [...document.querySelectorAll<HTMLElement>(`#${id} .product`)].map((e) => Number(e.dataset.p)); setPrix(ps.filter((x) => x > 0).sort((a, b) => a - b)); setMontres(ps.length); }, [id]);
   useEffect(() => { setLim(PAS); }, [by, brand, stock, max, rep]);
   useEffect(() => { if (!ready) return;
     const u = new URL(location.href), pose = (k: string, v: string) => { if (v) u.searchParams.set(k, v); else u.searchParams.delete(k); };
@@ -55,16 +55,22 @@ export default function Sort({ brands, id, tri: premier, reperes = [], total }: 
   const marques: Opt[] = [{ v: "", l: "Toutes" }, ...brands.map((b) => ({ v: b, l: b }))], budgets: Opt[] = [{ v: "0", l: "Tous" }, ...steps.map((x) => ({ v: String(x), l: `Jusqu’à ${x.toLocaleString("fr-BE")} €` }))];
   const choisis = Object.values(rep).filter(Boolean).length, on = Number(!!by) + Number(!!brand) + Number(!!max) + Number(stock) + choisis, clear = () => { setBy(""); setBrand(""); setMax(0); setStock(false); setRep({}); };
   const opts = (r: Repere): Opt[] => [{ v: "", l: "Tous" }, ...r.opts], pose = (k: string) => (v: string) => setRep({ ...rep, [k]: v });
-  const count = !on && total && total > n ? `${n} sur ${total.toLocaleString("fr-BE")} modèles` : `${n} produit${n > 1 ? "s" : ""}`;
+  // Les filtres ne portent que sur les fiches de la grille (240 au plus) : le compteur le dit quand le rayon en a davantage.
+  const filtre = on > Number(!!by), puces: [string, () => void][] = [...reperes.filter((r) => rep[r.id]).map((r): [string, () => void] => [r.opts.find((o) => o.v === rep[r.id])?.l ?? r.nom, () => pose(r.id)("")]), ...(brand ? [[brand, () => setBrand("")] as [string, () => void]] : []), ...(max ? [[`Jusqu’à ${max.toLocaleString("fr-BE")} €`, () => setMax(0)] as [string, () => void]] : []), ...(stock ? [["En stock", () => setStock(false)] as [string, () => void]] : [])];
+  const count = on && filtre && total && total > montres ? `${n} sur les ${montres} premiers modèles` : !on && total && total > n ? `${n} sur ${total.toLocaleString("fr-BE")} modèles` : `${n} produit${n > 1 ? "s" : ""}`;
   return (<>
     <div className="sort" role="group" aria-label="Trier et filtrer">
       <Select label="Trier" value={by} onChange={setBy} options={tri} />
-      {reperes.map((r) => <Select key={r.id} label={r.nom} value={rep[r.id] ?? ""} onChange={pose(r.id)} options={opts(r)} />)}
+      {/* Deux repères au plus dans la barre ; les autres sont dans « Tous les filtres » (même panneau que sur téléphone). */}
+      {reperes.slice(0, reperes.length > 3 ? 2 : 3).map((r) => <Select key={r.id} label={r.nom} value={rep[r.id] ?? ""} onChange={pose(r.id)} options={opts(r)} />)}
       {brands.length > 1 && <Select label="Marque" value={brand} onChange={setBrand} options={marques} />}
       <Select label="Budget" value={String(max)} onChange={(v) => setMax(Number(v))} options={budgets} />
       <label className="chk"><input type="checkbox" checked={stock} onChange={(e) => setStock(e.target.checked)} /><span>En stock</span></label>
+      {reperes.length > 3 && <button type="button" className="st-t" popoverTarget="filtres" aria-haspopup="dialog">Tous les filtres{on > 0 && <b><span className="sr">, choix actifs : </span>{on}</b>}</button>}
       <p role="status">{count}</p></div>
     <div className="fb"><button type="button" popoverTarget="filtres" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9" /><circle cx="16" cy="7" r="2.5" /><circle cx="8" cy="17" r="2.5" /></svg>Trier et filtrer{on > 0 && <b><span className="sr">, choix actifs : </span>{on}</b>}</button><span>{count}</span></div>
+    {puces.length > 0 && <div className="fa-x st-x" role="group" aria-label="Filtres actifs">{puces.map(([l, f]) => <button key={l} type="button" onClick={f}><span className="sr">Retirer le filtre </span>{l}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17" /></svg></button>)}<button type="button" className="st-e" onClick={clear}>Tout effacer</button></div>}
+    {on > 0 && n === 0 && <div className="fa-0"><p>Aucun produit avec ces filtres.</p><button type="button" className="btn" onClick={clear}>Effacer les filtres</button></div>}
     <div id="filtres" popover="auto" role="dialog" aria-label="Trier et filtrer" className="fp" ref={pan} tabIndex={-1}
       onClick={(e) => { if (e.target === e.currentTarget) e.currentTarget.hidePopover(); }}><div className="fp-p">
       <div className="fp-top"><b>Trier et filtrer</b><button type="button" className="fp-x" popoverTarget="filtres" popoverTargetAction="hide" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button></div>

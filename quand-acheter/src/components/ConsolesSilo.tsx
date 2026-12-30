@@ -1,3 +1,4 @@
+import AxePrix from "@/components/AxePrix";
 import Facts from "@/components/Facts";
 import Legende from "@/components/Legende";
 import { indexee } from "@/lib/indexee";
@@ -19,7 +20,7 @@ const dates = (j: string[]) => { const m = new Set(j.map((d) => d.slice(0, 7))).
 const portee = (b: BF) => `relevés ${dates(b.jours)}, chez ${liste(b.magasins)}`;
 const absent = (b: BF) => b.jours.includes(b.bf) ? "" : ` Le Black Friday lui-même (${le(b.bf)}) n’a pas été relevé.`;
 // Prix relevés d'une console sur ses 60 derniers jours, les jours relevés autour du Black Friday en fond (SVG serveur, classes de Courbe30).
-const W = 640, H = 240, M = { g: 12, d: 12, h: 20, b: 44 };
+const W = 640, H = 240, M = { g: 126, d: 12, h: 20, b: 44 };
 function Courbe({ p, b: m }: { p: Product; b: BF }) {
   const h = p.history.filter((x) => !x.a), fin = Date.parse(h.at(-1)!.d), pts = h.filter((x) => Date.parse(x.d) >= fin - 60 * 864e5); if (pts.length < 5) return null;
   const t0 = Date.parse(pts[0].d), ps = pts.map((x) => x.p), lo = Math.min(...ps) * 0.97, hi = Math.max(...ps) * 1.03, cur = pts.at(-1)!;
@@ -31,7 +32,7 @@ function Courbe({ p, b: m }: { p: Product; b: BF }) {
   return (<figure className="courbe30"><figcaption><b>Prix relevés chaque jour</b>&nbsp;: <a href={`/produit/${p.slug}/`}>{p.name}</a> chez {merchant(p.merchant).name}</figcaption>
     <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Prix de ${p.name} chez ${merchant(p.merchant).name} du ${court(pts[0].d)} au ${court(cur.d)} : ${eur(cur.p)} au dernier relevé${bas !== null ? `, ${eur(bas)} ${zone.toLowerCase()}` : ""}`}>
       {bf.length > 0 && <rect x={x(bf[0].d)} y={M.h} width={Math.max(x(new Date(Date.parse(bf.at(-1)!.d) + 864e5).toISOString()) - x(bf[0].d), 4)} height={H - M.h - M.b} className="c30-zone" />}
-      <path d={d} className="c30-prix" /><circle cx={x(cur.d)} cy={y(cur.p)} r="8" className={ton} />
+      <AxePrix ps={ps} y={y} g={M.g} w={W - M.d} /><path d={d} className="c30-prix" /><circle cx={x(cur.d)} cy={y(cur.p)} r="8" className={ton} />
       <text x={M.g} y={H - 12} className="c30-t">{court(pts[0].d)}</text><text x={W - M.d} y={H - 12} textAnchor="end" className="c30-t">{court(cur.d)}</text></svg>
     <ul className="c30-leg">{bas !== null && <li>{zone} (zone grisée)&nbsp;: <b>{eur(bas)}</b> au plus bas, en stock</li>}{epuise && <li>{zone} (zone grisée)&nbsp;: affichée à {eur(Math.min(...bf.map((q) => q.p)))}, mais en rupture de stock</li>}<li>{bas !== null && <i className={cur.p <= bas ? "c30-k-ok" : "c30-k-non"} aria-hidden="true" />}Dernier relevé ({le(cur.d)})&nbsp;: <b>{eur(cur.p)}</b>{bas !== null && `, ${pct(cur.p / bas - 1)}`}</li></ul></figure>);
 }
@@ -53,7 +54,7 @@ export function ConsolesFille({ f }: { f: Family }) {
       {v.map((x) => <tr key={x.nom}><th scope="row">{x.nom}<small>{x.seules} console{x.seules > 1 ? "s" : ""} seule{x.seules > 1 ? "s" : ""}, {x.packs} pack{x.packs > 1 ? "s" : ""}</small></th>
         <td data-l="Console seule">{x.seule ? <><a href={`/produit/${x.seule.p.slug}/`}>dès {eur(x.seule.prix!)}</a><small>{x.seule.chez}{!x.seule.fiable && ", offre isolée, non comparée"}</small></> : x.rupture ? <>En rupture<small>dernier prix connu {eur(x.rupture.prix)} le {le(x.rupture.d)}, chez {x.rupture.chez}</small></> : <small>Pas en stock</small>}</td>
         <td data-l="Pack avec jeu ou contenu">{x.pack ? <><a href={`/produit/${x.pack.p.slug}/`}>dès {eur(x.pack.prix!)}</a><small>{x.pack.chez}</small></> : <small>{x.packs ? "Pas en stock" : "Aucun suivi"}</small>}</td>
-        <td data-l="Écart" className={x.ecart !== null && x.ecart < 0 ? "sd-ok" : undefined}>{x.ecart === null ? "–" : x.ecart < 0 ? <>Pack moins cher de {eur(-x.ecart)}</> : <>Pack {diff(x.ecart)}</>}</td></tr>)}</tbody></table></div>
+        <td data-l="Écart" className={x.ecart !== null && x.ecart < 0 ? "sd-ok" : undefined}>{x.ecart === null ? <small>Pas comparable</small> : x.ecart < 0 ? <>Pack moins cher de {eur(-x.ecart)}</> : <>Pack {diff(x.ecart)}</>}</td></tr>)}</tbody></table></div>
     <p className="muted">Meilleur prix en stock, en neuf, tous magasins suivis confondus, au dernier relevé. Chaque modèle compte une fois, quelle que soit sa couleur.{flous > 0 && ` ${flous} pack${flous > 1 ? "s" : ""} au contenu non précisé dans le titre ${flous > 1 ? "ne sont" : "n’est"} pas comparé${flous > 1 ? "s" : ""}.`}{ecartes > 0 && ` ${ecartes} offre${ecartes > 1 ? "s" : ""} en stock à plus de 1,5 fois le prix de la moins chère de sa version (prix anormalement hauts) ${ecartes > 1 ? "sont écartées" : "est écartée"}.`}</p>
     {paires.map(({ a, b, e, r }) => <p key={a} className="stat">{a} contre {b}, éditions standard&nbsp;: {e ? (e.meme ? <>chez {e.ca}, en stock au dernier relevé, {eur(e.pa)} contre {eur(e.pb)}, soit <b>{diff(e.pa - e.pb)}</b>.</> : <>pas de magasin qui ait les deux en stock. Les moins chères en stock&nbsp;: {eur(e.pa)} ({e.ca}) contre {eur(e.pb)} ({e.cb}), soit <b>{diff(e.pa - e.pb)}</b>.</>)
       : r ? <>pas de comparaison, la {r.nom} est en rupture chez les magasins suivis (dernier prix connu {eur(r.rupture!.prix)} le {le(r.rupture!.d)}, chez {r.rupture!.chez}).</> : <>pas de comparaison, faute d’offre fiable en stock des deux côtés (une seule offre, d’un seul vendeur, relevée depuis moins de 14 jours).</>}</p>)}

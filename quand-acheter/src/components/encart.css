@@ -17,7 +17,6 @@ html:has(:popover-open) .enc{visibility:hidden}html:has(dialog[open]) .enc{visib
 .enc-ok{margin:10px 0 2px;font-size:16px;line-height:1.4;transition:opacity .25s var(--ease),translate .3s var(--ease)}.enc-ok b{font-weight:600;color:var(--good)}@starting-style{.enc-ok{opacity:0;translate:0 4px}}
 .enc-o{grid-column:2;grid-row:1;align-self:center;min-height:44px;padding:0 16px;border:0;border-radius:var(--pill);background:var(--ink);color:var(--paper);font:inherit;font-size:15px;font-weight:500;white-space:nowrap;cursor:pointer}
 .enc[data-plie]{grid-template-columns:minmax(0,1fr) auto auto;gap:0 4px;align-items:center;padding-block:10px}.enc[data-plie] .enc-x{grid-column:3;margin:0}.enc[data-plie] .enc-t{margin:0;font-size:15px;font-weight:500}
-@media (min-width:761px) and (max-width:1000px){body:has(.hv) .enc{bottom:220px}}
 /* Fiche sur ordinateur : la bande ne dépasse pas la colonne photo (les offres et les prix sont à droite). */
 @media (min-width:901px){body:has(.pp-shot) .enc{width:min(400px,calc(42vw - 40px))}}
 @media (max-width:760px){
@@ -35,5 +34,5 @@ html:has(.enc[data-plie]:not([data-cache],[data-part])){scroll-padding-bottom:ca
 html:has(.enc:not([data-plie],[data-cache],[data-part])){scroll-padding-bottom:calc(var(--bar) + 260px)}
 }
 /* Accueil, tout en haut : le héros (carte, flèches, pause du carrousel) occupe le bas de l'écran ; l'encart attend le premier défilement. */
-[data-scrolled="0"] body:has(.hv) .enc:not(:focus-within){opacity:0;translate:0 12px;visibility:hidden;transition:opacity .18s,translate .2s,visibility 0s .2s}
+[data-scrolled="0"] body:has(.ac-h) .enc:not(:focus-within){opacity:0;translate:0 12px;visibility:hidden;transition:opacity .18s,translate .2s,visibility 0s .2s}
 @media print{.enc{display:none}}

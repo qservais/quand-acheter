@@ -40,10 +40,15 @@ export function score(q: string[], hay: string[], fuzzy = false): number {
   }
   return s / q.length - hay.length * 0.05;
 }
+// Gamme voisine : « iphone 17 » cherche l'iPhone 17, pas le 17 Pro Max ni le 17e. Chaque mot de gamme présent sans avoir été demandé fait reculer
+// l'élément (il reste dans la liste). Seulement quand la recherche porte un numéro de modèle ;
+// ce numéro lu loin dans le nom (« iPhone 15 Plus…, iOS 17 ») fait reculer aussi.
+const GAMME = new Set(["pro", "max", "plus", "ultra", "mini", "air", "lite", "fe", "e"]);
+export const voisin = (w: string[], hay: string[]) => w.some((x) => num.test(x)) ? new Set(hay.filter((h) => GAMME.has(h) && !w.includes(h))).size + (w.some((x) => num.test(x) && !hay.slice(0, 5).includes(x)) ? 2 : 0) : 0;
 // Classe les éléments : correspondance exacte, puis fautes de frappe, puis un mot en moins.
 export function search<T>(q: string, items: T[], hay: (x: T) => string[], boost: (x: T) => number = () => 0): { list: T[]; exact: boolean } {
   const w = query(q); if (!w.length) return { list: [], exact: true };
-  const run = (ws: string[], f: boolean) => items.map((x, i) => ({ x, i, s: score(ws, hay(x), f) })).filter((r) => r.s > 0).map((r) => ({ ...r, t: r.s + boost(r.x) })).sort((a, b) => b.t - a.t || a.i - b.i).map((r) => r.x);
+  const run = (ws: string[], f: boolean) => items.map((x, i) => ({ x, i, s: score(ws, hay(x), f) })).filter((r) => r.s > 0).map((r) => ({ ...r, t: r.s + boost(r.x) - 4 * voisin(w, hay(r.x)) })).sort((a, b) => b.t - a.t || a.i - b.i).map((r) => r.x);
   for (const f of [false, true]) { const list = run(w, f); if (list.length) return { list, exact: true }; }
   if (w.length > 1) for (let k = w.length - 1; k >= 0; k--) { const list = run(w.filter((_, i) => i !== k), true); if (list.length) return { list, exact: false }; }
   return { list: [], exact: false };

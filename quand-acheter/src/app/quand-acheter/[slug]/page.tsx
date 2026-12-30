@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Name from "@/components/Name";
 import Plus from "@/components/Plus";
+import TriModeles from "@/components/TriModeles";
 import { finition, split } from "@/lib/title";
 import { best, offers, others, plusBas } from "@/lib/offers";
 import Remind from "@/components/Remind";
@@ -30,7 +31,7 @@ import { guideOk } from "@/lib/guides-silos";
 import { GUIDES } from "@/lib/guides";
 import { category, eur, merchant, MONTHS, rond } from "@/lib/data";
 import { brief, modeleCourt } from "@/lib/title";
-const court = (d?: string) => d ? new Date(d).toLocaleDateString("fr-BE", { day: "numeric", month: "short", timeZone: "UTC" }) : "";
+const court = (d?: string) => d ? new Date(d).toLocaleDateString("fr-BE", { day: "numeric", month: "short", ...(new Date(d).getUTCFullYear() === new Date().getUTCFullYear() ? {} : { year: "numeric" as const }), timeZone: "UTC" }) : "";
 import { ldJson, set } from "@/lib/market";
 import { verdictMois } from "@/lib/verdict-mois";
 import { FillePc } from "@/components/SiloPcPortables";
@@ -156,7 +157,11 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   // Haut de page : le verdict du mois (mois favorables du modèle) et les trois modèles en stock les moins chers aujourd'hui, un par modèle, en neuf.
   const v = sansMois(f.slug) ? null : verdictMois(f.months);
   const trois = (() => { const vus = new Set<string>(); return suivisDabord.filter((y) => y.p.image)
-    .filter((y) => { const k = split(y.p.name, y.p.brand).base.toLowerCase(); return !vus.has(k) && !!vus.add(k); }).slice(0, 3); })();
+    .filter((y) => { const k = split(y.p.name, y.p.brand).base.toLowerCase(); return !vus.has(k) && !!vus.add(k); }).slice(0, 12); })();
+  // Bloc de décision : le moins cher en neuf (moins), comparé à son propre plus bas ; le plus bas d'un autre modèle de la famille reste un repère, jamais un écart.
+  const cle = (p: Row["p"]) => split(p.name, p.brand).base.toLowerCase(), autres = moins ? trois.filter((y) => cle(y.p) !== cle(moins.p) && !(y.n === 1 && y.o.price < moins.o.price)).slice(0, 3) : [];
+  const suivi = (p: Row["p"], o: ReturnType<typeof best>) => { const x = all.find((y) => y.p.id === p.id), b = plusBas(p, o); return x?.known && !b.jour ? { ...b, k: o.price / b.p - 1 } : undefined; };
+  const sm = moins && suivi(moins.p, moins.o);
   const sib = families.filter((x) => x.cat === f.cat && x.slug !== f.slug && indexee(x)), guides = GUIDES.filter((g) => g.cat === f.cat && guideOk(g)).slice(0, 4);
   const ld = [crumbs(...fil(f), [f.name]),
     { "@context": "https://schema.org", "@type": "FAQPage", dateModified: day, mainEntity: faq.map((x) => ({ "@type": "Question", name: x.q, acceptedAnswer: { "@type": "Answer", text: x.a } })) },
@@ -166,36 +171,46 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     <Ariane l={fil(f)} />
     <div className="qa-top"><div className="qa-l">
     <h1 className="qa-h1">Quand acheter {f.one}{"\u00a0"}?</h1>
-    {rep && <p className="lead qa-rep">{rep} Source : relevés quotidiens de QuandAcheter (<a href="/methodologie/">notre méthode</a>).</p>}
-    {/* La précaution entière (« pas encore mesuré par nos relevés ») n'est dite qu'une fois, sous le calendrier des mois. */}
+    {moins ? <section id="qa-prix" className="qa-dec" aria-label="Prix du jour">
+      <p className="qa-px"><small>{isolee ? "Meilleur prix neuf hors annonce isolée, relevé le" : "Meilleur prix neuf, relevé le"} <time dateTime={moins.o.date}>{date(moins.o.date)}</time></small><strong>{eur(moins.o.price)}</strong></p>
+      <a className="qa-mod" href={`/produit/${moins.p.slug}/`}>{moins.p.image && <img src={moins.p.image} srcSet={set(moins.p.image)} sizes="72px" alt="" width={72} height={72} />}<span><b>{brief(moins.p.name, 64)}</b><small>chez {moins.o.name}</small></span></a>
+      {moins.o.url && <a className="qa-go" href={moins.o.url} rel={`${moins.o.aff ? "sponsored " : ""}nofollow noopener`} target="_blank" data-m={moins.o.name} data-z="quand">Voir chez {moins.o.name} ↗</a>}
+      <dl><div><dt>Plus bas de ce modèle</dt><dd>{sm ? <><b>{eur(sm.p)}</b> <small>le {date(sm.d)}</small> <em>{sm.k < 0.005 ? "prix du jour au même niveau" : `+${Math.round(sm.k * 100)} % aujourd’hui`}</em></> : <small>Historique trop court pour comparer, suivi depuis le {date(moins.p.history[0].d)}</small>}</dd></div>
+        {floor && floor.p.id !== moins.p.id && <div><dt>Plus bas de la famille</dt><dd><b>{eur(floor.lo)}</b> <small>le {date(floor.low.d)}, pour un autre modèle : {brief(floor.p.name, 48)}</small></dd></div>}
+        {isolee && <div><dt>Annonce isolée, à vérifier</dt><dd><b>{eur(isolee.o.price)}</b> <small>chez {isolee.o.name}, un seul magasin : {brief(isolee.p.name, 48)}</small></dd></div>}</dl>
+      {[moins, ...autres].some((x) => x.o.aff) && <p className="muted">Liens rémunérés : certains magasins nous versent une commission, sans changer votre prix.</p>}
+    </section> : null}
     {v && <p className="qa-vd"><em className={v.bon ? undefined : "rz-att"}>{v.texte}</em> <small>(repère habituel)</small></p>}
-    <p className="lead">{repereCourt(v ? sansRepere(f.answer) : f.answer)}</p>
+    {rep && <p className="qa-rep">{rep} Source : relevés quotidiens de QuandAcheter (<a href="/methodologie/">notre méthode</a>).</p>}
+    {!v && <p className="lead">{repereCourt(f.answer)}</p>}
     {pr && (pr.mot === "soldes" ? <p className="stat">Soldes vérifiés : <a href={`/produit/${pr.p.slug}/`}>{pr.p.name}</a> à {eur(pr.prix)} chez {merchant(pr.p.merchant).name}, −{Math.round(pr.off * 100)} % par rapport au plus bas des 30 jours précédents ({eur(pr.bas)}).</p>
       : <p className="stat">Promo vérifiée : <a href={`/produit/${pr.p.slug}/`}>{pr.p.name}</a> à {eur(pr.prix)} chez {merchant(pr.p.merchant).name}, −{Math.round(pr.off * 100)} % par rapport au plus bas des 30 jours précédents ({eur(pr.bas)}).</p>)}
-    {here.length > 0 && enStock > 0 && <Facts items={[{ l: "En stock", v: enStock }, ...(des ? [{ l: "Prix", v: des >= prixMax ? rond(des) : <>{rond(des)} à {rond(prixMax)}</> }] : []), ...(atLow.length ? [{ l: "Au plus bas après une baisse", v: atLow.length }] : []), { l: "Prix du", v: <time dateTime={day}>{date(day)}</time> }]} />}
-    {!sansMois(f.slug) && <Remind id={f.slug} months={f.months} />}
+    {here.length > 0 && enStock > 0 && <Facts items={[{ l: "En stock", v: enStock }, ...(des ? [{ l: "Prix", v: des >= prixMax ? rond(des) : <>{rond(des)} à {rond(prixMax)}</> }] : []), ...(atLow.length ? [{ l: "Au plus bas après une baisse", v: atLow.length }] : []), ...(moins ? [] : [{ l: "Prix du", v: <time dateTime={day}>{date(day)}</time> }])]} />}
     </div>
-    {trois.length > 0 && <aside id="qa-prix" className="qa-3" aria-labelledby="qa-3-t"><h2 id="qa-3-t">Les moins chers en stock</h2>
-      {/* Accès direct au magasin le moins cher (data-z="quand" : clics comptés dans le pilote) ; la carte mène toujours à la fiche et à son historique. */}
-      <ol role="list">{trois.map(({ p, o }) => <li key={p.id}><a href={`/produit/${p.slug}/`}><img src={p.image!} srcSet={set(p.image!)} sizes="80px" alt="" width={80} height={80} /><span><b>{brief(p.name, 64)}</b><small><strong>{eur(o.price)}</strong> chez {o.name}</small></span></a>{o.url && <a className="qa-go" href={o.url} rel={`${o.aff ? "sponsored " : ""}nofollow noopener`} target="_blank" data-m={o.name} data-z="quand" aria-label={`Voir chez ${o.name}`}>Voir ↗</a>}</li>)}</ol>
+    {autres.length > 0 && <aside className="qa-3" aria-labelledby="qa-3-t"><h2 id="qa-3-t">Les autres modèles, au moins cher</h2>
+      {/* Accès direct au magasin (data-z="quand" : clics comptés dans le pilote) ; la carte mène toujours à la fiche et à son historique. */}
+      <ol role="list">{autres.map(({ p, o }) => { const h = suivi(p, o); return <li key={p.id}><a href={`/produit/${p.slug}/`}><img src={p.image!} srcSet={set(p.image!)} sizes="80px" alt="" width={80} height={80} /><span><b>{brief(p.name, 64)}</b><small><strong>{eur(o.price)}</strong> chez {o.name}</small><small>{h ? `Son plus bas : ${eur(h.p)}, le ${court(h.d)}` : `Suivi depuis le ${court(p.history[0].d)}`}</small></span></a>{o.url && <a className="qa-go" href={o.url} rel={`${o.aff ? "sponsored " : ""}nofollow noopener`} target="_blank" data-m={o.name} data-z="quand" aria-label={`Voir chez ${o.name}`}>Voir ↗</a>}</li>; })}</ol>
       <p className="muted">Prix du <time dateTime={day}>{date(day)}</time>, en neuf.</p>
-      {isolee && <p className="muted">D’abord les modèles vendus par plusieurs magasins.</p>}
-      {trois.some((x) => x.o.aff) && <p className="muted">Liens rémunérés : certains magasins nous versent une commission, sans changer votre prix.</p>}</aside>}
+      {isolee && <p className="muted">D’abord les modèles vendus par plusieurs magasins.</p>}</aside>}
     </div>
     <BlocSilos f={f} />
     <SmartphonesFille f={f} />
     {!sansMois(f.slug) && <><h2>Les mois favorables</h2>
     {/* Mois saisis à la main (config/families.mjs), pas tirés des relevés : la page le dit. */}
-    <p className="muted">Repère habituel, pas encore mesuré par nos relevés.</p>
+    <p className="lead">{repereCourt(v ? sansRepere(f.answer) : f.answer)}</p>
     {/* Un mois favorable mène aux prix du jour de la page : les moins chers en stock, sinon le tableau par modèle. */}
-    <ol className="year">{MONTHS.map((n, i) => { const on = f.months.includes(i + 1), nom = n[0].toUpperCase() + n.slice(1); return <li key={n} className={`${on ? "best" : ""}${m === i + 1 ? " now" : ""}`}>{on ? <a href={trois.length > 0 ? "#qa-prix" : "#qa-modeles"} aria-label={`${nom}, mois favorable : voir les prix du moment`}><span>{nom}</span><small>favorable</small></a> : <><span>{nom}</span>{m === i + 1 && <small>ce mois-ci</small>}</>}</li>; })}</ol></>}
+    <ol className="year qa-ru">{MONTHS.map((n, i) => { const on = f.months.includes(i + 1), nom = n[0].toUpperCase() + n.slice(1); return <li key={n} className={`${on ? "best" : ""}${m === i + 1 ? " now" : ""}`}>{on ? <a href={moins ? "#qa-prix" : "#qa-modeles"} aria-label={`${nom}, mois favorable : voir les prix du moment`}><span>{nom}</span></a> : <span>{nom}</span>}{m === i + 1 && <small>ce mois-ci</small>}</li>; })}</ol>
+    <p className="muted">En vert, les mois favorables : repère habituel, pas encore mesuré par nos relevés.</p>
+    <Remind id={f.slug} months={f.months} /></>}
     <EcouteursFille f={f} />
-    <h2 id="qa-modeles">Prix par modèle</h2>
-    <div className="qa-wrap" tabIndex={0} role="group" aria-label={`Prix : ${f.name}`}><table className="qa-table"><Legende t={`${f.name} : prix par modèle`} d={day} /><thead><tr><th scope="col">Modèle</th><th scope="col">Aujourd’hui</th><th scope="col">Plus bas connu</th><th scope="col">Écart</th></tr></thead>
-      {groups.map((g) => { const one = g.l.length === 1, br = g.l[0].p.brand, nom = br && !g.base.toLowerCase().startsWith(br.toLowerCase()) ? `${br} ${g.base}` : g.base, cache = g.lines.length > 5 ? g.lines.length - 4 : 0, img = g.l.find((x) => x.p.image)?.p.image, px = g.l.filter((x) => x.stock).map((x) => best(x.p).price), neuf = g.l.every((x) => !x.known);
-        return <tbody key={g.base} className={one ? undefined : "qa-g"}>
-          {!one && <tr className="qa-gh"><th colSpan={4} scope="rowgroup"><span className="qa-gt">{img ? <img className="qa-img" src={img} alt="" width={56} height={56} loading="lazy" decoding="async" /> : <span className="qa-img" aria-hidden="true" />}<span><b>{nom}</b><small>{[...g.common, `${g.l.length} versions`, px.length ? `dès ${eur(Math.min(...px))}` : "indisponibles", ...(neuf ? [`suivies depuis le ${court(g.l.map((x) => x.p.history[0].d).sort()[0])}`] : [])].join(" · ")}</small></span></span></th></tr>}
-          {(one ? [{ label: "", x: g.l[0], fin: "" }] : g.lines).map(({ label, x, fin }, i) => { /* Plus bas jamais au-dessus du prix du jour (lib/offers, plusBas) ; pb.jour : l'offre d'un autre magasin est passée sous l'historique de la fiche, ni écart ni « Au plus bas » (lib/prix-fiable, règle 2). */ const pb = plusBas(x.p), o = best(x.p), gap = o.stock && pb.p ? o.price / pb.p - 1 : x.gap; return <tr key={x.p.id} className={one ? undefined : `qa-v${neuf ? " qa-n" : ""}${cache && i >= 4 ? " qa-x" : ""}`}><th scope="row"><a href={`/produit/${x.p.slug}/`}>{one ? <>{x.p.image ? <img className="qa-img" src={x.p.image} alt="" width={56} height={56} loading="lazy" decoding="async" /> : <span className="qa-img" aria-hidden="true" />}<Name name={x.p.name} /></> : <span className="nm"><span className="sr">{nom}, </span><span className="nm-b">{label || fin}</span>{label && fin && <small>{fin}</small>}</span>}</a></th><td>{(() => { const o = best(x.p); return o.stock ? <><b>{eur(o.price)}</b>{others(x.p) > 0 && <small>{o.name}</small>}</> : <small>Indisponible</small>; })()}</td><td className="qa-low">{x.known ? <><small className="qa-lb">{one ? "Plus bas connu" : "Plus\u00a0bas"}</small>{" "}{eur(pb.p)}{" "}<small>{one ? date(pb.d) : `le\u00a0${court(pb.d).replace(" ", "\u00a0")}`}</small></> : neuf && !one ? "–" : <small>Suivi depuis le {one ? date(x.p.history[0].d) : court(x.p.history[0].d)}</small>}</td><td className={!x.known || !x.stock || pb.jour ? "qa-nil" : undefined}>{!x.known || !x.stock || pb.jour ? "–" : gap < 0.005 ? (auPlusBas(x.p) ? <span className="lowtag">Au plus bas</span> : <small>Prix stable</small>) : `+${Math.round(gap * 100)} %`}</td></tr>; })}
+    <div className="qa-tt"><h2 id="qa-modeles">Prix par modèle</h2>{groups.filter((g) => g.l.some((x) => best(x.p).stock)).length > 2 && <TriModeles />}</div>
+    <div className="qa-wrap" tabIndex={0} role="group" aria-label={`Prix : ${f.name}`}><table id="qa-table" className="qa-table qa-pm"><Legende t={`${f.name} : prix par modèle`} d={day} /><thead><tr><th scope="col">Modèle</th><th scope="col">Aujourd’hui</th><th scope="col">Plus bas connu</th><th scope="col">Écart</th></tr></thead>
+      {groups.map((g) => { const one = g.l.length === 1, br = g.l[0].p.brand, nom = br && !g.base.toLowerCase().startsWith(br.toLowerCase()) ? `${br} ${g.base}` : g.base, cache = g.lines.length > 5 ? g.lines.length - 4 : 0, img = g.l.find((x) => x.p.image)?.p.image, px = g.l.filter((x) => x.stock).map((x) => best(x.p).price);
+        // Clés de tri (TriModeles) : prix en stock le plus bas ; plus petit écart avec le plus bas, là où il se compare.
+        const ec = g.l.flatMap((x) => { const o = best(x.p); if (!o.stock) return []; const h = suivi(x.p, o); return h ? [h.k] : []; });
+        return <tbody key={g.base} className={one ? undefined : "qa-g"} data-p={px.length ? Math.min(...px) : undefined} data-g={ec.length ? Math.max(0, Math.min(...ec)).toFixed(4) : undefined}>
+          {!one && <tr className="qa-gh"><th colSpan={4} scope="rowgroup"><span className="qa-gt">{img ? <img className="qa-img" src={img} alt="" width={56} height={56} loading="lazy" decoding="async" /> : <span className="qa-img" aria-hidden="true" />}<span><b>{nom}</b><small>{[...g.common, `${g.l.length} versions`, px.length ? `dès ${eur(Math.min(...px))}` : "indisponibles"].join(" · ")}</small></span></span></th></tr>}
+          {(one ? [{ label: "", x: g.l[0], fin: "" }] : g.lines).map(({ label, x, fin }, i) => { /* Plus bas jamais au-dessus du prix du jour (lib/offers, plusBas) ; pb.jour : l'offre d'un autre magasin est passée sous l'historique de la fiche, ni écart ni « Au plus bas » (lib/prix-fiable, règle 2). */ const pb = plusBas(x.p), o = best(x.p), gap = o.stock && pb.p ? o.price / pb.p - 1 : x.gap; return <tr key={x.p.id} className={one ? undefined : `qa-v${cache && i >= 4 ? " qa-x" : ""}`}><th scope="row"><a href={`/produit/${x.p.slug}/`}>{one ? <>{x.p.image ? <img className="qa-img" src={x.p.image} alt="" width={56} height={56} loading="lazy" decoding="async" /> : <span className="qa-img" aria-hidden="true" />}<Name name={x.p.name} /></> : <span className="nm"><span className="sr">{nom}, </span><span className="nm-b">{label || fin || (g.lines.length > 1 ? "Version non précisée" : `La moins chère des ${g.l.length}`)}</span>{label && fin && <small>{fin}</small>}</span>}</a></th><td>{(() => { const o = best(x.p); return o.stock ? <><b>{eur(o.price)}</b>{others(x.p) > 0 && <small>{o.name}</small>}</> : <small>Indisponible</small>; })()}</td><td className="qa-low">{x.known ? <><small className="qa-lb">{one ? "Plus bas connu" : "Plus\u00a0bas"}</small>{" "}{eur(pb.p)}{" "}<small>{one ? date(pb.d) : `le\u00a0${court(pb.d).replaceAll(" ", "\u00a0")}`}</small></> : <small>Suivi depuis le {one ? date(x.p.history[0].d) : court(x.p.history[0].d)}</small>}</td><td className={!x.known || !x.stock || pb.jour ? "qa-nil" : undefined}>{!x.known || !x.stock || pb.jour ? <small>{!x.known ? "Historique court" : pb.jour ? "Pas comparable" : "Pas de prix du jour"}</small> : gap < 0.005 ? (auPlusBas(x.p) ? <span className="lowtag">Au plus bas</span> : <small>Prix stable</small>) : `+${Math.round(gap * 100)} %`}</td></tr>; })}
           {cache > 0 && <tr className="qa-mr"><td colSpan={4}><Plus n={cache} /></td></tr>}
         </tbody>; })}</table></div>
     <ConsolesFille f={f} />

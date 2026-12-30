@@ -13,6 +13,8 @@ export function lire(): Suivi[] {
 function ecrire(l: Suivi[]) { try { if (l.length) localStorage.setItem(KEY, JSON.stringify(l.slice(0, MAX))); else localStorage.removeItem(KEY); } catch {} dispatchEvent(new Event("qa-suivis")); }
 export const suivi = (s: string) => lire().some((x) => x.s === s);
 export function basculer(s: string, p: number) { const l = lire(); ecrire(l.some((x) => x.s === s) ? l.filter((x) => x.s !== s) : [{ s, p, d: new Date().toISOString().slice(0, 10) }, ...l]); }
+// Annuler un retrait : le suivi revient à sa place, avec son prix et sa date d'origine.
+export function remettre(x: Suivi, rang: number) { const l = lire().filter((y) => y.s !== x.s); l.splice(Math.max(0, rang), 0, x); ecrire(l); }
 export function ecouter(f: () => void) { addEventListener("qa-suivis", f); addEventListener("storage", f); return () => { removeEventListener("qa-suivis", f); removeEventListener("storage", f); }; }
 // Prix de référence d'un suivi : le plus bas entre le prix au suivi et le dernier prix vu.
 export const reference = (x: Suivi) => Math.min(x.p, x.v ?? x.p);

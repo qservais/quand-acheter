@@ -1,3 +1,4 @@
+import { marqueDe } from "@/lib/marque";
 import { Fragment } from "react";
 import Legende from "@/components/Legende";
 import RECETTES from "../../../../data/recettes-liees.json";
@@ -74,7 +75,8 @@ export default async function Page({ params }: { params: Promise<{ cat: string }
   // Cartes avec photo d'abord (photos Costway bloquées hors de leur site).
   ps.sort(rang ? (a, b) => Number(!a.image) - Number(!b.image) || rang(a) - rang(b) : (a, b) => Number(!a.image) - Number(!b.image) || Number(inStock(b)) - Number(inStock(a)) || order[a.v.tone] - order[b.v.tone]);
   // « En stock » compte les cartes de la grille (un modèle par carte, versions réunies), comme le compteur du tri et le filtre « En stock ».
-  const cartes = rang ? chefs(ps, rang) : chefs(ps), here = ps.filter(inStock), prices = here.map((p) => p.v.current).sort((a, b) => a - b), day = ps.map((p) => p.lastSeen).sort().at(-1)!;
+  // Sans ordre propre au rayon : photo, stock, puis l'avis de la version montrée (« Bon moment d'abord », comme l'annonce le tri).
+  const cartes = rang ? chefs(ps, rang) : chefs(ps).toSorted((a, b) => Number(!a.image) - Number(!b.image) || Number(best(b).stock) - Number(best(a).stock) || order[a.v.tone] - order[b.v.tone]), here = ps.filter(inStock), prices = here.map((p) => p.v.current).sort((a, b) => a - b), day = ps.map((p) => p.lastSeen).sort().at(-1)!;
   // Filtres du rayon : seulement ceux qui trient vraiment (au moins trois modèles).
   const faces = (f?.reperes?.(c.slug) ?? []).map((r) => ({ id: r.id, nom: r.nom, opts: r.opts.filter((o) => cartes.filter((p) => o.t(p.name, p)).length >= 3).map(({ v, l }) => ({ v, l })) })).filter((r) => r.opts.length > 1);
   // Habillage : celui du rayon s'il en a un (TCG, LEGO, jouets), sinon celui de son univers.
@@ -108,9 +110,9 @@ export default async function Page({ params }: { params: Promise<{ cat: string }
     const exemples = [faces[0]?.opts[0]?.l, top, `Moins de ${budget} €`, faces[1]?.opts[0]?.l ?? faces[0]?.opts[1]?.l, "Le moins cher possible", "La meilleure affaire du moment"].filter((x): x is string => !!x);
     return { items, faces, marques: [...n.keys()], exemples, ph: `Ex. : ${(opt && opt.length <= 12 && !(top && opt.toLowerCase().includes(top.toLowerCase())) ? opt : top) ?? opt ?? "le moins cher possible"}, moins de ${budget} €` };
   })();
-  // Verdict du mois (meilleurs mois du rayon), puis les autres mois de l'année sans redire la pastille (rien si elle cite déjà le seul mois), puis la mention « repère habituel » une fois pour les deux.
+  // Verdict du mois (meilleurs mois du rayon). Les autres mois et la mention « repère habituel » sont déjà dans la phrase-réponse (rep) : ici seulement si elle manque.
   const v = verdictMois(c.bestMonths);
-  const ligne = <p className="cat-s rz-v">{v && <em className={v.bon ? undefined : "rz-att"}>{v.texte}</em>}{(!v || c.bestMonths.length > 1) && <span><small>{v ? "Sur l’année" : "Mois habituellement favorables"}</small> {c.bestMonths.map((x) => MONTHS[x - 1]).join(", ").replace(/, ([^,]+)$/, " et $1")}</span>}{v && <small>repère habituel</small>}<a href="#quand">Pourquoi{"\u00a0"}?</a>{sp && <a href={sp.href}>{sp.texte}</a>}</p>;
+  const ligne = <p className="cat-s rz-v">{v && <em className={v.bon ? undefined : "rz-att"}>{v.texte}</em>}{!rep && (!v || c.bestMonths.length > 1) && <span><small>{v ? "Sur l’année" : "Mois habituellement favorables"}</small> {c.bestMonths.map((x) => MONTHS[x - 1]).join(", ").replace(/, ([^,]+)$/, " et $1")}</span>}{!rep && v && <small>repère habituel</small>}<a href="#quand">Pourquoi{"\u00a0"}?</a>{sp && <a href={sp.href}>{sp.texte}</a>}</p>;
   // Sous la première rangée de produits : l'accroche du rayon, ses repères visuels (tailles, gabarits) et « Décrivez votre besoin ».
   const suite = <>{f?.lead && <p className={`lead kg-lead fc-lead fc-${f.id}`}>{f.lead(c, ps)}</p>}{f?.Haut && !f.habille && <f.Haut c={c} ps={ps} cartes={cartes} />}{besoin.length > 2 && <Besoin cat={c.slug} items={besoin} />}{tout && <BesoinTout {...tout} />}</>;
   const premiers = cartes.slice(0, 4), reste = cartes.slice(4, 240);
@@ -123,15 +125,15 @@ export default async function Page({ params }: { params: Promise<{ cat: string }
   return (<>
     {(f?.habille && f.Haut || hab) && ps.length ? <div className={hab ? `fc-tete u-tete u-${hab}-tete rz full` : `fc-tete fc-${f!.id}-tete rz full`}>
       <Ariane l={fil} /><h1 className="h-ic"><Icon id={c.slug} className="ic-xl" /><span>{f?.h1 ? fine(f.h1(c)) : <>Quand acheter {c.one} ?</>}</span></h1>
-      {rep}{ligne}{c.slug === "televiseurs" && <TvVerdict />}<SmartphonesTete c={c} />
+      {ligne}{rep}{c.slug === "televiseurs" && <TvVerdict />}<SmartphonesTete c={c} />
       {hab ? <UniversHaut ps={ps} /> : f?.Haut && <f.Haut c={c} ps={ps} cartes={cartes} />}
     </div> : <>
     <Ariane l={fil} /><h1 className="h-ic"><Icon id={c.slug} className="ic-xl" /><span>{f?.h1 ? fine(f.h1(c)) : <>Quand acheter {c.one} ?</>}</span></h1>
-    {rep}{ligne}{c.slug === "televiseurs" && <TvVerdict />}<SmartphonesTete c={c} />
+    {ligne}{rep}{c.slug === "televiseurs" && <TvVerdict />}<SmartphonesTete c={c} />
     </>}
     {!ps.length && suite}
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson([crumbs(...fil, [c.name]), { "@context": "https://schema.org", "@type": "FAQPage", dateModified: day, mainEntity: faq.map((x) => ({ "@type": "Question", name: x.q, acceptedAnswer: { "@type": "Answer", text: x.a } })) }, { "@context": "https://schema.org", "@type": "ItemList", name: c.name, numberOfItems: Math.min(240, cartes.length), itemListElement: cartes.slice(0, 240).map((p, i) => ({ "@type": "ListItem", position: i + 1, name: p.name, url: `${SITE_URL}/produit/${p.slug}/` })) }]) }} />
-    {ps.length ? <div className={`rayon-w${f ? ` fc-${f.id}` : ""}${hab ? ` u-${hab}` : ""}`}><Sort id="rayon" total={cartes.length} tri={typeof f?.tri === "function" ? f.tri(c.slug) : f?.tri} reperes={faces} brands={[...new Set(ps.map((p) => p.brand ?? "").filter(Boolean))].sort((a, b) => a.localeCompare(b, "fr"))} /><div id="rayon" className="products edge full">{premiers.map((p, i) => <ProductCard key={p.id} p={p} lead={i < 2} data modele facing={f?.id} />)}<div className="rz-b">{suite}</div>{cartes.length >= 4 && pub(4, ["m"])}{reste.map((p, k) => <Fragment key={p.id}><ProductCard p={p} data modele facing={f?.id} />{k === 1 && cartes.length >= 9 && pub(6, ["t"])}{k === 3 && cartes.length >= 12 && pub(8, ["o", "t"])}{k === 7 && tuiles[0] && <CaseGrille x={tuiles[0]} n={1} />}{k === 31 && tuiles[1] && <CaseGrille x={tuiles[1]} n={2} />}</Fragment>)}</div><div id="rayon-plus" />{cartes.length > 240 && <p className="all"><a className="btn" href={`/produits/?q=${encodeURIComponent(c.one.replace(/^une? /, ""))}`}>Chercher parmi les {ps.length.toLocaleString("fr-BE")} produits</a></p>}</div> : <p className="muted">Les premiers produits arrivent avec le prochain relevé.</p>}
+    {ps.length ? <div className={`rayon-w${f ? ` fc-${f.id}` : ""}${hab ? ` u-${hab}` : ""}`}><Sort id="rayon" total={cartes.length} tri={typeof f?.tri === "function" ? f.tri(c.slug) : f?.tri ?? (rang ? undefined : "Bon moment d’abord")} reperes={faces} brands={[...new Set(ps.map(marqueDe).filter(Boolean))].sort((a, b) => a.localeCompare(b, "fr"))} /><div id="rayon" className="products edge full">{premiers.map((p, i) => <ProductCard key={p.id} p={p} lead={i < 2} data modele facing={f?.id} />)}<div className="rz-b">{suite}</div>{cartes.length >= 4 && pub(4, ["m"])}{reste.map((p, k) => <Fragment key={p.id}><ProductCard p={p} data modele facing={f?.id} />{k === 1 && cartes.length >= 9 && pub(6, ["t"])}{k === 3 && cartes.length >= 12 && pub(8, ["o", "t"])}{k === 7 && tuiles[0] && <CaseGrille x={tuiles[0]} n={1} />}{k === 31 && tuiles[1] && <CaseGrille x={tuiles[1]} n={2} />}</Fragment>)}</div><div id="rayon-plus" />{cartes.length > 240 && <p className="all"><a className="btn" href={`/produits/?q=${encodeURIComponent(c.one.replace(/^une? /, ""))}`}>Chercher parmi les {ps.length.toLocaleString("fr-BE")} produits</a></p>}</div> : <p className="muted">Les premiers produits arrivent avec le prochain relevé.</p>}
     <Banniere emplacement="rayon" cat={c.slug} grille={tuiles} />
     {cartes.length > 240 && <details className="az"><summary>Tous les modèles suivis ({cartes.length})</summary>
       {Object.entries(cartes.slice(240).reduce<Record<string, typeof cartes>>((g, p) => { (g[p.brand || "Autres"] ??= []).push(p); return g; }, {})).sort(([a], [b]) => a.localeCompare(b, "fr")).map(([m, xs]) => <div key={m}><h3>{m}</h3><ul>{xs.map((p) => <li key={p.id}><a href={`/produit/${p.slug}/`}>{p.name}</a></li>)}</ul></div>)}</details>}

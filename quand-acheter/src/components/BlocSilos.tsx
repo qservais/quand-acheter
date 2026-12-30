@@ -1,3 +1,4 @@
+import AxePrix from "@/components/AxePrix";
 import Facts from "@/components/Facts";
 import Legende from "@/components/Legende";
 import CycleAnnee, { type Phase, type Repere } from "@/components/CycleAnnee";
@@ -110,12 +111,12 @@ function CourbeGeneration({ v }: { v: Vue }) {
   // Un jour connu seulement par des prix d'archive (avant nos relevés quotidiens) : la légende le dit.
   const jours = new Map<string, number>(), arch = new Set<string>(), nous = new Set<string>(); for (const p of v.fiches.filter((x) => go(x.name, "smartphones") === cap)) for (const h of p.history) if (h.s) { jours.set(h.d, Math.min(jours.get(h.d) ?? Infinity, h.p)); (h.a ? arch : nous).add(h.d); }
   const pts = [...jours].sort((a, b) => a[0].localeCompare(b[0])); if (pts.length < 8) return null;
-  const W = 640, H = 220, M = { g: 12, d: 12, h: 16, b: 40 }, t0 = Date.parse(pts[0][0]), t1 = Date.parse(pts.at(-1)![0]), ps = pts.map((x) => x[1]), lo = Math.min(...ps) * 0.97, hi = Math.max(...ps) * 1.03;
+  const W = 640, H = 220, M = { g: 126, d: 12, h: 16, b: 40 }, t0 = Date.parse(pts[0][0]), t1 = Date.parse(pts.at(-1)![0]), ps = pts.map((x) => x[1]), lo = Math.min(...ps) * 0.97, hi = Math.max(...ps) * 1.03;
   const x = (d: string) => M.g + ((Date.parse(d) - t0) / Math.max(t1 - t0, 864e5)) * (W - M.g - M.d), y = (p: number) => M.h + (1 - (p - lo) / (hi - lo)) * (H - M.h - M.b);
   const d = pts.map(([dd, p], i) => `${i ? `H${x(dd).toFixed(1)}V` : `M${x(dd).toFixed(1)} `}${y(p).toFixed(1)}`).join(""), min = Math.min(...ps), cur = pts.at(-1)!;
   const capa = cap >= 1024 ? `${cap / 1024} To` : `${cap} Go`;
   return (<figure className="courbe30"><figcaption><b>{v.nom} {capa}</b>{" "}: le plus bas prix en stock, chaque jour relevé</figcaption>
-    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${v.nom} ${capa} : ${eur(cur[1])} le ${le(cur[0])}, plus bas relevé ${eur(min)}`}><path d={d} className="c30-prix" /><circle cx={x(cur[0])} cy={y(cur[1])} r="7" className="c30-ok" />
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${v.nom} ${capa} : ${eur(cur[1])} le ${le(cur[0])}, plus bas relevé ${eur(min)}`}><AxePrix ps={ps} y={y} g={M.g} w={W - M.d} /><path d={d} className="c30-prix" /><circle cx={x(cur[0])} cy={y(cur[1])} r="7" className="c30-ok" />
       <text x={M.g} y={H - 12} className="c30-t">{court(pts[0][0])} {pts[0][0].slice(0, 4)}</text><text x={W - M.d} y={H - 12} textAnchor="end" className="c30-t">{court(cur[0])}</text></svg>
     <ul className="c30-leg"><li>Aujourd’hui{"\u00a0"}: <b>{eur(cur[1])}</b></li><li>Plus bas relevé{"\u00a0"}: <b>{eur(min)}</b></li><li>{pts.length} jours relevés{pts.some(([dd]) => arch.has(dd) && !nous.has(dd)) ? ", dont des prix d’archive avant nos relevés quotidiens" : ""}</li></ul></figure>);
 }

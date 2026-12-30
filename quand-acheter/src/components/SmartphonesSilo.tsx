@@ -8,7 +8,6 @@ import { families, type Family } from "@/lib/families";
 import { collections } from "@/lib/collections";
 import { LANGUE } from "@/lib/langue";
 import { reference, le } from "@/lib/soldes-silo";
-import { verdictMois } from "@/lib/verdict-mois";
 import { CAT, donneesFille, donneesMere, ECART_MIN, ecarts, estFille, type Decote, type Etat } from "@/lib/smartphones-silo";
 import Facts from "@/components/Facts";
 import TechGenerations from "@/components/facings/tech-generations";
@@ -32,11 +31,11 @@ const phraseEtat = (e: Etat) => <>{auBas(e)} modèle{auBas(e) > 1 ? "s" : ""} su
 // Haut de la page mère, sous le titre : la réponse directe, datée, puis les mois habituels de chaque marque (lien vers sa page), libellés comme repères.
 export function SmartphonesTete({ c }: { c: Category }) {
   if (LANGUE !== "fr" || c.slug !== CAT) return null;
-  const m = donneesMere(), v = verdictMois(c.bestMonths), j = m.e.jour, g = gammes();
+  const m = donneesMere(), g = gammes();
   return (<section className="sp-rep" aria-labelledby="sp-rep-t"><h2 id="sp-rep-t" className="sr">Réponse rapide</h2>
-    <p className="lead">{v && <b>{v.texte}. </b>}Sur l’année, les mois habituellement favorables pour acheter un smartphone sont {mois(c.bestMonths)} <small>(repère habituel)</small>.
-      {m.e.suivis > 0 && <> {j ? <>Prix du <time dateTime={j}>{le(j)}</time> : </> : <>Aujourd’hui, </>}{phraseEtat(m.e)}</>}{m.ecart != null && m.paires >= ECART_MIN && <> À stockage égal, l’ancienne génération coûte en médiane {pc(m.ecart)} {m.ecart >= 0 ? "de moins" : "de plus"} que la nouvelle ({ecarts(m.gens).length} modèles comparés).</>}</p>
-    {g.length > 1 && <><p>Mois habituels par marque (repère habituel){"\u00a0"}:</p><div className="chips" aria-label="Mois habituels par marque">{g.map((f) => <a key={f.slug} href={`/quand-acheter/${f.slug}/`}>{f.name}{"\u00a0"}: {mois(f.months)}</a>)}</div></>}
+    {/* Les mois et les fiches au plus bas sont dans la phrase-réponse au-dessus ; ici, seulement ce qu'elle ne dit pas. L'état par modèle est dans le tableau par marque (SmartphonesMere). */}
+    {m.ecart != null && m.paires >= ECART_MIN && <p className="sp-ec"><b>{m.ecart >= 0 ? "−" : "+"}{pc(m.ecart)}</b> pour la génération précédente, à stockage égal <small>(médiane, {ecarts(m.gens).length} modèles comparés)</small></p>}
+    {g.length > 1 && <><p className="sr">Mois habituels par marque (repère habituel){"\u00a0"}:</p><div className="chips" aria-label="Mois habituels par marque">{g.map((f) => <a key={f.slug} href={`/quand-acheter/${f.slug}/`}>{f.name}{"\u00a0"}: {mois(f.months)}</a>)}</div></>}
   </section>);
 }
 // Plus bas de la page mère : l'état des prix marque par marque, la décote mesurée de la génération précédente, et le classement des marques s'il est fondé.

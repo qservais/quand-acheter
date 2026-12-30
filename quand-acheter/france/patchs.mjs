@@ -120,6 +120,8 @@ export const PATCHS = [
   [QUAND, ": membres(f))[0]", ": membres(f)).find((x) => livre(x.p.merchant))"],
   [QUAND, "const atLow = auPlusBasDe(f, tete)", "const atLow = auPlusBasDe(f, tete).filter((x) => livre(x.p.merchant))"],
   [QUAND, "Le plus bas prix connu de la famille est", "Le plus bas prix relevé en Belgique pour la famille est"],
+  [QUAND, "<dt>Plus bas de ce modèle</dt>", "<dt>Plus bas de ce modèle (Belgique)</dt>"],
+  [QUAND, "<dt>Plus bas de la famille</dt>", "<dt>Plus bas de la famille (Belgique)</dt>"],
   [QUAND, '<th scope="col">Plus bas connu</th>', '<th scope="col">Plus bas connu (Belgique)</th>'],
   [QUAND, "px = g.l.filter((x) => x.stock)", "px = g.l.filter((x) => best(x.p).stock)"],
   [QUAND, "!x.known || !x.stock || pb.jour ?", "!x.known || !best(x.p).stock || pb.jour ?"],

@@ -32,9 +32,9 @@
 @media (min-width:761px) and (max-width:1000px){.cal-m:nth-child(3n) .cal-fiche{inset-inline:auto 0;transform-origin:top right}.cal-m:nth-child(n+10) .cal-fiche{inset-block:auto calc(100% + 10px);translate:0 6px}}
 /* Fiche flottante : jamais plus haute que l'écran (celles de la dernière rangée s'ouvrent vers le haut), le surplus défile. */
 @media (min-width:761px){.cal-fiche:not(.grand){max-block-size:min(70vh,420px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}}
-.cal-m:focus-within .cal-fiche{opacity:1;visibility:visible;translate:0 0;scale:1;pointer-events:auto;transition-delay:0s}
+.cal-m:is(:focus-within,:target) .cal-fiche{opacity:1;visibility:visible;translate:0 0;scale:1;pointer-events:auto;transition-delay:0s}
 @media (hover:hover){.cal-m:hover .cal-fiche{opacity:1;visibility:visible;translate:0 0;scale:1;pointer-events:auto;transition:opacity .18s var(--ease) .12s,translate .22s var(--ease) .12s,scale .22s var(--ease) .12s,visibility 0s}}
-.cal-m:focus-within{z-index:var(--z-achat)}@media (hover:hover){.cal-m:hover{z-index:var(--z-achat)}}
+.cal-m:is(:focus-within,:target){z-index:var(--z-achat)}@media (hover:hover){.cal-m:hover{z-index:var(--z-achat)}}
 .cal-f-t{display:flex;flex-direction:column;gap:2px;margin:0 0 12px}.cal-f-t b{font-size:18px}.cal-f-t span{font-size:14px;color:var(--red);font-weight:500}
 .cal-f-n{margin:12px 0 8px;font-size:13px;color:var(--muted)}.cal-f-n b{color:var(--ink)}
 .cal-rep{display:grid;gap:6px;margin:0;padding:0;list-style:none}
@@ -85,7 +85,7 @@
   /* Pas de survol sur téléphone : l'appui ouvre la fiche en pleine largeur, dans la grille, sous le mois. */
   .cal-fiche{position:static;display:none;inline-size:auto;margin-top:10px;padding:14px;box-shadow:0 0 0 1px var(--line);opacity:1;visibility:visible;translate:none;scale:none;pointer-events:auto}
   .cal-fiche:not(.grand) .cal-f-t{display:none}
-  .cal-m:focus-within{grid-column:1/-1}.cal-m:focus-within .cal-fiche{display:block}
+  .cal-m:is(:focus-within,:target){grid-column:1/-1}.cal-m:is(:focus-within,:target) .cal-fiche{display:block}
   .cal-fiche.grand{display:block;padding:20px}
   .cal-phares{grid-template-columns:1fr}
   .cal-bulle{display:none}
@@ -96,3 +96,12 @@
 }
 @media (prefers-reduced-motion:reduce){.calq *,.calq{transition:none!important;animation:none!important}@media (hover:hover){.cal-m:hover{translate:none}}}
 .cal-f-plus{margin:6px 0 0;font-size:12px;color:var(--muted)}
+
+/* Tête : ce mois-ci et le prochain rendez-vous, avec leurs rayons ; puis la recherche d'un rayon. */
+.cal-duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 24px}.cal-duo section{padding:24px;border-radius:var(--r);background:var(--sand)}.cal-duo section:first-child{background:var(--ink);color:var(--paper)}.cal-duo small{font-size:14px;opacity:.75}.cal-duo h2{margin:2px 0 4px!important;font-size:clamp(28px,3vw,40px)!important;letter-spacing:-.03em}.cal-duo p{margin:0 0 4px;font-size:15px}
+.cal-duo ul{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}.cal-duo a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--pill);background:var(--paper);color:var(--ink);font-size:15px;font-weight:500;text-decoration:none}.cal-duo .cal-plus{background:none;color:inherit;padding-inline:6px;text-decoration:underline;text-underline-offset:4px}
+.cal-q{max-width:520px;margin:0 0 20px}.cal-q label{display:block;margin-bottom:8px;font-weight:600}.cal-q input{width:100%;min-height:50px;padding:0 20px;border:0;border-radius:var(--pill);background:var(--sand);color:inherit;font:inherit}.cal-q input:focus{outline:2px solid var(--ink)}.cal-q p{margin:6px 0 0}.cal-q p:empty{display:none}
+.cal-l{margin:4px 0 0;font-size:15px;line-height:1.35}.cal-m{scroll-margin-top:calc(var(--hh) + 16px)}.cal-m .cal-n{font-size:14px;font-weight:500;text-decoration:underline;text-underline-offset:4px;cursor:pointer}.cal-m.calme .cal-l{color:var(--muted)}
+.cal-tous{gap:6px}.cal-tous a{min-height:36px;padding:0 12px;font-size:13px}.cal-cle{display:flex;align-items:center;gap:8px;margin:0 0 12px;font-size:14px}.cal-cle i{width:22px;height:14px;border-radius:4px;background:var(--ink)}.cal-tcg{margin-top:24px;font-size:15px}
+.cal-table tr[hidden],.cal-table tbody[hidden]{display:none}
+@media (max-width:760px){.cal-duo{grid-template-columns:1fr}.cal-duo section{padding:20px 18px}.cal-m{min-height:132px}.cal-tous a{min-height:44px}.cal-ev{min-height:0}}

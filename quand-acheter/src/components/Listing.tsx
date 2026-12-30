@@ -1,3 +1,4 @@
+import { marqueDe } from "@/lib/marque";
 import EspacePub from "./EspacePub";
 import Facts from "@/components/Facts";
 import { Fragment } from "react";
@@ -24,7 +25,7 @@ export default function Listing({ logo, h1, crumb, items: tous, faq, links, what
     {pub && <EspacePub page="selection" cat={pub.cat} exclure={items.slice(0, max).map((p) => p.id)} />}
     {children}
     <div className="rayon-w">
-    {items.length > 12 && <Sort id="rayon" brands={[...new Set(items.slice(0, max).map((p) => p.brand ?? "").filter(Boolean))].sort((a, b) => a.localeCompare(b, "fr"))} />}
+    {items.length > 12 && <Sort id="rayon" brands={[...new Set(items.slice(0, max).map(marqueDe).filter(Boolean))].sort((a, b) => a.localeCompare(b, "fr"))} />}
     <div id="rayon" className="products edge full">{items.slice(0, max).map((p, i) => <ProductCard key={p.id} p={p} lead={i < 2} data modele type={mele} />)}</div><div id="rayon-plus" /></div>
     {apres}
     {faq.length > 0 && <section className="pp-faq qa-faq"><h2>Questions fréquentes</h2>{faq.map((x, i) => <details key={x.q} className="acc" open={i === 0}><summary>{nb(x.q)}</summary><p>{x.a}</p></details>)}</section>}

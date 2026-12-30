@@ -1,11 +1,5 @@
-/* Accueil : chiffres du jour, rayons en onglets, mois en cours, outils. Tout le contenu reste dans le HTML (référencement). */
+/* Accueil, bas de page : rayons en onglets, outils, guides. Le haut est dans accueil-decision.css. Tout le contenu reste dans le HTML (référencement). */
 
-/* Chiffres du jour sous la recherche */
-.pouls{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 8px;margin:18px 0 0;font-size:15px;color:var(--muted)}
-.pouls a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:var(--pill);text-decoration:none;color:inherit;transition:background-color .2s,color .2s}
-.pouls b{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
-.pouls a:first-child b{color:var(--red)}
-@media (hover:hover){.pouls a:hover{background:var(--sand);color:var(--ink)}}
 
 /* Tous les rayons : onglets par univers, rayons en pastilles */
 .rv{margin-top:var(--sec)}
@@ -15,18 +9,9 @@
 .rv .chips{gap:6px}
 .rv .chips a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 10px;border-radius:var(--pill);font-size:15px}
 .rv .chips .ic{flex:none;width:22px;height:22px}
-.rv .chips small,.mois .chips small{color:var(--muted);font-variant-numeric:tabular-nums}
+.rv .chips small{color:var(--muted);font-variant-numeric:tabular-nums}
 
-/* Le mois en cours : deux réponses plutôt qu'un tableau de douze colonnes */
-.mois-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.mois-c{min-width:0;display:flex;flex-direction:column;gap:10px;padding:32px;border-radius:26px;background:var(--sand)}
-.mois-c h3{display:flex;align-items:baseline;gap:12px;margin:0;font-size:clamp(20px,1.7vw,24px);letter-spacing:-.02em;line-height:1.2}
-.mois-c h3 b{font-size:clamp(44px,4.4vw,64px);line-height:.9;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
-.mois-c.ok h3 b{color:var(--good)}
-.mois-c.wait h3 b{color:var(--muted)}
-.mois-c p{margin:0 0 8px;color:var(--muted)}
-.mois-c .chips{gap:6px}
-.mois-c .chips a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:var(--pill);background:var(--paper);font-size:15px}:is(.mois-c,.outils-g) .chips a.plus{display:none;background:none;box-shadow:inset 0 0 0 1.5px var(--ink);font-weight:500}
+.outils-g .chips a.plus{display:none;background:none;box-shadow:inset 0 0 0 1.5px var(--ink);font-weight:500}
 
 /* Avant d'acheter : trois outils côte à côte */
 .outils-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
@@ -39,74 +24,29 @@
 .outils-g p{margin:0 0 8px;color:var(--muted)}
 .outils-g .chips{gap:6px}
 .outils-g .chips a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:var(--pill);background:var(--paper);font-size:15px}
-@media (hover:hover){.mois-c .chips a:hover,.outils-g .chips a:hover{background:var(--ink);color:var(--paper)}.outils-g h3 a:hover{text-decoration:underline;text-underline-offset:4px}}
+@media (hover:hover){.outils-g .chips a:hover{background:var(--ink);color:var(--paper)}.outils-g h3 a:hover{text-decoration:underline;text-underline-offset:4px}}
 
 @media (max-width:1100px){.outils-g{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:760px){
-  .pouls{font-size:14px;gap:0}
-  .pouls a{padding:0 10px}
-  .mois-g{grid-template-columns:minmax(0,1fr)}
-  .mois-c,.outils-g>div{padding:24px 20px;border-radius:22px}
+  .outils-g>div{padding:24px 20px;border-radius:22px}
   /* Sur téléphone, les pastilles passent à la ligne (pas de défilement horizontal). */
   .rv .uv-p>section{gap:20px}
-  /* Rayons du mois : les pastilles passent à la ligne ; au-delà de 8, un lien vers le calendrier remplace le reste. */
-  .mois-c .chips a:nth-child(n+9):not(.plus),.outils-g .chips:has(.plus) a:nth-child(n+7):not(.plus){display:none}:is(.mois-c,.outils-g) .chips a.plus{display:inline-flex}
+  .outils-g .chips:has(.plus) a:nth-child(n+7):not(.plus){display:none}.outils-g .chips a.plus{display:inline-flex}
   .outils-g .chips a{min-height:44px;padding-block:8px;line-height:1.3}
   .bien .guides{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:82%;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--g)*-1);padding-inline:var(--g);scroll-padding-inline:var(--g);scrollbar-width:none}
   .bien .guides a{scroll-snap-align:start}
 }
 /* Accueil façon Coolblue / Amazon (décembre 2026) : titre et recherche compacts, vitrine (rendez-vous du moment, baisses, écarts),
    plus fortes baisses, rangée de rayons en photos. Un seul effet au survol par élément (fond ou bord). */
-.acc-t{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end;gap:12px 48px;padding:36px 0 4px}
-.acc-t h1{margin:0;font-size:clamp(30px,3.4vw,52px)!important;letter-spacing:-.035em;line-height:1.02}
-.acc-t h1 span{display:block;margin-top:8px;font-size:clamp(16px,1.3vw,19px);font-weight:500;letter-spacing:0;color:var(--muted)}
-.acc-t .search{display:none}.acc-t .pouls{justify-content:flex-end;margin:0 -14px 0 0}
-.vt{display:grid;grid-template-columns:2fr 1fr 1fr;gap:16px;margin-top:20px}
-.vt-g{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-height:340px;padding:32px;border-radius:var(--r);background:var(--red);color:#fff;overflow:hidden}
-.vt-g.vt-n{background:var(--ink)}
-.vt-e{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
-.vt-t{max-width:12ch;font-size:clamp(30px,3vw,46px);font-weight:700;letter-spacing:-.03em;line-height:1.02;color:inherit;text-decoration:none}
-.vt-t::after{content:"";position:absolute;inset:0;border-radius:inherit}
-.vt-g p{margin:0;max-width:34ch;font-size:16px;opacity:.92}
-.vt-l{position:relative;z-index:var(--z-1);display:flex;flex-wrap:wrap;gap:8px;max-width:44%}
-.vt-l a{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:var(--pill);background:#0000002e;color:#fff;font-size:14px;font-weight:500;text-decoration:none;transition:background-color .2s,color .2s}
-/* Pastilles du bloc rouge : voile sombre (blanc sur rouge foncé, 6,4:1) ; sur le bloc noir, le voile clair reste. */
-.vt-n .vt-l a{background:#ffffff2e}
-.vt-go{margin-top:auto;font-weight:600}
-.vt-i{position:absolute;right:28px;bottom:28px;display:flex;align-items:flex-end;pointer-events:none}
-.vt-i img{width:124px;height:124px;margin-left:-24px;padding:12px;object-fit:contain;border-radius:24px;background:#fff;box-shadow:0 12px 30px #00000033}
-.vt-i img:nth-child(1){rotate:-5deg}.vt-i img:nth-child(2){translate:0 -24px;rotate:3deg}.vt-i img:nth-child(3){rotate:6deg}
-.vt-c{position:relative;display:flex;flex-direction:column;gap:6px;padding:24px;border-radius:var(--r);background:var(--sand);color:var(--ink);text-decoration:none;overflow:hidden;transition:background-color .2s}
-.vt-c .vt-e{color:var(--muted);opacity:1}.vt-c .vt-p{position:absolute;top:20px;right:20px;padding:4px 12px;font-size:15px}.vt-c2 .vt-p{background:var(--good)}
-.vt-c img{align-self:center;width:100%;max-width:200px;height:auto;aspect-ratio:1;margin:8px 0 4px;object-fit:contain;mix-blend-mode:multiply}
-.vt-c .vt-n{margin-top:auto;font-size:16px;font-weight:600}.vt-x{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}.vt-x b{font-size:26px;letter-spacing:-.02em}.vt-x s,.vt-x .vt-s{font-size:14px;color:var(--muted)}
-.vt-h{grid-column:1/-1;display:flex;align-items:baseline;justify-content:space-between;margin-top:24px}.vt-h h2{margin:0;font-size:22px!important}.vt-h a{display:inline-flex;align-items:center;min-height:44px;padding-inline:8px;margin-block:-10px;margin-inline-end:-8px;font-weight:600;color:var(--ink);text-decoration:none}
-.vt-d{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:16px}
-.vt-d>a{display:grid;grid-template-columns:96px minmax(0,1fr);grid-template-rows:auto 1fr auto;column-gap:16px;align-items:start;padding:16px;border:1px solid var(--line);border-radius:var(--r-s);color:var(--ink);text-decoration:none;transition:border-color .2s}
-.vt-d img{grid-row:1/-1;width:96px;height:96px;object-fit:contain}
-.vt-p{justify-self:start;padding:2px 10px;border-radius:var(--pill);background:var(--red);color:#fff;font-size:13px;font-weight:700}
-.vt-n{display:-webkit-box;margin-top:6px;overflow:hidden;font-size:14px;line-height:1.3;-webkit-line-clamp:2;-webkit-box-orient:vertical}.vt-d b{font-size:17px}
 .vt-r{margin-top:var(--sec)}.vt-r nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
 .vt-r a{display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 12px 18px;border-radius:var(--r-s);background:var(--sand);color:var(--ink);text-align:center;text-decoration:none;transition:background-color .2s}
 .vt-r img{width:100%;max-width:120px;height:auto;aspect-ratio:1;object-fit:contain;mix-blend-mode:multiply}.vt-r b{font-size:15px;font-weight:600}.vt-r small{font-size:13px;color:var(--muted)}
-@media (hover:hover){.vt-h a:hover{color:var(--red)}.vt-l a:hover{background:#fff;color:var(--ink)}.vt-c:hover,.vt-r a:hover{background:var(--fog)}.vt-d>a:hover{border-color:var(--ink)}}
-@media (max-width:1100px){.vt{grid-template-columns:1fr 1fr}.vt-g{grid-column:1/-1}.vt-d{grid-template-columns:1fr 1fr}.vt-r nav{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media (max-width:760px){.acc-t{grid-template-columns:1fr;padding-top:20px}.acc-t .search{display:block;max-width:none}.acc-t .search label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.acc-t .pouls{justify-content:flex-start;margin:0 -14px}.vt-g{min-height:0;padding:24px}.vt-l{max-width:none}.vt-l a:nth-child(n+5){display:none}.vt-i{position:static;align-self:flex-end;margin-top:12px}.vt-i img:nth-child(2){translate:0 -10px}.vt-i img{width:92px;height:92px;margin-left:-18px}
-  .vt-c{padding:18px}.vt-c img{max-width:120px}.vt-x b{font-size:20px}.vt-c .vt-p{position:static;align-self:flex-start;order:-1;font-size:13px}.vt-c .vt-e{font-size:11px}.vt-x s,.vt-x .vt-s{font-size:12px}.vt-h{margin-inline:0}
-  .vt-r nav{display:flex;gap:12px;overflow-x:auto;margin-inline:calc(var(--g)*-1);padding-inline:var(--g);scrollbar-width:none}.vt-d{grid-template-columns:1fr}.vt-r a{flex:0 0 132px}}
+@media (hover:hover){.vt-r a:hover{background:var(--fog)}}
+@media (max-width:1100px){.vt-r nav{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:760px){
+  .vt-r nav{display:flex;gap:12px;overflow-x:auto;margin-inline:calc(var(--g)*-1);padding-inline:var(--g);scrollbar-width:none}.vt-r a{flex:0 0 132px}}
 
-/* Éventail animé de la carte « Idées cadeaux » : ouverture depuis la pile, puis flottement léger et décalé. */
-@media (prefers-reduced-motion:no-preference){
-.vt-i img{animation:vt-in .9s cubic-bezier(.2,.9,.25,1.2) both,vt-flotte var(--fd,6.4s) ease-in-out infinite}
-.vt-i img:nth-child(1){animation-delay:.15s,-1.4s;--fd:6.1s;--pivot:-1.6deg}
-.vt-i img:nth-child(2){animation-delay:.27s,-3.3s;--fd:7.2s;--pivot:1.3deg}
-.vt-i img:nth-child(3){animation-delay:.39s,-2.4s;--fd:6.7s;--pivot:1.8deg}
-@keyframes vt-in{from{opacity:0;translate:0 36px;rotate:0deg;scale:.82}}
-@keyframes vt-flotte{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-8px) rotate(var(--pivot,1deg))}}
-}
 /* Audit UX : cibles tactiles d'au moins 44 px sur mobile (pastilles de prix, rayons, index). */
-@media (max-width:760px){body .vt-l a,body .pp-gd a,body .ec-ix a{min-height:44px}}
-/* Bloc rouge « Idées cadeaux » : anneau de focus blanc (le rouge du site ne se voit pas sur le rouge). */
-.vt-g :focus-visible{outline-color:var(--paper)}
+@media (max-width:760px){body .pp-gd a,body .ec-ix a{min-height:44px}}
 /* Prix en chiffres de même largeur : les colonnes de prix s'alignent. */
-.gaps,.vt-x,.vt-d b,.vt-p{font-variant-numeric:tabular-nums}
+.gaps{font-variant-numeric:tabular-nums}

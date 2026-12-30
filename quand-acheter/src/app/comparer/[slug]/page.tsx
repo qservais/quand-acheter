@@ -37,7 +37,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     <h1 className="qa-h1">{d.a.full} ou {d.b.full}{" "}?</h1>
     <p className="lead">{verdict(d)}</p><p className="stat">{advice(d)}</p>
     {/* Deux cartes identiques : le prix, la fiche et le bouton de chacune portent sur la même version. Au milieu, l'écart et qui il favorise. */}
-    <div className="dl">{[d.a, d.b].map((m, i) => { const p = m.list[0], o = best(p), sp = split(p.name, p.brand).specs.slice(0, 3).join(", "), n = m.list.filter((x) => best(x).stock).length; return <div key={m.full} className={`dl-c${i ? " dl-2" : ""}`}>
+    <div className="dl">{[d.a, d.b].map((m, i) => { const p = m.list[0], o = best(p), sp = split(p.name, p.brand).specs.slice(0, 3).join(", "), n = m.list.filter((x) => best(x).stock).length; return <div key={m.full} className="dl-c">
       <a href={`/produit/${p.slug}/`}><span className="dl-i">{m.lead.image && <img src={m.lead.image} srcSet={set(m.lead.image)} sizes="160px" alt="" width={160} height={160} />}</span><b>{m.full}</b><small>{sp || "\u00a0"}</small>
         <strong>{m.on ? eur(m.min) : "Indisponible"}</strong><span className="dl-m">{m.on ? `chez ${o.name}, le ${date(o.date)}` : "\u00a0"}</span></a>
       <dl><div><dt>Versions en stock</dt><dd>{n}</dd></div><div><dt>Plus bas connu, toutes versions</dt><dd>{eur(m.low)}<small>{date(m.lowDate)}</small></dd></div></dl>

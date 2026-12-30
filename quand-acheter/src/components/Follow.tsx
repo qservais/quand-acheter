@@ -38,6 +38,7 @@ export default function Follow({ slug, price }: { slug: string; price: number })
   return <div className="fol"><button type="button" className="remind" aria-pressed={on} onClick={(e) => { if (e.detail > 1 || e.timeStamp - dernier.current < 500) return; dernier.current = e.timeStamp; e.currentTarget.dataset.a = ""; clic(); }}><svg ref={ic} viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v17l-6-5-6 5z" /></svg>{on ? "Suivi" : "Suivre ce prix"}</button>{on && <a href="/mes-produits/">Voir mes produits suivis</a>}
     {!on && fois >= 2 && <p className="fol-2">{fois === 2 ? "Vous regardez ce produit pour la deuxième fois." : `Vous regardez ce produit pour la ${fois}e fois.`} Suivez son prix : vous verrez ici quand il baisse vraiment.</p>}
     {ALERTES && (on || retour) && !mail && <button type="button" className="fol-l" onClick={() => setMail(true)}>Me prévenir par e-mail s’il baisse vraiment</button>}
+    {on && <p className="fol-ou">Gardé sur cet appareil, sans compte.</p>}
     {on && <Appareil />}
     {ALERTES && mail && (on || retour) && <Alerte id={`alerte-${slug}`} produits={[{ s: slug, p: ref() }]} titre="Prévenez-moi quand le prix baisse" depart={retour ? MSG_CONFIRME : null} auto />}
     {on && deux && <Installer />}</div>;

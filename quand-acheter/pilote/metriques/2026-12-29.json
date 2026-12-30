@@ -1,6 +1,6 @@
 {
  "jour": "2026-12-29",
- "genere": "2026-12-30T05:50:46.513Z",
+ "genere": "2026-12-30T12:58:16.679Z",
  "visites": {
   "total": 124,
   "belgique": 39,
@@ -53,77 +53,12 @@
   "pagesBE": [
    {
     "site": "wanneerkopen.com",
-    "page": "/wanneer-kopen/ps5/",
-    "visites": 12
-   },
-   {
-    "site": "wanneerkopen.com",
     "page": "/wanneer-kopen/iphone-17/",
-    "visites": 6
-   },
-   {
-    "site": "quandacheter.com",
-    "page": "/pilote/admin",
-    "visites": 5
+    "visites": 10
    },
    {
     "site": "quandacheter.com",
     "page": "/quand-acheter/ps5/",
-    "visites": 3
-   },
-   {
-    "site": "wanneerkopen.com",
-    "page": "/wanneer-kopen/switch-2/",
-    "visites": 2
-   },
-   {
-    "site": "quandacheter.com",
-    "page": "/",
-    "visites": 2
-   },
-   {
-    "site": "quandacheter.com",
-    "page": "/produit/playstation-5-slim-digital-edition-941836/",
-    "visites": 2
-   },
-   {
-    "site": "quandacheter.com",
-    "page": "/quand-acheter/switch-2/",
-    "visites": 1
-   },
-   {
-    "site": "quandacheter.com",
-    "page": "/produit/apple-iphone-16-256-go-wit-0195949823046/",
-    "visites": 1
-   },
-   {
-    "site": "wanneerkopen.com",
-    "page": "/product/apple-iphone-17-256gb-blauw-969423/",
-    "visites": 1
-   },
-   {
-    "site": "quandacheter.com",
-    "page": "/quand-acheter/tv-75-pouces/",
-    "visites": 1
-   },
-   {
-    "site": "quandacheter.com",
-    "page": "/quand-acheter/airpods-pro/",
-    "visites": 1
-   },
-   {
-    "site": "quandacheter.com",
-    "page": "/quand-acheter/iphone-17/",
-    "visites": 1
-   },
-   {
-    "site": "quandacheter.com",
-    "page": "/produit/gmktec-g3s-mini-pc-intel-n150-16gb-ddr4-512gb-nvme-ssd-windows-11-pro-6972570964270/",
-    "visites": 1
-   },
-   {
-    "site": "wanneerkopen.com",
-    "page": "/product/playstation-5-disc-edition-slim-bundel-met-2-dualsense-draadloze-0711719581116/",
     "visites": 0
    }
   ],
@@ -1072,11 +1007,6 @@
     "secteur": "Belgium"
    },
    {
-    "id": 130287,
-    "nom": "HUPSA Kindermode (BE)",
-    "secteur": "Belgium"
-   },
-   {
     "id": 131900,
     "nom": "GSMnet BE",
     "secteur": "Belgium"
@@ -1112,7 +1042,7 @@
  },
  "couverture": {
   "bol": {
-   "fiches": 29556,
+   "fiches": 29603,
    "avecOffrePayante": 0
   },
   "brickworld": {
@@ -1120,7 +1050,7 @@
    "avecOffrePayante": 0
   },
   "coolblue": {
-   "fiches": 4379,
+   "fiches": 4389,
    "avecOffrePayante": 0
   },
   "costway": {
@@ -1131,8 +1061,12 @@
    "fiches": 27,
    "avecOffrePayante": 0
   },
+  "joybuy": {
+   "fiches": 46,
+   "avecOffrePayante": 0
+  },
   "vandenborre": {
-   "fiches": 3476,
+   "fiches": 3478,
    "avecOffrePayante": 0
   }
  },
@@ -1167,9 +1101,9 @@
   "parStatut": {
    "Open": 2
   },
-  "dernierImport": "2026-12-29T23:36:21.628Z",
+  "dernierImport": "2026-12-30T09:34:49.445Z",
   "synchro": {
-   "quand": "2026-12-29T23:36:21.628Z",
+   "quand": "2026-12-30T09:34:49.445Z",
    "etat": "ok",
    "lignes": 22
   }

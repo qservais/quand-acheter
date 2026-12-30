@@ -109,7 +109,7 @@ export const tech: Facing = {
     const s = GEN_CATS.has(cat) && ancienne(p) ? suivant(p) : null, neuve = GEN_CATS.has(cat) && recente(p);
     if (!bits.length && !s && !neuve && !(GEN_CATS.has(cat) && ancienne(p))) return null;
     return <p className="pp-kg tc-fiche">{bits.join(" · ")}{bits.length > 0 && (s || neuve || ancienne(p)) && <br />}
-      {s ? <>Génération précédente{" "}: le <a href={`/produit/${s.p.slug}/`}>{s.nom}</a> est en vente dès <b>{eur(s.prix)}</b>{s.meme && variante(p) != null && <> en {nomVariante(p, variante(p))}</>}.</>
+      {s ? <>Modèle plus récent{" "}: <a href={`/produit/${s.p.slug}/`}>{s.nom}</a>, dès <b>{eur(s.prix)}</b>{s.meme && variante(p) != null && <> en {nomVariante(p, variante(p))}</>}.</>
         : GEN_CATS.has(cat) && ancienne(p) ? <>Génération précédente{" "}: un modèle plus récent est suivi sur le site.</>
         : neuve ? <>La plus récente des générations suivies sur le site.</> : null}</p>;
   },

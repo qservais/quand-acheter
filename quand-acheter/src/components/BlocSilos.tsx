@@ -20,6 +20,8 @@ const le = (d: string) => d ? JOUR.format(new Date(d)).replace(/^1 /, "1er ") : 
 const court = (d: string) => new Date(d).toLocaleDateString("fr-BE", { day: "numeric", month: "long", timeZone: "UTC" });
 const p100 = (x: number) => `${Math.round(Math.abs(x) * 100)} %`;
 const fr = () => LANGUE === "fr";
+// Variante France : ces blocs lisent les relevés belges ; le titre le dit (la page parle, elle, des offres livrées en France).
+const ICI = (PAYS as string) === "FR" ? " en Belgique" : "";
 const nb = (n: number, s: string, pl = `${s}s`) => `${n} ${n > 1 ? pl : s}`;
 
 // Fourchette du jour : un point par fiche en stock à prix fiable (lib/prix-fiable), à l'échelle du prix ; en vert, les modèles au plus bas relevé après une baisse ; le trait, la médiane.
@@ -99,7 +101,7 @@ function Rumeurs({ slugs }: { slugs: string[] }) {
 function ProchainIphone() {
   const g = generationsIphone(), d = g.at(-1);
   return (<section aria-labelledby="qa-next"><h2 id="qa-next">Quand sort le prochain iPhone{"\u00a0"}?</h2>
-    <p><b>Ce que l’on sait</b>{" "}: Apple présente ses nouveaux iPhone chaque année en septembre ; un modèle d’entrée de gamme arrive parfois au printemps.{d && <> La génération la plus récente suivie sur le site est l’{d.nom}, vue depuis le {le(d.depuis)}, dès {d.des != null ? eur(d.des) : "–"} aujourd’hui.</>}</p>
+    <p><b>Ce que l’on sait</b>{" "}: Apple présente ses nouveaux iPhone chaque année en septembre ; un modèle d’entrée de gamme arrive parfois au printemps.{d && <> La génération la plus récente suivie sur le site est l’{d.nom}, vue depuis le {le(d.depuis)}, dès {d.des != null ? eur(d.des) : "–"} aujourd’hui{ICI}.</>}</p>
     <Rumeurs slugs={["iphone"]} />
     <CycleAnnee phases={RYTHME.map((r) => ({ ...r, vente: r.nom === "Septembre" }))} label="Mois habituels des annonces d’Apple (rythme général, pas une date annoncée)." />
     <Generations l={g} titre="Les générations suivies" /></section>);
@@ -114,8 +116,10 @@ function CourbeGeneration({ v }: { v: Vue }) {
   const W = 640, H = 220, M = { g: 126, d: 12, h: 16, b: 40 }, t0 = Date.parse(pts[0][0]), t1 = Date.parse(pts.at(-1)![0]), ps = pts.map((x) => x[1]), lo = Math.min(...ps) * 0.97, hi = Math.max(...ps) * 1.03;
   const x = (d: string) => M.g + ((Date.parse(d) - t0) / Math.max(t1 - t0, 864e5)) * (W - M.g - M.d), y = (p: number) => M.h + (1 - (p - lo) / (hi - lo)) * (H - M.h - M.b);
   const d = pts.map(([dd, p], i) => `${i ? `H${x(dd).toFixed(1)}V` : `M${x(dd).toFixed(1)} `}${y(p).toFixed(1)}`).join(""), min = Math.min(...ps), cur = pts.at(-1)!;
+  // Le dernier point vient d'une annonce trop peu suivie pour le « dès … » du haut de page (lib/prix-fiable) : la légende le dit.
+  const isole = v.fiches.some((p) => go(p.name, "smartphones") === cap && p.history.some((h) => h.s && h.d === cur[0] && h.p === cur[1]) && !offreFiable(p));
   const capa = cap >= 1024 ? `${cap / 1024} To` : `${cap} Go`;
-  return (<figure className="courbe30"><figcaption><b>{v.nom} {capa}</b>{" "}: le plus bas prix en stock, chaque jour relevé</figcaption>
+  return (<figure className="courbe30"><figcaption><b>{v.nom} {capa}</b>{" "}: le plus bas prix en stock, chaque jour relevé{isole && ", annonces isolées comprises"}</figcaption>
     <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${v.nom} ${capa} : ${eur(cur[1])} le ${le(cur[0])}, plus bas relevé ${eur(min)}`}><AxePrix ps={ps} y={y} g={M.g} w={W - M.d} /><path d={d} className="c30-prix" /><circle cx={x(cur[0])} cy={y(cur[1])} r="7" className="c30-ok" />
       <text x={M.g} y={H - 12} className="c30-t">{court(pts[0][0])} {pts[0][0].slice(0, 4)}</text><text x={W - M.d} y={H - 12} textAnchor="end" className="c30-t">{court(cur[0])}</text></svg>
     <ul className="c30-leg"><li>Aujourd’hui{"\u00a0"}: <b>{eur(cur[1])}</b></li><li>Plus bas relevé{"\u00a0"}: <b>{eur(min)}</b></li><li>{pts.length} jours relevés{pts.some(([dd]) => arch.has(dd) && !nous.has(dd)) ? ", dont des prix d’archive avant nos relevés quotidiens" : ""}</li></ul></figure>);
@@ -126,14 +130,14 @@ function AppleFille({ f }: { f: Family }) {
   const n = f.slug.match(/^iphone-(\d+)$/)?.[1];
   if (n) { const g = generationsIphone(), i = g.findIndex((x) => x.nom === `iPhone ${n}`), v = g[i]; if (!v) return null;
     const l = lignesDe("smartphones", /^iPhone/i).filter((x) => x.noeuds.some((y) => new RegExp(`^iPhone ${n}\\b`).test(y.nom)));
-    return (<section aria-labelledby="qa-gen"><h2 id="qa-gen">Prix de l’iPhone {n}, génération par génération</h2><CourbeGeneration v={v} />
+    return (<section aria-labelledby="qa-gen"><h2 id="qa-gen">Prix de l’iPhone {n}, génération par génération{ICI && ", prix belges"}</h2><CourbeGeneration v={v} />
       {l.length > 0 && <ul>{l.map((x) => <li key={x.nom}>{x.noeuds.map((y, k) => <span key={y.slug}>{k > 0 && " · "}<a href={`/produit/${y.slug}/`}>{y.nom}</a> {eur(y.prix)}{y.v && !x.v ? ` (${y.v})` : ""}</span>)}{x.v && ` (${x.v})`}{x.noeuds.at(-2)?.moins ? <> : la génération d’avant coûte <b>{eur(x.noeuds.at(-2)!.moins!)} de moins</b></> : !x.v ? <> : stockages différents, pas d’écart calculé</> : null}</li>)}</ul>}
       {i === g.length - 1 && <Rumeurs slugs={["iphone"]} />}<Honnete f={f} /></section>); }
   const g = generations(f.slug), mac = /^(macbook|imac|mac-mini)/.test(f.slug) ? pairesMac(f) : [], ip = f.slug.startsWith("ipad") ? lignesDe("tablettes", new RegExp(`^${f.name}\\b`, "i")) : [];
   // Fourchette sur les générations suivies seulement (lib/apple, suivies) : un vieux modèle d'un vendeur tiers n'en fait pas le bas.
   const ms = suivies(f.slug, members(f)).filter((p) => best(p).stock);
   if (!g.length && !mac.length && !ms.length) return null;
-  return (<section aria-labelledby="qa-gen"><h2 id="qa-gen">{f.name} : générations et prix relevés</h2>
+  return (<section aria-labelledby="qa-gen"><h2 id="qa-gen">{f.name} : générations et prix relevés{ICI}</h2>
     <Generations l={g} titre="Les générations suivies" />
     {mac.length > 0 && <><h3>Même configuration, puce d’avant ou nouvelle</h3><div className="qa-wrap" tabIndex={0} role="group" aria-label="Écarts entre générations de puce"><table className="qa-table sd-t qa-et"><Legende t="Écarts entre générations de puce" /><thead><tr><th scope="col">Configuration</th><th scope="col">Puce d’avant</th><th scope="col">Nouvelle puce</th><th scope="col">Écart</th></tr></thead><tbody>
       {mac.map((x) => <tr key={x.cle}><th scope="row">{x.cle}</th><td data-l="Puce d’avant"><a href={`/produit/${x.ancien.p.slug}/`}>{x.ancien.nom}</a> {eur(x.ancien.prix)}</td><td data-l="Nouvelle puce"><a href={`/produit/${x.nouveau.p.slug}/`}>{x.nouveau.nom}</a> {eur(x.nouveau.prix)}</td><td data-l="Écart">{x.ecart > 0 ? `${eur(x.ecart)} de plus` : x.ecart < 0 ? `${eur(-x.ecart)} de moins` : "même prix"}</td></tr>)}</tbody></table></div></>}

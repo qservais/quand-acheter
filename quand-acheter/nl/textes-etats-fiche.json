@@ -1,0 +1,21 @@
+{
+ "Chez {0}": "Bij {0}",
+ "Dernier": "Laatste",
+ "Modèle plus récent : {0}, dès {1}{2}.": "Nieuwer model: {0}, vanaf {1}{2}.",
+ "Encore en stock": "Nog op voorraad",
+ "{0} le vend {1}. {2} ne le propose plus.": "{0} verkoopt het voor {1}. {2} biedt het niet meer aan.",
+ "Dernier prix relevé : {0} chez {1}, le {2}.": "Laatst genoteerde prijs: {0} bij {1}, op {2}.",
+ "Voir l’autre produit": "Bekijk het andere product",
+ "Voir l’autre": "Bekijk het andere",
+ "le {0}, pour un autre modèle : {1}{2}": "op {0}, voor een ander model: {1}{2}",
+ ", parmi les modèles suivis depuis deux semaines": ", bij de modellen die we al twee weken volgen",
+ "{0} : le plus bas prix en stock, chaque jour relevé{1}": "{0}: de laagste prijs op voorraad, per gemeten dag{1}",
+ ", annonces isolées comprises": ", ook losse advertenties",
+ "Prix de l’iPhone {0}, génération par génération{1}": "Prijs van de iPhone {0}, generatie per generatie{1}",
+ ", prix belges": ", Belgische prijzen",
+ "{0} : générations et prix relevés{1}": "{0}: generaties en gemeten prijzen{1}",
+ " en Belgique": " in België",
+ " La génération la plus récente suivie sur le site est l’{0}, vue depuis le {1}, dès {2} aujourd’hui{3}.": " De recentste generatie die we volgen is de {0}, op de site sinds {1}, vandaag vanaf {2}{3}.",
+ "prix trop haut pour être retenu": "prijs te hoog om mee te tellen",
+ "annonce isolée, non retenue": "losse advertentie, telt niet mee"
+}

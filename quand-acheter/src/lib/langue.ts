@@ -7,8 +7,7 @@ import { classement } from "./pas-cher";
 import { fourchettes } from "./tranches";
 import { jumelleFrOuverte, versBe, versFr } from "./france";
 import { duels, GEN, type Duel } from "./versus";
-import type { Model } from "./models";
-import { split } from "./title";
+import { clesModeles, SAFE, type Model } from "./models";
 import { magasinBF } from "./black-friday";
 import { suivis } from "./soldes";
 import { extension, formatTcg, PAGE, pageTcg } from "./tcg-pages";
@@ -48,12 +47,11 @@ const trancheOk = (slug: string) => {
 // même couple y donne le même comparatif. Les duels entre gammes de marques (« TV Samsung ou TV Sony ») ont des noms traduits : pas de lien.
 const surAutre = (p: ReturnType<typeof allProducts>[number]) => nl() ? !SEULS_NL.has(p.merchant) : enNeerlandais(p, noms());
 const nomAutre = (p: ReturnType<typeof allProducts>[number]) => nl() ? propre((p as typeof p & { nomFr?: string }).nomFr ?? p.name) : nomDe(p, noms());
-const cle = (cat: string, marque: string | null | undefined, base: string) => `${cat}|${(marque ?? "").toLowerCase()}|${base.replace(/\s*\(20\d\d[^)]*\)/g, "").toLowerCase()}`;
 let modelesAutre: Set<string> | null = null;
-const memeModele = (m: Model) => (modelesAutre ??= new Set(live().filter(surAutre).map((p) => cle(p.category, p.brand, split(nomAutre(p), p.brand).base)))).has(cle(m.cat, m.list[0]?.brand, m.base));
+const memeModele = (m: Model) => (modelesAutre ??= new Set(clesModeles(live().filter((p) => SAFE.has(p.category) && surAutre(p)).map((p) => ({ category: p.category, brand: p.brand, name: nomAutre(p) }))))).has(m.cle);
 // Duel entre générations : lib/versus associe un modèle à la génération la plus proche qui existe (n − 1, sinon n − 2). Si l'autre site a
 // une génération intermédiaire que ce site n'a pas, il forme un autre duel : on refait ce choix sur ses modèles.
-const memeGeneration = (d: Duel) => { const base = d.a.base.toLowerCase(), pre = `${d.a.cat}|${(d.a.list[0]?.brand ?? "").toLowerCase()}|`, b = cle(d.b.cat, d.b.list[0]?.brand, d.b.base);
+const memeGeneration = (d: Duel) => { const base = d.a.base.toLowerCase(), pre = `${d.a.cle.split("|").slice(0, 2).join("|")}|`, b = d.b.cle;
   for (const m of base.matchAll(GEN)) { const n = Number(m[1]); for (const e of [1, 2]) { if (n - e < 1) break; const k = `${pre}${base.slice(0, m.index)}${n - e}${base.slice(m.index! + m[1].length)}`; if (modelesAutre!.has(k)) { if (k === b) return true; break; } } }
   return false; };
 const duel = (slug: string) => { const d = duels().find((x) => x.slug === slug); return d && d.kind !== "marques" && memeModele(d.a) && memeModele(d.b) && (d.kind !== "generation" || memeGeneration(d)) ? `${slugify(d.a.full)}${nl() ? OU.fr : OU.nl}${slugify(d.b.full)}` : null; };

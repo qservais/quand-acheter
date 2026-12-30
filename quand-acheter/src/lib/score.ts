@@ -2,7 +2,7 @@
 // retrouvés dans les archives (a: 1), ceux que la fiche montre aussi (jauge, courbe). La durée du suivi (« Suivi récent ») ne compte que nos relevés.
 type Point = { d: string; p: number; s: number; a?: 1 };
 export type Verdict = {
-  label: "Bon moment" | "Prix normal" | "Attendre" | "Suivi récent" | "Prix bas" | "Prix haut" | "Meilleur prix" | "Moins cher ailleurs" | "Plus suivi" | "Indisponible";
+  label: "Bon moment" | "Prix normal" | "Attendre" | "Suivi récent" | "Prix bas" | "Prix haut" | "Meilleur prix" | "Moins cher ailleurs" | "Plus suivi" | "Indisponible" | "Encore en stock" | "Pas de prix du jour";
   tone: "good" | "ok" | "wait" | "none";
   reason: string; current: number; min30: number; min90: number; minAll: number; max90: number; days: number;
   fakePromo: boolean;
@@ -68,6 +68,13 @@ export function rejuger(j: Juge, bol: { prix: number; nom: string } | null | und
   const reste = 14 - v.days;
   if (v.label === "Meilleur prix" || v.label === "Indisponible") return { ...v, label: "Suivi récent", tone: "none", reason: `Avis dans ${reste} jour${reste > 1 ? "s" : ""}.`, fakePromo: false };
   return v;
+}
+// Fiche dont le magasin ne donne plus de prix (« Plus suivi ») : l'avis dit ce que le visiteur peut faire, sans juger le prix.
+// En stock ailleurs : où et à combien (sinon l'avis contredisait le prix affiché juste dessous). Nulle part : le dernier prix connu, avec sa date.
+export function sansSuivi(v: Verdict, mag: string, a: { p: number; name: string; stock: boolean }, jour: string): Verdict {
+  if (v.label !== "Plus suivi") return v;
+  return a.stock ? { ...v, label: "Encore en stock", reason: `${a.name} le vend ${eur(a.p)}. ${mag} ne le propose plus.` }
+    : { ...v, label: "Pas de prix du jour", reason: `Dernier prix relevé : ${eur(a.p)} chez ${a.name}, le ${jour}.` };
 }
 // Phrase de l'avis sous le libellé : la première phrase de la raison ; pendant le suivi récent, la raison et les bons mois du rayon (suite).
 export const phrase = (v: Pick<Verdict, "label" | "reason">, suite: string) => v.label === "Suivi récent" ? `${v.reason.replace(/\.$/, "")}. ${suite}` : v.reason.split(/(?<=\.) /)[0];

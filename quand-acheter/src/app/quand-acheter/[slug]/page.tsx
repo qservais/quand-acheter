@@ -176,7 +176,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       <a className="qa-mod" href={`/produit/${moins.p.slug}/`}>{moins.p.image && <img src={moins.p.image} srcSet={set(moins.p.image)} sizes="72px" alt="" width={72} height={72} />}<span><b>{brief(moins.p.name, 64)}</b><small>chez {moins.o.name}</small></span></a>
       {moins.o.url && <a className="qa-go" href={moins.o.url} rel={`${moins.o.aff ? "sponsored " : ""}nofollow noopener`} target="_blank" data-m={moins.o.name} data-z="quand">Voir chez {moins.o.name} ↗</a>}
       <dl><div><dt>Plus bas de ce modèle</dt><dd>{sm ? <><b>{eur(sm.p)}</b> <small>le {date(sm.d)}</small> <em>{sm.k < 0.005 ? "prix du jour au même niveau" : `+${Math.round(sm.k * 100)} % aujourd’hui`}</em></> : <small>Historique trop court pour comparer, suivi depuis le {date(moins.p.history[0].d)}</small>}</dd></div>
-        {floor && floor.p.id !== moins.p.id && <div><dt>Plus bas de la famille</dt><dd><b>{eur(floor.lo)}</b> <small>le {date(floor.low.d)}, pour un autre modèle : {brief(floor.p.name, 48)}</small></dd></div>}
+        {floor && floor.p.id !== moins.p.id && <div><dt>Plus bas de la famille</dt><dd><b>{eur(floor.lo)}</b> <small>le {date(floor.low.d)}, pour un autre modèle : {brief(floor.p.name, 48)}{all.some((x) => x.lo < floor.lo) && ", parmi les modèles suivis depuis deux semaines"}</small></dd></div>}
         {isolee && <div><dt>Annonce isolée, à vérifier</dt><dd><b>{eur(isolee.o.price)}</b> <small>chez {isolee.o.name}, un seul magasin : {brief(isolee.p.name, 48)}</small></dd></div>}</dl>
       {[moins, ...autres].some((x) => x.o.aff) && <p className="muted">Liens rémunérés : certains magasins nous versent une commission, sans changer votre prix.</p>}
     </section> : null}

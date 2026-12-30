@@ -72,7 +72,7 @@ export const PATCHS = [
   ["src/components/ProductCard.tsx", "const prix = bo.stock ? bo.price : p.v.current,", "const prix = bo.stock ? bo.price : fr ? fr.price : p.v.current,"],
   ["src/components/ProductCard.tsx", '{k?.prix ?? <b>{g && <small className="des">dès </small>}{eur(prix)}</b>}', '{!fr ? <b><small className="des">Voir les boutiques</small></b> : k?.prix ?? <b>{g && <small className="des">dès </small>}{eur(prix)}</b>}'],
   ["src/components/ProductCard.tsx", "{k?.sous ?? (!bo.own", "{(fr ? k?.sous : null) ?? (!bo.own"],
-  ["src/components/ProductCard.tsx", "{q.change !== 0 && <span", "{fr && q.change !== 0 && <span"],
+  ["src/components/ProductCard.tsx", "{q.change !== 0 && (bo.own || !bo.stock) && <span", "{fr && q.change !== 0 && (bo.own || !bo.stock) && <span"],
   // Plan du site /fr/sitemap.xml : celui du site belge, sous /fr, réduit aux pages France ouvertes aux moteurs, plus les pages propres à la France.
   ["src/app/sitemap.ts", 'import { ficheOuverte } from "@/lib/fiche-ouverte";', 'import { indexableFr } from "@/lib/fiche-pays";\nimport { ouverteFr } from "@/lib/france";'],
   ["src/app/sitemap.ts", "export default function sitemap(): MetadataRoute.Sitemap {", "export default function sitemap(): MetadataRoute.Sitemap { return tout().filter((x) => ouverteFr(new URL(x.url).pathname)); }\nfunction tout(): MetadataRoute.Sitemap {"],
@@ -139,6 +139,16 @@ export const PATCHS = [
   // Accueil France = accueil belge (mêmes sections), titres pour la France.
   ["src/app/page.tsx", 'title: "J’achète ou j’attends ? Prix high-tech en Belgique | QuandAcheter", description: "Historique des prix et verdict « acheter maintenant ou attendre » pour les produits high-tech en Belgique."', 'title: "J’achète ou j’attends ? Historique des prix et boutiques en France | QuandAcheter", description: "Historique des prix, verdict « acheter maintenant ou attendre », soldes, French Days et Black Friday : le bon moment pour acheter en France."'],
   ["src/app/page.tsx", '<span className="sr">{fine("J’achète ou j’attends ? Prix high-tech en Belgique")}</span>', '<span className="sr">{fine("J’achète ou j’attends ? Le bon moment pour acheter en France")}</span>'],
+  // Exemple du haut : prix d'un magasin belge, dit comme tel. « Les prix du moment » : d'abord les produits qui ont une offre livrée en France.
+  ["src/app/page.tsx", '<small>{o.name}, {date(o.date)}</small>', '<small>{o.name}, {date(o.date)}{!livre(o.id) && <><br />prix belge</>}</small>'],
+  ["src/app/page.tsx", 'import { best } from "@/lib/offers";', 'import { best } from "@/lib/offers";\nimport { offresPays } from "@/lib/fiche-pays";\nimport { livre } from "@/lib/pays";'],
+  ["src/app/page.tsx", "byCategory(slug).filter((p) => p.image).map(withVerdict).sort((a, b) => ", "byCategory(slug).filter((p) => p.image).map(withVerdict).sort((a, b) => Number(offresPays(b).length > 0) - Number(offresPays(a).length > 0) || "],
+  ["src/app/page.tsx", "partenairesDabord(uniques(deals.map((x) => x.p))).slice(0, 12)", "partenairesDabord(uniques(deals.map((x) => x.p)).filter((p) => offresPays(p).length > 0)).slice(0, 12)"],
+  ["src/app/page.tsx", '<th scope="col">Baisse du jour</th>', '<th scope="col">Baisse du jour en Belgique</th>'],
+  ["src/app/page.tsx", "=== stem(p.name)) === i).slice(0, 10) }))].slice(0, 8)", "=== stem(p.name)) === i).slice(0, 10) }))].toSorted((a, b) => b.items.filter((p) => offresPays(p).length > 0).length - a.items.filter((p) => offresPays(p).length > 0).length).slice(0, 8)"],
+  ["src/components/ProductCard.tsx", '<span className="pc-bas">{auPlusBas ?', '<span className="pc-bas">{!fr ? <><span>Plus bas en Belgique</span> <b>{eur(p.v.minAll)}</b></> : auPlusBas ?'],
+  // Sans offre livrée en France, pas de badge d'avis : il jugeait un prix belge que la carte ne montre pas.
+  ["src/components/ProductCard.tsx", '{(p.v.tone !== "none" || p.v.label === "Indisponible") && <span', '{fr && (p.v.tone !== "none" || p.v.label === "Indisponible") && <span'],
   // Rayons France : gabarit belge (grille, filtres, habillage), plus les boutiques françaises et des questions françaises.
   [RAYON, 'import { verdictMois } from "@/lib/verdict-mois";', 'import { verdictMois } from "@/lib/verdict-mois";\nimport { Marchands, NOTE_LIENS, universDe } from "@/app/fr/commun";\nimport { nomCourt } from "@/lib/pays";'],
   [RAYON, '{faq.length > 0 && <section className="pp-faq qa-faq">', '<section aria-labelledby="fr-comparer"><h2 id="fr-comparer">Comparer les prix en France</h2><Marchands requete={nomCourt(c.one.replace(/^(un|une|des|le|la|les) /, ""))} univers={universDe(c.slug)} zone="fr-rayon" /><p className="fr-note">{NOTE_LIENS}</p></section>\n    {faq.length > 0 && <section className="pp-faq qa-faq">'],
@@ -147,5 +157,5 @@ export const PATCHS = [
 // Fichiers ajoutés ou remplacés dans .france/ : [chemin, contenu].
 export const FICHIERS = [
   // Le Worker France ne sert que /fr/* : des redirections du site belge (public/_redirects), seules celles des guides fusionnés, sous /fr/.
-  ["public/_redirects", fs.readFileSync(new URL("../public/_redirects", import.meta.url), "utf8").split("\n").filter((l) => l.startsWith("/guides/")).map((l) => `${l.replaceAll(/(^| )\//g, "$1/fr/")}\n`).join("")],
+  ["public/_redirects", fs.readFileSync(new URL("../public/_redirects", import.meta.url), "utf8").split("\n").filter((l) => /^\/(guides|comparer)\//.test(l)).map((l) => `${l.replaceAll(/(^| )\//g, "$1/fr/")}\n`).join("")],
 ];

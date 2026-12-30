@@ -36,7 +36,7 @@ import Follow from "@/components/Follow";
 import Offres, { Barre, type Ligne } from "@/components/Offres";
 import { Avis, Jauge, LeadVif } from "@/components/Avis";
 import { prixActuel } from "@/lib/prix-actuel";
-import { phrase } from "@/lib/score";
+import { phrase, sansSuivi } from "@/lib/score";
 import { populaire } from "@/lib/populaires";
 import ExtensionEncart from "@/components/ExtensionEncart";
 import LogoMarchand from "@/components/LogoMarchand";
@@ -44,7 +44,7 @@ import { elsewhere, ldJson, set } from "@/lib/market";
 import { promo, rayonsSoldes, remise } from "@/lib/soldes";
 import { soldesProches } from "@/lib/events";
 import { fine } from "@/lib/typo";
-import { decoder, neerlandais, valeurNl } from "@/lib/texte-flux";
+import { decoder, neerlandais, phrases, valeurNl } from "@/lib/texte-flux";
 import type { Shop } from "@/components/PriceChart";
 import { allProducts, product, category, withVerdict, buyUrl, merchant, eur, rond, byCategory, navCategories, stale, MONTHS } from "@/lib/data";
 
@@ -122,7 +122,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const sous = prixCache(p);
   // Lien payé de secours de la barre d'achat (components/Offres, Barre) : le premier lien de recherche de la page (bol, puis Amazon.fr), sans prix connu.
   const sec = autres.find((o) => o.aff), secours = sec ? { name: sec.name, url: sec.url } : null;
-  const lignes: Ligne[] = list.map((o) => ({ id: o.id, name: o.name, url: o.url, rel: `${o.aff ? "sponsored " : ""}nofollow noopener`, info: `${o.stock ? "En stock" : o.store ? "Stock selon le magasin" : "Indisponible"}, ${o.at ? dt(DM_BE, new Date(o.at)) : dm(o.date)}${heure(o.at)}`, price: o.price, label: stale(p) && o.own ? "n. c." : eur(o.price), stock: o.stock, store: o.store, aff: o.aff }));
+  const lignes: Ligne[] = list.map((o) => ({ id: o.id, name: o.name, url: o.url, rel: `${o.aff ? "sponsored " : ""}nofollow noopener`, info: `${o.stock ? "En stock" : o.store ? "Stock selon le magasin" : stale(p) && o.own ? "Dernier relevé" : "Indisponible"}, ${o.at ? dt(DM_BE, new Date(o.at)) : dm(o.date)}${heure(o.at)}`, price: o.price, label: stale(p) && o.own ? "Indisponible" : eur(o.price), stock: o.stock, store: o.store, aff: o.aff }));
   // Prix actuel (lib/prix-actuel) : le prix affiché en premier sur la fiche (le moins cher en stock, tous magasins ; sans stock, le dernier prix du magasin de la fiche).
   // La jauge le place dans l'historique du magasin de la fiche (components/Avis : s'il passe sous le plus bas ou au-dessus du plus haut, il devient la borne, avec son magasin) ;
   // la phrase d'introduction et l'en-tête du graphique citent le même. Avis et jauge le suivent quand le prix bol arrive en direct.
@@ -131,6 +131,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   // est déjà passée sous le prix actuel et sous cet historique, « Bon moment » ne peut plus dire « au plus bas » : la phrase cite ce prix, son magasin et sa date.
   // Le libellé et le score ne changent pas (les cartes et les listes gardent le même avis).
   const vf = v.label === "Bon moment" && act.stock && G.bas.name !== m.name && G.bas.p < Math.min(lo, act.p) ? { ...v, reason: `Bon prix chez ${act.name}, mais pas le plus bas relevé : ${G.bas.name} l’affichait à ${eur(G.bas.p)} le ${date(G.bas.d)}.` } : v;
+  const vq = sansSuivi(vf, m.name, act, date(act.date)); // le même, en mots utiles quand le magasin de la fiche ne donne plus de prix
   const vues = photos(p);
   // Fiche technique (catalogue bol, même code-barres) : l'essentiel en haut de la fiche, le détail plus bas.
   // wanneerkopen.com : description et tableau des caractéristiques (data/specs) sont relevés en français seulement (catalogue bol lu en français,
@@ -139,7 +140,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   // Pastilles du site néerlandais : seulement les valeurs lisibles dans les deux langues (lib/specs, cles : chiffres et unités, oui / non, couleur simple).
   // Site français : entités HTML des flux décodées (« al&eacute;atoire ») ; une description ou une valeur restée en néerlandais n'est pas montrée (lib/texte-flux).
   const nlSite = (LANGUE as string) === "nl", brut = specs(p), essentiel = cles(p.category, brut, 8, nlSite);
-  const desc = brut?.d ? decoder(brut.d) : "", groupes = brut?.g?.map(([t, l]) => [decoder(t), l.map(([k, x]) => [decoder(k), decoder(String(x))] as [string, string]).filter(([, x]) => !valeurNl(x))] as [string, [string, string][]]).filter(([, l]) => l.length);
+  const desc = brut?.d ? phrases(decoder(brut.d)) : "", groupes = brut?.g?.map(([t, l]) => [decoder(t), l.map(([k, x]) => [decoder(k), decoder(String(x))] as [string, string]).filter(([, x]) => !valeurNl(x))] as [string, [string, string][]]).filter(([, l]) => l.length);
   const tech = nlSite || !brut ? null : ((d, g) => (d || g?.length ? { d, g, src: brut.src } : null))(neerlandais(desc) ? "" : desc, groupes);
   const kilo = AU_KILO.has(p.category), fc = facing(p.category);
   const parKg = (v: string, prix: number) => { const w = poids(v); return w ? `${eur(parKilo(prix, w))}/${unite(w)}` : ""; };
@@ -156,7 +157,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const rayonSoldes = sp && rayonsSoldes().some((r) => r.slug === c.slug) ? (/^.[a-zà-ÿ]/.test(c.name) ? c.name[0].toLowerCase() + c.name.slice(1) : c.name) : "";
   const faq = [
     // Suivi trop court pour un avis : on répond avec le prix du jour et les bons mois du rayon, pas avec « Avis dans N jours ».
-    { q: `Faut-il acheter ${p.name} maintenant ou attendre ?`, a: v.label === "Suivi récent" ? `${inS[0] ? `Aujourd’hui, ${inS[0].name} le vend ${eur(inS[0].price)}. ` : ""}Nous suivons son prix depuis le ${date(first.d)} : notre avis arrive dans ${reste} jour${reste > 1 ? "s" : ""}.${c.bestMonths.length ? ` En général, les bons mois pour acheter sont : ${c.bestMonths.map((x) => MONTHS[x - 1]).join(", ")}.` : ""}` : `${vf.label}. ${vf.reason}` },
+    { q: `Faut-il acheter ${p.name} maintenant ou attendre ?`, a: v.label === "Suivi récent" ? `${inS[0] ? `Aujourd’hui, ${inS[0].name} le vend ${eur(inS[0].price)}. ` : ""}Nous suivons son prix depuis le ${date(first.d)} : notre avis arrive dans ${reste} jour${reste > 1 ? "s" : ""}.${c.bestMonths.length ? ` En général, les bons mois pour acheter sont : ${c.bestMonths.map((x) => MONTHS[x - 1]).join(", ")}.` : ""}` : `${vq.label}. ${vq.reason}` },
     // « Où acheter X le moins cher ? » : réponse datée et citable, magasin par magasin.
     // Bol absent des relevés de la fiche : son prix n'arrive qu'en direct (Offres), la réponse écrite à la publication ne peut pas l'exclure.
     ...(inS.length ? [{ q: `Où acheter ${p.name} le moins cher ?`, a: `${inS.length > 1 ? `Au ${date(inS[0].date)}, le moins cher en stock est ${inS[0].name}, à ${eur(inS[0].price)}${gapTo > 0 ? `, soit ${eur(gapTo)} de moins que ${inS.at(-1)!.name} (${eur(inS.at(-1)!.price)})` : ""}.` : `Au ${date(inS[0].date)}, ${inS[0].name} le vend ${eur(inS[0].price)}, en stock.`} ${lo < inS[0].price ? `Le plus bas relevé chez ${m.name} est ${eur(lo)}, le ${date(low.d)}.` : G.bas.p < inS[0].price ? `${G.bas.name} l’affichait à ${eur(G.bas.p)} le ${date(G.bas.d)}.` : autres.some((o) => o.name === "Bol") ? "C’est le plus bas de nos relevés quotidiens ; le prix en direct de bol, vendeurs tiers compris, peut être plus bas." : "C’est le prix le plus bas que nous ayons relevé."}` }] : []),
@@ -242,7 +243,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     </div>
     <section className="pp-sec" aria-labelledby="prix"><h2 id="prix">Évolution du prix</h2>
       <p className="pp-lead"><LeadVif actuel={act} nom={p.name} suite={relevesChez}>{p.name} {lead.verbe} {eur(lead.prix)} chez {lead.nom} au {lead.jour}. {lead.nom === m.name ? releves : relevesChez}</LeadVif></p>
-      <PriceChart key={p.slug} history={p.history} merchant={m.name} id={p.merchant} shops={shops(p)} bol={bolPts(p)} actuel={enStock && !act.own ? { p: act.p, name: act.name, d: act.date } : undefined} />{(() => { const e = memeCode(p, new Set([p.merchant, ...offers(p).map((o) => o.id)])); return e.length > 0 && <p className="pp-note"><small>Prix du marché, même code-barres : {e.map((x) => x.name).join(", ")}. Ces courbes sont les prix des autres magasins, pas ceux de {m.name}.</small></p>; })()}</section>
+      <PriceChart key={p.slug} fini={!act.stock} history={p.history} merchant={m.name} id={p.merchant} shops={shops(p)} bol={bolPts(p)} actuel={enStock && !act.own ? { p: act.p, name: act.name, d: act.date } : undefined} />{(() => { const e = memeCode(p, new Set([p.merchant, ...offers(p).map((o) => o.id)])); return e.length > 0 && <p className="pp-note"><small>Prix du marché, même code-barres : {e.map((x) => x.name).join(", ")}. Ces courbes sont les prix des autres magasins, pas ceux de {m.name}.</small></p>; })()}</section>
     {vers.length > 0 && <section className="pp-sec" aria-labelledby="versions"><h2 id="versions">Autres versions</h2><div className="vers">{vers.map((x) => { const o = best(x); return <a key={x.id} href={`/produit/${x.slug}/`}>{version(x)}<b>{o.stock ? eur(o.price) : "Indisponible"}</b></a>; })}</div></section>}
     {/* Après la preuve : l’essentiel du produit, ce qu’il faut savoir avant d’acheter, puis l’espace publicitaire (lib/regie ; jamais avant les boutons d’achat ni entre l’avis et la courbe).
         Fiche sans caractéristiques ni génération précédente : l’espace serait trop près du défilement (.bn, dès 901 px), il reste alors au téléphone. */}

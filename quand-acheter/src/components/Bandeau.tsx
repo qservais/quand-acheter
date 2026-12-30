@@ -22,6 +22,6 @@ export default function Bandeau() {
     : t >= s.from ? [["/soldes/", `${s.name} : les prix sous leur niveau habituel`], ...(LANGUE === "fr" && PAYS === "BE" && vraiesPromosOk() ? [["/soldes/vraies-promos/", "Vraie ou fausse promo ? Le test des 30 jours"] as [string, string]] : []), ["/idees-cadeaux/", "Idées cadeaux par budget"]]
     : Date.parse(s.from) - Date.parse(t) <= 10 * 864e5 ? [["/soldes/", `${s.name} le ${jour(s.from)} : les prix à surveiller`], baisses]
     : [baisses, ["/idees-cadeaux/", "Idées cadeaux par budget"]];
-  return (<div className={`bandeau n${l.length}`}>{l.map(([href, texte], i) => <a key={href} href={href} style={l.length > 1 ? { animationDelay: `${i * 5 - 0.3}s` } : undefined}><span>{texte}</span>{ARRIVE}</a>)}
+  return (<div className={`bandeau n${l.length}`}>{l.map(([href, texte], i) => <a key={href} href={href} style={l.length > 1 ? { animationDelay: `${i * 5 - 0.3}s` } : undefined}><span>{texte.replace(/ ([:?])/g, "\u00a0$1")}</span>{ARRIVE}</a>)}
     {l.length > 1 && <><button type="button" className="bd-p" aria-pressed={false} aria-label="Arrêter le défilement"><svg viewBox="0 0 24 24" aria-hidden="true"><path className="bd-s" d="M9 6v12M15 6v12" /><path className="bd-j" d="M8 5l11 7-11 7z" /></svg></button><script dangerouslySetInnerHTML={{ __html: PAUSE }} /></>}</div>);
 }

@@ -30,3 +30,8 @@ body:has(input[type=search]:focus) :is(.tabbar,.buybar){display:none}
 @media (max-width:760px){.site-foot{padding-bottom:64px}}
 
 @media (max-width:360px){.tabbar{grid-template-columns:repeat(5,minmax(0,1fr))}.tb-l{font-size:10px;letter-spacing:-.02em}}
+
+/* Barre d’achat sans prix du jour : « Indisponible » et le nom du magasin tiennent sur une ligne chacun. */
+@media (max-width:760px){.buybar b.nul{font-size:17px}.buybar .pp-buy{white-space:nowrap}}
+/* Fiche à 320 px : le logo passait sous l’icône des produits suivis. */
+@media (max-width:360px){body:has(.buybar) .site-head .logo{width:140px;translate:-24px}}

@@ -23,5 +23,5 @@ export default function Page() {
     {(deals.length > 12 || rayons.reduce((a, r) => a + r.l.length, 0) < deals.length) && <section className="bx-s"><h2>Les plus fortes, sous le prix habituel</h2><div className="products">{deals.slice(0, 4).map((x, i) => card(x, !moves.length && i < 2))}</div></section>}
     {rayons.map(({ c, l }) => <section key={c.slug} id={c.slug} className="lot bx-lot bx-s"><h2>{c.name}</h2><div className="products">{l.slice(0, 4).map((x) => card(x))}</div>
       {/* Au-delà de quatre promos, la suite du rayon est repliée, liens gardés dans la page. */}
-      {l.length > 4 && <details className="plus-d"><summary>{`Voir les ${l.length - 4} autres produits`}</summary><div className="products">{l.slice(4).map((x) => card(x))}</div></details>}</section>)}</>);
+      {l.length > 4 && <details className="plus-d"><summary>{l.length === 5 ? "Voir l’autre produit" : `Voir les ${l.length - 4} autres produits`}</summary><div className="products">{l.slice(4).map((x) => card(x))}</div></details>}</section>)}</>);
 }

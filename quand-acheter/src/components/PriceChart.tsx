@@ -42,13 +42,13 @@ function ticks(a: number, b: number, n: number) {
 }
 
 // Un seul prix connu : le point est placé au bout d'un mois vide, la courbe se construit au relevé suivant.
-function First({ h, merchant }: { h: Point; merchant: string }) {
+function First({ h, merchant, fini }: { h: Point; merchant: string; fini?: boolean }) {
   const t = Date.parse(h.d), Y = [h.p * 1.1, h.p, h.p * 0.9];
   return (<figure className="qc">
     <div className="qc-head"><div><span className="qc-sub">{merchant} · {day(h.d)}</span><strong className="qc-price">{eur(h.p)}</strong><div className="qc-changes"><span>Premier relevé</span></div></div></div>
     <div className="qc-plot qc-first" role="img" aria-label={`${merchant}, premier relevé le ${day(h.d)} : ${eur(h.p)}`}>
       {Y.map((v, k) => <span key={k} className={`qc-y${k === 1 ? " on" : ""}`} style={{ top: `${14 + k * 34}%` }}>{short(Math.round(v))}</span>)}
-      <i className="qc-dot" /><span className="qc-now">Actuel {exact(h.p)}</span>
+      <i className="qc-dot" /><span className="qc-now">{fini ? "Dernier" : "Actuel"} {exact(h.p)}</span>
       <div className="qc-x">{[30, 20, 10, 0].map((d) => <span key={d}>{fmt(t - d * DAY, { day: "numeric", month: "short" })}</span>)}</div>
     </div></figure>);
 }
@@ -56,7 +56,7 @@ function First({ h, merchant }: { h: Point; merchant: string }) {
 // sans : une série qui n'est pas un magasin (prix officiel…) : « le plus bas » au lieu de « le moins cher chez ».
 // actuel : prix actuel de la fiche quand il vient d'un autre magasin que celui de la fiche (lib/prix-actuel, le même que la jauge) : l'en-tête et la légende le citent.
 type Actuel = { p: number; name: string; d: string };
-type Props = { history: Point[]; merchant: string; id: string; shops: Shop[]; bol?: [string, number][]; sans?: boolean; actuel?: Actuel };
+type Props = { history: Point[]; merchant: string; id: string; shops: Shop[]; bol?: [string, number][]; sans?: boolean; actuel?: Actuel; fini?: boolean };
 // Prix bol reçu en direct (Offres) : la série n'apparaît qu'avec un prix à jour ; moins cher que le prix actuel (ou seul en stock), il le devient, comme dans la jauge.
 export default function PriceChart({ bol, ...p }: Props) {
   const [live, setLive] = useState<{ prix: number; nom: string } | null>(null);
@@ -64,7 +64,7 @@ export default function PriceChart({ bol, ...p }: Props) {
   const props = useMemo(() => { if (!live) return p; const d = new Date().toISOString().slice(0, 10), pts: [string, number][] = [...(bol ?? []).filter((x) => x[0] < d), [d, live.prix]];
     const base = p.actuel?.p ?? (p.history.at(-1)?.s ? p.history.at(-1)!.p : Infinity), actuel = live.prix < base ? { p: live.prix, name: live.nom, d } : p.actuel;
     return { ...p, actuel, shops: [...p.shops.filter((s) => s.id !== "bol"), { id: "bol", name: live.nom, pts, d, stock: true }] }; }, [live, bol, p.history, p.shops, p.merchant, p.id, p.actuel]); // eslint-disable-line react-hooks/exhaustive-deps
-  return props.history.length < 2 && !props.shops.length ? <First h={props.history[0]} merchant={props.merchant} /> : <Chart {...props} />;
+  return props.history.length < 2 && !props.shops.length ? <First h={props.history[0]} merchant={props.merchant} fini={props.fini} /> : <Chart {...props} />;
 }
 
 function Chart({ history, merchant, id, shops, sans, actuel }: Props) {

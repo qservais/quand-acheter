@@ -7,11 +7,12 @@ import { quote, set } from "@/lib/market";
 import type { Verdict } from "@/lib/score";
 import { groupe } from "@/lib/variantes";
 import { marqueDe } from "@/lib/marque";
+import { auPlusBas as record } from "@/lib/prix-fiable";
 import { petite } from "@/lib/vignette";
 import { facing as trouve, etiquettes } from "@/lib/facings";
 export default function ProductCard({ p, lead, data, modele, facing, type }: { type?: boolean; p: Product & { v: Verdict }; lead?: boolean; data?: boolean; modele?: boolean; facing?: string }) {
   const q = quote(p), bo = best(p), g = modele ? groupe(p) : undefined; // modele : la carte représente toutes ses versions
-  const prix = bo.stock ? bo.price : p.v.current, auPlusBas = Math.round(p.v.minAll * 100) >= Math.round(prix * 100); // même prix que la carte : pas de doublon
+  const prix = bo.stock ? bo.price : p.v.current, auPlusBas = Math.round(p.v.minAll * 100) >= Math.round(prix * 100); // même prix que la carte : pas de doublon. « Prix record » seulement après une vraie baisse (lib/prix-fiable) ; un prix qui n'a jamais bougé est « stable ».
   const n = enListe(g ? g.base : p.name, p.category, type); // type : page qui mêle plusieurs rayons. La référence du modèle reste sur la fiche (et au survol).
   const f = facing ? trouve(p.category) : undefined, k = f?.carte?.(p, !!g) ?? null; // facing du rayon : sa façon de montrer le prix (au kilo, à l'écran…)
   return (<a href={`/produit/${p.slug}/`} className="product" title={n.nom === (g ? g.base : p.name) ? undefined : p.name}{...(data ? { "data-p": bo.stock ? bo.price : p.v.current, "data-b": marqueDe(p), "data-s": bo.stock ? 1 : 0, "data-d": Math.round((p.v.current / Math.max(...p.history.map((h) => h.p)) - 1) * 1000), ...(f?.reperes ? { "data-f": etiquettes(f, p.category, p) } : {}) } : {})}>
@@ -20,6 +21,6 @@ export default function ProductCard({ p, lead, data, modele, facing, type }: { t
     {k?.sous ?? (!bo.own && bo.stock && <span className="via">chez {bo.name}</span>)}
     {q.change !== 0 && <span className={`delta ${q.change < 0 ? "down" : "up"}`}>{q.change < 0 ? "▼" : "▲"} {eur(Math.abs(q.change))} <small>au dernier relevé</small></span>}
     {/* La preuve sous le prix, toujours visible : elle n'apparaissait qu'au survol, donc jamais sur téléphone. */}
-    <span className="pc-bas">{auPlusBas ? <span>Prix record</span> : <><span>Plus bas relevé</span> <b>{eur(p.v.minAll)}</b></>}</span>
+    <span className="pc-bas">{auPlusBas ? <span>{record(p) ? "Prix record" : p.history.every((h) => Math.abs(h.p / prix - 1) < 0.01) ? "Prix stable" : "Au plus bas relevé"}</span> : <><span>Plus bas relevé</span> <b>{eur(p.v.minAll)}</b></>}</span>
   </a>);
 }

@@ -50,7 +50,7 @@ export const TABLES = [
 ];
 export const INTERFACE = ["encart-vu", "encart-ferme"];
 const FIDELITE = "CREATE TABLE IF NOT EXISTS fidelite (jour TEXT NOT NULL, site TEXT NOT NULL, evenement TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (jour, site, evenement))";
-export const UTM = ["alerte", "push", "lettre", "brevo", "extension"], PROVENANCES = [...UTM, "application", "directe"];
+export const UTM = ["alerte", "push", "lettre", "brevo", "extension", "gta6secretmap"], PROVENANCES = [...UTM, "application", "directe"];
 export const provenance = (b) => (UTM.includes(b.u) ? b.u : b.m === 1 ? "application" : b.x === 1 ? "directe" : null);
 let pret = false;
 export async function preparer(db) { if (!pret) { await db.batch(TABLES.map((t) => db.prepare(t))); pret = true; } }

@@ -19,7 +19,8 @@ export default function ProductCard({ p, lead, data, modele, facing, type }: { t
     <span className="shot">{p.image && <img src={p.image} srcSet={set(p.image)} sizes="(max-width:760px) 36vw, 20vw" alt="" {...(lead ? { fetchPriority: "high" as const } : { loading: "lazy" as const, decoding: "async" as const })} width={500} height={500} className={petite(p.image) ? "pt" : undefined} />}{!p.image && <Icon id={p.category} className="sans-photo" />}{(p.v.tone !== "none" || p.v.label === "Indisponible") && <span className={`tag ${p.v.tone}`}>{p.v.label}</span>}{k?.puce}</span>
     <span className="line1">{g ? <Name type={n.type} name={n.nom} note={`${g.list.length} ${k?.note ?? "versions"}`} /> : <Name type={n.type} name={n.nom} />}{k?.prix ?? <b>{g && <small className="des">dès </small>}{eur(prix)}</b>}</span>
     {k?.sous ?? (!bo.own && bo.stock && <span className="via">chez {bo.name}</span>)}
-    {q.change !== 0 && <span className={`delta ${q.change < 0 ? "down" : "up"}`}>{q.change < 0 ? "▼" : "▲"} {eur(Math.abs(q.change))} <small>au dernier relevé</small></span>}
+    {/* Variation du magasin de la fiche : tue quand la carte montre le prix d'un autre magasin (« ▲ 7,99 € » à côté de « Au plus bas relevé »). */}
+    {q.change !== 0 && (bo.own || !bo.stock) && <span className={`delta ${q.change < 0 ? "down" : "up"}`}>{q.change < 0 ? "▼" : "▲"} {eur(Math.abs(q.change))} <small>au dernier relevé</small></span>}
     {/* La preuve sous le prix, toujours visible : elle n'apparaissait qu'au survol, donc jamais sur téléphone. */}
     <span className="pc-bas">{auPlusBas ? <span>{record(p) ? "Prix record" : p.history.every((h) => Math.abs(h.p / prix - 1) < 0.01) ? "Prix stable" : "Au plus bas relevé"}</span> : <><span>Plus bas relevé</span> <b>{eur(p.v.minAll)}</b></>}</span>
   </a>);

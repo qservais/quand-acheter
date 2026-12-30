@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { avecBol, type Actuel, type BolDirect } from "@/lib/prix-actuel";
-import { phrase, rejuger, type Juge } from "@/lib/score";
+import { phrase, rejuger, sansSuivi, type Juge as Base } from "@/lib/score";
 import { fine } from "@/lib/typo";
 // Avis et jauge de la fiche. Rendus à la publication comme avant ; quand le prix bol arrive en direct (évènement qa-bol d'Offres) et devient
 // le prix actuel (moins cher, ou seul en stock), ils le suivent, comme la liste, la barre d'achat et la courbe : un seul prix sur l'écran.
@@ -12,9 +12,10 @@ export function useBol() {
 }
 const DATE = new Intl.DateTimeFormat("fr-BE", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }), EUR = new Intl.NumberFormat("fr-BE", { style: "currency", currency: "EUR" });
 const eur = (n: number) => EUR.format(n), jour = () => new Date().toISOString().slice(0, 10), le = (d: string) => DATE.format(new Date(d)).replace(/^1 /, "1er ");
+type Juge = Base & { actuel: Actuel };
 // titre : « Notre avis » (texte de la page, adapté sur la variante France) ; icones : par ton ; fausse : le paragraphe « Fausse promo ? ».
 export function Avis({ juge, suite, titre, icones, fausse }: { juge: Juge; suite: string; titre: ReactNode; icones: Partial<Record<string, ReactNode>>; fausse?: ReactNode }) {
-  const bol = useBol(), v = useMemo(() => rejuger(juge, bol), [juge, bol]);
+  const bol = useBol(), v = useMemo(() => { const a = avecBol(juge.actuel, bol, jour()); return sansSuivi(rejuger(juge, bol), juge.mag, a, le(a.date)); }, [juge, bol]);
   return (<div className={`pp-call ${v.tone}`}>
     {icones[v.tone]}{titre}<strong>{v.label}</strong><p>{fine(phrase(v, suite))}</p>
     {v.fakePromo && fausse}

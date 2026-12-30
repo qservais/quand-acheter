@@ -2,7 +2,7 @@
 // node --test tests/ (Node 22.18+ lit le TypeScript sans option).
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { verdict } from "../src/lib/score.ts";
+import { sansSuivi, verdict } from "../src/lib/score.ts";
 import { couleursFr, propre } from "../config/noms-nl.mjs";
 
 const jour = (n) => new Date(Date.now() - n * 864e5).toISOString().slice(0, 10);
@@ -80,4 +80,15 @@ test("virguleTete : la virgule après le premier mot d'un titre bol part, les au
   assert.equal(propre(virguleTete("- bosch, B1EMC812S8")), "Bosch B1EMC812S8");
   assert.equal(virguleTete("Aurzen, Boom Air, Smart Beamer"), "Aurzen Boom Air, Smart Beamer");
   assert.equal(virguleTete("Krups Nespresso Essenza Mini XN1108, Machine à café"), "Krups Nespresso Essenza Mini XN1108, Machine à café");
+});
+
+test("magasin de la fiche muet : l'avis suit le prix affiché, en stock ailleurs ou nulle part", () => {
+  const v = { ...verdict(iphone, tv), label: "Plus suivi", tone: "none", reason: "" }, a = { p: 499.99, name: "Bol", stock: true };
+  const ici = sansSuivi(v, "Coolblue", a, "29 décembre 2026"), rien = sansSuivi(v, "Coolblue", { p: 750, name: "Coolblue", stock: false }, "11 décembre 2026");
+  assert.equal(ici.label, "Encore en stock");
+  assert.match(ici.reason, /^Bol le vend 499,99\s€\. Coolblue/);
+  assert.equal(rien.label, "Pas de prix du jour");
+  assert.match(rien.reason, /750,00\s€ chez Coolblue, le 11 décembre 2026/);
+  assert.equal(ici.tone, "none"); // aucun jugement : pas de feu vert sans relevé
+  assert.deepEqual(sansSuivi(verdict(iphone, tv), "Coolblue", a, ""), verdict(iphone, tv));
 });

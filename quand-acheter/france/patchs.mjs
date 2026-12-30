@@ -72,7 +72,7 @@ export const PATCHS = [
   ["src/components/ProductCard.tsx", "const prix = bo.stock ? bo.price : p.v.current,", "const prix = bo.stock ? bo.price : fr ? fr.price : p.v.current,"],
   ["src/components/ProductCard.tsx", '{k?.prix ?? <b>{g && <small className="des">dès </small>}{eur(prix)}</b>}', '{!fr ? <b><small className="des">Voir les boutiques</small></b> : k?.prix ?? <b>{g && <small className="des">dès </small>}{eur(prix)}</b>}'],
   ["src/components/ProductCard.tsx", "{k?.sous ?? (!bo.own", "{(fr ? k?.sous : null) ?? (!bo.own"],
-  ["src/components/ProductCard.tsx", "{q.change !== 0 && <span", "{fr && q.change !== 0 && <span"],
+  ["src/components/ProductCard.tsx", "{q.change !== 0 && (bo.own || !bo.stock) && <span", "{fr && q.change !== 0 && (bo.own || !bo.stock) && <span"],
   // Plan du site /fr/sitemap.xml : celui du site belge, sous /fr, réduit aux pages France ouvertes aux moteurs, plus les pages propres à la France.
   ["src/app/sitemap.ts", 'import { ficheOuverte } from "@/lib/fiche-ouverte";', 'import { indexableFr } from "@/lib/fiche-pays";\nimport { ouverteFr } from "@/lib/france";'],
   ["src/app/sitemap.ts", "export default function sitemap(): MetadataRoute.Sitemap {", "export default function sitemap(): MetadataRoute.Sitemap { return tout().filter((x) => ouverteFr(new URL(x.url).pathname)); }\nfunction tout(): MetadataRoute.Sitemap {"],

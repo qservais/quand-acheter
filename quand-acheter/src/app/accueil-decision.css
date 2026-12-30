@@ -23,3 +23,5 @@
 .ac-s{padding:20px}.ac-tb thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.ac-tb,.ac-tb tbody{display:block}.ac-tb tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto 48px;align-items:center;gap:0 10px;padding:6px 0;border-top:1px solid var(--line)}.ac-tb tbody tr>*{width:auto;padding:0;border:0}.ac-tb a{gap:12px;font-size:15px}.ac-tb td>b{font-size:17px}
 .ac-c,.ac-c tbody{display:block}.ac-c thead,.ac-c td:not(.r){display:none}.ac-c tr{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line)}.ac-c td.r{padding:0}}
 @media (max-width:360px){.ac-b{flex-wrap:wrap}.ac-p{flex-basis:100%;text-align:left}}
+/* 320 px : le mois passe sous le nom du rayon au lieu de sortir de l'écran. */
+@media (max-width:360px){.ac-c tr{display:block;padding:6px 0 10px}.ac-c tbody th{padding:0;white-space:normal}.ac-c td.r{display:block;padding-left:36px;text-align:left}}

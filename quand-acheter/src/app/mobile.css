@@ -29,3 +29,4 @@ body:has(input[type=search]:focus) :is(.tabbar,.buybar){display:none}
 /* Audit UX : réserve sous le pied de page la place du bouton assistant flottant (52 px + marge) au-dessus de la barre d'onglets. */
 @media (max-width:760px){.site-foot{padding-bottom:64px}}
 
+@media (max-width:360px){.tabbar{grid-template-columns:repeat(5,minmax(0,1fr))}.tb-l{font-size:10px;letter-spacing:-.02em}}

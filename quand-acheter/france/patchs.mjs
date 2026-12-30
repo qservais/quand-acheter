@@ -104,7 +104,7 @@ export const PATCHS = [
   [FICHE, "<Barre list={lignes} sous={sous} secours={secours}><Share title={p.name} /></Barre>",
     '{list.length > 0 ? <Barre list={lignes} sous={sous} secours={secours}><Share title={p.name} /></Barre> : <div className="buybar"><div><b>En France</b><small>Pas encore de prix relevé</small></div>{(() => { const a = autres.find((o) => o.aff) ?? autres[0]; return a ? <a className="pp-buy" style={{ whiteSpace: "nowrap" }} href={a.url} rel={`${a.aff ? "sponsored " : ""}nofollow noopener`} target="_blank" data-m={a.name} data-z="barre">Voir chez {a.name} <span aria-hidden="true">↗</span></a> : null; })()}<Share title={p.name} /></div>}'],
   // Autres versions, modèle précédent, même budget, produit suivi : prix des seules offres livrables en France ; sinon pas de prix.
-  [FICHE, "<small>{eur(best(x).price)}</small>", "{offresPays(x)[0]?.stock && <small>{eur(offresPays(x)[0].price)}</small>}"],
+  [FICHE, "const o = best(x); return o.stock ? o.price : withVerdict(x).v.current; }, dispo = (x: typeof p0) => best(x).stock;", "const o = offresPays(x)[0]; return o?.stock ? o.price : withVerdict(x).v.current; }, dispo = (x: typeof p0) => !!offresPays(x)[0]?.stock;"],
   [FICHE, '{vers.map((x) => { const o = best(x); return', '{vers.map((x) => { const o = offresPays(x)[0]; return'],
   [FICHE, '<b>{o.stock ? eur(o.price) : "Indisponible"}</b>', '<b>{!o ? "Voir les boutiques" : o.stock ? eur(o.price) : "Indisponible"}</b>'],
   [FICHE, "const s0 = split(x.name, x.brand), bo = best(x);", "const s0 = split(x.name, x.brand), bo = offresPays(x)[0];"],

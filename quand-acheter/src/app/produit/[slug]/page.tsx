@@ -46,7 +46,7 @@ import { soldesProches } from "@/lib/events";
 import { fine } from "@/lib/typo";
 import { decoder, neerlandais, valeurNl } from "@/lib/texte-flux";
 import type { Shop } from "@/components/PriceChart";
-import { allProducts, product, category, withVerdict, buyUrl, merchant, eur, rond, byCategory, navCategories, stale, MONTHS, inStock } from "@/lib/data";
+import { allProducts, product, category, withVerdict, buyUrl, merchant, eur, rond, byCategory, navCategories, stale, MONTHS } from "@/lib/data";
 
 // Formateurs de dates créés une seule fois pour toutes les fiches (une date invalide donne « Invalid Date », comme toLocaleDateString).
 const DATE = new Intl.DateTimeFormat("fr-BE", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }), DM = new Intl.DateTimeFormat("fr-BE", { day: "numeric", month: "short", timeZone: "UTC" });
@@ -164,8 +164,12 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     { q: `Quand acheter ${fam?.one ?? c.one} ?`, a: `En général : ${c.bestMonths.map((x) => MONTHS[x - 1]).join(", ")}. ${fam?.answer ?? c.why}` },
     ...(sp && cible ? [{ q: `Quel prix viser pour ${p.name} pendant les ${sp.name.toLowerCase()} ${sp.from.slice(0, 4)} ?`, a: `Les ${sp.name.toLowerCase()} ${sp.from.slice(0, 4)} ont lieu du ${date(sp.from)} au ${date(sp.to)} en Belgique. Aujourd’hui, le prix à battre est ${eur(cible)} : c’est le plus bas prix de ${p.name} chez ${m.name} sur les 30 derniers jours. En Belgique, une remise annoncée se calcule sur le plus bas prix des 30 jours précédents, pas sur un prix conseillé.` }] : []),
   ];
-  // Même budget : d'abord ce qu'on peut acheter aujourd'hui, au prix le plus proche.
-  const proches = uniques(byCategory(p.category).filter((x) => x.id !== p.id && (!gr || groupe(x) !== gr)).map(withVerdict).sort((a, b) => Math.abs(a.v.current - v.current) - Math.abs(b.v.current - v.current))), near = [...proches.filter(inStock), ...proches.filter((x) => !inStock(x))].slice(0, 4);
+  // Même budget : en stock, à 25 % au plus du prix actuel. Moins de deux produits dans cet intervalle : les plus proches, sous le titre « Alternatives ».
+  const prixDe = (x: typeof p0) => { const o = best(x); return o.stock ? o.price : withVerdict(x).v.current; }, dispo = (x: typeof p0) => best(x).stock;
+  const proches = uniques(byCategory(p.category).filter((x) => x.id !== p.id && (!gr || groupe(x) !== gr)).map((x) => ({ x, id: x.id, e: Math.abs(prixDe(x) - act.p) })).sort((a, b) => a.e - b.e).map((q) => q.x));
+  const budget = proches.filter((x) => dispo(x) && Math.abs(prixDe(x) - act.p) <= act.p * 0.25).slice(0, 4), memeBudget = budget.length > 1, near = (memeBudget ? budget : [...proches.filter(dispo), ...proches.filter((x) => !dispo(x))].slice(0, 4)).map(withVerdict);
+  // « Autres versions » : ce qui distingue la version, tiré de son nom. Rien ne la distingue (doublon de flux, autre lot) : « Autre référence », avec son code et son magasin, jamais une différence inventée.
+  const detail = (x: typeof p0) => split(x.name, x.brand).specs.join(", "), version = (x: typeof p0) => { const d = detail(x); return d && d !== detail(p) && vers.filter((y) => detail(y) === d).length === 1 ? <span>{d}</span> : <span>{d && d !== detail(p) ? d : "Autre référence"}<small>{[x.gtin, merchant(x.merchant).name].filter(Boolean).join(", ")}</small></span>; };
   const ranked = byCategory(p.category), pos = ranked.findIndex((x) => x.id === p.id), before = ranked[pos - 1], after = ranked[pos + 1];
   const href = buyUrl(p), months = c.bestMonths.map((x) => MONTHS[x - 1]).join(", ");
   const suite = c.bestMonths.includes(month) ? `${MONTHS[month - 1][0].toUpperCase() + MONTHS[month - 1].slice(1)} est souvent un bon mois.` : `Bons mois : ${months}.`, sentence = phrase(vf, suite);
@@ -211,43 +215,46 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       <div className="pp-info">
         <h1 className="pp-name"><Name name={p.name} brand={p.brand} marque /></h1>
         {fc?.fiche?.(p)}
-        {populaire(p) && <p className="pp-pop" title="D’après les visites des 7 derniers jours sur le site">Parmi les plus regardés du rayon cette semaine</p>}
-        {/* Ordinateur : prix du jour et bouton d’achat au premier écran (la barre fixe n’existe qu’au téléphone ; audit des clics du 23/12/2026). Même composant : un seul « Le moins cher ». */}
-        <Barre list={lignes} sous={sous} secours={secours} haut />
+        {opts.length > 0 && <nav className="pp-opt" aria-label="Versions">{opts.map((o) => <div key={o.axe}><p id={`axe-${o.axe.replace(/ /g, "-")}`}>{o.axe}</p><ul aria-labelledby={`axe-${o.axe.replace(/ /g, "-")}`}>{o.list.map((x) => <li key={x.v}><a href={x.href} aria-current={x.on ? "true" : undefined} className={x.stock ? undefined : "nul"}><span>{x.v}</span>{kilo && o.axe === "Conditionnement" && x.stock ? <small>{!x.on && <>{rond(x.prix)} · </>}{parKg(x.v, x.prix)}</small> : !x.on && <small>{x.stock ? rond(x.prix) : "Indisponible"}</small>}</a></li>)}</ul></div>)}</nav>}
+        {/* Bloc de décision : l’avis, le prix du jour (magasin, stock, date), le bouton et la place du prix dans l’historique, dans une seule unité.
+            Téléphone : même bloc sans le bouton, qui est dans la barre fixe du bas. */}
+        <div className="pp-dec">
         <Avis juge={{ v: vf, h: p.history, cat: { bestMonths: c.bestMonths, name: c.name }, mag: m.name, actuel: act }} suite={suite} titre={<span>Notre avis</span>} icones={{ good: <Icon id="acheter" />, wait: <Icon id="attendre" /> }}
           fausse={<p><b>Fausse promo ?</b> le prix a d’abord été remonté ce mois-ci. Plus bas sur 3 mois : {eur(v.min90)}.</p>} />
-        {/* Preuve juste sous l’avis (audit CRO, déc. 2026) : ce qui le rend crédible, sans aller chercher la courbe plus bas. */}
-        {p.history.length >= 2 && <p className="pp-preuve">Avis calculé sur {p.history.length} prix relevés depuis le {date(first.d)}. <a href="/methodologie/">Notre méthode</a></p>}
-        {opts.length > 0 && <nav className="pp-opt" aria-label="Versions">{opts.map((o) => <div key={o.axe}><p id={`axe-${o.axe.replace(/ /g, "-")}`}>{o.axe}</p><ul aria-labelledby={`axe-${o.axe.replace(/ /g, "-")}`}>{o.list.map((x) => <li key={x.v}><a href={x.href} aria-current={x.on ? "true" : undefined} className={x.stock ? undefined : "nul"}><span>{x.v}</span>{kilo && o.axe === "Conditionnement" && x.stock ? <small>{!x.on && <>{rond(x.prix)} · </>}{parKg(x.v, x.prix)}</small> : !x.on && <small>{x.stock ? rond(x.prix) : "Indisponible"}</small>}</a></li>)}</ul></div>)}</nav>}
+        <Barre list={lignes} sous={sous} secours={secours} haut />
+        <div className="pp-act" id="suivre"><Follow slug={p.slug} price={cheap.stock ? cheap.price : v.current} />{v.tone !== "good" && (fam || navCategories.some((x) => x.slug === c.slug)) && <Remind id={fam ? fam.slug : `rayon-${c.slug}`} months={fam ? fam.months : c.bestMonths} />}</div>
         {/* La jauge est très cliquée (carte de chaleur, décembre 2026) : elle mène à l’évolution du prix. */}
         <Jauge actuel={act} ici={`${date(act.date)}, chez ${act.name}`} bas={{ p: G.bas.p, l: ou(G.bas) }} haut={{ p: G.haut.p, l: ou(G.haut) }} />
+        {/* Preuve juste sous l’avis (audit CRO, déc. 2026) : ce qui le rend crédible, sans aller chercher la courbe plus bas. */}
+        {p.history.length >= 2 && <p className="pp-preuve">Avis calculé sur {p.history.length} prix relevés depuis le {date(first.d)}. <a href="/methodologie/">Notre méthode</a></p>}
+        </div>
+        {populaire(p) && <p className="pp-pop" title="D’après les visites des 7 derniers jours sur le site">Parmi les plus regardés du rayon cette semaine</p>}
         <section aria-labelledby="ou"><h2 id="ou">Où l’acheter moins cher</h2>
           <p className="po-aff">{fine("Liens rémunérés : certains magasins nous versent une commission, sans changer votre prix.")}</p>
-          {inS.length > 1 && !(sous != null && sous < inS[0].price) && <p className="po-best">Le moins cher en stock aujourd’hui : {inS[0].url ? <a href={inS[0].url} rel="sponsored nofollow noopener" target="_blank" data-m={inS[0].name} data-z="phrase"><b>{inS[0].name}</b>, à {eur(inS[0].price)}</a> : <><b>{inS[0].name}</b>, à {eur(inS[0].price)}</>}.</p>}
           {pr && (pr.mot === "soldes" ? <p className="po-best">Soldes vérifiés chez <b>{m.name}</b> : −{Math.round(pr.off * 100)} % par rapport au plus bas des 30 jours précédents ({eur(pr.bas)}).</p> : <p className="po-best">Promo vérifiée chez <b>{m.name}</b> : −{Math.round(pr.off * 100)} % par rapport au plus bas des 30 jours précédents ({eur(pr.bas)}).</p>)}
           <Offres slug={p.slug} bol={autres.find((o) => o.name === "Bol")?.url} list={lignes} sous={sous}>
-            {(() => { const a = autres.find((o) => /amazon/i.test(o.name)); return a ? <ul className="po pp-amz" aria-label="Amazon"><li className="top"><a href={a.url} rel={`${a.aff ? "sponsored " : ""}nofollow noopener`} target="_blank" data-m={a.name} data-z="amazon"><LogoMarchand nom={a.name} /><span><b>{a.name}</b><small>Prix affiché chez Amazon</small></span><strong>Voir le prix</strong><i aria-hidden="true">↗</i></a></li></ul> : null; })()}
+            {autres.some((o) => o.name !== "Bol") && <p className="po-t">Prix à vérifier chez le marchand</p>}
+            {(() => { const a = autres.find((o) => /amazon/i.test(o.name)); return a ? <ul className="po pp-amz" aria-label="Amazon"><li><a href={a.url} rel={`${a.aff ? "sponsored " : ""}nofollow noopener`} target="_blank" data-m={a.name} data-z="amazon"><LogoMarchand nom={a.name} /><span className="po-n"><b>{a.name}</b><small>Prix affiché chez Amazon</small></span><span className="po-v">Voir le prix <span aria-hidden="true">↗</span></span></a></li></ul> : null; })()}
           </Offres>
-          <div className="pp-act"><Follow slug={p.slug} price={cheap.stock ? cheap.price : v.current} />{v.tone !== "good" && (fam || navCategories.some((x) => x.slug === c.slug)) && <Remind id={fam ? fam.slug : `rayon-${c.slug}`} months={fam ? fam.months : c.bestMonths} />}</div>
           <ul className="pp-else" aria-label="Comparer aussi">{autres.filter((o) => o.name !== "Bol" && !/amazon/i.test(o.name)).sort((x, y) => Number(!!y.aff) - Number(!!x.aff)).map((o) => <li key={o.name}><a href={o.url} rel={`${o.aff ? "sponsored " : ""}nofollow noopener`} target="_blank" data-m={o.name} data-z="autres" aria-label={`Chercher chez ${o.name}`}><LogoMarchand nom={o.name} /><span><span className="ce">Chercher chez </span><b>{o.name}</b></span><span className="go" aria-hidden="true">↗</span></a></li>)}</ul>
-          <ExtensionEncart />
-          {near.some(inStock) && <nav className="pp-near" aria-label="Dans le même budget, en stock"><p>Dans le même budget</p><div className="chips">{near.filter(inStock).slice(0, 3).map((x) => <a key={x.id} href={`/produit/${x.slug}/`}>{brief(x.name, 34)}<small>{eur(best(x).price)}</small></a>)}</div></nav>}
         </section>
-        {/* « L’essentiel » sous les magasins : entre le titre et l’avis, il poussait le verdict sous le premier écran du téléphone et la liste des magasins
-            (la zone la plus cliquée) à 1,2 – 2 écrans (audit du 22/12/2026). */}
-        {essentiel.length > 0 && <dl className="pp-key" aria-label="L’essentiel">{essentiel.map(([k, x]) => <div key={k}><dt>{k}</dt><dd>{x}</dd></div>)}</dl>}
-        {/* Espace publicitaire après « Où l’acheter » (jamais avant les boutons d’achat) : 336 × 280, 300 × 250 sur téléphone (lib/regie).
-            Fiche sans caractéristiques ni génération précédente : seule l’évolution du prix sépare l’espace du défilement (.bn, dès 901 px), pas assez :
-            l’espace reste alors au téléphone, où le défilement n’est pas montré. */}
-        <EspacePub page="fiche" cat={p.category} produit={p0} ecrans={tech || old ? undefined : ["m"]} />
-        <BonASavoir page="fiche" rayon={p.category} />
-        {GUIDES.some((g) => g.cat === p.category && guideOk(g)) && <nav className="pp-gd" aria-label="Guides du rayon"><p>Avant d’acheter</p><ul>{GUIDES.filter((g) => g.cat === p.category && guideOk(g)).slice(0, 3).map((g) => <li key={g.slug}><a href={`/guides/${g.slug}/`}>{g.title}</a></li>)}</ul></nav>}
       </div>
     </div>
-    {vers.length > 0 && <section className="pp-sec" aria-labelledby="versions"><h2 id="versions">Autres versions</h2><div className="vers">{vers.map((x) => { const o = best(x); return <a key={x.id} href={`/produit/${x.slug}/`}><span>{split(x.name, x.brand).specs.join(", ") || x.name}</span><b>{o.stock ? eur(o.price) : "Indisponible"}</b></a>; })}</div></section>}
     <section className="pp-sec" aria-labelledby="prix"><h2 id="prix">Évolution du prix</h2>
       <p className="pp-lead"><LeadVif actuel={act} nom={p.name} suite={relevesChez}>{p.name} {lead.verbe} {eur(lead.prix)} chez {lead.nom} au {lead.jour}. {lead.nom === m.name ? releves : relevesChez}</LeadVif></p>
       <PriceChart key={p.slug} history={p.history} merchant={m.name} id={p.merchant} shops={shops(p)} bol={bolPts(p)} actuel={enStock && !act.own ? { p: act.p, name: act.name, d: act.date } : undefined} />{(() => { const e = memeCode(p, new Set([p.merchant, ...offers(p).map((o) => o.id)])); return e.length > 0 && <p className="pp-note"><small>Prix du marché, même code-barres : {e.map((x) => x.name).join(", ")}. Ces courbes sont les prix des autres magasins, pas ceux de {m.name}.</small></p>; })()}</section>
+    {vers.length > 0 && <section className="pp-sec" aria-labelledby="versions"><h2 id="versions">Autres versions</h2><div className="vers">{vers.map((x) => { const o = best(x); return <a key={x.id} href={`/produit/${x.slug}/`}>{version(x)}<b>{o.stock ? eur(o.price) : "Indisponible"}</b></a>; })}</div></section>}
+    {/* Après la preuve : l’essentiel du produit, ce qu’il faut savoir avant d’acheter, puis l’espace publicitaire (lib/regie ; jamais avant les boutons d’achat ni entre l’avis et la courbe).
+        Fiche sans caractéristiques ni génération précédente : l’espace serait trop près du défilement (.bn, dès 901 px), il reste alors au téléphone. */}
+    <div className="pp-plus">
+      <div>
+        {essentiel.length > 0 && <dl className="pp-key" aria-label="L’essentiel">{essentiel.map(([k, x]) => <div key={k}><dt>{k}</dt><dd>{x}</dd></div>)}</dl>}
+        <BonASavoir page="fiche" rayon={p.category} />
+        {GUIDES.some((g) => g.cat === p.category && guideOk(g)) && <nav className="pp-gd" aria-label="Guides du rayon"><p>Avant d’acheter</p><ul>{GUIDES.filter((g) => g.cat === p.category && guideOk(g)).slice(0, 3).map((g) => <li key={g.slug}><a href={`/guides/${g.slug}/`}>{g.title}</a></li>)}</ul></nav>}
+        <ExtensionEncart />
+      </div>
+      <EspacePub page="fiche" cat={p.category} produit={p0} ecrans={tech || old ? undefined : ["m"]} />
+    </div>
     {old && <section className="pp-sec old" aria-labelledby="ancien"><h2 id="ancien">Et la génération précédente ?</h2>
       <div className="old-g">{[{ x: p, l: "Ce modèle" }, { x: old.p, l: "Modèle précédent" }].map(({ x, l }, i) => { const s0 = split(x.name, x.brand), bo = best(x); return <a key={x.id} href={i ? `/produit/${x.slug}/` : undefined} className={i ? "" : "me"}><small>{l}</small>{x.image && <img src={x.image} srcSet={set(x.image)} sizes="160px" alt="" width={160} height={160} loading="lazy" />}<b>{s0.base}</b><span>{s0.specs.join(", ")}</span><strong>{bo.stock ? eur(bo.price) : "Indisponible"}</strong><dl><div><dt>Plus bas connu</dt><dd>{eur(plusBas(x, bo).p)}</dd></div><div><dt>Suivi depuis</dt><dd>{date(x.history[0].d)}</dd></div></dl></a>; })}</div>
       {(() => { const a = best(p), z = best(old.p); if (!a.stock || !z.stock || !old.same) return null; const g = Math.round((a.price - z.price) * 100) / 100; return <p className="old-say">{g > 0 ? <>Le modèle précédent coûte <b>{eur(g)} de moins</b> ({Math.round((g / a.price) * 100)} %).</> : g < 0 ? <>Le modèle précédent coûte aujourd’hui <b>{eur(-g)} de plus</b> : le plus récent est le meilleur choix.</> : <>Les deux modèles sont au même prix : prenez le plus récent.</>}</p>; })()}</section>}
@@ -264,7 +271,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     <Barre list={lignes} sous={sous} secours={secours}><Share title={p.name} /></Barre>
     {(vs.length > 0 || brand || bud || rayonSoldes) && <section className="pp-sec" aria-labelledby="aller"><h2 id="aller">Pour comparer</h2><div className="chips">{vs.map((d) => <a key={d.slug} href={`/comparer/${d.slug}/`}>{d.a.full} ou {d.b.full}</a>)}{bud && <a href={bud.path}>{bud.h1}</a>}{brand && <a href={brand.path}>Tous les prix {brand.h1}</a>}{rayonSoldes && <a href={`/soldes/${c.slug}/`}>{`Soldes ${rayonSoldes}`}</a>}</div></section>}
     {fam && <p className="pp-fam"><a href={`/quand-acheter/${fam.slug}/`}>Quand acheter {fam.one} ?</a></p>}
-    {near.length > 0 && <section className="pp-sec" aria-labelledby="proches"><h2 id="proches">Dans le même budget</h2><div className="products">{near.map((x) => <ProductCard key={x.id} p={x} />)}</div></section>}
+    {near.length > 0 && <section className="pp-sec" aria-labelledby="proches"><h2 id="proches">{memeBudget ? "Dans le même budget" : "Alternatives"}</h2><div className="products">{near.map((x) => <ProductCard key={x.id} p={x} />)}</div></section>}
     {(before || after) && <nav className="pp-next" aria-label={`Autres produits : ${c.name}`}>{[[before, "Produit précédent", "prev"], [after, "Produit suivant", "next"]].map((x) => { const [q, l, r] = x as [typeof before, string, string]; return q && <a key={r} href={`/produit/${q.slug}/`} rel={r}>{q.image && <img src={q.image} srcSet={set(q.image)} sizes="84px" alt="" width={84} height={84} loading="lazy" />}<span><small>{l}</small>{q.name}</span></a>; })}</nav>}
   </>);
 }

@@ -587,7 +587,7 @@ function macro(x) {
 }
 
 // Retour des visiteurs : alertes e-mail, notifications, et entrées sur le site par provenance (7 jours, 30 jours, depuis le début).
-const PROV = { alerte: "Alerte e-mail", push: "Notification", lettre: "Lettre du jeudi", brevo: "Rappel par e-mail", extension: "Extension Chrome", application: "Mode application", directe: "Directe" };
+const PROV = { alerte: "Alerte e-mail", push: "Notification", lettre: "Lettre du jeudi", brevo: "Rappel par e-mail", extension: "Extension Chrome", gta6secretmap: "gta6secretmap.com", application: "Mode application", directe: "Directe" };
 const EVTS = [["alerte-demande", "Demandes d'alerte e-mail", "confirmées chez Brevo"], ["alerte-arret", "Désinscriptions des alertes"], ["push-abonnement", "Abonnements aux notifications"],
   ["push-arret", "Arrêts des notifications"], ["push-envoi", "Notifications envoyées"], ["push-mort", "Abonnements morts", "supprimés"]];
 function retour(r) {

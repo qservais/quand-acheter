@@ -42,3 +42,8 @@ test("fiche créée avec prix, stock et photo ; rupture en attente ; code déjà
   // Second passage : rien de recréé.
   assert.match(lancer(), /\[joybuy\] 0 fiches Apple créées/);
 });
+
+test("photos de Joybuy autorisées par la règle de sécurité du site", () => {
+  const regle = fs.readFileSync(new URL("../public/_headers", import.meta.url), "utf8").match(/img-src ([^;]+)/)[1].split(" ");
+  assert.ok(regle.includes("https://*.joy-sourcing.com"));
+});

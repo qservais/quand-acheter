@@ -8,7 +8,7 @@
 .dock nav a .ic{width:28px;height:28px}.dock nav a[aria-current]{--ic2:currentColor}.dock nav a[aria-current] .ic{--ic2:#ff8b82}
 .cat-g .chips a:has(.ic){gap:10px;padding-left:12px}.cat-g .ic{width:26px;height:26px}
 .when .ic{width:36px;height:36px;margin-bottom:6px}.when .now .ic{--ic2:#fff}
-.pp-call .ic{float:right;width:44px;height:44px;margin:0 0 4px 12px}.pp-call.good .ic{--ic2:currentColor}
+.pp-call .ic{float:right;width:44px;height:44px;margin:0 0 4px 12px}.pp-call:is(.good,.wait) .ic{--ic2:currentColor}
 @media (prefers-reduced-motion:no-preference){
 @keyframes ic-t{from{--t:0}to{--t:1}}@keyframes ic-b{0%,to{--b:0}38%{--b:1}68%{--b:-.35}}
 @keyframes ic-t2{from{--t:0}to{--t:1}}@keyframes ic-b2{0%,to{--b:0}38%{--b:1}68%{--b:-.35}}

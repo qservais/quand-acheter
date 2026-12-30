@@ -1,0 +1,22 @@
+{
+  "Autre référence": "Andere referentie",
+  "Prix à vérifier chez le marchand": "Prijs te controleren bij de winkel",
+  "Voir le prix {0}": "Bekijk de prijs {0}",
+  "src/app/produit/[slug]/page.tsx::Alternatives": "Alternatieven",
+  "{0} magasins en stock, {1} d’écart.": "{0} winkels op voorraad, {1} verschil.",
+  "src/components/Offres.tsx::Voir {0}": "Bekijk {0}",
+  "Prix à vérifier chez Bol": "Prijs te controleren bij Bol",
+  "Plus bas relevé aujourd’hui : {0} chez {1}": "Laagste prijs vandaag: {0} bij {1}",
+  "src/components/PriceChart.tsx::translate({0} {1})": "translate({0} {1})",
+  "Le plus bas, magasins en stock": "Laagste prijs, winkels op voorraad",
+  "Le plus haut, magasins en stock": "Hoogste prijs, winkels op voorraad",
+  "src/components/PriceChart.tsx::Le plus bas": "Laagste prijs",
+  "src/components/PriceChart.tsx::Le plus haut": "Hoogste prijs",
+  "Prix par magasin sur la période affichée": "Prijs per winkel in de getoonde periode",
+  "src/components/PriceChart.tsx::Dernier prix": "Laatste prijs",
+  "src/components/PriceChart.tsx::Plus bas": "Laagste",
+  "src/components/PriceChart.tsx::Plus haut": "Hoogste",
+  "{0}Tiers le plus bas des prix relevés : jusqu’à {1}": "{0}Laagste derde van de gemeten prijzen: tot {1}",
+  "Comment vérifier une vraie remise": "Hoe controleer je een echte korting?",
+  "Tous les rayons ↓": "Alle afdelingen ↓"
+}

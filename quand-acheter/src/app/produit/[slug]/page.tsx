@@ -181,10 +181,11 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   // Variante France : les magasins des flux livrent la Belgique, leur délai n'y vaut pas.
   const marque = p.brand ?? marqueCode(p.gtin), liv = AUTRE_PAYS ? null : livraison(p);
   // Livraison : le délai du flux sans son doublon (« 23 h 59 heures ») ; frais en euros (« 4.99 EUR » compris), et pas « frais : gratuits » après « livré gratuitement ».
+  // Format Google (« NL:::0.00 EUR:1:2:1:2 », Joybuy) : frais d'un autre pays, pas montrés.
   // Site néerlandais : le délai n'est montré que s'il est rédigé en néerlandais (les flux sont lus en français), les frais que s'ils sont chiffrés.
   const delai0 = (liv?.l ?? "").replace(/(\d+ h \d+) heures\b/, "$1").replace(/\.$/, ""), delai = nlSite && !/\b(uur|besteld|bezorgd|werkdagen|morgen|gratis)\b/i.test(delai0) ? "" : delai0;
   const fraisN = ((x) => (x ? Number(x[1].replace(",", ".")) : null))(liv?.f?.trim().match(/^(\d+(?:[.,]\d+)?)\s*(?:EUR|€)?$/i) ?? null);
-  const frais = !liv?.f ? "" : fraisN === null ? (nlSite ? "" : liv.f) : fraisN ? eur(fraisN) : /gratuit|gratis/i.test(delai) ? "" : "gratuits";
+  const frais = !liv?.f ? "" : fraisN === null ? (nlSite || /^[A-Z]{2}:/.test(liv.f) ? "" : liv.f) : fraisN ? eur(fraisN) : /gratuit|gratis/i.test(delai) ? "" : "gratuits";
   // Fourchettes, dernière baisse et prix à battre : ceux du magasin de la fiche, nommé dès que le graphique montre d'autres magasins.
   const facts = [["Marque", marque], ["Référence", ref], ["Catégorie", c.name], ["Disponibilité", inS.some((o) => o.own) ? "En stock" : inS.length ? `En stock chez ${inS[0].name}` : "Indisponible"], ["Prix vérifié le", `${p.seenAt ? dt(DATE_BE, new Date(p.seenAt)).replace(/^1 /, "1er ") : date(p.lastSeen)}${heure(p.seenAt)}`], [`Livraison chez ${m.name}`, [delai, frais && `frais : ${frais}`].filter(Boolean).join(", ")],
     [`Prix sur 30 jours${chezLui}`, plage(30)], [`Prix sur 90 jours${chezLui}`, plage(90) !== plage(30) ? plage(90) : ""], [`Dernière baisse${chezLui}`, baisse ? `le ${date(baisse.d)}, à ${eur(baisse.p)}` : ""],

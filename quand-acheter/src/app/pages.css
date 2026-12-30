@@ -192,3 +192,9 @@ html[data-q] #liste,html[data-q] .jump-bar,html[data-q] .site-foot{display:none!
 /* Mesure de lecture : un paragraphe courant ne s'étire pas sur toute la largeur d'un grand écran (:where : toute règle plus précise garde la main). */
 :where(main>p:not([class]),main>section>p:not([class]),main>p.muted,main>section>p.muted,.se-gens>p,.rum p){max-width:72ch}.rum em{font-style:normal;font-weight:600}
 .silo h3{margin-top:14px}
+
+/* Page Soldes (audit UX du 30/12/2026) : compte à rebours et dates sur une ligne, puis les rayons et les prix. */
+.sd-top{margin-top:18px;gap:14px 20px}.sd-top .lead{font-size:17px;max-width:72ch}
+.sd-top .sd-n{display:flex;align-items:baseline;gap:8px;width:auto;aspect-ratio:auto;padding:12px 20px;border-radius:var(--r-s);text-align:left}.sd-top .sd-n b{font-size:30px;line-height:1}.sd-top .sd-n span{max-width:none;font-size:15px;white-space:nowrap}
+.sd-r{margin-top:22px}.sd-r+section{margin-top:32px}.g-sum.sd-v{margin-top:48px}.g-sum.sd-v h2{font-size:clamp(20px,1.6vw,25px);letter-spacing:-.02em;text-transform:none}
+@media (max-width:760px){.sd-r{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(var(--g) * -1);padding-inline:var(--g);scrollbar-width:none}.sd-r::-webkit-scrollbar{display:none}.sd-r a{flex:none}.sd-top .sd-n{padding:9px 16px}.sd-top .sd-n b{font-size:24px}}

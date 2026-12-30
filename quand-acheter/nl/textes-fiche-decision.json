@@ -16,5 +16,7 @@
   "src/components/PriceChart.tsx::Dernier prix": "Laatste prijs",
   "src/components/PriceChart.tsx::Plus bas": "Laagste",
   "src/components/PriceChart.tsx::Plus haut": "Hoogste",
-  "{0}Tiers le plus bas des prix relevés : jusqu’à {1}": "{0}Laagste derde van de gemeten prijzen: tot {1}"
+  "{0}Tiers le plus bas des prix relevés : jusqu’à {1}": "{0}Laagste derde van de gemeten prijzen: tot {1}",
+  "Comment vérifier une vraie remise": "Hoe controleer je een echte korting?",
+  "Tous les rayons ↓": "Alle afdelingen ↓"
 }

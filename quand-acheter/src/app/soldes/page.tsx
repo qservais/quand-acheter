@@ -68,18 +68,18 @@ export default function Page() { const run = meta().lastRun?.slice(0, 10) ?? "";
     <Ariane l={[[`${s.name} ${year}`, "/soldes/"]]} />
     <h1 className="h-ic"><Icon id="soldes" className="ic-xl" /><span>{s.name} {year} en Belgique</span></h1><div className="sd-top"><p className="sd-n"><b>{n}</b><span>{open ? (n === 1 ? "dernier jour des soldes" : "jours de soldes restants") : n === 1 ? "jour avant les soldes" : "jours avant les soldes"}</span></p>
       <p className="lead">{reponse}{veille && ` C’est un jour plus tôt que d’habitude : le ${date(lendemain)} tombe un dimanche.`}{open && ` ${etat}`}</p></div>
-    {/* Pendant les soldes, les baisses d’abord ; avant, les dates d’abord. */}
-    {open && blocFortes}
-    <div className="g-sum"><h2>L’essentiel</h2><ul>{essentiel.map(([b, t]) => <li key={b}><b>{b}</b>{"\u00a0"}: {t}</li>)}</ul></div>
-    {!open && blocFortes}
+    {/* Ce qu’on vient chercher d’abord : les rayons, puis les prix déjà bas. Les dates sont en haut ; les règles, plus bas, avec la question à laquelle elles répondent. */}
+    {rayonsSoldes().length > 0 && <nav className="chips sd-r" aria-label="Soldes par rayon">{rayonsSoldes().slice(0, 8).map((c) => <a key={c.slug} href={`/soldes/${c.slug}/`}>{c.name}</a>)}<a href="#remises">Tous les rayons ↓</a></nav>}
+    {blocFortes}
     {conseils.length > 0 && <><h2>Attendre les soldes ou acheter maintenant ?</h2><p className="stat">Les mois où les prix de chaque rayon sont habituellement les plus bas, selon notre calendrier d’achat.</p>
       <div className="qa-wrap" tabIndex={0} role="group" aria-label="Attendre les soldes ou acheter maintenant"><table className="qa-table sd-c sd-t qa-et"><thead><tr><th scope="col">Rayon</th><th scope="col">Meilleurs mois</th><th scope="col">Notre conseil</th></tr></thead><tbody>
         {conseils.map(({ c, bon, now, proche }) => <tr key={c.slug}><th scope="row"><a href={`/soldes/${c.slug}/`}>{c.name}</a></th><td data-l="Meilleurs mois">{liste(c.bestMonths)}</td><td data-l="Notre conseil" className={bon ? "sd-ok" : now ? "sd-mt" : undefined}>{bon ? "Attendre les soldes" : now ? "Acheter maintenant" : `Attendre ${MONTHS[proche - 1]}`}</td></tr>)}</tbody></table></div></>}
+    <div className="g-sum sd-v"><h2>Comment vérifier une vraie remise</h2><ul>{essentiel.map(([b, t]) => <li key={b}><b>{b}</b>{"\u00a0"}: {t}</li>)}</ul></div>
     {chez.length > 0 && <><h2>Les vraies promos par magasin</h2><p className="stat">Aujourd’hui, sous le prix habituel du produit.</p><div className="chips">{chez.map((m) => <a key={m.slug} href={m.path}>{m.name} · {m.baisses.length}</a>)}</div></>}
     <h2>{open ? "Le bon prix à viser" : "Les prix avant les soldes"}</h2><p className="stat">Prix du <time dateTime={run}>{date(run)}</time>.</p>
     {tableau(tous.slice(0, VISIBLES), "Prix avant les soldes")}
     {tous.length > VISIBLES && <details className="az"><summary>Voir les {(tous.length - VISIBLES).toLocaleString("fr-BE")} autres produits</summary>{tableau(tous.slice(VISIBLES), "Prix avant les soldes, suite")}</details>}
-    {rayonsSoldes().length > 0 && <><h2>Les vraies remises par rayon</h2><div className="chips">{rayonsSoldes().slice(0, 12).map((c) => <a key={c.slug} href={`/soldes/${c.slug}/`}>{c.name}</a>)}</div>
+    {rayonsSoldes().length > 0 && <><h2 id="remises">Les vraies remises par rayon</h2><div className="chips">{rayonsSoldes().slice(0, 12).map((c) => <a key={c.slug} href={`/soldes/${c.slug}/`}>{c.name}</a>)}</div>
       {rayonsSoldes().length > 12 && <details className="az az-c"><summary>Voir les {rayonsSoldes().length - 12} autres rayons</summary><div className="chips">{rayonsSoldes().slice(12).map((c) => <a key={c.slug} href={`/soldes/${c.slug}/`}>{c.name}</a>)}</div></details>}</>}
     <section className="pp-faq qa-faq"><h2>Questions fréquentes</h2>{faq.map((x, i) => <details key={x.q} className="acc" open={i === 0}><summary>{x.q.replace(/ \?/g, " ?")}</summary><p>{x.a}</p></details>)}</section>
     <h2>Les prochaines dates</h2><ul className="dates">{[...sales(Number(year)), ...sales(Number(year) + 1)].filter((x) => x.from >= s.from).slice(0, 4).map((x) => <li key={x.from}><b>{x.name}</b><span>du {date(x.from)} au {date(x.to)}</span></li>)}</ul>

@@ -39,12 +39,13 @@ const sains = (l: Ligne[]) => { const k = l.filter((x) => x.genre !== "autre"), 
 const rupture = (l: Ligne[]) => { const x = l.filter((y) => y.genre === "console" && y.dernier).toSorted((a, b) => a.dernier!.prix - b.dernier!.prix)[0]; return x ? { prix: x.dernier!.prix, d: x.dernier!.d, chez: merchant(x.p.merchant).name } : null; };
 const des = (l: Ligne[]) => l.toSorted((a, b) => a.prix! - b.prix!)[0] ?? null;
 // Par version : console seule contre pack, prix du jour en stock, modèles comptés une fois (lib/variantes, uniques).
-export type Version = { nom: string; seules: number; packs: number; flous: number; seule: Ligne | null; pack: Ligne | null; ecart: number | null; ecartes: number; rupture: { prix: number; d: string; chez: string } | null };
+// seuleH, packH : rien de retenu, mais une offre écartée (prix trop haut ou annonce isolée) est bien en stock : la page le dit, elle n'écrit pas « en rupture ».
+export type Version = { nom: string; seules: number; packs: number; flous: number; seule: Ligne | null; pack: Ligne | null; seuleH: Ligne | null; packH: Ligne | null; ecart: number | null; ecartes: number; rupture: { prix: number; d: string; chez: string } | null };
 export function versions(f: Family): Version[] {
   const l = lignes(f).filter((x) => x.genre !== "autre"), noms = [...new Set((VERSIONS[f.slug] ?? [[f.name]]).map(([n]) => n))];
   return noms.map((nom) => { const v = l.filter((x) => x.version === nom), ok = sains(v), u = (g: Genre) => uniques(v.filter((x) => x.genre === g).map((x) => ({ ...x, id: x.p.id }))).length;
-    const seule = des(ok.filter((x) => x.genre === "console")), pack = des(ok.filter((x) => x.genre === "pack"));
-    return { nom, seules: u("console"), packs: u("pack"), flous: u("flou"), seule, pack, ecart: seule?.fiable && pack?.fiable ? pack.prix! - seule.prix! : null, ecartes: v.filter((x) => x.prix !== null).length - ok.length, rupture: seule ? null : rupture(v) };
+    const seule = des(ok.filter((x) => x.genre === "console")), pack = des(ok.filter((x) => x.genre === "pack")), haut = (g: Genre) => des(v.filter((x) => x.genre === g && x.prix !== null)), seuleH = seule ? null : haut("console"), packH = pack ? null : haut("pack");
+    return { nom, seules: u("console"), packs: u("pack"), flous: u("flou"), seule, pack, seuleH, packH, ecart: seule?.fiable && pack?.fiable ? pack.prix! - seule.prix! : null, ecartes: v.filter((x) => x.prix !== null).length - ok.length, rupture: seule || seuleH ? null : rupture(v) };
   }).filter((v) => v.seules + v.packs + v.flous > 0);
 }
 // Écart entre deux versions de console seule (PS5 Pro et PS5 numérique, Series X et S…), éditions standard seulement (pas d'édition Mario, Zelda, Pokémon…),

@@ -1,24 +1,40 @@
 import { live, withVerdict } from "./data";
 import { best } from "./offers";
+import { offreFiable } from "./prix-fiable";
 import { split } from "./title";
 import { families, members, type Family } from "./families";
 // Modèles en vente : toutes les couleurs et capacités d'un même nom, réunies.
-const SAFE = new Set(["consoles", "smartphones", "ordinateurs-portables", "ecouteurs-casques", "tablettes", "montres-connectees", "enceintes"]);
+export const SAFE = new Set(["consoles", "smartphones", "ordinateurs-portables", "ecouteurs-casques", "tablettes", "montres-connectees", "enceintes"]);
 type P = ReturnType<typeof withVerdict>;
-export type Model = { cat: string; brand: string; base: string; full: string; list: P[]; on: boolean; min: number; low: number; lowDate: string; lead: P; caps: { name: string; min: number; p: P }[] };
+export type Model = { cat: string; cle: string; brand: string; base: string; full: string; list: P[]; on: boolean; min: number; low: number; lowDate: string; lead: P; caps: { name: string; min: number; p: P }[] };
 const capOf = (p: P) => (p.name.match(/\d+\s?(?:Go|To)\b(?!\/)|\b\d{2}\s?mm\b/gi) ?? []).map((x) => x.replace(/(\d)\s?(Go|To|mm)/i, "$1 $2")).join(" / ");
+// Du moins cher au plus cher, en stock d'abord ; une offre à prix fiable (lib/prix-fiable, la règle de tous les « dès … ») passe devant une annonce relevée une ou deux fois,
+// sinon le duel annonçait l'iPhone 16 à 688,59 € quand sa page « Quand acheter » disait 795 €.
+const ordre = (a: P, b: P) => Number(best(b).stock) - Number(best(a).stock) || Number(offreFiable(b)) - Number(offreFiable(a)) || best(a).price - best(b).price;
+const sansAn = (b: string) => b.replace(/\s*\(20\d\d[^)]*\)/g, "");
+// Clé de modèle de chaque fiche : rayon, marque, nom sans les caractéristiques ni l'année. Une fiche sans marque (flux bol) prend celle du même modèle
+// chez une marque connue, sinon la marque que son nom porte en tête : « Apple iPhone 16 » sans marque, c'est l'iPhone 16 d'Apple.
+// Avant, deux pages comparaient l'iPhone 17 et l'iPhone 16 avec des prix différents. Aussi lue par lib/langue, avec les noms de l'autre site.
+export function clesModeles(l: { category: string; brand?: string | null; name: string }[]): string[] {
+  const cle = (p: { category: string }, marque: string, base: string) => `${p.category}|${marque.toLowerCase()}|${sansAn(base).toLowerCase()}`;
+  const sures = new Set(l.flatMap((p) => p.brand ? [cle(p, p.brand, split(p.name, p.brand).base)] : [])), marques = [...new Set(l.flatMap((p) => p.brand ? [p.brand] : []))];
+  return l.map((p) => { if (p.brand) return cle(p, p.brand, split(p.name, p.brand).base);
+    const n = p.name.toLowerCase(), nu = split(p.name).base, tete = marques.filter((b) => n.startsWith(`${b.toLowerCase()} `)).map((b) => cle(p, b, split(p.name, b).base));
+    return tete.find((k) => sures.has(k)) ?? marques.map((b) => cle(p, b, nu)).find((k) => sures.has(k)) ?? tete[0] ?? cle(p, "", nu); });
+}
 let cache: Model[] | null = null;
 export const all = (): Model[] => cache ??= (() => {
-  const m = new Map<string, P[]>(); for (const p of live().map(withVerdict)) { if (!SAFE.has(p.category)) continue; const b = split(p.name, p.brand).base.replace(/\s*\(20\d\d[^)]*\)/g, ""); const k = `${p.category}|${(p.brand ?? "").toLowerCase()}|${b.toLowerCase()}`; m.set(k, [...(m.get(k) ?? []), p]); }
-  return [...m.values()].map((l) => { const s = l.toSorted((a, b) => Number(best(b).stock) - Number(best(a).stock) || best(a).price - best(b).price), lead = s.find((p) => p.image) ?? s[0], base = split(lead.name, lead.brand).base.replace(/\s*\(20\d\d[^)]*\)/g, ""), brand = (lead.brand ?? "").replace(/^Soundcore by Anker$/i, "Soundcore"), pts = l.flatMap((p) => p.history), lp = pts.reduce((a, b) => (b.p < a.p ? b : a));
+  const l = live().map(withVerdict).filter((p) => SAFE.has(p.category)), cles = clesModeles(l), m = new Map<string, P[]>(), noms = new Map(l.flatMap((p) => p.brand ? [[p.brand.toLowerCase(), p.brand] as const] : []));
+  l.forEach((p, i) => m.set(cles[i], [...(m.get(cles[i]) ?? []), p]));
+  return [...m].map(([cle, l]) => { const s = l.toSorted(ordre), lead = s.find((p) => p.image) ?? s[0], marque = noms.get(cle.split("|")[1]), base = sansAn(split(lead.name, marque).base), brand = (marque ?? "").replace(/^Soundcore by Anker$/i, "Soundcore"), pts = l.flatMap((p) => p.history), lp = pts.reduce((a, b) => (b.p < a.p ? b : a));
     const caps = new Map<string, P>(); for (const p of s.filter((x) => best(x).stock)) { const c = capOf(p); if (c && !caps.has(c)) caps.set(c, p); }
-    return { cat: lead.category, brand, base, full: base.toLowerCase().startsWith(brand.toLowerCase().split(" ")[0]) || /^(redmi|poco|iphone|ipad|macbook|airpods|galaxy|pixel)/i.test(base) ? base : `${brand} ${base}`, list: s, on: best(s[0]).stock, min: best(s[0]).price, low: best(s[0]).stock && best(s[0]).price < lp.p ? best(s[0]).price : lp.p, lowDate: best(s[0]).stock && best(s[0]).price < lp.p ? best(s[0]).date : lp.d, lead, caps: [...caps].map(([name, p]) => ({ name, p, min: best(p).price })).sort((a, b) => a.min - b.min) }; });
+    return { cat: lead.category, cle, brand, base, full: base.toLowerCase().startsWith(brand.toLowerCase().split(" ")[0]) || /^(redmi|poco|iphone|ipad|macbook|airpods|galaxy|pixel)/i.test(base) ? base : `${brand} ${base}`, list: s, on: best(s[0]).stock, min: best(s[0]).price, low: best(s[0]).stock && best(s[0]).price < lp.p ? best(s[0]).price : lp.p, lowDate: best(s[0]).stock && best(s[0]).price < lp.p ? best(s[0]).date : lp.d, lead, caps: [...caps].map(([name, p]) => ({ name, p, min: best(p).price })).sort((a, b) => a.min - b.min) }; });
 })();
 // Une gamme (config/families.mjs) vue comme un modèle : pour les duels entre gammes de marques différentes (robots pâtissiers…).
 // Nulle si la gamme n'est pas publiée (moins de 3 produits).
 export const fromFamily = (f: Family): Model | null => {
   if (!families.includes(f)) return null;
   const l = members(f).map(withVerdict); if (!l.length) return null;
-  const s = l.toSorted((a, b) => Number(best(b).stock) - Number(best(a).stock) || best(a).price - best(b).price), lead = s.find((p) => p.image) ?? s[0], lp = l.flatMap((p) => p.history).reduce((a, b) => (b.p < a.p ? b : a)), b0 = best(s[0]);
-  return { cat: f.cat, brand: f.name.split(" ")[0], base: f.name, full: f.name, list: s, on: b0.stock, min: b0.price, low: b0.stock && b0.price < lp.p ? b0.price : lp.p, lowDate: b0.stock && b0.price < lp.p ? b0.date : lp.d, lead, caps: [] };
+  const s = l.toSorted(ordre), lead = s.find((p) => p.image) ?? s[0], lp = l.flatMap((p) => p.history).reduce((a, b) => (b.p < a.p ? b : a)), b0 = best(s[0]);
+  return { cat: f.cat, cle: "", brand: f.name.split(" ")[0], base: f.name, full: f.name, list: s, on: b0.stock, min: b0.price, low: b0.stock && b0.price < lp.p ? b0.price : lp.p, lowDate: b0.stock && b0.price < lp.p ? b0.date : lp.d, lead, caps: [] };
 };

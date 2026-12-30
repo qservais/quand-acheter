@@ -27,7 +27,7 @@ export default function EncartForm({ rayons, annoncer }: { rayons: string[]; ann
       // Seulement ce qui passe sous la bande (même colonne) : sur ordinateur, les offres à droite ne la font pas disparaître.
       const a = moi.current?.getBoundingClientRect();
       l.forEach((e) => { const c = e.boundingClientRect; if (e.isIntersecting && (!a || (c.left < a.right && c.right > a.left))) vus.add(e.target); else vus.delete(e.target); }); setCache(vus.size > 0); }, { rootMargin: "-76% 0px 0px 0px" });
-    document.querySelectorAll(".po li,.pp-else li,.pp-gauge,.qc-plot,.product").forEach((e) => io.observe(e));
+    document.querySelectorAll(".po li,.pp-else li,.pp-gauge,.qc-plot,.product,.qa-dec,.year,main a[rel~=sponsored]").forEach((e) => io.observe(e));
     return () => io.disconnect();
   }, [plie, ok]);
   useEffect(() => { if (dit.current) return; dit.current = true; annoncer(TITRE); mesure("encart-vu"); }, [annoncer]);

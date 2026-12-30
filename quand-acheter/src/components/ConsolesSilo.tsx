@@ -6,7 +6,7 @@ import { byCategory, merchant, rond as eur } from "@/lib/data";
 import { members, type Family } from "@/lib/families";
 import { LANGUE } from "@/lib/langue";
 import { le } from "@/lib/soldes-silo";
-import { apresBF, BF_MIN, ecartVersions, inventaire, PAIRES, plateformes, reference, versions, type Apres } from "@/lib/consoles-silo";
+import { apresBF, BF_MIN, ecartVersions, inventaire, PAIRES, plateformes, reference, versions, type Apres, type Ligne } from "@/lib/consoles-silo";
 import type { Product } from "@/lib/data";
 // Blocs du silo consoles (lib/consoles-silo) : sur la mère (facing du rayon, src/lib/facings/consoles.tsx) et sur chaque fille (src/app/quand-acheter/[slug]).
 // Textes en français seulement : rien sur le site néerlandais (scripts/nl.mjs). La variante France recalcule tout avec ses magasins.
@@ -43,17 +43,19 @@ function TableBF({ b, l, label }: { b: BF; l: Apres[]; label: string }) {
     {l.map((x) => <tr key={x.p.id}><th scope="row"><a href={`/produit/${x.p.slug}/`}>{x.p.name}</a><small>chez {x.chez}</small></th><td data-l={`Relevé ${col}`}>{eur(x.pendant)}</td><td data-l="Dernier relevé">{eur(x.auj)}<small>{court(x.d)}</small></td><td data-l="Écart" className={x.ecart >= 0.01 ? "sd-mt" : x.ecart <= -0.01 ? "sd-ok" : undefined}>{Math.abs(x.ecart) < 0.01 ? "Même prix" : pct(x.ecart)}</td></tr>)}</tbody></table></div>);
 }
 const article = (one: string) => one.replace(/^(une?|des) /, "");
+// Offre en stock mais écartée des comparaisons : son prix est montré avec la raison.
+const Ecartee = ({ x }: { x: Ligne }) => <><a href={`/produit/${x.p.slug}/`}>{eur(x.prix!)}</a><small>{x.chez}, {x.sure ? "prix trop haut pour être retenu" : "annonce isolée, non retenue"}</small></>;
 // Fille : console seule contre pack, écart entre versions (éditions standard), fin novembre contre aujourd'hui, courbe d'une console suivie.
 export function ConsolesFille({ f }: { f: Family }) {
   if (LANGUE !== "fr" || f.cat !== "consoles") return null;
   const v = versions(f), n = article(f.one), paires = (PAIRES[f.slug] ?? []).map(([a, b]) => ({ a, b, e: ecartVersions(f, a, b), r: v.find((x) => (x.nom === a || x.nom === b) && x.rupture) })), bf = apresBF(members(f)), ref = reference(f);
   const flous = v.reduce((s, x) => s + x.flous, 0), ecartes = v.reduce((s, x) => s + x.ecartes, 0);
-  if (!v.some((x) => x.seule || x.pack)) return null;
+  if (!v.some((x) => x.seule || x.pack || x.seuleH || x.packH)) return null;
   return (<section aria-labelledby="cs-f"><h2 id="cs-f">{n} seule ou en pack&nbsp;: les prix du jour</h2>
     <div className="qa-wrap" tabIndex={0} role="group" aria-label={`${n} seule ou en pack`}><table className="qa-table sd-c sd-t qa-et"><Legende t={`${n} seule ou en pack`} /><thead><tr><th scope="col">Version</th><th scope="col">Console seule</th><th scope="col">Pack avec jeu ou contenu</th><th scope="col">Écart</th></tr></thead><tbody>
       {v.map((x) => <tr key={x.nom}><th scope="row">{x.nom}<small>{x.seules} console{x.seules > 1 ? "s" : ""} seule{x.seules > 1 ? "s" : ""}, {x.packs} pack{x.packs > 1 ? "s" : ""}</small></th>
-        <td data-l="Console seule">{x.seule ? <><a href={`/produit/${x.seule.p.slug}/`}>dès {eur(x.seule.prix!)}</a><small>{x.seule.chez}{!x.seule.fiable && ", offre isolée, non comparée"}</small></> : x.rupture ? <>En rupture<small>dernier prix connu {eur(x.rupture.prix)} le {le(x.rupture.d)}, chez {x.rupture.chez}</small></> : <small>Pas en stock</small>}</td>
-        <td data-l="Pack avec jeu ou contenu">{x.pack ? <><a href={`/produit/${x.pack.p.slug}/`}>dès {eur(x.pack.prix!)}</a><small>{x.pack.chez}</small></> : <small>{x.packs ? "Pas en stock" : "Aucun suivi"}</small>}</td>
+        <td data-l="Console seule">{x.seule ? <><a href={`/produit/${x.seule.p.slug}/`}>dès {eur(x.seule.prix!)}</a><small>{x.seule.chez}{!x.seule.fiable && ", offre isolée, non comparée"}</small></> : x.seuleH ? <Ecartee x={x.seuleH} /> : x.rupture ? <>En rupture<small>dernier prix connu {eur(x.rupture.prix)} le {le(x.rupture.d)}, chez {x.rupture.chez}</small></> : <small>Pas en stock</small>}</td>
+        <td data-l="Pack avec jeu ou contenu">{x.pack ? <><a href={`/produit/${x.pack.p.slug}/`}>dès {eur(x.pack.prix!)}</a><small>{x.pack.chez}</small></> : x.packH ? <Ecartee x={x.packH} /> : <small>{x.packs ? "Pas en stock" : "Aucun suivi"}</small>}</td>
         <td data-l="Écart" className={x.ecart !== null && x.ecart < 0 ? "sd-ok" : undefined}>{x.ecart === null ? <small>Pas comparable</small> : x.ecart < 0 ? <>Pack moins cher de {eur(-x.ecart)}</> : <>Pack {diff(x.ecart)}</>}</td></tr>)}</tbody></table></div>
     <p className="muted">Meilleur prix en stock, en neuf, tous magasins suivis confondus, au dernier relevé. Chaque modèle compte une fois, quelle que soit sa couleur.{flous > 0 && ` ${flous} pack${flous > 1 ? "s" : ""} au contenu non précisé dans le titre ${flous > 1 ? "ne sont" : "n’est"} pas comparé${flous > 1 ? "s" : ""}.`}{ecartes > 0 && ` ${ecartes} offre${ecartes > 1 ? "s" : ""} en stock à plus de 1,5 fois le prix de la moins chère de sa version (prix anormalement hauts) ${ecartes > 1 ? "sont écartées" : "est écartée"}.`}</p>
     {paires.map(({ a, b, e, r }) => <p key={a} className="stat">{a} contre {b}, éditions standard&nbsp;: {e ? (e.meme ? <>chez {e.ca}, en stock au dernier relevé, {eur(e.pa)} contre {eur(e.pb)}, soit <b>{diff(e.pa - e.pb)}</b>.</> : <>pas de magasin qui ait les deux en stock. Les moins chères en stock&nbsp;: {eur(e.pa)} ({e.ca}) contre {eur(e.pb)} ({e.cb}), soit <b>{diff(e.pa - e.pb)}</b>.</>)

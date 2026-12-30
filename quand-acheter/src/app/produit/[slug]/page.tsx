@@ -44,7 +44,7 @@ import { elsewhere, ldJson, set } from "@/lib/market";
 import { promo, rayonsSoldes, remise } from "@/lib/soldes";
 import { soldesProches } from "@/lib/events";
 import { fine } from "@/lib/typo";
-import { decoder, neerlandais, valeurNl } from "@/lib/texte-flux";
+import { decoder, neerlandais, phrases, valeurNl } from "@/lib/texte-flux";
 import type { Shop } from "@/components/PriceChart";
 import { allProducts, product, category, withVerdict, buyUrl, merchant, eur, rond, byCategory, navCategories, stale, MONTHS } from "@/lib/data";
 
@@ -140,7 +140,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   // Pastilles du site néerlandais : seulement les valeurs lisibles dans les deux langues (lib/specs, cles : chiffres et unités, oui / non, couleur simple).
   // Site français : entités HTML des flux décodées (« al&eacute;atoire ») ; une description ou une valeur restée en néerlandais n'est pas montrée (lib/texte-flux).
   const nlSite = (LANGUE as string) === "nl", brut = specs(p), essentiel = cles(p.category, brut, 8, nlSite);
-  const desc = brut?.d ? decoder(brut.d) : "", groupes = brut?.g?.map(([t, l]) => [decoder(t), l.map(([k, x]) => [decoder(k), decoder(String(x))] as [string, string]).filter(([, x]) => !valeurNl(x))] as [string, [string, string][]]).filter(([, l]) => l.length);
+  const desc = brut?.d ? phrases(decoder(brut.d)) : "", groupes = brut?.g?.map(([t, l]) => [decoder(t), l.map(([k, x]) => [decoder(k), decoder(String(x))] as [string, string]).filter(([, x]) => !valeurNl(x))] as [string, [string, string][]]).filter(([, l]) => l.length);
   const tech = nlSite || !brut ? null : ((d, g) => (d || g?.length ? { d, g, src: brut.src } : null))(neerlandais(desc) ? "" : desc, groupes);
   const kilo = AU_KILO.has(p.category), fc = facing(p.category);
   const parKg = (v: string, prix: number) => { const w = poids(v); return w ? `${eur(parKilo(prix, w))}/${unite(w)}` : ""; };

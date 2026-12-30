@@ -4,5 +4,5 @@ import { useState } from "react";
 // Les lignes restent dans la page (lues par les moteurs), seulement masquées par la feuille de style.
 export default function Plus({ n }: { n: number }) {
   const [o, set] = useState(false);
-  return <button type="button" className="qa-more" aria-expanded={o} onClick={(e) => { e.currentTarget.closest("tbody")?.toggleAttribute("data-open", !o); set(!o); }}>{o ? "Voir moins" : `Voir les ${n} autres`}</button>;
+  return <button type="button" className="qa-more" aria-expanded={o} onClick={(e) => { e.currentTarget.closest("tbody")?.toggleAttribute("data-open", !o); set(!o); }}>{o ? "Voir moins" : n === 1 ? "Voir l’autre" : `Voir les ${n} autres`}</button>;
 }

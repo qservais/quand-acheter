@@ -244,3 +244,7 @@ html[data-q] #liste,html[data-q] .jump-bar,html[data-q] .site-foot{display:none!
 .mq-g a>span:last-child{display:grid;gap:1px;min-width:0}.mq-g b{font-size:15px;font-weight:600}.mq-g a span span{color:var(--muted);font-size:14px}.mq-g strong{color:var(--ink);font-size:17px}.mq-g small{color:var(--muted);font-size:13px}
 .mq-g a:hover b{text-decoration:underline}
 @media (max-width:720px){.mq-g ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.mq-g a{grid-template-columns:44px minmax(0,1fr);gap:8px;padding:8px}.mq-g .ap-i{width:44px;height:44px}.mq-g b{font-size:14px}.mq-g strong{font-size:15px}.mq-g a span span{font-size:13px}}
+/* Générations face à face (pages « Quand acheter ») : des lignes séparées au lieu d'une liste à puces. */
+.gn-l{max-width:760px;margin:14px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.gn-l li{padding:12px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.5;font-variant-numeric:tabular-nums}
+.gn-l li a{font-weight:600}.gn-l li b{color:var(--good);font-weight:600;white-space:nowrap}

@@ -1,13 +1,13 @@
 {
- "genere": "2026-12-30T12:58:16.679Z",
+ "genere": "2026-12-31T05:50:42.410Z",
  "debut": "2026-11-29",
- "fin": "2026-12-29",
+ "fin": "2026-12-30",
  "total": {
-  "jours": 31,
-  "visites": 11619,
-  "belgique": 1726,
-  "clics": 1523,
-  "payes": 1237
+  "jours": 32,
+  "visites": 12255,
+  "belgique": 1810,
+  "clics": 1540,
+  "payes": 1254
  },
  "mois": {
   "2026-11": {
@@ -18,21 +18,21 @@
    "payes": 0
   },
   "2026-12": {
-   "jours": 29,
-   "visites": 11539,
-   "belgique": 1691,
-   "clics": 1523,
-   "payes": 1237
+   "jours": 30,
+   "visites": 12175,
+   "belgique": 1775,
+   "clics": 1540,
+   "payes": 1254
   }
  },
  "sourcesBE": [
   {
    "source": "(direct)",
-   "visites": 1379
+   "visites": 1458
   },
   {
    "source": "www.google.com",
-   "visites": 85
+   "visites": 89
   },
   {
    "source": "chatgpt.com",
@@ -51,12 +51,12 @@
    "visites": 10
   },
   {
-   "source": "gemini.google.com",
+   "source": "search.google.com",
    "visites": 2
   },
   {
-   "source": "search.google.com",
-   "visites": 1
+   "source": "gemini.google.com",
+   "visites": 2
   },
   {
    "source": "ui.awin.com",

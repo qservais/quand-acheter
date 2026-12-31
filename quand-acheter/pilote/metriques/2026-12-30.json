@@ -1,6 +1,6 @@
 {
  "jour": "2026-12-30",
- "genere": "2026-12-31T05:50:42.410Z",
+ "genere": "2026-12-31T13:17:48.052Z",
  "visites": {
   "total": 636,
   "belgique": 84,
@@ -147,8 +147,8 @@
    }
   ],
   "appareilsBE": {
-   "desktop": 47,
-   "mobile": 37
+   "desktop": 80,
+   "mobile": 20
   }
  },
  "clics": {
@@ -1078,7 +1078,7 @@
  },
  "couverture": {
   "bol": {
-   "fiches": 29587,
+   "fiches": 29670,
    "avecOffrePayante": 0
   },
   "brickworld": {
@@ -1086,7 +1086,7 @@
    "avecOffrePayante": 0
   },
   "coolblue": {
-   "fiches": 4383,
+   "fiches": 4391,
    "avecOffrePayante": 0
   },
   "costway": {
@@ -1102,7 +1102,7 @@
    "avecOffrePayante": 0
   },
   "vandenborre": {
-   "fiches": 3471,
+   "fiches": 3477,
    "avecOffrePayante": 0
   }
  },
@@ -1137,9 +1137,9 @@
   "parStatut": {
    "Open": 5
   },
-  "dernierImport": "2026-12-30T20:54:14.298Z",
+  "dernierImport": "2026-12-31T10:35:19.631Z",
   "synchro": {
-   "quand": "2026-12-30T20:54:14.298Z",
+   "quand": "2026-12-31T10:35:19.631Z",
    "etat": "ok",
    "lignes": 25
   }

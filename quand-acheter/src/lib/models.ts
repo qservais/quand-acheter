@@ -1,4 +1,5 @@
 import { live, withVerdict } from "./data";
+import { LANGUE } from "./langue";
 import { best } from "./offers";
 import { offreFiable } from "./prix-fiable";
 import { modeleCourt, split } from "./title";
@@ -9,7 +10,11 @@ type P = ReturnType<typeof withVerdict>;
 export type Model = { cat: string; cle: string; brand: string; base: string; full: string; list: P[]; on: boolean; min: number; low: number; lowDate: string; lead: P; caps: Cap[]; lowNom: string; lowArchive: boolean };
 // isolee : la seule offre en stock de cette capacité n'est pas à prix fiable (lib/prix-fiable) ; elle se montre, mais ne fonde ni écart ni conseil.
 export type Cap = { name: string; min: number; p: P; isolee: boolean };
-const capOf = (p: P) => (p.name.match(/\d+\s?(?:Go|To)\b(?!\/)|\b\d{2}\s?mm\b/gi) ?? []).map((x) => x.replace(/(\d)\s?(Go|To|mm)/i, (_, n: string, u: string) => `${n} ${/mm/i.test(u) ? "mm" : /^[gt]o$/i.test(u) ? u[0].toUpperCase() + "o" : u.toUpperCase()}`)).join(" / "); // « 2 TO » et « 2 To » : une seule version (GB et TB du site néerlandais gardés en capitales)
+// Une seule écriture par site : « 256GB » dans un nom français vaut « 256 Go » (et « 256 Go » vaut « 256 GB » sur le site néerlandais). Sinon la fiche
+// n'avait pas de capacité : le 31/12/2026, l'iPhone 17 Pro Max 256 Go à 1 067 € manquait au duel belge, qui annonçait 1 255 €.
+const UNITE: Record<string, [string, string]> = { g: ["Go", "GB"], t: ["To", "TB"] };
+export const capNom = (nom: string, nl = (LANGUE as string) === "nl") => (nom.match(/\d+\s?(?:Go|To|GB|TB)\b(?!\/)|\b\d{2}\s?mm\b/gi) ?? []).map((x) => x.replace(/(\d)\s?([a-z]+)/i, (_, n: string, u: string) => `${n} ${/mm/i.test(u) ? "mm" : UNITE[u[0].toLowerCase()][nl ? 1 : 0]}`)).join(" / ");
+const capOf = (p: P) => capNom(p.name);
 // Du moins cher au plus cher, en stock d'abord ; une offre à prix fiable (lib/prix-fiable, la règle de tous les « dès … ») passe devant une annonce relevée une ou deux fois,
 // sinon le duel annonçait l'iPhone 16 à 688,59 € quand sa page « Quand acheter » disait 795 €.
 const ordre = (a: P, b: P) => Number(best(b).stock) - Number(best(a).stock) || Number(offreFiable(b)) - Number(offreFiable(a)) || best(a).price - best(b).price;

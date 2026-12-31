@@ -3,22 +3,26 @@ import { best } from "@/lib/offers";
 import { offreFiable } from "@/lib/prix-fiable";
 import { split } from "@/lib/title";
 import { capacite, go, mm } from "./lire";
+import { marqueDe } from "@/lib/marque";
 // Générations : un modèle a un successeur quand le même nom, avec le numéro suivant (n+1 ou n+2), est suivi sur le site.
 // Rien d'autre n'est supposé : ni date de sortie, ni modèle annoncé.
 export const GEN_CATS = new Set(["smartphones", "tablettes", "montres-connectees"]);
 const LIEN = /\s*\b(?:Wi-?Fi \+ (?:4G|5G|Cellular)|Wi-?Fi|Cellular|GPS|LTE|4G|5G)\b/gi;
 // Le modèle sans ses versions : « iPhone 17 Pro », « Galaxy Watch 8 Classic ».
-export const modele = (p: Product) => split(p.name, p.brand).base.replace(/\s*\((?:20\d\d)[^)]*\)/g, "").replace(/\s\d{1,2}(?:[.,]\d)? ?(?:pouces?\b|")/i, "").replace(LIEN, "").replace(/\s+/g, " ").trim();
+// Marque lue dans le nom quand le flux n'en donne pas (fiches bol) : sinon « Apple iPhone 17 Pro Max » de bol et « iPhone 17 Pro Max » de Coolblue faisaient deux modèles,
+// et la génération d'avant s'affichait à 1 255 € quand bol la vendait 1 067 € (31/12/2026).
+const marque = (p: Product) => p.brand ?? (marqueDe(p) || null);
+export const modele = (p: Product) => split(p.name, marque(p)).base.replace(/\s*\((?:20\d\d)[^)]*\)/g, "").replace(/\s\d{1,2}(?:[.,]\d)? ?(?:pouces?\b|")/i, "").replace(LIEN, "").replace(/\s+/g, " ").trim();
 // Le nom montré : la marque d'abord quand le modèle ne la dit pas (« Apple Watch Series 12 », « OnePlus Nord 5 »).
-export const nomModele = (p: Product) => { const b = modele(p), m = (p.brand ?? "").replace(/ Tech$/i, ""); return !m || b.toLowerCase().startsWith(m.toLowerCase().split(" ")[0]) || /^(iphone|ipad|galaxy|pixel|redmi|poco)\b/i.test(b) ? b : `${m} ${b}`; };
+export const nomModele = (p: Product) => { const b = modele(p), m = (marque(p) ?? "").replace(/ Tech$/i, ""); return !m || b.toLowerCase().startsWith(m.toLowerCase().split(" ")[0]) || /^(iphone|ipad|galaxy|pixel|redmi|poco)\b/i.test(b) ? b : `${m} ${b}`; };
 const GEN = /(?<![\d"])(?<=[a-z\s-])(\d{1,2})(?=[a-z]?\b)(?!\s?(?:"|pouces|mm|go|to|,\d))/g;
-const cle = (p: Product) => `${p.category}|${(p.brand ?? "").toLowerCase()}|${modele(p).toLowerCase()}`;
+const cle = (p: Product) => `${p.category}|${(marque(p) ?? "").toLowerCase()}|${modele(p).toLowerCase()}`;
 let idx: Map<string, Product[]> | null = null;
 const index = () => idx ??= Map.groupBy(live().filter((p) => GEN_CATS.has(p.category)), cle);
 // Le modèle voisin (suivant ou précédent) le plus proche, s'il est suivi.
 function voisin(p: Product, sens: 1 | -1): string | null {
   if (!GEN_CATS.has(p.category)) return null;
-  const b = modele(p).toLowerCase(), k0 = `${p.category}|${(p.brand ?? "").toLowerCase()}|`;
+  const b = modele(p).toLowerCase(), k0 = `${p.category}|${(marque(p) ?? "").toLowerCase()}|`;
   for (const m of b.matchAll(GEN)) { const n = Number(m[1]), i = m.index!;
     for (const d of [1, 2]) { const x = n + sens * d; if (x < 1) continue; const k = `${k0}${b.slice(0, i)}${x}${b.slice(i + m[1].length)}`; if (index().has(k)) return k; } }
   return null;

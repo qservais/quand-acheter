@@ -151,6 +151,9 @@ export const PATCHS = [
   // Sans offre livrée en France, pas de badge d'avis : il jugeait un prix belge que la carte ne montre pas.
   ["src/components/ProductCard.tsx", '{(p.v.tone !== "none" || p.v.label === "Indisponible") && <span', '{fr && (p.v.tone !== "none" || p.v.label === "Indisponible") && <span'],
   // Rayons France : gabarit belge (grille, filtres, habillage), plus les boutiques françaises et des questions françaises.
+  // « Bon moment aujourd'hui » : en France, seulement des fiches dont une boutique livre la France. Sinon le bloc donnait des prix belges sans le dire (31/12/2026).
+  [RAYON, 'const candidats = cartes.filter((p) => p.v.tone === "good" &&', 'const candidats = cartes.filter((p) => offresPays(p).length > 0 && p.v.tone === "good" &&'],
+  [RAYON, 'import { marqueDe } from "@/lib/marque";', 'import { marqueDe } from "@/lib/marque";\nimport { offresPays } from "@/lib/fiche-pays";'],
   [RAYON, 'import { verdictMois } from "@/lib/verdict-mois";', 'import { verdictMois } from "@/lib/verdict-mois";\nimport { Marchands, NOTE_LIENS, universDe } from "@/app/fr/commun";\nimport { nomCourt } from "@/lib/pays";'],
   [RAYON, '{faq.length > 0 && <section className="pp-faq qa-faq">', '<section aria-labelledby="fr-comparer"><h2 id="fr-comparer">Comparer les prix en France</h2><Marchands requete={nomCourt(c.one.replace(/^(un|une|des|le|la|les) /, ""))} univers={universDe(c.slug)} zone="fr-rayon" /><p className="fr-note">{NOTE_LIENS}</p></section>\n    {faq.length > 0 && <section className="pp-faq qa-faq">'],
   ["src/lib/when.ts", "Combien coûte ${c.one} en Belgique ?", "Combien coûte ${c.one} ?"],

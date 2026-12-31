@@ -119,10 +119,10 @@ function CourbeGeneration({ v }: { v: Vue }) {
   // Le dernier point vient d'une annonce trop peu suivie pour le « dès … » du haut de page (lib/prix-fiable) : la légende le dit.
   const isole = v.fiches.some((p) => go(p.name, "smartphones") === cap && p.history.some((h) => h.s && h.d === cur[0] && h.p === cur[1]) && !offreFiable(p));
   const capa = cap >= 1024 ? `${cap / 1024} To` : `${cap} Go`;
-  return (<figure className="courbe30"><figcaption><b>{v.nom} {capa}</b>{" "}: le plus bas prix en stock, chaque jour relevé{isole && ", annonces isolées comprises"}</figcaption>
+  return (<figure className="courbe30"><figcaption><b>{v.nom} {capa}</b>{" "}: le plus bas prix en stock du magasin de chaque fiche, chaque jour relevé{isole && ", annonces isolées comprises"}</figcaption>
     <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${v.nom} ${capa} : ${eur(cur[1])} le ${le(cur[0])}, plus bas relevé ${eur(min)}`}><AxePrix ps={ps} y={y} g={M.g} w={W - M.d} /><path d={d} className="c30-prix" /><circle cx={x(cur[0])} cy={y(cur[1])} r="7" className="c30-ok" />
       <text x={M.g} y={H - 12} className="c30-t">{court(pts[0][0])} {pts[0][0].slice(0, 4)}</text><text x={W - M.d} y={H - 12} textAnchor="end" className="c30-t">{court(cur[0])}</text></svg>
-    <ul className="c30-leg"><li>Aujourd’hui{"\u00a0"}: <b>{eur(cur[1])}</b></li><li>Plus bas relevé{"\u00a0"}: <b>{eur(min)}</b></li><li>{pts.length} jours relevés{pts.some(([dd]) => arch.has(dd) && !nous.has(dd)) ? ", dont des prix d’archive avant nos relevés quotidiens" : ""}</li></ul></figure>);
+    <ul className="c30-leg"><li>Le {court(cur[0])}{"\u00a0"}: <b>{eur(cur[1])}</b></li><li>Plus bas relevé{"\u00a0"}: <b>{eur(min)}</b></li><li>{pts.length} jours relevés{pts.some(([dd]) => arch.has(dd) && !nous.has(dd)) ? ", dont des prix d’archive avant nos relevés quotidiens" : ""}</li></ul></figure>);
 }
 // Fille Apple : générations, rumeurs de la gamme, écarts mesurés (Mac : même configuration ; iPhone et iPad : même capacité), courbe de la génération (iPhone).
 function AppleFille({ f }: { f: Family }) {

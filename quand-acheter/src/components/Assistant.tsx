@@ -142,7 +142,7 @@ export default function Assistant({ auto = false }: { auto?: boolean }) {
     <div className="as-pied">
     <div className="bs-ex">{cur && <button type="button" className="as-new" onClick={() => { setMsgs([]); setCur(null); setFiche(null); setBase(""); champ.current?.focus(); }}>↺ Nouvelle recherche</button>}{(cur ? SUITES : EXEMPLES).map((x) => <button key={x} type="button" onClick={() => envoyer(x)}>{x}</button>)}</div>
     <form className="bs-f" onSubmit={(ev) => { ev.preventDefault(); envoyer(t); }}>
-      <input ref={champ} autoFocus={auto} type="text" aria-label="Votre question" value={t} onChange={(ev) => setT(ev.target.value)} placeholder={cur ? "Précisez : budget, marque, taille…" : "Ex. : télé 55 pouces, moins de 800 €"} autoComplete="off" enterKeyHint="send" maxLength={200} />
+      <input ref={champ} autoFocus={auto} type="text" aria-label="Votre question" value={t} onChange={(ev) => setT(ev.target.value)} placeholder={cur ? "Précisez : budget, marque, taille…" : "Ex. : télé 55 pouces"} autoComplete="off" enterKeyHint="send" maxLength={200} />
       <button type="submit" className="btn" disabled={occupe}>Envoyer</button>
     </form>
     </div>

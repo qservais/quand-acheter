@@ -25,9 +25,9 @@ export function neerlandais(t: string): boolean {
 export const valeurNl = (v: string) => /^(geen|niet|ja|nee|zonder|onbekend|inclusief|exclusief)\b/i.test(v.trim()) || neerlandais(v);
 // Description d'un magasin : les titres collés à la phrase suivante (« …à portée de mainUne montre », « …dédié.Les recettes ») reprennent leur coupure,
 // et un texte arrêté au milieu d'une phrase (les flux sont coupés à 1 500 signes) finit à sa dernière phrase entière. Rien n'est ajouté ni réécrit.
-const DEBUT = /(?<=[a-zà-ÿ]{3}|[a-zà-ÿ]{2}»)(?=(?:Une?|Les?|La|Des|Du|En|Au|Avec|Pour|Vous|Votre|Vos|Cette?|Grâce|Il|Elle|Sans|Son|Sa|Ses)\s|(?:L|D|C|Qu)['’][a-zà-ÿ])/g;
+const DEBUT = /(?<=[a-zà-ÿ]{3}|[a-zà-ÿ]{2}»|[A-Z]{2}|\d|Hz|Go|To)(?=(?:Une?|Les?|La|Des|Du|En|Au|Avec|Pour|Vous|Votre|Vos|Cette?|Grâce|Il|Elle|Sans|Son|Sa|Ses)\s|(?:L|D|C|Qu)['’][a-zà-ÿ])/g;
 export function phrases(t: string): string {
-  const x = t.replace(/(?<=[a-zà-ÿ»)]{2}[.!?])(?=[A-ZÀ-Þ][a-zà-ÿ'’ ])/g, " ").replace(DEBUT, "\n").trimEnd();
+  const x = t.replace(/(?<=[a-zà-ÿ»)]{2}[.!?])(?=[A-ZÀ-Þ][a-zà-ÿ'’ ])/g, " ").replace(DEBUT, "\n").replace(/(?<![\d ]|\d )(\s\d{1,2}) (\d)(?= pouces)/g, "$1,$2").trimEnd();
   if (x.length < 400 || /[.!?…:;)»”"]$/.test(x)) return x;
   const i = Math.max(...[...x.matchAll(/[.!?…](?=\s)/g)].map((m) => m.index + 1), x.lastIndexOf("\n"));
   return i > x.length * 0.5 ? x.slice(0, i).trimEnd() : `${x.slice(0, x.lastIndexOf(" ")).replace(/[\s,;:–-]+$/, "")}…`;

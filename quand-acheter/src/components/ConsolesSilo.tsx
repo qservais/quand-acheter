@@ -44,7 +44,7 @@ function TableBF({ b, l, label }: { b: BF; l: Apres[]; label: string }) {
 }
 const article = (one: string) => one.replace(/^(une?|des) /, "");
 // Offre en stock mais écartée des comparaisons : son prix est montré avec la raison.
-const Ecartee = ({ x }: { x: Ligne }) => <><a href={`/produit/${x.p.slug}/`}>{eur(x.prix!)}</a><small>{x.chez}, {x.sure ? "prix trop haut pour être retenu" : "annonce isolée, non retenue"}</small></>;
+const Ecartee = ({ x }: { x: Ligne }) => <><a href={`/produit/${x.p.slug}/`}>{eur(x.prix!)}</a><small>{x.chez}, {x.sure ? "prix élevé, non comparé" : "annonce isolée, non comparée"}</small></>;
 // Fille : console seule contre pack, écart entre versions (éditions standard), fin novembre contre aujourd'hui, courbe d'une console suivie.
 export function ConsolesFille({ f }: { f: Family }) {
   if (LANGUE !== "fr" || f.cat !== "consoles") return null;

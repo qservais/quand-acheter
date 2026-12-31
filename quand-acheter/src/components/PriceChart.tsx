@@ -202,7 +202,7 @@ function Chart({ history, merchant, id, shops, sans, actuel }: Props) {
         {band && <rect className="qc-band" x={P.l} y={bandTop} width={R - P.l} height={bandH} />}
         {ticks(y0, y1, w < 520 ? 3 : 4).map((v) => <g key={v}><line className="qc-grid" x1={P.l} x2={R} y1={Y(v)} y2={Y(v)} /><text x={P.l - (w < 520 ? 6 : 10)} y={Y(v) + 5} textAnchor="end">{short(v)}</text></g>)}
         <line className="qc-base" x1={P.l} x2={R} y1={B} y2={B} />
-        {xl.map((l, k) => <text key={k} x={X(l.t)} y={H - 10} textAnchor={k === 0 ? "start" : k === count - 1 ? "end" : "middle"}>{l.s}</text>)}
+        {xl.map((l, k) => <text key={k} x={X(l.t)} y={H - 10} textAnchor={k === 0 ? "start" : k === xl.length - 1 ? "end" : "middle"}>{l.s}</text>)}
         <g clipPath="url(#qc-clip)"><g>
           {!multi && <path d={area} fill="url(#qc-fill)" />}
           {lines.map((x) => <path key={x.id} className="qc-shop" stroke={x.c} d={x.pt.map((q, k) => (k && !x.pt[k - 1].a ? `H${X(q.t)}V${Y(q.p)}` : `M${X(q.t)},${Y(q.p)}`)).join("") + `H${X(x.end)}`} />)}{lines.map((x) => x.pt.some((q) => q.a) && <path key={x.id} className="qc-shop old" stroke={x.c} d={x.pt.map((q, k) => (k && x.pt[k - 1].a ? `M${X(x.pt[k - 1].t)},${Y(x.pt[k - 1].p)}L${X(q.t)},${Y(q.p)}` : "")).join("")} />)}<path className="qc-dash" stroke={moi.c} d={dash.join("")} /><path className="qc-vide" stroke={moi.c} d={vide.join("")} /><path className="qc-line" stroke={moi.c} d={solid.join("")} />

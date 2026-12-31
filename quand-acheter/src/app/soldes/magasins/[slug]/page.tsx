@@ -1,3 +1,4 @@
+import { ligneRemise } from "@/components/Remises";
 import Ariane from "@/components/Ariane";
 import LogoMarchand from "@/components/LogoMarchand";
 import Name from "@/components/Name";
@@ -37,7 +38,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     <p className="lead">{open ? `Les ${s.name.toLowerCase()} ${y} sont en cours jusqu’au ${jourLong(s.to)}.` : `Les ${s.name.toLowerCase()} ${y} ont lieu du ${jourLong(s.from)} au ${jourLong(s.to)}.`} {`Nous relevons chaque jour le prix de ${x.suivis.length} produit${x.suivis.length > 1 ? "s" : ""} ${m.name} et le comparons à son plus bas des 30 jours précédents (la référence légale des réductions) ou, tant que nos relevés sont plus courts, à son plus bas relevé.`}</p>
     <p className="stat">Prix du <time dateTime={run}>{le(run)}</time>.</p>
     <Chiffres30 s={stats30(x.suivis)} />
-    {x.baisses.length > 0 ? <section><h2>Les vraies promos {m.name} aujourd’hui</h2><div className="products">{x.baisses.slice(0, 24).map((r) => <div key={r.p.id} className="deal"><ProductCard type p={r.p} /><p><b>−{Math.round(r.off * 100)} %</b> sous le plus bas relevé depuis le {le(r.depuis)} ({eur(r.bas)})</p></div>)}</div></section>
+    {x.baisses.length > 0 ? <section><h2>Les vraies promos {m.name} aujourd’hui</h2><div className="products">{x.baisses.slice(0, 24).map((r) => <div key={r.p.id} className="deal"><ProductCard type p={r.p} />{ligneRemise(r)}</div>)}</div></section>
       : <section><h2>Pas de vraie promo {m.name} aujourd’hui</h2><p>Aucun produit {m.name} suivi n’est aujourd’hui au moins 5 % sous son plus bas prix des 30 jours précédents. Voici le prix à viser pour les produits les plus suivis.</p></section>}
     {x.reperes.length > 0 && <><h2>Le prix à viser</h2><div className="qa-wrap" tabIndex={0} role="group" aria-label={`Prix à viser chez ${m.name}`}><table className="qa-table sd-t qa-et"><thead><tr><th scope="col">Produit</th><th scope="col">Aujourd’hui</th><th scope="col">{x.reperes[0] && fenetreCourte(x.reperes[0].depuis, run) ? "Plus bas relevé" : "Plus bas des 30 jours"}</th></tr></thead><tbody>
       {x.reperes.map((r) => <tr key={r.p.id}><th scope="row"><a href={`/produit/${r.p.slug}/`}><Name name={r.p.name} /></a></th><td data-l="Aujourd’hui"><b>{eur(r.prix)}</b></td><td data-l={x.reperes[0] && fenetreCourte(x.reperes[0].depuis, run) ? "Plus bas relevé" : "Plus bas des 30 jours"}>{eur(r.bas)}<small>depuis le {le(r.depuis)}</small></td></tr>)}</tbody></table></div></>}

@@ -8,6 +8,7 @@ import { navCategories, eur, meta } from "@/lib/data";
 import { ldJson } from "@/lib/market";
 import { SITE_URL } from "../../../config/site.mjs";
 export const metadata = share({ title: "Les vraies promos du jour", description: `${deals.length.toLocaleString("fr-BE")} produits high-tech au plus bas connu en Belgique, vérifiés sur leur historique de prix.`, path: "/baisses/", img: "baisses", feed: "/baisses.xml" });
+const le = (d: string) => new Date(d).toLocaleDateString("fr-BE", { day: "numeric", month: "long", timeZone: "UTC" }).replace(/^1 /, "1er ");
 export default function Page() {
   const day = meta().lastRun?.slice(0, 10) ?? "";
   const rayons = navCategories.map((c) => ({ c, l: deals.filter((x) => x.p.category === c.slug) })).filter((r) => r.l.length > 0).sort((a, b) => b.l.length - a.l.length);
@@ -19,7 +20,7 @@ export default function Page() {
     <nav className="bx-cats" aria-label="Aller à un rayon"><div className="chips">{rayons.map(({ c, l }) => <a key={c.slug} href={`#${c.slug}`}>{c.name} <small>{l.length}</small></a>)}</div></nav>
     <div className="bx-t"><p className="stat">Relevé du <time dateTime={day}>{new Date(day).toLocaleDateString("fr-BE", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}</time>.</p>
     <FiltreBaisses /></div>
-    {moves.length > 0 && <section className="bx-s bx-mv"><h2>Moins cher depuis le relevé précédent</h2><div className="products">{moves.slice(0, 12).map((x, i) => <div key={x.p.id} className="deal" data-p={x.to}><ProductCard type p={x.p} lead={i < 2} /><p>{eur(x.from)} au relevé précédent, <b>−{Math.round((1 - x.to / x.from) * 100)} %</b></p><VoirMagasin p={x.p} zone="baisses" /></div>)}</div></section>}
+    {moves.length > 0 && <section className="bx-s bx-mv"><h2>Moins cher depuis le relevé précédent</h2><div className="products">{moves.slice(0, 12).map((x, i) => <div key={x.p.id} className="deal" data-p={x.to}><ProductCard type p={x.p} lead={i < 2} /><p>{eur(x.from)} au relevé précédent, <b>−{Math.round((1 - x.to / x.from) * 100)} %</b>{x.deja && <> : retour au prix du {le(x.deja.d)}</>}</p><VoirMagasin p={x.p} zone="baisses" /></div>)}</div></section>}
     {(deals.length > 12 || rayons.reduce((a, r) => a + r.l.length, 0) < deals.length) && <section className="bx-s"><h2>Les plus fortes, sous le prix habituel</h2><div className="products">{deals.slice(0, 4).map((x, i) => card(x, !moves.length && i < 2))}</div></section>}
     {rayons.map(({ c, l }) => <section key={c.slug} id={c.slug} className="lot bx-lot bx-s"><h2>{c.name}</h2><div className="products">{l.slice(0, 4).map((x) => card(x))}</div>
       {/* Au-delà de quatre promos, la suite du rayon est repliée, liens gardés dans la page. */}

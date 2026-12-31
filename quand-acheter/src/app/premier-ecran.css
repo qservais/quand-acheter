@@ -22,7 +22,7 @@
 .rz .sp-rep{margin-bottom:16px}.sp-ec{margin:0 0 12px;font-size:17px}.sp-ec b{font-size:22px;letter-spacing:-.02em}.sp-ec small{font-size:14px;opacity:.8}
 .rz .sp-rep .chips{flex-wrap:nowrap;margin-inline:calc(var(--g)*-1);padding-inline:var(--g);overflow-x:auto;scrollbar-width:none}.rz .sp-rep .chips a{flex:none}
 /* La réponse complète reste écrite dans la page, en texte courant : deux ou trois lignes, pas un pavé. */
-.rz>.lead{max-width:104ch;margin:0 0 14px;font-size:16px;line-height:1.5}
+.rz>.lead,.rz div>.lead,.rz-2>div>.lead{max-width:104ch;margin:0 0 14px;font-size:16px;line-height:1.5}
 .rz .tcg-haut{gap:12px;margin:0;padding:0;background:none}
 .rz .tcg-haut::before,.rz .tcg-haut::after{display:none}
 .rz .tcg-haut .tcg-k>div{padding:0}
@@ -52,7 +52,7 @@
   .rz.fc-societe-tete{padding-bottom:42px}
   .rz:is(.fc-societe-tete,.fc-puzzles-tete,.fc-coffrets-tete,.fc-lego-tete)::before{-webkit-mask-image:linear-gradient(to top,#000 0 16px,#0000 26px);mask-image:linear-gradient(to top,#000 0 16px,#0000 26px)}
   .rz.fc-societe-tete::before{-webkit-mask-image:linear-gradient(to top,#000 0 32px,#0000 40px);mask-image:linear-gradient(to top,#000 0 32px,#0000 40px)}
-    .rz>.lead{font-size:15px;line-height:1.45}
+    .rz>.lead,.rz div>.lead,.rz-2>div>.lead{font-size:15px;line-height:1.45}
   .rz.fc-tcg-tete h1.h-ic{font-size:22px!important}
   .rz .tcg-haut{gap:10px}
   .rz .tcg-jeux a{min-height:40px;font-size:14px}
@@ -91,8 +91,9 @@
 /* « Quand acheter X ? » (/quand-acheter/<modèle>/) : verdict du mois sous le titre ; à droite sur ordinateur, les trois modèles en stock les moins chers.
    Sur téléphone : titre, verdict, puis tout de suite ces modèles. */
 .qa-vd{margin:0 0 16px}
-.qa-vd em{display:inline-block;padding:5px 14px;border-radius:var(--pill);background:var(--good);color:var(--paper);font-size:15px;font-style:normal;font-weight:600}
-.qa-vd .rz-att{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px currentColor}
+/* Saisonnalité : un repère habituel, jamais la couleur d'un verdict mesuré (vert réservé aux prix relevés). */
+.qa-vd em{display:inline-block;padding:5px 14px;border-radius:var(--pill);background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px currentColor;font-size:15px;font-style:normal;font-weight:600}
+.qa-vd .rz-att{color:var(--muted);font-weight:500}
 .qa-top .qa-h1{margin:4px 0 12px}
 .qa-3{padding:24px;border-radius:var(--r);background:var(--sand)}
 .qa-3 h2{margin:0 0 16px;font-size:20px}
@@ -140,7 +141,7 @@
 .qa-dec>.qa-go{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:var(--pill);background:var(--ink);color:var(--paper);font-weight:600;text-decoration:none;white-space:nowrap}
 .qa-dec dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px 28px;padding-top:16px;border-top:1px solid var(--line)}.qa-dec dl>div{min-width:0}.qa-dec dt{font-size:14px;color:var(--muted)}.qa-dec dd{margin:2px 0 0;font-size:15px;line-height:1.4}.qa-dec dd b{font-size:18px;font-weight:600;font-variant-numeric:tabular-nums}.qa-dec dd small{font-size:14px;color:var(--muted)}.qa-dec dd em{display:block;font-style:normal;font-weight:500}.qa-dec>.muted{font-size:13px}
 .qa-l>.qa-rep{max-width:62ch;margin:0 0 16px;font-size:16px;line-height:1.55;color:var(--muted)}
-.year.qa-ru{grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;margin-bottom:12px}.year.qa-ru li{min-height:56px;padding:10px 8px;justify-content:center;border-radius:12px;font-size:14px;text-align:center}.year.qa-ru small{font-size:12px}.year.qa-ru .best{background:var(--good)}.year.qa-ru .best:has(a){padding:0}.year.qa-ru .best a{justify-content:center;padding:10px 8px;min-height:44px}.year.qa-ru .best small{padding:0 4px 8px}
+.year.qa-ru{grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;margin-bottom:12px}.year.qa-ru li{min-height:56px;padding:10px 8px;justify-content:center;border-radius:12px;font-size:14px;text-align:center}.year.qa-ru small{font-size:12px}.year.qa-ru .best{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}.year.qa-ru .best:has(a){padding:0}.year.qa-ru .best a{justify-content:center;padding:10px 8px;min-height:44px}.year.qa-ru .best small{padding:0 4px 8px}
 .qa-tt{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px}.qa-tri{display:flex;flex-wrap:wrap;gap:8px}.qa-tri button{min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:var(--pill);background:none;color:inherit;font:inherit;font-size:15px;font-weight:500;cursor:pointer}.qa-tri [aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--paper)}
 @media (min-width:761px){.qa-pm th:nth-child(n+2),.qa-pm td:nth-child(n+2){width:1%;padding-left:28px;text-align:right;white-space:nowrap}.qa-pm td small{display:block}}
 @media (max-width:1100px){.year.qa-ru{grid-template-columns:repeat(6,minmax(0,1fr))}}
@@ -149,3 +150,22 @@
 /* Petites courbes des silos : largeur bornée, plus haut et plus bas chiffrés. */
 .courbe30{max-width:860px}.c30-g{stroke:var(--fog);stroke-width:1.5}@media (min-width:761px){.c30-t{font-size:15px}}
 @media (max-width:760px){.qa-tt{margin-bottom:14px}.qa-tri{margin-bottom:4px}.qa-vd em{border-radius:18px}}
+/* Tête de rayon : la réponse à gauche, trois produits complets (prix, magasin, preuve) à droite ; sur téléphone, sous la réponse. */
+.rz-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,400px);align-items:start;gap:16px 40px}
+.rz-2>div{min-width:0}
+.rz-top{padding:14px 14px 8px;border-radius:var(--r-s);background:color-mix(in srgb,currentColor 7%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px color-mix(in srgb,currentColor 14%,transparent)}
+.rz-top h2{margin:0 2px 6px;font-size:14px;font-weight:600;letter-spacing:0}
+.rz-top ul{margin:0;padding:0;list-style:none}
+.rz-top li+li{border-top:1px solid color-mix(in srgb,currentColor 14%,transparent)}
+.rz-top a{display:grid;grid-template-columns:56px minmax(0,1fr) auto;grid-template-areas:"i n p" "i s s";align-items:center;gap:2px 12px;padding:10px 2px;color:inherit;text-decoration:none}
+.rz-top-i{grid-area:i;display:grid;place-items:center;width:56px;height:56px;border-radius:10px;background:#fff;overflow:hidden}
+.rz-top-i img{width:100%;height:100%;object-fit:contain;padding:5px}
+.rz-top-n{grid-area:n;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:14px;font-weight:500;line-height:1.3}
+.rz-top-n *{display:inline;font:inherit;color:inherit}.rz .rz-top .rz-top-n .nm small{grid-area:auto;color:inherit;font-weight:400;opacity:.82}
+.rz-top strong{grid-area:p;font-size:17px;font-weight:700;white-space:nowrap}
+.rz-top small{grid-area:s;font-size:13px;line-height:1.3;opacity:.78}
+.rz-top a:hover .rz-top-n{text-decoration:underline}
+@media (max-width:1100px){.rz-2{grid-template-columns:minmax(0,1fr)}.rz-top{max-width:560px}}
+@media (max-width:760px){.rz-2{display:flex;flex-direction:column;gap:0}.rz-2>div{display:contents}.rz-2>div>.rz-v{order:1}.rz-top{order:2;max-width:none;margin-bottom:16px}.rz-2>div>:not(.rz-v){order:3}}
+/* À côté du bloc « Bon moment aujourd'hui », la rangée de repères défile dans sa colonne, sans passer dessous. */
+@media (min-width:761px){.rz-2>div>*{min-width:0;max-width:100%}.rz-2 .sp-rep .chips{margin-inline:0;padding-inline:0;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}}

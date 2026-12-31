@@ -43,6 +43,9 @@ export function verdict(h: Point[], cat?: { bestMonths: number[]; name: string; 
   const maxAll = Math.max(...ps(h));
   if (maxAll <= minAll * 1.02 && !(a && x < minAll * 0.98)) return { ...base, label: "Prix normal", tone: "ok",
     reason: a ? `${eur(x)} chez ${a.name}, au prix habituel.` : archive ? `Prix stable depuis ${archive}.` : `Prix stable depuis ${days} jours.` };
+  // Un autre magasin sous le plus bas du magasin de la fiche : c'est un écart entre magasins, pas la preuve d'un bon moment dans le temps
+  // (pack PS5 à 649,99 € chez DreamLand, jugé « Bon moment » face aux 999 € de Bol, 31/12/2026). L'avis le dit comme tel.
+  if (a && x < minAll * 0.99) return { ...base, label: "Moins cher ailleurs", tone: "ok", reason: `${eur(x)} chez ${a.name}, sous le plus bas relevé chez ${a.mag} (${eur(minAll)}).` };
   if (x <= minAll * 1.01) return { ...base, label: "Bon moment", tone: "good",
     reason: a ? (x < minAll ? `${eur(x)} chez ${a.name}, sous le plus bas relevé chez ${a.mag} (${eur(minAll)}).` : `${eur(x)} chez ${a.name}, au niveau du plus bas relevé chez ${a.mag}.`)
       : archive ? `Prix actuel au plus bas depuis le début du suivi (${archive}).` : `Prix actuel au plus bas depuis ${days} jours de suivi.` };

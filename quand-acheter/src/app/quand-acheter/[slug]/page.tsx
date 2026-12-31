@@ -127,7 +127,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   // Phrase-réponse (lib/reponse-prix) : l'offre de « Les moins chers en stock » et de la FAQ, le plus bas de la famille ; sans offre fiable, le dernier prix relevé.
   const der = moins ? undefined : tete.filter((x) => !USAGE.test(x.p.name)).map((x) => ({ x, h: x.p.history.at(-1)! })).sort((a, b) => b.h.d.localeCompare(a.h.d) || a.h.p - b.h.p)[0];
   const rep = reponse({ un: f.one, jour: date(moins ? moins.o.date : day), offre: moins && { prix: eur(moins.o.price), magasin: moins.o.name, modele: modeleCourt(moins.p.name) }, isolee: isolee && { prix: eur(isolee.o.price), magasin: isolee.o.name },
-    plancher: floor && { prix: eur(floor.lo), jour: date(floor.low.d), archive: !!floor.low.a, ratio: moins && moins.o.price / floor.lo }, dernier: der && { prix: eur(der.h.p), magasin: merchant(der.x.p.merchant).name, modele: modeleCourt(der.x.p.name), jour: date(der.h.d) }, enStock });
+    plancher: floor && { prix: eur(floor.lo), jour: date(floor.low.d), archive: !!floor.low.a, ratio: moins && moins.o.price / floor.lo, autre: moins && floor.p.id !== moins.p.id ? modeleCourt(floor.p.name) : undefined }, dernier: der && { prix: eur(der.h.p), magasin: merchant(der.x.p.merchant).name, modele: modeleCourt(der.x.p.name), jour: date(der.h.d) }, enStock });
   const atLow = auPlusBasDe(f, tete), next = f.months.toSorted((a, b) => a - b).find((x) => x >= m) ?? Math.min(...f.months);
   const faq = [
     // Première question : la phrase-réponse du haut de page, mot pour mot.
@@ -200,7 +200,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     <p className="lead">{repereCourt(v ? sansRepere(f.answer) : f.answer)}</p>
     {/* Un mois favorable mène aux prix du jour de la page : les moins chers en stock, sinon le tableau par modèle. */}
     <ol className="year qa-ru">{MONTHS.map((n, i) => { const on = f.months.includes(i + 1), nom = n[0].toUpperCase() + n.slice(1); return <li key={n} className={`${on ? "best" : ""}${m === i + 1 ? " now" : ""}`}>{on ? <a href={moins ? "#qa-prix" : "#qa-modeles"} aria-label={`${nom}, mois favorable : voir les prix du moment`}><span>{nom}</span></a> : <span>{nom}</span>}{m === i + 1 && <small>ce mois-ci</small>}</li>; })}</ol>
-    <p className="muted">En vert, les mois favorables : repère habituel, pas encore mesuré par nos relevés.</p>
+    <p className="muted">Encadrés, les mois favorables : repère habituel, pas encore mesuré par nos relevés.</p>
     <Remind id={f.slug} months={f.months} /></>}
     <EcouteursFille f={f} />
     <div className="qa-tt"><h2 id="qa-modeles">Prix par modèle</h2>{groups.filter((g) => g.l.some((x) => best(x.p).stock)).length > 2 && <TriModeles />}</div>

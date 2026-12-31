@@ -34,13 +34,13 @@ import { phrase } from "@/lib/score";
 import { eur as eurTop } from "@/lib/data";
 import { RACINE, RAYONS_CUISINE } from "@/lib/cuisine";
 import { inStock, categories, navCategories, category, byCategory, withVerdict, MONTHS, pluriel, rond, groups, meta } from "@/lib/data";
-import { auPlusBas, des } from "@/lib/prix-fiable";
+import { auPlusBas, des, offreFiable, suivi } from "@/lib/prix-fiable";
 import { enPhrases, reponseRayon, tenir } from "@/lib/reponse-prix";
 import { PAYS } from "@/lib/pays-site";
 import Ariane from "@/components/Ariane";
 import Besoin from "@/components/Besoin";
 import { BESOINS, lireBatterie, type Item } from "@/lib/besoin";
-import { best } from "@/lib/offers";
+import { best, offers } from "@/lib/offers";
 import BesoinTout from "@/components/BesoinTout";
 import type { ItemT } from "@/lib/besoin-tout";
 import { etiquettes } from "@/lib/facings/types";
@@ -118,10 +118,17 @@ export default async function Page({ params }: { params: Promise<{ cat: string }
   const ligne = <p className="cat-s rz-v">{v && <em className={v.bon ? undefined : "rz-att"}>{v.texte}</em>}{!rep && (!v || c.bestMonths.length > 1) && <span><small>{v ? "Sur l’année" : "Mois habituellement favorables"}</small> {c.bestMonths.map((x) => MONTHS[x - 1]).join(", ").replace(/, ([^,]+)$/, " et $1")}</span>}{!rep && v && <small>repère habituel</small>}<a href="#quand">Pourquoi{"\u00a0"}?</a>{sp && <a href={sp.href}>{sp.texte}</a>}</p>;
   // Sous la première rangée de produits : l'accroche du rayon, ses repères visuels (tailles, gabarits) et « Décrivez votre besoin ».
   const suite = <>{f?.lead && <p className={`lead kg-lead fc-lead fc-${f.id}`}>{f.lead(c, ps)}</p>}{f?.Haut && !f.habille && <f.Haut c={c} ps={ps} cartes={cartes} />}{besoin.length > 2 && <Besoin cat={c.slug} items={besoin} />}{tout && <BesoinTout {...tout} />}</>;
-  const premiers = cartes.slice(0, 4), reste = cartes.slice(4, 240);
+  // « Bon moment aujourd'hui » (accord de Quentin, 31/12) : seulement des fiches à prix fiable (offre fraîche, relevée au moins 3 fois) suivies depuis 14 jours au moins
+  // (lib/prix-fiable) au plus bas après une vraie baisse (auPlusBas) et en stock dans deux magasins au moins (un vendeur isolé ne suffit pas), bloc absent sous deux fiches. Elles ne reviennent pas juste dessous : dans la grille, elles passent après les huit premières cartes.
+  const plancher = (prices[Math.floor(prices.length / 2)] ?? 0) * 0.4; // sous 40 % du prix médian du rayon : le plus souvent un accessoire rangé là (perche à selfie parmi les téléphones)
+  const candidats = cartes.filter((p) => p.v.tone === "good" && p.image && offreFiable(p) && suivi(p) && auPlusBas(p) && offers(p).filter((o) => o.stock).length >= 2 && best(p).price >= plancher).map((p) => ({ p, b: 1 - best(p).price / Math.max(...p.history.filter((h) => !h.a).map((h) => h.p)) })).sort((x, y) => y.b - x.b).map((x) => x.p); // la plus forte baisse relevée d'abord
+  // Une fiche par marque d'abord, pour ne pas montrer trois versions du même téléphone.
+  const parMarque = candidats.filter((p, i) => candidats.findIndex((q) => (marqueDe(q) || q.id) === (marqueDe(p) || p.id)) === i), bons0 = parMarque.slice(0, 3), bons = bons0.length >= 2 ? bons0 : [];
+  const grille = bons.length ? (() => { const l = cartes.filter((p) => !bons.includes(p)); return [...l.slice(0, 8), ...bons, ...l.slice(8)]; })() : cartes;
+  const premiers = grille.slice(0, 4), reste = grille.slice(4, 240);
   // Premier écran : trois produits complets (prix, magasin, preuve) à côté de la réponse, avant la grille de grandes photos
   // (contre-audit du 31/12/2026 : au pli, des photos sans prix). Ceux que le tri par défaut place en tête et que l'avis juge « bon » ; sinon rien.
-  const bons = cartes.filter((p) => p.v.tone === "good" && best(p).stock && p.image).slice(0, 3);
+
   const top3 = bons.length >= 2 ? <aside className="rz-top" aria-labelledby="rz-top-t"><h2 id="rz-top-t">Bon moment aujourd’hui</h2><ul role="list">{bons.map((p) => { const o = best(p); return <li key={p.id}><a href={`/produit/${p.slug}/`}>
     <span className="rz-top-i"><img src={p.image!} srcSet={set(p.image!)} sizes="56px" alt="" width={56} height={56} /></span>
     <span className="rz-top-n"><Name name={p.name} /></span><strong>{eurTop(o.price)}</strong><small>{o.name}{"\u00a0"}· {phrase(p.v, "").replace(/^Prix actuel a/, "a").replace(/\.$/, "")}</small></a></li>; })}</ul></aside> : null;
@@ -145,7 +152,7 @@ export default async function Page({ params }: { params: Promise<{ cat: string }
     {ps.length ? <div className={`rayon-w${f ? ` fc-${f.id}` : ""}${hab ? ` u-${hab}` : ""}`}><Sort id="rayon" total={cartes.length} tri={typeof f?.tri === "function" ? f.tri(c.slug) : f?.tri ?? (rang ? undefined : "Bon moment d’abord")} reperes={faces} brands={[...new Set(ps.map(marqueDe).filter(Boolean))].sort((a, b) => a.localeCompare(b, "fr"))} /><div id="rayon" className="products edge full">{premiers.map((p, i) => <ProductCard key={p.id} p={p} lead={i < 2} data modele facing={f?.id} />)}<div className="rz-b">{suite}</div>{cartes.length >= 4 && pub(4, ["m"])}{reste.map((p, k) => <Fragment key={p.id}><ProductCard p={p} data modele facing={f?.id} />{k === 1 && cartes.length >= 9 && pub(6, ["t"])}{k === 3 && cartes.length >= 12 && pub(8, ["o", "t"])}{k === 7 && tuiles[0] && <CaseGrille x={tuiles[0]} n={1} />}{k === 31 && tuiles[1] && <CaseGrille x={tuiles[1]} n={2} />}</Fragment>)}</div><div id="rayon-plus" />{cartes.length > 240 && <p className="all"><a className="btn" href={`/produits/?q=${encodeURIComponent(c.one.replace(/^une? /, ""))}`}>Chercher parmi les {ps.length.toLocaleString("fr-BE")} produits</a></p>}</div> : <p className="muted">Les premiers produits arrivent avec le prochain relevé.</p>}
     <Banniere emplacement="rayon" cat={c.slug} grille={tuiles} />
     {cartes.length > 240 && <details className="az"><summary>Tous les modèles suivis ({cartes.length})</summary>
-      {Object.entries(cartes.slice(240).reduce<Record<string, typeof cartes>>((g, p) => { (g[p.brand || "Autres"] ??= []).push(p); return g; }, {})).sort(([a], [b]) => a.localeCompare(b, "fr")).map(([m, xs]) => <div key={m}><h3>{m}</h3><ul>{xs.map((p) => <li key={p.id}><a href={`/produit/${p.slug}/`}>{p.name}</a></li>)}</ul></div>)}</details>}
+      {Object.entries(grille.slice(240).reduce<Record<string, typeof cartes>>((g, p) => { (g[p.brand || "Autres"] ??= []).push(p); return g; }, {})).sort(([a], [b]) => a.localeCompare(b, "fr")).map(([m, xs]) => <div key={m}><h3>{m}</h3><ul>{xs.map((p) => <li key={p.id}><a href={`/produit/${p.slug}/`}>{p.name}</a></li>)}</ul></div>)}</details>}
     <section id="quand" className="cat-q"><h2>Quel est le meilleur moment pour acheter {c.one}{"\u00a0"}?</h2>
       <p className="lead">Mois habituellement favorables pour acheter des {pluriel(c)} : {c.bestMonths.map((x) => MONTHS[x - 1]).join(", ").replace(/, ([^,]+)$/, " et $1")} (repère habituel). {fine(c.why)}</p>
       <ol className="when" aria-label="Les bons moments">{when.map((w) => <li key={w.month} className={w.on ? "now" : undefined}><Icon id={w.icon} /><small>{w.month}{w.on && ", ce mois-ci"}</small><b>{w.title}</b><span>{fine(w.text)}</span></li>)}</ol>

@@ -236,3 +236,11 @@ html[data-q] #liste,html[data-q] .jump-bar,html[data-q] .site-foot{display:none!
 .ap-r b{font-size:14px;font-weight:600}.ap-r span{font-size:15px;line-height:1.45}.ap-r small{display:block;margin-top:2px;color:var(--muted);font-size:13px}
 @media (max-width:1100px){.ap-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:760px){.ap-g{grid-template-columns:minmax(0,1fr);gap:12px}.ap-c{grid-template-columns:76px minmax(0,1fr);padding:16px}.ap-i{width:76px;height:76px}.ap-d div{grid-template-columns:112px minmax(0,1fr)}.ap-r li{grid-template-columns:minmax(0,1fr);gap:2px}}
+/* Page de marque : ses gammes, avec le prix d'entrée du jour, avant la grille. */
+.mq-g{margin:8px 0 28px}.mq-g h2{margin:0 0 12px;font-size:18px}
+.mq-g ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.mq-g a{display:grid;grid-template-columns:72px minmax(0,1fr);align-items:center;gap:12px;padding:10px;border-radius:var(--r-s);background:var(--sand);color:var(--ink);text-decoration:none}
+.mq-g .ap-i{width:72px;height:72px;border-radius:10px}
+.mq-g a>span:last-child{display:grid;gap:1px;min-width:0}.mq-g b{font-size:15px;font-weight:600}.mq-g a span span{color:var(--muted);font-size:14px}.mq-g strong{color:var(--ink);font-size:17px}.mq-g small{color:var(--muted);font-size:13px}
+.mq-g a:hover b{text-decoration:underline}
+@media (max-width:720px){.mq-g ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.mq-g a{grid-template-columns:44px minmax(0,1fr);gap:8px;padding:8px}.mq-g .ap-i{width:44px;height:44px}.mq-g b{font-size:14px}.mq-g strong{font-size:15px}.mq-g a span span{font-size:13px}}

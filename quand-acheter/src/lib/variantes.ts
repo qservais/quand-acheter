@@ -1,5 +1,7 @@
 import { live, withVerdict, type Product } from "./data";
 import { best } from "./offers";
+import { marqueDe } from "./marque";
+import { isolee, offreFiable } from "./prix-fiable";
 import { ORDRE, cle, lire, type Axe, type Lu } from "./axes";
 // Réunit les versions d'un même modèle : taille, écran, stockage, 4G, couleur, bracelet…
 type V = { p: Product; l: Lu };
@@ -8,7 +10,7 @@ const sig = (l: Lu) => ORDRE.map((a) => l.axes[a] ?? "").join("|");
 let cache: Map<string, Groupe> | null = null;
 function tout(): Map<string, Groupe> {
   if (cache) return cache;
-  const g = new Map<string, V[]>(); for (const p of live()) { const l = lire(p.name, p.category), k = cle(p.category, p.brand, l); g.set(k, [...(g.get(k) ?? []), { p, l }]); }
+  const g = new Map<string, V[]>(); for (const p of live()) { const l = lire(p.name, p.category), b = marqueDe(p), sans = b && l.base.toLowerCase().startsWith(`${b.toLowerCase()} `) ? l.base.slice(b.length + 1) : l.base, k = cle(p.category, b, { ...l, base: sans }); /* marque lue dans le nom (fiches bol sans marque) et retirée du modèle : une fiche bol rejoint les versions du même modèle */ g.set(k, [...(g.get(k) ?? []), { p, l }]); }
   cache = new Map(); let n = 0;
   for (const list of g.values()) {
     if (list.length < 2 || new Set(list.map((x) => sig(x.l))).size < 2) continue;
@@ -24,7 +26,8 @@ export const versions = (p: { id: string }) => groupe(p)?.list.length ?? 1;
 // Une carte par modèle : la première rencontrée, dans l'ordre de la liste.
 export function uniques<T extends { id: string }>(l: T[]): T[] { const vu = new Set<Groupe>(); return l.filter((p) => { const g = groupe(p); if (!g) return true; if (vu.has(g)) return false; vu.add(g); return true; }); }
 // Une carte par modèle, représentée par sa version en stock la moins chère (ou la moins chère au kilo).
-const prix = (p: Product) => { const b = best(p); return (b.stock ? 0 : 1e6) + b.price; };
+// Une annonce isolée (lib/prix-fiable) ne représente le modèle que s'il n'a rien d'autre : sinon la carte annonçait « dès 703,58 € » sur un prix que la page de la gamme écarte.
+const prix = (p: Product) => { const b = best(p); return (b.stock ? 0 : 1e6) + (b.stock && (!offreFiable(p, b) || isolee(p)) ? 5e5 : 0) + b.price; };
 export function chefs<T extends Product>(l: T[], cout: (p: Product) => number = prix): T[] {
   const tete = new Map<Groupe, T>(); for (const p of l) { const g = groupe(p); if (g && (!tete.has(g) || cout(p) < cout(tete.get(g)!))) tete.set(g, p); }
   return uniques(l).map((p) => { const g = groupe(p); return g ? tete.get(g)! : p; });

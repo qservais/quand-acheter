@@ -151,6 +151,8 @@ export const PATCHS = [
   // Sans offre livrée en France, pas de badge d'avis : il jugeait un prix belge que la carte ne montre pas.
   ["src/components/ProductCard.tsx", '{(p.v.tone !== "none" || p.v.label === "Indisponible") && <span', '{fr && (p.v.tone !== "none" || p.v.label === "Indisponible") && <span'],
   // Rayons France : gabarit belge (grille, filtres, habillage), plus les boutiques françaises et des questions françaises.
+  // Générations du rayon : ce sont des prix relevés en Belgique, le bloc le dit (les cartes autour écrivent déjà « Plus bas en Belgique »).
+  ["src/components/facings/tech-generations.tsx", "<small>prix le plus bas en stock aujourd’hui</small>", "<small>prix le plus bas en stock aujourd’hui en Belgique</small>"],
   // « Bon moment aujourd'hui » : en France, seulement des fiches dont une boutique livre la France. Sinon le bloc donnait des prix belges sans le dire (31/12/2026).
   [RAYON, 'const candidats = cartes.filter((p) => p.v.tone === "good" &&', 'const candidats = cartes.filter((p) => offresPays(p).length > 0 && p.v.tone === "good" &&'],
   [RAYON, 'import { marqueDe } from "@/lib/marque";', 'import { marqueDe } from "@/lib/marque";\nimport { offresPays } from "@/lib/fiche-pays";'],

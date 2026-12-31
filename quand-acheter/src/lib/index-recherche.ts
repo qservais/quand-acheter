@@ -1,5 +1,5 @@
 // Index de recherche compact : chaque produit est une ligne, les rayons, marques et débuts d'adresse d'image sont numérotés.
-export type Ligne = [nom: string, slug: string, prix: number, rayon: number, stock: 0 | 1, img: string, via: string, marque: number, baisse: number, groupe?: string, base?: string];
+export type Ligne = [nom: string, slug: string, prix: number, rayon: number, stock: 0 | 1 | 2, img: string, via: string, marque: number, baisse: number, groupe?: string, base?: string];
 // slugs : l'identifiant de chaque rayon, dans le même ordre que leurs noms.
 export type Compact = { rayons: string[]; slugs: string[]; marques: string[]; lignes: Ligne[]; pages: { href: string; label: string; keys: string }[] };
 export const IMG = ["https://image.coolblue.nl/300x300/products/", "https://media.s-bol.com/", "https://media.zooplus.com/bilder/", "https://www.mr-bricolage.be/", "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/", "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/", "https://media.os.fressnapf.com/products-v2/", "https://www.ikea.com/be/fr/images/products/", "https://media.s-bol.com/"];

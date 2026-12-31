@@ -13,7 +13,7 @@ import "./accueil-decision.css";
 import Search from "@/components/Search";
 import { LiensHaut } from "@/components/Bande";
 import { best } from "@/lib/offers";
-import { live, inStock, navCategories, withVerdict, eur, MONTHS, byCategory, groups, univers, partenaire, partenairesDabord, rond } from "@/lib/data";
+import { live, inStock, navCategories, withVerdict, eur, MONTHS, byCategory, groups, univers, partenaire, partenairesDabord, rond, merchant } from "@/lib/data";
 import { split } from "@/lib/title";
 import Gaps from "@/components/Gaps";
 import { gapList, gaps, kind } from "@/lib/collections";
@@ -87,12 +87,12 @@ export default function Home() {
       {ex && (() => { const o = best(ex), t = split(ex.name), hi = haut(ex); return <a className={["ac-d", ex.v.tone].join(" ")} href={`/produit/${ex.slug}/`}>
         <span className="ac-v"><Icon id={ex.v.tone === "good" ? "acheter" : "attendre"} /><span><small>Notre avis</small><b>{ex.v.label}</b></span></span>
         <span className="ac-b"><img src={ex.image!} srcSet={set(ex.image!)} sizes="72px" alt="" width={72} height={72} fetchPriority="high" /><span className="ac-n"><b>{t.base}</b><small>{t.specs.slice(0, 3).join(", ")}</small></span><span className="ac-p"><strong>{eur(o.price)}</strong><small>{o.name}, {date(o.date)}</small></span></span>
-        <Courbe pts={ex.history} /><span className="ac-m"><span>Plus bas <b>{eur(Math.min(ex.v.minAll, o.price))}</b></span><span>Plus haut <b>{eur(hi)}</b></span></span><span className="ac-go">Voir l’analyse →</span></a>; })()}
+        <Courbe pts={ex.history} /><small className="ac-per">Prix relevés chez {merchant(ex.merchant).name}, du {date(ex.history[0].d)} au {date(ex.history.at(-1)!.d)}</small><span className="ac-m"><span>Plus bas <b>{eur(Math.min(ex.v.minAll, o.price))}</b></span><span>Plus haut <b>{eur(hi)}</b></span></span><span className="ac-go">Voir l’analyse →</span></a>; })()}
     </section>
     <section className="ac-now" aria-labelledby="ac-now"><div className="ac-t"><h2 id="ac-now">En ce moment</h2><a href="/baisses/">Toutes les baisses</a></div>
       <div className="ac-g">
         {camp.href !== "/calendrier/" && <div className="ac-s"><small>{camp.e}</small><a className="ac-st" href={camp.href}>{camp.t}</a>{camp.s && <p>{camp.s}</p>}{camp.l.length > 0 && <div className="ac-sl">{camp.l.map(([h, t]) => <a key={h} href={h}>{t}</a>)}</div>}</div>}
-        {fortes.length > 0 && <table className="ac-tb"><thead><tr><th scope="col">Baisse du jour</th><th scope="col">Avant</th><th scope="col">Aujourd’hui</th><th scope="col">Écart</th></tr></thead><tbody>{fortes.map((p) => { const q = quote(p), t = split(p.name); return <tr key={p.id}><th scope="row"><a href={`/produit/${p.slug}/`}><img src={p.image!.replace("/500x500/", "/300x300/")} alt="" width={56} height={56} loading="lazy" decoding="async" /><span><b>{t.base}</b>{t.specs.length > 0 && <small>{t.specs.slice(0, 3).join(", ")}</small>}</span></a></th><td><s>{eur(q.price - q.change)}</s></td><td><b>{eur(q.price)}</b></td><td className="ac-e">−{Math.abs(Math.round(q.changePct))} %</td></tr>; })}</tbody></table>}
+        {fortes.length > 0 && <table className="ac-tb"><thead><tr><th scope="col">Baisse du jour</th><th scope="col">Relevé précédent</th><th scope="col">Aujourd’hui</th><th scope="col">Écart</th></tr></thead><tbody>{fortes.map((p) => { const q = quote(p), t = split(p.name); return <tr key={p.id}><th scope="row"><a href={`/produit/${p.slug}/`}><img src={p.image!.replace("/500x500/", "/300x300/")} alt="" width={56} height={56} loading="lazy" decoding="async" /><span><b>{t.base}</b>{t.specs.length > 0 && <small>{t.specs.slice(0, 3).join(", ")}</small>}</span></a></th><td><s>{eur(q.price - q.change)}</s></td><td><b>{eur(q.price)}</b></td><td className="ac-e">−{Math.abs(Math.round(q.changePct))} %</td></tr>; })}</tbody></table>}
       </div></section>
     <section className="ac-an" aria-labelledby="mois"><div className="ac-t"><h2 id="mois">Faut-il acheter en {MONTHS[m - 1]} ?</h2><a href="/calendrier/">Tout le calendrier</a></div>
       <table className="ac-c"><thead><tr><th scope="col"><span className="sr">Rayon</span></th>{MONTHS.map((n, i) => <th key={n} scope="col" className={i + 1 === m ? "now" : undefined}><span aria-hidden="true">{n[0].toUpperCase()}</span><span className="sr">{n}</span></th>)}<th scope="col">En {MONTHS[m - 1]}</th></tr></thead>
@@ -100,7 +100,7 @@ export default function Home() {
       <p className="ac-nb">Mois habituellement favorables pour chaque rayon. Le prix d’un produit précis se juge sur sa fiche.</p></section>
     {/* Espace publicitaire (lib/regie) : après les premières réponses utiles, plus sous le haut de page. */}
     <EspacePub page="accueil" />
-    {covers.length >= 6 && <section className="vt-r" aria-labelledby="parcourir"><h2 id="parcourir">Parcourez les rayons</h2><nav aria-label="Rayons les plus cherchés">{covers.map(({ c, f, min }) => <a key={c.slug} href={`/meilleur-moment-pour-acheter/${c.slug}/`}><img src={f!.image!} srcSet={set(f!.image!)} sizes="160px" alt={split(f!.name).base} width={300} height={300} loading="lazy" decoding="async" /><b>{c.name}</b><small>dès {eur(min)}</small></a>)}</nav></section>}
+    {covers.length >= 6 && <section className="vt-r" aria-labelledby="parcourir"><h2 id="parcourir">Parcourez les rayons</h2><nav aria-label="Rayons les plus cherchés">{covers.map(({ c, f, min }) => <a key={c.slug} href={`/meilleur-moment-pour-acheter/${c.slug}/`}><img src={f!.image!} srcSet={set(f!.image!)} sizes="160px" alt="" width={300} height={300} loading="lazy" decoding="async" /><b>{c.name}</b><small>rayon dès {eur(min)}</small></a>)}</nav></section>}
     <section className="tabs full" aria-label="Produits par catégorie">
       {/* Nom propre à ce groupe : le menu a déjà un groupe « rayon », qui décochait celui-ci et vidait la vitrine. */}
       {tabs.map((t, i) => <input key={t.id} className="sr" type="radio" name="vitrine" id={`t-${t.id}`} defaultChecked={i === 0} />)}

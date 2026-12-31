@@ -25,3 +25,5 @@
 @media (max-width:360px){.ac-b{flex-wrap:wrap}.ac-p{flex-basis:100%;text-align:left}}
 /* 320 px : le mois passe sous le nom du rayon au lieu de sortir de l'écran. */
 @media (max-width:360px){.ac-c tr{display:block;padding:6px 0 10px}.ac-c tbody th{padding:0;white-space:normal}.ac-c td.r{display:block;padding-left:36px;text-align:left}}
+.ac-per{display:block;padding:6px 22px 0;color:var(--muted);font-size:13px}
+@media (max-width:760px){.ac-per{padding-inline:16px}}

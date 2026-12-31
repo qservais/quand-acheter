@@ -59,7 +59,9 @@ export const LIGNES_HUB = ["iphone", "macbook-air", "macbook-pro", "imac", "mac-
 export function hub() {
   return LIGNES_HUB.map((s) => famille(s)).filter((f): f is Family => !!f).map((f) => {
     const ms = members(f), st = suivies(f.slug, ms).filter((p) => best(p).stock), o = ouverture(f), gens = generations(f.slug), g = (GAMMES as Gamme[]).find((x) => x.famille === f.slug);
-    return { f, n: ms.length, stock: st.length, des: des(st), gens: gens.map((x) => x.nom), derniere: gens.at(-1) ?? null, rythme: g?.rythme ?? "", ok: o.ok, releves: o.releves, nom: g?.nom ?? f.name };
+    return { f, n: ms.length, stock: st.length, des: des(st), gens: gens.map((x) => x.nom), derniere: gens.at(-1) ?? null, rythme: g?.rythme ?? "", ok: o.ok, releves: o.releves, nom: g?.nom ?? f.name,
+      // Photo de la carte du hub : la fiche en stock la moins chère des générations suivies qui en a une (celle du « dès … » quand elle a une photo).
+      photo: st.toSorted((a, b) => best(a).price - best(b).price).find((p) => p.image)?.image ?? null };
   });
 }
 // Les mères du silo et leurs filles publiées, pour le maillage (src/components/QuandSilo.tsx).

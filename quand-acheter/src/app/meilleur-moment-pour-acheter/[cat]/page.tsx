@@ -29,6 +29,9 @@ import { guideOk } from "@/lib/guides-silos";
 import { GUIDES } from "@/lib/guides";
 import { periods, questions, seen } from "@/lib/when";
 import { crumbs, date, ldJson, set } from "@/lib/market";
+import Name from "@/components/Name";
+import { phrase } from "@/lib/score";
+import { eur as eurTop } from "@/lib/data";
 import { RACINE, RAYONS_CUISINE } from "@/lib/cuisine";
 import { inStock, categories, navCategories, category, byCategory, withVerdict, MONTHS, pluriel, rond, groups, meta } from "@/lib/data";
 import { auPlusBas, des } from "@/lib/prix-fiable";
@@ -116,6 +119,12 @@ export default async function Page({ params }: { params: Promise<{ cat: string }
   // Sous la première rangée de produits : l'accroche du rayon, ses repères visuels (tailles, gabarits) et « Décrivez votre besoin ».
   const suite = <>{f?.lead && <p className={`lead kg-lead fc-lead fc-${f.id}`}>{f.lead(c, ps)}</p>}{f?.Haut && !f.habille && <f.Haut c={c} ps={ps} cartes={cartes} />}{besoin.length > 2 && <Besoin cat={c.slug} items={besoin} />}{tout && <BesoinTout {...tout} />}</>;
   const premiers = cartes.slice(0, 4), reste = cartes.slice(4, 240);
+  // Premier écran : trois produits complets (prix, magasin, preuve) à côté de la réponse, avant la grille de grandes photos
+  // (contre-audit du 31/12/2026 : au pli, des photos sans prix). Ceux que le tri par défaut place en tête et que l'avis juge « bon » ; sinon rien.
+  const bons = cartes.filter((p) => p.v.tone === "good" && best(p).stock && p.image).slice(0, 3);
+  const top3 = bons.length >= 2 ? <aside className="rz-top" aria-labelledby="rz-top-t"><h2 id="rz-top-t">Bon moment aujourd’hui</h2><ul role="list">{bons.map((p) => { const o = best(p); return <li key={p.id}><a href={`/produit/${p.slug}/`}>
+    <span className="rz-top-i"><img src={p.image!} srcSet={set(p.image!)} sizes="56px" alt="" width={56} height={56} /></span>
+    <span className="rz-top-n"><Name name={p.name} /></span><strong>{eurTop(o.price)}</strong><small>{o.name}{"\u00a0"}· {phrase(p.v, "").replace(/^Prix actuel a/, "a").replace(/\.$/, "")}</small></a></li>; })}</ul></aside> : null;
   // Cases grand format après la 12e et la 36e carte, seulement celles que la grille montre (leurs annonceurs ne reviennent pas ailleurs sur la page).
   const tuiles = pourGrille(c.slug, reste.length >= 32 ? 2 : reste.length >= 8 ? 1 : 0);
   // Espace publicitaire dans la grille, toute la largeur d'une rangée : après 4 cartes sur téléphone, 6 en 3 colonnes, 8 en 4 colonnes (2e rangée).
@@ -125,11 +134,11 @@ export default async function Page({ params }: { params: Promise<{ cat: string }
   return (<>
     {(f?.habille && f.Haut || hab) && ps.length ? <div className={hab ? `fc-tete u-tete u-${hab}-tete rz full` : `fc-tete fc-${f!.id}-tete rz full`}>
       <Ariane l={fil} /><h1 className="h-ic"><Icon id={c.slug} className="ic-xl" /><span>{f?.h1 ? fine(f.h1(c)) : <>Quand acheter {c.one} ?</>}</span></h1>
-      {ligne}{rep}<SmartphonesTete c={c} />
-      {hab ? <UniversHaut ps={ps} /> : f?.Haut && <f.Haut c={c} ps={ps} cartes={cartes} />}
+      <div className={top3 ? "rz-2" : undefined}><div>{ligne}{rep}<SmartphonesTete c={c} />
+      {hab ? <UniversHaut ps={ps} /> : f?.Haut && <f.Haut c={c} ps={ps} cartes={cartes} />}</div>{top3}</div>
     </div> : <>
     <Ariane l={fil} /><h1 className="h-ic"><Icon id={c.slug} className="ic-xl" /><span>{f?.h1 ? fine(f.h1(c)) : <>Quand acheter {c.one} ?</>}</span></h1>
-    {ligne}{rep}<SmartphonesTete c={c} />
+    <div className={top3 ? "rz-2" : undefined}><div>{ligne}{rep}<SmartphonesTete c={c} /></div>{top3}</div>
     </>}
     {!ps.length && suite}
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson([crumbs(...fil, [c.name]), { "@context": "https://schema.org", "@type": "FAQPage", dateModified: day, mainEntity: faq.map((x) => ({ "@type": "Question", name: x.q, acceptedAnswer: { "@type": "Answer", text: x.a } })) }, { "@context": "https://schema.org", "@type": "ItemList", name: c.name, numberOfItems: Math.min(240, cartes.length), itemListElement: cartes.slice(0, 240).map((p, i) => ({ "@type": "ListItem", position: i + 1, name: p.name, url: `${SITE_URL}/produit/${p.slug}/` })) }]) }} />

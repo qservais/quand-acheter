@@ -29,5 +29,9 @@
  "En {0}, {1} coûte {2}, soit {3} de moins ({4} %) que {5} ({6}).": "Met {0} kost {1} {2}, dat is {3} minder ({4} %) dan {5} ({6}).",
  "{0} démarre à {1} en {2}, {3} à {4} en {5}. Aucune version commune n’est en stock à prix fiable aujourd’hui : ces deux prix ne se comparent pas directement.": "{0} begint bij {1} met {2}, {3} bij {4} met {5}. Vandaag is geen gemeenschappelijke versie op voorraad tegen een betrouwbare prijs: deze twee prijzen zijn niet rechtstreeks te vergelijken.",
  "Comparez version par version dans le tableau avant de choisir.": "Vergelijk versie per versie in de tabel voor je kiest.",
- "Chez {0}, par rapport à {1}": "Bij {0}, vergeleken met {1}"
+ "Chez {0}, par rapport à {1}": "Bij {0}, vergeleken met {1}",
+ "Bon moment aujourd’hui": "Vandaag een goed moment",
+ "Prix relevés chez {0}, du {1} au {2}": "Prijzen gemeten bij {0}, van {1} tot {2}",
+ "Relevé précédent": "Vorige meting",
+ "rayon dès {0}": "afdeling vanaf {0}"
 }

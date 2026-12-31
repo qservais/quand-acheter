@@ -22,7 +22,7 @@
 .rz .sp-rep{margin-bottom:16px}.sp-ec{margin:0 0 12px;font-size:17px}.sp-ec b{font-size:22px;letter-spacing:-.02em}.sp-ec small{font-size:14px;opacity:.8}
 .rz .sp-rep .chips{flex-wrap:nowrap;margin-inline:calc(var(--g)*-1);padding-inline:var(--g);overflow-x:auto;scrollbar-width:none}.rz .sp-rep .chips a{flex:none}
 /* La réponse complète reste écrite dans la page, en texte courant : deux ou trois lignes, pas un pavé. */
-.rz>.lead{max-width:104ch;margin:0 0 14px;font-size:16px;line-height:1.5}
+.rz>.lead,.rz-2>div>.lead{max-width:104ch;margin:0 0 14px;font-size:16px;line-height:1.5}
 .rz .tcg-haut{gap:12px;margin:0;padding:0;background:none}
 .rz .tcg-haut::before,.rz .tcg-haut::after{display:none}
 .rz .tcg-haut .tcg-k>div{padding:0}
@@ -52,7 +52,7 @@
   .rz.fc-societe-tete{padding-bottom:42px}
   .rz:is(.fc-societe-tete,.fc-puzzles-tete,.fc-coffrets-tete,.fc-lego-tete)::before{-webkit-mask-image:linear-gradient(to top,#000 0 16px,#0000 26px);mask-image:linear-gradient(to top,#000 0 16px,#0000 26px)}
   .rz.fc-societe-tete::before{-webkit-mask-image:linear-gradient(to top,#000 0 32px,#0000 40px);mask-image:linear-gradient(to top,#000 0 32px,#0000 40px)}
-    .rz>.lead{font-size:15px;line-height:1.45}
+    .rz>.lead,.rz-2>div>.lead{font-size:15px;line-height:1.45}
   .rz.fc-tcg-tete h1.h-ic{font-size:22px!important}
   .rz .tcg-haut{gap:10px}
   .rz .tcg-jeux a{min-height:40px;font-size:14px}
@@ -150,3 +150,20 @@
 /* Petites courbes des silos : largeur bornée, plus haut et plus bas chiffrés. */
 .courbe30{max-width:860px}.c30-g{stroke:var(--fog);stroke-width:1.5}@media (min-width:761px){.c30-t{font-size:15px}}
 @media (max-width:760px){.qa-tt{margin-bottom:14px}.qa-tri{margin-bottom:4px}.qa-vd em{border-radius:18px}}
+/* Tête de rayon : la réponse à gauche, trois produits complets (prix, magasin, preuve) à droite ; sur téléphone, sous la réponse. */
+.rz-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,400px);align-items:start;gap:16px 40px}
+.rz-2>div{min-width:0}
+.rz-top{padding:14px 14px 8px;border-radius:var(--r-s);background:color-mix(in srgb,currentColor 7%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,currentColor 14%,transparent)}
+.rz-top h2{margin:0 2px 6px;font-size:14px;font-weight:600;letter-spacing:0}
+.rz-top ul{margin:0;padding:0;list-style:none}
+.rz-top li+li{border-top:1px solid color-mix(in srgb,currentColor 14%,transparent)}
+.rz-top a{display:grid;grid-template-columns:56px minmax(0,1fr) auto;grid-template-areas:"i n p" "i s s";align-items:center;gap:2px 12px;padding:10px 2px;color:inherit;text-decoration:none}
+.rz-top-i{grid-area:i;display:grid;place-items:center;width:56px;height:56px;border-radius:10px;background:#fff;overflow:hidden}
+.rz-top-i img{width:100%;height:100%;object-fit:contain;padding:5px}
+.rz-top-n{grid-area:n;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:14px;font-weight:500;line-height:1.3}
+.rz-top-n *{display:inline;font:inherit;color:inherit}
+.rz-top strong{grid-area:p;font-size:17px;font-weight:700;white-space:nowrap}
+.rz-top small{grid-area:s;font-size:13px;line-height:1.3;opacity:.78}
+.rz-top a:hover .rz-top-n{text-decoration:underline}
+@media (max-width:1100px){.rz-2{grid-template-columns:minmax(0,1fr)}.rz-top{max-width:560px}}
+@media (max-width:760px){.rz-2{display:flex;flex-direction:column;gap:0}.rz-2>div{display:contents}.rz-2>div>.rz-v{order:1}.rz-top{order:2;max-width:none;margin-bottom:16px}.rz-2>div>:not(.rz-v){order:3}}

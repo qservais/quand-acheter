@@ -112,6 +112,9 @@ function CourbeGeneration({ v }: { v: Vue }) {
   const cap = [...cnt].sort((a, b) => b[1] - a[1])[0]?.[0]; if (!cap) return null;
   // Un jour connu seulement par des prix d'archive (avant nos relevés quotidiens) : la légende le dit.
   const jours = new Map<string, number>(), arch = new Set<string>(), nous = new Set<string>(); for (const p of v.fiches.filter((x) => go(x.name, "smartphones") === cap)) for (const h of p.history) if (h.s) { jours.set(h.d, Math.min(jours.get(h.d) ?? Infinity, h.p)); (h.a ? arch : nous).add(h.d); }
+  // Le jour du dernier relevé, l'offre en stock d'un autre magasin compte aussi : la courbe finit au même prix que le « meilleur prix » du haut de page
+  // (elle finissait à 1 032 € sous un meilleur prix affiché de 996,99 €).
+  for (const p of st) if (go(p.name, "smartphones") === cap) { const o = best(p), dj = String(o.date).slice(0, 10); if (jours.has(dj)) { jours.set(dj, Math.min(jours.get(dj)!, o.price)); nous.add(dj); } }
   const pts = [...jours].sort((a, b) => a[0].localeCompare(b[0])); if (pts.length < 8) return null;
   const W = 640, H = 220, M = { g: 126, d: 12, h: 16, b: 40 }, t0 = Date.parse(pts[0][0]), t1 = Date.parse(pts.at(-1)![0]), ps = pts.map((x) => x[1]), lo = Math.min(...ps) * 0.97, hi = Math.max(...ps) * 1.03;
   const x = (d: string) => M.g + ((Date.parse(d) - t0) / Math.max(t1 - t0, 864e5)) * (W - M.g - M.d), y = (p: number) => M.h + (1 - (p - lo) / (hi - lo)) * (H - M.h - M.b);

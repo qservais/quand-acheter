@@ -2,7 +2,7 @@
 // isolee : la seule offre en stock de cette capacité n'est pas à prix fiable (lib/prix-fiable) ; elle se montre, mais ne fonde ni écart ni conseil.
 type C<P> = { name: string; min: number; p: P; isolee: boolean };
 type M<P> = { on: boolean; min: number; caps: C<P>[]; list: P[] };
-const taille = (n: string) => Number(n.match(/\d+/)?.[0] ?? 0) * (/To/i.test(n) ? 1000 : 1);
+const taille = (n: string) => Number(n.match(/\d+/)?.[0] ?? 0) * (/T[oB]\b/i.test(n) ? 1000 : 1);
 // Version commune : la plus petite capacité en stock des deux côtés. sur : les deux offres sont à prix fiable ; une version commune sûre passe
 // devant une plus petite où l'un des deux prix est une annonce isolée. Le 31/12/2026, la tête du duel iPhone 17 / iPhone 16 comparait 256 Go à 128 Go.
 export type Commun<P> = { n: string; a: C<P>; b: C<P>; sur: boolean };

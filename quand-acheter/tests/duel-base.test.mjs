@@ -26,3 +26,7 @@ test("sans capacité (gammes, consoles) : les prix d'entrée", () => {
   assert.deepEqual(base({ on: true, min: 549, caps: [], list: ["x"] }, { on: true, min: 499, caps: [], list: ["y"] }), { mode: "entree", pa: 549, pb: 499, g: 50, ca: undefined, cb: undefined });
 });
 test("un des deux en rupture : pas de base", () => { assert.equal(base({ on: false, min: 0, caps: [], list: [] }, modele([cap("128 Go", 795)])), null); });
+test("site néerlandais : « 1 TB » vaut plus que « 256 GB », la base reste la plus petite version commune", () => {
+  const a = modele([cap("1 TB", 2299), cap("256 GB", 1520)]), b = modele([cap("1 TB", 1979), cap("256 GB", 1067)]);
+  assert.equal(base(a, b).n, "256 GB"); assert.equal(base(a, b).g, 453);
+});

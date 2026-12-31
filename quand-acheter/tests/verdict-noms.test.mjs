@@ -34,7 +34,7 @@ test("sans archives, la durée de suivi reste citée", () => {
 test("offre moins chère ailleurs : l'avis juge ce prix et nomme le magasin", () => {
   const v = verdict(iphone, tv, { price: 829, name: "Bol", mag: "Coolblue" });
   assert.equal(v.label, "Prix normal");
-  assert.match(v.reason, /^829,00\s€ chez Bol, proche du plus bas relevé \(2 % au-dessus\)\.$/);
+  assert.match(v.reason, /^829,00\s€ chez Bol, proche du plus bas relevé chez Coolblue \(2 % au-dessus\)\.$/);
   assert.equal(v.current, 929); // le prix du magasin de la fiche reste celui des calculs d'historique
   assert.equal(v.fakePromo, false);
 });

@@ -326,4 +326,4 @@ html .site-head .bande a.bd-s{flex:none;min-height:30px;margin-inline:0 2px;padd
 .fol-ou{flex-basis:100%;margin:0;font-size:14px;color:var(--muted)}
 .bx-t{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;margin-top:8px}.bx-t .stat,.bx-t .bx-f{margin:0}
 .bx-mv .delta{display:none}
-@media (max-width:760px){.gaps em{grid-column:2/4;grid-row:4;justify-self:start;margin-top:4px}.gaps .g-p{grid-column:2/4}}
+@media (max-width:760px){.gaps em{grid-column:2/4;grid-row:4;justify-self:start;margin-top:4px}.gaps .g-p{grid-column:2/4;flex-wrap:wrap}}

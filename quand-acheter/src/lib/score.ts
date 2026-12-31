@@ -44,10 +44,10 @@ export function verdict(h: Point[], cat?: { bestMonths: number[]; name: string; 
   if (maxAll <= minAll * 1.02 && !(a && x < minAll * 0.98)) return { ...base, label: "Prix normal", tone: "ok",
     reason: a ? `${eur(x)} chez ${a.name}, au prix habituel.` : archive ? `Prix stable depuis ${archive}.` : `Prix stable depuis ${days} jours.` };
   if (x <= minAll * 1.01) return { ...base, label: "Bon moment", tone: "good",
-    reason: a ? (x < minAll ? `${eur(x)} chez ${a.name}, sous le plus bas relevé chez ${a.mag} (${eur(minAll)}).` : `${eur(x)} chez ${a.name}, au niveau du plus bas relevé.`)
+    reason: a ? (x < minAll ? `${eur(x)} chez ${a.name}, sous le plus bas relevé chez ${a.mag} (${eur(minAll)}).` : `${eur(x)} chez ${a.name}, au niveau du plus bas relevé chez ${a.mag}.`)
       : archive ? `Prix actuel au plus bas depuis le début du suivi (${archive}).` : `Prix actuel au plus bas depuis ${days} jours de suivi.` };
   if (pos <= 0.35) return { ...base, label: "Prix normal", tone: "ok",
-    reason: a ? `${eur(x)} chez ${a.name}, proche du plus bas relevé (${ecart} % au-dessus).` : `Proche du plus bas relevé (${ecart} % au-dessus).` };
+    reason: a ? `${eur(x)} chez ${a.name}, proche du plus bas relevé chez ${a.mag} (${ecart} % au-dessus).` : `Proche du plus bas relevé (${ecart} % au-dessus).` };
   return { ...base, label: "Attendre", tone: "wait",
     reason: (a ? `${eur(x)} chez ${a.name}, ${ecart} % au-dessus du plus bas relevé.` : `Le prix est ${ecart} % au-dessus du plus bas relevé.`) +
       (nextMonth ? ` Pour les ${cat!.plur ?? cat!.name.toLowerCase()}, la période la plus favorable est généralement ${MOIS[nextMonth - 1]}.` : "") };

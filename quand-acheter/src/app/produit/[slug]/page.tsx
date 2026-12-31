@@ -13,7 +13,7 @@ import Remind from "@/components/Remind";
 import Name from "@/components/Name";
 import { ficheOuverte } from "@/lib/fiche-ouverte";
 import { LANGUE } from "@/lib/langue";
-import { best, bolPts, listed, memeCode, offers, plusBas, prixCache, shops } from "@/lib/offers";
+import { best, bolPts, listed, memeCode, offers, prixCache, shops } from "@/lib/offers";
 import { vitrine } from "@/lib/vitrine";
 import { all as models } from "@/lib/models";
 import { choix, groupe, uniques } from "@/lib/variantes";
@@ -191,7 +191,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   // Site néerlandais : le délai n'est montré que s'il est rédigé en néerlandais (les flux sont lus en français), les frais que s'ils sont chiffrés.
   const delai0 = (liv?.l ?? "").replace(/(\d+ h \d+) heures\b/, "$1").replace(/\.$/, ""), delai = nlSite && !/\b(uur|besteld|bezorgd|werkdagen|morgen|gratis)\b/i.test(delai0) ? "" : delai0;
   const fraisN = ((x) => (x ? Number(x[1].replace(",", ".")) : null))(liv?.f?.trim().match(/^(\d+(?:[.,]\d+)?)\s*(?:EUR|€)?$/i) ?? null);
-  const frais = !liv?.f ? "" : fraisN === null ? (nlSite || /^[A-Z]{2}:/.test(liv.f) ? "" : liv.f) : fraisN ? eur(fraisN) : /gratuit|gratis/i.test(delai) ? "" : "gratuits";
+  const frais = !liv?.f ? "" : fraisN === null ? (nlSite || /^[A-Z]{2}:/.test(liv.f) ? "" : liv.f) : fraisN ? eur(fraisN) : /gratuit|gratis/i.test(delai) ? "" : nlSite ? "gratis" : "gratuits";
   // Fourchettes, dernière baisse et prix à battre : ceux du magasin de la fiche, nommé dès que le graphique montre d'autres magasins.
   const facts = [["Marque", marque], ["Référence", ref], ["Catégorie", c.name], ["Disponibilité", inS.some((o) => o.own) ? "En stock" : inS.length ? `En stock chez ${inS[0].name}` : "Indisponible"], ["Prix vérifié le", `${p.seenAt ? dt(DATE_BE, new Date(p.seenAt)).replace(/^1 /, "1er ") : date(p.lastSeen)}${heure(p.seenAt)}`], [`Livraison chez ${m.name}`, [delai, frais && `frais : ${frais}`].filter(Boolean).join(", ")],
     [`Prix sur 30 jours${chezLui}`, plage(30)], [`Prix sur 90 jours${chezLui}`, plage(90) !== plage(30) ? plage(90) : ""], [`Dernière baisse${chezLui}`, baisse ? `le ${date(baisse.d)}, à ${eur(baisse.p)}` : ""],
@@ -257,7 +257,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       <EspacePub page="fiche" cat={p.category} produit={p0} ecrans={tech || old ? undefined : ["m"]} />
     </div>
     {old && <section className="pp-sec old" aria-labelledby="ancien"><h2 id="ancien">Et la génération précédente ?</h2>
-      <div className="old-g">{[{ x: p, l: "Ce modèle" }, { x: old.p, l: "Modèle précédent" }].map(({ x, l }, i) => { const s0 = split(x.name, x.brand), bo = best(x); return <a key={x.id} href={i ? `/produit/${x.slug}/` : undefined} className={i ? "" : "me"}><small>{l}</small>{x.image && <img src={x.image} srcSet={set(x.image)} sizes="160px" alt="" width={160} height={160} loading="lazy" />}<b>{s0.base}</b><span>{s0.specs.join(", ")}</span><strong>{bo.stock ? eur(bo.price) : "Indisponible"}</strong><dl><div><dt>Plus bas connu</dt><dd>{eur(plusBas(x, bo).p)}</dd></div><div><dt>Suivi depuis</dt><dd>{date(x.history[0].d)}</dd></div></dl></a>; })}</div>
+      <div className="old-g">{[{ x: p, l: "Ce modèle" }, { x: old.p, l: "Modèle précédent" }].map(({ x, l }, i) => { const s0 = split(x.name, x.brand), bo = best(x); return <a key={x.id} href={i ? `/produit/${x.slug}/` : undefined} className={i ? "" : "me"}><small>{l}</small>{x.image && <img src={x.image} srcSet={set(x.image)} sizes="160px" alt="" width={160} height={160} loading="lazy" />}<b>{s0.base}</b><span>{s0.specs.join(", ")}</span><strong>{bo.stock ? eur(bo.price) : "Indisponible"}</strong><dl><div><dt>Plus bas connu</dt><dd>{eur(Math.min(bornes(x, "").bas.p, bo.stock ? bo.price : Infinity))}</dd></div><div><dt>Suivi depuis</dt><dd>{date(x.history[0].d)}</dd></div></dl></a>; })}</div>
       {(() => { const a = best(p), z = best(old.p); if (!a.stock || !z.stock || !old.same) return null; const g = Math.round((a.price - z.price) * 100) / 100; return <p className="old-say">{g > 0 ? <>Le modèle précédent coûte <b>{eur(g)} de moins</b> ({Math.round((g / a.price) * 100)} %).</> : g < 0 ? <>Le modèle précédent coûte aujourd’hui <b>{eur(-g)} de plus</b> : le plus récent est le meilleur choix.</> : <>Les deux modèles sont au même prix : prenez le plus récent.</>}</p>; })()}</section>}
     {tech && <section className="pp-sec pp-spec" aria-labelledby="carac"><h2 id="carac">Caractéristiques</h2>
       {tech.d && <div className="pp-desc">{tech.d.split("\n").filter(Boolean).map((l, i) => <p key={i}>{l}</p>)}</div>}

@@ -1,3 +1,4 @@
+import { auPlusBas } from "@/lib/prix-fiable";
 import { marqueDe } from "@/lib/marque";
 import EspacePub from "./EspacePub";
 import Facts from "@/components/Facts";
@@ -13,6 +14,8 @@ export type Link = { href: string; label: string };
 const nb = (t: string) => t.replace(/ ([?!:;])/g, " $1");
 export default function Listing({ logo, h1, crumb, items: tous, faq, links, what, children, apres, max = 48, pub }: { pub?: { cat?: string }; logo?: React.ReactNode; apres?: React.ReactNode; h1: string; crumb: Link[]; items: Item[]; faq: { q: string; a: string }[]; links: { title: string; list: Link[]; suite?: { titre: string; list: Link[] } }[]; what: string; children?: React.ReactNode; max?: number }) {
   const items = chefs(tous), mele = new Set(items.map((p) => p.category)).size > 1, f = facts(tous), day = meta().lastRun?.slice(0, 10) ?? "";
+  // Même population et même règle que la mention « Prix record » des cartes (lib/prix-fiable, auPlusBas) : une fiche par modèle, en stock, après une vraie baisse.
+  const enStock = facts(items).here, bas = enStock.filter(auPlusBas).length;
   const ld = [{ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [...crumb, { href: "", label: h1 }].map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.label, ...(c.href ? { item: SITE_URL + c.href } : {}) })) },
     { "@context": "https://schema.org", "@type": "ItemList", name: h1, numberOfItems: items.length, itemListElement: items.slice(0, 30).map((p, i) => ({ "@type": "ListItem", position: i + 1, name: p.name, url: `${SITE_URL}/produit/${p.slug}/` })) },
     ...(faq.length ? [{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map((x) => ({ "@type": "Question", name: x.q, acceptedAnswer: { "@type": "Answer", text: x.a } })) }] : [])];
@@ -20,7 +23,7 @@ export default function Listing({ logo, h1, crumb, items: tous, faq, links, what
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(ld) }} />
     <nav className="pp-crumb" aria-label="Fil d’Ariane">{crumb.map((c, i) => <Fragment key={c.href}>{i > 0 && <span aria-hidden="true">/</span>}<a href={c.href}>{c.label}</a></Fragment>)}</nav>
     <h1 className="qa-h1" data-logo={logo ? "" : undefined}>{logo}{nb(h1)}</h1>
-    {f.here.length > 0 && <Facts items={[{ l: "En stock", v: <>{f.here.length.toLocaleString("fr-BE")} {what}</> }, { l: "Prix", v: f.min === f.max ? rond(f.min!) : <>{rond(f.min!)} à {rond(f.max!)}</> }, ...(f.low.length ? [{ l: "Au plus bas prix connu", v: f.low.length }] : []), ...(day ? [{ l: "Prix du", v: <time dateTime={day}>{date(day)}</time> }] : [])]} />}
+    {f.here.length > 0 && <Facts items={[{ l: "En stock", v: <>{f.here.length.toLocaleString("fr-BE")} {what}</> }, { l: "Prix", v: f.min === f.max ? rond(f.min!) : <>{rond(f.min!)} à {rond(f.max!)}</> }, ...(bas ? [{ l: "Au plus bas relevé", v: <>{bas} sur {enStock.length}</> }] : []), ...(day ? [{ l: "Prix du", v: <time dateTime={day}>{date(day)}</time> }] : [])]} />}
     {/* Pages de sélection et classements : espace publicitaire sous les repères, avant le texte et la liste (jamais entre un titre et ses cartes), lib/regie. */}
     {pub && <EspacePub page="selection" cat={pub.cat} exclure={items.slice(0, max).map((p) => p.id)} />}
     {children}

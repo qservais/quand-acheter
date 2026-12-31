@@ -39,10 +39,10 @@ test("offre moins chère ailleurs : l'avis juge ce prix et nomme le magasin", ()
   assert.equal(v.fakePromo, false);
 });
 
-test("magasin de la fiche en rupture, autre magasin sous son plus bas : bon moment, chiffres à l'appui", () => {
+test("magasin de la fiche en rupture, autre magasin sous son plus bas : écart entre magasins, pas « Bon moment »", () => {
   const h = [{ d: jour(300), p: 799, s: 1, a: 1 }, ...Array.from({ length: 14 }, (_, i) => ({ d: jour(13 - i), p: i < 7 ? 790 : 830, s: i < 7 ? 1 : 0 }))];
   const v = verdict(h, tv, { price: 589, name: "Gomibo", mag: "Coolblue" });
-  assert.equal(v.label, "Bon moment");
+  assert.equal(v.label, "Moins cher ailleurs"); assert.equal(v.tone, "ok");
   assert.match(v.reason, /^589,00\s€ chez Gomibo, sous le plus bas relevé chez Coolblue \(790,00\s€\)\.$/);
 });
 
@@ -91,4 +91,13 @@ test("magasin de la fiche muet : l'avis suit le prix affiché, en stock ailleurs
   assert.match(rien.reason, /750,00\s€ chez Coolblue, le 11 décembre 2026/);
   assert.equal(ici.tone, "none"); // aucun jugement : pas de feu vert sans relevé
   assert.deepEqual(sansSuivi(verdict(iphone, tv), "Coolblue", a, ""), verdict(iphone, tv));
+});
+
+test("pack PS5 (31/12/2026) : 649,99 € chez DreamLand face à un historique Bol de 999 à 1 359 € n'est pas un « Bon moment »", () => {
+  const h = Array.from({ length: 23 }, (_, i) => ({ d: jour(22 - i), p: i < 5 ? 999 : i < 12 ? 1359 : 1239, s: 1 }));
+  const v = verdict(h, { bestMonths: [11, 12], name: "Consoles" }, { price: 649.99, name: "DreamLand", mag: "Bol" });
+  assert.equal(v.label, "Moins cher ailleurs"); assert.equal(v.tone, "ok");
+  assert.match(v.reason, /^649,99\s€ chez DreamLand, sous le plus bas relevé chez Bol \(999,00\s€\)\.$/);
+  // Au niveau du plus bas du magasin de la fiche (1 % près) : l'avis temporel reste possible.
+  assert.equal(verdict(h, undefined, { price: 999, name: "Coolblue", mag: "Bol" }).label, "Bon moment");
 });

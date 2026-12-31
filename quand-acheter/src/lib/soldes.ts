@@ -1,17 +1,18 @@
 import { inStock, live, navCategories, stale, withVerdict, type Category, type Product } from "./data";
 import { attente, sales } from "./events";
 import { uniques } from "./variantes";
+import { fenetre30 } from "./prix-regles";
 // Soldes par rayon : la règle belge des annonces de réduction compare le prix du jour au plus bas prix des 30 jours précédents.
 const jours = (p: Product) => new Set(p.history.map((h) => h.d)).size;
 export const suivis = (slug: string) => live().filter((p) => p.category === slug && inStock(p) && jours(p) >= 14);
-export type Remise = { p: ReturnType<typeof withVerdict>; prix: number; bas: number; depuis: string; off: number };
+// complet : la fenêtre de 30 jours est couverte (lib/prix-regles, fenetre30).
+export type Remise = { p: ReturnType<typeof withVerdict>; prix: number; bas: number; depuis: string; off: number; complet: boolean };
+// Deux cohortes, jamais mêlées sous un même titre : fenêtre de 30 jours couverte, ou historique plus court.
+export const cohortes = <T extends { complet: boolean }>(l: T[]) => ({ complets: l.filter((x) => x.complet), partiels: l.filter((x) => !x.complet) });
 // Prix du jour comparé au plus bas relevé dans les 30 jours qui précèdent (pas au prix le plus haut, pas à un prix barré).
 export function remise(p: Product): Remise | null {
-  const cur = p.history.at(-1); if (!cur?.s) return null;
-  const lim = new Date(Date.parse(cur.d) - 30 * 864e5).toISOString().slice(0, 10), avant = p.history.filter((h) => h.d >= lim && h.d < cur.d);
-  if (!avant.length) return null;
-  const bas = Math.min(...avant.map((h) => h.p));
-  return { p: withVerdict(p), prix: cur.p, bas, depuis: avant[0].d, off: 1 - cur.p / bas };
+  if (!p.history.at(-1)?.s) return null;
+  const r = fenetre30(p.history); return r && { p: withVerdict(p), ...r };
 }
 // Seuls les grands rayons avec au moins 8 produits en stock suivis depuis 14 jours ont une page.
 let ok: Category[] | null = null;

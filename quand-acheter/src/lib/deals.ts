@@ -1,6 +1,7 @@
 import { uniques } from "./variantes";
 import { offers } from "./offers";
 import type { Product } from "./data";
+import { mouvement } from "./prix-regles";
 import { live, inStock, deal, withVerdict, type Deal } from "./data";
 // Baisses vérifiables : prix au plus bas connu et nettement sous le prix habituel. Une couleur par modèle.
 const stem = (n: string) => n.split(" ").slice(0, 4).join(" ").toLowerCase();
@@ -9,9 +10,9 @@ const baisses = live().filter((p) => p.image && inStock(p)).map((p) => ({ p: wit
   .sort((a, b) => b.d.off - a.d.off).filter((x, i, all) => all.findIndex((y) => stem(y.p.name) === stem(x.p.name) && y.p.v.current === x.p.v.current) === i);
 const gardes = new Set(uniques(baisses.map((x) => x.p)).map((p) => p.id));
 export const deals = baisses.filter((x) => gardes.has(x.p.id));
-// Changements depuis le relevé précédent.
-export const moves = live().filter((p) => p.image && inStock(p)).map((p) => { const h = p.history.filter((x) => !x.a); return { p: withVerdict(p), from: h.at(-2)?.p ?? 0, to: h.at(-1)?.p ?? 0 }; })
-  .filter((x) => x.from > 0 && x.to <= x.from * 0.97).sort((a, b) => a.to / a.from - b.to / b.from);
+// Changements depuis le relevé précédent (lib/prix-regles, mouvement) : les nouveaux prix bas passent devant, les retours après une hausse le disent.
+export const moves = live().filter((p) => p.image && inStock(p)).map((p) => ({ p: withVerdict(p), ...mouvement(p.history.filter((x) => !x.a)) }))
+  .filter((x) => x.from > 0 && x.to <= x.from * 0.97).sort((a, b) => Number(!!a.deja) - Number(!!b.deja) || a.to / a.from - b.to / b.from);
 // Prix et magasin d'une même offre : la moins chère en stock (sinon le relevé du produit, sans magasin). Évite d'afficher le prix d'un magasin sous le nom d'un autre.
 export function offreBaisse(x: { p: Product & { v: { current: number } }; d: Deal }): { prix: number; mag?: string; off: number } {
   const o = offers(x.p).filter((y) => y.stock).sort((a, b) => a.price - b.price)[0];

@@ -91,3 +91,9 @@ test("description d'un facing : coupée entre deux phrases, jamais dans une date
   assert.deepEqual(enPhrases("Prix du 22 déc. dès 219 €. Courbe de prix."), ["Prix du 22 déc. dès 219 €.", "Courbe de prix."]);
   assert.deepEqual(enPhrases("Plus bas relevé le 7 déc. 2026. 12 modèles en stock."), ["Plus bas relevé le 7 déc. 2026.", "12 modèles en stock."]);
 });
+
+test("plus bas d'un autre modèle : repère sans pourcentage ni jugement", () => {
+  const t = reponse({ ...base, offre, plancher: { prix: "538,00 €", jour: "21 juillet 2024", archive: true, ratio: 1.21, autre: "PlayStation 5" } });
+  assert.match(t, /Le plus bas prix connu pour la famille est 538,00 € \(archive du 21 juillet 2024\), pour un autre modèle \(PlayStation 5\) : il ne se compare pas au prix du jour\.$/);
+  assert.doesNotMatch(t, /%|au-dessus/);
+});

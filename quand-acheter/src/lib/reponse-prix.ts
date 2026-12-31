@@ -3,7 +3,7 @@
 // Au-delà d'ANORMAL fois le plus bas connu de la famille, un prix ne fait pas un « dès … » (page, accroche) et la phrase le dit.
 export const ANORMAL = 1.5;
 export type Reponse = { un: string; jour: string; offre?: { prix: string; magasin: string; modele: string }; isolee?: { prix: string; magasin: string };
-  plancher?: { prix: string; jour: string; archive: boolean; ratio?: number }; dernier?: { prix: string; magasin: string; modele: string; jour: string }; enStock?: number };
+  plancher?: { prix: string; jour: string; archive: boolean; ratio?: number; autre?: string }; dernier?: { prix: string; magasin: string; modele: string; jour: string }; enStock?: number };
 export function reponse({ un, jour, offre, isolee, plancher, dernier, enStock }: Reponse): string {
   if (!offre && !dernier) return "";
   const tete = offre ? `Au ${jour}, le prix neuf le plus bas en stock en Belgique pour ${un} est ${offre.prix} chez ${offre.magasin} (${offre.modele}).`
@@ -16,6 +16,8 @@ export function reponse({ un, jour, offre, isolee, plancher, dernier, enStock }:
   const bas = plancher.archive ? ` Le plus bas prix connu pour la famille est ${plancher.prix} (archive du ${plancher.jour})` : ` Le plus bas prix relevé pour la famille est ${plancher.prix} le ${plancher.jour}`;
   // Jugé « anormalement haut » seulement face à l'un de nos relevés : une archive ancienne (PS5 à 349 € en novembre 2025) ne suffit pas à qualifier le prix conseillé du jour.
   const haut = k !== undefined && k > ANORMAL ? (plancher.archive ? "" : ", un prix anormalement haut par rapport au plus bas relevé") : "";
+  // Le plus bas de la famille appartient à un autre modèle que l'offre du jour : un repère, sans écart ni jugement (PS5 : pack à 649,99 € contre 538 € d'une console seule de 2024).
+  if (offre && plancher.autre) return `${tete}${note}${bas}, pour un autre modèle (${plancher.autre}) : il ne se compare pas au prix du jour.`;
   return tete + note + bas + (k === undefined ? "." : pc < 1 ? " : le prix du jour est à ce niveau." : ` : le prix du jour est ${pc} % au-dessus${haut}.`);
 }
 // Phrase-réponse des pages de rayon (« Quand acheter une TV ? ») : d'abord la réponse à « quand », avec le calendrier des périodes de promotion du rayon

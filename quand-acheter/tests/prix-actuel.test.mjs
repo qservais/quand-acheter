@@ -32,7 +32,7 @@ test("R3 : PS5 Pro indisponible partout, bol à 489 € : l'avis juge le prix bo
   const v = { ...verdict(h, cat), label: "Indisponible", tone: "none", reason: "Le marchand n’en a plus en stock.", fakePromo: false };
   const j = { v, h, cat, mag: "Coolblue", actuel: { p: 875, name: "Coolblue", date: jour(0), stock: false, own: true } };
   const w = rejuger(j, { prix: 489, nom: "Bol (vendeur tiers)" });
-  assert.equal(w.label, "Bon moment");
+  assert.equal(w.label, "Moins cher ailleurs");
   assert.match(w.reason, /489,00.€ chez Bol \(vendeur tiers\), sous le plus bas relevé chez Coolblue/);
   assert.equal(rejuger(j, null), v);
 });

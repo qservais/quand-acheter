@@ -123,7 +123,7 @@ export const PATCHS = [
   [QUAND, "<dt>Plus bas de ce modèle</dt>", "<dt>Plus bas de ce modèle (Belgique)</dt>"],
   [QUAND, "<dt>Plus bas de la famille</dt>", "<dt>Plus bas de la famille (Belgique)</dt>"],
   [QUAND, '<th scope="col">Plus bas connu</th>', '<th scope="col">Plus bas connu (Belgique)</th>'],
-  [QUAND, "px = g.l.filter((x) => x.stock)", "px = g.l.filter((x) => best(x.p).stock)"],
+  [QUAND, "on = g.l.filter((x) => x.stock)", "on = g.l.filter((x) => best(x.p).stock)"],
   [QUAND, "!x.known || !x.stock || pb.jour ?", "!x.known || !best(x.p).stock || pb.jour ?"],
   // Plus bas jamais au-dessus du prix du jour : comparé à la meilleure offre livrable en France, pas à l'offre belge.
   [QUAND, "const pb = plusBas(x.p), o = best(x.p)", "const o = best(x.p), pb = plusBas(x.p, o)"],
@@ -144,6 +144,7 @@ export const PATCHS = [
   ["src/app/page.tsx", 'import { best } from "@/lib/offers";', 'import { best } from "@/lib/offers";\nimport { offresPays } from "@/lib/fiche-pays";\nimport { livre } from "@/lib/pays";'],
   ["src/app/page.tsx", "byCategory(slug).filter((p) => p.image).map(withVerdict).sort((a, b) => ", "byCategory(slug).filter((p) => p.image).map(withVerdict).sort((a, b) => Number(offresPays(b).length > 0) - Number(offresPays(a).length > 0) || "],
   ["src/app/page.tsx", "partenairesDabord(uniques(deals.map((x) => x.p))).slice(0, 12)", "partenairesDabord(uniques(deals.map((x) => x.p)).filter((p) => offresPays(p).length > 0)).slice(0, 12)"],
+  ["src/app/page.tsx", "Toutes les baisses</a>", "Baisses relevées en Belgique</a>"],
   ["src/app/page.tsx", '<th scope="col">Baisse du jour</th>', '<th scope="col">Baisse du jour en Belgique</th>'],
   ["src/app/page.tsx", "=== stem(p.name)) === i).slice(0, 10) }))].slice(0, 8)", "=== stem(p.name)) === i).slice(0, 10) }))].toSorted((a, b) => b.items.filter((p) => offresPays(p).length > 0).length - a.items.filter((p) => offresPays(p).length > 0).length).slice(0, 8)"],
   ["src/components/ProductCard.tsx", '<span className="pc-bas">{auPlusBas ?', '<span className="pc-bas">{!fr ? <><span>Plus bas en Belgique</span> <b>{eur(p.v.minAll)}</b></> : auPlusBas ?'],

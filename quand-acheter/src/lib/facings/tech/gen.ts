@@ -1,5 +1,6 @@
 import { live, type Product } from "@/lib/data";
 import { best } from "@/lib/offers";
+import { offreFiable } from "@/lib/prix-fiable";
 import { split } from "@/lib/title";
 import { capacite, go, mm } from "./lire";
 // Générations : un modèle a un successeur quand le même nom, avec le numéro suivant (n+1 ou n+2), est suivi sur le site.
@@ -26,7 +27,7 @@ function voisin(p: Product, sens: 1 | -1): string | null {
 export const variante = (p: Product) => p.category === "montres-connectees" ? mm(p.name) : go(p.name, p.category);
 export const nomVariante = (p: Product, v: number | null) => v == null ? "" : p.category === "montres-connectees" ? `${v} mm` : capacite(v);
 const enStock = (l: Product[]) => l.filter((x) => best(x).stock);
-const moinsCher = (l: Product[]) => l.toSorted((a, b) => best(a).price - best(b).price)[0];
+const moinsCher = (l: Product[]) => l.toSorted((a, b) => Number(offreFiable(b)) - Number(offreFiable(a)) || best(a).price - best(b).price)[0]; // prix fiable d'abord, comme tous les « dès … » (lib/prix-fiable)
 export type Autre = { nom: string; p: Product; prix: number; meme: boolean };
 // Le modèle suivant (ou précédent) en stock, à variante égale si possible, au meilleur prix.
 function autre(p: Product, sens: 1 | -1): Autre | null {

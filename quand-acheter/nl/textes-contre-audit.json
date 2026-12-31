@@ -35,5 +35,8 @@
  "Relevé précédent": "Vorige meting",
  "rayon dès {0}": "afdeling vanaf {0}",
  "Par gamme": "Per reeks",
- "Au plus bas en {0} jours de suivi": "Laagste prijs in {0} dagen volgen"
+ "Au plus bas en {0} jours de suivi": "Laagste prijs in {0} dagen volgen",
+ "{0} versions en stock": "{0} versies op voorraad",
+ "To": "TB",
+ "Go": "GB"
 }

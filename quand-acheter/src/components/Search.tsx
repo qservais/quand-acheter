@@ -6,26 +6,26 @@ import { ouvrir, tel } from "@/lib/ouvrir";
 import { long, photo, type Compact } from "@/lib/index-recherche";
 import { fine } from "@/lib/typo";
 import { typeDe } from "../../config/types-produit.mjs";
-export type Item = { slug: string; name: string; price: string; cat: string; type: string; c: string; stock: boolean; img: string; via: string; p: number; b: string; d: number; g?: string; gb?: string };
+export type Item = { slug: string; name: string; price: string; cat: string; type: string; c: string; stock: boolean; sur?: boolean; img: string; via: string; p: number; b: string; d: number; g?: string; gb?: string };
 export type Page = { href: string; label: string; keys: string };
 export type Db = { items: Item[]; pages: Page[] };
 // Une ligne par modèle : la première version rencontrée, avec le nombre de versions de la liste.
 // Par défaut la version en stock la moins chère représente le modèle ; « premier » garde celle que le tri a placée en tête.
 export function parModele(l: Item[], premier = false): (Item & { n: number })[] {
-  const m = new Map<string, Item & { n: number }>(), c = (i: Item) => (i.stock ? 0 : 1e6) + i.p;
+  const m = new Map<string, Item & { n: number }>(), c = (i: Item) => (i.stock ? 0 : 1e6) + (i.sur ? 0 : 5e5) + i.p; // « dès » d'un modèle : une offre suivie (lib/prix-fiable) passe avant une annonce isolée moins chère, comme sur sa page
   for (const i of l) { const k = i.g ?? i.slug, x = m.get(k); if (!x) m.set(k, { ...i, n: 1 }); else if (!premier && c(i) < c(x)) m.set(k, { ...i, n: x.n + 1 }); else x.n++; }
   return [...m.values()];
 }
 // Résultats de la recherche : deux fiches au même nom affiché (le même produit suivi chez deux magasins, sans groupe de versions) ne se distinguaient
 // que par leur prix. Une seule ligne par nom, à la place de la première : celle en stock la moins chère.
 export function sansDoublons<T extends Item & { n: number }>(l: T[]): T[] {
-  const m = new Map<string, T>(), c = (i: T) => (i.stock ? 0 : 1e6) + i.p;
+  const m = new Map<string, T>(), c = (i: T) => (i.stock ? 0 : 1e6) + (i.sur ? 0 : 5e5) + i.p;
   for (const i of l) { const k = (i.n > 1 ? i.gb ?? i.name : i.name).toLowerCase(), x = m.get(k); if (!x || c(i) < c(x)) m.set(k, i); }
   return [...m.values()];
 }
 // Un seul formateur pour toutes les lignes : toLocaleString en recrée un par prix (près d'une demi-seconde pour l'index entier).
 const EUR = new Intl.NumberFormat("fr-BE", { style: "currency", currency: "EUR" });
-const ouvrirIndex = (c: Compact): Db => ({ pages: c.pages, items: c.lignes.map(([name, s, p, r, st, i, via, b, d, g, gb]) => ({ name, slug: long(name, s), p, price: EUR.format(p), cat: c.rayons[r], type: typeDe(gb ?? name, c.slugs[r]), c: c.slugs[r], stock: st === 1, img: photo(i), via, b: c.marques[b], d, g, gb })) });
+const ouvrirIndex = (c: Compact): Db => ({ pages: c.pages, items: c.lignes.map(([name, s, p, r, st, i, via, b, d, g, gb]) => ({ name, slug: long(name, s), p, price: EUR.format(p), cat: c.rayons[r], type: typeDe(gb ?? name, c.slugs[r]), c: c.slugs[r], stock: st >= 1, sur: st === 2, img: photo(i), via, b: c.marques[b], d, g, gb })) });
 let load: Promise<Db> | null = null;
 export const index = () => (load ??= fetch("/api/recherche.json").then((r) => r.json() as Promise<Compact>).then(ouvrirIndex).catch((e) => { load = null; throw e; }));
 const NONE: Db = { items: [], pages: [] };

@@ -9,7 +9,8 @@ import Ariane from "@/components/Ariane";
 export const metadata = share({ title: "Guides d’achat high-tech en Belgique", description: "Téléviseurs, smartphones, ordinateurs, maison, promotions et droits : les guides pour acheter au bon prix en Belgique.", path: "/guides/", img: "guides" });
 const id = (t: string) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z]+/g, "-");
 export default function Page() {
-  const photo = (c?: string | null) => c ? live().find((p) => p.category === c && p.image && inStock(p))?.image : null;
+  const vues = new Set<string>(); /* une photo différente par guide : le premier produit du rayon revenait sur cinq cartes de suite */
+  const photo = (c?: string | null) => { if (!c) return null; const l = live().filter((p) => p.category === c && p.image && inStock(p)); const im = (l.find((p) => !vues.has(p.image!)) ?? l[0])?.image ?? null; if (im) vues.add(im); return im; };
   // Guides ouverts aux moteurs seulement (lib/guides-silos, guideOk) : un guide hors index ne reçoit pas de lien.
   const top = FEATURED.filter(guideOk).slice(0, 3), ouverts = GUIDES.filter(guideOk);
   return (<><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson([crumbs(["Guides"]), itemList("Guides d’achat", ouverts.map((g) => [g.title, `/guides/${g.slug}/`]))]) }} /><Ariane l={[]} /><h1 className="h-ic"><Icon id="guides" className="ic-xl" /><span>Guides d’achat</span></h1>

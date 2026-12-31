@@ -5,7 +5,7 @@
 //    Fiche en stock, vue dans les FRAIS_JOURS jours du dernier relevé, au moins SUIVI_JOURS jours de nos relevés (sans les prix d'archive), prix du jour au niveau
 //    (0,5 % près) du plus bas prix connu ET au moins BAISSE sous le plus haut de nos relevés. « Prix stable » : jamais BAISSE d'écart dans nos relevés.
 import { inStock, meta, type Product } from "./data";
-import { best, type Offer } from "./offers";
+import { best, offers, type Offer } from "./offers";
 export const FRAIS_JOURS = 2, RELEVES_MIN = 3, SUIVI_JOURS = 14, BAISSE = 0.02;
 const J = 864e5, jour = (d: string) => Date.parse(d.slice(0, 10));
 // Dernier relevé du site (data/meta.json) : la fraîcheur se compte depuis lui, pas depuis l'heure de la publication.
@@ -20,7 +20,10 @@ export const frais = (p: Product) => dernier() - jour(p.lastSeen) <= FRAIS_JOURS
 // Offre qui peut porter un « dès … » : par défaut l'offre affichée de la fiche (lib/offers, best).
 export const offreFiable = (p: Product, o: Offer = best(p)) => o.stock && dernier() - jour(o.date) <= FRAIS_JOURS * J && releves(p, o) >= RELEVES_MIN;
 // Plus bas prix d'accroche d'une liste de fiches, ou null.
-export const des = (ps: Product[]) => { const l = ps.filter((p) => offreFiable(p)).map((p) => best(p).price); return l.length ? Math.min(...l) : null; };
+// Une annonce isolée (seule offre de la fiche, chez bol, donc souvent un vendeur tiers) ne fait le « dès … » que s'il n'y a rien d'autre : même règle que
+// les pages « Quand acheter » (entrees), sinon le hub Apple annonçait un iPhone 150 € sous le prix d'entrée de sa propre page.
+export const isolee = (p: Product) => offers(p).length <= 1 && best(p).id === "bol";
+export const des = (ps: Product[]) => { const f = ps.filter((p) => offreFiable(p)), s = f.filter((p) => !isolee(p)), l = (s.length ? s : f).map((p) => best(p).price); return l.length ? Math.min(...l) : null; };
 // Suivie depuis SUIVI_JOURS jours de nos relevés.
 export const suivi = (p: Product) => { const l = propres(p); return l.length > 0 && (Date.parse(l.at(-1)!.d) - Date.parse(l[0].d)) / J >= SUIVI_JOURS; };
 export const etat = (p: Product): "bas" | "stable" | null => {

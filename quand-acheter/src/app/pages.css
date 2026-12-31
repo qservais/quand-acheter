@@ -198,3 +198,21 @@ html[data-q] #liste,html[data-q] .jump-bar,html[data-q] .site-foot{display:none!
 .sd-top .sd-n{display:flex;align-items:baseline;gap:8px;width:auto;aspect-ratio:auto;padding:12px 20px;border-radius:var(--r-s);text-align:left}.sd-top .sd-n b{font-size:30px;line-height:1}.sd-top .sd-n span{max-width:none;font-size:15px;white-space:nowrap}
 .sd-r{margin-top:22px}.sd-r+section{margin-top:32px}.g-sum.sd-v{margin-top:48px}.g-sum.sd-v h2{font-size:clamp(20px,1.6vw,25px);letter-spacing:-.02em;text-transform:none}
 @media (max-width:760px){.sd-r{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(var(--g) * -1);padding-inline:var(--g);scrollbar-width:none}.sd-r::-webkit-scrollbar{display:none}.sd-r a{flex:none}.sd-top .sd-n{padding:9px 16px}.sd-top .sd-n b{font-size:24px}}
+
+/* Remises des pages Soldes : lignes compactes, prix et preuve visibles sans défiler. */
+.rm-s h2{margin-bottom:16px}
+.rm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.rm li{display:grid;grid-template-columns:112px minmax(0,1fr) auto;align-items:center;gap:16px;padding:12px 16px 12px 12px;border-radius:var(--r-s);background:var(--sand)}
+.rm-i{display:grid;place-items:center;width:112px;height:112px;border-radius:10px;background:var(--paper);overflow:hidden}
+.rm-i img{width:100%;height:100%;object-fit:contain;padding:8px;mix-blend-mode:multiply}
+.rm-t{display:grid;gap:4px;min-width:0}
+.rm-t>a{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;color:var(--ink);font-size:15px;font-weight:500;line-height:1.3;text-decoration:none}
+.rm-t>a:hover{text-decoration:underline}
+.rm-p{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:2px 0 0}
+.rm-p strong{font-size:22px;font-weight:700;letter-spacing:-.01em}
+.rm-p span{color:var(--muted);font-size:14px}
+.rm-p b{padding:2px 8px;border-radius:var(--pill);background:var(--good);color:var(--paper);font-size:13px;font-weight:600}
+.rm-t small{color:var(--muted);font-size:13px;line-height:1.35}
+.rm .voir-mag{margin:0;white-space:nowrap}
+@media (max-width:1100px){.rm{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){.rm li{grid-template-columns:84px minmax(0,1fr);gap:12px;padding:12px}.rm-i{width:84px;height:84px;align-self:start}.rm .voir-mag{grid-column:2;justify-self:start}.rm-p strong{font-size:20px}}

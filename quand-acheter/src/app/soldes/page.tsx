@@ -32,7 +32,7 @@ export default function Page() { const run = meta().lastRun?.slice(0, 10) ?? "";
   // Tout est recalculé à chaque publication (plusieurs fois par jour) : compte à rebours, période d'attente, prochaines soldes.
   // Les plus fortes vraies baisses de tous les rayons (mêmes chiffres que les pages /soldes/<rayon>/), deux par rayon au plus : la page mère avait les visites mais rien à acheter.
   const parRayon = new Map<string, number>(), fortes = rayonsSoldes().flatMap((c) => soldesRayon(c.slug).baisses).filter((x) => x.off >= 0.05 && x.p.image).sort((a, b) => Number(b.complet) - Number(a.complet) || b.off - a.off).filter((x) => { const k = (parRayon.get(x.p.category) ?? 0) + 1; parRayon.set(x.p.category, k); return k <= 2; }).slice(0, 12);
-  const blocFortes = fortes.length >= 3 && <Remises l={fortes} titre={open ? "Les plus fortes vraies baisses du jour" : "Déjà sous leur plus bas des 30 jours"} type lead={open ? 2 : 0} />;
+  const blocFortes = fortes.length >= 3 && <Remises l={fortes} titre={open ? "Les plus fortes vraies baisses du jour" : "Déjà sous leur plus bas des 30 jours"} lead={2} />;
   const avant = joursJusqua(s.from), reste = joursJusqua(s.to) + 1, at = attente(s), long = (d: string) => `${jour(d)} ${date(d)}`;
   const autre = [...sales(Number(year)), ...sales(Number(year) + 1)].find((x) => x.from > s.from)!, autreAn = autre.from.slice(0, 4);
   const etat = open ? (reste <= 1 ? "Dernier jour aujourd’hui." : `En cours : encore ${reste} jours, jusqu’au ${long(s.to)}.`)

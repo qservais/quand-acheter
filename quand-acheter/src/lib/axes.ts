@@ -27,7 +27,7 @@ export function lire(name: string, cat: string): Lu {
     if (cat === "tablettes") { prend("Connexion", /\bWi-?fi \+ (?:4G|5G|Cellular)\b|\b(?:4G|5G|Cellular)\b/i, () => "Wifi et 5G") || prend("Connexion", /\bWi-?fi\b/i, () => "Wifi"); axes.Connexion ??= "Wifi"; }
     else { prend("Connexion", /\b5G\b/, () => "5G") || prend("Connexion", /\b4G\b/, () => "4G"); axes.Connexion ??= "4G"; }
   }
-  if (m.includes("go")) prend("Stockage", /\b(\d+) ?(Go|To|GB|TB)(?: ?\/ ?(\d+) ?(Go|To|GB|TB))?(?: (?:SSD|RAM))?\b/i, (x) => { const u = (s: string) => s.replace(/B$/i, "o").replace(/^g/, "G").replace(/^t/, "T"); return `${x[1]} ${u(x[2])}${x[3] ? ` / ${x[3]} ${u(x[4])}` : ""}`; });
+  if (m.includes("go")) prend("Stockage", /\b(\d+) ?(Go|To|GB|TB)(?: ?\/ ?(\d+) ?(Go|To|GB|TB))?(?: (?:SSD|RAM))?\b/i, (x) => { const u = (s0: string) => { const s = s0[0] + s0.slice(1).toLowerCase(); /* « 2 TO » et « 2 To » : un seul choix de stockage */ return s.replace(/B$/i, "o").replace(/^g/, "G").replace(/^t/, "T"); }; return `${x[1]} ${u(x[2])}${x[3] ? ` / ${x[3]} ${u(x[4])}` : ""}`; });
   if (m.includes("po")) prend("Écran", /\b(\d{1,2}(?:[.,]\d)?) ?(?:pouces?\b|''|")/i, (x) => `${x[1]}"`);
   if (m.includes("cl")) prend("Clavier", /\b(AZERTY|QWERTY)\b/i, (x) => x[1].toUpperCase());
   if (m.includes("tv")) prend("Écran", /\b(\d{2,3}) ?(?:pouces\b|")/i, (x) => `${x[1]}"`) || prend("Écran", /(?<=\s)(\d{2,3})(?=(?:OLED|PUS|PML|MLED|[A-Z]\d)[A-Z0-9]*\b)/, (x) => `${x[1]}"`) || (/\b(QE|UE|TQ|GQ)\d{2}/.test(t) && prend("Écran", /(?<=\b(?:QE|UE|TQ|GQ))(\d{2})/, (x) => `${x[1]}"`));

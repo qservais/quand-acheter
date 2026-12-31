@@ -20,5 +20,8 @@
  "Annonce isolée": "Losse advertentie",
  "{0} : le plus bas prix en stock du magasin de chaque fiche, chaque jour relevé{1}": "{0}: de laagste prijs op voorraad in de winkel van elke fiche, per gemeten dag{1}",
  "Ex. : télé 55 pouces": "Bijv.: tv van 55 inch",
- "Le {0} : {1}": "Op {0}: {1}"
+ "Le {0} : {1}": "Op {0}: {1}",
+ "{0} chez {1}, proche du plus bas relevé chez {2} ({3} % au-dessus).": "{0} bij {1}, dicht bij de laagst gemeten prijs bij {2} ({3} % erboven).",
+ "le {0}, chez {1}": "op {0}, bij {1}",
+ "{0} chez {1}, au niveau du plus bas relevé chez {2}.": "{0} bij {1}, even laag als de laagst gemeten prijs bij {2}."
 }

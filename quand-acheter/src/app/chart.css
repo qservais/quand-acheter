@@ -31,7 +31,7 @@
 .qc-legend{display:flex;flex-wrap:wrap;gap:6px 22px;list-style:none;margin:14px 0 0;padding:0;font-size:14px;color:var(--muted)}.qc-legend li{display:flex;align-items:center;gap:8px}.qc-legend i{width:11px;height:11px;border-radius:50%}.qc-legend .arch{background:none;border:2px solid var(--muted)}.qc-legend .band{width:20px;border-radius:0;background:color-mix(in srgb,var(--good) 18%,var(--paper))}
 .qc details{border:0;padding-bottom:0}.qc table{border-collapse:collapse;width:100%;max-width:560px}.qc th,.qc td{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
 
-@container (max-width:519.5px){.qc-plot{height:270px}.qc-ranges{width:100%;overflow-x:auto}.qc-ranges button{flex:1}}
+@container (max-width:519.5px){.qc-plot{height:270px}.qc-ranges{width:100%;overflow-x:auto}.qc-ranges button{flex:1 0 auto;min-width:0;padding:0 7px;font-size:14px}}
 @media (max-width:900px){.pp,.pp-two{grid-template-columns:minmax(0,1fr)}.pp-shot{position:relative;top:0;aspect-ratio:4/3}}
 @media (max-width:520px){.pp-call{padding:18px}}
 /* Bloc verdict cliquable : le lien « Voir l'évolution du prix » couvre tout le bloc (un seul lien, rien d'autre de cliquable dedans). */
@@ -148,7 +148,7 @@ ul.po a{gap:10px;padding:10px 0;min-height:68px}.po .top a{padding-inline:10px}.
 .qc-puce{flex:none;width:14px;height:14px}.qc-tip .qc-puce{width:16px;height:16px;overflow:visible}.qc-tip .qc-puce path{stroke:var(--paper);stroke-width:1.5}
 /* Légende et chiffres par magasin, dans le même tableau. */
 .qc table.qc-comp{max-width:none;margin-top:18px;font-size:15px}.qc-comp thead th{padding-block:6px;font-size:13px;font-weight:400;color:var(--muted)}.qc-comp th:not(:first-child),.qc-comp td{text-align:right}.qc-comp :is(th,td):last-child{padding-right:0}.qc-comp tbody th{font-weight:500}.qc-comp th>span{display:flex;align-items:center;gap:10px}.qc-comp td b{font-weight:600}.qc-comp td small{margin-left:8px;font-size:13px;color:var(--muted)}.qc-comp tbody tr:last-child>*{border:0}
-@container (max-width:519.5px){.qc-stats{display:grid;grid-template-columns:1fr 1fr;align-items:start;width:100%}.qc-stats>:first-child{grid-column:1/-1}.qc table.qc-comp{font-size:14px}.qc-comp td small{display:block;margin:0;font-size:12px}.qc-comp th,.qc-comp td{padding-right:8px}.qc-comp th>span{gap:6px}}
+@container (max-width:519.5px){.qc-stats{display:grid;grid-template-columns:1fr 1fr;align-items:start;width:100%}.qc-stats>:first-child{grid-column:1/-1}.qc table.qc-comp{font-size:14px}.qc-comp td small{display:block;margin:0;font-size:12px}.qc-comp th,.qc-comp td{padding-right:8px}.qc-comp th>span{gap:6px}@media (max-width:360px){.qc table.qc-comp{font-size:13px}.qc-comp th,.qc-comp td{padding-right:5px}}}
 /* Après la preuve : l’essentiel et les conseils à gauche, l’espace publicitaire à droite. */
 .pp-plus{display:flex;flex-wrap:wrap;align-items:flex-start;gap:24px clamp(24px,4vw,56px);margin-top:40px}.pp-plus>div:first-child{flex:1 1 420px;min-width:0}.pp-plus .pub-fiche{flex:0 1 auto;max-width:100%;margin:0}.pp-plus .pp-key{margin-top:0}.pp-plus:not(:has(*>*)){display:none}
 .vers small{display:block;margin-top:2px;font-size:13px;color:var(--muted)}

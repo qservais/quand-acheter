@@ -25,7 +25,7 @@ import { brief, split } from "@/lib/title";
 import Galerie from "@/components/Galerie";
 import NoterVue from "@/components/NoterVue";
 import { photos } from "@/lib/photos";
-import { cles, joli, livraison, marqueCode, specs } from "@/lib/specs";
+import { cles, couleur, joli, livraison, marqueCode, specs } from "@/lib/specs";
 import { previous } from "@/lib/previous";
 import Share from "@/components/Share";
 import ProductCard from "@/components/ProductCard";
@@ -261,7 +261,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       {(() => { const a = best(p), z = best(old.p); if (!a.stock || !z.stock || !old.same) return null; const g = Math.round((a.price - z.price) * 100) / 100; return <p className="old-say">{g > 0 ? <>Le modèle précédent coûte <b>{eur(g)} de moins</b> ({Math.round((g / a.price) * 100)} %).</> : g < 0 ? <>Le modèle précédent coûte aujourd’hui <b>{eur(-g)} de plus</b> : le plus récent est le meilleur choix.</> : <>Les deux modèles sont au même prix : prenez le plus récent.</>}</p>; })()}</section>}
     {tech && <section className="pp-sec pp-spec" aria-labelledby="carac"><h2 id="carac">Caractéristiques</h2>
       {tech.d && <div className="pp-desc">{tech.d.split("\n").filter(Boolean).map((l, i) => <p key={i}>{l}</p>)}</div>}
-      {tech.g && <div className="pp-groups">{tech.g.map(([t, l], i) => <details key={t + i} className="acc" open={i < 3}><summary>{t}</summary><table className="pp-facts"><tbody>{l.map(([k, x], j) => <tr key={j}><th scope="row">{k}</th><td>{joli(x)}</td></tr>)}</tbody></table></details>)}</div>}
+      {tech.g && <div className="pp-groups">{tech.g.map(([t, l], i) => <details key={t + i} className="acc" open={i < 3}><summary>{t}</summary><table className="pp-facts"><tbody>{l.map(([k, x], j) => <tr key={j}><th scope="row">{k}</th><td>{/^(couleur|kleur)$/i.test(k.trim()) ? couleur(joli(x), !nlSite) : joli(x)}</td></tr>)}</tbody></table></details>)}</div>}
       <p className="pp-note"><small>{tech.g?.length && tech.src === "bol" ? <>Fiche technique publiée par bol pour ce code-barres ({p.gtin}).</> : tech.g?.length ? <>Caractéristiques publiées par le magasin pour ce code-barres ({p.gtin}).</> : <>Description publiée par le magasin.</>} Vérifiez chez le magasin avant d’acheter.</small></p></section>}
     <Banniere emplacement="fiche" cat={p.category} produit={p.slug} />
     <NoterVue s={p.slug} c={p.category} p={(() => { const o = best(p); return o.stock ? o.price : 0; })()} />

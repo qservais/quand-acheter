@@ -112,6 +112,9 @@ function CourbeGeneration({ v }: { v: Vue }) {
   const cap = [...cnt].sort((a, b) => b[1] - a[1])[0]?.[0]; if (!cap) return null;
   // Un jour connu seulement par des prix d'archive (avant nos relevés quotidiens) : la légende le dit.
   const jours = new Map<string, number>(), arch = new Set<string>(), nous = new Set<string>(); for (const p of v.fiches.filter((x) => go(x.name, "smartphones") === cap)) for (const h of p.history) if (h.s) { jours.set(h.d, Math.min(jours.get(h.d) ?? Infinity, h.p)); (h.a ? arch : nous).add(h.d); }
+  // Le jour du dernier relevé, l'offre en stock d'un autre magasin compte aussi : la courbe finit au même prix que le « meilleur prix » du haut de page
+  // (elle finissait à 1 032 € sous un meilleur prix affiché de 996,99 €).
+  for (const p of st) if (go(p.name, "smartphones") === cap) { const o = best(p), dj = String(o.date).slice(0, 10); if (jours.has(dj)) { jours.set(dj, Math.min(jours.get(dj)!, o.price)); nous.add(dj); } }
   const pts = [...jours].sort((a, b) => a[0].localeCompare(b[0])); if (pts.length < 8) return null;
   const W = 640, H = 220, M = { g: 126, d: 12, h: 16, b: 40 }, t0 = Date.parse(pts[0][0]), t1 = Date.parse(pts.at(-1)![0]), ps = pts.map((x) => x[1]), lo = Math.min(...ps) * 0.97, hi = Math.max(...ps) * 1.03;
   const x = (d: string) => M.g + ((Date.parse(d) - t0) / Math.max(t1 - t0, 864e5)) * (W - M.g - M.d), y = (p: number) => M.h + (1 - (p - lo) / (hi - lo)) * (H - M.h - M.b);
@@ -131,7 +134,7 @@ function AppleFille({ f }: { f: Family }) {
   if (n) { const g = generationsIphone(), i = g.findIndex((x) => x.nom === `iPhone ${n}`), v = g[i]; if (!v) return null;
     const l = lignesDe("smartphones", /^iPhone/i).filter((x) => x.noeuds.some((y) => new RegExp(`^iPhone ${n}\\b`).test(y.nom)));
     return (<section aria-labelledby="qa-gen"><h2 id="qa-gen">Prix de l’iPhone {n}, génération par génération{ICI && ", prix belges"}</h2><CourbeGeneration v={v} />
-      {l.length > 0 && <ul>{l.map((x) => <li key={x.nom}>{x.noeuds.map((y, k) => <span key={y.slug}>{k > 0 && " · "}<a href={`/produit/${y.slug}/`}>{y.nom}</a> {eur(y.prix)}{y.v && !x.v ? ` (${y.v})` : ""}</span>)}{x.v && ` (${x.v})`}{x.noeuds.at(-2)?.moins ? <> : la génération d’avant coûte <b>{eur(x.noeuds.at(-2)!.moins!)} de moins</b></> : !x.v ? <> : stockages différents, pas d’écart calculé</> : null}</li>)}</ul>}
+      {l.length > 0 && <ul className="gn-l" role="list">{l.map((x) => <li key={x.nom}>{x.noeuds.map((y, k) => <span key={y.slug}>{k > 0 && " · "}<a href={`/produit/${y.slug}/`}>{y.nom}</a> {eur(y.prix)}{y.v && !x.v ? ` (${y.v})` : ""}</span>)}{x.v && ` (${x.v})`}{x.noeuds.at(-2)?.moins ? <> : la génération d’avant coûte <b>{eur(x.noeuds.at(-2)!.moins!)} de moins</b></> : !x.v ? <> : stockages différents, pas d’écart calculé</> : null}</li>)}</ul>}
       {i === g.length - 1 && <Rumeurs slugs={["iphone"]} />}<Honnete f={f} /></section>); }
   const g = generations(f.slug), mac = /^(macbook|imac|mac-mini)/.test(f.slug) ? pairesMac(f) : [], ip = f.slug.startsWith("ipad") ? lignesDe("tablettes", new RegExp(`^${f.name}\\b`, "i")) : [];
   // Fourchette sur les générations suivies seulement (lib/apple, suivies) : un vieux modèle d'un vendeur tiers n'en fait pas le bas.
@@ -141,7 +144,7 @@ function AppleFille({ f }: { f: Family }) {
     <Generations l={g} titre="Les générations suivies" />
     {mac.length > 0 && <><h3>Même configuration, puce d’avant ou nouvelle</h3><div className="qa-wrap" tabIndex={0} role="group" aria-label="Écarts entre générations de puce"><table className="qa-table sd-t qa-et"><Legende t="Écarts entre générations de puce" /><thead><tr><th scope="col">Configuration</th><th scope="col">Puce d’avant</th><th scope="col">Nouvelle puce</th><th scope="col">Écart</th></tr></thead><tbody>
       {mac.map((x) => <tr key={x.cle}><th scope="row">{x.cle}</th><td data-l="Puce d’avant"><a href={`/produit/${x.ancien.p.slug}/`}>{x.ancien.nom}</a> {eur(x.ancien.prix)}</td><td data-l="Nouvelle puce"><a href={`/produit/${x.nouveau.p.slug}/`}>{x.nouveau.nom}</a> {eur(x.nouveau.prix)}</td><td data-l="Écart">{x.ecart > 0 ? `${eur(x.ecart)} de plus` : x.ecart < 0 ? `${eur(-x.ecart)} de moins` : "même prix"}</td></tr>)}</tbody></table></div></>}
-    {ip.length > 0 && <ul>{ip.map((x) => <li key={x.nom}>{x.noeuds.map((y, k) => <span key={y.slug}>{k > 0 && " · "}<a href={`/produit/${y.slug}/`}>{y.nom}</a> {eur(y.prix)}</span>)}{x.v && ` (${x.v})`}{x.noeuds.at(-2)?.moins ? <> : la génération d’avant coûte <b>{eur(x.noeuds.at(-2)!.moins!)} de moins</b></> : null}</li>)}</ul>}
+    {ip.length > 0 && <ul className="gn-l" role="list">{ip.map((x) => <li key={x.nom}>{x.noeuds.map((y, k) => <span key={y.slug}>{k > 0 && " · "}<a href={`/produit/${y.slug}/`}>{y.nom}</a> {eur(y.prix)}</span>)}{x.v && ` (${x.v})`}{x.noeuds.at(-2)?.moins ? <> : la génération d’avant coûte <b>{eur(x.noeuds.at(-2)!.moins!)} de moins</b></> : null}</li>)}</ul>}
     {ms.length >= 4 && <Fourchette ps={ms} label={`Prix du jour des ${f.name} en stock, toutes configurations des générations suivies`} />}
     <Rumeurs slugs={[f.slug]} /><Honnete f={f} /></section>);
 }

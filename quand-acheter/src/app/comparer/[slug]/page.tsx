@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const d = get((await params).slug); if (!d) notFound();
   const c = category(d.a.cat)!, caps = [...new Set([...d.a.caps, ...d.b.caps].map((x) => x.name))].filter((n) => d.a.caps.some((x) => x.name === n) || d.b.caps.some((x) => x.name === n)), at = (m: Model, n: string) => m.caps.find((x) => x.name === n);
-  const size = (n: string) => Number(n.match(/\d+/)![0]) * (/To/i.test(n) ? 1000 : 1); caps.sort((x, y) => size(x) - size(y));
+  const size = (n: string) => Number(n.match(/\d+/)![0]) * (/T[oB]\b/i.test(n) ? 1000 : 1); caps.sort((x, y) => size(x) - size(y));
   // Écart A moins B : positif, B est le moins cher. Une seule base (lib/versus, base) : à version égale et à prix fiable quand elle existe, sinon les prix d'entrée.
   const ecart = (x: number, y: number) => Math.round((x - y) * 100) / 100, moins = (e: number) => (e > 0 ? d.b : d.a).full, x = base(d), cm = commun(d), g = x ? x.g : null;
   // Fiche montrée par chaque carte : celle de la version comparée ; son prix, sa photo et son bouton portent sur la même offre.

@@ -1,3 +1,4 @@
+import { couleursFr } from "../../config/noms-nl.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import type { Product } from "@/lib/data";
@@ -109,6 +110,9 @@ export const joli = (v: string) => v
   .replace(/(\d)\s*TB\b/g, "$1 To").replace(/(\d)\s*GB\b/g, "$1 Go").replace(/(\d)\s*MB\b/g, "$1 Mo")
   .replace(/^(\d+(?:\.\d+)?)\s*(?:in|inch|")$/i, (_, n) => `${n.replace(".", ",")}″`)
   .replace(/(\d)\s*Mega ?pixels?\b/gi, "$1 Mpx").replace(/^(\d+)\.(\d+)(\s|$)/, "$1,$2$3");
+// Couleur du catalogue bol : la capacité s'y glisse parfois devant (« 512 Go Wit ») et le mot reste en néerlandais. Sur le site belge et français :
+// capacité retirée, couleur traduite (config/noms-nl, couleursFr). fr = false sur le site néerlandais, qui garde le mot d'origine.
+export const couleur = (v: string, fr = true) => { const t = v.replace(/^\s*\d+\s*(?:Go|GB|To|TB)\s+(?=\p{L})/iu, ""); return fr ? couleursFr(t) : t; };
 const sans = (t: string) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
 // Les caractéristiques à montrer en premier : celles du rayon trouvées dans la fiche, puis les communes (puissance, poids…).
 // Site néerlandais : la fiche technique est relevée en français (catalogue bol lu en français, flux français). Une valeur n'y est gardée que si elle se lit
@@ -130,7 +134,7 @@ export function cles(cat: string, s: Specs | null, n = 8, neutre = false): [stri
   for (const c of [...(PAR[cat] ?? []), ...COMMUNS]) {
     const [lib, re, ex] = c;
     if (out.length >= n || vus.has(lib)) continue;
-    const t = tout.find(([k, v]) => re.test(k) && !ex?.test(k) && v.length <= 80), v = t ? (neutre ? dansLesDeuxLangues(c, joli(t[1])) : joli(t[1])) : null;
+    const t = tout.find(([k, v]) => re.test(k) && !ex?.test(k) && v.length <= 80), x = t ? (c === COUL ? couleur(joli(t[1]), !neutre) : joli(t[1])) : null, v = x ? (neutre ? dansLesDeuxLangues(c, x) : x) : null;
     if (v) { out.push([lib, v]); vus.add(lib); }
   }
   return out;

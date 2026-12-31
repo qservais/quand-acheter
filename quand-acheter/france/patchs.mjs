@@ -147,7 +147,7 @@ export const PATCHS = [
   ["src/app/page.tsx", "Toutes les baisses</a>", "Baisses relevées en Belgique</a>"],
   ["src/app/page.tsx", '<th scope="col">Baisse du jour</th>', '<th scope="col">Baisse du jour en Belgique</th>'],
   ["src/app/page.tsx", "=== stem(p.name)) === i).slice(0, 10) }))].slice(0, 8)", "=== stem(p.name)) === i).slice(0, 10) }))].toSorted((a, b) => b.items.filter((p) => offresPays(p).length > 0).length - a.items.filter((p) => offresPays(p).length > 0).length).slice(0, 8)"],
-  ["src/components/ProductCard.tsx", '<span className="pc-bas">{auPlusBas ?', '<span className="pc-bas">{!fr ? <><span>Plus bas en Belgique</span> <b>{eur(p.v.minAll)}</b></> : auPlusBas ?'],
+  ["src/components/ProductCard.tsx", '{bo.stock && (bo.own || !!k?.sous) && <span className="pc-mag">{bo.name} · </span>}{auPlusBas ?', '{fr && bo.stock && (bo.own || !!k?.sous) && <span className="pc-mag">{bo.name} · </span>}{!fr ? <><span>Plus bas en Belgique</span> <b>{eur(p.v.minAll)}</b></> : auPlusBas ?'],
   // Sans offre livrée en France, pas de badge d'avis : il jugeait un prix belge que la carte ne montre pas.
   ["src/components/ProductCard.tsx", '{(p.v.tone !== "none" || p.v.label === "Indisponible") && <span', '{fr && (p.v.tone !== "none" || p.v.label === "Indisponible") && <span'],
   // Rayons France : gabarit belge (grille, filtres, habillage), plus les boutiques françaises et des questions françaises.

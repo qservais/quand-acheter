@@ -70,7 +70,10 @@ export const rayonBol = (id, nom, liste) => RANGEMENT[id] ?? (liste === "console
 // Noms bol faux, remplacés par celui lu dans l'adresse de la page bol : le jeu A.O.T. 3 s'affichait « Nintendo Switch 2 » à 62,19 €, et la balance
 // Soehnle s'appelait « Michelino Marmite à soupe ».
 // Consoles DreamLand : le flux écrit « PS5 Slim Console  Disc édition Slim - 1 TB » ; le nom dit la console comme les autres magasins, pour rejoindre sa page.
+// TV : une 55 pouces annoncée en 65 (la référence et l'adresse bol disent 55), trois noms sans marque ni taille.
 export const NOMS = {
+  "bol-8592344205507": "CHiQ M55QN9G, TV 55 pouces, QLED Mini LED, 4K, Google TV", "bol-6942147498095": "Hisense 100U7KQ, TV 100 pouces, 4K Mini-LED",
+  "bol-6941948702431": "Xiaomi TV A 65 2025, 65 pouces, 4K, Google TV", "bol-8718863036877": "Philips, TV 50 pouces, 4K LED",
   "dreamland-02314143": "Sony PlayStation 5 Slim, Édition Disque, 1 To", "dreamland-02315898": "Sony PlayStation 5 Pro, 2 To, Blanc",
   "dreamland-01824575": "Nintendo Switch + Switch Sports + 12 mois de Nintendo Switch Online", "dreamland-01824582": "Nintendo Switch OLED + Super Mario Bros. Wonder + 12 mois de Nintendo Switch Online",
   // Deux consoles différentes sous le même nom français, « Sony Playstation 5 Slim, Noir, Blanc, 16384 Mo… » ; les noms néerlandais de bol les distinguent.

@@ -123,7 +123,9 @@ copier("");
 // Données de l'assistant d'achat construites avec les données françaises, servies sous /fr/api/ par le Worker France.
 const ASSISTANT = ["src/app/api/assistant.json/route.ts", "src/app/api/assistant-guides.json/route.ts", "src/app/api/assistant-rayon/[cat]/route.ts",
   // Modèles au-delà des 240 de la page : mêmes prix que les cartes françaises.
-  "src/app/api/rayon-suite/[cat]/route.ts"];
+  "src/app/api/rayon-suite/[cat]/route.ts",
+  // Recherche : seulement les fiches, pages et prix de la France.
+  "src/app/api/recherche.json/route.ts", "src/app/api/codes.json/route.ts"];
 for (const r of ASSISTANT) ecrire(r.replace("src/app/api/", "src/app/fr/api/"), transformer(r, corriger(r, fs.readFileSync(path.join(RACINE, r), "utf8"))));
 for (const [f, c] of FICHIERS) ecrire(f, c);
 for (const l of ["data", "extension"]) if (!fs.existsSync(path.join(DEST, l))) fs.symlinkSync(path.join("..", l), path.join(DEST, l));

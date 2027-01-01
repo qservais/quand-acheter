@@ -54,3 +54,19 @@ test("suite d'un grand rayon : jamais un « plus bas » au-dessus du prix affich
   const { cartesRayon, DANS_LA_PAGE, suiteRayon } = await import("../src/lib/cartes-rayon.ts"), n = cartesRayon("refrigerateurs").cartes.length, l = suiteRayon("refrigerateurs");
   assert.equal(l.length, Math.max(0, n - DANS_LA_PAGE + 3)); for (const x of l) assert.ok(x[10] < x[3], x[0]);
 });
+
+test("un nombre lu comme une cote, ou un autre numéro de modèle, ne répond pas à « iphone 17 »", async () => {
+  const { chercher, preparer } = await import("../src/lib/resultats.ts"), f = (name, slug) => ({ name, slug, price: "", cat: "Smartphones", type: "", c: "smartphones", stock: true, sur: true, img: "", via: "", p: 500, b: "Apple", d: 0 });
+  const db = { v: "", pages: [], items: [f("Apple iPhone 13 Pro Max 17, 128Go", "a"), f("Apple iPhone 12 Pro Max, 17 cm", "b"), f("Apple iPhone 17 Pro Max 256 Go", "c")] };
+  assert.deepEqual(chercher("iphone 17 pro max", db, preparer(db)).list.map((x) => x.slug), ["c"]);
+});
+test("filtres : une fiche traduite se lit sous son nom d'origine, puis sous son nom affiché", async () => {
+  const { facing } = await import("../src/lib/facings/index.ts"), { etiquettes } = await import("../src/lib/facings/types.ts"), f = facing("refrigerateurs");
+  const fr = { id: "x1", name: "Smeg C3170NE", url: "https://www.vandenborre.be/fr/frigo-congelateur-encastrable/smeg-c3170ne", category: "refrigerateurs" };
+  const e = etiquettes(f, "refrigerateurs", fr); assert.match(e, /gabarit:combi/); assert.match(e, /pose:enc/);
+  assert.equal(etiquettes(f, "refrigerateurs", { ...fr, id: "x2", name: "Smeg inbouw koelkast", url: "https://www.vandenborre.be/nl/inbouw-koelkast/smeg", nomFr: fr.name, urlFr: fr.url }), e);
+});
+test("site néerlandais : « pouces » devient « inch » sans qu'un nombre seul passe pour une taille", () => {
+  const src = readFileSync(new URL("../scripts/nl.mjs", import.meta.url), "utf8"), corps = src.match(/^const regex = (.*?)\.replace\(SEG/m)[1], regex = new Function(`return ${corps}`)();
+  const r = new RegExp(regex("^(\\d{2}) ?(?:pouces?\\b|\")$")); assert.ok(r.test("55 inch")); assert.ok(r.test("55 pouces")); assert.ok(!r.test("55")); assert.ok(!r.test("55 "));
+});

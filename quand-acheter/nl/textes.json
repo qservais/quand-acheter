@@ -889,6 +889,8 @@
 "suivies depuis le {0}": "gevolgd sinds {0}",
 "Suivi depuis le {0}": "Gevolgd sinds {0}",
 "{0} finitions": "{0} uitvoeringen",
+"Voir les {0}": "Bekijk de {0}",
+"Voir {0}": "Bekijk {0}",
 "Voir les {0} autres": "Bekijk de {0} andere",
 "src/app/quand-acheter/[slug]/page.tsx::$1 mm": "$1 mm",
 "src/app/quand-acheter/[slug]/page.tsx:: qa-x": " qa-x",

@@ -38,7 +38,7 @@ export function preparer(db: Db): Prepare {
     for (const n of new Set(l)) vus[n]++; return l; });
   const r = { voc, noms, nom, vus: Int32Array.from(vus), pages: db.pages.map((p) => words(p.keys)) }; faits.set(db, r); return r;
 }
-const CHIFFRES = /^\d+$/;
+const CHIFFRES = /^\d+$/, COTE = /^(?:cm|mm)$/;
 // Force du lien entre un mot demandé et chaque mot du catalogue : identique 10, début 6, contenu 3, faute de frappe 1.
 function forces(w: string, voc: string[], dernier: boolean, fautes: boolean) {
   const f = new Uint8Array(voc.length), n = CHIFFRES.test(w), m = w.length > 6 ? 2 : 1;
@@ -57,6 +57,8 @@ export function ouvrirCodes(c: Codes, db: Db): Repertoire | null {
   c.eans.split(",").forEach((e, i) => { if (e) met(ean, e, i); }); c.refs.split("|").forEach((r, i) => { if (r) met(ref, code(r), i); });
   return { ean, ref };
 }
+const MARQUE_PAGE = /\/marque\//;
+const RAYON_PAGE = /\/meilleur-moment-pour-acheter\//;
 const estEan = (q: string) => /^[\d\s.-]{8,20}$/.test(q.trim()) && /^\d{8,14}$/.test(code(q));
 // Une référence mêle lettres et chiffres (« SM-S948B ») ou n'est qu'une longue suite de chiffres.
 const jetons = (q: string) => [q, ...q.split(/\s+/)].map(code).filter((x, i, l) => l.indexOf(x) === i && x.length >= 5 && /\d/.test(x) && (/[A-Z]/.test(x) || x.length >= 6));
@@ -87,7 +89,9 @@ export function chercher(demande: string, db: Db, p: Prepare, codes: Repertoire 
   if (!w.length) return vide;
   if (estEan(demande)) return { ...vide, exact: false, attendCodes: !codes }; // code inconnu : rien, plutôt que des produits dont un nombre ressemble
   const r = noms(b.q, w, db, p, b.min, b.max), fort = w.filter((x) => !FAIBLES.test(x));
-  const pages = r.exact ? db.pages.map((g, i) => ({ g, s: score(fort.length ? fort : w, p.pages[i], true), n: p.pages[i].length })).filter((x) => x.s > 0).sort((x, y) => y.s - x.s || x.n - y.n).slice(0, 3).map((x) => x.g) : [];
+  // Page du rayon désigné d'abord (« frigo » : les réfrigérateurs) ; une marque au nom voisin (Frigidaire) ne prend pas sa place.
+  const ra = rayons(plain(b.q)), duRayon = ra.texte ? ra.slugs.flatMap((s) => db.pages.filter((g) => RAYON_PAGE.test(g.href) && g.href.endsWith(`/${s}/`))) : [];
+  const pages = r.exact ? [...duRayon, ...db.pages.map((g, i) => ({ g, s: score(fort.length ? fort : w, p.pages[i], !duRayon.length), n: p.pages[i].length })).filter((x) => x.s > 0).sort((x, y) => y.s - x.s || x.n - y.n).filter((x) => !duRayon.includes(x.g) && (!duRayon.length || !MARQUE_PAGE.test(x.g.href) || fort.some((y) => words(x.g.keys).includes(y)))).map((x) => x.g)].slice(0, 3) : [];
   return { ...vide, list: lignes(r.list, w), tous: r.list, exact: r.exact, pages, attendCodes: !codes && libre && (!r.exact || motCode(demande)) };
 }
 function lignes(l: Item[], w: string[], code = false): Ligne[] {
@@ -100,23 +104,27 @@ function noms(q: string, tousMots: string[], db: Db, p: Prepare, min: number, ma
   const { voc, noms: fiches, nom, vus } = p, total = db.items.length, r = rayons(plain(q)), vise = new Set(r.slugs);
   const dansRayon = new Set(r.texte ? query(r.texte) : []), fort = tousMots.filter((x) => !FAIBLES.test(x) || dansRayon.has(x)), w = fort.length ? fort : tousMots, doux = fort.length ? tousMots.filter((x) => FAIBLES.test(x) && !dansRayon.has(x)) : [];
   // Mots que le rayon désigné satisfait à lui seul (« machine à laver » pour tout lave-linge, même si son nom ne le dit pas).
-  const acquis = w.map((x) => dansRayon.has(x));
+  const acquis = w.map((x) => dansRayon.has(x)), // « iphone 17 » : le nombre suit un mot ; une fiche où ce mot est suivi d'un autre nombre (« iPhone 13 Pro Max 17, 128Go ») est un autre modèle.
+    suite = w.map((x, i) => CHIFFRES.test(x) && i > 0 && !CHIFFRES.test(w[i - 1]) ? w[i - 1] : ""), autreNumero = (l: Int32Array, fin: number, mot: string, n: string) => {
+      let autre = false; for (let i = 0; i + 1 < fin; i++) if (voc[l[i]] === mot && CHIFFRES.test(voc[l[i + 1]])) { autre = true; for (let y = i + 1; y < fin && CHIFFRES.test(voc[l[y]]); y++) if (voc[l[y]] === n) return false; } return autre; }, nombre = w.map((x, i) => CHIFFRES.test(x) && !COTE.test(w[i + 1] ?? ""));
   const essai = (fautes: boolean) => {
     const f = w.map((x, i) => forces(x, voc, i === w.length - 1, fautes)), fd = doux.map((x) => forces(x, voc, false, false));
     // Rareté de chaque mot : un mot que tout le catalogue porte ne suffit pas à rapprocher un produit.
     const poids = f.map((t) => { let n = 0; for (let i = 0; i < t.length; i++) if (t[i]) n += vus[i]; return Math.log((total + 1) / (Math.min(n, total) + 1)) + 0.1; }), somme = poids.reduce((a, x) => a + x, 0), connus = f.filter((t) => t.some((v) => v > 0)).length;
-    const plein: { x: Item; s: number }[] = [], proche: { x: Item; s: number }[] = [];
+    const plein: { x: Item; s: number; m: boolean }[] = [], proche: { x: Item; s: number }[] = [];
     for (let k = 0; k < total; k++) { const x = db.items[k]; if (max && (!x.stock || x.p > max) || min && x.p < min) continue;
-      const l = fiches[k], chez = vise.has(x.c); let s = 0, pris = 0, tenus = 0, duRayon = false;
-      for (let j = 0; j < w.length; j++) { let g = 0; const t = f[j]; for (let i = 0; i < l.length; i++) { const v = t[l[i]]; if (v) { const y = v + (i < nom[k] ? Math.max(0, 4 - i) : 0); if (y > g) g = y; } }
-        if (chez && acquis[j]) { duRayon = true; if (g < 12) g = 12; } if (g) { s += g; pris += poids[j]; tenus++; } }
+      const l = fiches[k], chez = vise.has(x.c); let s = 0, pris = 0, tenus = 0, duRayon = false, mesure = false;
+      for (let j = 0; j < w.length; j++) { let g = 0, vrai = false; const t = f[j]; for (let i = 0; i < l.length; i++) { const v = t[l[i]]; if (v) { if (!nombre[j] || i + 1 >= nom[k] || !COTE.test(voc[l[i + 1]])) vrai = true; const y = v + (i < nom[k] ? Math.max(0, 4 - i) : 0); if (y > g) g = y; } }
+        if (g && !vrai || g && suite[j] && autreNumero(l, nom[k], suite[j], w[j])) mesure = true; if (chez && acquis[j]) { duRayon = true; if (g < 12) g = 12; } if (g) { s += g; pris += poids[j]; tenus++; } }
       if (!tenus) continue; if (tenus < w.length && plein.length) continue;
       let plus = (x.stock ? 3 : 0) + (x.sur ? 1 : 0) + (chez ? 6 : 0) - nom[k] * 0.05; for (const t of fd) for (let i = 0; i < l.length; i++) if (t[l[i]] >= 6) { plus += 2; break; }
-      if (tenus === w.length) plein.push({ x, s: s / w.length + plus - (w.some((y) => CHIFFRES.test(y)) ? 4 * voisin(w, Array.from(l.subarray(0, nom[k]), (i) => voc[i])) : 0) });
+      if (tenus === w.length) plein.push({ x, m: mesure, s: s / w.length + plus - (w.some((y) => CHIFFRES.test(y)) ? 4 * voisin(w, Array.from(l.subarray(0, nom[k]), (i) => voc[i])) : 0) });
       // Les plus proches : le rayon demandé d'abord ; ailleurs, au moins la moitié de ce qui est demandé, mots inconnus du catalogue mis à part
       // (« iphone reconditionné » montre les iPhone).
       else if (duRayon || pris >= somme * 0.5 || (connus && tenus === connus)) proche.push({ x, s: 20 * pris / somme + s / w.length + plus + (duRayon ? 20 : 0) }); }
-    return { plein, proche };
+    // « iphone 17 » n'est pas un iPhone 13 de « 17 cm » : un nombre lu seulement comme une cote ne compte que si rien d'autre ne répond.
+    const justes = plein.filter((x) => !x.m);
+    return { plein: justes.length ? justes : plein, proche };
   };
   const trie = (l: { x: Item; s: number }[]) => l.sort((x, y) => y.s - x.s).map((x) => x.x);
   const a = essai(false); if (a.plein.length) return { list: trie(a.plein), exact: true };

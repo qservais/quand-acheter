@@ -62,9 +62,18 @@ export const PATCHS = [
   // Offres des annonceurs Awin : marchands belges, pas sur la variante France.
   ["src/components/Banniere.tsx", 'if (cat && emplacement !== "accueil") offres.unshift', 'if ((false as boolean) && cat && emplacement !== "accueil") offres.unshift'],
   ["src/components/BonASavoir.tsx", "  const apercu = process.env.NODE_ENV", "  if (OFFRES) return null; // Offres de partenaires belges.\n  const apercu = process.env.NODE_ENV"],
-  // Liens de la recherche (index /api/recherche.json, commun aux deux sites) : la page France.
-  ["src/components/Search.tsx", "<a href={p.href}>", "<a href={`/fr${p.href}`}>"],
-  ["src/components/Filter.tsx", "href={p.href}>", "href={`/fr${p.href}`}>"],
+  // Recherche : index français (/fr/api/recherche.json, scripts/france.mjs). Celui de la Belgique menait trois fois sur quatre à une fiche absente d'ici, avec des prix belges.
+  ["src/components/Search.tsx", 'fetch("/api/recherche.json")', 'fetch("/fr/api/recherche.json")'],
+  ["src/components/Search.tsx", 'fetch("/api/codes.json")', 'fetch("/fr/api/codes.json")'],
+  ["src/components/Search.tsx", ': "Indisponible"}</b>', ': "Voir les boutiques"}</b>'],
+  ["src/components/Filter.tsx", '{!i.stock && <span className="tag none">Indisponible</span>}', ""],
+  ["src/components/Filter.tsx", '<b>{i.n > 1 && (!f.tri || f.tri === "prix") && <small className="des">dès </small>}{i.price}</b>', '{i.stock ? <b>{i.n > 1 && (!f.tri || f.tri === "prix") && <small className="des">dès </small>}{i.price}</b> : <b><small className="des">Voir les boutiques</small></b>}'],
+  // Prix seulement belge : hors de la liste « en stock », mais le budget le garde, après les offres livrables.
+  ["src/lib/resultats.ts", "if (max && (!x.stock || x.p > max)", "if (max && x.p > max"],
+  ["src/app/api/recherche.json/route.ts", 'import { best } from "@/lib/offers";', 'import { offresPays } from "@/lib/fiche-pays";'],
+  ["src/app/api/recherche.json/route.ts", "const o = best(p), g", 'const o = offresPays(p)[0] ?? { id: "", url: "", date: "", aff: false, stock: false, own: false, price: p.v.current, name: "" }, g'],
+  ["src/app/api/recherche.json/route.ts", "o.stock || inStock(p) ? 1 : 0", "o.stock ? 1 : 0"],
+  ["src/app/api/recherche.json/route.ts", 'import { inStock, navCategories', "import { navCategories"],
   ["src/components/TabBar.tsx", 'h === "/" ? p === "/"', 'h === "/fr/" ? p === "/fr/"'],
   // Suite des grands rayons : offres qui livrent la France, comme ProductCard ci-dessous.
   ["src/components/Sort.tsx", "fetch(`/api/rayon-suite/${suite}.json`)", "fetch(`/fr/api/rayon-suite/${suite}.json`)"],
@@ -156,7 +165,7 @@ export const PATCHS = [
   ["src/app/page.tsx", "Toutes les baisses</a>", "Baisses relevées en Belgique</a>"],
   ["src/app/page.tsx", '<th scope="col">Baisse du jour</th>', '<th scope="col">Baisse du jour en Belgique</th>'],
   ["src/app/page.tsx", "=== stem(p.name)) === i).slice(0, 10) }))].slice(0, 8)", "=== stem(p.name)) === i).slice(0, 10) }))].toSorted((a, b) => b.items.filter((p) => offresPays(p).length > 0).length - a.items.filter((p) => offresPays(p).length > 0).length).slice(0, 8)"],
-  ["src/components/ProductCard.tsx", '{bo.stock && (bo.own || !!k?.sous) && <span className="pc-mag">{bo.name} · </span>}{auPlusBas ?', '{fr && bo.stock && (bo.own || !!k?.sous) && <span className="pc-mag">{bo.name} · </span>}{!fr ? <><span>Plus bas en Belgique</span> <b>{eur(p.v.minAll)}</b></> : auPlusBas ?'],
+  ["src/components/ProductCard.tsx", '{bo.stock && (bo.own || !!k?.sous) && <span className="pc-mag">{bo.name} · </span>}{auPlusBas ?', '{fr && bo.stock && (bo.own || !!k?.sous) && <span className="pc-mag">{bo.name} · </span>}{!fr ? <><span>Plus bas en Belgique</span> <b>{eur(bas)}</b></> : auPlusBas ?'],
   // Sans offre livrée en France, pas de badge d'avis : il jugeait un prix belge que la carte ne montre pas.
   ["src/components/ProductCard.tsx", '{(p.v.tone !== "none" || p.v.label === "Indisponible") && <span', '{fr && (p.v.tone !== "none" || p.v.label === "Indisponible") && <span'],
   // Rayons France : gabarit belge (grille, filtres, habillage), plus les boutiques françaises et des questions françaises.

@@ -31,5 +31,10 @@ export type Facing = {
   // Ligne sous le titre de la fiche produit.
   fiche?: (p: P) => ReactNode;
 };
+// Le nom et l'adresse que les règles des rayons savent lire : ceux du magasin en français. Sur le site néerlandais, la fiche porte un nom et une adresse traduits
+// (nomFr et urlFr gardent les originaux, nl/patchs.mjs) : lus tels quels, « koelkast » et « inbouw » ne donnaient aucun format.
+export const source = <T extends Product>(p: T): T => { const { nomFr, urlFr } = p as T & { nomFr?: string; urlFr?: string }; return nomFr ? { ...p, name: nomFr, url: urlFr ?? p.url } : p; };
+// Chaque filtre lit le nom d'origine ; s'il n'en tire rien, le nom affiché.
+export const lisible = (r: Repere): Repere => ({ ...r, opts: r.opts.map((o) => ({ ...o, t: (_: string, p: Product) => { const s = source(p); return s === p ? o.t(p.name, p) : o.t(s.name, s) || (o.t(p.name, p) && !r.opts.some((x) => x.t(s.name, s))); } })) });
 // Les repères d'un produit, sous la forme « format:grand age:adulte ».
 export const etiquettes = (f: Facing, cat: string, p: Product) => (f.reperes?.(cat) ?? []).flatMap((r) => r.opts.filter((o) => o.t(p.name, p)).map((o) => `${r.id}:${o.v}`)).join(" ");

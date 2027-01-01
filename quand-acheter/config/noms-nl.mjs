@@ -98,7 +98,7 @@ const TEINTES = { noir: "zwart", noire: "zwart", blanc: "wit", blanche: "wit", g
 // « Drakkar Noir », « Black Noir » (parfums), « Titan Noir » (projecteur) : noms de gamme, pas des couleurs.
 const GAMMES = /parfum|beaute|cosmeti|maquillage|coffret|soin/;
 export const frNl = (t, rayon = "", teintes = true) => {
-  let x = String(t ?? ""); const y0 = x;
+  let x = String(t ?? ""); const y0 = x; x = x.replace(/(?<![\p{L}\d])(\d+) ?([GT])o(?![\p{L}\d])/gu, "$1$2B").replace(/\bJet de jais\b/gi, "Jetzwart").replace(/\b(Jaren \d0) (Rose|Orange)\b/g, (_, j, c) => `${j} ${c === "Rose" ? "Roze" : "Oranje"}`);
   for (const [r, v] of DES_NL) x = x.replace(r, (m, ...g) => { const z = v.replace(/\$(\d)/g, (_, k) => g[k - 1] ?? g.find((q) => typeof q === "string" && /^\d+$/.test(q)) ?? ""); return /^\p{Lu}/u.test(m) && z ? z[0].toUpperCase() + z.slice(1) : z; });
   if (teintes && !GAMMES.test(rayon)) x = x.replace(/(?<![\p{L}\d-])(?<!\b(?:black|titan|drakkar|seductive|pinot|sauvignon|grand|mont|cordon|crystal|film|point) )(noire?|blanche?|blanc|grise?|argent[ée]?|bleue?|verte?|marron|rouge|jaune|anthracite)(?![\p{L}\d-]|['’]| (?:sea|mont|king))/giu, (m, k) => { const v = TEINTES[k.toLowerCase()]; return !v ? m : /^\p{Lu}/u.test(m) ? v[0].toUpperCase() + v.slice(1) : v; });
   x = x === y0 ? x : x.replace(/\s+/g, " ").trim(); return x[0] === y0[0] ? x : x.replace(/^\p{Ll}/u, (c) => c.toUpperCase());

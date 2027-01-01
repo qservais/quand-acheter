@@ -12,6 +12,7 @@ import { spawnSync } from "node:child_process";
 import { BORNES, code, prixFiche, vraisemblable } from "./garder.mjs";
 import { cleEan, codeProduit } from "./codes.mjs";
 import { ETATS, VOULUS, contredit, ranger, trier } from "./tri-catalogue.mjs";
+import { RANGEMENT } from "../config/rangement.mjs";
 import { MERCHANTS, SEULS_FR } from "../config/merchants.mjs";
 import { SEULS_NL } from "../config/langues.mjs";
 /** Lignes du catalogue rangées par marchand, rayon et état ; la somme des lignes est celle du flux. */
@@ -50,7 +51,7 @@ function main() {
     if (t.etat === "fiche") ligneDe.set(t.id, ligne);
     const c = contredit(r.name, nom); if (c) anomalie("offre-autre-version", 1, r, `${m.id} « ${nom} » : ${c}`, t.etat === "fiche" ? "nom du marchand changé ou adresse reprise" : "offre non comparée (autre-version)");
     if (t.etat === "fiche" && !r.gtin && pris.has(code(t.ean))) anomalie("fiche-en-double", 1, r, `même code-barres ${t.ean} que ${pris.get(code(t.ean))}`, "vandenborre-doublons.mjs");
-    if (t.etat === "fiche") { const g = ranger(m, nom, url, catFlux, p); if (g.etat) anomalie("fiche-accessoire", 2, r, `${m.id} la range dans « ${catFlux || propre(url).split("/fr/")[1]?.split("/")[0]} »`, "config/rangement.mjs"); else if (g.sur && g.k !== r.category) anomalie("mauvais-rayon", 2, r, `${m.id} : ${g.k}`, "ranger-fiches.mjs"); }
+    if (t.etat === "fiche" && !(t.id in RANGEMENT)) { const g = ranger(m, nom, url, catFlux, p); if (g.etat) anomalie("fiche-accessoire", 2, r, `${m.id} la range dans « ${catFlux || propre(url).split("/fr/")[1]?.split("/")[0]} »`, "config/rangement.mjs"); else if (g.sur && g.k !== r.category) anomalie("mauvais-rayon", 2, r, `${m.id} : ${g.k}`, "ranger-fiches.mjs"); }
   });
   // 2. Fiches et offres, avant les règles d'affichage.
   const par = (f, l = fiches.values()) => [...Map.groupBy([...l].filter((r) => f(r)), f).values()].filter((l) => l.length > 1);

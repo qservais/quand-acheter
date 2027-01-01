@@ -17,6 +17,7 @@ test("offre contredite par le nom : stockage ou diagonale différents pour un m�
   assert.equal(contredit("Xiaomi 17 12 Go 512 Go", "XIAOMI 17 12Go + 512Go"), null); assert.equal(contredit("Samsung Galaxy Buds4", "Galaxy Buds 4 Black"), null);
   assert.equal(contredit("SSD 1 To", "SSD 1000 GB"), null);
   assert.equal(contredit("Motorola edge 70 fusion, 8/258GB", "MOTOROLA EDGE 70 FUSION 8/256GB"), null); assert.equal(contredit("SanDisk 1,5TB", "sandisk 1.5 tb"), null);
+  assert.match(contredit("HP Pack de 2 cartouches d'encre noire/3 couleurs authentiques 302", "HP pack de 2 cartouches d'encre 304 Combo pack"), /cartouche 302 \/ 304/); assert.equal(contredit("HP 305XL cartouche noir", "HP cartouche 305 XL"), null);
   // Cas réel : OPPO A6 128 Go chez Coolblue, 256 Go chez Vanden Borre, même code-barres. Le prix n'est pas comparé.
   const m = MERCHANTS.find((x) => x.id === "vandenborre"), fiches = new Map([["coolblue-976340", { name: "OPPO A6 128 Go Noir 5G" }]]), pris = new Map([["6932169396639", "coolblue-976340"]]);
   const t = (nom) => trier(m, ["6932169396639", nom, "OPPO", 229, "https://www.vandenborre.be/fr/smartphone/oppo-a6", "i", "", 1], { fiches, pris, rejet: new Set() }).etat;

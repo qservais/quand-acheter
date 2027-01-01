@@ -49,8 +49,9 @@ export function estLot(nom0, k, sur) {
 // Caractéristiques lues dans deux noms d'un même code-barres ; null si rien ne se contredit. Écart de 3 % permis (« 258 Go » pour 256, 1 To pour 1 024 Go).
 const go = (s) => [...s.matchAll(/(?<![\d.,])(\d+(?:[.,]\d+)?) ?(go|gb|to|tb)\b/gi)].map((x) => parseFloat(x[1].replace(",", ".")) * (/^t/i.test(x[2]) ? 1000 : 1)).filter((x) => x >= 32);
 const pouces = (s) => [...s.matchAll(/(?<![\d.,])(\d{2,3}) ?(?:pouces?\b|"|”|'')/gi)].map((x) => +x[1]);
+const encre = (s) => /\bHP\b/.test(s) && /cartouche|encre/i.test(s) ? [...s.matchAll(/\b(\d{3})(?= ?(?:XL)?\b)/g)].map((x) => +x[1]) : [];
 export function contredit(a, b) {
-  for (const [nom, f] of [["stockage", go], ["écran", pouces]]) { const x = f(a), y = f(b); if (x.length && y.length && !x.some((v) => y.some((w) => Math.abs(v - w) <= 0.03 * Math.max(v, w)))) return `${nom} ${x.join("+")} / ${y.join("+")}`; }
+  for (const [nom, f] of [["stockage", go], ["écran", pouces], ["cartouche", encre]]) { const x = f(a), y = f(b); if (x.length && y.length && !x.some((v) => y.some((w) => Math.abs(v - w) <= (f === encre ? 0 : 0.03) * Math.max(v, w)))) return `${nom} ${x.join("+")} / ${y.join("+")}`; }
   return null;
 }
 /**

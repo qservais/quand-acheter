@@ -6,6 +6,7 @@
 // L'adresse et l'historique d'une fiche déplacée ne changent pas. Les fiches bol suivent le rayon de leur catégorie bol : seules les lignes de rangement.mjs les déplacent.
 import fs from "node:fs";
 import path from "node:path";
+import { codeProduit } from "./codes.mjs";
 import { ranger, trier } from "./tri-catalogue.mjs";
 import { RANGEMENT, REMPLACANTS } from "../config/rangement.mjs";
 import { MIXTES_FLUX } from "../config/categories-flux.mjs";
@@ -38,7 +39,10 @@ for (const [id, k] of rayons) {
   for (const o of [of.offers, bol, nl.p, ph, ...Object.values(of.map ?? {})]) delete o[id];
   P.delete(id); retirees.push(r);
 }
+// Code du carton, code collé ou impossible noté sur une fiche Coolblue (scripts/codes.mjs) : celui du produit, ou rien.
+const codes = [...P.values()].filter((r) => r.merchant === "coolblue" && r.gtin && codeProduit(r.gtin) !== r.gtin); for (const r of codes) r.gtin = codeProduit(r.gtin);
 if (!DRY) {
+  for (const r of codes) fs.writeFileSync(path.join(DIR, `${r.id}.json`), JSON.stringify(r));
   for (const [r] of deplacees) fs.writeFileSync(path.join(DIR, `${r.id}.json`), JSON.stringify(r));
   for (const r of retirees) fs.rmSync(path.join(DIR, `${r.id}.json`), { force: true });
   if (retirees.length) {
@@ -49,4 +53,4 @@ if (!DRY) {
   }
 }
 const sens = {}; for (const [, a, k] of deplacees) sens[`${a} -> ${k}`] = (sens[`${a} -> ${k}`] ?? 0) + 1;
-console.log(`[rangement] ${DRY ? "à blanc" : "écrit"} : ${deplacees.length} déplacées, ${retirees.length} retirées\n${Object.entries(sens).sort((a, b) => b[1] - a[1]).map(([k, n]) => `  ${n} ${k}`).join("\n")}`);
+console.log(`[rangement] ${DRY ? "à blanc" : "écrit"} : ${deplacees.length} déplacées, ${retirees.length} retirées, ${codes.length} codes-barres corrigés\n${Object.entries(sens).sort((a, b) => b[1] - a[1]).map(([k, n]) => `  ${n} ${k}`).join("\n")}`);

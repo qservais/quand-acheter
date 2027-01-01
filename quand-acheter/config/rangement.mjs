@@ -18,11 +18,22 @@ export const RANGEMENT = Object.fromEntries([
   ...M("chauffages", "bol-3121040080276", "bol-8720389041495"),
   ...M("nettoyeurs-sol", "bol-3221616163454", "bol-6979932405662", "bol-8720389042119", "bol-6976233677293"),
   ...M("televiseurs", "coolblue-987651"), // écran professionnel vendu comme TV
+  // Relues le 1/01/2027 : le marchand les range parmi ses accessoires, ce sont de vrais produits. Elles restent.
+  ...M("bacs-litiere", "vandenborre-6975069306278"),
+  ...M("appareils-photo", "vandenborre-0027075310063"),
+  ...M("friteuses-air", "vandenborre-9355973125825"),
+  ...M("enceintes", "coolblue-878007"),
+  ...M("grills", "vandenborre-3045380406193", "vandenborre-7333282001896", "vandenborre-7333282002183"),
+  ...M("cameras-surveillance", "vandenborre-0854592007530"),
+  ...M("fontaines-distributeurs", "vandenborre-6975069300597", "vandenborre-6973293807745", "vandenborre-6975069300818"),
+  ...M("filtres-a-eau", "vandenborre-8057166911796", "vandenborre-8059019044057", "vandenborre-7610917250554", "vandenborre-7610917241033", "vandenborre-3465812871335"),
+  ...M("crepieres-gaufriers", "vandenborre-5411397176264"),
+  ...M("maison-connectee", "vandenborre-4895263603220"),
   // Accessoires : étuis, supports, stations d'accueil, perches, pièces d'ordinateur, bagues, housses, produits d'entretien, papier, stylet.
   ...M(null, "coolblue-949110", "coolblue-949111", "coolblue-949112", "coolblue-949113", "coolblue-949118", "coolblue-949119", "coolblue-894008", "coolblue-983435",
     "coolblue-964685", "coolblue-964686", "coolblue-951114", "coolblue-979472", "coolblue-971091", "coolblue-978992", "coolblue-978993", "coolblue-978994",
     "coolblue-895302", "coolblue-895304", "coolblue-928478", "coolblue-805831", "coolblue-895849", "coolblue-863506", "coolblue-971603", "vandenborre-4977766628235",
-    "bol-4549292115703", "bol-1200130013669", "bol-1200130013997", "bol-1200130030796", "bol-8712285343582", "bol-4242002635170", "bol-0195949573125", "bol-5906022844194", "bol-6152502212222"),
+    "bol-4549292115703", "bol-1200130013669", "bol-1200130013997", "bol-1200130030796", "bol-8712285343582", "bol-4242002635170", "bol-0195949573125", "bol-5906022844194", "bol-6152502212222", "coolblue-967011"),
   // Deux annonces bol sous un code-barres : la fiche « iPhone 17 256 Go Sage » portait le code du 512 Go Blanc (Vanden Borre, Coolblue et Joybuy d'accord),
   // et son prix passait de 908 à 1 370 €. Le 512 Go Blanc renaît du flux Vanden Borre, le 256 Go Sage a déjà sa fiche.
   ...M(null, "bol-0195950644784"),

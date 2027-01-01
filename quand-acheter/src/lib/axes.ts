@@ -5,16 +5,20 @@ export const ORDRE: Axe[] = ["Taille", "Écran", "Puce", "Stockage", "Connexion"
 const C1 = "noir|noire|blanc|blanche|gris|grise|argent|argenté|bleu|bleue|rouge|vert|verte|rose|or|violet|violette|mauve|orange|beige|crème|jaune|titane|titanium|bordeaux|graphite|anthracite|minuit|bronze|menthe|turquoise|brun|cerise|acier|inox|naturel|lavande|chrome|ivoire|sable|corail|lilas|taupe|kaki|saumon|céramique|cuivre|champagne|perle|prune|moka|mocca|granite|granit|indigo|fuchsia|olive|marine|black|white|grey|gray|silver|blue|green|red|pink|gold|cream|mint|navy|purple|yellow|sand|copper|zwart|wit|grijs|graphit|obsidian|porcelain";
 const C2 = "lumière stellaire|bleu nuit|noir absolu|gris sidéral|vert d[´'’]eau|bleu azur";
 const C3 = "sidéral|clair|claire|foncé|foncée|sombre|naturel|nuit|mat|matte|brillant|stellaire|pastel|poudré|cosmique|glacé|ciel|minéral|royal|profond|marine|somptueux|brilliant|aluminium|menthe|rosé|toscane|champagne|métal|métallisé|chaud|lumière";
-const COUL = new RegExp(`^(?:${C2}|${C1})$`, "i"), SUITE = new RegExp(`^(?:${C3}|${C1})$`, "i");
+// Couleurs des noms de marchands absentes de la première liste (relevé du 1/01/2027 sur tout le catalogue) : « iPhone 17 Sage », « Black PXM », « Cobalt Violet »
+// étaient lus comme des modèles à part. AVANT : nuance anglaise placée devant la couleur.
+const C4 = /^(?:sage|sauge|salie|marron|charcoal|creme|brown|starlight|lila|lavender|lavanda|midnight|burgundy|brume|walnut|lavendel)$/i, AVANT = /^(?:dark|light|soft|deep|space|sky|cobalt|crimson|pearl|nordic|bone|petrol|shadow|orient|sapphire)$/i;
+const COUL = { test: (x: string) => BASE.test(x) || C4.test(x) }, BASE = new RegExp(`^(?:${C2}|${C1})$`, "i"), SUITE = new RegExp(`^(?:${C3}|${C1}|sideral|désert|desert|natural|jais|pêche)$`, "i");
+const SYN: Record<string, string> = { sage: "sauge", starlight: "stellaire", midnight: "minuit", burgundy: "bordeaux", brown: "brun", lavender: "lavande", lavanda: "lavande", lila: "lilas", creme: "crème", sideral: "sidéral", jet: "noir" };
 const FR: Record<string, string> = { black: "noir", white: "blanc", grey: "gris", gray: "gris", silver: "argent", blue: "bleu", green: "vert", gold: "or", red: "rouge", pink: "rose", cream: "crème", mint: "menthe", navy: "marine", purple: "violet", yellow: "jaune", sand: "sable", copper: "cuivre", zwart: "noir", wit: "blanc", grijs: "gris", titanium: "titane" };
 const CODE = /^(?=.*\d)[A-Z0-9][A-Z0-9./-]{4,}$/;
 const MODE: Record<string, string[]> = { // rayon -> lectures permises
   "montres-connectees": ["mm", "co", "br"], smartphones: ["go", "co"], tablettes: ["go", "co", "po"], "ordinateurs-portables": ["go", "po", "cl", "pu"], televiseurs: ["tv"], consoles: ["go"],
   "litieres-chat": ["kg", "nc"], "croquettes-chat": ["kg", "nc"], "croquettes-chien": ["kg", "nc"], "patees-chat": ["kg", "nc"], "cartes-memoire": ["go"], stockage: ["go"], "jeux-pc": ["rien"],
 };
-const net = (t: string) => t.replace(/\s+/g, " ").replace(/\s+([,)])/g, "$1").replace(/\(\s*\)/g, " ").replace(/^[\s,/+–-]+|[\s,/+–-]+$/g, "").trim();
+const net = (t: string) => t.replace(/(?:\s\|)+(?=\s\||\s*$)/g, "").replace(/\s+/g, " ").replace(/\s+([,)])/g, "$1").replace(/\(\s*\)/g, " ").replace(/^[\s,/+–-]+|[\s,/+–-]+$/g, "").trim();
 export function lire(name: string, cat: string): Lu {
-  const m = MODE[cat] ?? [], axes: Lu["axes"] = {}; let t = name.replace(/\s+/g, " ").trim();
+  const m = MODE[cat] ?? [], axes: Lu["axes"] = {}; let t = name.replace(/\s+/g, " ").replace(/ PXM\b/, "").replace(/\b(noir|jet) de jais\b/i, "$1 jais").trim();
   if (m.includes("rien")) return { base: t, axes };
   const prend = (a: Axe, re: RegExp, f: (x: RegExpMatchArray) => string) => { const x = t.match(re); if (!x) return false; axes[a] = f(x); t = net(t.replace(re, " ")); return true; };
   if (m.includes("mm")) prend("Taille", /\b(\d{2}) ?mm\b/i, (x) => `${x[1]} mm`);
@@ -41,8 +45,18 @@ export function lire(name: string, cat: string): Lu {
     while (k > 1 && ok(w[k - 1], w[k - 2])) k--;
     while (k < end && !w[k].split("/").some((y) => COUL.test(y)) && !/^lumière$/i.test(w[k])) k++;
     // Le premier mot retiré doit être une couleur, et il doit rester un vrai nom.
-    if (k < end && k >= 2) { axes.Couleur = w.slice(k, end).join(" ").replace(/\//g, " / ").toLowerCase().split(" ").map((x) => FR[x] ?? x).join(" ").replace(/^./, (x) => x.toUpperCase()); t = net([...w.slice(0, k), queue].filter(Boolean).join(" ")); }
+    if (k < end && k > 2 && AVANT.test(w[k - 1])) k--;
+    if (k < end && k >= 2) { axes.Couleur = w.slice(k, end).join(" ").replace(/\//g, " / ").toLowerCase().split(" ").map((x) => FR[x] ?? SYN[x] ?? x).join(" ").replace("noir jais", "noir de jais").replace(/^./, (x) => x.toUpperCase()); t = net([...w.slice(0, k), queue].filter(Boolean).join(" ")); }
   }
   return { base: net(t), axes };
 }
 export const cle = (cat: string, brand: string | null | undefined, l: Lu) => `${cat}|${(brand ?? "").toLowerCase().replace(/ by anker/, "")}|${l.base.toLowerCase().normalize("NFD").replace(/[^a-z0-9"+]+/g, " ").trim()}`;
+// Fiches dont le nom complet est le même et dont rien ne dit ce qui change (bol : couleur ou taille absente du nom). Une seule carte pour elles : 556 modèles
+// occupaient 1 318 cartes identiques le 1/01/2027. Le nom doit désigner un vrai modèle : un chiffre, et 30 caractères ou deux magasins ; les prix restent proches.
+export const jumelles = (l: { name: string; price: number; merchant: string }[]) => { const ps = l.map((x) => x.price); return l.every((x) => /\d/.test(x.name) && (x.name.length >= 30 || new Set(l.map((y) => y.merchant)).size > 1)) && Math.max(...ps) <= 2.5 * Math.min(...ps); };
+// « Orange » chez un magasin et « Orange cosmique » chez un autre : la même couleur, si une seule nuance existe et si aucun magasin ne vend les deux.
+export function unirCouleurs(l: [string | undefined, string][]): Record<string, string> {
+  const c = [...new Set(l.map(([x]) => x).filter((x): x is string => !!x))], chez = (x: string) => new Set(l.filter(([y]) => y === x).map(([, m]) => m)), out: Record<string, string> = {};
+  for (const x of c) { const longs = c.filter((y) => y.startsWith(`${x} `)); if (longs.length === 1 && ![...chez(x)].some((m) => chez(longs[0]).has(m))) out[x] = longs[0]; }
+  return out;
+}

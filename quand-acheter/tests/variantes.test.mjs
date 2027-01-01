@@ -1,0 +1,41 @@
+// src/lib/axes.ts : lecture des noms, et modèles au nom identique réunis sous une carte. Cas réels du 1/01/2027.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { cle, jumelles, lire, unirCouleurs } from "../src/lib/axes.ts";
+const k = (n, c) => cle(c, "apple", lire(n, c));
+test("cas connus : couleurs et stockages lus, modèles voisins séparés", () => {
+  const S = "smartphones";
+  assert.equal(k("Apple iPhone 17 256 Go Sage", S), k("Apple iPhone 17 512 Go Noir", S));
+  assert.notEqual(k("Apple iPhone 17 Pro 256 Go Argent", S), k("Apple iPhone 17 Pro Max 256 Go Argent", S));
+  assert.notEqual(k("Apple iPhone 17 256 Go Noir", S), k("Apple iPhone 16 256 Go Noir", S));
+  assert.equal(lire("Apple iPhone 17 Pro 256 Go Orange Cosmique", S).axes.Couleur, "Orange cosmique");
+  assert.equal(lire("Xiaomi 17 512GB Zwart", S).axes.Stockage, "512 Go");
+  assert.equal(lire("Apple MacBook Air 13 Pouces 16 Go/512 Go Minuit QWERTY", "ordinateurs-portables").axes.Clavier, "QWERTY");
+});
+test("même nom complet : une seule carte, sauf nom trop vague ou prix sans rapport", () => {
+  const f = (name, price, merchant = "bol") => ({ name, price, merchant });
+  const V = "VONROC Perceuse-visseuse sans fil 20V, 19 positions de vis + position de";
+  assert.equal(jumelles([f(V, 37.95), f(V, 69.95)]), true);
+  assert.equal(jumelles([f(V, 37.95), f(V, 169.95)]), false);
+  assert.equal(jumelles([f("Bureau", 74.99), f("Bureau", 74.99)]), false);
+  assert.equal(jumelles([f("Casio Classic Collection", 40), f("Casio Classic Collection", 49.9)]), false);
+  // Deux magasins, même référence sous deux codes-barres.
+  assert.equal(jumelles([f("AEG TSK5O881DF", 658), f("AEG TSK5O881DF", 614, "coolblue")]), true);
+  assert.equal(jumelles([f("Lego Technic", 50), f("Lego Technic", 60, "coolblue")]), false);
+});
+test("couleurs des marchands : anglais, nuances et suffixes lus, pas de modèle à part", () => {
+  const S = "smartphones", c = (n, k = S) => lire(n, k).axes.Couleur;
+  assert.equal(k("APPLE IPHONE 17 256GB BLACK PXM", S), k("Apple iPhone 17 256 Go Blanc", S)); assert.equal(c("APPLE IPHONE 17 256GB BLACK PXM"), "Noir");
+  assert.equal(k("APPLE IPAD PRO 11 M5 (2025) 1 TO ARGENT | CELLULAR", "tablettes"), k("APPLE IPAD PRO 11 M5 (2025) 2 TO NOIR SIDERAL", "tablettes"));
+  assert.equal(c("Apple iPhone 17 256 Go Sage"), c("APPLE IPHONE 17 256GO SAUGE"));
+  assert.equal(c("Apple Watch Series 11 46 mm Noir de Jais", "montres-connectees"), "Noir de jais");
+  assert.equal(k("SAMSUNG GALAXY S26 ULTRA 5G 512GB COBALT VIOLET", S), k("Samsung Galaxy S26 Ultra 256 Go Noir 5G", S));
+  // Ce qui n'est pas une couleur reste dans le modèle.
+  for (const [a, b] of [["Samsung Galaxy A57 128GB Gris 5G Enterprise Edition", "Samsung Galaxy A57 128GB Gris 5G"], ["Google Pixel 10 Pro XL 256 Go Gris 5G", "Google Pixel 10 Pro 256 Go Gris 5G"]]) assert.notEqual(k(a, S), k(b, S));
+  assert.equal(lire("Brother LC-3217 Cartouche Cyan", "cartouches-encre").axes.Couleur, undefined);
+});
+test("« Orange » et « Orange cosmique » d'un même téléphone : un seul choix, sauf si un magasin vend les deux", () => {
+  assert.deepEqual(unirCouleurs([["Orange", "bol"], ["Orange cosmique", "coolblue"], ["Argent", "bol"]]), { Orange: "Orange cosmique" });
+  assert.deepEqual(unirCouleurs([["Bleu", "bol"], ["Bleu foncé", "bol"]]), {});
+  assert.deepEqual(unirCouleurs([["Bleu", "bol"], ["Bleu foncé", "coolblue"], ["Bleu clair", "coolblue"]]), {});
+});

@@ -20,13 +20,14 @@ test("fiches rangées, accessoires retirés avec redirection, second passage san
   fiche("coolblue-917061", "tablettes", "Apple Magic Keyboard Folio iPad"); // d'après config/rangement.mjs
   fiche("coolblue-894008", "televiseurs", "Vogel's Comfort 3465 OLED"); // accessoire
   fiche("bol-0195950644784", "smartphones", "iPhone 17 256 Go Sage"); fiche("coolblue-969425", "smartphones", "Apple iPhone 17 256 Go Vert"); // retirée au profit de son remplaçant
+  const u = path.join(data, "products", "coolblue-834911.json"); fs.writeFileSync(u, fs.readFileSync(u, "utf8").replace(`"gtin":null`, `"gtin":"205702018063705371"`));
   fiche("coolblue-4", "frigos-inconnu", "Hors du catalogue");
   for (const [f, v] of Object.entries({ offers: { seen: {}, map: {}, offers: { "coolblue-894008": { bol: {} } } }, anciens: {}, archives: { vu: {} }, bol: {}, nl: { rayons: {}, p: {} }, photos: {} })) fs.writeFileSync(path.join(data, `${f}.json`), JSON.stringify(v));
   fs.writeFileSync(path.join(racine, "worker", "retires.json"), JSON.stringify({ fiches: { be: { "tres-vieille": "produit-coolblue-894008" }, nl: {}, rayons: [], rayonsNl: [] } }));
   fs.writeFileSync(path.join(flux, "catalogue.json"), JSON.stringify({ genere: new Date().toISOString(), c: { [awin]: [["1", "Logitech G PRO X Casque Gamer", "Logitech", 84, url(834911), "i", "casques gamer", 1]] } }));
   const lancer = () => { const r = spawnSync(process.execPath, [SCRIPT, flux], { env: { ...process.env, QA_DONNEES: data }, encoding: "utf8" }); assert.equal(r.status, 0, r.stderr); return r.stdout; }, lire = (f) => JSON.parse(fs.readFileSync(path.join(racine, f), "utf8"));
   lancer();
-  const a = lire("data/products/coolblue-834911.json"); assert.equal(a.category, "casques-gaming"); assert.equal(a.slug, "produit-coolblue-834911"); assert.deepEqual(a.history, h);
+  const a = lire("data/products/coolblue-834911.json"); assert.equal(a.category, "casques-gaming"); assert.equal(a.gtin, "5702018063705"); assert.equal(a.slug, "produit-coolblue-834911"); assert.deepEqual(a.history, h);
   assert.equal(lire("data/products/coolblue-917061.json").category, "claviers-souris"); assert.equal(lire("data/products/coolblue-4.json").category, "frigos-inconnu");
   assert.ok(!fs.existsSync(path.join(data, "products", "coolblue-894008.json"))); assert.deepEqual(lire("data/offers.json").offers, {});
   const { fiches: F } = lire("worker/retires.json"); assert.equal(F.rayons[F.be["produit-coolblue-894008"]], "televiseurs"); assert.equal(F.be["produit-bol-0195950644784"], "produit-coolblue-969425"); assert.equal(F.be["tres-vieille"], F.be["produit-coolblue-894008"]);

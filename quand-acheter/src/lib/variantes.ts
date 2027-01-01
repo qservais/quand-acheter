@@ -2,7 +2,7 @@ import { live, withVerdict, type Product } from "./data";
 import { best } from "./offers";
 import { marqueDe } from "./marque";
 import { isolee, offreFiable } from "./prix-fiable";
-import { ORDRE, cle, lire, type Axe, type Lu } from "./axes";
+import { ORDRE, cle, jumelles, lire, unirCouleurs, type Axe, type Lu } from "./axes";
 // Réunit les versions d'un même modèle : taille, écran, stockage, 4G, couleur, bracelet…
 type V = { p: Product; l: Lu };
 export type Groupe = { id: string; base: string; list: V[] };
@@ -13,7 +13,8 @@ function tout(): Map<string, Groupe> {
   const g = new Map<string, V[]>(); for (const p of live()) { const l = lire(p.name, p.category), b = marqueDe(p), sans = b && l.base.toLowerCase().startsWith(`${b.toLowerCase()} `) ? l.base.slice(b.length + 1) : l.base, k = cle(p.category, b, { ...l, base: sans }); /* marque lue dans le nom (fiches bol sans marque) et retirée du modèle : une fiche bol rejoint les versions du même modèle */ g.set(k, [...(g.get(k) ?? []), { p, l }]); }
   cache = new Map(); let n = 0;
   for (const list of g.values()) {
-    if (list.length < 2 || new Set(list.map((x) => sig(x.l))).size < 2) continue;
+    if (list[0].p.category === "smartphones") { const u = unirCouleurs(list.map((x) => [x.l.axes.Couleur, x.p.merchant])); for (const x of list) { const c = x.l.axes.Couleur; if (c && u[c]) x.l.axes.Couleur = u[c]; } }
+    if (list.length < 2 || (new Set(list.map((x) => sig(x.l))).size < 2 && !jumelles(list.map(({ p }) => ({ name: p.name, price: p.history.at(-1)!.p, merchant: p.merchant }))))) continue;
     // Seule la couleur change et l'une n'en a pas : à prix très différents, ce sont sans doute deux modèles.
     const axes = ORDRE.filter((a) => new Set(list.map((x) => x.l.axes[a])).size > 1), ps = list.map((x) => x.p.history.at(-1)!.p);
     if (axes.length === 1 && axes[0] === "Couleur" && list.some((x) => !x.l.axes.Couleur) && Math.max(...ps) > Math.min(...ps) * 1.3) continue;

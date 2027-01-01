@@ -8,7 +8,7 @@ import { meta, MONTHS, rond } from "@/lib/data";
 import { anAchat } from "@/lib/events";
 import { members } from "@/lib/families";
 import { crumbs, date, itemList, ldJson } from "@/lib/market";
-import { page as share } from "@/lib/share";
+import { coherent, page as share } from "@/lib/share";
 import { basPart, bfElectro, generationsRayon, HUB, hubOk, marques, modeles, mois, moisCommun, rayonsElectro, rayonsRecents } from "@/lib/silo-electro";
 import { fenetreCourte, le } from "@/lib/soldes-silo";
 import { sansMarque } from "@/lib/titres";
@@ -20,8 +20,8 @@ const COURT = new Intl.DateTimeFormat("fr-BE", { month: "short", timeZone: "UTC"
 const p100 = (x: number) => `${Math.round(x * 100)} %`;
 export function generateMetadata() {
   const r = rayonsElectro(), n = r.reduce((s, x) => s + x.n, 0), t = `Quand acheter son électroménager en ${anAchat()} ? Bons mois et prix du jour`, mc = moisCommun();
-  return { ...share({ title: t, absolute: sansMarque(t, SITE_NAME), path: HUB, img: "quand-acheter",
-    description: `${r.map((x) => x.c.name.toLowerCase()).join(", ").replace(/, ([^,]+)$/, " et $1").replace(/^./, (x) => x.toUpperCase())} : ${n} modèles suivis chaque jour en Belgique.${mc ? ` Repère habituel, pas encore mesuré : ${MONTHS[mc[0] - 1]} dans ${mc[1]} rayons sur ${r.length}.` : ""} Prix par marque et écart entre générations.` }), robots: { index: hubOk(), follow: true } };
+  return coherent({ ...share({ title: t, absolute: sansMarque(t, SITE_NAME), path: HUB, img: "quand-acheter",
+    description: `${r.map((x) => x.c.name.toLowerCase()).join(", ").replace(/, ([^,]+)$/, " et $1").replace(/^./, (x) => x.toUpperCase())} : ${n} modèles suivis chaque jour en Belgique.${mc ? ` Repère habituel, pas encore mesuré : ${MONTHS[mc[0] - 1]} dans ${mc[1]} rayons sur ${r.length}.` : ""} Prix par marque et écart entre générations.` }), robots: { index: hubOk(), follow: true } });
 }
 export default function Page() {
   const r = rayonsElectro(), recents = rayonsRecents(), n = r.reduce((s, x) => s + x.n, 0), fiches = r.reduce((s, x) => s + x.fiches, 0), mc = moisCommun(), m = new Date().getUTCMonth() + 1;

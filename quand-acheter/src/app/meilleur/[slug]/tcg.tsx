@@ -4,7 +4,7 @@ import { meta, MONTHS, rond } from "@/lib/data";
 import { facts, price, type Item } from "@/lib/collections";
 import { best } from "@/lib/offers";
 import { date } from "@/lib/market";
-import { page as share } from "@/lib/share";
+import { coherent, page as share } from "@/lib/share";
 import { pagesCoffrets } from "@/lib/coffrets";
 import { asiatique, edition, EDITIONS, FORMATS, formatTcg, pagesDuJeu, type PageTcg } from "@/lib/tcg-pages";
 const liste = (l: string[]) => l.join(", ").replace(/, ([^,]+)$/, " et $1");
@@ -14,7 +14,7 @@ export const metaTcg = (x: PageTcg) => {
   const f = facts(x.items), dont = f.low.length ? `, dont ${f.low.length} au plus bas prix connu` : "", n = f.here.length, fm = FORMATS.filter((k) => f.here.some((p) => formatTcg(p) === k.id)).map((k) => k.mot);
   const description = x.fmt ? `${n} ${mot(x)} ${x.jeu.nom} en stock en Belgique, de ${rond(f.min!)} à ${rond(f.max!)}${dont}. Prix du jour comparés entre marchands, édition indiquée quand le nom la donne.`
     : `${n} produits scellés ${x.h1} en stock en Belgique, de ${rond(f.min!)} à ${rond(f.max!)}${dont}${fm.length ? ` : ${liste(fm)}` : ""}. Prix du jour comparés entre marchands.`;
-  return { ...share({ title: x.title, description, path: x.path, img: `meilleur-${x.slug}` }), robots: { index: x.ok, follow: true } };
+  return coherent({ ...share({ title: x.title, description, path: x.path, img: `meilleur-${x.slug}` }), robots: { index: x.ok, follow: true } });
 };
 export default function TcgPage({ x }: { x: PageTcg }) {
   const c = x.c, f = facts(x.items), day = meta().lastRun?.slice(0, 10) ?? "", mois = liste(c.bestMonths.map((m) => MONTHS[m - 1]));

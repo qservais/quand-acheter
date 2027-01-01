@@ -1,6 +1,6 @@
 import Facts from "@/components/Facts";
 import { duels } from "@/lib/versus";
-import { page as share } from "@/lib/share";
+import { coherent, page as share } from "@/lib/share";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Name from "@/components/Name";
@@ -101,7 +101,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     description: tenir([ref, min ? [`Prix du ${jour} dès ${rond(min)}${bas ? `, ${bas} au plus bas après une baisse` : ""}.`, `Prix du ${jour} dès ${rond(min)}.`] : "",
       sansMois(f.slug) ? `Prix des ${f.name} relevés chaque jour.` : [`Mois habituellement favorables pour acheter ${f.one} : ${mois} (repère habituel).`, `Mois habituellement favorables : ${mois} (repère habituel).`], "Courbe de prix de chaque modèle."]), path: `/quand-acheter/${f.slug}/`, img: `quand-${f.slug}` });
   // Famille sous le seuil d’un silo (lib/indexee) : en ligne, hors index et hors plan du site.
-  return indexee(f) ? m : { ...m, robots: { index: false, follow: true } };
+  return indexee(f) ? m : coherent({ ...m, robots: { index: false, follow: true } });
 }
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const f = get((await params).slug); if (!f) notFound();

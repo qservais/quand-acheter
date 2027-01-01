@@ -7,12 +7,12 @@ import { offers } from "@/lib/offers";
 import { off } from "@/lib/collections";
 import { magasin, magasins } from "@/lib/magasins";
 import { magasinBF } from "@/lib/black-friday";
-import { page as share } from "@/lib/share";
+import { coherent, page as share } from "@/lib/share";
 export const dynamicParams = false;
 export const generateStaticParams = () => magasins().map((m) => ({ slug: m.slug }));
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const m = magasin((await params).slug); if (!m) return {};
-  return { ...share({ title: `${m.name} : vrais prix et promos du jour en Belgique`, description: m.moins.length ? `${m.items.length.toLocaleString("fr-BE")} produits ${m.name} en stock, prix relevés chaque jour. ${m.name} est le moins cher sur ${m.moins.length} d’entre eux${m.baisses.length ? `, ${m.baisses.length} en vraie promo` : ""}.` : `${m.items.length.toLocaleString("fr-BE")} produits ${m.name} en stock, prix relevés chaque jour en Belgique, avec leur plus bas prix connu.`, path: m.path, img: `magasin-${m.slug}` }), robots: { index: m.ok, follow: true } };
+  return coherent({ ...share({ title: `${m.name} : vrais prix et promos du jour en Belgique`, description: m.moins.length ? `${m.items.length.toLocaleString("fr-BE")} produits ${m.name} en stock, prix relevés chaque jour. ${m.name} est le moins cher sur ${m.moins.length} d’entre eux${m.baisses.length ? `, ${m.baisses.length} en vraie promo` : ""}.` : `${m.items.length.toLocaleString("fr-BE")} produits ${m.name} en stock, prix relevés chaque jour en Belgique, avec leur plus bas prix connu.`, path: m.path, img: `magasin-${m.slug}` }), robots: { index: m.ok, follow: true } });
 }
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const m = magasin((await params).slug); if (!m) notFound();

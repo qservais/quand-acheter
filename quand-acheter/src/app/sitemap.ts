@@ -26,10 +26,11 @@ import { coffrets, pagesCoffrets } from "@/lib/coffrets";
 import { pagesTcg } from "@/lib/tcg-pages";
 import { ensembleOk, jeux, RACINE as SORTIES } from "@/lib/tcg-sorties";
 import { STORE } from "../../config/extension.mjs";
+import { LETTRE } from "../../config/lettre.mjs";
 export default function sitemap(): MetadataRoute.Sitemap {
   const u = (p: string) => `${SITE_URL}${p}/`, all = latestAll(), guides = GUIDES.map((g) => g.updated).sort().at(-1);
   return [...["", "/produits", "/baisses", "/barometre", "/quand-acheter", "/moins-cher", "/cyber-monday", "/soldes", "/idees-cadeaux", "/cuisine", "/comparer", "/marque", "/magasin", "/meilleur"].map((x) => ({ url: u(x), lastModified: all })),
-    ...["/calendrier", "/ajouter", "/contact", "/a-propos", "/methodologie", "/mentions-legales", "/confidentialite", "/robot", ...(STORE ? ["/extension"] : [])].map((x) => ({ url: u(x) })), { url: u("/guides"), lastModified: guides },
+    ...["/calendrier", "/ajouter", "/contact", "/a-propos", "/methodologie", "/mentions-legales", "/confidentialite", "/robot", "/assistant", ...(LETTRE.fr.liste && LETTRE.fr.modele ? ["/newsletter"] : []), ...(STORE ? ["/extension"] : [])].map((x) => ({ url: u(x) })), { url: u("/guides"), lastModified: guides },
     ...categories.map((c) => ({ url: u(`/meilleur-moment-pour-acheter/${c.slug}`), lastModified: latest(byCategory(c.slug)) })),
     // wanneerkopen.com, déclassé pendant la mise à jour anti-spam de Google des 8-9 décembre 2026 : les gabarits néerlandais les plus minces (soldes par rayon, sélections) restent en ligne mais fermés aux moteurs.
     ...((LANGUE as string) === "nl" ? [] : rayonsSoldes().map((c) => ({ url: u(`/soldes/${c.slug}`), lastModified: latest(byCategory(c.slug)) }))),

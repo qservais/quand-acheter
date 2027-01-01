@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import Name from "./Name";
 import Select, { type Opt } from "./Select";
 import { rangs } from "@/lib/tri";
 import { modale } from "@/lib/feuille-modale";
@@ -13,17 +14,25 @@ function Pick({ name, label, value, options, onChange }: { name: string; label: 
 }
 // Repères propres à un rayon (format, âge, besoin…) : chaque fiche porte les siens dans data-f.
 export type Repere = { id: string; nom: string; opts: Opt[] };
+// Un modèle au-delà des 240 de la page (/api/rayon-suite/<rayon>.json).
+export type Suite = [slug: string, nom: string, image: string, prix: number, marque: string, stock: 0 | 1, baisse: number, reperes: string, magasin: string, versions: number, plusBas: number];
+const EUR = new Intl.NumberFormat("fr-BE", { style: "currency", currency: "EUR" });
 // Tri et filtres d'un rayon. Sans JavaScript, la liste complète reste dans son ordre d'origine.
 // Les choix vivent dans l'adresse (?tri=prix&marque=Samsung&stock=1&max=300, plus un paramètre par repère) : un rayon filtré se partage,
 // se recharge et se retrouve tel quel au retour arrière depuis une fiche. replaceState : pas d'entrée d'historique en plus.
-// total : nombre de modèles du rayon quand la grille n'en montre qu'une partie (240 au plus), pour ne pas contredire les compteurs du haut.
-export default function Sort({ brands, id, tri: premier, reperes = [], total }: { brands: string[]; id: string; tri?: string; reperes?: Repere[]; total?: number }) {
+// total : nombre de modèles du rayon quand la page n'en écrit qu'une partie (240 au plus) ; suite : le rayon dont les autres modèles
+// arrivent dès qu'on trie, filtre ou arrive au bout de la liste, pour que les choix portent sur tout le rayon.
+export default function Sort({ brands, id, tri: premier, reperes = [], total, suite }: { brands: string[]; id: string; tri?: string; reperes?: Repere[]; total?: number; suite?: string }) {
   const [rep, setRep] = useState<Record<string, string>>({}), tri = premier ? [{ v: "", l: premier }, ...TRI.slice(1)] : TRI;
   const [ready, setReady] = useState(false), [by, setBy] = useState(""), [brand, setBrand] = useState(""), [stock, setStock] = useState(false), [max, setMax] = useState(0), [n, setN] = useState(0), [prix, setPrix] = useState<number[]>([]), [montres, setMontres] = useState(0), [lim, setLim] = useState(PAS), [plus, setPlus] = useState<HTMLElement | null>(null);
   useEffect(() => { const q = new URLSearchParams(location.search), t = q.get("tri") ?? "", m = q.get("marque") ?? "", x = Number(q.get("max")) || 0, r: Record<string, string> = {};
     for (const p of reperes) { const v = q.get(p.id); if (v && p.opts.some((o) => o.v === v)) r[p.id] = v; }
     if (TRI.some((o) => o.v === t)) setBy(t); if (brands.includes(m)) setBrand(m); if (x > 0) setMax(x); setStock(q.get("stock") === "1"); setRep(r);
     setReady(true); setPlus(document.getElementById(`${id}-plus`)); const ps = [...document.querySelectorAll<HTMLElement>(`#${id} .product`)].map((e) => Number(e.dataset.p)); setPrix(ps.filter((x) => x > 0).sort((a, b) => a - b)); setMontres(ps.length); }, [id]);
+  const [autres, setAutres] = useState<Suite[] | null>(null), [grille, setGrille] = useState<HTMLElement | null>(null), demande = useRef(false);
+  const incomplet = !!suite && !!total && montres > 0 && total > montres && !autres, appel = incomplet && (!!by || !!brand || stock || !!max || Object.values(rep).some(Boolean) || lim + PAS * 2 >= montres);
+  useEffect(() => { if (!appel || demande.current) return; demande.current = true; const el = document.getElementById(id), la = new Set([...(el?.querySelectorAll(".product") ?? [])].map((e) => e.getAttribute("href")));
+    fetch(`/api/rayon-suite/${suite}.json`).then((r) => r.ok ? r.json() as Promise<Suite[]> : Promise.reject(r.status)).then((l) => { const x = l.filter((s) => !la.has(`/produit/${s[0]}/`)); setGrille(el); setAutres(x); setMontres((m) => m + x.length); setPrix((p) => [...p, ...x.map((s) => s[3]).filter((y) => y > 0)].sort((a, b) => a - b)); }).catch(() => { demande.current = false; }); }, [appel, suite, id, by, brand, stock, max, rep, lim]);
   useEffect(() => { setLim(PAS); }, [by, brand, stock, max, rep]);
   useEffect(() => { if (!ready) return;
     const u = new URL(location.href), pose = (k: string, v: string) => { if (v) u.searchParams.set(k, v); else u.searchParams.delete(k); };
@@ -42,7 +51,7 @@ export default function Sort({ brands, id, tri: premier, reperes = [], total }: 
       e.style.order = by ? String(k ? 2 * rg[k.i] + 1 : 2 * els.length + 1) : filtre && keep.filter((x) => !x.e.hidden && x.e.compareDocumentPosition(e) & Node.DOCUMENT_POSITION_FOLLOWING).length < n ? "3" : ""; });
     // Filtre actif : le bloc du rayon (gabarit, besoin) passe après la liste, pour ne pas laisser croire qu'il ne reste que deux produits.
     document.getElementById(id)?.toggleAttribute("data-filtre", filtre);
-    setN(keep.length); }, [ready, by, brand, stock, max, id, lim, rep]);
+    setN(keep.length); }, [ready, by, brand, stock, max, id, lim, rep, autres]);
   const pan = useRef<HTMLDivElement>(null);
   // Le panneau lui-même prend le focus à l'ouverture : pas d'anneau sur « Fermer ».
   useEffect(() => { const p = pan.current; if (!p) return; p.setAttribute("autofocus", ""); return modale(p); }, [ready]);
@@ -55,7 +64,7 @@ export default function Sort({ brands, id, tri: premier, reperes = [], total }: 
   const marques: Opt[] = [{ v: "", l: "Toutes" }, ...brands.map((b) => ({ v: b, l: b }))], budgets: Opt[] = [{ v: "0", l: "Tous" }, ...steps.map((x) => ({ v: String(x), l: `Jusqu’à ${x.toLocaleString("fr-BE")} €` }))];
   const choisis = Object.values(rep).filter(Boolean).length, on = Number(!!by) + Number(!!brand) + Number(!!max) + Number(stock) + choisis, clear = () => { setBy(""); setBrand(""); setMax(0); setStock(false); setRep({}); };
   const opts = (r: Repere): Opt[] => [{ v: "", l: "Tous" }, ...r.opts], pose = (k: string) => (v: string) => setRep({ ...rep, [k]: v });
-  // Les filtres ne portent que sur les fiches de la grille (240 au plus) : le compteur le dit quand le rayon en a davantage.
+  // Tant que la suite du rayon n'est pas arrivée, les filtres ne portent que sur les fiches de la page : le compteur le dit.
   const filtre = on > Number(!!by), puces: [string, () => void][] = [...reperes.filter((r) => rep[r.id]).map((r): [string, () => void] => [r.opts.find((o) => o.v === rep[r.id])?.l ?? r.nom, () => pose(r.id)("")]), ...(brand ? [[brand, () => setBrand("")] as [string, () => void]] : []), ...(max ? [[`Jusqu’à ${max.toLocaleString("fr-BE")} €`, () => setMax(0)] as [string, () => void]] : []), ...(stock ? [["En stock", () => setStock(false)] as [string, () => void]] : [])];
   const count = on && filtre && total && total > montres ? `${n} sur les ${montres} premiers modèles` : !on && total && total > n ? `${n} sur ${total.toLocaleString("fr-BE")} modèles` : `${n} produit${n > 1 ? "s" : ""}`;
   return (<>
@@ -83,5 +92,9 @@ export default function Sort({ brands, id, tri: premier, reperes = [], total }: 
       </div>
       <div className="fp-end"><button type="button" className="fp-c" onClick={clear} disabled={!on}>Effacer</button><button type="button" className="btn" popoverTarget="filtres" popoverTargetAction="hide" aria-live="polite">{n ? `Voir ${n > 1 ? "les " : ""}${count}` : "Aucun produit"}</button></div>
     </div></div>
+    {grille && autres && createPortal(autres.map(([s, nom, img, p, m, st, d, f, mag, v, bas]) => <a key={s} href={`/produit/${s}/`} className="product" hidden data-p={p} data-b={m} data-s={st} data-d={d} data-f={f}>
+      <span className="shot">{img && <img src={img} alt="" loading="lazy" decoding="async" width={500} height={500} />}{!st && <span className="tag none">Indisponible</span>}</span>
+      <span className="line1"><Name name={nom} note={v > 1 ? `${v} versions` : undefined} /><b>{v > 1 && <small className="des">dès </small>}{EUR.format(p)}</b></span>
+      <span className="pc-bas">{mag && <span className="pc-mag">{mag} · </span>}<span>Plus bas relevé</span> <b>{EUR.format(bas)}</b></span></a>), grille)}
     {plus && n > lim && createPortal(<p className="all"><button type="button" className="btn" onClick={() => setLim(lim + PAS * 2)}>Voir plus <small>{Math.min(lim, n)} sur {n}</small></button></p>, plus)}</>);
 }

@@ -64,6 +64,13 @@ export const PATCHS = [
   ["src/components/Search.tsx", "<a href={p.href}>", "<a href={`/fr${p.href}`}>"],
   ["src/components/Filter.tsx", "href={p.href}>", "href={`/fr${p.href}`}>"],
   ["src/components/TabBar.tsx", 'h === "/" ? p === "/"', 'h === "/fr/" ? p === "/fr/"'],
+  // Suite des grands rayons : offres qui livrent la France, comme ProductCard ci-dessous.
+  ["src/components/Sort.tsx", "fetch(`/api/rayon-suite/${suite}.json`)", "fetch(`/fr/api/rayon-suite/${suite}.json`)"],
+  ["src/components/Sort.tsx", "<b>{v > 1 && <small className=\"des\">dès </small>}{EUR.format(p)}</b>", "{mag ? <b>{v > 1 && <small className=\"des\">dès </small>}{EUR.format(p)}</b> : <b><small className=\"des\">Voir les boutiques</small></b>}"],
+  ["src/components/Sort.tsx", "<span>Plus bas relevé</span>", "<span>Plus bas en Belgique</span>"],
+  ["src/components/Sort.tsx", "{!st && <span", "{!st && mag && <span"],
+  ["src/lib/cartes-rayon.ts", 'import { best } from "./offers";', 'import { best } from "./offers";\nimport { offresPays } from "./fiche-pays";'],
+  ["src/lib/cartes-rayon.ts", "const o = best(p), g", "const o = offresPays(p)[0] ?? { stock: false, price: p.v.current, name: \"\" }, g"],
   // Noms de rayons à la française partout (pas seulement sur les pages qui chargent fr.css).
   ["src/components/Menu.tsx", "const Nom = ({ t }: { t: string }) => { const f = motFr(t); return f === t ? t : <><span className=\"mot-be\">{t}</span><span className=\"mot-fr\">{f}</span></>; };", "const Nom = ({ t }: { t: string }) => motFr(t);"],
   // Cartes produit : prix de la meilleure offre livrable en France ; sans elle, pas de prix (jamais Bol ni Coolblue).

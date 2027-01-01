@@ -80,7 +80,7 @@ export const MOTS_RAYON = [
   ["powerbanks", /\b(?:batteries? externes?|power ?banks?)\b/],
   ["routeurs", /\b(?:routeurs?|repeteurs?(?: wifi)?|wifi|routers?|wifi ?versterkers?|mesh)\b/],
   ["consoles", /\b(?:consoles?(?: de jeux?)?|spelconsoles?|spelcomputers?)\b/],
-  ["jeux-video", /\b(?:jeux? (?:videos?|ps5|ps4|switch|xbox)|(?:ps5|switch|video) ?games?|video ?spellen|videogames?)\b/],
+  ["jeux-video", /\b(?:jeux? (?:videos?|ps5|ps4|switch|xbox)|(?:ps5|ps4|switch|video|nintendo) ?(?:games?|spelletjes|spellen)|video ?spellen|videogames?)\b/],
   ["appareils-photo", /\b(?:appareils? photos?|reflex|fototoestel(?:len)?|cameras?|systeemcameras?)\b/],
   ["appareils-instantanes", /\b(?:appareils? photos? instantanes?|instant ?cameras?|polaroids?)\b/],
   ["objectifs", /\b(?:objectifs?(?: photos?)?|lens|lenzen)\b/],

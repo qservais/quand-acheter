@@ -1,10 +1,10 @@
 "use client";
-import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type MouseEvent } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent, type MouseEvent } from "react";
 import { query } from "@/lib/search";
 import type { Souvent } from "@/lib/souvent";
 import { ouvrir, tel } from "@/lib/ouvrir";
 import type { Codes, Compact } from "@/lib/index-recherche";
-import { chercher, ouvrirCodes, ouvrirIndex, preparer, ressembleCode, type Db, type Repertoire } from "@/lib/resultats";
+import { chercher, ouvrirCodes, ouvrirIndex, preparer, type Db, type Repertoire } from "@/lib/resultats";
 import { fine } from "@/lib/typo";
 export { parModele, type Db, type Item, type Page } from "@/lib/resultats";
 let load: Promise<Db> | null = null;
@@ -12,11 +12,10 @@ export const index = () => (load ??= fetch("/api/recherche.json").then((r) => r.
 // Codes-barres et références : demandés seulement quand la recherche ressemble à un code. Sans eux, la recherche par nom marche toujours.
 let cods: Promise<Repertoire | null> | null = null;
 const codes = () => (cods ??= Promise.all([index(), fetch("/api/codes.json").then((r) => r.json() as Promise<Codes>)]).then(([db, c]) => ouvrirCodes(c, db)).catch(() => { cods = null; return null; }));
-// undefined : en cours ; null : indisponibles.
-export function useCodes(q: string): Repertoire | null | undefined {
-  const [r, setR] = useState<Repertoire | null | undefined>(undefined), utile = ressembleCode(q);
-  useEffect(() => { if (!utile || r) return; let la = true; codes().then((x) => { if (la) setR(x); }); return () => { la = false; }; }, [utile, r]);
-  return r;
+// Répertoire (undefined : pas encore là ; null : indisponible) et de quoi le demander.
+export function useCodes(): [Repertoire | null | undefined, () => void] {
+  const [r, setR] = useState<Repertoire | null | undefined>(undefined);
+  return [r, useCallback(() => { codes().then(setR); }, [])];
 }
 // Recherches récentes (ce navigateur seulement) : les 5 dernières pages ouvertes depuis la recherche.
 type Recent = { h: string; l: string };
@@ -32,7 +31,7 @@ function clavier(e: KeyboardEvent<HTMLFormElement>, q: string, vider: () => void
   else if (e.key === "Escape" && f.id === "f-hq") { e.preventDefault(); if (q) { vider(); champ.focus(); } else (document.activeElement as HTMLElement)?.blur(); }
 }
 export default function Search({ id = "q", souvent = [] }: { id?: string; souvent?: Souvent }) {
-  const [q, setQ] = useState(""), [db, setDb] = useState<Db | null>(null), [rec, setRec] = useState<Recent[]>([]), [panne, setPanne] = useState(false), repertoire = useCodes(q);
+  const [q, setQ] = useState(""), [db, setDb] = useState<Db | null>(null), [rec, setRec] = useState<Recent[]>([]), [panne, setPanne] = useState(false), [repertoire, demander] = useCodes();
   const start = () => { if (db) return; index().then((x) => { setPanne(false); setDb(x); }, () => setPanne(true)); };
   // Souris : l'index (plus d'1 Mo) ne part que si le pointeur reste un instant sur le champ, pas au simple passage.
   const survol = useRef<ReturnType<typeof setTimeout>>(undefined), attendre = () => { if (db) return; clearTimeout(survol.current); survol.current = setTimeout(start, 150); }, quitter = () => clearTimeout(survol.current);
@@ -42,7 +41,8 @@ export default function Search({ id = "q", souvent = [] }: { id?: string; souven
   const idx = useMemo(() => db ? preparer(db) : null, [db]);
   const link = /^(https?:\/\/|www\.)\S+\.\S+/i.test(q.trim()) && q.length < 601;
   const w = query(q), r = useMemo(() => db && idx && !link ? chercher(q, db, idx, repertoire ?? null) : null, [q, db, idx, repertoire, link]);
-  const list = r?.list ?? [], exact = r?.exact ?? true, pg = (r?.pages ?? []).slice(0, 2), attente = !idx || !!r?.attendCodes && repertoire === undefined && !list.length;
+  const attend = !!r?.attendCodes && repertoire === undefined; useEffect(() => { if (attend) demander(); }, [attend, demander]);
+  const list = r?.list ?? [], exact = r?.exact ?? true, pg = (r?.pages ?? []).slice(0, 2), attente = !idx || attend && !list.length;
   const pop = id === "dq", vignettes = pop || tete, max = pop ? 14 : 8;
   // En-tête : « / » ou Ctrl/Cmd + K place le curseur dans la recherche, depuis n'importe où sur la page.
   useEffect(() => { if (!tete) return; const k = (e: globalThis.KeyboardEvent) => { const t = e.target as HTMLElement, champ = document.getElementById(id) as HTMLInputElement | null;

@@ -60,7 +60,9 @@ export function ouvrirCodes(c: Codes, db: Db): Repertoire | null {
 const estEan = (q: string) => /^[\d\s.-]{8,20}$/.test(q.trim()) && /^\d{8,14}$/.test(code(q));
 // Une référence mêle lettres et chiffres (« SM-S948B ») ou n'est qu'une longue suite de chiffres.
 const jetons = (q: string) => [q, ...q.split(/\s+/)].map(code).filter((x, i, l) => l.indexOf(x) === i && x.length >= 5 && /\d/.test(x) && (/[A-Z]/.test(x) || x.length >= 6));
-export const ressembleCode = (q: string) => estEan(q) || jetons(q).length > 0;
+const ressembleCode = (q: string) => estEan(q) || jetons(q).length > 0;
+// Un mot à lui seul en forme de code (« SM-S948B »), pas « iphone 17 » ni un budget.
+const motCode = (q: string) => estEan(q) || q.split(/\s+/).some((x) => jetons(x).length > 0);
 export function parCode(q: string, r: Repertoire): number[] {
   if (estEan(q)) { const l = r.ean.get(code(q).replace(/^0+/, "")); if (l) return l; }
   for (const j of jetons(q)) { const l = r.ref.get(j); if (l) return l; }
@@ -75,7 +77,7 @@ function rayons(q: string) {
   if (!l.length) for (const [s, re] of MODELES) if (re.test(q)) l.push(s);
   return { texte: t, slugs: l };
 }
-export type Resultat = { list: Ligne[]; tous: Item[]; exact: boolean; pages: Page[]; code: boolean; min: number; max: number; attendCodes: boolean };
+export type Resultat = { list: Ligne[]; tous: Item[]; exact: boolean; pages: Page[]; code: boolean; min: number; max: number; attendCodes: boolean }; // attendCodes : les codes changeraient la réponse, les charger
 export function chercher(demande: string, db: Db, p: Prepare, codes: Repertoire | null = null): Resultat {
   const b = budget(demande), vide: Resultat = { list: [], tous: [], exact: true, pages: [], code: false, min: b.min, max: b.max, attendCodes: false };
   const libre = ressembleCode(demande), w = query(b.q);
@@ -86,7 +88,7 @@ export function chercher(demande: string, db: Db, p: Prepare, codes: Repertoire 
   if (estEan(demande)) return { ...vide, exact: false, attendCodes: !codes }; // code inconnu : rien, plutôt que des produits dont un nombre ressemble
   const r = noms(b.q, w, db, p, b.min, b.max), fort = w.filter((x) => !FAIBLES.test(x));
   const pages = r.exact ? db.pages.map((g, i) => ({ g, s: score(fort.length ? fort : w, p.pages[i], true), n: p.pages[i].length })).filter((x) => x.s > 0).sort((x, y) => y.s - x.s || x.n - y.n).slice(0, 3).map((x) => x.g) : [];
-  return { ...vide, list: lignes(r.list, w), tous: r.list, exact: r.exact, pages, attendCodes: !codes && libre };
+  return { ...vide, list: lignes(r.list, w), tous: r.list, exact: r.exact, pages, attendCodes: !codes && libre && (!r.exact || motCode(demande)) };
 }
 function lignes(l: Item[], w: string[], code = false): Ligne[] {
   const m = parModele(l, code); if (code) return m;
@@ -102,16 +104,18 @@ function noms(q: string, tousMots: string[], db: Db, p: Prepare, min: number, ma
   const essai = (fautes: boolean) => {
     const f = w.map((x, i) => forces(x, voc, i === w.length - 1, fautes)), fd = doux.map((x) => forces(x, voc, false, false));
     // Rareté de chaque mot : un mot que tout le catalogue porte ne suffit pas à rapprocher un produit.
-    const poids = f.map((t) => { let n = 0; for (let i = 0; i < t.length; i++) if (t[i]) n += vus[i]; return Math.log((total + 1) / (Math.min(n, total) + 1)) + 0.1; }), somme = poids.reduce((a, x) => a + x, 0);
+    const poids = f.map((t) => { let n = 0; for (let i = 0; i < t.length; i++) if (t[i]) n += vus[i]; return Math.log((total + 1) / (Math.min(n, total) + 1)) + 0.1; }), somme = poids.reduce((a, x) => a + x, 0), connus = f.filter((t) => t.some((v) => v > 0)).length;
     const plein: { x: Item; s: number }[] = [], proche: { x: Item; s: number }[] = [];
     for (let k = 0; k < total; k++) { const x = db.items[k]; if (max && (!x.stock || x.p > max) || min && x.p < min) continue;
-      const l = fiches[k], chez = vise.has(x.c); let s = 0, pris = 0, tenus = 0;
+      const l = fiches[k], chez = vise.has(x.c); let s = 0, pris = 0, tenus = 0, duRayon = false;
       for (let j = 0; j < w.length; j++) { let g = 0; const t = f[j]; for (let i = 0; i < l.length; i++) { const v = t[l[i]]; if (v) { const y = v + (i < nom[k] ? Math.max(0, 4 - i) : 0); if (y > g) g = y; } }
-        if (chez && acquis[j] && g < 12) g = 12; if (g) { s += g; pris += poids[j]; tenus++; } }
+        if (chez && acquis[j]) { duRayon = true; if (g < 12) g = 12; } if (g) { s += g; pris += poids[j]; tenus++; } }
       if (!tenus) continue; if (tenus < w.length && plein.length) continue;
       let plus = (x.stock ? 3 : 0) + (x.sur ? 1 : 0) + (chez ? 6 : 0) - nom[k] * 0.05; for (const t of fd) for (let i = 0; i < l.length; i++) if (t[l[i]] >= 6) { plus += 2; break; }
       if (tenus === w.length) plein.push({ x, s: s / w.length + plus - (w.some((y) => CHIFFRES.test(y)) ? 4 * voisin(w, Array.from(l.subarray(0, nom[k]), (i) => voc[i])) : 0) });
-      else if (pris >= somme * 0.5 || (chez && tenus > 1)) proche.push({ x, s: 20 * pris / somme + s / w.length + plus }); }
+      // Les plus proches : le rayon demandé d'abord ; ailleurs, au moins la moitié de ce qui est demandé, mots inconnus du catalogue mis à part
+      // (« iphone reconditionné » montre les iPhone).
+      else if (duRayon || pris >= somme * 0.5 || (connus && tenus === connus)) proche.push({ x, s: 20 * pris / somme + s / w.length + plus + (duRayon ? 20 : 0) }); }
     return { plein, proche };
   };
   const trie = (l: { x: Item; s: number }[]) => l.sort((x, y) => y.s - x.s).map((x) => x.x);

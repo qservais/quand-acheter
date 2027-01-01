@@ -1,6 +1,7 @@
 import { category, deal, eur, inStock, live, navCategories, withVerdict } from "./data";
 import { marqueDe } from "./marque";
 import { best, offers } from "./offers";
+import { murie } from "./murie";
 import { split } from "./title";
 import { chefs } from "./variantes";
 export type Item = ReturnType<typeof withVerdict>;
@@ -16,7 +17,7 @@ export const solo = (l: Item[]) => { l = chefs(l); const seen = new Set<string>(
 const all = () => live().map(withVerdict);
 // Une marque, une page : « Asus » et « ASUS », « DeLonghi » et « De’Longhi », les gammes (« Royal Canin Size ») avec leur marque.
 const GAMME: Record<string, string> = { soundcorebyanker: "soundcore", ecovacsrobotics: "ecovacs", royalcaninbreed: "royalcanin", royalcanincarenutrition: "royalcanin", royalcaninsize: "royalcanin", royalcaninveterinarydiet: "royalcanin", almonature70g: "almonature", hillsprescriptiondiet: "hills", hillsscienceplan: "hills", elemgardentechnic: "elem", escalopro: "escalo", stanleyfatmax: "stanley" };
-const NOM: Record<string, string> = { asus: "Asus", blackdecker: "Black+Decker", ecovacs: "Ecovacs", karcher: "Kärcher", delonghi: "De’Longhi", insta360: "Insta360", royalcanin: "Royal Canin", almonature: "Almo Nature", hills: "Hill’s", soundcore: "Soundcore" };
+const NOM: Record<string, string> = { asus: "Asus", blackdecker: "Black+Decker", ecovacs: "Ecovacs", karcher: "Kärcher", delonghi: "De’Longhi", insta360: "Insta360", royalcanin: "Royal Canin", almonature: "Almo Nature", hills: "Hill’s", soundcore: "Soundcore", hyperx: "Hyper X" /* adresse en ligne : /marque/hyper-x/ */ };
 export const cle = (b: string) => { const k = b.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]/g, ""); return GAMME[k] ?? k; };
 export const nomMarque = (b: string) => NOM[cle(b)] ?? b.trim();
 const BUDGETS: Record<string, number[]> = { smartphones: [200, 300, 400, 500, 800], televiseurs: [500, 800, 1000, 1500], "ordinateurs-portables": [500, 800, 1000, 1500], "ecouteurs-casques": [100, 150, 200], tablettes: [300, 500, 800], "montres-connectees": [200, 300, 500], ecrans: [200, 300, 500], "aspirateurs-robots": [300, 500, 800], "aspirateurs-balais": [300, 500], "appareils-photo": [500, 1000], "machines-a-cafe": [150, 300, 500], "friteuses-air": [100, 150], enceintes: [100, 200, 300], consoles: [300, 500], lego: [20, 50, 100], "cartes-pokemon": [20, 50], "jeux-de-societe": [20, 30, 50], puzzles: [15, 20], "coffrets-de-jeu": [20, 50], parfums: [30, 50, 100], montres: [50, 100, 200], "jeux-video": [30, 50], valises: [100, 200], poussettes: [300, 500], "sieges-auto": [200, 300], fitness: [300, 500] };
@@ -53,9 +54,9 @@ export const collections = (): Collection[] => cache ??= (() => {
   for (const p of ps) { const k = cle(p.brand ?? ""); if (!k) continue; by.set(k, [...(by.get(k) ?? []), p]); const n = noms.get(k) ?? new Map(); n.set(p.brand!.trim(), (n.get(p.brand!.trim()) ?? 0) + 1); noms.set(k, n); }
   // Fiches sans marque (bol) : rattachées à la marque qui ouvre leur nom, si elle a déjà sa liste. Sinon la carte d'un modèle annonçait « dès 1 255 € » sur la page
   // de la marque et « dès 1 067 € » dans le rayon. Les seuils d'existence de la page (4 fiches, 5 en stock) restent comptés sur les fiches à marque : aucune page nouvelle.
-  const marquees = new Map([...by].map(([k, l]) => [k, l.length] as const)), stockees = new Map([...by].map(([k, l]) => [k, l.filter(inStock).length] as const));
+  const marquees = new Map([...by].map(([k, l]) => [k, l.length] as const)), stockees = new Map([...by].map(([k, l]) => [k, l.filter((p) => inStock(p) && murie(p)).length] as const)); // ouverture aux moteurs : lib/murie
   for (const p of ps) { if (p.brand) continue; const k = cle(marqueDe(p)); if (k && by.has(k)) by.get(k)!.push(p); }
-  for (const [k, l] of by) { const b = NOM[k] ?? [...noms.get(k)!].toSorted((x, y) => y[1] - x[1])[0][0]; const items = solo(l.toSorted(order)); if (marquees.get(k)! < 4) continue; out.push({ slug: slugify(b), kind: "marque", path: `/marque/${slugify(b)}/`, title: `${b} Belgique : prix, promos et soldes`, h1: b, short: b, items, ok: stockees.get(k)! >= 5 && items.length >= 5 }); }
+  for (const [k, l] of by) { const b = NOM[k] ?? [...noms.get(k)!].toSorted((x, y) => y[1] - x[1])[0][0]; const items = solo(l.toSorted(order)); if (marquees.get(k)! < 4) continue; out.push({ slug: slugify(b), kind: "marque", path: `/marque/${slugify(b)}/`, title: `${b} Belgique : prix, promos et soldes`, h1: b, short: b, items, ok: stockees.get(k)! >= 5 && solo(l.filter(murie).toSorted(order)).length >= 5 }); }
   return out;
 })();
 export const kind = (k: Collection["kind"]) => collections().filter((c) => c.kind === k && c.ok);

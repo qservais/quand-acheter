@@ -1,7 +1,7 @@
 // src/lib/axes.ts : lecture des noms, et modèles au nom identique réunis sous une carte. Cas réels du 1/01/2027.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { cle, jumelles, lire, unirCouleurs } from "../src/lib/axes.ts";
+import { chiffres, cle, jumelles, lire, unirCouleurs } from "../src/lib/axes.ts";
 const k = (n, c) => cle(c, "apple", lire(n, c));
 test("cas connus : couleurs et stockages lus, modèles voisins séparés", () => {
   const S = "smartphones";
@@ -15,7 +15,8 @@ test("cas connus : couleurs et stockages lus, modèles voisins séparés", () =>
 test("même nom complet : une seule carte, sauf nom trop vague ou prix sans rapport", () => {
   const f = (name, price, merchant = "bol") => ({ name, price, merchant });
   const V = "VONROC Perceuse-visseuse sans fil 20V, 19 positions de vis + position de";
-  assert.equal(jumelles([f(V, 37.95), f(V, 69.95)]), true);
+  assert.equal(jumelles([f(V, 59.95), f(V, 69.95)]), true);
+  assert.equal(jumelles([f(V, 37.95), f(V, 69.95)]), false); // une et deux batteries
   assert.equal(jumelles([f(V, 37.95), f(V, 169.95)]), false);
   assert.equal(jumelles([f("Bureau", 74.99), f("Bureau", 74.99)]), false);
   assert.equal(jumelles([f("Casio Classic Collection", 40), f("Casio Classic Collection", 49.9)]), false);
@@ -41,4 +42,11 @@ test("« Orange » et « Orange cosmique » d'un même téléphone : un seul cho
   assert.equal(k("Apple iPhone 17 Pro Max, 512GB, Cosmic Orange", "smartphones"), k("Apple iPhone 17 Pro Max 256GB Noir", "smartphones"));
   assert.deepEqual(unirCouleurs([["Bleu", "bol"], ["Bleu foncé", "bol"]]), {});
   assert.deepEqual(unirCouleurs([["Bleu", "bol"], ["Bleu foncé", "coolblue"], ["Bleu clair", "coolblue"]]), {});
+});
+test("nom bol coupé : l'adresse de la page dit la capacité, la taille ou le nombre de batteries", () => {
+  const u = (x) => `https://www.bol.com/be/fr/p/${x}/9300000123456789/`;
+  assert.notEqual(chiffres(u("xedor-base-cle-usb-1120-mbps-32-gb")), chiffres(u("xedor-base-cle-usb-1120-mbps-1-to")));
+  assert.notEqual(chiffres(u("dreamstar-matelas-11-cm-h2")), chiffres(u("dreamstar-matelas-21-cm-h2")));
+  assert.equal(chiffres(u("jaxy-sac-45-cm-rouge")), chiffres(u("jaxy-sac-45-cm-noir")));
+  assert.equal(chiffres("https://www.coolblue.be/fr/produit/969425/x.html"), "");
 });

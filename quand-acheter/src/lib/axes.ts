@@ -52,8 +52,11 @@ export function lire(name: string, cat: string): Lu {
 }
 export const cle = (cat: string, brand: string | null | undefined, l: Lu) => `${cat}|${(brand ?? "").toLowerCase().replace(/ by anker/, "")}|${l.base.toLowerCase().normalize("NFD").replace(/[^a-z0-9"+]+/g, " ").trim()}`;
 // Fiches dont le nom complet est le même et dont rien ne dit ce qui change (bol : couleur ou taille absente du nom). Une seule carte pour elles : 556 modèles
-// occupaient 1 318 cartes identiques le 1/01/2027. Le nom doit désigner un vrai modèle : un chiffre, et 30 caractères ou deux magasins ; les prix restent proches.
-export const jumelles = (l: { name: string; price: number; merchant: string }[]) => { const ps = l.map((x) => x.price); return l.every((x) => /\d/.test(x.name) && (x.name.length >= 30 || new Set(l.map((y) => y.merchant)).size > 1)) && Math.max(...ps) <= 2.5 * Math.min(...ps); };
+// occupaient 1 318 cartes identiques le 1/01/2027. Le nom doit désigner un vrai modèle : un chiffre, et 30 caractères ou deux magasins ; les prix restent à 30 % près (au-delà : une batterie ou deux, un coffret).
+export const jumelles = (l: { name: string; price: number; merchant: string }[]) => { const ps = l.map((x) => x.price); return l.every((x) => /\d/.test(x.name) && (x.name.length >= 30 || new Set(l.map((y) => y.merchant)).size > 1)) && Math.max(...ps) <= 1.3 * Math.min(...ps); };
+// bol coupe les noms longs : l'adresse de la page garde la capacité, la taille ou le nombre de batteries. Deux adresses aux nombres différents sont deux produits
+// (clé USB de 32 Go et de 1 To, matelas de 11 et de 21 cm, sous le même nom affiché). Vide pour les autres magasins, dont l'adresse porte un numéro interne.
+export const chiffres = (url: string) => [...new Set(/bol\.com\/.*?\/p\/([^/]+)/.exec(url)?.[1].match(/\d+/g) ?? [])].sort().join(" ");
 // « Orange » chez un magasin et « Orange cosmique » chez un autre : la même couleur, si une seule nuance existe et si aucun magasin ne vend les deux.
 export function unirCouleurs(l: [string | undefined, string][]): Record<string, string> {
   const c = [...new Set(l.map(([x]) => x).filter((x): x is string => !!x))], chez = (x: string) => new Set(l.filter(([y]) => y === x).map(([, m]) => m)), out: Record<string, string> = {};

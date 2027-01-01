@@ -1,6 +1,6 @@
 {
  "jour": "2026-12-31",
- "genere": "2027-01-01T05:51:00.589Z",
+ "genere": "2027-01-01T13:49:36.743Z",
  "visites": {
   "total": 331,
   "belgique": 299,
@@ -199,6 +199,7 @@
    }
   ],
   "partPayee": 100,
+  "comparables": null,
   "tauxClicBE": 3.3
  },
  "sections": {
@@ -249,6 +250,14 @@
     "nom": "tink BE"
    },
    {
+    "id": 107814,
+    "nom": "Simbye"
+   },
+   {
+    "id": 123930,
+    "nom": "Joybuy BNL"
+   },
+   {
     "id": 127983,
     "nom": "Conrad BE"
    },
@@ -267,6 +276,10 @@
   ],
   "enAttente": [
    {
+    "id": 7334,
+    "nom": "Zooplus FR"
+   },
+   {
     "id": 8396,
     "nom": "Cofidis BE"
    },
@@ -275,12 +288,20 @@
     "nom": "Mobile Vikings BE"
    },
    {
+    "id": 8465,
+    "nom": "Inktweb NL - BE"
+   },
+   {
     "id": 9226,
     "nom": "Credafin BE"
    },
    {
     "id": 12878,
     "nom": "Zooplus BE"
+   },
+   {
+    "id": 13115,
+    "nom": "reBuy FR"
    },
    {
     "id": 21992,
@@ -293,6 +314,10 @@
    {
     "id": 22917,
     "nom": "Delonghi BE"
+   },
+   {
+    "id": 25197,
+    "nom": "Back Market FR"
    },
    {
     "id": 25207,
@@ -309,6 +334,14 @@
    {
     "id": 31173,
     "nom": "Electro Depot BE"
+   },
+   {
+    "id": 55801,
+    "nom": "Sony FR"
+   },
+   {
+    "id": 62745,
+    "nom": "LIDL - FR"
    },
    {
     "id": 67540,
@@ -1051,6 +1084,11 @@
    "parProgramme": {
     "Coolblue BE": 3,
     "DreamLand BE": 1
+   },
+   "parOrigine": {
+    "parVersion": {},
+    "parZone": {},
+    "inconnue": 4
    }
   }
  },
@@ -1073,32 +1111,116 @@
  },
  "couverture": {
   "bol": {
-   "fiches": 29725,
-   "avecOffrePayante": 0
+   "fiches": 33674,
+   "fichesAJour": 31417,
+   "offres": 2955,
+   "offresAJour": 2955,
+   "offresEnStock": 2955,
+   "liensARevoir": 0
   },
-  "brickworld": {
-   "fiches": 278,
-   "avecOffrePayante": 0
+  "vandenborre": {
+   "fiches": 3982,
+   "fichesAJour": 3895,
+   "offres": 5181,
+   "offresAJour": 5125,
+   "offresEnStock": 4988,
+   "liensARevoir": 5946
   },
   "coolblue": {
-   "fiches": 4319,
-   "avecOffrePayante": 0
-  },
-  "costway": {
-   "fiches": 296,
-   "avecOffrePayante": 0
-  },
-  "dreamland": {
-   "fiches": 27,
-   "avecOffrePayante": 0
+   "fiches": 5029,
+   "fichesAJour": 4592,
+   "offres": 3580,
+   "offresAJour": 3173,
+   "offresEnStock": 3151,
+   "liensARevoir": 0
   },
   "joybuy": {
    "fiches": 46,
-   "avecOffrePayante": 0
+   "fichesAJour": 46,
+   "offres": 2170,
+   "offresAJour": 1922,
+   "offresEnStock": 1802,
+   "liensARevoir": 0
   },
-  "vandenborre": {
-   "fiches": 3464,
-   "avecOffrePayante": 0
+  "conrad": {
+   "fiches": 0,
+   "fichesAJour": 0,
+   "offres": 2490,
+   "offresAJour": 2442,
+   "offresEnStock": 1915,
+   "liensARevoir": 0
+  },
+  "dreamland": {
+   "fiches": 27,
+   "fichesAJour": 27,
+   "offres": 1395,
+   "offresAJour": 1391,
+   "offresEnStock": 1258,
+   "liensARevoir": 1396
+  },
+  "valhalla": {
+   "fiches": 0,
+   "fichesAJour": 0,
+   "offres": 223,
+   "offresAJour": 223,
+   "offresEnStock": 126,
+   "liensARevoir": 0
+  },
+  "tink": {
+   "fiches": 0,
+   "fichesAJour": 0,
+   "offres": 214,
+   "offresAJour": 214,
+   "offresEnStock": 214,
+   "liensARevoir": 0
+  },
+  "lotana": {
+   "fiches": 0,
+   "fichesAJour": 0,
+   "offres": 316,
+   "offresAJour": 316,
+   "offresEnStock": 274,
+   "liensARevoir": 0
+  },
+  "acer": {
+   "fiches": 0,
+   "fichesAJour": 0,
+   "offres": 10,
+   "offresAJour": 10,
+   "offresEnStock": 10,
+   "liensARevoir": 10
+  },
+  "lego": {
+   "fiches": 0,
+   "fichesAJour": 0,
+   "offres": 331,
+   "offresAJour": 331,
+   "offresEnStock": 264,
+   "liensARevoir": 0
+  },
+  "brickworld": {
+   "fiches": 278,
+   "fichesAJour": 278,
+   "offres": 82,
+   "offresAJour": 82,
+   "offresEnStock": 77,
+   "liensARevoir": 0
+  },
+  "lg": {
+   "fiches": 0,
+   "fichesAJour": 0,
+   "offres": 125,
+   "offresAJour": 125,
+   "offresEnStock": 125,
+   "liensARevoir": 115
+  },
+  "costway": {
+   "fiches": 308,
+   "fichesAJour": 300,
+   "offres": 0,
+   "offresAJour": 0,
+   "offresEnStock": 0,
+   "liensARevoir": 0
   }
  },
  "manque": [],
@@ -1132,9 +1254,14 @@
   "parStatut": {
    "Open": 4
   },
-  "dernierImport": "2027-01-01T00:58:43.392Z",
+  "parOrigine": {
+   "parVersion": {},
+   "parZone": {},
+   "inconnue": 4
+  },
+  "dernierImport": "2027-01-01T11:29:08.495Z",
   "synchro": {
-   "quand": "2027-01-01T00:58:43.392Z",
+   "quand": "2027-01-01T11:29:08.495Z",
    "etat": "ok",
    "lignes": 25
   }

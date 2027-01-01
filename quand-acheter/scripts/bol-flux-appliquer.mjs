@@ -18,6 +18,7 @@ import { SEULS_NL } from "../config/langues.mjs";
 import { MERCHANTS, SEULS_FR } from "../config/merchants.mjs";
 import { cleEan, codeProduit } from "./codes.mjs";
 import { contredit, trier } from "./tri-catalogue.mjs";
+import { NOM_FICHE } from "../config/categories-flux.mjs";
 import { autreProduit } from "./autre-produit.mjs";
 import { CODES_BOL_FAUX } from "../config/rangement.mjs";
 import { JOYBUY_FICHES } from "../config/joybuy-fiches.mjs";
@@ -114,13 +115,16 @@ if (ageC < 26) {
   for (const r of TOUT.values()) if (VIVE(r)) parRayon[`${r.merchant}/${r.category}`] = (parRayon[`${r.merchant}/${r.category}`] ?? 0) + 1;
   const NLF = path.join(DATA, "nl.json"), nl = await lire(NLF, { rayons: {}, p: {} }), crees = {};
   // Plafond par jour (l'étape repasse dans la journée, flux-journee.yml) : les fiches de ces marchands nées aujourd'hui comptent déjà.
-  const marchands = new Set(Object.values(PAR_MID)), deja = [...TOUT.values()].filter((r) => r.firstSeen === today && marchands.has(r.merchant)).length;
+  const marchands = new Set(Object.values(PAR_MID)), deja = [...TOUT.values()].filter((r) => r.firstSeen === today && marchands.has(r.merchant) && !MERCHANTS.find((x) => x.id === r.merchant)?.creerDans).length;
   // Produits sans fiche qui ont baissé d'au moins 5 % depuis la veille des soldes (data/avant-soldes.json, scripts/prix-avant-soldes.mjs) : leurs fiches
   // d'abord, hors du plafond du jour (FLUX_SOLDES en plus), avec ce prix comme premier relevé. Sans effet plus de 31 jours après cette veille.
   const veille = await lire(path.join(DATA, "avant-soldes.json"), { d: "", p: {} }), enSoldes = today > veille.d && Date.parse(today) - Date.parse(veille.d || 0) <= 31 * 864e5, PLUS = Number(process.env.FLUX_SOLDES ?? 600);
   const avant = (id, p) => enSoldes && veille.p[id] > 0 && p <= veille.p[id] * 0.95 ? { d: veille.d, p: veille.p[id] } : null;
-  let relies = 0, codes = 0, prix = 0, total = 0, marques = 0, doublons = 0;
-  // Un marchand qui n'ouvre que quelques rayons (creerDans : consoles et cartes DreamLand) passe d'abord : Vanden Borre et Coolblue remplissent le plafond du jour pendant des jours.
+  let relies = 0, codes = 0, prix = 0, total = 0, communs = 0, marques = 0, doublons = 0;
+  // Un marchand qui n'ouvre que quelques rayons (creerDans : DreamLand, LG, Acer) passe d'abord, avec son propre plafond du jour (FLUX_RARES par marchand) :
+  // il ne prend pas la place de Vanden Borre et Coolblue, qui remplissent le leur pendant des jours, et n'attend pas derrière eux.
+  const RARES = Number(process.env.FLUX_RARES ?? 150), idsRares = new Set(MERCHANTS.filter((x) => x.creerDans).map((x) => x.id));
+  const nomNl = (m, nom) => nom && NOM_FICHE[m.id] ? NOM_FICHE[m.id](nom, true) : nom ?? null;
   const rare = (mid) => MERCHANTS.find((x) => x.id === PAR_MID[mid])?.creerDans ? 0 : 1;
   for (const [mid, lignes] of Object.entries(cat.c).sort(([a], [b]) => rare(a) - rare(b))) {
     const m = MERCHANTS.find((x) => x.id === PAR_MID[mid]); if (!m || m.requestOnly || m.sansCreation && !m.creerDans || !m.productUrl) continue;
@@ -142,17 +146,20 @@ if (ageC < 26) {
         continue;
       }
       if (t.etat !== "candidat") continue;
-      (attente[t.rayon] ||= []).push({ id: t.id, name: nom, brand: marque || null, image: image.replace(/\/max\/\d+x\d+\//, "/500x500/"), gtin: t.g13 ?? t.ean, url, price: p, inStock: true, nl: cat.nl?.[brut] ?? null, avant: avant(t.id, p), ...(t.g13 ? { slug: `${slugify(nom)}-${t.g13.slice(-7)}` } : {}) });
+      (attente[t.rayon] ||= []).push({ id: t.id, name: t.nom, brand: marque || (m.id === "acer" ? "Acer" : null), image: image.replace(/\/max\/\d+x\d+\//, "/500x500/"), gtin: t.g13 ?? t.ean, url, price: p, inStock: true, nl: nomNl(m, cat.nl?.[brut]), avant: avant(t.id, p), ...(t.g13 ? { slug: `${slugify(t.nom)}-${t.g13.slice(-7)}` } : {}) });
     }
     // Un produit par rayon à tour de rôle : les créations du jour ne vont pas toutes au même rayon.
     for (const l of Object.values(attente)) l.sort((a, b) => Number(!!b.avant) - Number(!!a.avant));
-    for (let tour = true; tour && deja + total < NB + PLUS;) {
+    // Ce qui est déjà créé aujourd'hui, et le plafond : ceux du marchand s'il est rare, sinon ceux, communs, des autres.
+    const estRare = idsRares.has(m.id), limite = estRare ? RARES : NB; // un marchand rare a peu de rayons : plafond par rayon cinq fois plus haut (950 sets LEGO en stock chez DreamLand)
+    let faites = estRare ? [...TOUT.values()].filter((r) => r.firstSeen === today && r.merchant === m.id).length : deja + communs;
+    for (let tour = true; tour && faites < limite + PLUS;) {
       tour = false;
       for (const [k, l] of Object.entries(attente)) {
-        const cle = `${m.id}/${k}`; if (deja + total >= (l[0]?.avant ? NB + PLUS : NB)) continue; if (!l.length || (parRayon[cle] ?? 0) >= (MAX[k] ?? 80)) continue;
+        const cle = `${m.id}/${k}`; if (faites >= (l[0]?.avant ? limite + PLUS : limite)) continue; if (!l.length || (parRayon[cle] ?? 0) >= (MAX[k] ?? 80) * (estRare ? 5 : 1)) continue;
         const x = l.shift(), avant = n.neufs; tour = true;
         await garder(x, m.id, k); if (n.neufs === avant) continue;
-        total++; parRayon[cle] = (parRayon[cle] ?? 0) + 1; crees[k] = (crees[k] ?? 0) + 1; if (x.gtin) pris.set(code(x.gtin), x.id);
+        total++; faites++; if (!estRare) communs++; parRayon[cle] = (parRayon[cle] ?? 0) + 1; crees[k] = (crees[k] ?? 0) + 1; if (x.gtin) pris.set(code(x.gtin), x.id);
         if (x.nl && x.nl !== x.name) nl.p[x.id] ??= [x.nl, ""];
       }
     }

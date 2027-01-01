@@ -61,6 +61,48 @@ export const CATEGORIES_FLUX = {
 export const LOT_FLUX = /(^|\s)\d+ ?x\s|\blot de \d|\bpack de \d| \+ /i;
 // Catégories du marchand à cheval sur deux rayons du site : le nom tranche, le rayon ci-dessus sert par défaut.
 export const MIXTES_FLUX = { coolblue: new Set(["aspirateurs", "multicuiseurs", "bouchons d'oreille pour dormir"]) };
-// Marchands rangés par le nom du produit, sauf ces catégories, sûres. fermes : rayons où seule la catégorie fait entrer un produit (une manette porte aussi
-// le nom de la console). marque : ce que le nom doit dire, la catégorie « Consoles » de DreamLand contenant aussi Tamagotchi, Evercade et petits jeux d'arcade.
-export const RAYONS_SURS = { dreamland: { cats: { "Categorie > Jeux et multimédia > Consoles de jeux et accessoires > Consoles": ["consoles", /\b(?:ps5|playstation|switch|xbox)\b(?!.*disc drive)/i] }, fermes: new Set(["consoles"]) } };
+// Marchands rangés par leur catégorie, le nom devant confirmer le rayon : [rayon, ce que le nom doit dire]. Le filtre d'accessoires du même rayon chez bol
+// (config/bol-rayons/, « exclut ») s'applique aussi, sauf aux consoles. fermes : rayons où seule la catégorie fait entrer un produit (une manette porte aussi
+// le nom de la console). parCategorie : une catégorie absente de la liste n'entre jamais, même si le nom ressemble à un rayon.
+const JEUX = "Categorie > Jeux de société et puzzles >", TV = "MS>TV/Audio/Video>TV>", GROS = "HS>Appliance>";
+const SOCIETE = ["jeux-de-societe", /^(?!.*(?:\bpuzzle\b|jetons de poker|plooi|reisspel|\bvoor\b|\bspel\b))/i];
+const LG_TV = ["televiseurs", /\btv\b|oled|qned/i], LG_ECRAN = ["ecrans", /moniteur|monitor|écran/i], LG_FROID = ["refrigerateurs", /^(?!.*\bcongélateur (?:blanc|noir|argent|\d)).*réfrigérateur/i];
+// « Code in Box » : boîte sans jeu, un code à télécharger. PS4, Xbox et PC n'ont pas de rayon.
+const JEU = /^(?!.*code in (?:(?:a|the) )?box)(?!.*\b(?:ps4|xbox)\b).*\b(?:ps5|playstation 5|switch)\b/i;
+export const RAYONS_SURS = {
+  dreamland: { fermes: new Set(["consoles"]), cats: {
+    // « Consoles » contient aussi Tamagotchi, Evercade et petits jeux d'arcade.
+    "Categorie > Jeux et multimédia > Consoles de jeux et accessoires > Consoles": ["consoles", /\b(?:ps5|playstation|switch|xbox)\b(?!.*disc drive)/i],
+    "Categorie > Jeux et multimédia > Jeux vidéo": ["jeux-video", JEU],
+    // Playmobil, Mega et Domino Express partagent cette catégorie. Un set LEGO a son numéro dans le nom ; GWP, « value pack » et OUD : cadeaux, lots et fins de série.
+    "Categorie > Jeux de construction > Kits de construction": ["lego", /^(?!.*(?:\bgwp\b|value ?pack|\d{5}oud|\d{4,5} ?\+ ?\d{4,5})).*\blego\b/i],
+    [`${JEUX} Jeux de société > Jeux de plateau`]: SOCIETE, [`${JEUX} Jeux de société > Jeux de cartes`]: SOCIETE, [`${JEUX} Jeux de société > Jeux de voyage`]: SOCIETE, [`${JEUX} Jeux de société`]: SOCIETE,
+    [`${JEUX} Puzzles > Puzzles pour adultes`]: ["puzzles", /^(?!.*(?:\bpuzzel\b|\b\d+ ?st\b))/i], [`${JEUX} Puzzles > Puzzles 3D`]: ["puzzles", /puzzle/i],
+  } },
+  lg: { parCategorie: true, fermes: new Set(), cats: {
+    ...Object.fromEntries(["OLED", "OLED evo", "QNED", "QNED evo", "QNED evo Mini LED", "NANO 4K", "UHD", "Mini RGB evo", "Micro RGB evo", "Ultra Big TV", "LCD TV", "Gallery TV with frame"].map((c) => [TV + c, LG_TV])),
+    ...Object.fromEntries(["UltraGear Gaming", "OLED Monitor", "Smart Monitor", "UltraFine UHD 4K & 5K", "UltraWide", "Full HD & QHD", "LCD Monitor"].map((c) => [`MS>IT>Monitor>${c}`, LG_ECRAN])),
+    "MS>TV/Audio/Video>Soundbar>Soundbar": ["barres-de-son", /barre de son|soundbar/i],
+    [`${GROS}Washer & Dryer>Front Loading Washing Machine`]: ["lave-linge", /lave-linge|machine à laver/i], [`${GROS}Washer & Dryer>Dryer`]: ["seche-linge", /sèche-linge/i],
+    [`${GROS}Refrigerator>Bottom Freezer`]: LG_FROID, [`${GROS}Refrigerator>Side-by-Side`]: LG_FROID, [`${GROS}Refrigerator>One Door`]: LG_FROID,
+  } },
+  acer: { parCategorie: true, fermes: new Set(), cats: { Monitors: ["ecrans", /moniteur|monitor|écran/i], Desktops: ["pc-bureau", /^(?!.*\b(?:clavier|souris)\b)/i],
+    // Catégories de promotion, tous produits mêlés : seuls les portables, que le nom désigne. « Bundle » reste fermé (prix d'un lot).
+    ...Object.fromEntries(["Gaming", "Business", "10% OFF PROMO", "Flash Sale", "Laptops", "Notebooks"].map((c) => [c, ["ordinateurs-portables", /ordinateur portable|\blaptop\b|chromebook/i]])) } },
+};
+// Nom du flux → nom de la fiche, ou null quand il ne convient pas (autre langue, lot, sans modèle).
+// LG : « 65 pouces (164 cm) | LG OLED evo AI C6 | 4K Smart TV | 2026 - OLED65C68LA | LG BE_FR » → « LG OLED65C68LA, 65 pouces (164 cm), OLED evo AI C6, 4K Smart TV, 2026 ».
+// Un lot porte deux modèles (« OLED55C68LA.DSC9S », « & Barre de son »). Son flux français contient des noms néerlandais et anglais.
+const ETRANGER = /\b(?:koelkast|wasmachine|wasmachines|droger|kanaals?|voor|zwart|wit|zilver|antraciet|standaard|inch|magnetron|combinatie)\b|was-droog/i;
+const couper = (t, n) => { let r = ""; for (const s of t.split(/,\s+/)) { const x = r ? `${r}, ${s}` : s; if (r && x.length > n) break; r = x; } return r; };
+export const NOM_FICHE = {
+  // « 21028 LEGO Architecture New York » → « LEGO Architecture New York 21028 », comme les autres fiches LEGO.
+  dreamland: (nom) => nom.replace(/^(\d{4,5}) (LEGO\b.*?)(?: \1)?$/i, "$2 $1"),
+  lg: (nom, nl) => {
+    const t = nom.replace(/[\u200b™®]/g, "").replace(/\s*\|\s*(?:LG(?: BE(?:_FR|_NL)?)?)?\s*$/i, "").trim(), m = t.match(/^(.*?)\s*[-–]\s*([A-Z0-9]+(?:-[A-Z0-9]+)?)$/);
+    if (!m || !/\d/.test(m[2]) || m[2].length < 5 || / & | \+ /.test(m[1]) || (!nl && ETRANGER.test(m[1]))) return null;
+    const l = m[1].split(/\s*\|\s*/).map((x) => x.replace(/^LG(?: BE| NL)?\b\s*/i, "").replace(/\bLG\s+/g, "").replace(/\s+/g, " ").trim()).filter(Boolean);
+    return couper([`LG ${m[2]}`, ...l].join(", "), 90);
+  },
+  acer: (nom) => { const t = nom.replace(/[™®]/g, "").replace(/\s+/g, " ").trim(); return /^(?:Acer|Predator|Packard ?Bell)\b/i.test(t) && !/ \+ |\bpack\b/i.test(t) ? couper(t, 110) : null; },
+};

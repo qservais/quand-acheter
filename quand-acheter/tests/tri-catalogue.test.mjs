@@ -60,7 +60,7 @@ test("un état et un seul par ligne : fiche, offre ailleurs, rupture, marchand s
   const sans = MERCHANTS.find((m) => m.sansCreation && !m.creerDans && m.productUrl && !m.disabled); if (sans) assert.equal(trier(sans, ["4000000000013", "x", "X", 5, "https://faux.test/", "i", "", 1], ctx()).etat, "adresse");
   assert.equal(trier(undefined, ["1", "x", "X", 5, "u", "i", "", 1], ctx()).etat, "non-branche");
 });
-test("DreamLand : ses consoles deviennent des fiches, ni manette, ni lecteur, ni jouet ; les autres rayons restent fermés", () => {
+test("DreamLand : ses consoles deviennent des fiches, ni manette, ni lecteur, ni jouet ; un casque reste comparé seulement", () => {
   const C = "Categorie > Jeux et multimédia > Consoles de jeux et accessoires > Consoles";
   const d = (nom, cat, p) => trier(M.dreamland, ["4000000000013", nom, "X", p, "https://www.dreamland.be/fr/produits/x/02314143", "https://i.test/a.jpg", cat, 1], ctx());
   range(d("PS5 Slim Console  Disc édition Slim - 1 TB", C, 649.99), "consoles");
@@ -70,4 +70,33 @@ test("DreamLand : ses consoles deviennent des fiches, ni manette, ni lecteur, ni
   assert.notEqual(d("Console Evercade VS home console - Premium Pack", C, 129).etat, "candidat");
   assert.notEqual(d("Manette Nintendo Switch 2 Pro", "Categorie > Jeux et multimédia > Consoles de jeux et accessoires > Accessoires", 189).etat, "candidat");
   assert.equal(d("Casque audio sans fil JBL Tune 530BT", "", 49).etat, "rayon-refuse");
+});
+
+const dl = (nom, cat, p = 30, plus = {}) => trier(M.dreamland, ["4000000000013", nom, "X", p, "https://www.dreamland.be/fr/produits/x/02314143", "https://i.test/a.jpg", `Categorie > ${cat}`, 1], ctx(plus));
+test("DreamLand : LEGO, jeux PS5 et Switch, jeux de société et puzzles deviennent des fiches", () => {
+  const KITS = "Jeux de construction > Kits de construction", JV = "Jeux et multimédia > Jeux vidéo", PZ = "Jeux de société et puzzles > Puzzles > Puzzles pour adultes";
+  const l = dl("21028 LEGO Architecture New York", KITS); range(l, "lego"); assert.equal(l.nom, "LEGO Architecture New York 21028");
+  for (const n of ["71517 PLAYMOBL Color Dressage de chiens", "Domino Express Amazing Looping Refresh", "LEGO Ninjago Cerf-volant GWP", "LEGO Classic value pack 10696+10698"]) assert.notEqual(dl(n, KITS).etat, "candidat", n);
+  range(dl("Nintendo Switch LEGO City Undercover NL/FR", JV), "jeux-video"); range(dl("PS5 Forspoken ANG/FR", JV), "jeux-video");
+  for (const n of ["PS4 FIFA 23 FR", "Switch V-Rally 4 NL/FR Code in Box", "Switch Life is Strange Code In The Box ANG/FR", "Xbox Series X Starfield"]) assert.notEqual(dl(n, JV).etat, "candidat", n);
+  range(dl("Dixit", "Jeux de société et puzzles > Jeux de société"), "jeux-de-societe");
+  range(dl("Puzzle Running horses 1000pc", PZ), "puzzles"); assert.equal(dl("Jumbo Puzzel, DESTINY 25", PZ).etat, "hors-rayon");
+});
+test("DreamLand : un set LEGO déjà suivi sous son numéro (Brickworld, sans code-barres) n'a pas de seconde fiche", () => {
+  const fiches = new Map([["brickworld-1", { id: "brickworld-1", category: "lego", name: "LEGO Le Colisée 10276" }]]);
+  const t = dl("10276 LEGO Creator Expert Colisée", "Jeux de construction > Kits de construction", 499, { fiches }); assert.equal(t.etat, "set"); assert.equal(t.detail, "brickworld-1");
+});
+test("LG : nom remis en ordre, ni lot, ni nom néerlandais, ni prix aberrant ; fiche au code-barres", () => {
+  const lg = (nom, cat, p = 999) => trier(M.lg, ["8806096000013", nom, "LG", p, "https://www.lg.com/be_fr/x/y/", "https://www.lg.com/a.jpg", cat, 1], ctx());
+  const TV = "MS>TV/Audio/Video>TV>OLED evo", t = lg("65 pouces (164 cm) | LG OLED evo AI C6 | 4K Smart TV | 2026 - OLED65C68LA | LG BE_FR", TV);
+  range(t, "televiseurs"); assert.equal(t.nom, "LG OLED65C68LA, 65 pouces (164 cm), OLED evo AI C6, 4K Smart TV, 2026"); assert.equal(t.id, "lg-8806096000013");
+  for (const [n, c] of [["LG OLED evo AI C6 55 pouces & Barre de son DSC9S - OLED55C68LA.DSC9S | LG BE_FR", TV], ["11kg Wasmachine Wit | AI DD™ | LG NL - F4X5011THB | LG BE_FR", "HS>Appliance>Washer & Dryer>Front Loading Washing Machine"], ["Sound Suite M5 pied pour enceinte FS-M51 - FS-M51 | LG BE_FR", "MS>TV/Audio/Video>Sound Suite>Sound Suite Accessory"]]) assert.notEqual(lg(n, c).etat, "candidat", n);
+  assert.equal(lg("Lave-linge 9 kg Blanc | Steam™ | LG BE - F4X5009THB | LG BE_FR", "HS>Appliance>Washer & Dryer>Front Loading Washing Machine", 949000).etat, "prix");
+});
+test("Acer : portables, PC et écrans ; ni garantie, ni accessoire, ni lot", () => {
+  const ac = (nom, cat, p = 999) => trier(M.acer, ["4711121000016", nom, "", p, "https://store.acer.com/fr-be/x", "https://static2-ecemea.acer.com/a.jpg", cat, 1], ctx());
+  const t = ac("Acer Aspire Go 15, AG15-72P, Ordinateur Portable, Intel Core 5, 16 Go RAM, 512 Go SSD, Intel Graphics, Windows 11 Home, Argent", "10% OFF PROMO"); range(t, "ordinateurs-portables");
+  assert.equal(t.nom, "Acer Aspire Go 15, AG15-72P, Ordinateur Portable, Intel Core 5, 16 Go RAM, 512 Go SSD, Intel Graphics");
+  range(ac("Acer KG0, KG270U P1, Écran gamer 27 pouces", "Monitors", 199), "ecrans");
+  assert.notEqual(ac("4 ans Réparation en retour atelier | Écrans Gaming", "Accessories", 39).etat, "candidat"); assert.notEqual(ac("Acer Swift Air 14 Ordinateur portable", "AI PC Bundle").etat, "candidat");
 });

@@ -1,4 +1,5 @@
 // Range un prix lu : nouvelle fiche, nouveau relevé, ou prix comparé sur la fiche d'un autre marchand (même code-barres).
+import { RANGEMENT } from "../config/rangement.mjs";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { noter, slugify } from "./collect.mjs";
@@ -29,10 +30,11 @@ export async function ouvrir(marchands) {
   const trouver = (m, g) => SEULS_FR.has(m) ? gtin.get(code(g)) ?? gtinFr.get(code(g)) : table(m).get(code(g));
   for (const f of await fs.readdir(DIR)) { const r = await json(path.join(DIR, f)); if (!r) continue; P.set(r.id, r); if (r.gtin) table(r.merchant).set(code(r.gtin), r.id); }
   async function garder(x, merchant, category, neuve = true) {
-    x = { ...x, name: propre(x.name) }; if (!x.image || !x.name) return;
+    x = { ...x, name: propre(x.name) }; if (!x.image || !x.name || RANGEMENT[x.id] === null) return;
+    category = RANGEMENT[x.id] ?? category; // fiche corrigée à la main (config/rangement.mjs)
     const autre = x.gtin && trouver(merchant, x.gtin);
     if (autre && autre !== x.id && P.get(autre)?.merchant !== merchant && !vraisemblable(x.price, prixFiche(P.get(autre)))) { delete db.offers[autre]?.[merchant]; n.ecartes++; return; }
-    if (autre && autre !== x.id && P.get(autre)?.merchant !== merchant) { const l = (db.offers[autre] ||= {}), h = l[merchant]?.h ?? []; l[merchant] = { u: x.url, p: x.price, s: x.inStock ? 1 : 0, d: today, h: h.length && h.at(-1)[1] === x.price ? h : [...h, [today, x.price]].slice(-120) }; n.compares++; return; }
+    if (autre && autre !== x.id && P.get(autre)?.merchant !== merchant) { const l = (db.offers[autre] ||= {}), o = l[merchant], h = o?.h ?? []; l[merchant] = { u: x.url, ...(o?.n && o.u === x.url ? { n: o.n } : {}), p: x.price, s: x.inStock ? 1 : 0, d: today, h: h.length && h.at(-1)[1] === x.price ? h : [...h, [today, x.price]].slice(-120) }; n.compares++; return; }
     if (autre && autre !== x.id) return; // doublon chez le même marchand
     const rec = P.get(x.id); if (rec?.history.at(-1)?.d === today || (!rec && !neuve)) return;
     const out = rec ?? { id: x.id, slug: x.slug ?? `${slugify(x.name)}-${x.id.split("-").slice(1).join("")}`, merchant, url: x.url, category, firstSeen: today, history: [] };

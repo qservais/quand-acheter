@@ -1,0 +1,6 @@
+{
+ "^(?:{0}|{1}|sideral|désert|desert|natural|jais|pêche)$": "^(?:{0}|{1}|desert|natural|gitzwart|perzik)$",
+ "$1 jais": "$1 jais",
+ "noir jais": "zwart jais",
+ "noir de jais": "gitzwart"
+}

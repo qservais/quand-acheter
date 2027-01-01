@@ -10,14 +10,14 @@
 //  4. Écrit dans la copie la liste des codes-barres suivis (eans.txt) et la version des lecteurs que le serveur doit lancer.
 import fs from "node:fs/promises";
 import path from "node:path";
-import { idOf, noter, slugify } from "./collect.mjs";
+import { noter, slugify } from "./collect.mjs";
 import { BORNES, DATA, DIR, code, json, ouvrir, prixFiche, today, vraisemblable } from "./garder.mjs";
 import { ecrire, lire } from "./fichiers.mjs";
-import { CATEGORIES, categorize } from "../config/categories.mjs";
+import { CATEGORIES } from "../config/categories.mjs";
 import { SEULS_NL } from "../config/langues.mjs";
 import { MERCHANTS, SEULS_FR } from "../config/merchants.mjs";
-import { CATEGORIES_FLUX, LOT_FLUX } from "../config/categories-flux.mjs";
-import { rayonAdresse } from "../config/listes.mjs";
+import { cleEan, codeProduit } from "./codes.mjs";
+import { contredit, trier } from "./tri-catalogue.mjs";
 import { JOYBUY_FICHES } from "../config/joybuy-fiches.mjs";
 const DOSSIER = process.argv[2];
 if (!DOSSIER) { console.error("usage : node scripts/bol-flux-appliquer.mjs <copie de la branche donnees-bol>"); process.exit(1); }
@@ -59,6 +59,9 @@ if (age < 26) {
   if ((await json(FE, null))?.d !== today) await fs.writeFile(FE, JSON.stringify({ genere: flux.genere, d: today, e: Object.keys(flux.p).sort() }).replace(/","/g, '",\n"') + "\n");
   console.log(`[flux bol] relevé de ${flux.genere} : ${fiches} fiches bol, ${offres} prix bol sur d'autres fiches, ${courbes} courbes`);
 } else console.log(flux ? `::warning::[flux bol] relevé trop ancien (${flux.genere}), ignoré` : "::warning::[flux bol] pas de relevé du serveur");
+// Catalogue des flux belges (étape 3) ; ses noms servent dès l'étape 2 à ne pas comparer deux versions sous un même code-barres.
+const cat = await json(path.join(DOSSIER, "catalogue.json"), null), ageC = cat ? (Date.now() - Date.parse(cat.genere)) / 36e5 : Infinity;
+const nomFlux = new Map(Object.entries(cat?.c ?? {}).map(([mid, l]) => [mid, new Map(l.map((x) => [code(codeProduit(x[0])), x[1]]))]));
 // Flux Awin : un annonceur par marchand du site (champ awin de config/merchants.mjs).
 const awin = await json(path.join(DOSSIER, "awin-flux.json"), null), ageA = awin ? (Date.now() - Date.parse(awin.genere)) / 36e5 : Infinity;
 const PLAFOND = Object.fromEntries(MERCHANTS.filter((m) => m.plafond).map((m) => [m.id, m.plafond]));
@@ -66,67 +69,69 @@ const PAR_MID = Object.fromEntries(MERCHANTS.filter((m) => m.awin && !m.disabled
 // Un relevé sans v ≥ 2 a été lu avant que les flux d'occasion soient écartés : il peut mêler prix reconditionnés et neufs.
 if (ageA < 26 && awin.v >= 2) {
   const OF = path.join(DATA, "offers.json"), db = await lire(OF, { seen: {}, map: {}, offers: {} }), lus = parCode(awin.p);
-  let fiches = 0, offres = 0;
+  const NLF = path.join(DATA, "nl.json"), nl = await lire(NLF, { rayons: {}, p: {} }); let pagesNl = 0;
+  let fiches = 0, offres = 0, versions = 0;
   for (const r of P) {
-    for (const [mid, [prix, stock, url]] of Object.entries(lus.get(code(r.gtin)) ?? {})) {
+    for (const [mid, [prix, stock, url, urlNl]] of Object.entries(lus.get(code(r.gtin)) ?? {})) {
       const m = PAR_MID[mid]; if (!m) continue;
       if (r.merchant === m) {
+        // Fiche Vanden Borre sans page néerlandaise connue : celle du flux (le nom et l'adresse publiée de la fiche ne changent pas), pour urlDe (config/langues.mjs).
+        const c = m === "vandenborre" && !nl.p?.[r.id]?.[1] && /^https:\/\/www\.vandenborre\.be\/((?!fr\/)[^?#]+)/.exec(urlNl ?? "")?.[1];
+        if (c) { (nl.p ??= {})[r.id] = [nl.p[r.id]?.[0] ?? null, c]; pagesNl++; }
         if (aJour(r, prix, stock ? 1 : 0, awin.genere)) continue;
         if (noter(r, { price: prix, inStock: !!stock })) fiches++;
         await fs.writeFile(path.join(DIR, `${r.id}.json`), JSON.stringify(r)); continue;
       }
+      // Même code-barres, mais le nom du marchand dit un autre stockage ou une autre diagonale : un des deux se trompe, rien n'est comparé.
+      if (contredit(r.name ?? "", nomFlux.get(mid)?.get(code(r.gtin)) ?? "")) { delete db.offers[r.id]?.[m]; versions++; continue; }
       if (!vraisemblable(prix, prixFiche(r)) || prix > prixFiche(r) * (PLAFOND[m] ?? Infinity)) { ecarter(db, r, m, prix); continue; }
       const o = db.offers[r.id]?.[m], u = url || o?.u; if (!u) continue;
-      (db.offers[r.id] ||= {})[m] = { u, p: prix, s: stock ? 1 : 0, d: today, h: point(o?.h ?? [], prix, 120) }; offres++;
+      const n = urlNl || (o?.u === u ? o.n : undefined); // page néerlandaise du même produit, pour wanneerkopen.com (offreNl, config/langues.mjs)
+      (db.offers[r.id] ||= {})[m] = { u, ...(n ? { n } : {}), p: prix, s: stock ? 1 : 0, d: today, h: point(o?.h ?? [], prix, 120) }; offres++;
     }
   }
   await ecrire(OF, JSON.stringify(db));
-  console.log(`[flux awin] relevé de ${awin.genere} : ${fiches} fiches, ${offres} prix sur d'autres fiches`);
+  if (pagesNl) await ecrire(NLF, JSON.stringify({ rayons: nl.rayons ?? {}, p: Object.fromEntries(Object.entries(nl.p).sort(([a], [b]) => a.localeCompare(b))) }, null, 0).replace(/(\],|\{)"(?=[a-z]+-)/g, '$1\n"') + "\n");
+  console.log(`[flux awin] relevé de ${awin.genere} : ${fiches} fiches, ${offres} prix sur d'autres fiches, ${pagesNl} pages néerlandaises ajoutées${versions ? `, ${versions} écartés (autre version)` : ""}`);
 } else console.log(awin ? `::warning::[flux awin] relevé ${ageA < 26 ? "lu avant le tri des flux d'occasion" : "trop ancien"} (${awin.genere}), ignoré` : "::warning::[flux awin] pas de relevé du serveur");
 if (ecartes.length) console.log(`[flux] ${ecartes.length} prix écartés, hors de ${BORNES[0]} à ${BORNES[1]} fois le prix de la fiche (les 10 premiers) :\n  ${ecartes.slice(0, 10).join("\n  ")}`);
-// Nom sans type de produit (« AEG OSK5O10ES ») : la catégorie du marchand range la fiche (config/categories-flux.mjs),
-// au prix minimum du rayon, sauf accessoire évident.
-const MIN = Object.fromEntries(CATEGORIES.map((c) => [c.slug, c.minPrice ?? 0]));
-const ACCESSOIRE = /(accessoire|extension|recharge|coque|housse|etui|étui|support|socle|cable|câble|chargeur|adaptateur|protection|film|verre-trempe|protege|protège|bracelet|dragonne|skin|sleeve|reconditionn)/i;
-const parFlux = (mid, catFlux, nom, p) => { const k = CATEGORIES_FLUX[mid]?.[catFlux]; return k && !ACCESSOIRE.test(nom) && p >= (MIN[k] ?? 0) ? k : null; };
+// Quelle ligne du catalogue devient une fiche, et dans quel rayon : scripts/tri-catalogue.mjs (même règle que l'audit).
+// Plafond de fiches d'un marchand dans un rayon, compté sur ses fiches encore relevées (src/lib/data.ts : 10 jours). Jusqu'au 1/01/2027 il était de deux
+// fois le rayon, fiches mortes comprises : 1 096 produits Coolblue en stock, dont 439 portables, n'avaient plus de place. Le budget du jour (FLUX_NOUVELLES) étale les arrivées.
+const PLAFOND_RAYON = 5, VIVE = (r) => Date.now() - Date.parse(r.lastSeen ?? 0) <= 10 * 864e5;
 // Catalogue des flux belges. Une fiche créée ici n'entre pas dans tracked.json : seul le flux la relève (toutes les deux heures).
 // Elle reçoit tout de suite son nom néerlandais (flux en néerlandais) : son adresse sur wanneerkopen.com ne changera plus.
 // Les fiches existantes gardent le leur, pour ne pas déplacer des pages déjà publiées.
-const cat = await json(path.join(DOSSIER, "catalogue.json"), null), ageC = cat ? (Date.now() - Date.parse(cat.genere)) / 36e5 : Infinity;
 if (ageC < 26) {
-  const { P: TOUT, garder, fermer, n } = await ouvrir([]), LOT = / \+ |\bset\b|omnidesk|\bomen \d+l\b|desktop|mini ?pc|\bpc de bureau|objectif|\d+ ?mm f\//i;
-  const NB = Number(process.env.FLUX_NOUVELLES ?? 400), MAX = Object.fromEntries(CATEGORIES.map((c) => [c.slug, 2 * (c.max ?? 40)]));
-  const pris = new Set([...TOUT.values()].filter((r) => !SEULS_FR.has(r.merchant)).map((r) => code(r.gtin)).filter(Boolean)), parRayon = {}, rejet = new Set(await lire(path.join(DATA, "rejected.json"), []));
-  for (const r of TOUT.values()) parRayon[`${r.merchant}/${r.category}`] = (parRayon[`${r.merchant}/${r.category}`] ?? 0) + 1;
+  const { P: TOUT, garder, fermer, n } = await ouvrir([]);
+  const NB = Number(process.env.FLUX_NOUVELLES ?? 400), MAX = Object.fromEntries(CATEGORIES.map((c) => [c.slug, PLAFOND_RAYON * (c.max ?? 40)]));
+  const pris = new Map([...TOUT.values()].filter((r) => r.gtin && !SEULS_FR.has(r.merchant)).map((r) => [code(r.gtin), r.id])), parRayon = {}, rejet = new Set(await lire(path.join(DATA, "rejected.json"), []));
+  for (const r of TOUT.values()) if (VIVE(r)) parRayon[`${r.merchant}/${r.category}`] = (parRayon[`${r.merchant}/${r.category}`] ?? 0) + 1;
   const NLF = path.join(DATA, "nl.json"), nl = await lire(NLF, { rayons: {}, p: {} }), crees = {};
   // Plafond par jour (l'étape repasse dans la journée, flux-journee.yml) : les fiches de ces marchands nées aujourd'hui comptent déjà.
   const marchands = new Set(Object.values(PAR_MID)), deja = [...TOUT.values()].filter((r) => r.firstSeen === today && marchands.has(r.merchant)).length;
-  let relies = 0, codes = 0, prix = 0, total = 0, marques = 0;
+  let relies = 0, codes = 0, prix = 0, total = 0, marques = 0, doublons = 0;
   for (const [mid, lignes] of Object.entries(cat.c)) {
     const m = MERCHANTS.find((x) => x.id === PAR_MID[mid]); if (!m || m.requestOnly || m.sansCreation && !m.creerDans || !m.productUrl) continue;
     const attente = {};
-    for (const [ean, nom, marque, p, url, image, catFlux, stock] of lignes) {
-      if (!m.productUrl.test(url) || !(p > 0)) continue;
-      // Vanden Borre : ses adresses n'ont pas de numéro, idOf y collait l'adresse entière (tronquée : deux produits pour un id). Fiche au code-barres, comme scripts/listes.mjs.
-      const g13 = m.id === "vandenborre" ? String(ean).padStart(13, "0") : null; if (g13 && !/^\d{8,13}$/.test(ean)) continue;
-      const id = g13 ? `vandenborre-${g13}` : idOf(m, url), rec = TOUT.get(id);
-      if (rec) {
-        relies++; let ecrire = false;
-        if (!rec.gtin && ean && !pris.has(code(ean))) { rec.gtin = ean; pris.add(code(ean)); codes++; ecrire = true; }
+    for (const ligne of lignes) {
+      const [brut, nom, marque, p, url, image, , stock] = ligne, t = trier(m, ligne, { fiches: TOUT, pris, rejet });
+      if (t.etat === "fiche") {
+        const rec = TOUT.get(t.id); relies++; let ecrire = false;
+        // Code-barres déjà porté par une autre fiche : le même produit a deux fiches. Le code est noté quand même, et scripts/vandenborre-doublons.mjs
+        // (relevé du matin) les réunit. Jusqu'au 1/01/2027 il était ignoré en silence : 103 produits Coolblue affichés deux fois, sans comparer leurs prix.
+        const ean = t.ean; if (rec.gtin && ean && !(cleEan(rec.gtin) && codeProduit(rec.gtin) === rec.gtin)) { rec.gtin = null; ecrire = true; } // code du carton ou code collé, noté avant le 1/01/2027
+        if (!rec.gtin && ean) { if (pris.has(code(ean))) doublons++; else pris.set(code(ean), t.id); rec.gtin = ean; codes++; ecrire = true; }
         // Fiche sans photo (reprise le 15 décembre 2026 d'un magasin retiré) : la photo du flux du marchand.
         if (!rec.image && image) { rec.image = image.replace(/\/max\/\d+x\d+\//, "/500x500/"); ecrire = true; }
         // Marque du flux pour une fiche qui n'en a pas (lue jusqu'ici puis jetée).
         if (!rec.brand && marque) { rec.brand = marque; marques++; ecrire = true; }
         if (!aJour(rec, p, stock ? 1 : 0, cat.genere)) { if (noter(rec, { price: p, inStock: !!stock })) prix++; ecrire = true; }
-        if (ecrire) await fs.writeFile(path.join(DIR, `${id}.json`), JSON.stringify(rec));
+        if (ecrire) await fs.writeFile(path.join(DIR, `${t.id}.json`), JSON.stringify(rec));
         continue;
       }
-      // Nouvelle fiche : produit en stock, pas un accessoire, pas un lot (« + Pack d'accessoires », « + jeu ») ni un PC de bureau,
-      // pas déjà vendu sur une autre fiche (son prix y est déjà comparé).
-      if (!stock || !nom || !image || rejet.has(url) || (ean && pris.has(code(ean))) || LOT.test(nom)) continue;
-      if (LOT_FLUX.test(nom)) continue;
-      let k = categorize(`${slugify(nom)} ${url}`, p) ?? parFlux(m.id, catFlux, nom, p); if (k && g13) { const a = rayonAdresse(url); if (a !== undefined) k = a; } if (!k || m.creerDans && !m.creerDans.test(k)) continue;
-      (attente[k] ||= []).push({ id, name: nom, brand: marque || null, image: image.replace(/\/max\/\d+x\d+\//, "/500x500/"), gtin: g13 ?? (ean || null), url, price: p, inStock: true, nl: ean ? cat.nl?.[ean] : null, ...(g13 ? { slug: `${slugify(nom)}-${g13.slice(-7)}` } : {}) });
+      if (t.etat !== "candidat") continue;
+      (attente[t.rayon] ||= []).push({ id: t.id, name: nom, brand: marque || null, image: image.replace(/\/max\/\d+x\d+\//, "/500x500/"), gtin: t.g13 ?? t.ean, url, price: p, inStock: true, nl: cat.nl?.[brut] ?? null, ...(t.g13 ? { slug: `${slugify(nom)}-${t.g13.slice(-7)}` } : {}) });
     }
     // Un produit par rayon à tour de rôle : les créations du jour ne vont pas toutes au même rayon.
     for (let tour = true; tour && deja + total < NB;) {
@@ -135,14 +140,14 @@ if (ageC < 26) {
         const cle = `${m.id}/${k}`; if (deja + total >= NB) break; if (!l.length || (parRayon[cle] ?? 0) >= (MAX[k] ?? 80)) continue;
         const x = l.shift(), avant = n.neufs; tour = true;
         await garder(x, m.id, k); if (n.neufs === avant) continue;
-        total++; parRayon[cle] = (parRayon[cle] ?? 0) + 1; crees[k] = (crees[k] ?? 0) + 1; if (x.gtin) pris.add(code(x.gtin));
+        total++; parRayon[cle] = (parRayon[cle] ?? 0) + 1; crees[k] = (crees[k] ?? 0) + 1; if (x.gtin) pris.set(code(x.gtin), x.id);
         if (x.nl && x.nl !== x.name) nl.p[x.id] ??= [x.nl, ""];
       }
     }
   }
   await fermer();
   if (total) await ecrire(NLF, JSON.stringify({ rayons: nl.rayons ?? {}, p: Object.fromEntries(Object.entries(nl.p ?? {}).sort(([a], [b]) => a.localeCompare(b))) }, null, 0).replace(/(\],|\{)"(?=[a-z]+-)/g, '$1\n"') + "\n");
-  console.log(`[catalogue] relevé de ${cat.genere} : ${relies} fiches reliées par leur lien, ${prix} prix, ${codes} codes-barres ajoutés, ${marques} marques ajoutées, ${total} nouvelles fiches${total ? ` (${Object.entries(crees).map(([k, v]) => `${k} ${v}`).join(", ")})` : ""}`);
+  console.log(`[catalogue] relevé de ${cat.genere} : ${relies} fiches reliées par leur lien, ${prix} prix, ${codes} codes-barres ajoutés${doublons ? ` dont ${doublons} déjà portés par une autre fiche (à réunir)` : ""}, ${marques} marques ajoutées, ${total} nouvelles fiches${total ? ` (${Object.entries(crees).map(([k, v]) => `${k} ${v}`).join(", ")})` : ""}`);
 } else console.log(cat ? `[catalogue] relevé trop ancien (${cat.genere}), ignoré` : "[catalogue] pas encore de catalogue du serveur");
 // 4 bis. Fiches Apple de Joybuy (config/joybuy-fiches.mjs) : créées une fois, quand le flux donne prix, stock et photo ; ensuite relevées à l'étape 2.
 // Un code-barres pris entre-temps par la fiche d'un autre magasin : Joybuy y est une offre, pas de seconde fiche.

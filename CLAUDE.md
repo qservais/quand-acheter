@@ -20,6 +20,7 @@ En cas de contradiction, ce fichier et `pilote/` l'emportent sur `.claude/skills
 ## Vérifier, depuis `quand-acheter/`
 - `npx tsc --noEmit`, `node --test tests/*.test.mjs`, `npm run verifier:chevauchements`.
 - `node scripts/nl.mjs` : aucune traduction manquante. Ne jamais donner un fichier source à la variable `CLES`, il serait écrasé.
+- Catalogue : `node scripts/audit-catalogue.mjs <copie de donnees-bol> <dossier>` (lecture seule, après `france.mjs` et `nl.mjs`). Une fiche mal rangée se corrige dans `config/rangement.mjs`.
 - Pas de construction complète sur le Mac, elle remplit le disque : regarder un échantillon avec `QA_LIMITE=400 QA_RAYONS=<rayons> npx next dev`, le reste sur GitHub. Ne pas utiliser `npm run build`, qui lance la publication.
 
 ## Mettre en ligne

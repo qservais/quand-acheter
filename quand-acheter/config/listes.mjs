@@ -98,6 +98,22 @@ const ADRESSES = {
   ...Object.fromEntries(LISTES.filter(([, , cree]) => cree).map(([chemin, rayon]) => [chemin.split("/").at(-1), rayon])),
   "frigo-1-porte": "refrigerateurs", "frigo-1-porte-encastrable": "refrigerateurs", "casque-tv": "ecouteurs-casques", "tablette-multimedia": "tablettes",
   "montre-connectee-activity-tracker-ou-montre-de-sport": "montres-connectees", "aspirateur-robot": "aspirateurs-robots",
+  // Ajouts du 1/01/2027 (audit V3) : adresses de produits vendus dans un rayon du site, jusque-là devinées d'après le nom ou perdues.
+  "smartphone": "smartphones", "apple-iphone": "smartphones", "smartphone-samsung": "smartphones",
+  "tv-lcd-led-oled": "televiseurs", "televiseur-oled": "televiseurs", "tv-petite-taille": "televiseurs", "moniteur-pc": "ecrans", "ecran-pc-gaming": "ecrans",
+  "laptop-tablette-pc-ou-hybride-convertible": "ordinateurs-portables", "apple-macbook": "ordinateurs-portables", "chromebook": "ordinateurs-portables", "ordinateur-portable-gamer": "ordinateurs-portables", "imac": "pc-bureau",
+  "apple-ipad": "tablettes", "tablette-samsung": "tablettes", "tablette-graphique-pour-dessiner": "claviers-souris", "montre-de-sport": "montres-connectees", "console-de-jeux": "consoles",
+  "appareil-photo-hybride": "appareils-photo", "appareil-photo-reflex": "appareils-photo", "camera-sport-ou-360": "appareils-photo", "micro-pour-appareil-photo": "microphones", "casque-pc": "ecouteurs-casques", "visioconference": "microphones",
+  "home-cinema-soundbar": "barres-de-son", "soundbar": "barres-de-son", "enceinte-haut-parleur": "enceintes", "haut-parleurs-pc": "enceintes", "amplificateur-ampli-tuner": "chaines-hifi", "radio-fm-dab": "radios", "imprimante": "imprimantes", "imprimante-laser": "imprimantes",
+  "congelateur-armoire": "congelateurs", "congelateur-bahut": "congelateurs", "petit-congelateur": "congelateurs", "frigo-congelateur-encastrable": "refrigerateurs", "mini-frigo": "refrigerateurs", "cave-a-vin": "caves-a-vin",
+  "lave-vaisselle": "lave-vaisselle", "lave-linge-lave-linge-sechant-encastrable": "lave-linge", "lave-linge-professionnel": "lave-linge", "seche-linge-professionnel": "seche-linge",
+  "four-a-vapeur-encastrable": "fours", "cuisiniere-mixte": "cuisinieres", "taque-vitroceramique": "taques", "element-modulaire-encastrable": "taques",
+  "friteuse-airfryer": "friteuses-air", "airfryer": "friteuses-air", "machine-a-expresso": "machines-a-cafe", "machine-a-expresso-full-automatique": "machines-a-cafe", "machine-a-expresso-encastrable": "machines-a-cafe",
+  "aspirateur-balai": "aspirateurs-balais", "ventilateur": "climatiseurs", "rafraichisseur-d-air": "climatiseurs", "blender": "blenders", "croque-monsieur-gaufrier": "crepieres-gaufriers", "raclette-pierre-a-griller-crepiere": "grills", "cuiseur-vapeur-a-riz": "cuiseurs", "extracteur-de-jus": "presse-agrumes", "centrifugeuse": "presse-agrumes",
+  "brosse-a-dents-electrique": "brosses-a-dents", "babyphone": "babyphones", "telephone-classique": "telephones-fixes", "multistyler": "seche-cheveux", "brosses-lissantes": "seche-cheveux", "tondeuse-pour-le-corps": "rasoirs", "ladyshave": "rasoirs", "cardiofrequencemetre": "tensiometres", "cartouche-pour-filtre-a-eau": "filtres-a-eau",
 };
+// Adresses où le nom tranche : deux rayons du site pour une seule page du magasin.
+export const ADRESSES_MIXTES = new Set(["tous-les-robot-de-cuisine", "accessoire-pour-animaux-de-compagnie", "appareil-fun-party-cooking", "luminaire-lampadaire-eclairage-d-exterieur", "ampoule-led", "ordinateur-portable-gamer"]);
+export const adresse = (url) => url.split("/fr/")[1]?.split("/")[0] ?? "";
 /** Rayon d'après l'adresse : null pour un accessoire (pas de fiche), undefined si l'adresse ne dit rien. */
-export const rayonAdresse = (url) => { const s = url.split("/fr/")[1]?.split("/")[0] ?? ""; return /^(autres-)?accessoires-/.test(s) ? null : ADRESSES[s]; };
+export const rayonAdresse = (url) => { const s = adresse(url); return /^(autres-)?accessoires-/.test(s) ? null : ADRESSES[s]; };

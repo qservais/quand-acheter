@@ -38,5 +38,13 @@
  "Au plus bas en {0} jours de suivi": "Laagste prijs in {0} dagen volgen",
  "{0} versions en stock": "{0} versies op voorraad",
  "To": "TB",
- "Go": "GB"
+ "Go": "GB",
+ " Un prix moins cher, relevé depuis trop peu de jours pour être confirmé, démarre à {0} chez {1} : vérifiez le modèle avant d’acheter.": " Een lagere prijs, te kort gevolgd om bevestigd te zijn, begint bij {0} bij {1}: controleer het model voor je koopt.",
+ "Prix à confirmer": "Prijs te bevestigen",
+ "chez {0}, relevé depuis peu : {1}": "bij {0}, pas kort gevolgd: {1}",
+ "Meilleur prix neuf confirmé, relevé le": "Beste bevestigde nieuwprijs, gemeten op",
+ "D’abord les prix confirmés par plusieurs relevés.": "Eerst de prijzen die door meerdere metingen bevestigd zijn.",
+ "Ce prix est tombé d’un coup et n’a pas encore été relevé trois jours de suite : nous attendons de le revoir avant de dire que c’est le bon moment.": "Deze prijs is plots gezakt en is nog geen drie dagen na elkaar gemeten: we wachten tot we hem opnieuw zien voor we zeggen dat dit het goede moment is.",
+ "Ce prix est relevé depuis trop peu de jours pour dire que c’est le bon moment.": "Deze prijs wordt nog te kort gevolgd om te zeggen dat dit het goede moment is.",
+ "Ce prix n’a plus été relevé depuis plusieurs jours : vérifiez-le chez le magasin.": "Deze prijs is al enkele dagen niet meer gemeten: controleer hem bij de winkel."
 }

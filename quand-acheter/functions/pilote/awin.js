@@ -1,6 +1,9 @@
 // Awin en direct pour la page pilote (protégée par _middleware.js) : clics, ventes et commissions par annonceur sur 30 jours,
 // lus par le rapport « advertiser » de l'API Awin. Le jeton (secret AWIN_API_TOKEN, copié par « Secrets des Workers ») ne quitte pas le Worker.
 // Si Awin échoue, la réponse d'erreur est gardée 5 min : Awin n'est rappelé qu'une fois toutes les 5 min au plus.
+// Awin range chaque annonceur sous une seule région et n'en rend qu'une par appel : Joybuy (Benelux) et Simbye manquaient quand seule la Belgique était lue.
+// La Belgique doit répondre ; une autre région muette est signalée (regionsMuettes), pas cachée.
+const REGIONS = ["BE", "NL", "FR", "DE", "GB"];
 const EDITEUR = 3171293, JOURS = 30, CACHE_S = 1800, CACHE_ERREUR_S = 300;
 const H = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" };
 const json = (status, o) => new Response(JSON.stringify(o), { status, headers: H });
@@ -11,18 +14,25 @@ export async function onRequestGet({ request, env }) {
   const frais = new URL(request.url).searchParams.has("frais"), c = caches.default, cle = new Request("https://cache.local/pilote/awin");
   if (!frais) { const hit = await c.match(cle); if (hit) return new Response(hit.body, { headers: H }); }
   const fin = new Date(), debut = new Date(fin.getTime() - (JOURS - 1) * 864e5), j = (d) => d.toISOString().slice(0, 10);
-  const r = await fetch(`https://api.awin.com/publishers/${EDITEUR}/reports/advertiser?startDate=${j(debut)}&endDate=${j(fin)}&region=BE&timezone=UTC`,
+  const lire = (region) => fetch(`https://api.awin.com/publishers/${EDITEUR}/reports/advertiser?startDate=${j(debut)}&endDate=${j(fin)}&region=${region}&timezone=UTC`,
     { headers: { Authorization: `Bearer ${env.AWIN_API_TOKEN}` } }).catch(() => null);
+  const reps = await Promise.all(REGIONS.map(lire)), r = reps[0];
   if (!r?.ok) {
     const err = new Response(JSON.stringify({ configure: true, erreur: r ? `Awin ${r.status}` : "Awin injoignable" }), { headers: { ...H, "Cache-Control": `max-age=${CACHE_ERREUR_S}` } });
     await c.put(cle, err.clone()); return new Response(err.body, { headers: H });
   }
-  const lignes = (await r.json()).map((x) => ({ nom: String(x.advertiserName ?? x.advertiserId), clics: Number(x.clicks) || 0, ventes: Number(x.totalNo) || 0,
+  const vus = new Map(), regionsMuettes = [];
+  for (const [i, x] of reps.entries()) {
+    const l = x?.ok ? await x.json().catch(() => null) : null;
+    if (!Array.isArray(l)) { regionsMuettes.push(REGIONS[i]); continue; }
+    for (const a of l) if (!vus.has(a.advertiserId)) vus.set(a.advertiserId, a); // un annonceur rendu par deux régions ne compte qu'une fois
+  }
+  const lignes = [...vus.values()].map((x) => ({ nom: String(x.advertiserName ?? x.advertiserId), clics: Number(x.clicks) || 0, ventes: Number(x.totalNo) || 0,
     enAttente: r2(x.pendingComm), acceptees: r2(x.confirmedComm), refusees: r2(x.declinedComm), commission: r2(x.totalComm), montant: r2(x.totalValue) }))
     .filter((x) => x.clics || x.ventes).sort((a, b) => b.commission - a.commission || b.clics - a.clics);
   const somme = (k) => r2(lignes.reduce((t, x) => t + x[k], 0));
   const o = { configure: true, maj: fin.toISOString(), debut: j(debut), fin: j(fin), clics: somme("clics"), ventes: somme("ventes"), commission: somme("commission"),
-    enAttente: somme("enAttente"), acceptees: somme("acceptees"), refusees: somme("refusees"), parAnnonceur: lignes };
+    enAttente: somme("enAttente"), acceptees: somme("acceptees"), refusees: somme("refusees"), parAnnonceur: lignes, regionsMuettes };
   const rep = new Response(JSON.stringify(o), { headers: { ...H, "Cache-Control": `max-age=${CACHE_S}` } });
   await c.put(cle, rep.clone()); return new Response(rep.body, { headers: H });
 }

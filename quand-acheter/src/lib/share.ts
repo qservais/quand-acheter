@@ -8,6 +8,7 @@ import { collections, facts, gaps, gapList, kind, off, price, type Item } from "
 import { duels } from "./versus";
 import { blackFriday, nextCyber, nextSales } from "./events";
 import { langues } from "./langue";
+export { coherent } from "./coherent";
 import { litre, mazout } from "./mazout";
 import { magasins } from "./magasins";
 import { choix, euros, tranches } from "./tranches";

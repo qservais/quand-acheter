@@ -2,7 +2,7 @@ import BonASavoir from "@/components/BonASavoir";
 import { GUIDES } from "@/lib/guides";
 import Banniere from "@/components/Banniere";
 import EspacePub from "@/components/EspacePub";
-import { page as share } from "@/lib/share";
+import { coherent, page as share } from "@/lib/share";
 import type { Metadata } from "next";
 import "../../chart.css";
 import { notFound } from "next/navigation";
@@ -13,6 +13,8 @@ import Remind from "@/components/Remind";
 import Name from "@/components/Name";
 import { ficheOuverte } from "@/lib/fiche-ouverte";
 import { LANGUE } from "@/lib/langue";
+import { indexableFr as ouverteEnFrance } from "@/lib/fiche-pays";
+import { PAYS } from "@/lib/pays-site";
 import { best, bolPts, listed, memeCode, offers, prixCache, shops } from "@/lib/offers";
 import { vitrine } from "@/lib/vitrine";
 import { all as models } from "@/lib/models";
@@ -95,14 +97,16 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     "Historique des prix.",
   ].filter(Boolean);
   const court = morceaux.slice(1).reduce((s, q) => (s.length + 1 + q.length <= 155 ? `${s} ${q}` : s), morceaux[0]);
-  return { ...share({
+  return coherent({ ...share({
     title,
     description: b.stock ? court
       : `${brief(p.name, 44)} : indisponible. Prix le plus bas : ${rond(v.minAll)}. Historique des prix et bons mois pour acheter.`,
     path: `/produit/${p.slug}/`, img: listed(p) ? `produit-${p.slug}` : `rayon-${p.category}` }),
     title: { absolute: title },
+    // Visiteur en France (public/france.js) : la page /fr/ de cette fiche existe même fermée aux moteurs.
+    ...((LANGUE as string) === "fr" && PAYS === "BE" && ouverteEnFrance(p) ? { other: { "page-fr-FR": `${SITE_URL}/fr/produit/${p.slug}/` } } : {}),
     robots: { index: ficheOuverte(p), follow: true }, // quandacheter.com : prix qui a bougé et 2 magasins en stock (lib/fiche-ouverte) ; wanneerkopen.com : en plus, 14 jours et un nom néerlandais (lib/fiche-nl)
-  };
+  });
 }
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {

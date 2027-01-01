@@ -53,6 +53,8 @@ export const PATCHS = [
   ["src/lib/share.ts", "alternates: { canonical: x.path,", "...(ouverteFr(x.path) ? {} : { robots: { index: false, follow: true } }),\n    alternates: { canonical: x.path,"],
   ["src/app/magasin/[slug]/page.tsx", "robots: { index: m.ok, follow: true }", "robots: { index: false, follow: true }"],
   ["src/app/black-friday/[slug]/page.tsx", "robots: { index: x.ok, follow: true }", "robots: { index: false, follow: true }"],
+  // Lettre : belge (lib/france, BELGES), absente du plan /fr/ ; sa page restait ouverte.
+  ["src/app/newsletter/page.tsx", "robots: { index: ouverte, follow: true }", "robots: { index: ouverte && false, follow: true }"],
   // Krëfel ne livre pas la France.
   ["src/app/magasin/page.tsx", '<p className="mg-pas">Pas encore comparé ici : <a href="https://sovrn.co/lq4d2ml" rel="sponsored nofollow noopener" target="_blank" data-m="Krëfel" data-z="magasins">Krëfel</a> (lien partenaire).</p>', ""],
   // Offres des partenaires belges : pas sur les pages France.

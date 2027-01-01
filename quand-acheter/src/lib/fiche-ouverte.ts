@@ -5,7 +5,7 @@
 // chez un seul magasin. Le 21/12/2026, Google a sorti le site de son index (2 760 affichages par jour, puis 174 ; 28 des 30 pages d'entrée « explorées,
 // actuellement non indexées », aucune action manuelle). Les fiches fermées restent en ligne (liens, alertes, achats), en noindex et hors plan du site.
 import { LANGUE } from "./langue";
-import { stale, type Product } from "./data";
-import { ouverteNl, utileNl } from "./fiche-nl";
+import type { Product } from "./data";
+import { ouverteBe, ouverteNl } from "./fiche-nl";
 export { JOURS_NL } from "./fiche-nl";
-export const ficheOuverte = (p: Product) => (LANGUE as string) === "nl" ? ouverteNl(p) : !stale(p) && utileNl(p);
+export const ficheOuverte = (p: Product) => (LANGUE as string) === "nl" ? ouverteNl(p) : ouverteBe(p);

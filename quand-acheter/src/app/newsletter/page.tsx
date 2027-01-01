@@ -1,12 +1,12 @@
 import Icon from "@/components/Icon";
 import Lettre from "@/components/Lettre";
-import { page as share } from "@/lib/share";
+import { coherent, page as share } from "@/lib/share";
 import { lettre, universLettre } from "@/lib/lettre";
 import { product, eur, withVerdict } from "@/lib/data";
 import { set } from "@/lib/market";
 import { LETTRE } from "../../../config/lettre.mjs";
 const ouverte = !!(LETTRE.fr.liste && LETTRE.fr.modele);
-export const metadata = { ...share({ title: "La lettre des baisses de prix, chaque jeudi", description: "Chaque jeudi matin, les prix qui ont le plus baissé en Belgique dans les rayons que vous choisissez. Gratuit, désinscription en un clic.", path: "/newsletter/", img: "baisses" }), robots: { index: ouverte, follow: true } };
+export const metadata = coherent({ ...share({ title: "La lettre des baisses de prix, chaque jeudi", description: "Chaque jeudi matin, les prix qui ont le plus baissé en Belgique dans les rayons que vous choisissez. Gratuit, désinscription en un clic.", path: "/newsletter/", img: "baisses" }), robots: { index: ouverte, follow: true } });
 export default function Page() {
   // Aperçu : ce que contiendrait la lettre aujourd'hui, toutes catégories confondues.
   const apercu = lettre(3).flatMap((u) => u.items).sort((a, b) => b.baisse - a.baisse).slice(0, 4).flatMap((x) => { const p = product(x.slug); return p ? [{ x, p: withVerdict(p) }] : []; });

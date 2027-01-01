@@ -5,7 +5,7 @@ import { kind, off, price, type Item } from "@/lib/collections";
 import { choix, duRayon, euros, reperes, tranche, tranches } from "@/lib/tranches";
 import { GUIDES } from "@/lib/guides";
 import { date } from "@/lib/market";
-import { page as share } from "@/lib/share";
+import { coherent, page as share } from "@/lib/share";
 import { pasCher, pasChers, pasCherDu } from "@/lib/pas-cher";
 import PasCherPage, { metaPasCher } from "./pas-cher";
 import { pageTcg, pagesTcg } from "@/lib/tcg-pages";
@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const slug = (await params).slug, x = pasCher(slug); if (x) return metaPasCher(x);
   const g = pageTcg(slug); if (g) return metaTcg(g);
   const t = tranche(slug); if (!t) return {}; const k = choix(t);
-  return { ...share({ title: t.title, description: `${k.n} ${pluriel(t.c)} en stock entre ${euros(t.a)} et ${euros(t.b)} € en Belgique${k.affaire ? `. Notre choix du jour : ${k.affaire.name} à ${rond(price(k.affaire))}` : ""}. Prix comparés entre marchands, avec le plus bas connu.`, path: t.path, img: `meilleur-${t.slug}` }), robots: { index: t.ok, follow: true } };
+  return coherent({ ...share({ title: t.title, description: `${k.n} ${pluriel(t.c)} en stock entre ${euros(t.a)} et ${euros(t.b)} € en Belgique${k.affaire ? `. Notre choix du jour : ${k.affaire.name} à ${rond(price(k.affaire))}` : ""}. Prix comparés entre marchands, avec le plus bas connu.`, path: t.path, img: `meilleur-${t.slug}` }), robots: { index: t.ok, follow: true } });
 }
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const slug = (await params).slug, x = pasCher(slug); if (x) return <PasCherPage x={x} />;

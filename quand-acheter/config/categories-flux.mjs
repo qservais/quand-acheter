@@ -71,6 +71,10 @@ const LG_TV = ["televiseurs", /\btv\b|oled|qned/i], LG_ECRAN = ["ecrans", /monit
 const JEU = /^(?!.*code in (?:(?:a|the) )?box)(?!.*\b(?:ps4|xbox)\b).*\b(?:ps5|playstation 5|switch)\b/i;
 const ENCEINTE = /^(?=.{24})(?!.*(?:casque|écouteur|radio-?réveil|réveil|support|housse|karaoke|karaoké)).*(?:haut-parleur|enceinte|speaker)/i, CASQUE = /^(?=.{24})(?!.*(?:casque-micro|gaming|gamer|étui|housse|support|câble|antibruit|adaptateur)).*(?:casque|écouteurs?|headphone)/i;
 const CASQUE_JEU = /^(?!.*(?:support|housse|câble|\bvr\b)).*(?:casque|headset)/i, CLAVIER = /^(?!.*(?:tapis|support|housse|adaptateur)).*(?:clavier|souris)/i;
+// Jouets de DreamLand : ses catégories mêlent figurines, peluches, véhicules et objets dérivés (masques, lampes, batteries). Le nom tranche, puis la catégorie.
+const PAS_JOUET = "power ?bank|power pack|chargeur|coque|housse|carnet|masque|masker|déguisement|costume|gourde|lampe|veilleuse|réveil|sac à|porte-clés|coussin|t-shirt|casquette|calendrier|poster|mug|livre";
+const jouet = (k) => [["peluches", new RegExp(`^(?!.*(?:${PAS_JOUET})).*(?:peluche|doudou|squishmallow)`, "i")], ["figurines", new RegExp(`^(?!.*(?:${PAS_JOUET})).*(?:funko|minix|\\bfigurine)`, "i")], [k, new RegExp(`^(?!.*(?:${PAS_JOUET}|\\blego\\b|puzzle))`, "i")]];
+const jouets = (k, prefixe, l) => Object.fromEntries(l.map((c) => [`Categorie > ${prefixe} > ${c}`, jouet(k)]));
 export const RAYONS_SURS = {
   dreamland: { fermes: new Set(["consoles"]), cats: {
     // « Consoles » contient aussi Tamagotchi, Evercade et petits jeux d'arcade.
@@ -79,6 +83,13 @@ export const RAYONS_SURS = {
     // Playmobil, Mega et Domino Express partagent cette catégorie. Un set LEGO a son numéro dans le nom ; GWP, « value pack » et OUD : cadeaux, lots et fins de série.
     "Categorie > Jeux de construction > Kits de construction": [["coffrets-de-jeu", /playmob(?:i)?l/i], ["lego", /^(?!.*(?:\bgwp\b|value ?pack|\d{5}oud|\d{4,5} ?\+ ?\d{4,5})).*\blego\b/i]],
     "Categorie > Figurines et ensembles de jeux > Sets de jeu": ["coffrets-de-jeu", /./],
+    ...jouets("figurines", "Figurines et ensembles de jeux", ["Personnages et titres connus", "Figurines d'action et super-héros", "Animaux et dinosaures > Animaux", "Animaux et dinosaures > Dinosaures", "Thèmes et personnages > Jouets robots", "Thèmes et personnages > Jouets militaires", "Thèmes et personnages > Jouets pirates"]),
+    ...jouets("figurines", "Poupées, figurines et peluches", ["Figurines et personnages"]), ...jouets("figurines", "Jouets pour tout-petits", ["Figurines et personnages"]),
+    ...jouets("poupees", "Poupées, figurines et peluches > Poupées", ["Poupées de jeu", "Poupées adolescentes", "Poupées interactives", "Vêtements pour poupées", "Accessoires pour poupées", "Meubles pour poupées", "Poussettes pour poupées", "Têtes à coiffer"]),
+    ...jouets("peluches", "Poupées, figurines et peluches > Peluches", ["Peluches célèbres", "Autres peluches", "Peluches interactives", "Peluches pour bébés", "Peluches animales", "Ours en peluche"]),
+    ...jouets("vehicules-jouets", "Véhicules et circuits de course", ["Véhicules jouets > Véhicules jouets variés", "Véhicules jouets > Voitures miniatures", "Véhicules jouets > Motos miniatures", "Véhicules jouets > Camions miniatures", "Voitures télécommandés et accessoires > Voitures RC", "Voitures télécommandés et accessoires > Véhicules RC", "Voitures télécommandés et accessoires > Hélicoptères RC", "Voitures télécommandés et accessoires > Avions RC", "Voitures télécommandés et accessoires > Bateaux RC", "Voitures télécommandés et accessoires > Jouets à câble", "Circuits de course", "Garages", "Trains et circuits de train"]),
+    ...jouets("vehicules-jouets", "Jouets pour tout-petits", ["Voitures jouets pour tout-petits"]), ...jouets("vehicules-jouets", "Jeux d'extérieur > Tout ce qui roule", ["Véhicules électriques"]),
+    ...jouets("jouets-eveil", "Jouets pour tout-petits", ["Jouets interactifs", "Jouets en bois", "Jeux d'éveil", "Jouets de bain", "Jeux éducatifs", "Construction et empilage", "Chevaux à bascule, bâton et sièges"]),
     "Categorie > Articles de Noël > Articles de Noël divers": ["coffrets-de-jeu", /playmob/i],
     "Categorie > Jeux d'extérieur > Piscines et jacuzzis > Piscines": ["piscines", /piscine/i],
     "Categorie > Jeux d'extérieur > Tout ce qui roule > Trottinettes": ["trottinettes", /électrique|electric|e-motion/i],
@@ -107,10 +118,16 @@ export const RAYONS_SURS = {
 // Un lot porte deux modèles (« OLED55C68LA.DSC9S », « & Barre de son »). Son flux français contient des noms néerlandais et anglais.
 const ETRANGER = /\b(?:koelkast|wasmachine|wasmachines|droger|kanaals?|voor|zwart|wit|zilver|antraciet|standaard|inch|magnetron|combinatie)\b|was-droog/i;
 const couper = (t, n) => { let r = ""; for (const s of t.split(/,\s+/)) { const x = r ? `${r}, ${s}` : s; if (r && x.length > n) break; r = x; } return r; };
+const NEERLANDAIS = /\b(?:met|voor|het|een|zonder|en licht|licht|reisbed|zittend|schatkist|hondje|knuffel\w*|pluche|speelgoed\w*|eendje|hengst|dieren|zwart|bruin|blauw|rood|groen|roze|witte|houten|vliegtuig|kleuren|figuur|geluid|magische|huis|(?:paarden|poppen|activiteiten|voetbal|regenboog)\w*)\b/i;
 export const NOM_FICHE = {
   // « 21028 LEGO Architecture New York » → « LEGO Architecture New York 21028 », comme les autres fiches LEGO.
   // Son flux français garde des noms néerlandais (« Paardenset met stiften »).
-  dreamland: (nom, nl) => !nl && /\b(?:met|voor|het|een|zonder|en licht)\b/i.test(nom) ? null : nom.replace(/\bPROMO\s+/g, "").replace(/^(\d{4,5}) ((?:LEGO|Playmobil)\b.*?)(?: \1)?$/i, "$2 $1"),
+  // Ses jouets répètent leur code et leur modèle (« … 20cm - JMG98 - Blub - JMG98 - Blub ») ; « ASS », « Asstd » : assortiment.
+  dreamland: (nom0, nl) => {
+    const nom = nom0.replace(/^(.{4,}?) - \1$/, "$1").replace(/( - .+?)\1$/, "$1").replace(/ - [A-Z]{2,6}\d{2,6}(?:-\d+[A-Z]*)?(?= - |$)/g, "").replace(/ - [^-]*\bfiguur\b.*$/i, "")
+      .replace(/\b(?:PROMO|ASS|[Aa]sstd)\b\s*/g, "").replace(/\s+/g, " ").replace(/[\s-]+$/, "").trim();
+    return nom.length < 4 || (!nl && NEERLANDAIS.test(nom)) ? null : nom.replace(/^(\d{4,5}) ((?:LEGO|Playmobil)\b.*?)(?: \1)?$/i, "$2 $1");
+  },
   lg: (nom, nl) => {
     const t = nom.replace(/[\u200b™®]/g, "").replace(/\s*\|\s*(?:LG(?: BE(?:_FR|_NL)?)?)?\s*$/i, "").trim(), m = t.match(/^(.*?)\s*[-–]\s*([A-Z0-9]+(?:-[A-Z0-9]+)?)$/);
     if (!m || !/\d/.test(m[2]) || m[2].length < 5 || / & | \+ /.test(m[1]) || (!nl && ETRANGER.test(m[1]))) return null;

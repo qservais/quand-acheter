@@ -269,6 +269,17 @@ export const CATEGORIES = [
     minPrice: 10, bestMonths: [1], why: "Soldes dès le 3 janvier en Belgique : après les fêtes, les puzzles de Noël et les éditions de l'année baissent." },
   { slug: "coffrets-de-jeu", one: "un coffret de jeu", name: "Coffrets de jeu (Playmobil, Schleich…)", match: /(?!)/, liste: true,
     minPrice: 15, bestMonths: [1, 11], why: "Soldes dès le 3 janvier en Belgique. Avant Noël, les remises jouets se concentrent en novembre, avec le Black Friday et les folders jouets." },
+  // Rayons de jouets alimentés par le flux DreamLand (config/categories-flux.mjs) ; choix de Quentin du 1/01/2027.
+  { slug: "figurines", one: "une figurine", name: "Figurines", match: /(?!)/, liste: true,
+    minPrice: 10, bestMonths: [1, 11], why: "Soldes dès le 3 janvier en Belgique. Avant Noël, les remises jouets se concentrent en novembre, avec le Black Friday et les folders jouets." },
+  { slug: "poupees", one: "une poupée", name: "Poupées", match: /(?!)/, liste: true,
+    minPrice: 10, bestMonths: [1, 11], why: "Soldes dès le 3 janvier en Belgique. Avant Noël, les remises jouets se concentrent en novembre, avec le Black Friday et les folders jouets." },
+  { slug: "peluches", one: "une peluche", name: "Peluches", match: /(?!)/, liste: true,
+    minPrice: 10, bestMonths: [1, 11], why: "Soldes dès le 3 janvier en Belgique. Avant Noël, les remises jouets se concentrent en novembre, avec le Black Friday et les folders jouets." },
+  { slug: "vehicules-jouets", one: "un véhicule jouet", name: "Véhicules et circuits", match: /(?!)/, liste: true,
+    minPrice: 10, bestMonths: [1, 11], why: "Soldes dès le 3 janvier en Belgique. Avant Noël, les remises jouets se concentrent en novembre, avec le Black Friday et les folders jouets." },
+  { slug: "jouets-eveil", one: "un jouet d'éveil", name: "Jouets d'éveil", match: /(?!)/, liste: true,
+    minPrice: 10, bestMonths: [1, 11], why: "Soldes dès le 3 janvier en Belgique. Avant Noël, les remises jouets se concentrent en novembre, avec le Black Friday et les folders jouets." },
   // Rayons à forte commission, alimentés par bol seulement (config/bol-rayons/mode, loisirs, bebe-cuisine).
   { slug: "parfums", one: "un parfum", name: "Parfums", match: /(?!)/, liste: true,
     minPrice: 20, bestMonths: [1, 7, 11], why: "Les grands parfums sont le plus remisés au Black Friday, fin novembre, et pendant les soldes (dès le 3 janvier et le 1er juillet en Belgique). Avant Noël, la Saint-Valentin et la fête des mères, la demande soutient les prix." },

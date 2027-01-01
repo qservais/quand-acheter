@@ -14,7 +14,7 @@ const PAS_CARTES = /booster ?box|boosterbox|booster display|japan|japon|chin|\bc
 // Au-delà, des boîtes de collection à prix de spéculation, pas des idées cadeaux.
 const MAX_CARTES = 300;
 const SOIN = new Set(["brosses-a-dents", "rasoirs", "epilateurs", "seche-cheveux", "soin-visage", "parfums", "masques-led", "massage"]);
-const JOUETS = new Set(["lego", "coffrets-de-jeu", "jeux-de-societe", "puzzles"]);
+const JOUETS = new Set(["lego", "coffrets-de-jeu", "figurines", "poupees", "peluches", "vehicules-jouets", "jouets-eveil", "jeux-de-societe", "puzzles"]);
 const PHOTO = new Set(["appareils-instantanes", "imprimantes-photo"]);
 const RAYONS_CARTES = ["cartes-pokemon", "cartes-magic", "cartes-lorcana", "cartes-yu-gi-oh", "cartes-dragon-ball", "cartes-one-piece", "cartes-star-wars"];
 export type Type = { id: string; slug: string; nom: string; h1: string; cats: string[]; test: (p: Item) => boolean };

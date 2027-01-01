@@ -43,7 +43,7 @@ let cache: Collection[] | null = null;
 export const collections = (): Collection[] => cache ??= (() => {
   const ps = all(), out: Collection[] = [];
   for (const [cat, steps] of Object.entries(BUDGETS)) { const c = category(cat); if (!c) continue; const mine = ps.filter((p) => p.category === cat && buyable(p));
-    for (const max of steps) { const items = solo(mine.filter((p) => price(p) <= max).sort(order)); if (!items.length) continue; const ok = items.length >= 4 && items.length <= solo(mine).length * 0.95;
+    for (const max of steps) { const items = solo(mine.filter((p) => price(p) <= max).sort(order)); if (!items.length) continue; const mur = mine.filter(murie), n4 = solo(mur.filter((p) => price(p) <= max).sort(order)).length, ok = n4 >= 4 && n4 <= solo(mur).length * 0.95; // ouverture : lib/murie
       // Au moins un article en vraie baisse (5 % ou plus) : le titre parle de promos, comme les recherches « promo / soldes / pas cher ».
       const n = c.name.toLowerCase(), mx = max.toLocaleString("fr-BE"); /* « 1 000 € » : séparateur des milliers */ out.push({ slug: `${cat}-moins-de-${max}-euros`, kind: "budget", path: `/selection/${cat}-moins-de-${max}-euros/`, title: facts(items).low.length ? `${c.name} pas cher à moins de ${mx} € : promos et prix du jour` : `${c.name} à moins de ${mx} € : prix du jour en Belgique`, h1: `${c.name} à moins de ${mx} €`, short: `Moins de ${mx} €`, cat, max, items, ok }); if (!n) break; } }
   for (const max of [20, 30, 50, 100, 150, 200, 300, 500]) { const items = mele(solo(ps.filter((p) => GIFT.has(p.category) && buyable(p) && price(p) <= max && price(p) >= max * 0.35).sort(order))).slice(0, 48); if (!items.length) continue;

@@ -120,7 +120,9 @@ if (ageC < 26) {
   const veille = await lire(path.join(DATA, "avant-soldes.json"), { d: "", p: {} }), enSoldes = today > veille.d && Date.parse(today) - Date.parse(veille.d || 0) <= 31 * 864e5, PLUS = Number(process.env.FLUX_SOLDES ?? 600);
   const avant = (id, p) => enSoldes && veille.p[id] > 0 && p <= veille.p[id] * 0.95 ? { d: veille.d, p: veille.p[id] } : null;
   let relies = 0, codes = 0, prix = 0, total = 0, marques = 0, doublons = 0;
-  for (const [mid, lignes] of Object.entries(cat.c)) {
+  // Un marchand qui n'ouvre que quelques rayons (creerDans : consoles et cartes DreamLand) passe d'abord : Vanden Borre et Coolblue remplissent le plafond du jour pendant des jours.
+  const rare = (mid) => MERCHANTS.find((x) => x.id === PAR_MID[mid])?.creerDans ? 0 : 1;
+  for (const [mid, lignes] of Object.entries(cat.c).sort(([a], [b]) => rare(a) - rare(b))) {
     const m = MERCHANTS.find((x) => x.id === PAR_MID[mid]); if (!m || m.requestOnly || m.sansCreation && !m.creerDans || !m.productUrl) continue;
     const attente = {};
     for (const ligne of lignes) {

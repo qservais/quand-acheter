@@ -60,3 +60,14 @@ test("un état et un seul par ligne : fiche, offre ailleurs, rupture, marchand s
   const sans = MERCHANTS.find((m) => m.sansCreation && !m.creerDans && m.productUrl && !m.disabled); if (sans) assert.equal(trier(sans, ["4000000000013", "x", "X", 5, "https://faux.test/", "i", "", 1], ctx()).etat, "adresse");
   assert.equal(trier(undefined, ["1", "x", "X", 5, "u", "i", "", 1], ctx()).etat, "non-branche");
 });
+test("DreamLand : ses consoles deviennent des fiches, ni manette, ni lecteur, ni jouet ; les autres rayons restent fermés", () => {
+  const C = "Categorie > Jeux et multimédia > Consoles de jeux et accessoires > Consoles";
+  const d = (nom, cat, p) => trier(M.dreamland, ["4000000000013", nom, "X", p, "https://www.dreamland.be/fr/produits/x/02314143", "https://i.test/a.jpg", cat, 1], ctx());
+  range(d("PS5 Slim Console  Disc édition Slim - 1 TB", C, 649.99), "consoles");
+  range(d("Switch manette OLED Rouge/Bleu", C, 349.99), "consoles");
+  assert.notEqual(d("Playstation 5 Disc Drive", C, 79.99).etat, "candidat");
+  assert.notEqual(d("Console de jeu Gabby et la maison magique", C, 20.99).etat, "candidat");
+  assert.notEqual(d("Console Evercade VS home console - Premium Pack", C, 129).etat, "candidat");
+  assert.notEqual(d("Manette Nintendo Switch 2 Pro", "Categorie > Jeux et multimédia > Consoles de jeux et accessoires > Accessoires", 189).etat, "candidat");
+  assert.equal(d("Casque audio sans fil JBL Tune 530BT", "", 49).etat, "rayon-refuse");
+});

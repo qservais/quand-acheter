@@ -16,7 +16,8 @@ const MODE: Record<string, string[]> = { // rayon -> lectures permises
   "montres-connectees": ["mm", "co", "br"], smartphones: ["go", "co"], tablettes: ["go", "co", "po"], "ordinateurs-portables": ["go", "po", "cl", "pu"], televiseurs: ["tv"], consoles: ["go"],
   "litieres-chat": ["kg", "nc"], "croquettes-chat": ["kg", "nc"], "croquettes-chien": ["kg", "nc"], "patees-chat": ["kg", "nc"], "cartes-memoire": ["go"], stockage: ["go"], "jeux-pc": ["rien"],
 };
-const net = (t: string) => t.replace(/(?:\s\|)+(?=\s\||\s*$)/g, "").replace(/\s+/g, " ").replace(/\s+([,)])/g, "$1").replace(/\(\s*\)/g, " ").replace(/^[\s,/+–-]+|[\s,/+–-]+$/g, "").trim();
+// « S26+ » garde son « + » : c'est un autre modèle que le S26.
+const net = (t: string) => t.replace(/(?:\s\|)+(?=\s\||\s*$)/g, "").replace(/\s+/g, " ").replace(/\s+([,)])/g, "$1").replace(/\(\s*\)/g, " ").replace(/^[\s,/+–-]+|(?:[\s,/–-]|(?<![a-z0-9])\+)+$/gi, "").trim();
 export function lire(name: string, cat: string): Lu {
   const m = MODE[cat] ?? [], axes: Lu["axes"] = {}; let t = name.replace(/\s+/g, " ").replace(/ PXM\b/, "").replace(/\b(noir|jet) de jais\b/i, "$1 jais").trim();
   if (m.includes("rien")) return { base: t, axes };

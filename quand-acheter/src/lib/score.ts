@@ -5,8 +5,10 @@ export type Verdict = {
   label: "Bon moment" | "Prix normal" | "Attendre" | "Suivi récent" | "Prix bas" | "Prix haut" | "Meilleur prix" | "Moins cher ailleurs" | "Plus suivi" | "Indisponible" | "Encore en stock" | "Pas de prix du jour" | "Prix à confirmer";
   tone: "good" | "ok" | "wait" | "none";
   reason: string; current: number; min30: number; min90: number; minAll: number; max90: number; days: number; bas?: number;
-  fakePromo: boolean;
+  fakePromo: boolean; repere?: Repere;
 };
+// Même console bien moins chère dans un autre magasin (lib/console-modele) : le prix est au plus bas de son propre historique, mais loin du marché.
+export type Repere = { modele: string; prix: number; chez: string; max: number };
 // Prix jugé à la place du dernier prix du magasin de la fiche : l'offre en stock la moins chère d'un autre magasin, celle que la fiche montre en premier.
 export type Ailleurs = { price: number; name: string; mag: string };
 const MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
@@ -61,6 +63,7 @@ export function verdict(h: Point[], cat?: { bestMonths: number[]; name: string; 
     reason: (a ? `${eur(x)} chez ${a.name}, ${ecart} % au-dessus du plus bas relevé.` : `Le prix est ${ecart} % au-dessus du plus bas relevé.`) +
       (nextMonth ? ` Pour les ${cat!.plur ?? cat!.name.toLowerCase()}, la période la plus favorable est généralement ${MOIS[nextMonth - 1]}.` : "") };
 }
+export const horsMarche = (v: Verdict, r: Repere): Verdict => ({ ...v, label: "Prix haut", tone: "wait", reason: `${r.modele} : ${eur(r.prix)} chez ${r.chez}.`, repere: r });
 // Données de l'avis calculé à la publication (lib/data, juger), pour le refaire dans le navigateur avec le prix bol en direct.
 // actuel : prix actuel de la fiche (lib/prix-actuel) ; bol ne compte que s'il le remplace (même règle qu'avecBol : en stock et moins cher, ou seul en stock).
 export type Juge = { v: Verdict; h: Point[]; cat?: { bestMonths: number[]; name: string; plur?: string }; mag: string; actuel: { p: number; stock: boolean } };
@@ -71,7 +74,7 @@ export type Juge = { v: Verdict; h: Point[]; cat?: { bestMonths: number[]; name:
 // Un produit plus suivi (« Plus suivi ») ou un prix bol qui ne change pas le prix actuel ne changent rien.
 export function rejuger(j: Juge, bol: { prix: number; nom: string } | null | undefined): Verdict {
   const { v } = j;
-  if (!bol || !(bol.prix > 0) || v.label === "Plus suivi" || (j.actuel.stock && bol.prix >= j.actuel.p)) return v;
+  if (!bol || !(bol.prix > 0) || v.label === "Plus suivi" || (v.repere && bol.prix > v.repere.max) || (j.actuel.stock && bol.prix >= j.actuel.p)) return v;
   if (v.days >= 14) return verdict(j.h, j.cat, { price: bol.prix, name: bol.nom, mag: j.mag }, v.bas);
   if (bol.prix <= v.current * 0.95) return { ...v, label: "Moins cher ailleurs", tone: "ok", reason: `${eur(bol.prix)} chez ${bol.nom}, soit ${Math.round((1 - bol.prix / v.current) * 100)} % de moins.`, fakePromo: false };
   const reste = 14 - v.days;

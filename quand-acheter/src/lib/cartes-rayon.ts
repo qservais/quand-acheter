@@ -21,5 +21,5 @@ export function cartesRayon(cat: string) {
 export function suiteRayon(cat: string): Suite[] {
   const f = facing(cat);
   return cartesRayon(cat).cartes.slice(DANS_LA_PAGE - 3).map((p): Suite => { const o = best(p), g = groupe(p);
-    return [p.slug, enListe(g ? g.base : p.name, cat).nom, (p.image ?? "").replace("/500x500/", "/300x300/"), o.stock ? o.price : p.v.current, marqueDe(p), o.stock ? 1 : 0, Math.round((p.v.current / Math.max(...p.history.map((h) => h.p)) - 1) * 1000), f?.reperes ? etiquettes(f, cat, p) : "", o.stock ? o.name : "", g ? g.list.length : 1, p.v.minAll]; });
+    return [p.slug, enListe(g ? g.base : p.name, cat).nom, (p.image ?? "").replace("/500x500/", "/300x300/"), o.stock ? o.price : p.v.current, marqueDe(p), !o.stock ? 0 : p.v.label === "Prix à confirmer" ? 2 : 1, Math.round((p.v.current / Math.max(...p.history.map((h) => h.p)) - 1) * 1000), f?.reperes ? etiquettes(f, cat, p) : "", o.stock ? o.name : "", g ? g.list.length : 1, p.v.minAll]; });
 }

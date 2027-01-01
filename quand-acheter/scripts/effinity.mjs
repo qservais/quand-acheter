@@ -1,6 +1,6 @@
 // Flux produits Effinity (programmes acceptés : Costway…), lus chaque matin par le relevé (collect-prices.yml) ; s'il a échoué, repris en journée (flux-journee.yml).
 // node scripts/effinity.mjs   — clé EFFINITY_API_KEY (secret du dépôt) ; sans clé, rien n'est fait.
-// 1. Liste des flux du compte (API Effinity, productfeeds.json?filter=mines). Le flux d'un annonceur qui est un marchand de config/merchants.mjs
+// 1. Liste des flux du compte (API Effinity, ancienne ou nouvelle version : scripts/effinity-api.mjs). Le flux d'un annonceur qui est un marchand de config/merchants.mjs
 //    (champ effinity = id_affilieur) est lu ; un autre flux est seulement signalé (programme accepté : marchand et rayons à ajouter).
 // 2. Fiche déjà suivie (identifiant : marchand + référence du flux) : prix du jour, un point par jour (historique par noter, comme les autres flux).
 //    Un produit sorti du flux n'est plus relevé : sa fiche quitte le site après 10 jours sans prix.
@@ -20,6 +20,7 @@ import { DATA, DIR, json, ouvrir, today } from "./garder.mjs";
 import { CATEGORIES, categorize } from "../config/categories.mjs";
 import { MERCHANTS } from "../config/merchants.mjs";
 import { EFFINITY } from "../config/effinity.mjs";
+import { listeFlux, marchandDuFlux } from "./effinity-api.mjs";
 
 const CLE = process.env.EFFINITY_API_KEY ?? "", FICHIER = process.env.EFFINITY_FICHIER ?? "";
 const masquer = (t) => (CLE ? String(t).split(CLE).join("KEY").split(encodeURIComponent(CLE)).join("KEY") : String(t));
@@ -67,15 +68,14 @@ const modele = (nom) => slugify(nom).slice(0, 60);
 let flux = [];
 if (FICHIER) flux = [{ marchand: process.env.EFFINITY_MARCHAND || "costway", nom: path.basename(FICHIER), ouvrir: async () => createReadStream(FICHIER) }];
 else {
-  let t = "", etat = 0, liste = null;
-  try { const r = await fetch(`https://apiv2.effiliation.com/apiv2/productfeeds.json?filter=mines&key=${encodeURIComponent(CLE)}`, { signal: AbortSignal.timeout(60000) }); etat = r.status; t = await r.text(); } catch (e) { t = e.message; }
-  try { liste = JSON.parse(t).feeds; } catch { /* refus (« too many request ») ou panne : texte brut */ }
-  if (!Array.isArray(liste)) { console.log(`::warning::[effinity] liste des flux indisponible (${etat}) : ${masquer(t).slice(0, 200)}`); process.exit(0); }
+  const { liste, version, journal } = await listeFlux(CLE, MERCHANTS);
+  for (const l of journal) console.log(l.startsWith("::") ? masquer(l) : `[effinity] ${masquer(l)}`);
+  if (!liste) process.exit(0);
   for (const f of liste) {
-    const m = MERCHANTS.find((x) => x.effinity && String(x.effinity) === String(f.id_affilieur) && !x.disabled);
+    const m = marchandDuFlux(f, MERCHANTS);
     if (!m) { console.log(`[effinity] flux sans marchand : « ${f.nomprogramme} » (annonceur ${f.id_affilieur}, ${f.url_affilieur}) — à ajouter dans config/merchants.mjs et config/effinity.mjs`); continue; }
     if (!/^https:\/\//.test(f.code ?? "")) { console.log(`[effinity] ${m.id} : flux sans adresse`); continue; }
-    if (m.affiliate("https://exemple.fr/p").indexOf(`id_compteur=${f.id_compteur}&`) < 0) console.log(`[effinity] ${m.id} : le lien de suivi du flux (compteur ${f.id_compteur}) diffère de celui de config/merchants.mjs`);
+    if (version === 2 && m.affiliate("https://exemple.fr/p").indexOf(`id_compteur=${f.id_compteur}&`) < 0) console.log(`[effinity] ${m.id} : le lien de suivi du flux (compteur ${f.id_compteur}) diffère de celui de config/merchants.mjs`);
     flux.push({ marchand: m.id, nom: f.nomprogramme, ouvrir: async () => {
       const x = await fetch(f.code, { signal: AbortSignal.timeout(8 * 60000) });
       if (!x.ok || !x.body) throw new Error(`flux refusé (${x.status}) ${masquer(await x.text().catch(() => "")).slice(0, 200)}`);

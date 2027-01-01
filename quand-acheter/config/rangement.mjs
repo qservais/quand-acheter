@@ -1,0 +1,31 @@
+// Fiches mal rangées, corrigées une par une : identifiant -> bon rayon, ou null pour un accessoire qui n'a pas sa place sur le site (audit V3, 1/01/2027).
+// Appliqué une fois par scripts/ranger-fiches.mjs, puis respecté par les relevés (garder.mjs, collect.mjs, tri-catalogue.mjs) : une fiche corrigée
+// ne retourne pas dans son ancien rayon, un accessoire retiré ne revient pas. Les familles entières se règlent dans categories-flux.mjs et listes.mjs.
+const M = (rayon, ...ids) => ids.map((id) => [id, rayon]);
+export const RANGEMENT = Object.fromEntries([
+  // Claviers d'iPad et tablettes graphiques à brancher, rangés dans les tablettes. Le Wacom MovinkPad 11 (Android, autonome) y reste.
+  ...M("claviers-souris", "coolblue-917061", "coolblue-948940", "coolblue-948941", "coolblue-948943", "coolblue-961558", "coolblue-961559", "coolblue-971169", "coolblue-971170",
+    "joybuy-0195949484445", "joybuy-0195950262148", "joybuy-0195950262704", "joybuy-0195950745092", "joybuy-0195950745627", "joybuy-0195950745979",
+    "vandenborre-4949268623551", "vandenborre-4949268623612", "vandenborre-4949268623629", "vandenborre-4949268623636", "vandenborre-4949268623681", "vandenborre-4949268707688"),
+  ...M("microphones", "coolblue-332748", "coolblue-683966", "coolblue-831751", "vandenborre-5706991026849", "vandenborre-5706991027303", "bol-5707119043410"),
+  ...M("consoles", "bol-4711377384278", "bol-0199274382575"),
+  ...M("montres-connectees", "bol-0753759342890", "bol-0753759342906"),
+  ...M("powerbanks", "bol-6461773565709"),
+  ...M("cuiseurs", "bol-3045387290146"),
+  ...M("mixeurs", "bol-3045380010376"),
+  ...M("presse-agrumes", "bol-8710103642756"),
+  ...M("machines-a-cafe", "bol-8004399024830", "bol-8710103994688"),
+  ...M("chauffages", "bol-3121040080276", "bol-8720389041495"),
+  ...M("nettoyeurs-sol", "bol-3221616163454", "bol-6979932405662", "bol-8720389042119", "bol-6976233677293"),
+  ...M("televiseurs", "coolblue-987651"), // écran professionnel vendu comme TV
+  // Accessoires : étuis, supports, stations d'accueil, perches, pièces d'ordinateur, bagues, housses, produits d'entretien, papier, stylet.
+  ...M(null, "coolblue-949110", "coolblue-949111", "coolblue-949112", "coolblue-949113", "coolblue-949118", "coolblue-949119", "coolblue-894008", "coolblue-983435",
+    "coolblue-964685", "coolblue-964686", "coolblue-951114", "coolblue-979472", "coolblue-971091", "coolblue-978992", "coolblue-978993", "coolblue-978994",
+    "coolblue-895302", "coolblue-895304", "coolblue-928478", "coolblue-805831", "coolblue-895849", "coolblue-863506", "coolblue-971603", "vandenborre-4977766628235",
+    "bol-4549292115703", "bol-1200130013669", "bol-1200130013997", "bol-1200130030796", "bol-8712285343582", "bol-4242002635170", "bol-0195949573125", "bol-5906022844194", "bol-6152502212222"),
+  // Deux annonces bol sous un code-barres : la fiche « iPhone 17 256 Go Sage » portait le code du 512 Go Blanc (Vanden Borre, Coolblue et Joybuy d'accord),
+  // et son prix passait de 908 à 1 370 €. Le 512 Go Blanc renaît du flux Vanden Borre, le 256 Go Sage a déjà sa fiche.
+  ...M(null, "bol-0195950644784"),
+]);
+// Fiche retirée qui a un remplaçant exact : son adresse mène à cette fiche plutôt qu'à son rayon.
+export const REMPLACANTS = { "bol-0195950644784": "coolblue-969425" };

@@ -1,0 +1,102 @@
+# famille | requête | rayons attendus (identifiants, vide = peu importe) | mots attendus dans le nom (expression régulière, sans accents, minuscules) | prix maximum
+# « be » ou « fr » après la famille : requête propre à un des deux sites francophones. « vide » : aucun résultat exact n'est attendu.
+marque | dyson | | dyson
+marque | bose | | bose
+marque | samsung | | samsung
+marque | delonghi | | de.?longhi
+marque | de'longhi | | de.?longhi
+marque | kitchenaid | | kitchenaid
+marque | lego | lego | lego
+marque | smeg | | smeg
+marque | garmin | | garmin
+marque | bosch lave vaisselle | lave-vaisselle | bosch
+marque | aspirateur dyson | aspirateurs-balais aspirateurs-main aspirateurs-traineaux aspirateurs-robots nettoyeurs-sol | dyson
+marque | casque sony | ecouteurs-casques casques-gaming | sony
+marque | frigo samsung | refrigerateurs | samsung
+marque | imprimante hp | imprimantes imprimantes-photo | \bhp\b
+marque | tv lg | televiseurs | \blg\b
+variante | iphone 17 | smartphones | iphone 17
+variante | iphone 17 pro max | smartphones | iphone 17 pro max
+variante | iphone 17 256 go | smartphones | iphone 17.*256
+variante | iphone 17 noir | smartphones | iphone 17.*(noir|black)
+variante | galaxy s25 ultra | smartphones | s25 ultra
+variante | samsung s25 | smartphones | s25
+variante | macbook air m4 | ordinateurs-portables | macbook air
+variante | macbook air 15 pouces | ordinateurs-portables | macbook air.*15
+variante | ipad air | tablettes | ipad air
+variante | airpods pro | ecouteurs-casques | airpods pro
+variante | apple watch ultra | montres-connectees | watch ultra
+variante | sony wh-1000xm5 | ecouteurs-casques | 1000 ?xm5
+variante | nintendo switch 2 | consoles | switch 2
+variante | ps5 pro | consoles | (playstation 5|ps5) pro
+variante | xbox series x | consoles | series x
+variante | tv oled 55 pouces | televiseurs | 55
+variante | ssd 2 to | stockage | 2 ?t[bo]
+variante | carte sd 128 go | cartes-memoire | 128
+absent | kindle paperwhite | liseuses |
+variante | dyson v15 | aspirateurs-balais | v15
+faute | ifone 17 | smartphones | iphone 17
+faute | samsumg galaxy s25 | smartphones | s25
+faute | playstaion 5 | consoles | playstation 5|ps5
+faute | nespreso | machines-a-cafe cafetieres | nespresso
+faute | aspirateur dison | aspirateurs-balais aspirateurs-main aspirateurs-traineaux | dyson
+faute | refrigirateur | refrigerateurs |
+faute | machine a cafe delonghy | machines-a-cafe cafetieres | de.?longhi
+faute | friteuse sans uile | friteuses-air |
+faute | roborok | aspirateurs-robots nettoyeurs-sol aspirateurs-balais | roborock
+faute | garmin forruner | montres-connectees | forerunner
+faute | macbok air | ordinateurs-portables | macbook air
+synonyme | frigo | refrigerateurs |
+synonyme | frigo américain | refrigerateurs | americain|side.?by.?side|multi.?portes?|french door
+synonyme | télé | televiseurs |
+synonyme | ordi portable | ordinateurs-portables |
+synonyme | airfryer | friteuses-air |
+synonyme | friteuse sans huile | friteuses-air |
+synonyme | machine à laver | lave-linge |
+synonyme | casque bluetooth | ecouteurs-casques |
+synonyme | écouteurs sans fil | ecouteurs-casques |
+synonyme | montre connectée | montres-connectees |
+synonyme | enceinte bluetooth | enceintes |
+synonyme | disque dur externe | stockage |
+synonyme | clé usb | cartes-memoire |
+synonyme | batterie externe | powerbanks |
+synonyme | fer à repasser | centrales-vapeur |
+synonyme | karcher | nettoyeurs-haute-pression nettoyeurs-sol nettoyeurs-vapeur lave-vitres aspirateurs-eau | karcher
+synonyme be | gsm samsung | smartphones | samsung
+synonyme be | taque induction | taques |
+synonyme be | essoreuse | lave-linge seche-linge |
+synonyme be | trottinette électrique | trottinettes |
+synonyme fr | téléphone samsung | smartphones | samsung
+synonyme fr | plaque induction | taques |
+synonyme fr | plaque de cuisson | taques |
+synonyme fr | trottinette électrique | trottinettes |
+naturel | je cherche un casque pour le sport | ecouteurs-casques |
+naturel | quel aspirateur robot choisir | aspirateurs-robots |
+naturel | meilleur lave vaisselle encastrable | lave-vaisselle | encastr|integr
+naturel | acheter une machine à café à grains | machines-a-cafe | grain|automatique
+naturel | un écran 27 pouces pour le bureau | ecrans | 27
+naturel | quelle tv choisir | televiseurs |
+budget | télé moins de 500 euros | televiseurs | | 500
+budget | smartphone moins de 300 € | smartphones | | 300
+budget | casque bluetooth à moins de 100€ | ecouteurs-casques | | 100
+budget | aspirateur balai max 200 euros | aspirateurs-balais | | 200
+budget | pc portable sous 600 € | ordinateurs-portables | | 600
+budget | cadeau lego 50 euros | lego | lego | 50
+petit rayon | cartes star wars unlimited | cartes-star-wars |
+petit rayon | cartes dragon ball | cartes-dragon-ball |
+petit rayon | carte one piece | cartes-one-piece |
+petit rayon | lorcana | cartes-lorcana |
+petit rayon | yu-gi-oh | cartes-yu-gi-oh |
+petit rayon | gps garmin | gps montres-connectees | garmin
+petit rayon | piano numérique | pianos-numeriques |
+petit rayon | litière chat | litieres-chat bacs-litiere |
+petit rayon | polaroid | appareils-instantanes imprimantes-photo | polaroid
+petit rayon | machine à coudre singer | machines-a-coudre | singer
+rayon | poêle à frire | poeles-casseroles |
+rayon | poêle à bois | poeles |
+rayon | siège auto | sieges-auto |
+rayon | sèche cheveux | seche-cheveux |
+rayon | tondeuse à gazon | tondeuses-gazon |
+rayon | tondeuse barbe | rasoirs |
+vide | zzqxw | |
+vide | billet avion rome | |

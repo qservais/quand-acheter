@@ -1,0 +1,103 @@
+# familie | zoekopdracht | verwachte rayons (Nederlandse identifiants) | woorden in de naam (regex, zonder accenten, kleine letters) | maximumprijs
+marque | dyson | | dyson
+marque | bose | | bose
+marque | samsung | | samsung
+marque | delonghi | | de.?longhi
+marque | de'longhi | | de.?longhi
+marque | kitchenaid | | kitchenaid
+marque | lego | lego | lego
+marque | smeg | | smeg
+marque | garmin | | garmin
+marque | bosch vaatwasser | vaatwassers | bosch
+marque | dyson stofzuiger | steelstofzuigers kruimeldieven sledestofzuigers robotstofzuigers vloerreinigers | dyson
+marque | sony koptelefoon | koptelefoons-en-oordopjes gaming-headsets | sony
+marque | samsung koelkast | koelkasten | samsung
+marque | hp printer | printers fotoprinters | \bhp\b
+marque | lg tv | televisies | \blg\b
+variante | iphone 17 | smartphones | iphone 17
+variante | iphone 17 pro max | smartphones | iphone 17 pro max
+variante | iphone 17 256 gb | smartphones | iphone 17.*256
+variante | iphone 17 zwart | smartphones | iphone 17.*(zwart|black)
+variante | galaxy s25 ultra | smartphones | s25 ultra
+variante | samsung s25 | smartphones | s25
+variante | macbook air m4 | laptops | macbook air
+variante | macbook air 15 inch | laptops | macbook air.*15
+variante | ipad air | tablets | ipad air
+variante | airpods pro | koptelefoons-en-oordopjes | airpods pro
+variante | apple watch ultra | smartwatches | watch ultra
+variante | sony wh-1000xm5 | koptelefoons-en-oordopjes | 1000 ?xm5
+variante | nintendo switch 2 | consoles | switch 2
+variante | ps5 pro | consoles | (playstation 5|ps5) pro
+variante | xbox series x | consoles | series x
+variante | oled tv 55 inch | televisies | 55
+variante | ssd 2 tb | harde-schijven-en-ssds | 2 ?t[bo]
+variante | sd kaart 128 gb | geheugenkaarten-en-usb-sticks | 128
+absent | kindle paperwhite | e-readers |
+variante | dyson v15 | steelstofzuigers | v15
+faute | ifone 17 | smartphones | iphone 17
+faute | samsumg galaxy s25 | smartphones | s25
+faute | playstaion 5 | consoles | playstation 5|ps5
+faute | nespreso | koffiemachines koffiezetapparaten | nespresso
+faute | stofzuiger dison | steelstofzuigers kruimeldieven sledestofzuigers | dyson
+faute | koelkats | koelkasten |
+faute | vaatwaser | vaatwassers |
+faute | koffiemachine delonghy | koffiemachines koffiezetapparaten | de.?longhi
+faute | roborok | robotstofzuigers vloerreinigers steelstofzuigers | roborock
+faute | garmin forruner | smartwatches | forerunner
+faute | macbok air | laptops | macbook air
+faute | airfreyer | airfryers |
+synonyme | frigo | koelkasten |
+synonyme | ijskast | koelkasten |
+synonyme | amerikaanse koelkast | koelkasten | amerika|side.?by.?side|french door|multi.?deur
+synonyme | tv | televisies |
+synonyme | notebook | laptops |
+synonyme | friteuse zonder olie | airfryers |
+synonyme | heteluchtfriteuse | airfryers |
+synonyme | droger | droogkasten |
+synonyme | draadloze oortjes | koptelefoons-en-oordopjes |
+synonyme | bluetooth koptelefoon | koptelefoons-en-oordopjes |
+synonyme | bluetooth speaker | speakers |
+synonyme | externe harde schijf | harde-schijven-en-ssds |
+synonyme | usb stick | geheugenkaarten-en-usb-sticks |
+synonyme | powerbank | powerbanks |
+synonyme | strijkijzer | strijkijzers-en-stoomgeneratoren |
+synonyme | gsm samsung | smartphones | samsung
+synonyme | microgolf | microgolfovens |
+synonyme | magnetron | microgolfovens |
+synonyme | inductie kookplaat | kookplaten |
+synonyme | afzuigkap | dampkappen |
+synonyme | afwasmachine | vaatwassers |
+synonyme | diepvries | diepvriezers |
+synonyme | elektrische step | elektrische-steps |
+synonyme | koffer | valiezen |
+synonyme | karcher | hogedrukreinigers vloerreinigers stoomreinigers ruitenreinigers nat-en-droogzuigers | karcher
+naturel | ik zoek een koptelefoon om te sporten | koptelefoons-en-oordopjes |
+naturel | welke robotstofzuiger kopen | robotstofzuigers |
+naturel | beste inbouw vaatwasser | vaatwassers | inbouw|integr
+naturel | koffiemachine met bonen | koffiemachines | bonen|automa
+naturel | een 27 inch scherm voor kantoor | monitors | 27
+naturel | welke tv kiezen | televisies |
+budget | tv onder 500 euro | televisies | | 500
+budget | smartphone onder de 300 € | smartphones | | 300
+budget | bluetooth koptelefoon minder dan 100€ | koptelefoons-en-oordopjes | | 100
+budget | steelstofzuiger max 200 euro | steelstofzuigers | | 200
+budget | laptop tot 600 € | laptops | | 600
+budget | lego cadeau 50 euro | lego | lego | 50
+petit rayon | star wars unlimited kaarten | star-wars-unlimited-kaarten |
+petit rayon | dragon ball kaarten | dragon-ball-kaarten |
+petit rayon | one piece kaarten | one-piece-kaarten |
+petit rayon | lorcana | lorcana-kaarten |
+petit rayon | yu-gi-oh | yu-gi-oh-kaarten |
+petit rayon | garmin gps | gps smartwatches | garmin
+petit rayon | digitale piano | digitale-pianos |
+petit rayon | kattenbakvulling | kattenbakvulling |
+petit rayon | polaroid | instantcameras fotoprinters | polaroid
+petit rayon | naaimachine singer | naaimachines | singer
+rayon | bakpan | pannen |
+rayon | houtkachel | kachels |
+rayon | autostoel | autostoelen |
+rayon | haardroger | haardrogers-en-haarstyling |
+rayon | grasmaaier | grasmaaiers |
+rayon | baardtrimmer | scheerapparaten-en-tondeuses |
+vide | zzqxw | |
+vide | vliegticket rome | |

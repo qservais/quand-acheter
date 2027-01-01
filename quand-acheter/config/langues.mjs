@@ -1,5 +1,6 @@
 // Deux sites, un seul catalogue de prix : quandacheter.com (français) et wanneerkopen.com (néerlandais).
-import { nomNl, propre } from "./noms-nl.mjs";
+import { frNl, nomNl, propre } from "./noms-nl.mjs";
+import CORRIGES from "./noms-nl.json" with { type: "json" };
 import { COFFRETS, FAMILLES, GUIDES, RAYONS, SEGMENTS, TCG } from "./adresses-nl.mjs";
 export const SITE_FR = "https://quandacheter.com", SITE_NL = "https://wanneerkopen.com";
 // Les liens entre les deux sites ne s'affichent qu'une fois le second en ligne.
@@ -13,11 +14,14 @@ export const SEULS_NL = new Set(["zooplusnl"]);
 const slugify = (t) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/&/g, " ").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 80);
 // Maxi Zoo, IKEA, bol, Brickworld et Joybuy : seulement les fiches dont le nom néerlandais est connu.
 export const enNeerlandais = (p, db) => MARCHANDS_NL.has(p.merchant) && (!["maxizoo", "ikea", "bol", "brickworld", "joybuy"].includes(p.merchant) || !!db?.p?.[p.id]);
-// db : data/nl.json { p: { id: [nom publié ou null, chemin] } }
+// db : data/nl.json { p: { id: [nom publié ou null, chemin, adresse figée, origine du nom] } } ; les deux derniers seulement pour les noms retrouvés
+// par scripts/noms-bol.mjs : la fiche garde l'adresse qu'elle avait avant.
 // L'adresse se calcule sur le nom brut (une adresse publiée ne change pas) ; le nom affiché a une ponctuation propre.
 const brut = (p, db) => SEULS_NL.has(p.merchant) ? p.name : db?.p?.[p.id]?.[0] || nomNl(p.name, p.merchant);
-export const nomDe = (p, db) => propre(brut(p, db));
-export const slugDe = (p, db) => { const fin = p.slug.match(/-(s?\d{4,})$/)?.[0] ?? "", n = slugify(brut(p, db)); return brut(p, db) === p.name ? p.slug : n.endsWith(fin) ? n : n + fin; };
+// Nom affiché : correction à la main (config/noms-nl.json, { id: [nom avant correction, nom] }), sinon mots français restants traduits (frNl). Jamais utilisé pour l'adresse.
+export const nomDe = (p, db) => { const b = brut(p, db), c = CORRIGES[p.id]; if (c && c[0] === propre(b)) return c[1]; if (SEULS_NL.has(p.merchant) || p.merchant === "steam") return propre(b);
+  return propre(frNl(db?.p?.[p.id]?.[0] ? b : nomNl(frNl(p.name, p.category, false), p.merchant), p.category)); };
+export const slugDe = (p, db) => { const fige = db?.p?.[p.id]?.[2]; if (fige) return fige; const fin = p.slug.match(/-(s?\d{4,})$/)?.[0] ?? "", n = slugify(brut(p, db)); return brut(p, db) === p.name ? p.slug : n.endsWith(fin) ? n : n + fin; };
 export function urlDe(p, db) {
   const c = db?.p?.[p.id]?.[1];
   if (p.merchant === "coolblue") return p.url.replace("/fr/produit/", "/nl/product/");

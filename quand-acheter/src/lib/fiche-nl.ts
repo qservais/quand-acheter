@@ -9,9 +9,11 @@ import { enNeerlandais } from "../../config/langues.mjs";
 import { stale, type Product } from "./data";
 import { offers } from "./offers";
 export const JOURS_NL = 14;
-// data/nl.json { p: { id: [nom publié ou null, chemin] } } ; fichier illisible : aucune fiche bol, IKEA ou Maxi Zoo n'est ouverte.
-let noms: { p: Record<string, [string | null, string]> } | null = null;
+// Nom retrouvé après coup par scripts/noms-bol.mjs (4e champ) : la fiche se lit enfin en néerlandais, mais reste fermée. Près de 1 700 fiches
+// s'ouvriraient sinon le même jour ; les ouvrir est une décision à part.
+// data/nl.json { p: { id: [nom publié ou null, chemin, adresse figée, origine du nom] } } ; fichier illisible : aucune fiche bol, IKEA ou Maxi Zoo n'est ouverte.
+let noms: { p: Record<string, [string | null, string, string?, string?]> } | null = null;
 const nomsNl = () => noms ??= (() => { try { return JSON.parse(fs.readFileSync(path.join(process.cwd(), "data", "nl.json"), "utf8")); } catch { return { p: {} }; } })()!;
-const nomNeerlandais = (p: Product) => enNeerlandais(p, nomsNl()) && nomsNl().p[p.id]?.[0] !== null;
+const nomNeerlandais = (p: Product) => enNeerlandais(p, nomsNl()) && nomsNl().p[p.id]?.[0] !== null && !nomsNl().p[p.id]?.[3];
 export const utileNl = (p: Product) => new Set(p.history.map((h) => h.p)).size > 1 && offers(p).filter((o) => o.stock).length > 1;
 export const ouverteNl = (p: Product) => !stale(p) && new Set(p.history.map((h) => h.d)).size >= JOURS_NL && nomNeerlandais(p) && utileNl(p);

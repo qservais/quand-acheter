@@ -21,6 +21,8 @@ const chemin = (u) => u?.replace(/^https:\/\/www\.bol\.com\//, "");
 const erreur = async (r) => (r.status === 503 ? ` (${(r.code = (await r.json().catch(() => null))?.erreur ?? "?")})` : "");
 // Arrêt du passage : notre plafond, pause demandée par bol, jeton refusé, ou clé absente (204). « indisponible » : on passe à la suite.
 const arreter = (r) => r.status === 204 || (r.status === 503 && r.code !== "indisponible");
+// Nom néerlandais tiré de l'adresse ou du rayon (scripts/noms-bol.mjs) : remplacé dès que bol donne le titre officiel, l'adresse de la fiche ne change pas.
+const derive = (e) => /^[anAN]$/.test(e[3] ?? ""), officiel = (e, nom, c) => e?.[2] ? [nom, c, e[2], "b"] : [nom, c];
 async function main() {
   const { P, garder, fermer, n } = await ouvrir(["bol"]), db = await lire(NL, { rayons: {}, p: {} }), etat = await lire(ETAT, {}); db.p ??= {};
   // Noms des fiches des autres marchands, par rayon.
@@ -47,7 +49,7 @@ async function main() {
       gardes++; lus++;
       await garder({ id, name, brand: null, gtin: x.ean, image: x.image, url: x.url, price: x.prix, inStock: true }, "bol", cat);
       const c = chemin(x.urlNl), nn = x.titreNl && nomBol(x.titreNl);
-      if (c && nn && P.get(id)?.merchant === "bol" && !db.p[id]) { db.p[id] = [nn, c]; noms++; }
+      if (c && nn && P.get(id)?.merchant === "bol" && (!db.p[id] || derive(db.p[id]))) { db.p[id] = officiel(db.p[id], nn, c); noms++; }
     }
     console.log(`[bol] prioritaire ${cat} « ${q} » : ${gardes} gardés`);
     if (b) etat[cle] = today; await sleep(1500);
@@ -66,7 +68,7 @@ async function main() {
       if (name && !(P.get(id)?.merchant === "bol" && P.get(id).category !== cat)) {
         lus++; await garder({ id, name, brand: null, gtin: x.ean, image: x.image, url: x.url, price: x.prix, inStock: true }, "bol", cat);
         const c = chemin(x.urlNl), nn = x.titreNl && nomBol(x.titreNl);
-        if (c && nn && P.get(id)?.merchant === "bol" && !db.p[id]) { db.p[id] = [nn, c]; noms++; }
+        if (c && nn && P.get(id)?.merchant === "bol" && (!db.p[id] || derive(db.p[id]))) { db.p[id] = officiel(db.p[id], nn, c); noms++; }
         console.log(`[bol] joybuy ${cat} ${q} : fiche « ${name} »`);
       }
     }
@@ -92,7 +94,7 @@ async function main() {
         await garder({ id, name, brand: null, gtin: x.ean, image: x.image, url: x.url, price: x.prix, inStock: true }, "bol", cat);
         // Nom néerlandais publié par bol, retenu une fois par fiche (repris s'il se réduisait aux cotes).
         const c = chemin(x.urlNl), nn = x.titreNl && avecPlateforme(nomBol(x.titreNl), plateformes?.[bcat]);
-        if (c && nn && P.get(id)?.merchant === "bol" && (!db.p[id] || (/^([^,]{0,14}, )?\d+(?:[.,]\d+)? x \d+/.test(db.p[id][0]) && db.p[id][0] !== nn))) { db.p[id] = [nn, c]; noms++; }
+        if (c && nn && P.get(id)?.merchant === "bol" && (!db.p[id] || derive(db.p[id]) || (/^([^,]{0,14}, )?\d+(?:[.,]\d+)? x \d+/.test(db.p[id][0]) && db.p[id][0] !== nn))) { db.p[id] = officiel(db.p[id], nn, c); noms++; }
       }
       if (page >= b.pages) { complet = true; break; } await sleep(1500);
     }

@@ -12,7 +12,7 @@ import { guideOk } from "@/lib/guides-silos";
 import Remind from "@/components/Remind";
 import Name from "@/components/Name";
 import { ficheOuverte } from "@/lib/fiche-ouverte";
-import { LANGUE } from "@/lib/langue";
+import { ficheNlFermee, LANGUE } from "@/lib/langue";
 import { indexableFr as ouverteEnFrance } from "@/lib/fiche-pays";
 import { PAYS } from "@/lib/pays-site";
 import { best, bolPts, listed, memeCode, offers, prixCache, shops } from "@/lib/offers";
@@ -97,6 +97,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     "Historique des prix.",
   ].filter(Boolean);
   const court = morceaux.slice(1).reduce((s, q) => (s.length + 1 + q.length <= 155 ? `${s} ${q}` : s), morceaux[0]);
+  const nlFermee = ficheNlFermee(p.slug);
   return coherent({ ...share({
     title,
     description: b.stock ? court
@@ -104,7 +105,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     path: `/produit/${p.slug}/`, img: listed(p) ? `produit-${p.slug}` : `rayon-${p.category}` }),
     title: { absolute: title },
     // Visiteur en France (public/france.js) : la page /fr/ de cette fiche existe même fermée aux moteurs.
-    ...((LANGUE as string) === "fr" && PAYS === "BE" && ouverteEnFrance(p) ? { other: { "page-fr-FR": `${SITE_URL}/fr/produit/${p.slug}/` } } : {}),
+    // Changement de langue : la fiche néerlandaise fermée aux moteurs n'a pas de hreflang (lib/langue, ficheNlFermee).
+    ...((LANGUE as string) === "fr" && PAYS === "BE" ? { other: { ...(ouverteEnFrance(p) ? { "page-fr-FR": `${SITE_URL}/fr/produit/${p.slug}/` } : {}), ...(nlFermee ? { "page-nl": nlFermee } : {}) } } : {}),
     robots: { index: ficheOuverte(p), follow: true }, // quandacheter.com : prix qui a bougé et 2 magasins en stock (lib/fiche-ouverte) ; wanneerkopen.com : en plus, 14 jours et un nom néerlandais (lib/fiche-nl)
   });
 }

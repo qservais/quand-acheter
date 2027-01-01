@@ -18,6 +18,18 @@ export const RANGEMENT = Object.fromEntries([
   ...M("chauffages", "bol-3121040080276", "bol-8720389041495"),
   ...M("nettoyeurs-sol", "bol-3221616163454", "bol-6979932405662", "bol-8720389042119", "bol-6976233677293"),
   ...M("televiseurs", "coolblue-987651"), // écran professionnel vendu comme TV
+  // Rangées par la liste bol où elles ont été lues, vues le 1/01/2027 en comparant le début du nom au rayon.
+  ...M("ecrans", "bol-0198158136709", "bol-0198158745215"),
+  ...M("ordinateurs-portables", "bol-0195697845932", "bol-5397184508626"),
+  ...M("claviers-souris", "bol-6152601464485", "bol-8806099005795", "bol-6153107789799", "bol-6153109371305"),
+  ...M("aspirateurs-main", "bol-6154513755767"),
+  ...M("barres-de-son", "bol-8721122417645"),
+  ...M("casques-gaming", "bol-8887910060711"),
+  ...M("routeurs", "bol-6947273701248"),
+  ...M("grille-pain", "bol-8187246342414"),
+  ...M("friteuses-air", "bol-5407006730293"),
+  ...M("projecteurs", "bol-6461773277947", "bol-9331646539106"),
+  ...M("grills", "bol-8711369143087"),
   // Relues le 1/01/2027 : le marchand les range parmi ses accessoires, ce sont de vrais produits. Elles restent.
   ...M("bacs-litiere", "vandenborre-6975069306278"),
   ...M("appareils-photo", "vandenborre-0027075310063"),
@@ -40,3 +52,8 @@ export const RANGEMENT = Object.fromEntries([
 ]);
 // Fiche retirée qui a un remplaçant exact : son adresse mène à cette fiche plutôt qu'à son rayon.
 export const REMPLACANTS = { "bol-0195950644784": "coolblue-969425" };
+// Listes bol : un écran ou un portable y passe parmi les smartphones. Le type écrit en tête du nom l'emporte sur la liste.
+const TETES = [[/^moniteur d[’']ordinateur\b/i, "ecrans"], [/^ordinateur portable\b/i, "ordinateurs-portables"]];
+export const rayonBol = (id, nom, liste) => RANGEMENT[id] ?? TETES.find(([re]) => re.test(nom))?.[1] ?? liste;
+// Nom bol réduit à la console : le jeu A.O.T. 3 s'affichait « Nintendo Switch 2 » à 62,19 €. Nom lu dans l'adresse de la page bol.
+export const NOMS = { "bol-5060327538520": "A.O.T. 3, Nintendo Switch 2" };

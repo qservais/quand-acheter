@@ -33,8 +33,11 @@ for (const [id, k] of rayons) {
   if (k) { deplacees.push([r, r.category, k]); r.category = k; continue; }
   const neuf = MARCHANDS_NL.has(r.merchant) ? slugDe({ ...r, name: r.name.replace(/\s+/g, " ") }, nl) : null;
   const y = P.get(REMPLACANTS[id]), versNl = y && MARCHANDS_NL.has(y.merchant) ? slugDe({ ...y, name: y.name.replace(/\s+/g, " ") }, nl) : null;
-  if (!SEULS_FR.has(r.merchant)) { T.be[r.slug] = y?.slug ?? rang(r.category); for (const a of Object.keys(T.be)) if (T.be[a] === r.slug) T.be[a] = T.be[r.slug]; }
-  if (neuf) { T.nl[neuf] = versNl ?? rang(r.category); for (const a of Object.keys(T.nl)) if (T.nl[a] === neuf) T.nl[a] = T.nl[neuf]; }
+  // Remplaçant à la même adresse : la page continue, rien à rediriger.
+  if (!SEULS_FR.has(r.merchant) && y?.slug !== r.slug) { T.be[r.slug] = y?.slug ?? rang(r.category); for (const a of Object.keys(T.be)) if (T.be[a] === r.slug) T.be[a] = T.be[r.slug]; }
+  if (neuf && versNl !== neuf) { T.nl[neuf] = versNl ?? rang(r.category); for (const a of Object.keys(T.nl)) if (T.nl[a] === neuf) T.nl[a] = T.nl[neuf]; }
+  // Une ancienne adresse reprise par le remplaçant ne mène plus nulle part ailleurs : jamais de redirection vers elle-même.
+  for (const t of [T.be, T.nl]) for (const a of Object.keys(t)) if (t[a] === a) delete t[a];
   for (const o of [an, ar.vu ?? {}]) for (const c of Object.keys(o)) if (c === id || c.startsWith(`${id}|`)) delete o[c];
   for (const o of [of.offers, bol, nl.p, ph, ...Object.values(of.map ?? {})]) delete o[id];
   P.delete(id); retirees.push(r);

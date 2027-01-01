@@ -1,6 +1,7 @@
 import { offreFr } from "../../config/langues.mjs";
 import fs from "node:fs";
 import { statutDe } from "./prix-fiable";
+import { shops } from "./offers";
 import path from "node:path";
 import { CATEGORIES } from "../../config/categories.mjs";
 import { estRemunere, lienRemunere, MERCHANTS, PAS_EN_FRANCE, SEULS_FR } from "../../config/merchants.mjs";
@@ -193,13 +194,15 @@ export function withVerdict(p: Product): Product & { v: Verdict } { let x = avis
 // Avis sur le prix qu'on peut payer aujourd'hui sur ce site : celui du magasin de la fiche, ou l'offre en stock moins chère d'un autre magasin
 // (celle que la fiche affiche « Le moins cher »). Historique complet, archives comprises, comme la jauge et la courbe de la fiche.
 // « Indisponible » seulement quand aucun magasin ne l'a en stock.
+// Plus bas relevé chez les autres magasins de la fiche : les mêmes points que basTous (lib/offers), celui que la carte et la fiche affichent.
+const plancher = (p: Product) => { const l = shops(p).filter((x) => x.stock || (x as { store?: boolean }).store).flatMap((x) => x.pts.map((y) => y[1])).filter((n) => n > 0); return l.length ? Math.min(...l) : undefined; };
 function juger(p: Product): Product & { v: Verdict } {
   const cat = category(p.category);
   if (stale(p)) return { ...p, v: { ...verdict(p.history, cat), label: "Plus suivi", tone: "none", reason: "Prix plus disponible chez le marchand.", fakePromo: false } };
   const ici = inStock(p) && vendIci(p.merchant), o = enStockAilleurs(p), last = p.history.filter((h) => !h.a).at(-1) ?? p.history.at(-1)!;
   const autre: Ailleurs | undefined = o && (!ici || o.price < last.p) ? { ...o, mag: merchant(p.merchant).name } : undefined;
   if (!inStock(p) && !autre) return { ...p, v: { ...verdict(p.history, cat), label: "Indisponible", tone: "none", reason: "Le marchand n’en a plus en stock.", fakePromo: false } };
-  return { ...p, v: early(p, verdict(p.history, cat, autre)) };
+  return { ...p, v: early(p, verdict(p.history, cat, autre, plancher(p))) };
 }
 let m0: { lastRun?: string } | null = null;
 export const meta = (): { lastRun?: string } => m0 ??= lireJson<{ lastRun?: string }>(path.join(process.cwd(), "data", "meta.json"), {});

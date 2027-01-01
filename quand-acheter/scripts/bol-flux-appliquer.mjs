@@ -18,6 +18,8 @@ import { SEULS_NL } from "../config/langues.mjs";
 import { MERCHANTS, SEULS_FR } from "../config/merchants.mjs";
 import { cleEan, codeProduit } from "./codes.mjs";
 import { contredit, trier } from "./tri-catalogue.mjs";
+import { autreProduit } from "./autre-produit.mjs";
+import { CODES_BOL_FAUX } from "../config/rangement.mjs";
 import { JOYBUY_FICHES } from "../config/joybuy-fiches.mjs";
 const DOSSIER = process.argv[2];
 if (!DOSSIER) { console.error("usage : node scripts/bol-flux-appliquer.mjs <copie de la branche donnees-bol>"); process.exit(1); }
@@ -37,10 +39,12 @@ const flux = await json(path.join(DOSSIER, "bol-flux.json"), null), age = flux ?
 const P = []; for (const f of await fs.readdir(DIR)) { const r = await json(path.join(DIR, f)); if (r?.gtin && !SEULS_NL.has(r.merchant) && !SEULS_FR.has(r.merchant)) P.push(r); } // fiches du site néerlandais seul ou de la France seule : jamais comparées (comme garder.mjs)
 if (age < 26) {
   const OF = path.join(DATA, "offers.json"), BJ = path.join(DATA, "bol.json"), db = await lire(OF, { seen: {}, map: {}, offers: {} }), bol = await lire(BJ, {}), lus = parCode(flux.p);
-  let fiches = 0, offres = 0, courbes = 0;
+  let fiches = 0, offres = 0, courbes = 0; const faux = [];
   for (const r of P) {
     const x = lus.get(code(r.gtin)); if (!x) continue;
     const [prix, vendeur, url] = x;
+    // Code-barres attaché par bol à un autre produit : ni prix, ni offre. Une fiche bol ainsi laissée quitte le site après 10 jours ; à ajouter à CODES_BOL_FAUX.
+    if (autreProduit(r, [r.merchant === "bol" ? r.url : db.offers[r.id]?.bol?.u, url])) { if (r.merchant !== "bol") { delete db.offers[r.id]?.bol; delete bol[r.id]; } if (!CODES_BOL_FAUX.includes(r.gtin)) faux.push(r.id); continue; }
     if (r.merchant === "bol") {
       if (aJour(r, prix, 1, flux.genere)) continue;
       if (noter(r, { price: prix, inStock: true })) fiches++;
@@ -58,6 +62,7 @@ if (age < 26) {
   const FE = path.join(DATA, "bol-flux-eans.json");
   if ((await json(FE, null))?.d !== today) await fs.writeFile(FE, JSON.stringify({ genere: flux.genere, d: today, e: Object.keys(flux.p).sort() }).replace(/","/g, '",\n"') + "\n");
   console.log(`[flux bol] relevé de ${flux.genere} : ${fiches} fiches bol, ${offres} prix bol sur d'autres fiches, ${courbes} courbes`);
+  if (faux.length) console.log(`::warning::[flux bol] ${faux.length} codes-barres attachés par bol à un autre produit (config/rangement.mjs, CODES_BOL_FAUX) : ${faux.slice(0, 20).join(" ")}`);
 } else console.log(flux ? `::warning::[flux bol] relevé trop ancien (${flux.genere}), ignoré` : "::warning::[flux bol] pas de relevé du serveur");
 // Catalogue des flux belges (étape 3) ; ses noms servent dès l'étape 2 à ne pas comparer deux versions sous un même code-barres.
 const cat = await json(path.join(DOSSIER, "catalogue.json"), null), ageC = cat ? (Date.now() - Date.parse(cat.genere)) / 36e5 : Infinity;

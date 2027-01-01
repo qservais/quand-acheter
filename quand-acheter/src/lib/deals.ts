@@ -1,11 +1,15 @@
 import { uniques } from "./variantes";
-import { offers } from "./offers";
+import { offers, best } from "./offers";
 import type { Product } from "./data";
 import { mouvement } from "./prix-regles";
 import { live, inStock, deal, withVerdict, type Deal } from "./data";
 import { statutDe } from "./prix-fiable";
 // Un prix à confirmer (lib/statut-prix) n'est pas une baisse vérifiable : ni promo du jour, ni « moins cher depuis le relevé précédent ».
-const confirme = (p: Product) => statutDe(p).statut !== "a-confirmer";
+// Et une baisse ne se montre que si le prix qui a baissé est le moins cher en stock : sinon la carte donne le prix d'un autre magasin
+// (LEGO 30714 : 6,00 € « aujourd'hui » sur l'accueil, 4,99 € chez Brickworld sur la carte des baisses).
+import { baisseMontrable } from "./baisse-montrable";
+export const montrable = (p: Product) => { const o = best(p); return baisseMontrable({ confirme: statutDe(p, o).statut !== "a-confirmer", suivi: p.history.filter((x) => !x.a).at(-1)?.p ?? 0, meilleur: o.stock ? o.price : null }); };
+const confirme = montrable;
 // Baisses vérifiables : prix au plus bas connu et nettement sous le prix habituel. Une couleur par modèle.
 const stem = (n: string) => n.split(" ").slice(0, 4).join(" ").toLowerCase();
 const baisses = live().filter((p) => p.image && inStock(p) && confirme(p)).map((p) => ({ p: withVerdict(p), d: deal(p, 2) }))

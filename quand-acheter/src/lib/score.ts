@@ -4,7 +4,7 @@ type Point = { d: string; p: number; s: number; a?: 1 };
 export type Verdict = {
   label: "Bon moment" | "Prix normal" | "Attendre" | "Suivi récent" | "Prix bas" | "Prix haut" | "Meilleur prix" | "Moins cher ailleurs" | "Plus suivi" | "Indisponible" | "Encore en stock" | "Pas de prix du jour" | "Prix à confirmer";
   tone: "good" | "ok" | "wait" | "none";
-  reason: string; current: number; min30: number; min90: number; minAll: number; max90: number; days: number;
+  reason: string; current: number; min30: number; min90: number; minAll: number; max90: number; days: number; bas?: number;
   fakePromo: boolean;
 };
 // Prix jugé à la place du dernier prix du magasin de la fiche : l'offre en stock la moins chère d'un autre magasin, celle que la fiche montre en premier.
@@ -16,7 +16,9 @@ const since = (h: Point[], days: number) => {
   const t = Date.now() - days * 864e5;
   return h.filter((x) => new Date(x.d).getTime() >= t);
 };
-export function verdict(h: Point[], cat?: { bestMonths: number[]; name: string; plur?: string }, ailleurs?: Ailleurs): Verdict {
+// plancher : plus bas relevé chez les autres magasins de la fiche (lib/offers, basTous). S'il est sous le plus bas du magasin de la fiche,
+// l'avis se mesure à lui : sinon « Bon moment » ou « proche du plus bas » au-dessus d'un « plus bas relevé » affiché plus bas chez un autre magasin.
+export function verdict(h: Point[], cat?: { bestMonths: number[]; name: string; plur?: string }, ailleurs?: Ailleurs, plancher?: number): Verdict {
   const own = h.some((x) => !x.a) ? h.filter((x) => !x.a) : h;
   const current = own.at(-1)!.p;
   const ps = (a: Point[]) => a.map((x) => x.p);
@@ -32,13 +34,15 @@ export function verdict(h: Point[], cat?: { bestMonths: number[]; name: string; 
   const last30 = since(h, 30);
   const peak = Math.max(current, ...ps(last30));
   const fakePromo = !ailleurs && days >= 45 && peak > min90 * 1.08 && current < peak * 0.95 && current >= min90 * 1.02;
-  const base = { current, min30, min90, minAll, max90, days, fakePromo };
+  const sous = plancher != null && plancher > 0 && plancher < minAll * 0.99, bas = sous ? plancher! : minAll;
+  const base = { current, min30, min90, minAll, max90, days, fakePromo, ...(sous ? { bas } : {}) };
   const nextMonth = cat && cat.bestMonths.toSorted((a, b) => a - b).find((m) => m >= new Date().getMonth() + 1) || (cat && Math.min(...cat.bestMonths));
   if (days < 14) return { ...base, label: "Suivi récent", tone: "none",
     reason: `Avis dans ${14 - days} jour${14 - days > 1 ? "s" : ""}.` };
   // Prix jugé : celui du magasin de la fiche, ou l'offre moins chère (ou seule en stock) d'un autre magasin.
-  const x = ailleurs?.price ?? current, a = ailleurs, ecart = Math.round((x / minAll - 1) * 100);
-  const pos = max90 === minAll ? 0 : (x - minAll) / (max90 - minAll);
+  const x = ailleurs?.price ?? current, ecart = Math.round((x / bas - 1) * 100);
+  const pos = max90 <= bas ? 0 : (x - bas) / (max90 - bas);
+  const a = ailleurs; /* sous un plancher d'un autre magasin, les phrases ne citent plus « chez le magasin de la fiche » */
   // Un prix qui n'a jamais bougé n'est pas une bonne affaire (sauf une autre offre nettement sous ce prix).
   const maxAll = Math.max(...ps(h));
   if (maxAll <= minAll * 1.02 && !(a && x < minAll * 0.98)) return { ...base, label: "Prix normal", tone: "ok",
@@ -46,6 +50,8 @@ export function verdict(h: Point[], cat?: { bestMonths: number[]; name: string; 
   // Un autre magasin sous le plus bas du magasin de la fiche : c'est un écart entre magasins, pas la preuve d'un bon moment dans le temps
   // (pack PS5 à 649,99 € chez DreamLand, jugé « Bon moment » face aux 999 € de Bol, 31/12/2026). L'avis le dit comme tel.
   if (a && x < minAll * 0.99) return { ...base, label: "Moins cher ailleurs", tone: "ok", reason: `${eur(x)} chez ${a.name}, sous le plus bas relevé chez ${a.mag} (${eur(minAll)}).` };
+  if (sous && x > bas * 1.01) return pos <= 0.35 && ecart <= 5 ? { ...base, label: "Prix normal", tone: "ok", reason: `Proche du plus bas relevé (${ecart} % au-dessus).` }
+    : { ...base, label: "Attendre", tone: "wait", reason: `Le prix est ${ecart} % au-dessus du plus bas relevé.` + (nextMonth ? ` Pour les ${cat!.plur ?? cat!.name.toLowerCase()}, la période la plus favorable est généralement ${MOIS[nextMonth - 1]}.` : "") };
   if (x <= minAll * 1.01) return { ...base, label: "Bon moment", tone: "good",
     reason: a ? (x < minAll ? `${eur(x)} chez ${a.name}, sous le plus bas relevé chez ${a.mag} (${eur(minAll)}).` : `${eur(x)} chez ${a.name}, au niveau du plus bas relevé chez ${a.mag}.`)
       : archive ? `Prix actuel au plus bas depuis le début du suivi (${archive}).` : `Prix actuel au plus bas depuis ${days} jours de suivi.` };
@@ -66,7 +72,7 @@ export type Juge = { v: Verdict; h: Point[]; cat?: { bestMonths: number[]; name:
 export function rejuger(j: Juge, bol: { prix: number; nom: string } | null | undefined): Verdict {
   const { v } = j;
   if (!bol || !(bol.prix > 0) || v.label === "Plus suivi" || (j.actuel.stock && bol.prix >= j.actuel.p)) return v;
-  if (v.days >= 14) return verdict(j.h, j.cat, { price: bol.prix, name: bol.nom, mag: j.mag });
+  if (v.days >= 14) return verdict(j.h, j.cat, { price: bol.prix, name: bol.nom, mag: j.mag }, v.bas);
   if (bol.prix <= v.current * 0.95) return { ...v, label: "Moins cher ailleurs", tone: "ok", reason: `${eur(bol.prix)} chez ${bol.nom}, soit ${Math.round((1 - bol.prix / v.current) * 100)} % de moins.`, fakePromo: false };
   const reste = 14 - v.days;
   if (v.label === "Meilleur prix" || v.label === "Indisponible") return { ...v, label: "Suivi récent", tone: "none", reason: `Avis dans ${reste} jour${reste > 1 ? "s" : ""}.`, fakePromo: false };

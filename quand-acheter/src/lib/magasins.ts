@@ -2,6 +2,7 @@
 // Tout vient des prix relevés chaque jour (fiches et offres) : un magasin sans prix chez nous n'a pas de page.
 import { MERCHANTS } from "../../config/merchants.mjs";
 import { live, withVerdict } from "./data";
+import { murie } from "./murie";
 import { offers, type Offer } from "./offers";
 import { off, order, slugify, type Item } from "./collections";
 export type Magasin = { slug: string; name: string; path: string; items: Item[]; moins: Item[]; baisses: Item[]; prix: (p: Item) => Offer; ok: boolean };
@@ -28,7 +29,7 @@ export const magasins = (): Magasin[] => cache ??= (() => {
     const estBaisse = (p: Item) => g.ids.has(offers(p)[0]?.id ?? "") && off(p) >= 0.05;
     const tous = [...chez.keys()];
     const items = tous.toSorted((a, b) => Number(estBaisse(b)) - Number(estBaisse(a)) || Number(estMoins(b)) - Number(estMoins(a)) || order(a, b));
-    out.push({ slug, name: g.name, path: `/magasin/${slug}/`, items, moins: tous.filter(estMoins), baisses: tous.filter(estBaisse).sort((a, b) => off(b) - off(a)), prix, ok: chez.size >= MIN });
+    out.push({ slug, name: g.name, path: `/magasin/${slug}/`, items, moins: tous.filter(estMoins), baisses: tous.filter(estBaisse).sort((a, b) => off(b) - off(a)), prix, ok: tous.filter(murie).length >= MIN });
   }
   return out.sort((a, b) => b.items.length - a.items.length);
 })();

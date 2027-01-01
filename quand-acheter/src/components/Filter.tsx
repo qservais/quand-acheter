@@ -1,10 +1,11 @@
 "use client";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
-import { query, score, search, words } from "@/lib/search";
+import { query } from "@/lib/search";
+import { chercher, preparer } from "@/lib/resultats";
 import { split } from "@/lib/title";
 import { enListe } from "../../config/types-produit.mjs";
 import Facets, { VIDE, ecrire, garde, lire, range, type F } from "./Facets";
-import { index, parModele, type Db } from "./Search";
+import { index, parModele, useCodes, type Db } from "./Search";
 import type { Souvent } from "@/lib/souvent";
 // Cherche dans tout le catalogue ; sans JavaScript, les rayons restent visibles.
 // vide : pistes montrées quand rien ne correspond (rayons, produits populaires, rendus par la page), à la place du catalogue entier.
@@ -16,9 +17,10 @@ export default function Filter({ total, vide, souvent }: { total: number; vide?:
   const w = useMemo(() => query(q), [q]), on = w.length > 0;
   // Index introuvable : on montre au moins le pied de page (le catalogue reste masqué derrière la recherche).
   useEffect(() => { if (on && !db) index().then(setDb, () => document.documentElement.removeAttribute("data-q")); }, [on, db]);
-  const idx = useMemo(() => db ? { it: new Map(db.items.map((i) => [i.slug, words(`${i.name} ${i.cat}`)])), pg: new Map(db.pages.map((p) => [p.href, words(p.keys)])) } : null, [db]);
-  const r = useMemo(() => on && db && idx ? search(q, db.items, (i) => idx.it.get(i.slug)!, (i) => i.stock ? 3 : 0) : null, [on, db, idx, q]);
-  const pg = useMemo(() => r?.exact && db && idx ? db.pages.map((p) => ({ p, s: score(w, idx.pg.get(p.href)!, true), n: idx.pg.get(p.href)!.length })).filter((x) => x.s > 0).sort((a, b) => b.s - a.s || a.n - b.n).slice(0, 3).map((x) => x.p) : [], [r, db, idx, w]);
+  const idx = useMemo(() => db ? preparer(db) : null, [db]), repertoire = useCodes(q);
+  const res = useMemo(() => on && db && idx ? chercher(q, db, idx, repertoire ?? null) : null, [on, db, idx, q, repertoire]);
+  // Code tapé, répertoire des codes en route : on attend avant d'annoncer « aucun produit ».
+  const r = useMemo(() => res && !(res.attendCodes && repertoire === undefined && !res.tous.length) ? { list: res.tous, exact: res.exact, code: res.code } : null, [res, repertoire]), pg = r ? res!.pages : [];
   // Rayons présents dans les résultats, du plus pertinent au moins pertinent.
   const cats = useMemo(() => { const m = new Map<string, number>(); parModele(r?.list ?? []).forEach((i) => { if (i.cat) m.set(i.cat, (m.get(i.cat) ?? 0) + 1); }); return [...m].sort((a, b) => b[1] - a[1]); }, [r]);
   const pick = cats.some(([c]) => c === cat) ? cat : "", base = useMemo(() => r ? (pick ? r.list.filter((i) => i.cat === pick) : r.list) : [], [r, pick]), shown = useMemo(() => parModele(range(f, base.filter((i) => garde(f, i))), f.tri === "cher" || f.tri === "baisse"), [base, f]), modeles = useMemo(() => parModele(base).length, [base]);

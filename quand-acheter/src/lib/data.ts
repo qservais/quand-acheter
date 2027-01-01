@@ -13,7 +13,7 @@ import { lireJson } from "./lire-json";
 export type Point = { d: string; p: number; s: number; a?: 1 }; // a: prix archivé
 export type Product = {
   id: string; slug: string; merchant: string; url: string; category: string; name: string;
-  brand: string | null; image: string | null; gtin: string | null; firstSeen: string; lastSeen: string; history: Point[]; seenAt?: string; doubt?: number; doubtDay?: string;
+  brand: string | null; image: string | null; gtin: string | null; mpn?: string; firstSeen: string; lastSeen: string; history: Point[]; seenAt?: string; doubt?: number; doubtDay?: string;
 };
 export type Category = { slug: string; name: string; one: string; plur?: string; bestMonths: number[]; why: string; minPrice: number };
 // « des … » dans une phrase : le nom du rayon, sauf quand il n'est pas un pluriel (« Maison connectée » → « objets connectés »).

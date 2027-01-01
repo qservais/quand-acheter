@@ -78,7 +78,7 @@ const decode = (t) => t.replace(/&nbsp;/g, " ").replace(/&amp;/g, "&");
 const estAxe = (n) => ts.isStringLiteral(n.literal) && (Object.hasOwn(TEXTES, n.literal.text));
 const IGNORES = new Set(["node_modules", ".next", "out", ".nl", ".france", "data", "nl", "france", "extension"]);
 fs.rmSync(path.join(DEST, "src"), { recursive: true, force: true }); fs.rmSync(path.join(DEST, "config"), { recursive: true, force: true }); fs.rmSync(path.join(DEST, "functions"), { recursive: true, force: true }); fs.mkdirSync(DEST, { recursive: true });
-const LANGUE = /^(src\/|config\/(categories|families|icons|site|merchants|sellers|bannieres|partenaires|consommations|types-produit)\.mjs$)/;
+const LANGUE = /^(src\/|config\/(categories|families|icons|site|merchants|sellers|bannieres|partenaires|consommations|types-produit|mots-recherche)\.mjs$)/;
 // Filles du silo soldes pas encore traduites : absentes du site néerlandais, liens réservés au français (LANGUE, src/components/SoldesSilo.tsx), hors sitemap.
 const PAS_NL = new Set(["src/app/soldes/dates", "src/app/soldes/periode-d-attente", "src/app/soldes/vraies-promos", "src/app/soldes/magasins",
   // Hub du silo Apple (docs/seo/2026-12-17-silos-quand-acheter.md) : pas encore traduit.

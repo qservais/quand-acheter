@@ -60,7 +60,7 @@ test("un état et un seul par ligne : fiche, offre ailleurs, rupture, marchand s
   const sans = MERCHANTS.find((m) => m.sansCreation && !m.creerDans && m.productUrl && !m.disabled); if (sans) assert.equal(trier(sans, ["4000000000013", "x", "X", 5, "https://faux.test/", "i", "", 1], ctx()).etat, "adresse");
   assert.equal(trier(undefined, ["1", "x", "X", 5, "u", "i", "", 1], ctx()).etat, "non-branche");
 });
-test("DreamLand : ses consoles deviennent des fiches, ni manette, ni lecteur, ni jouet ; un casque reste comparé seulement", () => {
+test("DreamLand : ses consoles deviennent des fiches, ni manette, ni lecteur, ni jouet ; un casque va dans son rayon", () => {
   const C = "Categorie > Jeux et multimédia > Consoles de jeux et accessoires > Consoles";
   const d = (nom, cat, p) => trier(M.dreamland, ["4000000000013", nom, "X", p, "https://www.dreamland.be/fr/produits/x/02314143", "https://i.test/a.jpg", cat, 1], ctx());
   range(d("PS5 Slim Console  Disc édition Slim - 1 TB", C, 649.99), "consoles");
@@ -69,14 +69,17 @@ test("DreamLand : ses consoles deviennent des fiches, ni manette, ni lecteur, ni
   assert.notEqual(d("Console de jeu Gabby et la maison magique", C, 20.99).etat, "candidat");
   assert.notEqual(d("Console Evercade VS home console - Premium Pack", C, 129).etat, "candidat");
   assert.notEqual(d("Manette Nintendo Switch 2 Pro", "Categorie > Jeux et multimédia > Consoles de jeux et accessoires > Accessoires", 189).etat, "candidat");
-  assert.equal(d("Casque audio sans fil JBL Tune 530BT", "", 49).etat, "rayon-refuse");
+  range(d("Casque audio sans fil JBL Tune 530BT", "", 49), "ecouteurs-casques");
 });
 
 const dl = (nom, cat, p = 30, plus = {}) => trier(M.dreamland, ["4000000000013", nom, "X", p, "https://www.dreamland.be/fr/produits/x/02314143", "https://i.test/a.jpg", `Categorie > ${cat}`, 1], ctx(plus));
 test("DreamLand : LEGO, jeux PS5 et Switch, jeux de société et puzzles deviennent des fiches", () => {
   const KITS = "Jeux de construction > Kits de construction", JV = "Jeux et multimédia > Jeux vidéo", PZ = "Jeux de société et puzzles > Puzzles > Puzzles pour adultes";
   const l = dl("21028 LEGO Architecture New York", KITS); range(l, "lego"); assert.equal(l.nom, "LEGO Architecture New York 21028");
-  for (const n of ["71517 PLAYMOBL Color Dressage de chiens", "Domino Express Amazing Looping Refresh", "LEGO Ninjago Cerf-volant GWP", "LEGO Classic value pack 10696+10698"]) assert.notEqual(dl(n, KITS).etat, "candidat", n);
+  for (const n of ["Domino Express Amazing Looping Refresh", "LEGO Ninjago Cerf-volant GWP", "LEGO Classic value pack 10696+10698"]) assert.notEqual(dl(n, KITS).etat, "candidat", n);
+  const pm = dl("71457 Playmobil Junior & Disney Le château de Cendrillon", KITS); range(pm, "coffrets-de-jeu"); assert.equal(pm.nom, "Playmobil Junior & Disney Le château de Cendrillon 71457");
+  assert.notEqual(dl("71640 Playmobil Paardenset met stiften", KITS).etat, "candidat");
+  range(dl("JBL Haut-parleur Bluetooth Flip 6 noir", "Musique > Radios, haut-parleurs et lecteurs de musique", 99), "enceintes"); assert.notEqual(dl("JBL Écouteurs", "Musique > Casques et accessoires", 55).etat, "candidat");
   range(dl("Nintendo Switch LEGO City Undercover NL/FR", JV), "jeux-video"); range(dl("PS5 Forspoken ANG/FR", JV), "jeux-video");
   for (const n of ["PS4 FIFA 23 FR", "Switch V-Rally 4 NL/FR Code in Box", "Switch Life is Strange Code In The Box ANG/FR", "Xbox Series X Starfield"]) assert.notEqual(dl(n, JV).etat, "candidat", n);
   range(dl("Dixit", "Jeux de société et puzzles > Jeux de société"), "jeux-de-societe");

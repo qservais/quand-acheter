@@ -32,7 +32,8 @@ export function ranger(m, nom, url, catFlux, p) {
     const k = table[catFlux]; if (!k) return { etat: "hors-rayon" };
     return { k: MIXTES_FLUX[m.id]?.has(catFlux) ? parNom() ?? k : k, sur: true };
   }
-  const s = RAYONS_SURS[m.id], [sr, dit] = s?.cats[catFlux] ?? []; if (sr) return dit.test(nom) && (sr === "consoles" || !RAYONS_BOL[sr]?.exclut?.test(nom)) ? { k: sr, sur: true } : { etat: "hors-rayon" };
+  const s = RAYONS_SURS[m.id], regles = [s?.cats[catFlux] ?? []].flatMap((x) => Array.isArray(x[0]) ? x : x.length ? [x] : []);
+  const [sr] = regles.find(([k, dit]) => dit.test(nom) && (k === "consoles" || !RAYONS_BOL[k]?.exclut?.test(nom))) ?? []; if (regles.length) return sr ? { k: sr, sur: true } : { etat: "hors-rayon" };
   if (s?.parCategorie) return { etat: "hors-rayon" };
   const k = parNom(); return k && !s?.fermes.has(k) ? { k, sur: false } : { etat: "hors-rayon" };
 }

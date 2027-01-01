@@ -121,9 +121,9 @@ if (ageC < 26) {
   const veille = await lire(path.join(DATA, "avant-soldes.json"), { d: "", p: {} }), enSoldes = today > veille.d && Date.parse(today) - Date.parse(veille.d || 0) <= 31 * 864e5, PLUS = Number(process.env.FLUX_SOLDES ?? 600);
   const avant = (id, p) => enSoldes && veille.p[id] > 0 && p <= veille.p[id] * 0.95 ? { d: veille.d, p: veille.p[id] } : null;
   let relies = 0, codes = 0, prix = 0, total = 0, communs = 0, marques = 0, doublons = 0;
-  // Un marchand qui n'ouvre que quelques rayons (creerDans : DreamLand, LG, Acer) passe d'abord, avec son propre plafond du jour (FLUX_RARES par marchand) :
+  // Un marchand qui n'ouvre que quelques rayons (creerDans : DreamLand, LG, Acer) passe d'abord, sans plafond du jour ni de rayon (Quentin, 1/01/2027 : tout récupérer ; FLUX_RARES pour en remettre un) :
   // il ne prend pas la place de Vanden Borre et Coolblue, qui remplissent le leur pendant des jours, et n'attend pas derrière eux.
-  const RARES = Number(process.env.FLUX_RARES ?? 150), idsRares = new Set(MERCHANTS.filter((x) => x.creerDans).map((x) => x.id));
+  const RARES = Number(process.env.FLUX_RARES ?? Infinity), idsRares = new Set(MERCHANTS.filter((x) => x.creerDans).map((x) => x.id));
   const nomNl = (m, nom) => nom && NOM_FICHE[m.id] ? NOM_FICHE[m.id](nom, true) : nom ?? null;
   const rare = (mid) => MERCHANTS.find((x) => x.id === PAR_MID[mid])?.creerDans ? 0 : 1;
   for (const [mid, lignes] of Object.entries(cat.c).sort(([a], [b]) => rare(a) - rare(b))) {
@@ -151,12 +151,12 @@ if (ageC < 26) {
     // Un produit par rayon à tour de rôle : les créations du jour ne vont pas toutes au même rayon.
     for (const l of Object.values(attente)) l.sort((a, b) => Number(!!b.avant) - Number(!!a.avant));
     // Ce qui est déjà créé aujourd'hui, et le plafond : ceux du marchand s'il est rare, sinon ceux, communs, des autres.
-    const estRare = idsRares.has(m.id), limite = estRare ? RARES : NB; // un marchand rare a peu de rayons : plafond par rayon cinq fois plus haut (950 sets LEGO en stock chez DreamLand)
+    const estRare = idsRares.has(m.id), limite = estRare ? RARES : NB;
     let faites = estRare ? [...TOUT.values()].filter((r) => r.firstSeen === today && r.merchant === m.id).length : deja + communs;
     for (let tour = true; tour && faites < limite + PLUS;) {
       tour = false;
       for (const [k, l] of Object.entries(attente)) {
-        const cle = `${m.id}/${k}`; if (faites >= (l[0]?.avant ? limite + PLUS : limite)) continue; if (!l.length || (parRayon[cle] ?? 0) >= (MAX[k] ?? 80) * (estRare ? 5 : 1)) continue;
+        const cle = `${m.id}/${k}`; if (faites >= (l[0]?.avant ? limite + PLUS : limite)) continue; if (!l.length || !estRare && (parRayon[cle] ?? 0) >= (MAX[k] ?? 80)) continue;
         const x = l.shift(), avant = n.neufs; tour = true;
         await garder(x, m.id, k); if (n.neufs === avant) continue;
         total++; faites++; if (!estRare) communs++; parRayon[cle] = (parRayon[cle] ?? 0) + 1; crees[k] = (crees[k] ?? 0) + 1; if (x.gtin) pris.set(code(x.gtin), x.id);

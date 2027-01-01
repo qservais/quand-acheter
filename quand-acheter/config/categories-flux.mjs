@@ -69,13 +69,25 @@ const SOCIETE = ["jeux-de-societe", /^(?!.*(?:\bpuzzle\b|jetons de poker|plooi|r
 const LG_TV = ["televiseurs", /\btv\b|oled|qned/i], LG_ECRAN = ["ecrans", /moniteur|monitor|écran/i], LG_FROID = ["refrigerateurs", /^(?!.*\bcongélateur (?:blanc|noir|argent|\d)).*réfrigérateur/i];
 // « Code in Box » : boîte sans jeu, un code à télécharger. PS4, Xbox et PC n'ont pas de rayon.
 const JEU = /^(?!.*code in (?:(?:a|the) )?box)(?!.*\b(?:ps4|xbox)\b).*\b(?:ps5|playstation 5|switch)\b/i;
+const ENCEINTE = /^(?=.{24})(?!.*(?:casque|écouteur|radio-?réveil|réveil|support|housse|karaoke|karaoké)).*(?:haut-parleur|enceinte|speaker)/i, CASQUE = /^(?=.{24})(?!.*(?:casque-micro|gaming|gamer|étui|housse|support|câble|antibruit|adaptateur)).*(?:casque|écouteurs?|headphone)/i;
+const CASQUE_JEU = /^(?!.*(?:support|housse|câble|\bvr\b)).*(?:casque|headset)/i, CLAVIER = /^(?!.*(?:tapis|support|housse|adaptateur)).*(?:clavier|souris)/i;
 export const RAYONS_SURS = {
   dreamland: { fermes: new Set(["consoles"]), cats: {
     // « Consoles » contient aussi Tamagotchi, Evercade et petits jeux d'arcade.
     "Categorie > Jeux et multimédia > Consoles de jeux et accessoires > Consoles": ["consoles", /\b(?:ps5|playstation|switch|xbox)\b(?!.*disc drive)/i],
     "Categorie > Jeux et multimédia > Jeux vidéo": ["jeux-video", JEU],
     // Playmobil, Mega et Domino Express partagent cette catégorie. Un set LEGO a son numéro dans le nom ; GWP, « value pack » et OUD : cadeaux, lots et fins de série.
-    "Categorie > Jeux de construction > Kits de construction": ["lego", /^(?!.*(?:\bgwp\b|value ?pack|\d{5}oud|\d{4,5} ?\+ ?\d{4,5})).*\blego\b/i],
+    "Categorie > Jeux de construction > Kits de construction": [["coffrets-de-jeu", /playmob(?:i)?l/i], ["lego", /^(?!.*(?:\bgwp\b|value ?pack|\d{5}oud|\d{4,5} ?\+ ?\d{4,5})).*\blego\b/i]],
+    "Categorie > Figurines et ensembles de jeux > Sets de jeu": ["coffrets-de-jeu", /./],
+    "Categorie > Articles de Noël > Articles de Noël divers": ["coffrets-de-jeu", /playmob/i],
+    "Categorie > Jeux d'extérieur > Piscines et jacuzzis > Piscines": ["piscines", /piscine/i],
+    "Categorie > Jeux d'extérieur > Tout ce qui roule > Trottinettes": ["trottinettes", /électrique|electric|e-motion/i],
+    "Categorie > Musique > Casques et accessoires": [["enceintes", ENCEINTE], ["ecouteurs-casques", CASQUE]], "Categorie > Musique > Radios, haut-parleurs et lecteurs de musique": [["enceintes", ENCEINTE], ["ecouteurs-casques", CASQUE]],
+    "Categorie > Jeux et multimédia > Ordinateurs et tablettes > Accessoires pour ordinateurs": [["casques-gaming", CASQUE_JEU], ["claviers-souris", CLAVIER]],
+    "Categorie > Jeux et multimédia > Consoles de jeux et accessoires > Accessoires gaming": [["casques-gaming", CASQUE_JEU], ["claviers-souris", CLAVIER]],
+    "Categorie > Jeux et multimédia > Ordinateurs et tablettes > Tablettes": ["tablettes", /tablette(?!.*(?:dessin|teken|schrijf))/i],
+    "Categorie > Jeux et multimédia > Appareils photo et accesoires": ["appareils-instantanes", /^(?!.*(?:film|opbergtas|sac|étui|housse|album|papier|recharge)).*(?:instax|polaroid)/i],
+    [`${JEUX} Puzzles > Puzzles pour enfants`]: ["puzzles", /^(?!.*(?:\bpuzzel\b|\d+ ?x ?\d+)).*\b(?:[1-9]\d{2}|1000) ?(?:p(?:cs?|ièces?)\b)/i],
     [`${JEUX} Jeux de société > Jeux de plateau`]: SOCIETE, [`${JEUX} Jeux de société > Jeux de cartes`]: SOCIETE, [`${JEUX} Jeux de société > Jeux de voyage`]: SOCIETE, [`${JEUX} Jeux de société`]: SOCIETE,
     [`${JEUX} Puzzles > Puzzles pour adultes`]: ["puzzles", /^(?!.*(?:\bpuzzel\b|\b\d+ ?st\b))/i], [`${JEUX} Puzzles > Puzzles 3D`]: ["puzzles", /puzzle/i],
   } },
@@ -87,8 +99,8 @@ export const RAYONS_SURS = {
     [`${GROS}Refrigerator>Bottom Freezer`]: LG_FROID, [`${GROS}Refrigerator>Side-by-Side`]: LG_FROID, [`${GROS}Refrigerator>One Door`]: LG_FROID,
   } },
   acer: { parCategorie: true, fermes: new Set(), cats: { Monitors: ["ecrans", /moniteur|monitor|écran/i], Desktops: ["pc-bureau", /^(?!.*\b(?:clavier|souris)\b)/i],
-    // Catégories de promotion, tous produits mêlés : seuls les portables, que le nom désigne. « Bundle » reste fermé (prix d'un lot).
-    ...Object.fromEntries(["Gaming", "Business", "10% OFF PROMO", "Flash Sale", "Laptops", "Notebooks"].map((c) => [c, ["ordinateurs-portables", /ordinateur portable|\blaptop\b|chromebook/i]])) } },
+    // Catégories de promotion, tous produits mêlés : le nom désigne le rayon. « Bundle » reste fermé (prix d'un lot).
+    ...Object.fromEntries(["Gaming", "Business", "Peripherals", "10% OFF PROMO", "Flash Sale", "Eröffnungsangebote", "Laptops", "Notebooks"].map((c) => [c, [["projecteurs", /projecteur|projector/i], ["tablettes", /\btablette\b/i], ["ordinateurs-portables", /ordinateur portable|\blaptop\b|pc portable|chromebook/i], ["ecrans", /\bécran (?:gamer|portable|pc)\b|\bmonitor\b/i]]])) } },
 };
 // Nom du flux → nom de la fiche, ou null quand il ne convient pas (autre langue, lot, sans modèle).
 // LG : « 65 pouces (164 cm) | LG OLED evo AI C6 | 4K Smart TV | 2026 - OLED65C68LA | LG BE_FR » → « LG OLED65C68LA, 65 pouces (164 cm), OLED evo AI C6, 4K Smart TV, 2026 ».
@@ -97,7 +109,8 @@ const ETRANGER = /\b(?:koelkast|wasmachine|wasmachines|droger|kanaals?|voor|zwar
 const couper = (t, n) => { let r = ""; for (const s of t.split(/,\s+/)) { const x = r ? `${r}, ${s}` : s; if (r && x.length > n) break; r = x; } return r; };
 export const NOM_FICHE = {
   // « 21028 LEGO Architecture New York » → « LEGO Architecture New York 21028 », comme les autres fiches LEGO.
-  dreamland: (nom) => nom.replace(/^(\d{4,5}) (LEGO\b.*?)(?: \1)?$/i, "$2 $1"),
+  // Son flux français garde des noms néerlandais (« Paardenset met stiften »).
+  dreamland: (nom, nl) => !nl && /\b(?:met|voor|het|een|zonder|en licht)\b/i.test(nom) ? null : nom.replace(/\bPROMO\s+/g, "").replace(/^(\d{4,5}) ((?:LEGO|Playmobil)\b.*?)(?: \1)?$/i, "$2 $1"),
   lg: (nom, nl) => {
     const t = nom.replace(/[\u200b™®]/g, "").replace(/\s*\|\s*(?:LG(?: BE(?:_FR|_NL)?)?)?\s*$/i, "").trim(), m = t.match(/^(.*?)\s*[-–]\s*([A-Z0-9]+(?:-[A-Z0-9]+)?)$/);
     if (!m || !/\d/.test(m[2]) || m[2].length < 5 || / & | \+ /.test(m[1]) || (!nl && ETRANGER.test(m[1]))) return null;

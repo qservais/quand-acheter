@@ -5,7 +5,7 @@ import { autrePage, enNeerlandais, MARCHANDS_NL, nomDe, OU, OUVERT, paireNlFr, S
 import { allProducts, byCategory, live, product, stale, withVerdict } from "./data";
 import { classement } from "./pas-cher";
 import { fourchettes } from "./tranches";
-import { jumelleFrOuverte, versBe, versFr } from "./france";
+import { auPlanFr, jumelleFrOuverte, versBe, versFr } from "./france";
 import { duels, GEN, type Duel } from "./versus";
 import { clesModeles, SAFE, type Model } from "./models";
 import { magasinBF } from "./black-friday";
@@ -72,6 +72,6 @@ export const autre = (chemin: string): string | null => OUVERT ? autrePage(chemi
 export function langues(chemin: string): Record<string, string> | undefined {
   if (!nl() && chemin.startsWith("/fr/")) { const be = versBe(chemin); if (!be) return undefined; const a = paireNlFr(be) ? autre(be) : null; return { "fr-FR": SITE_FR + chemin, "fr-BE": SITE_FR + be, ...(a ? { "nl": SITE_NL + a } : {}), "x-default": SITE_FR + be }; }
   const a = autre(chemin), f = nl() ? null : versFr(chemin); if (!a && !f) return undefined;
-  if (nl()) return { "nl": SITE_NL + chemin, "fr-BE": SITE_FR + a, ...(a && paireNlFr(a) && jumelleFrOuverte(chemin) ? { "fr-FR": SITE_FR + "/fr" + a } : {}), "x-default": SITE_FR + a };
+  if (nl()) return { "nl": SITE_NL + chemin, "fr-BE": SITE_FR + a, ...(a && paireNlFr(a) && jumelleFrOuverte(chemin) && auPlanFr("/fr" + a) ? { "fr-FR": SITE_FR + "/fr" + a } : {}), "x-default": SITE_FR + a };
   return { "fr-BE": SITE_FR + chemin, ...(a ? { "nl": SITE_NL + a } : {}), ...(f ? { "fr-FR": SITE_FR + f } : {}), "x-default": SITE_FR + chemin };
 }

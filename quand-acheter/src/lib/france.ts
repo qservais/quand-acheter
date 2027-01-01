@@ -5,6 +5,8 @@ import { membresDans, ouverture, type Family } from "./families";
 import { FAMILIES } from "../../config/families.mjs";
 import { indexableFr, releveFr } from "./fiche-pays";
 import { duels } from "./versus";
+import { ouverteBe } from "./fiche-nl";
+import fs from "node:fs";
 import { PAS_EN_FRANCE } from "../../config/merchants.mjs";
 import { GUIDES_FR, QA_FR } from "../../config/langues.mjs";
 import { filleOuverteFr } from "./smartphones-silo";
@@ -41,17 +43,22 @@ export const SEULES_FR = new Set(["/fr/french-days/"]);
 const EN_LIGNE = process.env.FRANCE_EN_LIGNE === "1";
 const RAYON = "/meilleur-moment-pour-acheter/";
 const FIXES = new Set(["/", "/soldes/", "/soldes/dates/", "/calendrier/", "/black-friday/"]);
+// Plan du site de la France en ligne (publier.yml, PLAN_FR : une adresse par ligne) : la Belgique forme ses pages de marque, de budget ou de sélection sur ses fiches,
+// la France sur les siennes, et 268 pages belges citaient une page /fr/ absente ou fermée le 1/01/2027. Sans ce fichier (construction locale, variante France) : les règles ci-dessous seules.
+let planFr: Set<string> | null | undefined;
+export const auPlanFr = (chemin: string) => { if (planFr === undefined) { const f = process.env.PLAN_FR; let l: string[] = []; try { if (f) l = fs.readFileSync(f, "utf8").split("\n").filter(Boolean); } catch {} planFr = l.length > 300 ? new Set(l) : null; } return !planFr || planFr.has(chemin); };
 // Page belge -> page France jumelle ouverte aux moteurs, ou null.
 // France en ligne : toutes les pages du site ont leur jumelle sous /fr/ ; une fiche ne compte que si elle est indexable en France
 // (offre chiffrée livrable en France, lib/fiche-pays). Sinon : accueil, soldes, calendrier, Black Friday et rayons du menu, comme avant.
-export function versFr(chemin: string): string | null {
+export const versFr = (chemin: string): string | null => { const f = versFrRegles(chemin); return f && auPlanFr(f) ? f : null; };
+function versFrRegles(chemin: string): string | null {
   if (!EN_LIGNE) {
     if (FIXES.has(chemin)) return `/fr${chemin}`;
     if (chemin.startsWith(RAYON)) { const s = chemin.slice(RAYON.length).replace(/\/$/, ""); return rayonsFr().some((c) => c.slug === s) ? `/fr${RAYON}${s}/` : null; }
     return null;
   }
   if (!chemin.startsWith("/") || chemin.startsWith("/fr/") || SEULES_FR.has(`/fr${chemin}`) || /^\/(api|pilote|partage)\//.test(chemin) || BELGES.some((r) => typeof r === "function" ? r(chemin) : r.test(chemin))) return null;
-  const f = /^\/produit\/([^/]+)\/$/.exec(chemin); if (f) { const p = product(f[1]); return p && indexableFr(p) ? `/fr${chemin}` : null; }
+  const f = /^\/produit\/([^/]+)\/$/.exec(chemin); if (f) { const p = product(f[1]); return p && ouverteBe(p) && indexableFr(p) ? `/fr${chemin}` : null; }
   // Comparatif : la variante France forme ses duels sur ses propres fiches, sans les magasins qui ne livrent pas la France (bol…).
   // Un modèle qui n'a que de ces fiches n'y existe pas, ni le duel : pas de lien vers une page absente.
   const d = /^\/comparer\/([^/]+)\/$/.exec(chemin); if (d) { const x = duels().find((y) => y.slug === d[1]); return x && [x.a, x.b].every((m) => m.list.some((p) => !PAS_EN_FRANCE.has(p.merchant))) ? `/fr${chemin}` : null; }
@@ -69,12 +76,12 @@ export function versFr(chemin: string): string | null {
 export function jumelleFrOuverte(chemin: string): boolean {
   if (FIXES.has(chemin)) return true;
   if (!EN_LIGNE || /^\/(api|pilote|partage)\//.test(chemin) || BELGES.some((r) => typeof r === "function" ? r(chemin) : r.test(chemin))) return false;
-  const f = /^\/produit\/([^/]+)\/$/.exec(chemin); if (f) { const p = product(f[1]); return !!p && indexableFr(p); }
+  const f = /^\/produit\/([^/]+)\/$/.exec(chemin); if (f) { const p = product(f[1]); return !!p && ouverteBe(p) && indexableFr(p); }
   return true;
 }
 // Fiche France seulement (magasin qui ne livre pas la Belgique, Costway ; SEULS_FR de config/merchants.mjs) : construite seulement sous /fr/, sans jumelle belge.
 const seuleFr = (chemin: string) => { const f = /^\/fr\/produit\/([^/]+)\/$/.exec(chemin), p = f ? product(f[1]) : undefined; return p && releveFr(p) ? p : null; };
 // Page France -> page belge, ou null (jamais pour une fiche France seulement : pas de hreflang fr-BE vers une page absente).
 export function versBe(chemin: string): string | null { if (!chemin.startsWith("/fr/") || seuleFr(chemin)) return null; const be = chemin.slice(3); return versFr(be) === chemin ? be : null; }
-// Page France ouverte aux moteurs : jumelle d'une page belge ouverte, page propre à la France, ou fiche France seulement indexable (indexableFr).
-export const ouverteFr = (chemin: string) => { if (SEULES_FR.has(chemin) || versBe(chemin)) return true; const p = seuleFr(chemin); return !!p && indexableFr(p); };
+// Page France ouverte aux moteurs : jumelle d'une page belge, page propre à la France, ou fiche ouverte en France (indexableFr), que la fiche belge le soit ou non.
+export const ouverteFr = (chemin: string) => { if (SEULES_FR.has(chemin)) return true; const f = /^\/fr\/produit\/([^/]+)\/$/.exec(chemin), p = f ? product(f[1]) : undefined; return f ? !!p && indexableFr(p) : !!versBe(chemin); };

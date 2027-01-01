@@ -74,9 +74,9 @@ Adresses de recherche de Decathlon, Ubaldi, Leroy Merlin et Conforama : non vér
 
 ## Référencement
 
-- Fiche France indexable seulement si la fiche belge l’est (`ouverteBe`, `src/lib/fiche-nl.ts` : prix qui a bougé et deux magasins en stock ; les fiches France seulement gardent `listed`) **et** qu'il y a au moins une offre chiffrée livrable en France, en stock ou en magasin (`indexableFr`, `src/lib/fiche-pays.ts`). Une boutique française affiliée (lien de recherche sans prix) ne suffit pas. Les autres fiches : `noindex, follow`, hors `/fr/sitemap.xml`, et la fiche belge n'annonce pas de `hreflang` fr-FR vers elles.
+- Fiche France indexable si elle est « listed » (3 dates de prix ou 2 magasins en stock) **et** qu'il y a au moins une offre chiffrée livrable en France, en stock ou en magasin (`indexableFr`, `src/lib/fiche-pays.ts`). Une boutique française affiliée (lien de recherche sans prix) ne suffit pas. Les autres fiches : `noindex, follow`, hors `/fr/sitemap.xml`, et la fiche belge n'annonce pas de `hreflang` fr-FR vers elles.
 - Les jumelles des pages sur les magasins ou les prix belges restent `noindex, follow` : magasins, Black Friday par magasin, mazout, baromètre, moins cher ailleurs, baisses, soldes par rayon, lettre, mes produits (`BELGES`, `src/lib/france.ts`).
-- `hreflang` : une page belge annonce sa jumelle `fr-FR` si elle est ouverte aux moteurs ; une page France annonce `fr-FR` et `fr-BE` (pas `nl-BE` : le site néerlandais ne renvoie pas vers `/fr/`, le lien ne serait pas réciproque). Chacune a sa canonique.
+- `hreflang` : une page belge annonce sa jumelle `fr-FR` si elle est ouverte aux moteurs ; une page France annonce `fr-FR` et `fr-BE` (pas `nl-BE` : le site néerlandais ne renvoie pas vers `/fr/`, le lien ne serait pas réciproque). Chacune a sa canonique. Une fiche belge fermée et sa jumelle France ouverte ne se citent pas. `PLAN_FR` (publier.yml) : plan `/fr/` en ligne, pour ne citer que des pages France qui existent et sont ouvertes.
 - `/fr/sitemap.xml` : le plan du site belge sous `/fr`, réduit aux pages France ouvertes aux moteurs, plus les pages propres à la France.
 
 ## Mise en ligne : `FRANCE_EN_LIGNE`

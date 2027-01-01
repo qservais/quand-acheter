@@ -1,7 +1,7 @@
 # Chute dans Google : diagnostic du 1er janvier 2027
 
 Remplace l'audit du 22/12/2026 sur deux points : quandacheter.com **a** été déclassé, et la mise à jour en cause n'est pas celle de janvier.
-Sources : Search Console lu le 1/01/2027, inspection de 96 adresses, lecture de 85 179 pages construites. Chaque ligne dit si c'est un fait ou une hypothèse.
+Sources : Search Console lu le 1/01/2027, inspection de 96 adresses, lecture de 95 564 pages construites. Chaque ligne dit si c'est un fait ou une hypothèse.
 
 ## Ce qui s'est passé
 
@@ -40,15 +40,17 @@ Sources : [fin de la mise à jour principale](https://www.searchenginejournal.co
 
 ## Ce que les pages disaient à Google
 
-| Contrôle | Belgique | Néerlandais |
-|---|---|---|
-| Pages construites | 44 206 | 40 973 (construction arrêtée avant la fin) |
-| Ouvertes à Google, dont fiches | 10 589, dont 9 245 | 7 026, dont 6 230 |
-| Plan du site : page fermée, ou canonique ailleurs | 0 | non contrôlé |
-| hreflang posé sur une page fermée | 339 | 24 763 |
-| Ouvertes mais absentes du plan | 2 | non contrôlé |
+| Contrôle | Belgique | Néerlandais | France, après correction |
+|---|---|---|---|
+| Pages construites | 44 206 | 40 973 (construction arrêtée avant la fin) | 10 385 |
+| Ouvertes à Google, dont fiches | 10 589, dont 9 245 | 7 026, dont 6 230 | 1 396 au plan, dont 583 |
+| Plan du site : page fermée, ou canonique ailleurs | 0 | non contrôlé | 0 |
+| hreflang posé sur une page fermée | 339 | 24 763 | 0 |
+| Lien vers une page `/fr/` absente ou fermée | 268 | non contrôlé | sans objet |
+| Ouvertes mais absentes du plan | 2 | non contrôlé | 0 |
 
-Corrigé : hreflang retirés des pages fermées (le visiteur garde son changement de langue) ; hreflang de `/fr/french-days/` vers une page qui n'existe pas ; `/assistant/` et `/newsletter/` ajoutées au plan ; `/extension/` reliée depuis le pied de page ; section France signalée à IndexNow ; 276 fiches `/fr/` dont la jumelle belge était fermée, fermées comme elle.
+Corrigé : hreflang retirés des pages fermées (le visiteur garde son changement de langue) ; hreflang de `/fr/french-days/` vers une page qui n'existe pas ; `/assistant/` et `/newsletter/` ajoutées au plan ; `/extension/` reliée depuis le pied de page ; section France signalée à IndexNow ; pages belges et néerlandaises qui ne citent plus que les pages `/fr/` présentes dans le plan de la France en ligne (`PLAN_FR`) ; `/fr/newsletter/`, hors plan mais ouverte, fermée.
+Non changé : 276 des 583 fiches `/fr/` ouvertes ont une jumelle belge fermée depuis le 27/12. Les fermer aussi est un choix de Quentin ; les deux pages ne se citent simplement plus.
 Gardé par `scripts/verifier-seo.mjs`, lancé à chaque publication sur les trois sites.
 
 ## D'où venaient les clics (7 au 20/12, 496 clics)

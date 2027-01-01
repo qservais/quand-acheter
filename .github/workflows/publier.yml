@@ -97,6 +97,10 @@ jobs:
       - name: Images de partage déjà dessinées
         uses: actions/cache/restore@v4
         with: { path: "${{ runner.temp }}/partage", key: "partage-fr-${{ github.run_id }}", restore-keys: "partage-fr-" }
+      # Pages France ouvertes aux moteurs, lues sur le site en ligne : les hreflang fr-FR ne citent qu'elles (src/lib/france.ts, PLAN_FR). Sans réponse : règles du code.
+      - name: Plan de la section France
+        continue-on-error: true
+        run: curl -fsS --max-time 30 https://quandacheter.com/fr/sitemap.xml | grep -o '<loc>[^<]*' | sed -E 's#<loc>https://[^/]+##' > /tmp/plan-fr.txt; wc -l < /tmp/plan-fr.txt
       - name: Construire quandacheter.com
         run: |
           mkdir -p "$PARTAGE_CACHE"; ls "$PARTAGE_CACHE" | sort > /tmp/partage-avant
@@ -110,7 +114,7 @@ jobs:
           # et 50 000 adresses par fichier sitemap.xml (au-delà, Google refuse le fichier entier).
           LOURD=$(find out -type f -size +21M | head -3 | tr '\n' ' '); if [ -n "$LOURD" ]; then echo "::warning title=Fichier bientôt trop lourd pour Cloudflare::quandacheter.com : plus de 21 Mio pour 25 permis : $LOURD"; fi
           U=$(grep -o '<loc>' out/sitemap.xml 2>/dev/null | wc -l); if [ "$U" -gt 45000 ]; then echo "::warning title=Plan du site::quandacheter.com : $U adresses dans sitemap.xml pour 50 000 permises par fichier."; fi
-        env: { SITE_URL: "https://quandacheter.com", NODE_OPTIONS: "--max-old-space-size=6144", NEXT_CPUS: "4", PARTAGE_CACHE: "${{ runner.temp }}/partage", FRANCE_EN_LIGNE: "${{ needs.neuf.outputs.france }}" }
+        env: { SITE_URL: "https://quandacheter.com", NODE_OPTIONS: "--max-old-space-size=6144", NEXT_CPUS: "4", PARTAGE_CACHE: "${{ runner.temp }}/partage", PLAN_FR: /tmp/plan-fr.txt, FRANCE_EN_LIGNE: "${{ needs.neuf.outputs.france }}" }
       # Plan du site, noindex, canoniques et hreflang de chaque page construite : relevé croisé entre les trois sites par le job « publier ».
       - name: Relevé des balises Google
         continue-on-error: true
@@ -202,6 +206,10 @@ jobs:
             grep -A 40 -E '^\[nl\] [0-9]+ textes traduits' /tmp/nl.log | tail -n +2
             echo "::warning title=Traductions néerlandaises::$M texte(s) français sans traduction : ils sortent en français sur wanneerkopen.com (liste dans le journal de l'étape « Textes non traduits », à traduire dans nl/textes.json)."
           fi
+      # Pages France ouvertes aux moteurs, lues sur le site en ligne : les hreflang fr-FR ne citent qu'elles (src/lib/france.ts, PLAN_FR). Sans réponse : règles du code.
+      - name: Plan de la section France
+        continue-on-error: true
+        run: curl -fsS --max-time 30 https://quandacheter.com/fr/sitemap.xml | grep -o '<loc>[^<]*' | sed -E 's#<loc>https://[^/]+##' > /tmp/plan-fr.txt; wc -l < /tmp/plan-fr.txt
       - name: Construire wanneerkopen.com
         run: |
           mkdir -p "$PARTAGE_CACHE"; ls "$PARTAGE_CACHE" | sort > /tmp/partage-avant
@@ -215,7 +223,7 @@ jobs:
           # et 50 000 adresses par fichier sitemap.xml (au-delà, Google refuse le fichier entier).
           LOURD=$(find .nl/out -type f -size +21M | head -3 | tr '\n' ' '); if [ -n "$LOURD" ]; then echo "::warning title=Fichier bientôt trop lourd pour Cloudflare::wanneerkopen.com : plus de 21 Mio pour 25 permis : $LOURD"; fi
           U=$(grep -o '<loc>' .nl/out/sitemap.xml 2>/dev/null | wc -l); if [ "$U" -gt 45000 ]; then echo "::warning title=Plan du site::wanneerkopen.com : $U adresses dans sitemap.xml pour 50 000 permises par fichier."; fi
-        env: { NODE_OPTIONS: "--max-old-space-size=6144", NEXT_CPUS: "4", PARTAGE_CACHE: "${{ runner.temp }}/partage", FRANCE_EN_LIGNE: "${{ needs.neuf.outputs.france }}" }
+        env: { NODE_OPTIONS: "--max-old-space-size=6144", NEXT_CPUS: "4", PARTAGE_CACHE: "${{ runner.temp }}/partage", PLAN_FR: /tmp/plan-fr.txt, FRANCE_EN_LIGNE: "${{ needs.neuf.outputs.france }}" }
       # Plan du site, noindex, canoniques et hreflang de chaque page construite : relevé croisé entre les trois sites par le job « publier ».
       - name: Relevé des balises Google
         continue-on-error: true

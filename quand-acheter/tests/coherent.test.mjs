@@ -12,7 +12,8 @@ test("page fermée : hreflang retirés, adresses gardées pour le changement de 
 test("page ouverte ou sans jumelle : rien ne change", () => {
   for (const m of [{ alternates: { languages: L }, robots: { index: true, follow: true } }, { alternates: { languages: L } }, { alternates: {}, robots: { index: false, follow: true } }]) assert.equal(coherent(m), m); });
 test("les scripts du visiteur lisent ces adresses", () => {
-  assert.match(fs.readFileSync("src/app/layout.tsx", "utf8"), /meta\[name="page-\$\{LANGUE === "fr" \? "nl" : "fr-BE"\}"\]/);
+// « "fr-BE" » écrit d'un bloc serait changé en « "nl-BE" » par scripts/nl.mjs : le nom est donc écrit en deux morceaux, comme celui du hreflang.
+  assert.ok(fs.readFileSync("src/app/layout.tsx", "utf8").includes('meta[name="page-${LANGUE === "fr" ? "nl" : "fr"}${LANGUE === "fr" ? "" : "-BE"}"]'));
   assert.match(fs.readFileSync("public/france.js", "utf8"), /meta\[name="page-fr-FR"\]/); });
 test("toute page partagée qui peut se fermer passe par coherent", () => {
   const f = execSync("grep -rlE 'robots: \\{ index' src/app", { encoding: "utf8" }).trim().split("\n").filter((p) => /as share/.test(fs.readFileSync(p, "utf8")));

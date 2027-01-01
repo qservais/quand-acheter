@@ -10,6 +10,7 @@ import { nextSales } from "@/lib/events";
 import { crumbs, date, ldJson } from "@/lib/market";
 import { coherent, page as share } from "@/lib/share";
 import Remises from "@/components/Remises";
+import { soldes } from "@/lib/soldes-selection";
 import { enSoldes, promos, rayonsSoldes, soldesRayon, suivis } from "@/lib/soldes";
 import { brief } from "@/lib/title";
 import { LANGUE } from "@/lib/langue";
@@ -41,12 +42,13 @@ export async function generateMetadata({ params }: { params: Promise<{ rayon: st
 }
 export default async function Page({ params }: { params: Promise<{ rayon: string }> }) {
   const c = category((await params).rayon); if (!c || !rayonsSoldes().some((x) => x.slug === c.slug)) notFound();
-  const { baisses, reperes } = soldesRayon(c.slug), run = meta().lastRun?.slice(0, 10) ?? "", open = run >= s.from;
+  const { baisses, reperes } = soldesRayon(c.slug), run = meta().lastRun?.slice(0, 10) ?? "", open = run >= s.from, sd = soldes().filter((x) => x.p.category === c.slug);
   return (<><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(crumbs(["Soldes", "/soldes/"], [c.name, `/soldes/${c.slug}/`])) }} />
     <Ariane l={[["Soldes", "/soldes/"], [c.name, `/soldes/${c.slug}/`]]} />
     <h1 className="h-ic"><Icon id="soldes" className="ic-xl" /><span>{open ? `Soldes ${minuscule(c.name)} ${year} : vraies remises` : `Soldes ${minuscule(c.name)} ${year} : les prix à viser`}</span></h1>
     <p className="stat">{open ? `Soldes jusqu’au ${date(s.to)}.` : `Soldes du ${date(s.from)} au ${date(s.to)}.`} Prix du <time dateTime={run}>{date(run)}</time>.</p>
-    {baisses.length > 0 ? <Remises l={baisses.slice(0, 24)} titre="Sous leur plus bas des 30 jours" />
+    {sd.length > 0 ? <><Remises l={sd.slice(0, 24)} titre="Moins chers qu’avant les soldes" lead={2} ensemble />{sd.length > 24 && <details className="az"><summary>Voir les {sd.length - 24} autres</summary><Remises l={sd.slice(24)} titre="" ensemble /></details>}</>
+      : baisses.length > 0 ? <Remises l={baisses.slice(0, 24)} titre="Sous leur plus bas des 30 jours" />
       : <section><h2>Pas de vraie promo aujourd’hui</h2><p>Aucun produit de ce rayon n’est aujourd’hui moins cher que son plus bas prix des 30 jours précédents. Voici le prix à viser pour les produits les plus suivis.</p>
         <div className="qa-wrap" tabIndex={0} role="group" aria-label="Prix à viser"><table className="qa-table sd-t qa-et"><thead><tr><th scope="col">Produit</th><th scope="col">Aujourd’hui</th><th scope="col">Plus bas relevé</th></tr></thead><tbody>{reperes.map((x) => <tr key={x.p.id}><th scope="row"><a href={`/produit/${x.p.slug}/`}><Name name={x.p.name} /></a></th><td data-l="Aujourd’hui"><b>{eur(x.prix)}</b></td><td data-l="Plus bas relevé">{eur(x.bas)}<small>{x.complet ? "sur les 30 jours précédents" : `depuis le ${date(x.depuis)}`}</small></td></tr>)}</tbody></table></div></section>}
     {LANGUE === "fr" && PAYS === "BE" && <Chiffres30 s={stats30(suivis(c.slug))} />}

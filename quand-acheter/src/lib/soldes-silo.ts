@@ -28,7 +28,7 @@ export const vraiesPromosOk = () => vraiesPromos().length >= VP_MIN;
 // Soldes d'un magasin : ses propres fiches (prix relevés chez lui), en stock et suivies depuis au moins 14 jours (comme lib/soldes, suivis).
 // Page seulement avec au moins MAG_MIN fiches suivies ; indexée si le magasin a aussi sa page (lib/magasins, ok).
 export const MAG_MIN = 20;
-export type SoldesMagasin = { m: Magasin; path: string; suivis: Product[]; baisses: Promo[]; reperes: Remise[]; ok: boolean };
+export type SoldesMagasin = { m: Magasin; path: string; ids: Set<string>; suivis: Product[]; baisses: Promo[]; reperes: Remise[]; ok: boolean };
 const jours = (p: Product) => new Set(p.history.map((h) => h.d)).size;
 let sm: SoldesMagasin[] | null = null;
 export const soldesMagasins = (): SoldesMagasin[] => sm ??= (() => {
@@ -37,7 +37,7 @@ export const soldesMagasins = (): SoldesMagasin[] => sm ??= (() => {
   return magasins().map((m) => {
     const chez = ids.get(m.slug) ?? new Set<string>(), suivis = live().filter((p) => chez.has(p.merchant) && inStock(p) && jours(p) >= 14);
     const reperes = uniques(suivis.map(remise).filter((x): x is Remise => !!x).map((x) => ({ ...x, id: x.p.id }))).sort((a, b) => b.p.history.length - a.p.history.length || a.prix - b.prix).slice(0, 12);
-    return { m, path: `/soldes/magasins/${m.slug}/`, suivis, baisses: uniques(promos(suivis).map((x) => ({ ...x, id: x.p.id }))), reperes, ok: m.ok };
+    return { m, path: `/soldes/magasins/${m.slug}/`, ids: chez, suivis, baisses: uniques(promos(suivis).map((x) => ({ ...x, id: x.p.id }))), reperes, ok: m.ok };
   }).filter((x) => x.suivis.length >= MAG_MIN);
 })();
 export const soldesMagasin = (slug: string) => soldesMagasins().find((x) => x.m.slug === slug);

@@ -68,6 +68,9 @@ function nomBol(p: Product): string {
   return nl && LOT.test(nl) && !DIT_LOT.test(n) ? `Pack ${n}` : n;
 }
 // Magasin qui peut reprendre la fiche d'un autre (lib/reprise) : affilié, présent sur ce site, et qui livre la France sur la variante France.
+// Import complet des flux de DreamLand, LG et Acer (creerDans), qui ne livrent pas la France : ces fiches n'y vont que si un autre magasin y livre le produit.
+const belgeSeulement = (p: { merchant: string; firstSeen: string }, o?: Record<string, unknown>) => { const m = (MERCHANTS as { id: string; livre?: string[]; creerDans?: RegExp }[]).find((x) => x.id === p.merchant);
+  return PAYS === "FR" && p.firstSeen >= "2027-01-02" && !!m?.creerDans && !m.livre?.includes("FR") && !Object.keys(o ?? {}).some(repreneurPermis); };
 const repreneurPermis = (id: string) => { const m = (MERCHANTS as { id: string; livre?: string[] }[]).find((x) => x.id === id); return !!m && surCeSite(id) && estRemunere(id) && (PAYS !== "FR" || !!m.livre?.includes("FR")); };
 export function allProducts(): Product[] {
   if (cache) return cache;
@@ -76,7 +79,7 @@ export function allProducts(): Product[] {
   // QA_LIMITE (vérification locale seulement, jamais en CI) : échantillon = tous les produits des rayons QA_RAYONS, plus un produit sur n ailleurs.
   const lim = Number(process.env.QA_LIMITE) || 0, pas = Math.max(1, Math.floor(files.length / (lim || 1))), qa = new Set((process.env.QA_RAYONS ?? "smartphones,consoles,jeux-video").split(","));
   const garde = (p: Product, i: number) => !lim || qa.has(p.category) || i % pas === 0;
-  cache = files.map((f) => JSON.parse(fs.readFileSync(path.join(DIR, f), "utf8")) as Product).filter(garde).filter((p) => surCeSite(p.merchant))
+  cache = files.map((f) => JSON.parse(fs.readFileSync(path.join(DIR, f), "utf8")) as Product).filter(garde).filter((p) => surCeSite(p.merchant) && !belgeSeulement(p, offresBrutes[p.id]))
     .map(avecAnciens)
     // Costway interdit l'affichage de ses photos hors de son site (Cross-Origin-Resource-Policy: same-origin) : fiche traitée comme sans photo plutôt qu'une image cassée.
     .map((p) => (p.image && IMAGES_BLOQUEES.test(p.image) ? { ...p, image: null } : p))

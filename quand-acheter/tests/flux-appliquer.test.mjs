@@ -71,6 +71,18 @@ test("page néerlandaise du flux : gardée sur l'offre, et sur la fiche Vanden B
   assert.deepEqual(lire("nl.json").p["vandenborre-5000000000032"], [null, "tv/v"]);
 });
 
+test("DreamLand sur wanneerkopen.com : seulement avec son nom et sa page néerlandais, donnés par les flux", async () => {
+  const { surSiteNl, urlDe } = await import("../config/langues.mjs");
+  const { data, lancer, lire } = monter(), F = path.join(path.dirname(data), "flux", "awin-flux.json"), x = JSON.parse(fs.readFileSync(F, "utf8")), NL = path.join(data, "nl.json");
+  const r = { id: "dreamland-00000001", slug: "d", merchant: "dreamland", url: "https://www.dreamland.be/fr/produits/d/00000001", category: "poupees", name: "Poupée", gtin: "5000000000032", firstSeen: HIER, history: [{ d: HIER, p: 50, s: 1 }], lastSeen: HIER };
+  fs.writeFileSync(path.join(data, "products", `${r.id}.json`), JSON.stringify(r)); fs.writeFileSync(NL, JSON.stringify({ rayons: {}, p: { [r.id]: ["Pop", ""] } }));
+  assert.equal(surSiteNl(r, lire("nl.json")), false); assert.equal(surSiteNl(r, { p: { [r.id]: [null, "nl/producten/d/00000001"] } }), false);
+  x.p["5000000000032"] = { [awin("dreamland")]: [50, 1, r.url, "https://www.dreamland.be/nl/producten/d/00000001?x=1"] };
+  fs.writeFileSync(F, JSON.stringify(x)); const t = lancer(); assert.equal(t.status, 0, t.stderr);
+  assert.deepEqual(lire("nl.json").p[r.id], ["Pop", "nl/producten/d/00000001"]); assert.equal(surSiteNl(r, lire("nl.json")), true);
+  assert.equal(urlDe(r, lire("nl.json")), "https://www.dreamland.be/nl/producten/d/00000001");
+});
+
 test("code-barres attaché par bol à une autre annonce : ni prix sur la fiche bol, ni offre ailleurs", () => {
   const { data, lancer, lire } = monter(), F = path.join(path.dirname(data), "flux", "bol-flux.json"), x = JSON.parse(fs.readFileSync(F, "utf8")), pull = "https://www.bol.com/be/nl/p/penn-ink-sweater-bruin-dames-maat-s/9300000000000/";
   const fiche = (id, merchant, gtin) => fs.writeFileSync(path.join(data, "products", `${id}.json`), JSON.stringify({ id, slug: id, merchant, url: "https://www.bol.com/be/fr/p/penn-ink-pull-marron/9300000000000/", category: "powerbanks", name: "Fresh 'N Rebel 5000 Magn Dreamy Lilac", gtin, firstSeen: HIER, history: [{ d: HIER, p: 30, s: 1 }], lastSeen: HIER }));

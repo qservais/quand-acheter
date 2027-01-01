@@ -80,8 +80,9 @@ if (ageA < 26 && awin.v >= 2) {
     for (const [mid, [prix, stock, url, urlNl]] of Object.entries(lus.get(code(r.gtin)) ?? {})) {
       const m = PAR_MID[mid]; if (!m) continue;
       if (r.merchant === m) {
+        // DreamLand : la fiche n'entre sur wanneerkopen.com qu'avec son nom (posé à la création) et cette page (surSiteNl, config/langues.mjs).
         // Fiche Vanden Borre sans page néerlandaise connue : celle du flux (le nom et l'adresse publiée de la fiche ne changent pas), pour urlDe (config/langues.mjs).
-        const c = m === "vandenborre" && !nl.p?.[r.id]?.[1] && /^https:\/\/www\.vandenborre\.be\/((?!fr\/)[^?#]+)/.exec(urlNl ?? "")?.[1];
+        const PAGE = { vandenborre: /^https:\/\/www\.vandenborre\.be\/((?!fr\/)[^?#]+)/, dreamland: /^https:\/\/www\.dreamland\.be\/(nl\/[^?#]+)/ }[m], c = PAGE && !nl.p?.[r.id]?.[1] && (m !== "dreamland" || nl.p?.[r.id]?.[0]) && PAGE.exec(urlNl ?? "")?.[1];
         if (c) { (nl.p ??= {})[r.id] = [nl.p[r.id]?.[0] ?? null, c]; pagesNl++; }
         if (aJour(r, prix, stock ? 1 : 0, awin.genere)) continue;
         if (noter(r, { price: prix, inStock: !!stock })) fiches++;
@@ -156,7 +157,7 @@ if (ageC < 26) {
         const x = l.shift(), avant = n.neufs; tour = true;
         await garder(x, m.id, k); if (n.neufs === avant) continue;
         total++; faites++; if (!estRare) communs++; crees[k] = (crees[k] ?? 0) + 1; if (x.gtin) pris.set(code(x.gtin), x.id);
-        if (x.nl && x.nl !== x.name) nl.p[x.id] ??= [x.nl, ""];
+        if (x.nl && (x.nl !== x.name || m.id === "dreamland")) nl.p[x.id] ??= [x.nl, ""];
       }
     }
   }

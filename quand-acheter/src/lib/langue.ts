@@ -1,7 +1,7 @@
 // Lien entre quandacheter.com et wanneerkopen.com : même page, autre langue.
 import fs from "node:fs";
 import path from "node:path";
-import { autrePage, enNeerlandais, MARCHANDS_NL, nomDe, OU, OUVERT, paireNlFr, SEULS_NL, SITE_FR, SITE_NL, slugDe } from "../../config/langues.mjs";
+import { autrePage, enNeerlandais, nomDe, OU, OUVERT, paireNlFr, SEULS_NL, SITE_FR, SITE_NL, slugDe, surSiteNl } from "../../config/langues.mjs";
 import { allProducts, byCategory, live, product, stale, withVerdict } from "./data";
 import { classement } from "./pas-cher";
 import { fourchettes } from "./tranches";
@@ -32,7 +32,7 @@ const soldesOk = (cat: string) => suivis(cat).filter((p) => nl() ? !SEULS_NL.has
 // (fiches du site néerlandais : celles de son data.ts ; nom français : nomFr, ajouté par nl/patchs.mjs). Même seuil que lib/tcg-pages.
 const tcgOk = (slug: string) => { const x = pageTcg(slug); if (!x) return false;
   const l = nl() ? x.items.map((p) => ({ ...p, name: (p as typeof p & { nomFr?: string }).nomFr ?? p.name }))
-    : x.items.filter((p) => MARCHANDS_NL.has(p.merchant) && (p.merchant !== "maxizoo" || !!noms().p[p.id])).map((p) => ({ ...p, name: nomDe(p, noms()) }));
+    : x.items.filter((p) => surSiteNl(p, noms())).map((p) => ({ ...p, name: nomDe(p, noms()) }));
   return solo(l.filter((p) => x.fmt ? formatTcg(p) === x.fmt : extension(p)?.slug === x.ext?.slug)).length >= PAGE; };
 // Pages « meilleur » (pas cher, fourchettes de prix) : l'autre site n'est lié que s'il a la page et l'ouvre aux moteurs (même calcul que lib/pas-cher et lib/tranches,
 // sur ses fiches, sous leur nom dans l'autre langue pour dédoublonner comme là-bas).

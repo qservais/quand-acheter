@@ -1,7 +1,7 @@
 // Recherche tolérante : synonymes, pluriels, lettres et chiffres collés, fautes de frappe.
 const SYN: [RegExp, string][] = [
   [/\bplay ?station\b/g, "playstation"], [/\bps ?([345])\b/g, "playstation $1"], [/\bplay ([45])\b/g, "playstation $1"], [/\bps ?portal\b/g, "playstation portal"],
-  [/\bx ?box\b/g, "xbox"], [/\bswitch ?2\b/g, "switch 2"], [/\bnsw\b/g, "nintendo switch"], [/\bi phone\b/g, "iphone"], [/\bi pad\b/g, "ipad"], [/\bi ?mac ?book\b|\bmac book\b/g, "macbook"], [/\bair ?pods?\b/g, "airpods"], [/\bap+le ?watch\b|\bi ?watch\b/g, "apple watch"],
+  [/\bx ?box\b/g, "xbox"], [/\bswitch ?2\b/g, "switch 2"], [/\bnsw\b/g, "nintendo switch"], [/\bi ?(?:ph|f|p)h?on(?:e|es)?\b/g, "iphone"], [/\bi pad\b/g, "ipad"], [/\bamerika(?:ans?|anse)\b|\bamericaines?\b|\bside ?by ?side\b|\bfrench ?doors?\b/g, "americain"], [/\b(?:semi )?(?:integr|encastr)(?:ables?|ees?|es?)\b/g, "encastrable"], [/\bi ?mac ?book\b|\bmac book\b/g, "macbook"], [/\bair ?pods?\b/g, "airpods"], [/\bap+le ?watch\b|\bi ?watch\b/g, "apple watch"],
   [/\bde ?longhi\b/g, "delonghi"], [/\bl or\b/g, "lor"], [/\bair ?fr(?:y|i)er?s?\b|\bfriteuses? (?:a|sans) (?:air|huile)\b/g, "airfryer"], [/\bson(?:y|i) wf\b/g, "sony wf"], [/\broborok\b/g, "roborock"], [/\bgsm\b|\btelephones?\b|\bmobiles?\b/g, "smartphone"],
   [/\btele(?:s|vision|visions|viseurs?)?\b|\btvs?\b/g, "televiseur"], [/\blaptops?\b|\bordis?\b|\bpc portables?\b|\bordinateurs? portables?\b|\bnotebooks?\b/g, "portable ordinateur"], [/\bmac\b/g, "macbook"],
   [/\bsmart ?watch(?:es)?\b/g, "montre connectee"], [/\becouteurs?\b|\bearbuds\b|\bearpods?\b/g, "ecouteur"], [/\bheadsets?\b|\bheadphones?\b/g, "casque"], [/\bhaut ?parleurs?\b|\bbaffles?\b|\bspeakers?\b/g, "enceinte"], [/\bcafetieres?\b|\bexpresso\b|\bmachines? (?:a )?cafes?\b/g, "cafe"],
@@ -15,7 +15,7 @@ const STOPS = new Set([...STOP].map((w) => sing(w)));
 export const words = (t: string) => cut(SYN.reduce((s, [a, b]) => s.replace(a, b), plain(t))).map(sing);
 export const query = (q: string) => { const w = words(q), k = w.filter((x) => !STOP.has(x) && !STOPS.has(x)); return k.length ? k : w; };
 // Distance d'édition bornée, transposition comprise.
-function near(a: string, b: string, max: number) {
+export function near(a: string, b: string, max: number) {
   if (Math.abs(a.length - b.length) > max) return false;
   let p = Array.from({ length: b.length + 1 }, (_, i) => i), pp: number[] = [];
   for (let i = 1; i <= a.length; i++) {

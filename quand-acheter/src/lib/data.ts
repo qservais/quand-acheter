@@ -1,4 +1,6 @@
+import { offreFr } from "../../config/langues.mjs";
 import fs from "node:fs";
+import { statutDe } from "./prix-fiable";
 import path from "node:path";
 import { CATEGORIES } from "../../config/categories.mjs";
 import { estRemunere, lienRemunere, MERCHANTS, PAS_EN_FRANCE, SEULS_FR } from "../../config/merchants.mjs";
@@ -13,7 +15,7 @@ import { lireJson } from "./lire-json";
 export type Point = { d: string; p: number; s: number; a?: 1 }; // a: prix archivé
 export type Product = {
   id: string; slug: string; merchant: string; url: string; category: string; name: string;
-  brand: string | null; image: string | null; gtin: string | null; firstSeen: string; lastSeen: string; history: Point[]; seenAt?: string; doubt?: number; doubtDay?: string;
+  brand: string | null; image: string | null; gtin: string | null; mpn?: string; firstSeen: string; lastSeen: string; history: Point[]; seenAt?: string; doubt?: number; doubtDay?: string;
 };
 export type Category = { slug: string; name: string; one: string; plur?: string; bestMonths: number[]; why: string; minPrice: number };
 // « des … » dans une phrase : le nom du rayon, sauf quand il n'est pas un pluriel (« Maison connectée » → « objets connectés »).
@@ -126,7 +128,7 @@ export const product = (slug: string) => (parSlug ??= new Map(allProducts().toRe
 export const byCategory = (slug: string) => [...rayon(slug)];
 export function merchant(id: string) { return MERCHANTS.find((m) => m.id === id)!; }
 // Lien rémunéré vers la fiche du magasin, ou null : aucun lien sortant vers un magasin qui ne nous rémunère pas (règle unique : config/merchants.mjs, lienRemunere).
-export const buyUrl = (p: Product): string | null => lienRemunere(p.merchant, p.url);
+export const buyUrl = (p: Product): string | null => lienRemunere(p.merchant, offreFr(p.url));
 // Partenaire : son lien est un vrai lien de suivi rémunéré.
 export const partenaire = (id: string) => estRemunere(id);
 // Mêmes produits, ceux des partenaires d'abord (ordre conservé dans chaque groupe).
@@ -182,7 +184,11 @@ function compare(p: Product, v: Verdict): Verdict {
 }
 // Un avis par produit, calculé une seule fois.
 const avis = new WeakMap<Product, Product & { v: Verdict }>();
-export function withVerdict(p: Product): Product & { v: Verdict } { let x = avis.get(p); if (!x) { x = juger(p); avis.set(p, x); avis.set(x, x); } return x; }
+// Prix à confirmer (lib/statut-prix : vu depuis trop peu de jours, plus revu, ou tombé d'un coup la veille) : jamais d'avis favorable, partout à la fois
+// (carte, fiche, rayon, recherche, tri « Bon moment d'abord »). Le critère ne regarde pas le magasin.
+const RAISONS = { "chute-recente": "Ce prix est tombé d’un coup et n’a pas encore été relevé trois jours de suite : nous attendons de le revoir avant de dire que c’est le bon moment.", "peu-de-releves": "Ce prix est relevé depuis trop peu de jours pour dire que c’est le bon moment.", ancien: "Ce prix n’a plus été relevé depuis plusieurs jours : vérifiez-le chez le magasin." };
+function confirmer(x: Product & { v: Verdict }): Product & { v: Verdict } { if (x.v.tone !== "good") return x; const s = statutDe(x); return s.statut === "a-confirmer" && s.raison ? { ...x, v: { ...x.v, label: "Prix à confirmer", tone: "none", reason: RAISONS[s.raison] } } : x; }
+export function withVerdict(p: Product): Product & { v: Verdict } { let x = avis.get(p); if (!x) { x = confirmer(juger(p)); avis.set(p, x); avis.set(x, x); } return x; }
 // Avis sur le prix qu'on peut payer aujourd'hui sur ce site : celui du magasin de la fiche, ou l'offre en stock moins chère d'un autre magasin
 // (celle que la fiche affiche « Le moins cher »). Historique complet, archives comprises, comme la jauge et la courbe de la fiche.
 // « Indisponible » seulement quand aucun magasin ne l'a en stock.

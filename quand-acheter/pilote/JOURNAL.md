@@ -24,6 +24,18 @@ Le bilan du lundi ajoute : les 5 chiffres sur 7 jours comparés à la semaine d'
 
 ---
 
+## 2027-01-01 — normal
+
+**État** : ✅ tout tourne. Relevé fait (`lastRun` 01/01 02:04, relevés de 05:50 et 07:50 réussis), flux bol (07:46) et flux bol/Awin appliqués (05:50, 06:50, 07:50), publications réussies (05:54, 06:50, 06:53, 07:53 ; celle de #521, fusionnée à 08:35 par le propriétaire, tourne), veille de Francky réussie (01:26), aucun échec d'Actions depuis hier 08:00, les deux sites en 200. Le ticket `alerte` #488 reste ouvert pour un seul point côté serveur (relevé de nuit raté pour animaux, refait par GitHub) : rien à faire de ce côté.
+**Chiffres d'hier (31/12)** : 299 visites BE dans Web Analytics (84 la veille), mais 205 sur ordinateur et 298 « directes » : le compteur d'usage, lui, ne voit que 134 entrées sur ordinateur en 7 jours ; c'est sans doute une vague de robots, pas un vrai bond · **10 clics** (17 la veille) · 100 % payés (DreamLand 6, bol 2, Coolblue 1, Joybuy 1) · relevé ok · publication ok. Tous depuis quandacheter.com ; 4 sur la zone `quand` (page PS5 : 3). Awin : 4 ventes en attente sur 7 jours (Coolblue 3, DreamLand 1), inchangé. bol : 4 ventes ouvertes sur 7 jours (25 au 31/12), rapport importé cette nuit (00:58). Daisycon : 4 programmes acceptés, 0 vente. Objectif ×3 : 10 clics payés (base 56 : ×0,18 ; cible 170) ; 8 ventes sur 7 jours (base 8 : ×1 ; cible 24).
+**Contrôle des actions passées** : aucune date de contrôle aujourd'hui. Pages retouchées le 22/12 et zones `baisses`, `soldes`, `comparer`, `guide` — 5/01. #185 soldes — 8/01.
+**Fait aujourd'hui** : rien. Le propriétaire fusionne encore des passes de fond (#521 ce matin, #522 en brouillon) et les soldes ouvrent demain : on ne touche pas aux mêmes pages le même jour.
+**En attente du propriétaire** : rien.
+**Réponses au propriétaire** : aucun commentaire, aucune demande sur la page pilote (`decisions.json` : 14 entrées, dernière le 22/12).
+**Usage** : fenêtre du 25 au 31/12 (593 vues, rebond 31,1 %, 1,22 clic par vue). Fiches sur téléphone : 48,4 % des clics au premier écran (48,9 % hier, 35 % avant le 22/12), 38,2 % au deuxième. Pages « Quand acheter » : 101 vues, rebond 23,9 %, 1,1 clic par vue (0,52 la semaine d'avant) ; les 12 clics morts sur `p.lead` sont toujours ceux d'une seule journée.
+**Recherche** : quandacheter.com 547 clics en 28 jours (552 hier), position 13 ; wanneerkopen.com 68 (67). « solde janvier 2027 belgique » 388 affichages, position 8,9, 0 clic ; « soldes hiver belgique 2027 » 291, position 9,1, 0 clic (page `/soldes/`, en mesure jusqu'au 5/01).
+**Prochaine idée** : le 2/01, premier jour des soldes, regarder les clics des pages soldes et l'effet de #516 et #521 sur l'usage des fiches.
+
 ## 2026-12-31 — normal
 
 **État** : ✅ tout tourne. Relevé fait (`lastRun` 31/12 01:17, relevés de 05:50 et 07:50 réussis), flux bol (06:45) et flux bol/Awin appliqués (05:50, 06:50, 07:50), « Alertes de baisse », « Liens directs Amazon.fr » et « Lettre du jeudi » réussis, les deux sites en 200. Deux publications ont échoué cette nuit après les fusions du propriétaire : 23:30 (refus passager de l'API Cloudflare pour wanneerkopen.com) et 02:19 (#513 : une fiche Acer de la variante France plantait, `stock` absent) ; les suivantes ont réussi (01:01, 03:20, 05:54, 06:53, 07:35), celle de #516 tourne. L'« Horloge de secours » a échoué à 06:50 parce qu'elle a dû lancer 5 tâches en retard, toutes parties ; les autres passages ont réussi. Le ticket `alerte` #488 a été mis à jour à 01:07 (relevé de nuit raté pour animaux, refait par GitHub ; publication de 23:30) : il doit se fermer seul.

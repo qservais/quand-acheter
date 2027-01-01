@@ -2,7 +2,7 @@
 // retrouvés dans les archives (a: 1), ceux que la fiche montre aussi (jauge, courbe). La durée du suivi (« Suivi récent ») ne compte que nos relevés.
 type Point = { d: string; p: number; s: number; a?: 1 };
 export type Verdict = {
-  label: "Bon moment" | "Prix normal" | "Attendre" | "Suivi récent" | "Prix bas" | "Prix haut" | "Meilleur prix" | "Moins cher ailleurs" | "Plus suivi" | "Indisponible" | "Encore en stock" | "Pas de prix du jour";
+  label: "Bon moment" | "Prix normal" | "Attendre" | "Suivi récent" | "Prix bas" | "Prix haut" | "Meilleur prix" | "Moins cher ailleurs" | "Plus suivi" | "Indisponible" | "Encore en stock" | "Pas de prix du jour" | "Prix à confirmer";
   tone: "good" | "ok" | "wait" | "none";
   reason: string; current: number; min30: number; min90: number; minAll: number; max90: number; days: number;
   fakePromo: boolean;

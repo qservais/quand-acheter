@@ -18,7 +18,8 @@ import Sort from "@/components/Sort";
 import { notFound } from "next/navigation";
 import Remind from "@/components/Remind";
 import ProductCard from "@/components/ProductCard";
-import { chefs, groupe } from "@/lib/variantes";
+import { groupe } from "@/lib/variantes";
+import { cartesRayon, DANS_LA_PAGE } from "@/lib/cartes-rayon";
 import { facing } from "@/lib/facings";
 import { univers, UniversHaut } from "@/lib/facings/univers";
 import { families } from "@/lib/families";
@@ -72,14 +73,9 @@ export async function generateMetadata({ params }: { params: Promise<{ cat: stri
 }
 export default async function Page({ params }: { params: Promise<{ cat: string }> }) {
   const c = category((await params).cat); if (!c) notFound();
-  const ps = byCategory(c.slug).map(withVerdict);
-  const order = { good: 0, ok: 1, wait: 2, none: 3 } as const;
-  const f = facing(c.slug), rang = f?.rang;
-  // Cartes avec photo d'abord (photos Costway bloquées hors de leur site).
-  ps.sort(rang ? (a, b) => Number(!a.image) - Number(!b.image) || rang(a) - rang(b) : (a, b) => Number(!a.image) - Number(!b.image) || Number(inStock(b)) - Number(inStock(a)) || order[a.v.tone] - order[b.v.tone]);
+  const f = facing(c.slug), rang = f?.rang, { ps, cartes } = cartesRayon(c.slug);
   // « En stock » compte les cartes de la grille (un modèle par carte, versions réunies), comme le compteur du tri et le filtre « En stock ».
-  // Sans ordre propre au rayon : photo, stock, puis l'avis de la version montrée (« Bon moment d'abord », comme l'annonce le tri).
-  const cartes = rang ? chefs(ps, rang) : chefs(ps).toSorted((a, b) => Number(!a.image) - Number(!b.image) || Number(best(b).stock) - Number(best(a).stock) || order[a.v.tone] - order[b.v.tone]), here = ps.filter(inStock), prices = here.map((p) => p.v.current).sort((a, b) => a - b), day = ps.map((p) => p.lastSeen).sort().at(-1)!;
+  const here = ps.filter(inStock), prices = here.map((p) => p.v.current).sort((a, b) => a - b), day = ps.map((p) => p.lastSeen).sort().at(-1)!;
   // Filtres du rayon : seulement ceux qui trient vraiment (au moins trois modèles).
   const faces = (f?.reperes?.(c.slug) ?? []).map((r) => ({ id: r.id, nom: r.nom, opts: r.opts.filter((o) => cartes.filter((p) => o.t(p.name, p)).length >= 3).map(({ v, l }) => ({ v, l })) })).filter((r) => r.opts.length > 1);
   // Habillage : celui du rayon s'il en a un (TCG, LEGO, jouets), sinon celui de son univers.
@@ -125,7 +121,7 @@ export default async function Page({ params }: { params: Promise<{ cat: string }
   // Une fiche par marque d'abord, pour ne pas montrer trois versions du même téléphone.
   const parMarque = candidats.filter((p, i) => candidats.findIndex((q) => (marqueDe(q) || q.id) === (marqueDe(p) || p.id)) === i), bons0 = parMarque.slice(0, 3), bons = bons0.length >= 2 ? bons0 : [];
   const grille = bons.length ? (() => { const l = cartes.filter((p) => !bons.includes(p)); return [...l.slice(0, 8), ...bons, ...l.slice(8)]; })() : cartes;
-  const premiers = grille.slice(0, 4), reste = grille.slice(4, 240);
+  const premiers = grille.slice(0, 4), reste = grille.slice(4, DANS_LA_PAGE);
   // Premier écran : trois produits complets (prix, magasin, preuve) à côté de la réponse, avant la grille de grandes photos
   // (contre-audit du 31/12/2026 : au pli, des photos sans prix). Ceux que le tri par défaut place en tête et que l'avis juge « bon » ; sinon rien.
 
@@ -148,11 +144,11 @@ export default async function Page({ params }: { params: Promise<{ cat: string }
     <div className={top3 ? "rz-2" : undefined}><div>{ligne}{rep}<SmartphonesTete c={c} /></div>{top3}</div>
     </>}
     {!ps.length && suite}
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson([crumbs(...fil, [c.name]), { "@context": "https://schema.org", "@type": "FAQPage", dateModified: day, mainEntity: faq.map((x) => ({ "@type": "Question", name: x.q, acceptedAnswer: { "@type": "Answer", text: x.a } })) }, { "@context": "https://schema.org", "@type": "ItemList", name: c.name, numberOfItems: Math.min(240, cartes.length), itemListElement: cartes.slice(0, 240).map((p, i) => ({ "@type": "ListItem", position: i + 1, name: p.name, url: `${SITE_URL}/produit/${p.slug}/` })) }]) }} />
-    {ps.length ? <div className={`rayon-w${f ? ` fc-${f.id}` : ""}${hab ? ` u-${hab}` : ""}`}><Sort id="rayon" total={cartes.length} tri={typeof f?.tri === "function" ? f.tri(c.slug) : f?.tri ?? (rang ? undefined : "Bon moment d’abord")} reperes={faces} brands={[...new Set(ps.map(marqueDe).filter(Boolean))].sort((a, b) => a.localeCompare(b, "fr"))} /><div id="rayon" className="products edge full">{premiers.map((p, i) => <ProductCard key={p.id} p={p} lead={i < 2} data modele facing={f?.id} />)}<div className="rz-b">{suite}</div>{cartes.length >= 4 && pub(4, ["m"])}{reste.map((p, k) => <Fragment key={p.id}><ProductCard p={p} data modele facing={f?.id} />{k === 1 && cartes.length >= 9 && pub(6, ["t"])}{k === 3 && cartes.length >= 12 && pub(8, ["o", "t"])}{k === 7 && tuiles[0] && <CaseGrille x={tuiles[0]} n={1} />}{k === 31 && tuiles[1] && <CaseGrille x={tuiles[1]} n={2} />}</Fragment>)}</div><div id="rayon-plus" />{cartes.length > 240 && <p className="all"><a className="btn" href={`/produits/?q=${encodeURIComponent(c.one.replace(/^une? /, ""))}`}>Chercher parmi les {ps.length.toLocaleString("fr-BE")} produits</a></p>}</div> : <p className="muted">Les premiers produits arrivent avec le prochain relevé.</p>}
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson([crumbs(...fil, [c.name]), { "@context": "https://schema.org", "@type": "FAQPage", dateModified: day, mainEntity: faq.map((x) => ({ "@type": "Question", name: x.q, acceptedAnswer: { "@type": "Answer", text: x.a } })) }, { "@context": "https://schema.org", "@type": "ItemList", name: c.name, numberOfItems: Math.min(DANS_LA_PAGE, cartes.length), itemListElement: cartes.slice(0, DANS_LA_PAGE).map((p, i) => ({ "@type": "ListItem", position: i + 1, name: p.name, url: `${SITE_URL}/produit/${p.slug}/` })) }]) }} />
+    {ps.length ? <div className={`rayon-w${f ? ` fc-${f.id}` : ""}${hab ? ` u-${hab}` : ""}`}><Sort id="rayon" suite={c.slug} total={cartes.length} tri={typeof f?.tri === "function" ? f.tri(c.slug) : f?.tri ?? (rang ? undefined : "Bon moment d’abord")} reperes={faces} brands={[...new Set(ps.map(marqueDe).filter(Boolean))].sort((a, b) => a.localeCompare(b, "fr"))} /><div id="rayon" className="products edge full">{premiers.map((p, i) => <ProductCard key={p.id} p={p} lead={i < 2} data modele facing={f?.id} />)}<div className="rz-b">{suite}</div>{cartes.length >= 4 && pub(4, ["m"])}{reste.map((p, k) => <Fragment key={p.id}><ProductCard p={p} data modele facing={f?.id} />{k === 1 && cartes.length >= 9 && pub(6, ["t"])}{k === 3 && cartes.length >= 12 && pub(8, ["o", "t"])}{k === 7 && tuiles[0] && <CaseGrille x={tuiles[0]} n={1} />}{k === 31 && tuiles[1] && <CaseGrille x={tuiles[1]} n={2} />}</Fragment>)}</div><div id="rayon-plus" />{cartes.length > DANS_LA_PAGE && <p className="all"><a className="btn" href={`/produits/?q=${encodeURIComponent(c.one.replace(/^une? /, ""))}`}>Chercher parmi les {ps.length.toLocaleString("fr-BE")} produits</a></p>}</div> : <p className="muted">Les premiers produits arrivent avec le prochain relevé.</p>}
     <Banniere emplacement="rayon" cat={c.slug} grille={tuiles} />
-    {cartes.length > 240 && <details className="az"><summary>Tous les modèles suivis ({cartes.length})</summary>
-      {Object.entries(grille.slice(240).reduce<Record<string, typeof cartes>>((g, p) => { (g[p.brand || "Autres"] ??= []).push(p); return g; }, {})).sort(([a], [b]) => a.localeCompare(b, "fr")).map(([m, xs]) => <div key={m}><h3>{m}</h3><ul>{xs.map((p) => <li key={p.id}><a href={`/produit/${p.slug}/`}>{p.name}</a></li>)}</ul></div>)}</details>}
+    {cartes.length > DANS_LA_PAGE && <details className="az"><summary>Tous les modèles suivis ({cartes.length})</summary>
+      {Object.entries(grille.slice(DANS_LA_PAGE).reduce<Record<string, typeof cartes>>((g, p) => { (g[p.brand || "Autres"] ??= []).push(p); return g; }, {})).sort(([a], [b]) => a.localeCompare(b, "fr")).map(([m, xs]) => <div key={m}><h3>{m}</h3><ul>{xs.map((p) => <li key={p.id}><a href={`/produit/${p.slug}/`}>{p.name}</a></li>)}</ul></div>)}</details>}
     <section id="quand" className="cat-q"><h2>Quel est le meilleur moment pour acheter {c.one}{"\u00a0"}?</h2>
       <p className="lead">Mois habituellement favorables pour acheter des {pluriel(c)} : {c.bestMonths.map((x) => MONTHS[x - 1]).join(", ").replace(/, ([^,]+)$/, " et $1")} (repère habituel). {fine(c.why)}</p>
       <ol className="when" aria-label="Les bons moments">{when.map((w) => <li key={w.month} className={w.on ? "now" : undefined}><Icon id={w.icon} /><small>{w.month}{w.on && ", ce mois-ci"}</small><b>{w.title}</b><span>{fine(w.text)}</span></li>)}</ol>

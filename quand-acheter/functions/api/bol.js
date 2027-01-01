@@ -1,5 +1,6 @@
 // Prix bol en direct pour une fiche : /api/bol?fiche=<slug>. Muet (204) tant que BOL_CLIENT_ID et BOL_CLIENT_SECRET manquent.
 // Photos en grand : /api/bol?media=<ean>,… (voir medias).
+// Titres néerlandais de produits : /api/bol?noms=<ean>,… (voir noms).
 // Produits d'une catégorie bol d'un rayon : /api/bol?rayon=<rayon>&cat=<catégorie bol>&page=<n> (config/bol.mjs), lu par scripts/bol.mjs.
 // bol demande un prix toujours à jour : la réponse vit 5 minutes. Seule la correspondance produit (EAN) est gardée une semaine.
 import { sameBol, recherches } from "../../scripts/match-bol.mjs";
@@ -158,12 +159,27 @@ async function specs(env, url, s) {
   }
   return rep(200, out, 86400);
 }
+// Titre et adresse néerlandais : /api/bol?noms=<ean>,<ean>… (10 au plus), lu par scripts/noms-bol.mjs. { ean: [titre, adresse] | null si inconnu de bol }. Gardé 30 jours.
+async function noms(env, url, s) {
+  const l = [...new Set(s.split(","))].filter((e) => /^\d{13}$/.test(e)).slice(0, 10); if (!l.length) return rep(400, { erreur: "noms" });
+  const c = caches.default, out = {};
+  for (const ean of l) {
+    const k = new Request(`${url.origin}/api/bol-noms/${ean}`), hit = await c.match(k);
+    if (hit) { out[ean] = await hit.json(); continue; }
+    let b, age = 2592000;
+    try { b = await liste(env, `/products/${ean}?country-code=BE`, { origin: url.origin, visiteur: false }, "nl-BE"); }
+    catch (e) { if (e instanceof Arret) throw e; console.error("bol noms", ean, String(e)); b = null; age = 86400; }
+    out[ean] = b?.title ? [texte(b.title, 400), sur(b.url, /(^|\.)bol\.com$/)] : null; await c.put(k, rep(200, out[ean], age));
+  }
+  return rep(200, out, 86400);
+}
 // 503 : limite, bol429, auth ou indisponible (autre panne de bol). Pour une fiche bloquée, gardé 5 min par le navigateur.
 const echec = (e, fiche) => { const c = e instanceof Arret ? e.message : "indisponible"; return rep(503, { erreur: c }, fiche && c !== "indisponible" ? 300 : 0); };
 export async function onRequestGet({ request, env }) {
   if (!env.BOL_CLIENT_ID || !env.BOL_CLIENT_SECRET) return rep(204);
   const url = new URL(request.url), r = url.searchParams.get("rayon");
-  const md = url.searchParams.get("media"), sp = url.searchParams.get("specs");
+  const md = url.searchParams.get("media"), sp = url.searchParams.get("specs"), nm = url.searchParams.get("noms");
+  if (nm !== null) { try { return await noms(env, url, nm); } catch (e) { console.error("bol noms", String(e)); return echec(e); } }
   if (sp !== null) { try { return await specs(env, url, sp); } catch (e) { console.error("bol specs", String(e)); return echec(e); } }
   if (md !== null) { try { return await medias(env, url, md); } catch (e) { console.error("bol media", String(e)); return echec(e); } }
   if (r !== null) { try { return await rayon(env, url, r); } catch (e) { console.error("bol rayon", String(e)); return echec(e); } }

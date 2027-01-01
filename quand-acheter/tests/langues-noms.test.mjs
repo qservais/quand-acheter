@@ -1,0 +1,20 @@
+// Noms de produits dans la langue du site (config/noms-nl.mjs, config/langues.mjs, scripts/noms-bol.mjs). Audit complet : node scripts/audit-langues.mjs
+import test from "node:test"; import assert from "node:assert/strict"; import { readFileSync } from "node:fs";
+import { motsFr } from "../config/noms-nl.mjs"; import { nomDe, slugDe } from "../config/langues.mjs"; import { audit } from "../scripts/audit-langues.mjs";
+const nl = JSON.parse(readFileSync(new URL("../data/nl.json", import.meta.url), "utf8"));
+test("restes de néerlandais dans un nom français", () => {
+  assert.equal(motsFr("Aspirateur eau et Droog Monzana, 2200 W"), "Aspirateur eau et poussière Monzana, 2200 W");
+  assert.equal(motsFr("Apple iPhone 17 256 Go Noir"), "Apple iPhone 17 256 Go Noir"); assert.equal(motsFr("LEGO Azul Edition"), "LEGO Azul Edition");
+});
+test("un nom néerlandais connu est gardé, et l'adresse figée avec lui", () => {
+  const p = { id: "bol-1", merchant: "bol", category: "refrigerateurs", name: "Frigo Samsung", slug: "frigo-samsung-1", brand: "Samsung" }, db = { p: { "bol-1": ["Samsung koelkast 300 L", "be/nl/p/x/1/", "frigo-samsung-1"] }, r: {} };
+  assert.match(nomDe(p, db), /koelkast/i); assert.equal(slugDe(p, db), "frigo-samsung-1");
+});
+test("chaque nom retrouvé après coup garde son adresse et reste marqué fermé à Google", () => {
+  const l = Object.entries(nl.p).filter(([, v]) => v[3]); assert.ok(l.length > 5000);
+  for (const [id, v] of l) { assert.ok(v[0] && v[0].length > 2, id); assert.ok(v[2], `${id} : adresse figée absente`); assert.match(v[3], /^[anbAN]$/, id); }
+});
+test("les noms à revoir restent rares sur tout le catalogue", () => {
+  const { t, l } = audit(); // plafond large (2 %) : un relevé peut amener quelques noms nouveaux, pas une panne de traduction (11,5 % avant le 1/01/2027)
+  for (const s of ["fr", "nl"]) assert.ok(l.filter((x) => x.site === s).length < t[s] * 0.02, `${s} : ${l.filter((x) => x.site === s).length} noms à revoir`);
+});

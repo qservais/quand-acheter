@@ -5,7 +5,7 @@ import { LISTES, ORIGINE } from "../config/listes.mjs";
 import { CATEGORIES, PATISSIER } from "../config/categories.mjs";
 import { SEULS_NL } from "../config/langues.mjs";
 import { SEULS_FR } from "../config/merchants.mjs";
-import { rules } from "./offers.mjs";
+import { motif, rules } from "./offers.mjs";
 import { noter, slugify } from "./collect.mjs";
 import { BORNES, code, vraisemblable } from "./garder.mjs";
 import { ecrire, lire } from "./fichiers.mjs";
@@ -44,7 +44,7 @@ const mot = (w) => TITRE[w] ?? (HAUT.has(w) || /\d/.test(w) || !/^[A-ZÀ-Ý'’&
 export const marque = (b) => String(b ?? "").trim().split(/\s+/).map(mot).join(" ") || null;
 export function nom(n, b) { let t = String(n ?? "").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/\s+/g, " ").trim(); if (b && !t.toUpperCase().startsWith(String(b).toUpperCase())) t = `${b} ${t}`; return t.split(" ").map(mot).join(" ").replace(/^(\S+(?: \S+)?) \1\b/i, "$1").replace(/®|™/g, "").replace(/^(\S+) - /, "$1 ").replace(/ - (?=[A-Z0-9/.-]*\d[A-Z0-9/.-]*$)/, " "); }
 async function main() {
-  const ok = await rules(ORIGINE); if (!ok) { console.log("::warning::[vandenborre] robots.txt illisible : rayons Vanden Borre non relevés à ce passage."); return; }
+  const ok = await rules(ORIGINE); if (!ok) { console.log(`::warning::[vandenborre] robots.txt illisible (${motif(ORIGINE)}) : rayons Vanden Borre non relevés à ce passage, prix du flux Awin.`); return; }
   const P = [], file = new Map(), byGtin = new Map();
   // Même code-barres sur deux fiches : celle d'un autre magasin du site belge gagne, sinon la fiche Vanden Borre (lue en dernier) recevait le prix et le doublon revenait.
   for (const f of await fs.readdir(DIR)) { const r = await json(path.join(DIR, f)); if (!r?.history?.length) continue; file.set(r.id, f); if (r.gtin && !SEULS_NL.has(r.merchant) && !SEULS_FR.has(r.merchant) && (r.merchant !== "vandenborre" || !byGtin.has(code(r.gtin)))) byGtin.set(code(r.gtin), r.id); if (r.merchant !== "vandenborre") P.push({ id: r.id, name: r.name, brand: (r.brand || "").toLowerCase(), price: r.history.at(-1).p, cat: r.category }); }

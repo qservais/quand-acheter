@@ -1,6 +1,12 @@
 // Compte les clics vers les marchands. Rien qui identifie la personne : ni cookie, ni adresse IP, ni navigateur.
 // Une ligne par clic : jour, site, page, marchand, endroit du bouton. Base D1 « CLICS » ; sans elle, ne fait rien.
 // MAX_JOUR : par site (quandacheter.com, wanneerkopen.com).
+// À côté, un total par jour, version, pays, appareil, marchand et zone (table clics_pays), sans les requêtes venues des grands hébergeurs (nuages.js) ni les visiteurs qui refusent la mesure :
+// c'est le même tri que les entrées de usage_pays et usage_pages, donc le seul compte à diviser par elles. La table clics, elle, garde tout clic reçu.
+import { nuage } from "./nuages.js";
+export const TABLE_PAYS = `CREATE TABLE IF NOT EXISTS clics_pays (jour TEXT NOT NULL, site TEXT NOT NULL, version TEXT NOT NULL, pays TEXT NOT NULL, appareil TEXT NOT NULL,
+  marchand TEXT NOT NULL, zone TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (jour, site, version, pays, appareil, marchand, zone))`;
+export const versionDe = (site, page) => (/wanneerkopen/.test(site) ? "nl" : /^\/fr(\/|$)/.test(page) ? "fr" : "be");
 const MAX_JOUR = 5000, MAX_OCTETS = 600;
 // Robots qui exécutent le JavaScript : outils déclarés, et faux iPhone « iOS 15.0 » (pic de déc. 2026, surtout depuis les États-Unis).
 // shortcut: liste fixe d'empreintes, à revoir si un nouveau pic de clics sans visites belges apparaît.
@@ -24,6 +30,13 @@ export async function onRequestPost({ request, env }) {
     const site = u.hostname.replace(/^www\./, "");
     if ((await db.prepare("SELECT COUNT(*) AS n FROM clics WHERE jour = ? AND site = ?").bind(jour, site).first("n")) >= MAX_JOUR) { console.warn(JSON.stringify({ m: "clic", site, e: `plafond de ${MAX_JOUR} clics atteint pour ${jour} : clic non compté` })); return fini(); }
     await db.prepare("INSERT INTO clics (jour, site, page, marchand, zone) VALUES (?, ?, ?, ?, ?)").bind(jour, site, p, m, z).run();
+    if (b.d !== 1 && !nuage(request.cf)) try {
+      const pays = /^[A-Z]{2}$/.test(request.cf?.country ?? "") ? request.cf.country : "XX", a = /^[tao]$/.test(b.a ?? "") ? b.a : "";
+      const noter = () => db.prepare(`INSERT INTO clics_pays (jour, site, version, pays, appareil, marchand, zone, n) VALUES (?, ?, ?, ?, ?, ?, ?, 1)
+        ON CONFLICT(jour, site, version, pays, appareil, marchand, zone) DO UPDATE SET n = n + 1`).bind(jour, site, versionDe(site, p), pays, a, m, z).run();
+      // Table créée au premier clic qui ne la trouve pas.
+      try { await noter(); } catch (e) { if (!/no such table/i.test(String(e?.message))) throw e; await db.prepare(TABLE_PAYS).run(); await noter(); }
+    } catch (e) { console.error(JSON.stringify({ m: "clic", e: `clics_pays : ${e?.message ?? e}` })); }
   } catch (e) { console.error(JSON.stringify({ m: "clic", e: String(e?.message ?? e) })); /* un clic perdu ne doit jamais gêner la visite, mais il laisse une trace (journaux Workers) */ }
   return fini();
 }

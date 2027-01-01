@@ -1,12 +1,13 @@
 import path from "node:path";
 import { lireJson } from "./lire-json";
+import { offreFr } from "../../config/langues.mjs";
 import { SELLERS } from "../../config/sellers.mjs";
 import { estRemunere, lienRemunere } from "../../config/merchants.mjs";
 import { moinsChere } from "./prix-actuel";
 import { allProducts, anciens, buyUrl, indexable, inStock, merchant, stale, surCeSite, withVerdict, type Product } from "./data";
 export type Pt = [string, number, 1?]; // 1 : ancien prix
 export type Offer = { id: string; name: string; url: string; price: number; stock: boolean; store?: boolean; date: string; at?: string; own: boolean; aff: boolean; pts?: Pt[] };
-type Raw = { u: string; p: number; s: number; d: string; h?: [string, number][] };
+type Raw = { u: string; n?: string; p: number; s: number; d: string; h?: [string, number][] };
 let db: Record<string, Record<string, Raw>> | null = null;
 const load = (): Record<string, Record<string, Raw>> => db ??= lireJson<{ offers?: Record<string, Record<string, Raw>> }>(path.join(process.cwd(), "data", "offers.json"), {}).offers ?? {};
 // Règle unique des liens sortants (config/merchants.mjs, lienRemunere) : url = lien de suivi rémunéré, sinon "" (aucun lien, le prix reste en texte).
@@ -21,7 +22,7 @@ const memo = new WeakMap<Product, Offer[]>();
 export function offers(p: Product): Offer[] { let l = memo.get(p); if (!l) memo.set(p, l = calculer(p)); return [...l]; }
 function calculer(p: Product): Offer[] {
   const u = buyUrl(p) ?? "", mine: Offer = { id: p.merchant, name: merchant(p.merchant).name, url: u, price: p.history.at(-1)!.p, stock: inStock(p) && !stale(p), date: p.lastSeen, at: p.seenAt, own: true, aff: !!u };
-  const rest = Object.entries(load()[p.id] ?? {}).filter(([id, o]) => Date.now() - Date.parse(o.d) < 8 * 864e5 && surCeSite(id) && estRemunere(id)).map(([id, o]): Offer => ({ id, name: name(id), url: lien(id, o.u), price: o.p, stock: o.s === 1, store: o.s === 2, date: o.d, own: false, aff: !!lien(id, o.u), pts: parDate([...anciens(`${p.id}|${id}`).map(([d, x]): Pt => [d, x, 1]), ...(o.h?.length ? o.h : [[o.d, o.p] as Pt])]) }));
+  const rest = Object.entries(load()[p.id] ?? {}).filter(([id, o]) => Date.now() - Date.parse(o.d) < 8 * 864e5 && surCeSite(id) && estRemunere(id)).map(([id, o]): Offer => ({ id, name: name(id), url: lien(id, offreFr(o.u)), price: o.p, stock: o.s === 1, store: o.s === 2, date: o.d, own: false, aff: !!lien(id, o.u), pts: parDate([...anciens(`${p.id}|${id}`).map(([d, x]): Pt => [d, x, 1]), ...(o.h?.length ? o.h : [[o.d, o.p] as Pt])]) }));
   return [mine, ...rest.filter((o) => o.aff)].sort((a, b) => Number(b.aff) - Number(a.aff) || Number(b.stock) - Number(a.stock) || Number(!!b.store) - Number(!!a.store) || a.price - b.price || Number(b.own) - Number(a.own));
 }
 // Plus bas prix en stock chez un magasin suivi mais non montré (non rémunéré) : tant qu'il est sous nos offres, la fiche ne dit pas « le moins cher ».

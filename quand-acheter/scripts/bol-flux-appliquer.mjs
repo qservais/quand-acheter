@@ -69,11 +69,15 @@ const PAR_MID = Object.fromEntries(MERCHANTS.filter((m) => m.awin && !m.disabled
 // Un relevé sans v ≥ 2 a été lu avant que les flux d'occasion soient écartés : il peut mêler prix reconditionnés et neufs.
 if (ageA < 26 && awin.v >= 2) {
   const OF = path.join(DATA, "offers.json"), db = await lire(OF, { seen: {}, map: {}, offers: {} }), lus = parCode(awin.p);
+  const NLF = path.join(DATA, "nl.json"), nl = await lire(NLF, { rayons: {}, p: {} }); let pagesNl = 0;
   let fiches = 0, offres = 0, versions = 0;
   for (const r of P) {
-    for (const [mid, [prix, stock, url]] of Object.entries(lus.get(code(r.gtin)) ?? {})) {
+    for (const [mid, [prix, stock, url, urlNl]] of Object.entries(lus.get(code(r.gtin)) ?? {})) {
       const m = PAR_MID[mid]; if (!m) continue;
       if (r.merchant === m) {
+        // Fiche Vanden Borre sans page néerlandaise connue : celle du flux (le nom et l'adresse publiée de la fiche ne changent pas), pour urlDe (config/langues.mjs).
+        const c = m === "vandenborre" && !nl.p?.[r.id]?.[1] && /^https:\/\/www\.vandenborre\.be\/((?!fr\/)[^?#]+)/.exec(urlNl ?? "")?.[1];
+        if (c) { (nl.p ??= {})[r.id] = [nl.p[r.id]?.[0] ?? null, c]; pagesNl++; }
         if (aJour(r, prix, stock ? 1 : 0, awin.genere)) continue;
         if (noter(r, { price: prix, inStock: !!stock })) fiches++;
         await fs.writeFile(path.join(DIR, `${r.id}.json`), JSON.stringify(r)); continue;
@@ -82,11 +86,13 @@ if (ageA < 26 && awin.v >= 2) {
       if (contredit(r.name ?? "", nomFlux.get(mid)?.get(code(r.gtin)) ?? "")) { delete db.offers[r.id]?.[m]; versions++; continue; }
       if (!vraisemblable(prix, prixFiche(r)) || prix > prixFiche(r) * (PLAFOND[m] ?? Infinity)) { ecarter(db, r, m, prix); continue; }
       const o = db.offers[r.id]?.[m], u = url || o?.u; if (!u) continue;
-      (db.offers[r.id] ||= {})[m] = { u, p: prix, s: stock ? 1 : 0, d: today, h: point(o?.h ?? [], prix, 120) }; offres++;
+      const n = urlNl || (o?.u === u ? o.n : undefined); // page néerlandaise du même produit, pour wanneerkopen.com (offreNl, config/langues.mjs)
+      (db.offers[r.id] ||= {})[m] = { u, ...(n ? { n } : {}), p: prix, s: stock ? 1 : 0, d: today, h: point(o?.h ?? [], prix, 120) }; offres++;
     }
   }
   await ecrire(OF, JSON.stringify(db));
-  console.log(`[flux awin] relevé de ${awin.genere} : ${fiches} fiches, ${offres} prix sur d'autres fiches${versions ? `, ${versions} écartés (autre version)` : ""}`);
+  if (pagesNl) await ecrire(NLF, JSON.stringify({ rayons: nl.rayons ?? {}, p: Object.fromEntries(Object.entries(nl.p).sort(([a], [b]) => a.localeCompare(b))) }, null, 0).replace(/(\],|\{)"(?=[a-z]+-)/g, '$1\n"') + "\n");
+  console.log(`[flux awin] relevé de ${awin.genere} : ${fiches} fiches, ${offres} prix sur d'autres fiches, ${pagesNl} pages néerlandaises ajoutées${versions ? `, ${versions} écartés (autre version)` : ""}`);
 } else console.log(awin ? `::warning::[flux awin] relevé ${ageA < 26 ? "lu avant le tri des flux d'occasion" : "trop ancien"} (${awin.genere}), ignoré` : "::warning::[flux awin] pas de relevé du serveur");
 if (ecartes.length) console.log(`[flux] ${ecartes.length} prix écartés, hors de ${BORNES[0]} à ${BORNES[1]} fois le prix de la fiche (les 10 premiers) :\n  ${ecartes.slice(0, 10).join("\n  ")}`);
 // Quelle ligne du catalogue devient une fiche, et dans quel rayon : scripts/tri-catalogue.mjs (même règle que l'audit).

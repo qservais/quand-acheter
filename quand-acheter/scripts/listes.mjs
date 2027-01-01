@@ -69,7 +69,7 @@ async function main() {
         if (id && !vraisemblable(x.price, prixDe.get(id))) { delete db.offers[id]?.vandenborre; ecartes++; continue; }
         if (id) {
           const rf = path.join(DIR, file.get(id)), r = await json(rf); if (r && !r.gtin && !byGtin.has(code(x.gtin))) { r.gtin = x.gtin; byGtin.set(code(x.gtin), id); await fs.writeFile(rf, JSON.stringify(r)); }
-          const l = (db.offers[id] ||= {}), o = l.vandenborre, hist = o?.h ?? []; l.vandenborre = { u: x.url, p: x.price, s: x.stock ? 1 : 0, d: today, h: hist.length && hist.at(-1)[1] === x.price ? hist : [...hist, [today, x.price]].slice(-120) }; compare++; continue;
+          const l = (db.offers[id] ||= {}), o = l.vandenborre, hist = o?.h ?? []; l.vandenborre = { u: x.url, ...(o?.n && o.u === x.url ? { n: o.n } : {}), p: x.price, s: x.stock ? 1 : 0, d: today, h: hist.length && hist.at(-1)[1] === x.price ? hist : [...hist, [today, x.price]].slice(-120) }; compare++; continue;
         }
         if (!cree || x.price < (min[cat] ?? 0) || !x.image) continue;
         const nid = `vandenborre-${x.gtin}`, nf = path.join(DIR, `${nid}.json`), rec = await json(nf, null);

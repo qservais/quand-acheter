@@ -1,3 +1,4 @@
+import { offreFr } from "../../config/langues.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { CATEGORIES } from "../../config/categories.mjs";
@@ -126,7 +127,7 @@ export const product = (slug: string) => (parSlug ??= new Map(allProducts().toRe
 export const byCategory = (slug: string) => [...rayon(slug)];
 export function merchant(id: string) { return MERCHANTS.find((m) => m.id === id)!; }
 // Lien rémunéré vers la fiche du magasin, ou null : aucun lien sortant vers un magasin qui ne nous rémunère pas (règle unique : config/merchants.mjs, lienRemunere).
-export const buyUrl = (p: Product): string | null => lienRemunere(p.merchant, p.url);
+export const buyUrl = (p: Product): string | null => lienRemunere(p.merchant, offreFr(p.url));
 // Partenaire : son lien est un vrai lien de suivi rémunéré.
 export const partenaire = (id: string) => estRemunere(id);
 // Mêmes produits, ceux des partenaires d'abord (ordre conservé dans chaque groupe).

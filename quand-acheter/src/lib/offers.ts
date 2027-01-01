@@ -41,6 +41,8 @@ export const listed = (p: Product) => indexable(p) || (!stale(p) && offers(p).fi
 let bh: Record<string, { h: [string, number][] }> | null = null;
 export const bolPts = (p: Product) => { bh ??= lireJson(path.join(process.cwd(), "data", "bol.json"), {}); return bh![p.id]?.h; };
 // Courbe de chaque autre magasin affiché dans « Où l'acheter ».
+// Plus bas relevé, tous magasins du graphique compris : la carte disait 589 € quand la fiche montrait 538 € chez un autre magasin.
+export const basTous = (p: Product & { v: { minAll: number } }) => Math.min(p.v.minAll, ...shops(p).filter((x) => x.stock || (x as { store?: boolean }).store).flatMap((x) => x.pts.map((y) => y[1])));
 export const shops = (p: Product) => { const l = offers(p).filter((o) => !o.own && o.pts).map((o) => ({ id: o.id, name: o.name, pts: o.pts!, d: o.date, stock: o.stock, store: o.store })); return [...l, ...memeCode(p, new Set([p.merchant, ...l.map((x) => x.id)]))]; };
 // Prix du marché : les fiches d'autres magasins qui portent le même code-barres (EAN). Courbes à part, au nom de leur magasin : jamais mêlées aux prix du marchand de la fiche.
 let parCode: Map<string, Product[]> | null = null;

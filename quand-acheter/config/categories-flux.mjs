@@ -72,8 +72,8 @@ const JEU = /^(?!.*code in (?:(?:a|the) )?box)(?!.*\b(?:ps4|xbox)\b).*\b(?:ps5|p
 const ENCEINTE = /^(?=.{24})(?!.*(?:casque|écouteur|radio-?réveil|réveil|support|housse|karaoke|karaoké)).*(?:haut-parleur|enceinte|speaker)/i, CASQUE = /^(?=.{24})(?!.*(?:casque-micro|gaming|gamer|étui|housse|support|câble|antibruit|adaptateur)).*(?:casque|écouteurs?|headphone)/i;
 const CASQUE_JEU = /^(?!.*(?:support|housse|câble|\bvr\b)).*(?:casque|headset)/i, CLAVIER = /^(?!.*(?:tapis|support|housse|adaptateur)).*(?:clavier|souris)/i;
 // Jouets de DreamLand : ses catégories mêlent figurines, peluches, véhicules et objets dérivés (masques, lampes, batteries). Le nom tranche, puis la catégorie.
-const PAS_JOUET = "power ?bank|power pack|chargeur|coque|housse|carnet|masque|masker|déguisement|costume|gourde|lampe|veilleuse|réveil|sac à|porte-clés|coussin|t-shirt|casquette|calendrier|poster|mug|livre";
-const jouet = (k) => [["peluches", new RegExp(`^(?!.*(?:${PAS_JOUET})).*(?:peluche|doudou|squishmallow)`, "i")], ["figurines", new RegExp(`^(?!.*(?:${PAS_JOUET})).*(?:funko|minix|\\bfigurine)`, "i")], [k, new RegExp(`^(?!.*(?:${PAS_JOUET}|\\blego\\b|puzzle))`, "i")]];
+const PAS_JOUET = "power ?bank|power pack|chargeur|coque|housse|carnet|masque|masker|\\bmask\\b|advent calendar|roleplay|déguisement|costume|gourde|lampe|veilleuse|réveil|sac à|porte-clés|coussin|t-shirt|casquette|calendrier|poster|mug|livre";
+const jouet = (k) => [["peluches", new RegExp(`^(?!.*(?:${PAS_JOUET})).*(?:peluche|doudou|squishmallow)`, "i")], ["figurines", new RegExp(`^(?!.*(?:${PAS_JOUET})).*(?:funko|minix|\\bfigurine)`, "i")], ["vehicules-jouets", new RegExp(`^(?!.*(?:${PAS_JOUET}|barbie|poupée)).*(?:véhicule miniature|hot ?wheels|monster jam)`, "i")], [k, new RegExp(`^(?!.*(?:${PAS_JOUET}|\\blego\\b|puzzle))`, "i")]];
 const jouets = (k, prefixe, l) => Object.fromEntries(l.map((c) => [`Categorie > ${prefixe} > ${c}`, jouet(k)]));
 export const RAYONS_SURS = {
   dreamland: { fermes: new Set(["consoles"]), cats: {
@@ -118,13 +118,13 @@ export const RAYONS_SURS = {
 // Un lot porte deux modèles (« OLED55C68LA.DSC9S », « & Barre de son »). Son flux français contient des noms néerlandais et anglais.
 const ETRANGER = /\b(?:koelkast|wasmachine|wasmachines|droger|kanaals?|voor|zwart|wit|zilver|antraciet|standaard|inch|magnetron|combinatie)\b|was-droog/i;
 const couper = (t, n) => { let r = ""; for (const s of t.split(/,\s+/)) { const x = r ? `${r}, ${s}` : s; if (r && x.length > n) break; r = x; } return r; };
-const NEERLANDAIS = /\b(?:met|voor|het|een|zonder|en licht|licht|reisbed|zittend|schatkist|hondje|knuffel\w*|pluche|speelgoed\w*|eendje|hengst|dieren|zwart|bruin|blauw|rood|groen|roze|witte|houten|vliegtuig|kleuren|figuur|geluid|magische|huis|(?:paarden|poppen|activiteiten|voetbal|regenboog)\w*)\b/i;
+const NEERLANDAIS = /\b(?:met|voor|het|een|zonder|en licht|licht|reisbed|zittend|schatkist|hondje|knuffel\w*|pluche|speelgoed\w*|eendje|hengst|dieren|zwart|bruin|blauw|rood|groen|roze|witte|groene|oranje|jurk|rokje|kamer|transformatie|houten|babyspeelgoed|speelset|slapen|voertuig|konijn|paars|eerste|boerderij|zeemeermin|vliegtuig|kleuren|figuur|geluid|magische|huis|(?:paarden|poppen|activiteiten|voetbal|regenboog)\w*)\b/i;
 export const NOM_FICHE = {
   // « 21028 LEGO Architecture New York » → « LEGO Architecture New York 21028 », comme les autres fiches LEGO.
   // Son flux français garde des noms néerlandais (« Paardenset met stiften »).
   // Ses jouets répètent leur code et leur modèle (« … 20cm - JMG98 - Blub - JMG98 - Blub ») ; « ASS », « Asstd » : assortiment.
   dreamland: (nom0, nl) => {
-    const nom = nom0.replace(/^(.{4,}?) - \1$/, "$1").replace(/( - .+?)\1$/, "$1").replace(/ - [A-Z]{2,6}\d{2,6}(?:-\d+[A-Z]*)?(?= - |$)/g, "").replace(/ - [^-]*\bfiguur\b.*$/i, "")
+    const nom = nom0.replace(/ - ([A-Z]{0,6}\d{4,6}[A-Z]?) - ([^-]+) - \1 - .*$/, " - $2").replace(/^(.{4,}?) - \1$/, "$1").replace(/( - .+?)\1$/, "$1").replace(/ - [A-Z]{2,6}\d{2,6}(?:-\d+[A-Z]*)?(?= - |$)/g, "").replace(/ - [^-]*\bfiguur\b.*$/i, "")
       .replace(/\b(?:PROMO|ASS|[Aa]sstd)\b\s*/g, "").replace(/\s+/g, " ").replace(/[\s-]+$/, "").trim();
     return nom.length < 4 || (!nl && NEERLANDAIS.test(nom)) ? null : nom.replace(/^(\d{4,5}) ((?:LEGO|Playmobil)\b.*?)(?: \1)?$/i, "$2 $1");
   },

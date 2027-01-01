@@ -85,6 +85,16 @@ test("DreamLand : LEGO, jeux PS5 et Switch, jeux de société et puzzles devienn
   range(dl("Dixit", "Jeux de société et puzzles > Jeux de société"), "jeux-de-societe");
   range(dl("Puzzle Running horses 1000pc", PZ), "puzzles"); assert.equal(dl("Jumbo Puzzel, DESTINY 25", PZ).etat, "hors-rayon");
 });
+test("DreamLand : figurines, poupées, peluches, véhicules et éveil ; le nom passe avant la catégorie, sans masque, batterie ni nom néerlandais", () => {
+  const FIG = "Figurines et ensembles de jeux > Personnages et titres connus", POU = "Poupées, figurines et peluches > Poupées > Poupées de jeu", PEL = "Poupées, figurines et peluches > Peluches > Peluches célèbres", RC = "Véhicules et circuits de course > Voitures télécommandés et accessoires > Voitures RC", EV = "Jouets pour tout-petits > Jeux d'éveil";
+  range(dl("Figurine Dragon Ball Limit Breaker 30cm", FIG), "figurines"); range(dl("BABY Born Poupée Eva 43cm", POU), "poupees"); range(dl("Squishmallows Yeti bleu 30cm", PEL), "peluches");
+  range(dl("Exost RC Dust Storm", RC), "vehicules-jouets"); range(dl("Fisher Price Jouet pour bébé, Xylophone", EV), "jouets-eveil");
+  range(dl("Sonic Peluche Mega Sonic", FIG), "peluches"); range(dl("Funko POP Disney Snow White", POU), "figurines"); range(dl("Cars Véhicule miniature en métal", FIG), "vehicules-jouets");
+  for (const n of ["Spider-Man Feature Mask - Hulk", "Pokémon Power Bank Pikachu", "Minions transformatie kamer", "Houten boerderij"]) assert.notEqual(dl(n, FIG).etat, "candidat", n);
+  assert.equal(dl("Animagic - Let's Glo Puddles - 937238 - Num Bleu - 937238 - Num Blue", PEL).nom, "Animagic - Let's Glo Puddles - Num Bleu");
+  assert.equal(trier(M.dreamland, ["4000000000013", "Peluche Puddles", "X", 20, "https://www.dreamland.be/fr/produits/peluche-puddles/02392011_001", "https://i.test/a.jpg", `Categorie > ${PEL}`, 1], ctx()).id, "dreamland-02392011-001");
+  assert.equal(dl("Mattel Peluche Minecraft 20cm - JMG98 - Blub - JMG98 - Blub", PEL).nom, "Mattel Peluche Minecraft 20cm - Blub");
+});
 test("DreamLand : un set LEGO déjà suivi sous son numéro (Brickworld, sans code-barres) n'a pas de seconde fiche", () => {
   const fiches = new Map([["brickworld-1", { id: "brickworld-1", category: "lego", name: "LEGO Le Colisée 10276" }]]);
   const t = dl("10276 LEGO Creator Expert Colisée", "Jeux de construction > Kits de construction", 499, { fiches }); assert.equal(t.etat, "set"); assert.equal(t.detail, "brickworld-1");

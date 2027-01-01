@@ -50,7 +50,7 @@ export function versFr(chemin: string): string | null {
     if (chemin.startsWith(RAYON)) { const s = chemin.slice(RAYON.length).replace(/\/$/, ""); return rayonsFr().some((c) => c.slug === s) ? `/fr${RAYON}${s}/` : null; }
     return null;
   }
-  if (!chemin.startsWith("/") || chemin.startsWith("/fr/") || /^\/(api|pilote|partage)\//.test(chemin) || BELGES.some((r) => typeof r === "function" ? r(chemin) : r.test(chemin))) return null;
+  if (!chemin.startsWith("/") || chemin.startsWith("/fr/") || SEULES_FR.has(`/fr${chemin}`) || /^\/(api|pilote|partage)\//.test(chemin) || BELGES.some((r) => typeof r === "function" ? r(chemin) : r.test(chemin))) return null;
   const f = /^\/produit\/([^/]+)\/$/.exec(chemin); if (f) { const p = product(f[1]); return p && indexableFr(p) ? `/fr${chemin}` : null; }
   // Comparatif : la variante France forme ses duels sur ses propres fiches, sans les magasins qui ne livrent pas la France (bol…).
   // Un modèle qui n'a que de ces fiches n'y existe pas, ni le duel : pas de lien vers une page absente.

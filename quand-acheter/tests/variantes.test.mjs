@@ -36,6 +36,8 @@ test("couleurs des marchands : anglais, nuances et suffixes lus, pas de modèle 
 });
 test("« Orange » et « Orange cosmique » d'un même téléphone : un seul choix, sauf si un magasin vend les deux", () => {
   assert.deepEqual(unirCouleurs([["Orange", "bol"], ["Orange cosmique", "coolblue"], ["Argent", "bol"]]), { Orange: "Orange cosmique" });
+  assert.deepEqual(unirCouleurs([["Oranje", "coolblue"], ["Cosmic oranje", "bol"]]), { Oranje: "Cosmic oranje" });
+  assert.equal(k("Apple iPhone 17 Pro Max, 512GB, Cosmic Orange", "smartphones"), k("Apple iPhone 17 Pro Max 256GB Noir", "smartphones"));
   assert.deepEqual(unirCouleurs([["Bleu", "bol"], ["Bleu foncé", "bol"]]), {});
   assert.deepEqual(unirCouleurs([["Bleu", "bol"], ["Bleu foncé", "coolblue"], ["Bleu clair", "coolblue"]]), {});
 });

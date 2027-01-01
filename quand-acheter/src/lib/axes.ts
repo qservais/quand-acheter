@@ -7,7 +7,7 @@ const C2 = "lumière stellaire|bleu nuit|noir absolu|gris sidéral|vert d[´'’
 const C3 = "sidéral|clair|claire|foncé|foncée|sombre|naturel|nuit|mat|matte|brillant|stellaire|pastel|poudré|cosmique|glacé|ciel|minéral|royal|profond|marine|somptueux|brilliant|aluminium|menthe|rosé|toscane|champagne|métal|métallisé|chaud|lumière";
 // Couleurs des noms de marchands absentes de la première liste (relevé du 1/01/2027 sur tout le catalogue) : « iPhone 17 Sage », « Black PXM », « Cobalt Violet »
 // étaient lus comme des modèles à part. AVANT : nuance anglaise placée devant la couleur.
-const C4 = /^(?:sage|sauge|salie|marron|charcoal|creme|brown|starlight|lila|lavender|lavanda|midnight|burgundy|brume|walnut|lavendel)$/i, AVANT = /^(?:dark|light|soft|deep|space|sky|cobalt|crimson|pearl|nordic|bone|petrol|shadow|orient|sapphire)$/i;
+const C4 = /^(?:sage|sauge|salie|marron|charcoal|creme|brown|starlight|lila|lavender|lavanda|midnight|burgundy|brume|walnut|lavendel)$/i, AVANT = /^(?:cosmic|mist|dark|light|soft|deep|space|sky|cobalt|crimson|pearl|nordic|bone|petrol|shadow|orient|sapphire)$/i;
 const COUL = { test: (x: string) => BASE.test(x) || C4.test(x) }, BASE = new RegExp(`^(?:${C2}|${C1})$`, "i"), SUITE = new RegExp(`^(?:${C3}|${C1}|sideral|désert|desert|natural|jais|pêche)$`, "i");
 const SYN: Record<string, string> = { sage: "sauge", starlight: "stellaire", midnight: "minuit", burgundy: "bordeaux", brown: "brun", lavender: "lavande", lavanda: "lavande", lila: "lilas", creme: "crème", sideral: "sidéral", jet: "noir" };
 const FR: Record<string, string> = { black: "noir", white: "blanc", grey: "gris", gray: "gris", silver: "argent", blue: "bleu", green: "vert", gold: "or", red: "rouge", pink: "rose", cream: "crème", mint: "menthe", navy: "marine", purple: "violet", yellow: "jaune", sand: "sable", copper: "cuivre", zwart: "noir", wit: "blanc", grijs: "gris", titanium: "titane" };
@@ -57,6 +57,6 @@ export const jumelles = (l: { name: string; price: number; merchant: string }[])
 // « Orange » chez un magasin et « Orange cosmique » chez un autre : la même couleur, si une seule nuance existe et si aucun magasin ne vend les deux.
 export function unirCouleurs(l: [string | undefined, string][]): Record<string, string> {
   const c = [...new Set(l.map(([x]) => x).filter((x): x is string => !!x))], chez = (x: string) => new Set(l.filter(([y]) => y === x).map(([, m]) => m)), out: Record<string, string> = {};
-  for (const x of c) { const longs = c.filter((y) => y.startsWith(`${x} `)); if (longs.length === 1 && ![...chez(x)].some((m) => chez(longs[0]).has(m))) out[x] = longs[0]; }
+  for (const x of c) { const longs = c.filter((y) => y.startsWith(`${x} `) || y.endsWith(` ${x.toLowerCase()}`)); if (longs.length === 1 && ![...chez(x)].some((m) => chez(longs[0]).has(m))) out[x] = longs[0]; }
   return out;
 }

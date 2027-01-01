@@ -13,7 +13,7 @@ export default function Page() {
     <section><h2>La mesure d’audience</h2>
     <p>Le site compte ses visites avec Cloudflare Web Analytics, sans cookie et sans rien enregistrer sur votre appareil.
       Cloudflare reçoit la page vue, la page d’où vous venez, le pays, le type d’appareil et de navigateur et le temps de chargement ; nous ne voyons que des totaux.
-      Quand vous cliquez vers un marchand, nous notons seulement le jour, la page, le marchand et l’endroit du bouton, sans adresse IP ni identifiant, pour savoir quelles pages sont utiles.</p>
+      Quand vous cliquez vers un marchand, nous notons seulement le jour, la page, le marchand, l’endroit du bouton, le pays et le type d’écran, sans adresse IP ni identifiant, pour savoir quelles pages sont utiles. Le lien indique aussi au réseau d’affiliation la page d’où vient le clic, jamais qui vous êtes.</p>
     <p>Pour améliorer le site, nous comptons aussi, sans cookie, sans identifiant et sans rien enregistrer sur votre appareil, les zones de la page où l’on clique, jusqu’où l’on fait défiler, le temps passé et le type d’écran : seulement des totaux par jour, gardés 90 jours, et rien du tout si votre navigateur demande à ne pas être suivi (« Do Not Track » ou « Global Privacy Control »).</p>
     <p>Quand vous arrivez sur le site, nous comptons aussi, de la même façon, si vous venez d’un de nos e-mails, d’une de nos notifications ou de notre extension Chrome, si le site est ouvert comme une application installée, ou si vous êtes venu sans passer par un autre site : ce sont seulement des totaux par jour, gardés 90 jours, et rien n’est lu ni enregistré sur votre appareil pour cela.</p></section>
     <section><h2>Mes produits</h2>

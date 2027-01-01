@@ -51,3 +51,16 @@ test("une base en panne ou absente : réponse 204 inchangée pour le visiteur, e
   assert.equal(r.status, 204);
   assert.equal(vus.length, 2); assert.match(vus[0], /no such table/); assert.match(vus[1], /non liée/);
 });
+
+test("clics_pays : pays, appareil et version, sans les hébergeurs ni les visiteurs qui refusent la mesure ; clics garde tout", { skip: !sqlite }, async () => {
+  const b = base(), env = { CLICS: b.d1 };
+  const envoyer = (corps, cf, hote = "quandacheter.com") => { const request = new Request(`https://${hote}/api/clic`, { method: "POST", headers: { "User-Agent": UA }, body: JSON.stringify({ m: "Bol", z: "liste", p: "/", ...corps }) }); Object.defineProperty(request, "cf", { value: cf }); return onRequestPost({ env, request }); };
+  await envoyer({ a: "t" }, { country: "BE", asn: 5432 }); await envoyer({ a: "t" }, { country: "BE", asn: 5432 });
+  await envoyer({ p: "/fr/produit/x/", a: "o" }, { country: "FR", asn: 3215 });
+  await envoyer({ a: "zz" }, undefined, "wanneerkopen.com");
+  await envoyer({ a: "o" }, { country: "US", asn: 16509 }); // Amazon AWS
+  await envoyer({ a: "o", d: 1 }, { country: "BE", asn: 5432 });
+  const l = b.db.prepare("SELECT version, pays, appareil, n FROM clics_pays ORDER BY version").all().map((x) => Object.values(x));
+  assert.deepEqual(l, [["be", "BE", "t", 2], ["fr", "FR", "o", 1], ["nl", "XX", "", 1]]);
+  assert.equal(b.n("quandacheter.com"), 5);
+});

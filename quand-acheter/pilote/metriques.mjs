@@ -5,6 +5,9 @@
 // la liste des programmes acceptés et de leur lien de suivi, pour brancher les liens marchands au prochain build.
 // Sans clé, écrit quand même le fichier, avec la liste de ce qui manque. Ne plante jamais.
 import { writeFileSync, mkdirSync, readdirSync, readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { couvertureParPartenaire, lireCatalogue } from "../scripts/audit-liens.mjs";
+import { origines } from "./origines.mjs";
 import { SECTIONS, sectionDe } from "../config/sections-suivies.mjs";
 
 const jour = process.argv[2] || new Date(Date.now() - 864e5).toISOString().slice(0, 10);
@@ -90,13 +93,35 @@ async function clics() {
   return c;
 }
 
+// Taux de clic comparable : clics et entrées triés de la même façon (robots et grands hébergeurs écartés, tables clics_pays et usage_*), depuis le 1/01/2027.
+// Par version du site (tous pays), par appareil, et pour les seuls visiteurs belges, par site. Une entrée = une arrivée sur le site.
+// À lire sur 7 jours : un jour seul a trop peu de clics. Un jour sans clics_pays n'est compté ni en clics ni en entrées.
+async function tauxComparables() {
+  const debut = new Date(Date.parse(jour) - 6 * 864e5).toISOString().slice(0, 10);
+  const premier = (await sql("SELECT MIN(jour) AS d FROM clics_pays").catch(() => []))[0]?.d; if (!premier) return null;
+  const plein = new Date(Date.parse(premier) + 864e5).toISOString().slice(0, 10); if (plein > jour) return null; // premier jour : clics comptés en cours de journée seulement
+  const de = [plein > debut ? plein : debut, jour], taux = (c, e) => (e ? Math.round((c / e) * 1000) / 10 : null), t = (l) => Object.fromEntries(l.map((x) => [x.k, x.n]));
+  const VER = "CASE WHEN site LIKE 'wanneer%' THEN 'nl' WHEN page = '/fr/' OR page LIKE '/fr/%' THEN 'fr' ELSE 'be' END";
+  const [cv, ev, ca, ea, cb, eb] = (await Promise.all([
+    sql("SELECT version AS k, SUM(n) AS n FROM clics_pays WHERE jour BETWEEN ? AND ? GROUP BY 1", de),
+    sql(`SELECT ${VER} AS k, SUM(entrees) AS n FROM usage_pages WHERE jour BETWEEN ? AND ? GROUP BY 1`, de),
+    sql("SELECT appareil AS k, SUM(n) AS n FROM clics_pays WHERE jour BETWEEN ? AND ? GROUP BY 1", de),
+    sql("SELECT appareil AS k, SUM(entrees) AS n FROM usage_pages WHERE jour BETWEEN ? AND ? GROUP BY 1", de),
+    sql("SELECT site AS k, SUM(n) AS n FROM clics_pays WHERE pays = 'BE' AND jour BETWEEN ? AND ? GROUP BY 1", de),
+    sql("SELECT site AS k, SUM(entrees) AS n FROM usage_pays WHERE pays = 'BE' AND jour BETWEEN ? AND ? GROUP BY 1", de),
+  ])).map(t);
+  const croise = (c, e) => Object.fromEntries([...new Set([...Object.keys(c), ...Object.keys(e)])].filter(Boolean).map((k) => [k, { clics: c[k] ?? 0, entrees: e[k] ?? 0, taux: taux(c[k] ?? 0, e[k] ?? 0) }]));
+  return { periode: de, parVersion: croise(cv, ev), parAppareil: croise(ca, ea), visiteursBelges: croise(cb, eb) };
+}
+
 async function awin() {
   const get = async (chemin) => {
     const r = await fetch(`https://api.awin.com/publishers/${AWIN_ID}/${chemin}`, { headers: { Authorization: `Bearer ${AWIN}` } });
     if (!r.ok) throw new Error(`awin ${chemin.split("?")[0]} ${r.status} ${(await r.text()).slice(0, 200)}`);
     return r.json();
   };
-  const prog = async (rel) => (await get(`programmes?relationship=${rel}&countryCode=BE`)).map((p) => ({ id: p.id, nom: p.name }));
+  // Sans pays : Joybuy (Benelux) et Simbye ne sont pas rangés en Belgique chez Awin et manquaient ici.
+  const prog = async (rel) => (await get(`programmes?relationship=${rel}`)).map((p) => ({ id: p.id, nom: p.name }));
   const publics = { rejoints: await prog("joined"), enAttente: await prog("pending") };
   // Programmes belges refusés ou jamais demandés : de quoi choisir où (re)postuler. Noms et secteurs seulement, aucun chiffre.
   const autres = async (rel) => (await get(`programmes?relationship=${rel}&countryCode=BE`)).map((p) => ({ id: p.id, nom: p.name, secteur: p.primarySector?.name ?? p.primaryRegion?.name ?? null }));
@@ -114,7 +139,8 @@ async function awin() {
   // Public : nombre de ventes seulement (par statut et par programme), jamais les montants.
   const noms = Object.fromEntries([...publics.rejoints, ...publics.enAttente].map((p) => [String(p.id), p.nom]));
   const compte = (cle) => tx.reduce((o, t) => { const k = cle(t); o[k] = (o[k] ?? 0) + 1; return o; }, {});
-  const ventes = { total: tx.length, parStatut: compte((t) => t.commissionStatus ?? "?"), parProgramme: compte((t) => noms[String(t.advertiserId)] ?? String(t.advertiserId)) };
+  const ventes = { total: tx.length, parStatut: compte((t) => t.commissionStatus ?? "?"), parProgramme: compte((t) => noms[String(t.advertiserId)] ?? String(t.advertiserId)),
+    parOrigine: origines(tx.map((t) => [t.clickRefs?.clickRef, 1])) };
   return { publics: { ...publics, ventes7j: ventes }, revenus };
 }
 
@@ -123,23 +149,17 @@ async function awin() {
 async function ventesBol() {
   const debut = new Date(Date.parse(jour) - 6 * 864e5).toISOString().slice(0, 10);
   const l = await sql("SELECT statut, SUM(quantite) AS n FROM ventes_bol WHERE jour BETWEEN ? AND ? GROUP BY 1", [debut, jour]);
+  const or = origines((await sql("SELECT lien, SUM(quantite) AS n FROM ventes_bol WHERE jour BETWEEN ? AND ? GROUP BY 1", [debut, jour])).map((x) => [x.lien, x.n]));
   const dernier = (await sql("SELECT MAX(importe) AS d FROM ventes_bol"))[0]?.d ?? null;
   const synchro = (await sql("SELECT quand, etat, lignes FROM bol_synchro WHERE id = 1").catch(() => []))[0] ?? null;
-  return { periode: [debut, jour], total: l.reduce((t, x) => t + x.n, 0), parStatut: Object.fromEntries(l.map((x) => [x.statut || "?", x.n])), dernierImport: dernier, synchro };
+  return { periode: [debut, jour], total: l.reduce((t, x) => t + x.n, 0), parStatut: Object.fromEntries(l.map((x) => [x.statut || "?", x.n])), parOrigine: or, dernierImport: dernier, synchro };
 }
 
-// Couverture : fiches à jour par marchand, et combien ont aussi un prix récent chez un marchand qui paie (bol…).
+// Couverture par partenaire : fiches et offres suivies, à jour (8 jours), en stock, et liens à revoir sur les trois versions (scripts/audit-liens.mjs).
+// Remplace « avecOffrePayante », toujours à 0 depuis que toutes les fiches viennent de magasins qui paient (23/12/2026).
 function couverture() {
-  const racine = new URL("../data/", import.meta.url), off = JSON.parse(readFileSync(new URL("offers.json", racine), "utf8")).offers ?? {};
-  const paye = (id) => ["coolblue", "bol", "amazon", "vandenborre", "dreamland", "lotana", "valhalla", "lego", "joybuy", "conrad", "lg", "costway", "brickworld", "acer", "tink"].includes(id), recent = (d) => Date.now() - Date.parse(d) < 8 * 864e5;
-  const c = {};
-  for (const f of readdirSync(new URL("products/", racine))) {
-    const p = JSON.parse(readFileSync(new URL(`products/${f}`, racine), "utf8"));
-    if (Date.now() - Date.parse(p.lastSeen) > 3 * 864e5) continue;
-    const m = (c[p.merchant] ??= { fiches: 0, avecOffrePayante: 0 }); m.fiches++;
-    if (!paye(p.merchant) && Object.entries(off[p.id] ?? {}).some(([id, o]) => paye(id) && recent(o.d))) m.avecOffrePayante++;
-  }
-  return c;
+  const { produits, offres, nl } = lireCatalogue(fileURLToPath(new URL("../data", import.meta.url)));
+  return couvertureParPartenaire(produits, offres, nl);
 }
 
 // Daisycon, par la page pilote du site (mot de passe du pilote). Public : des nombres et des noms de programmes ; montants à part.
@@ -168,6 +188,7 @@ if (!CF || !ACC) sortie.manque.push("CLOUDFLARE_API_TOKEN et CLOUDFLARE_ACCOUNT_
 else {
   sortie.visites = await essai("visites", visites);
   sortie.clics = await essai("clics", clics);
+  if (sortie.clics) sortie.clics.comparables = await essai("taux comparables", tauxComparables);
   sortie.sections = await essai("sections", sections);
   if (sortie.sections) sortie.versions = versions;
   sortie.bol = await essai("bol", async () => { try { return await ventesBol(); } catch (e) { if (/no such table/i.test(e.message)) return null; throw e; } });

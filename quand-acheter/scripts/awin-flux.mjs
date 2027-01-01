@@ -1,6 +1,6 @@
 // Flux produits Awin : lu chaque nuit sur notre serveur OVH, juste après le flux bol (serveur/LISEZMOI.md).
 // Télécharge le flux de chaque annonceur Awin qui nous a acceptés, garde les codes-barres suivis par le site (eans.txt)
-// et écrit awin-flux.json : { genere, flux: {fid: {mid, nom, lignes, gardees} | null}, p: { ean: { mid: [prix, en stock 1|0, url du marchand] } } }.
+// et écrit awin-flux.json : { genere, flux: {fid: {mid, nom, lignes, gardees} | null}, p: { ean: { mid: [prix, en stock 1|0, url du marchand, url néerlandaise si connue] } } }.
 // Écrit aussi catalogue.json : tous les produits neufs des flux belges en français, suivis ou non (scripts/bol-flux-appliquer.mjs y relie les fiches
 // par leur lien, leur ajoute le code-barres et en crée de nouvelles), { genere, c: { mid: [[ean, nom, marque, prix, url, image, rayon, stock 1|0]] },
 // nl: { ean: nom du même produit dans le flux belge en néerlandais } }.
@@ -150,6 +150,9 @@ function noterInfos(g, mid, texte, x) {
 }
 // Catalogue : flux belges en français (noms français) ; noms néerlandais : flux belges en néerlandais, lus après.
 const belge = (f) => /^be$/i.test(f.region), fr = (f) => f.langue.startsWith("fr"), neer = (f) => /^(dutch|nl)/.test(f.langue);
+// Page du produit dans chaque langue, d'après la langue du flux : { ean: { mid: { fr|nl: [stock, prix, url] } } }. Sans elle, le lien gardé était celui du premier flux
+// (ou du moins cher) : wanneerkopen.com envoyait ses visiteurs sur des pages françaises, et quandacheter.com parfois sur des pages néerlandaises (1/01/2027).
+const pages = {};
 for (const f of actifs) {
   let col = null, lignes = 0, gardees = 0;
   try {
@@ -183,6 +186,8 @@ for (const f of actifs) {
       if (fr(f) || !f.langue) { const d = propre(v("desc").sort((a, b) => b.length - a.length)[0] ?? ""); if (d.length >= 40 && d.length > (desc[g]?.length ?? 0)) desc[g] = d; }
       noterInfos(g, mid, fr(f) || !f.langue, { m: v("marque")[0], c: v("rayon")[0], co: v("couleur")[0], dim: v("dimensions")[0], s: propre(v("carac")[0] ?? ""), mo: v("modele")[0], mpn: v("mpn")[0],
         n: v("note")[0], r: v("avis")[0], i: v("photos").flatMap((u) => u.split(/[,\s]+/)), l: liv, f: v("port")[0] });
+      const lg = fr(f) ? "fr" : neer(f) ? "nl" : null, u = v("lien")[0];
+      if (lg && u) { const x = ((pages[g] ||= {})[mid] ||= {}), a = x[lg]; if (!a || stock > a[0] || (stock === a[0] && prix < a[1])) x[lg] = [stock, prix, u]; }
       // Plusieurs lignes pour le même code-barres : en stock d'abord, puis la moins chère.
       if (!ancien || (stock > ancien[1]) || (stock === ancien[1] && prix < ancien[0])) { (p[g] ||= {})[mid] = [prix, stock, v("lien")[0] ?? ""]; if (!ancien) gardees++; }
     });
@@ -190,6 +195,7 @@ for (const f of actifs) {
     console.log(`[flux awin] ${f.nom} (${f.fid}, ${f.format || "?"}) : ${lignes} produits, ${gardees} suivis`);
   } catch (e) { lus[f.fid] = null; console.log(`[flux awin] ${f.nom} (${f.fid}) : ${e.message}`); if (CACHE && !/colonnes/.test(e.message)) await fs.rm(path.join(CACHE, `${f.fid}.maj`), { force: true }); }
 }
+for (const [g, l] of Object.entries(pages)) for (const [mid, x] of Object.entries(l)) { const o = p[g]?.[mid]; if (!o) continue; if (x.fr) o[2] = x.fr[2]; if (x.nl && x.nl[2] !== o[2]) o[3] = x.nl[2]; }
 // Flux produits Daisycon (programmes qui nous ont acceptés) : lien public lié à notre média, sans clé. Rangés dans p sous « d<programme> »
 // (champ awin de config/merchants.mjs). flux : [langue, locale_id] ; le premier fait foi (lien, stock), les autres ne servent qu'à confirmer le prix.
 // adresse(x) : ce qui est gardé comme lien de l'offre (vide : offre écartée).

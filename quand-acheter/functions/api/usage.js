@@ -15,23 +15,10 @@
 // Robots écartés sans rien écrire : User-Agent de robot (robot() de clic.js) ou requête venue d'un grand hébergeur (ASN donné par Cloudflare, voir NUAGES).
 import { SEGMENTS } from "../../config/adresses-nl.mjs";
 import { robot } from "./clic.js";
+import { nuage } from "./nuages.js";
+export { nuage };
 const MAX_OCTETS = 8000, MAX_IP = 240, MAX_JOUR = 80000, GARDE = 90;
 const fini = () => new Response(null, { status: 204, headers: { "Cache-Control": "no-store" } });
-// Grands hébergeurs / nuages (numéro de système autonome, request.cf.asn) : les visiteurs réels n'en viennent pas, les robots qui exécutent
-// le JavaScript si. Ni Cloudflare (WARP) ni Akamai 20940 (iCloud Private Relay) : ce sont de vrais visiteurs. Rien n'est stocké.
-export const NUAGES = new Set([
-  15169, 396982, // Google (dont Google Cloud)
-  16509, 14618, // Amazon (AWS)
-  8075, // Microsoft (Azure)
-  14061, // DigitalOcean
-  16276, // OVH
-  24940, // Hetzner
-  45102, // Alibaba
-  132203, // Tencent
-  31898, // Oracle
-  63949, // Linode (Akamai)
-]);
-export const nuage = (cf) => NUAGES.has(Number(cf?.asn));
 export const TABLES = [
   `CREATE TABLE IF NOT EXISTS usage_pages (jour TEXT NOT NULL, site TEXT NOT NULL, page TEXT NOT NULL, modele TEXT NOT NULL, appareil TEXT NOT NULL,
     vues INTEGER NOT NULL DEFAULT 0, entrees INTEGER NOT NULL DEFAULT 0, engagees INTEGER NOT NULL DEFAULT 0, secondes INTEGER NOT NULL DEFAULT 0,

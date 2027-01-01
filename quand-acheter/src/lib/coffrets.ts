@@ -2,8 +2,9 @@
 // Rien n'est inventé : le type vient du rayon de la fiche et de son nom, le public seulement du rayon (jouets et LEGO : enfants). Prix et verdict : ceux de la fiche.
 import { live, withVerdict } from "./data";
 import { buyable, noel, order, price, solo, type Item } from "./collections";
+import { murie } from "./murie";
 // Une page n'existe qu'à partir de 4 coffrets en stock ; elle n'est proposée à Google qu'à partir de 8 (comme lib/pas-cher).
-const PAGE = 4, MIN = 8;
+const PAGE = 4, MIN = 8, assez = (l: Item[]) => l.filter(murie).length >= MIN;
 // Le nom dit coffret ou set cadeau (fiches en français, en néerlandais ou en anglais chez bol).
 const COFFRET = /coffret|gift ?(?:set|box|edition)|giftset|geschenk ?(?:set|doos|box)|cadeau ?(?:set|doos|box|bundel)|set cadeau|[ée]dition cadeau|beauty set/i;
 // Faux coffrets : boîtes de rangement, présentoirs, recharges, calendriers de l'Avent.
@@ -55,10 +56,10 @@ let cache: { tous: Item[]; pages: Page[]; accueil: Page } | null = null;
 const calculer = () => cache ??= (() => {
   const tous = solo(live().map(withVerdict).filter((p) => buyable(p) && !!typeDe(p)).sort(order));
   const titre = (h1: string) => `${h1} : prix du jour en Belgique`;
-  const accueil: Page = { slug: "", path: RACINE, h1: noel ? "Coffrets cadeaux de Noël" : "Coffrets cadeaux", title: noel ? "Coffrets cadeaux de Noël : prix du jour en Belgique" : "Coffrets cadeaux : prix du jour en Belgique", short: "Coffrets cadeaux", items: tous, ok: tous.length >= MIN };
+  const accueil: Page = { slug: "", path: RACINE, h1: noel ? "Coffrets cadeaux de Noël" : "Coffrets cadeaux", title: noel ? "Coffrets cadeaux de Noël : prix du jour en Belgique" : "Coffrets cadeaux : prix du jour en Belgique", short: "Coffrets cadeaux", items: tous, ok: assez(tous) };
   // Les pages budget existent toujours (adresses stables dans les deux langues) ; les pages par type, seulement avec assez de coffrets.
-  const budgets = BUDGETS.map((b): Page => { const items = tous.filter((p) => price(p) > b.a && price(p) <= b.b); return { slug: b.slug, path: `${RACINE}${b.slug}/`, h1: b.h1, title: titre(b.h1), short: b.short, items, ok: items.length >= MIN, budget: b }; });
-  const types = TYPES.map((t): Page => { const items = tous.filter((p) => typeDe(p) === t); return { slug: t.slug, path: `${RACINE}${t.slug}/`, h1: t.h1, title: titre(t.h1), short: t.nom, items, ok: items.length >= MIN, type: t }; }).filter((x) => x.items.length >= PAGE);
+  const budgets = BUDGETS.map((b): Page => { const items = tous.filter((p) => price(p) > b.a && price(p) <= b.b); return { slug: b.slug, path: `${RACINE}${b.slug}/`, h1: b.h1, title: titre(b.h1), short: b.short, items, ok: assez(items), budget: b }; });
+  const types = TYPES.map((t): Page => { const items = tous.filter((p) => typeDe(p) === t); return { slug: t.slug, path: `${RACINE}${t.slug}/`, h1: t.h1, title: titre(t.h1), short: t.nom, items, ok: assez(items), type: t }; }).filter((x) => x.items.length >= PAGE);
   return { tous, pages: [...budgets, ...types], accueil };
 })();
 export const coffrets = () => calculer().accueil;

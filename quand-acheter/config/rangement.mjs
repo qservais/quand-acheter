@@ -13,6 +13,7 @@ export const RANGEMENT = Object.fromEntries([
     "vandenborre-4949268623551", "vandenborre-4949268623612", "vandenborre-4949268623629", "vandenborre-4949268623636", "vandenborre-4949268623681", "vandenborre-4949268707688"),
   ...M("microphones", "coolblue-332748", "coolblue-683966", "coolblue-831751", "vandenborre-5706991026849", "vandenborre-5706991027303", "bol-5707119043410"),
   ...M("consoles", "bol-4711377384278", "bol-0199274382575"),
+  ...M("pc-bureau", "bol-0198157298231"),
   ...M("montres-connectees", "bol-0753759342890", "bol-0753759342906"),
   ...M("powerbanks", "bol-6461773565709"),
   ...M("cuiseurs", "bol-3045387290146"),
@@ -24,7 +25,7 @@ export const RANGEMENT = Object.fromEntries([
   ...M("televiseurs", "coolblue-987651"), // écran professionnel vendu comme TV
   // Rangées par la liste bol où elles ont été lues, vues le 1/01/2027 en comparant le début du nom au rayon.
   ...M("ecrans", "bol-0198158136709", "bol-0198158745215"),
-  ...M("ordinateurs-portables", "bol-0195697845932", "bol-5397184508626"),
+  ...M("ordinateurs-portables", "bol-0195697845932", "bol-5397184508626", "bol-0198158683012", "bol-0199271053874", "bol-0199275385469", "bol-0199275607202"),
   ...M("claviers-souris", "bol-6152601464485", "bol-8806099005795", "bol-6153107789799", "bol-6153109371305"),
   ...M("aspirateurs-main", "bol-6154513755767"),
   ...M("barres-de-son", "bol-8721122417645"),
@@ -63,7 +64,16 @@ export const REMPLACANTS = {
 };
 // Listes bol : un écran ou un portable y passe parmi les smartphones. Le type écrit en tête du nom l'emporte sur la liste.
 const TETES = [[/^moniteur d[’']ordinateur\b/i, "ecrans"], [/^ordinateur portable\b/i, "ordinateurs-portables"]];
-export const rayonBol = (id, nom, liste) => RANGEMENT[id] ?? TETES.find(([re]) => re.test(nom))?.[1] ?? liste;
+// Listes de consoles de bol : ses PC Legion y passent aussi (cinq fiches le 1/01/2027). La Legion Go est une vraie console, même nommée « ordinateur portable ».
+const PAS_CONSOLE = [[/\bpc de bureau\b|\blegion t\d/i, "pc-bureau"], [/^(?!.*\blegion go\b).*(?:\bordinateur portable\b|\blegion (?:\d|pro|slim))/i, "ordinateurs-portables"]];
+export const rayonBol = (id, nom, liste) => RANGEMENT[id] ?? (liste === "consoles" ? PAS_CONSOLE.find(([re]) => re.test(nom))?.[1] ?? liste : undefined) ?? TETES.find(([re]) => re.test(nom))?.[1] ?? liste;
 // Noms bol faux, remplacés par celui lu dans l'adresse de la page bol : le jeu A.O.T. 3 s'affichait « Nintendo Switch 2 » à 62,19 €, et la balance
 // Soehnle s'appelait « Michelino Marmite à soupe ».
-export const NOMS = { "bol-5060327538520": "A.O.T. 3, Nintendo Switch 2", "bol-4006501615152": "Soehnle Page Compact 300 balance de cuisine électronique, noir" };
+// Consoles DreamLand : le flux écrit « PS5 Slim Console  Disc édition Slim - 1 TB » ; le nom dit la console comme les autres magasins, pour rejoindre sa page.
+export const NOMS = {
+  "dreamland-02314143": "Sony PlayStation 5 Slim, Édition Disque, 1 To", "dreamland-02315898": "Sony PlayStation 5 Pro, 2 To, Blanc",
+  "dreamland-01824575": "Nintendo Switch + Switch Sports + 12 mois de Nintendo Switch Online", "dreamland-01824582": "Nintendo Switch OLED + Super Mario Bros. Wonder + 12 mois de Nintendo Switch Online",
+  // Deux consoles différentes sous le même nom français, « Sony Playstation 5 Slim, Noir, Blanc, 16384 Mo… » ; les noms néerlandais de bol les distinguent.
+  "bol-0711719022633": "PlayStation 5, Édition Digital, Slim, Pack 2 DualSense", "bol-0711719581116": "PlayStation 5, Édition Disque, Slim, Pack 2 DualSense",
+  "dreamland-02427768": "Nintendo Switch + Mario Kart 8 Deluxe, Rouge/Bleu",
+  "bol-5060327538520": "A.O.T. 3, Nintendo Switch 2", "bol-4006501615152": "Soehnle Page Compact 300 balance de cuisine électronique, noir" };

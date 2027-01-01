@@ -116,7 +116,9 @@ if (ageC < 26) {
   // Plafond par jour (l'étape repasse dans la journée, flux-journee.yml) : les fiches de ces marchands nées aujourd'hui comptent déjà.
   const marchands = new Set(Object.values(PAR_MID)), deja = [...TOUT.values()].filter((r) => r.firstSeen === today && marchands.has(r.merchant)).length;
   let relies = 0, codes = 0, prix = 0, total = 0, marques = 0, doublons = 0;
-  for (const [mid, lignes] of Object.entries(cat.c)) {
+  // Un marchand qui n'ouvre que quelques rayons (creerDans : consoles et cartes DreamLand) passe d'abord : Vanden Borre et Coolblue remplissent le plafond du jour pendant des jours.
+  const rare = (mid) => MERCHANTS.find((x) => x.id === PAR_MID[mid])?.creerDans ? 0 : 1;
+  for (const [mid, lignes] of Object.entries(cat.c).sort(([a], [b]) => rare(a) - rare(b))) {
     const m = MERCHANTS.find((x) => x.id === PAR_MID[mid]); if (!m || m.requestOnly || m.sansCreation && !m.creerDans || !m.productUrl) continue;
     const attente = {};
     for (const ligne of lignes) {

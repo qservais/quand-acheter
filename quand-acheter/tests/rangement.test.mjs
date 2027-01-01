@@ -29,3 +29,9 @@ test("bol : un écran ou un portable lu dans la liste des smartphones va dans so
   assert.equal(rayonBol("bol-1", "Support pour moniteur d'ordinateur", "bureaux"), "bureaux");
   assert.equal(rayonBol("bol-5397184508626", "DELL Latitude 5320", "smartphones"), "ordinateurs-portables");
 });
+test("liste bol des consoles : un PC Legion va dans son rayon, une Legion Go reste", () => {
+  const r = (nom) => rayonBol("bol-1", nom, "consoles");
+  assert.equal(r("Lenovo Legion T7 34IAS10 (90Y60044MH), PC de bureau, Intel Core Ultra 9"), "pc-bureau");
+  for (const n of ["Lenovo Legion Pro 5, Ordinateur portable de jeu, 16 pouces, 32 Go de RAM", "Lenovo Legion 5 15AHP11 AMD Ryzen™ 7 250 Ordinateur portable 38,9 cm"]) assert.equal(r(n), "ordinateurs-portables");
+  for (const n of ['Ordinateur portable LENOVO LEGION GO S 8ARP1, Écran 8" WUXGA, AMD Ryzen Z2', "Lenovo Legion Go 8AHP2, Console de jeux portable, 512 Go, 8,8 pouces", "Nintendo Switch 2"]) assert.equal(r(n), "consoles");
+});

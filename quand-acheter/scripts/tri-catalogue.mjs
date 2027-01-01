@@ -5,7 +5,7 @@ import { idOf, slugify } from "./collect.mjs";
 import { code } from "./garder.mjs";
 import { codeProduit } from "./codes.mjs";
 import { CATEGORIES, PATISSIER, categorize } from "../config/categories.mjs";
-import { CATEGORIES_FLUX, LOT_FLUX, MIXTES_FLUX } from "../config/categories-flux.mjs";
+import { CATEGORIES_FLUX, LOT_FLUX, MIXTES_FLUX, RAYONS_SURS } from "../config/categories-flux.mjs";
 import { RANGEMENT } from "../config/rangement.mjs";
 import { ADRESSES_MIXTES, adresse, rayonAdresse } from "../config/listes.mjs";
 const MIN = Object.fromEntries(CATEGORIES.map((c) => [c.slug, c.minPrice ?? 0]));
@@ -31,7 +31,8 @@ export function ranger(m, nom, url, catFlux, p) {
     const k = table[catFlux]; if (!k) return { etat: "hors-rayon" };
     return { k: MIXTES_FLUX[m.id]?.has(catFlux) ? parNom() ?? k : k, sur: true };
   }
-  const k = parNom(); return k ? { k, sur: false } : { etat: "hors-rayon" };
+  const s = RAYONS_SURS[m.id], [sr, dit] = s?.cats[catFlux] ?? []; if (sr) return dit.test(nom) ? { k: sr, sur: true } : { etat: "hors-rayon" };
+  const k = parNom(); return k && !s?.fermes.has(k) ? { k, sur: false } : { etat: "hors-rayon" };
 }
 // « 12Go + 512Go » et « Wi-Fi + 5G » décrivent un produit, pas un lot.
 const SANS_PLUS = (nom) => nom.replace(/(\d+ ?(?:go|gb|to|tb)) ?\+ ?(?=\d)/gi, "$1/").replace(/(wi-?fi) ?\+ ?(?=(?:[45]g|cell|lte))/gi, "$1 ");

@@ -186,7 +186,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const relevesChez = p.history.length < 2 ? "" : lo === hi ? `Depuis le ${date(first.d)}, le prix relevé chez ${m.name} n’a pas changé.` : `Depuis le ${date(first.d)}, les prix relevés chez ${m.name} vont de ${eur(lo)} à ${eur(hi)}.`;
   const releves = p.history.length < 2 ? "" : G.multi ? relevesChez : lo === hi ? `Depuis le ${date(first.d)}, le prix n’a pas changé.` : `Depuis le ${date(first.d)}, les prix vont de ${eur(lo)} à ${eur(hi)}.`;
   const enStock = act.stock, lead = enStock ? { verbe: "coûte", prix: act.p, nom: act.name, jour: date(act.date) } : { verbe: stale(p) ? "coûtait" : "était à", prix: latest.p, nom: m.name, jour: date(p.lastSeen) };
-  const mpn = (p as { mpn?: string | null }).mpn, ref = mpn ?? p.gtin ?? `${m.name} ${p.id.replace(`${p.merchant}-`, "")}`;
+  const mpn = (p as { mpn?: string | null }).mpn, ref = mpn ?? p.gtin ?? `${m.name} ${p.id.replace(/^[a-z]+-/, "")}`;
   // Résumé propre à ce produit, tiré de ses relevés : fourchette sur 30 et 90 jours, dernière baisse, magasins, place dans le rayon.
   const fin = +new Date(p.lastSeen), plage = (j: number) => { const l = own.filter((h) => fin - +new Date(h.d) <= j * 864e5).map((h) => h.p); return l.length < 2 ? "" : Math.min(...l) === Math.max(...l) ? `${eur(l[0])}, sans changement` : `de ${eur(Math.min(...l))} à ${eur(Math.max(...l))}`; };
   const baisse = own.findLast((h, i) => i > 0 && h.p < own[i - 1].p), med = medianeRayon(p.category), cur = inS[0]?.price;

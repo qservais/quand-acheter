@@ -57,8 +57,9 @@ export const MERCHANTS = [
     affiliate: (u) => `https://partner.bol.com/click/click?p=2&t=url&s=1565503&f=TXL&url=${encodeURIComponent(u)}&name=fiche` },
   // DreamLand (jouets, annonceur Awin 16159, accepté le 8 décembre 2026) : seulement par son flux Awin (aucune lecture de son site).
   // Ses prix s'ajoutent, par code-barres, aux fiches existantes (LEGO, jeux de société…) ; pas de nouvelles fiches (les rayons jouets viennent de bol),
-  // sauf dans les rayons de cartes à collectionner (creerDans) : boosters, coffrets et decks scellés en français, que bol vend peu.
-  { id: "dreamland", livre: ["BE"], name: "DreamLand", country: "BE", origin: "https://www.dreamland.be", listOnly: true, sansCreation: true, creerDans: /^cartes-(?!memoire)/, awin: "16159", productUrl: /dreamland\.be\/fr\/produits\//,
+  // sauf dans les rayons de cartes à collectionner (creerDans) : boosters, coffrets et decks scellés en français, que bol vend peu ; et ses consoles
+  // (sa catégorie « Consoles » seulement, config/categories-flux.mjs, RAYONS_SURS) : chez bol, la PS5 n'est vendue que par des revendeurs, à plus de 1 000 €.
+  { id: "dreamland", livre: ["BE"], name: "DreamLand", country: "BE", origin: "https://www.dreamland.be", listOnly: true, sansCreation: true, creerDans: /^(?:cartes-(?!memoire)|consoles$)/, awin: "16159", productUrl: /dreamland\.be\/fr\/produits\//,
     affiliate: (url) => `https://www.awin1.com/cread.php?awinmid=16159&awinaffid=${process.env.AWIN_AFFID || "3171293"}&ued=${encodeURIComponent(url)}` },
   // Lotana (jeux de société et puzzles, Daisycon 17333, accepté le 9 décembre 2026) : seulement par son flux Daisycon (scripts/awin-flux.mjs, « d17333 »).
   // Ses prix s'ajoutent, par code-barres, aux fiches existantes ; aucune fiche créée (flux en néerlandais seulement).

@@ -117,7 +117,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   // Fourchette « Prix » : du prix d'accroche (des, le « dès … » du titre) au plus cher des modèles neufs en stock à prix fiable de toute la page (tableau « Prix par modèle »),
   // et non de la seule sélection d'accroche (pas plus de 1,5 fois le plus bas connu), qui annonçait « 809 € à 1 109 € » au-dessus d'un tableau allant bien plus haut.
   const prixMax = Math.max(des, ...dispo.filter((y) => offreFiable(y.x.p, y.o) && !USAGE.test(y.x.p.name)).map((y) => y.o.price));
-  const cheap = [...dispoT].sort((a, b) => a.o.price - b.o.price)[0], f0 = tete.filter((x) => x.known && !USAGE.test(x.p.name)).sort((a, b) => a.lo - b.lo)[0], floor = silo && f0 && des && f0.lo > des ? undefined : f0;
+  const cheap = [...dispoT].sort((a, b) => a.o.price - b.o.price)[0], f0 = tete.filter((x) => x.known && !USAGE.test(x.p.name)).sort((a, b) => a.lo - b.lo)[0], floor = f0 && ((silo && des && f0.lo > des) || (cheap && f0.lo > cheap.o.price)) ? undefined : f0; /* jamais un « plus bas connu » au-dessus du moins cher du jour (casque Sony : 38,29 € annoncé, 32,99 € en rayon) */
   // Le moins cher en neuf (entrees) : un article d'occasion ou de seconde chance ne répond pas à la question ; les modèles vendus par plusieurs magasins d'abord.
   const suivisDabord = entrees(tete);
   const moins = suivisDabord[0];

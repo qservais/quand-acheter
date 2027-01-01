@@ -64,7 +64,7 @@ export function trier(m, [brut, nom, , p, url, image, catFlux, stock], { fiches,
   if (!m || m.requestOnly) return { etat: "non-branche" };
   if (!m.productUrl?.test(url)) return { etat: "adresse" };
   if (!(p > 0)) return { etat: "prix" };
-  // Vanden Borre : ses adresses n'ont pas de numéro, fiche au code-barres (comme scripts/listes.mjs).
+  // Vanden Borre : ses adresses n'ont pas de numéro, fiche au code-barres (nom et code-barres).
   const g13 = m.id === "vandenborre" ? String(brut ?? "").padStart(13, "0") : undefined; if (g13 && !/^\d{8,13}$/.test(brut)) return { etat: "code-barres" };
   const ean = codeProduit(brut), id = g13 ? `vandenborre-${g13}` : idOf(m, url);
   if (fiches.has(id)) return { etat: "fiche", id, g13, ean };

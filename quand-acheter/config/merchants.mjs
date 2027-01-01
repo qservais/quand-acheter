@@ -45,7 +45,8 @@ export const MERCHANTS = [
       return mid && aff ? `https://www.awin1.com/cread.php?awinmid=${mid}&awinaffid=${aff}&ued=${encodeURIComponent(url)}` : url;
     },
   },
-  // Vanden Borre (annonceur Awin 12677, invitation reçue le 21 décembre 2026) : lu par scripts/listes.mjs (pages de rayon), pas fiche par fiche.
+  // Vanden Borre (annonceur Awin 12677, invitation reçue le 21 décembre 2026) : seulement par son flux Awin, lu par le serveur OVH toutes les deux heures
+  // (le flux est renouvelé une fois par jour). Plus aucune lecture de son site depuis le 1/01/2027, choix de Quentin.
   { id: "vandenborre", livre: ["BE"], name: "Vanden Borre", country: "BE", origin: "https://www.vandenborre.be", listOnly: true, awin: "12677", productUrl: /vandenborre\.be\/fr\//,
     affiliate: (url) => `https://www.awin1.com/cread.php?awinmid=12677&awinaffid=${process.env.AWIN_AFFID || "3171293"}&ued=${encodeURIComponent(url)}` },
   // Suivis seulement à la demande d'un visiteur (pas de découverte de catalogue).

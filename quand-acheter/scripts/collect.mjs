@@ -244,7 +244,7 @@ async function main() {
   if (failed + updated > 20 && failed > updated) process.exitCode = 2;
   // Seuls les marchands dont on lit encore les pages comptent (Coolblue passe par son flux Awin).
   if (!updated && !doneToday && aSuivre) process.exitCode = 2;
-  // Sans fiche à lire page par page, « 0 prix relevés » ne dit rien du relevé : les prix viennent des flux et des pages de rayon (scripts/bilan-releve.mjs).
-  console.log(aSuivre ? `Terminé : ${updated} prix relevés, ${failed} échecs.` : "Terminé : aucune fiche à lire page par page (prix relevés par les flux et les pages de rayon).");
+  // Sans fiche à lire page par page, « 0 prix relevés » ne dit rien du relevé : les prix viennent des flux (scripts/bilan-releve.mjs).
+  console.log(aSuivre ? `Terminé : ${updated} prix relevés, ${failed} échecs.` : "Terminé : aucune fiche à lire page par page (prix relevés par les flux).");
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === new URL(import.meta.url).pathname) (process.env.REPASSE === "1" ? repasser : main)().catch((e) => { console.error(e); process.exit(1); });

@@ -104,3 +104,11 @@ test("soldes : les produits sans fiche qui ont baissé depuis la veille passent 
   assert.deepEqual(lire("products/coolblue-900002.json").history, [{ d: HIER, p: 200, s: 1 }, { d: J, p: 150, s: 1 }]);
   assert.equal(fs.existsSync(path.join(data, "products", "coolblue-900001.json")), false);
 });
+
+test("tout le catalogue entre en un passage : ni plafond du jour, ni plafond par rayon (demande de Quentin, 1/01/2027)", () => {
+  const { data, lancer } = monter(), flux = path.join(path.dirname(data), "flux"), N = 650;
+  const l = Array.from({ length: N }, (_, i) => [`40000${String(i).padStart(8, "0")}`, `Sony WH-${910000 + i} Casque`, "Sony", 200, `https://www.coolblue.be/fr/produit/${910000 + i}/x.html`, "https://image.coolblue.be/max/2048x2048/products/1", "casques audios", 1]);
+  fs.writeFileSync(path.join(flux, "catalogue.json"), JSON.stringify({ genere: iso(Date.now() - 36e5), c: { [awin("coolblue")]: l }, nl: {} }));
+  const r = lancer(); assert.equal(r.status, 0, r.stderr);
+  assert.equal(fs.readdirSync(path.join(data, "products")).filter((f) => f.startsWith("coolblue-91")).length, N);
+});

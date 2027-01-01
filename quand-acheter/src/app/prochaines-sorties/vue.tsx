@@ -6,7 +6,7 @@ import { SITE_URL } from "../../../config/site.mjs";
 import { crumbs, date, ldJson } from "@/lib/market";
 import { LANGUE } from "@/lib/langue";
 import { anAchat } from "@/lib/events";
-import { page as share } from "@/lib/share";
+import { coherent, page as share } from "@/lib/share";
 import { debut, jeux, LANGUES, quand, quandIso, rayonDe, RACINE, TYPES, verifieLe, ensembleOk, type Jeu, type Ligne } from "@/lib/tcg-sorties";
 import "./sorties.css";
 const fr = () => (LANGUE as string) !== "nl";
@@ -16,11 +16,11 @@ export function metaJeu(j: Jeu) {
   const n = j.officiels[0], an = anAchat();
   const description = n ? `${j.officiels.length} sorties ${j.nom} annoncées par l’éditeur, la prochaine le ${quand(n)} (${n.nom}). Chaque date renvoie à sa source officielle ; vérifié le ${date(j.verifie)}.`
     : `Aucune date officielle à venir pour ${j.nom} au ${date(j.verifie)}. Les dernières sorties, leurs dates et les prix du jour en Belgique.`;
-  return { ...share({ title: `Prochaines sorties ${j.nom} : ${j.quoi} ${an}`, description, path: j.path, img: `rayon-${j.cat}` }), robots: { index: j.ok, follow: true } };
+  return coherent({ ...share({ title: `Prochaines sorties ${j.nom} : ${j.quoi} ${an}`, description, path: j.path, img: `rayon-${j.cat}` }), robots: { index: j.ok, follow: true } });
 }
 export function metaEnsemble() {
   const l = jeux().filter((j) => j.officiels.length), an = anAchat();
-  return { ...share({ title: `Prochaines sorties des cartes à collectionner ${an} : dates officielles`, description: `Les prochaines extensions et boosters ${l.map((j) => j.nom).join(", ")} : dates annoncées par chaque éditeur, source citée, vérifiées le ${date(verifieLe())}.`, path: RACINE, img: "calendrier" }), robots: { index: ensembleOk(), follow: true } };
+  return coherent({ ...share({ title: `Prochaines sorties des cartes à collectionner ${an} : dates officielles`, description: `Les prochaines extensions et boosters ${l.map((j) => j.nom).join(", ")} : dates annoncées par chaque éditeur, source citée, vérifiées le ${date(verifieLe())}.`, path: RACINE, img: "calendrier" }), robots: { index: ensembleOk(), follow: true } });
 }
 // Une sortie : date (à sa précision), nom, type, langue de la version datée, statut et source ; puis les fiches suivies du même set.
 function Sortie({ s, jeu }: { s: Ligne; jeu?: string }) {

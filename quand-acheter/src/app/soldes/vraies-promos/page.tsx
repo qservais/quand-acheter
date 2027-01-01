@@ -8,7 +8,7 @@ import { ChiffresSite } from "@/components/BlocSoldes";
 import { eur, meta } from "@/lib/data";
 import { nextSales } from "@/lib/events";
 import { crumbs, itemList, ldJson } from "@/lib/market";
-import { page as share } from "@/lib/share";
+import { coherent, page as share } from "@/lib/share";
 import { exemples, le, saison, VP_MIN, vraiesPromos, vraiesPromosOk } from "@/lib/soldes-silo";
 import { sansMarque } from "@/lib/titres";
 import { SITE_NAME } from "../../../../config/site.mjs";
@@ -17,7 +17,7 @@ import { SITE_NAME } from "../../../../config/site.mjs";
 const s = nextSales(), y = s.from.slice(0, 4), sa = saison(s);
 export function generateMetadata() {
   const n = vraiesPromos().length, titre = `Soldes ${sa} ${y} : vraie ou fausse promo ?`;
-  return { ...share({ title: titre, absolute: sansMarque(titre, SITE_NAME), description: `Le prix barré doit être le plus bas des 30 jours précédents. Nous le vérifions chaque jour : ${n} produit${n > 1 ? "s" : ""} en vraie promo aujourd’hui, la règle et nos critères.`, path: "/soldes/vraies-promos/", img: "soldes" }), robots: { index: vraiesPromosOk(), follow: true } };
+  return coherent({ ...share({ title: titre, absolute: sansMarque(titre, SITE_NAME), description: `Le prix barré doit être le plus bas des 30 jours précédents. Nous le vérifions chaque jour : ${n} produit${n > 1 ? "s" : ""} en vraie promo aujourd’hui, la règle et nos critères.`, path: "/soldes/vraies-promos/", img: "soldes" }), robots: { index: vraiesPromosOk(), follow: true } });
 }
 export default function Page() {
   const run = meta().lastRun?.slice(0, 10) ?? "", l = vraiesPromos(), open = run >= s.from && run <= s.to, ex = exemples();

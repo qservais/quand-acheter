@@ -6,13 +6,13 @@ import { coffrets, pagesCoffrets, type Page } from "@/lib/coffrets";
 import { best } from "@/lib/offers";
 import { date } from "@/lib/market";
 import { pagesTcg } from "@/lib/tcg-pages";
-import { page as share } from "@/lib/share";
+import { coherent, page as share } from "@/lib/share";
 export function metaCoffrets(x: Page) {
   const f = facts(x.items), dont = f.low.length ? `, dont ${f.low.length} au plus bas prix connu` : "";
   const description = !f.here.length ? "Aucun coffret en stock dans ce budget aujourd’hui. Les autres budgets et types de coffrets, au prix d’aujourd’hui en Belgique."
     : x.slug ? `${f.here.length} coffrets en stock en Belgique, dès ${eur(f.min!)}${dont}. Prix du jour comparés entre marchands, avec le verdict de chaque fiche.`
     : `${f.here.length} coffrets cadeaux en stock en Belgique, dès ${eur(f.min!)}${dont} : cartes à collectionner, LEGO et jouets, soin, packs console + jeu… Prix du jour comparés entre marchands.`;
-  return { ...share({ title: x.title, description, path: x.path, img: x.slug ? `coffrets-${x.slug}` : "coffrets-cadeaux" }), robots: { index: x.ok, follow: true } };
+  return coherent({ ...share({ title: x.title, description, path: x.path, img: x.slug ? `coffrets-${x.slug}` : "coffrets-cadeaux" }), robots: { index: x.ok, follow: true } });
 }
 export default function Coffrets({ x }: { x: Page }) {
   const f = facts(x.items), day = meta().lastRun?.slice(0, 10) ?? "", pages = pagesCoffrets(), budgets = pages.filter((p) => p.budget), types = pages.filter((p) => p.type);

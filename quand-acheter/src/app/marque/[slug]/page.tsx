@@ -11,14 +11,14 @@ import { duels } from "@/lib/versus";
 import { best } from "@/lib/offers";
 import { des } from "@/lib/prix-fiable";
 import { set } from "@/lib/market";
-import { page as share } from "@/lib/share";
+import { coherent, page as share } from "@/lib/share";
 const mine = () => collections().filter((c) => c.kind === "marque");
 const get = (s: string) => mine().find((c) => c.slug === s);
 export const dynamicParams = false;
 export const generateStaticParams = () => mine().map((c) => ({ slug: c.slug }));
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const c = get((await params).slug); if (!c) return {}; const f = facts(c.items);
-  return { ...share({ title: c.title, description: `${f.here.length.toLocaleString("fr-BE")} produits ${c.h1} en stock en Belgique, de ${eur(f.min ?? 0)} à ${eur(f.max ?? 0)}${f.low.length ? `, dont ${f.low.length} au plus bas prix connu` : ""}.`, path: c.path, img: `marque-${c.slug}` }), robots: { index: c.ok, follow: true } };
+  return coherent({ ...share({ title: c.title, description: `${f.here.length.toLocaleString("fr-BE")} produits ${c.h1} en stock en Belgique, de ${eur(f.min ?? 0)} à ${eur(f.max ?? 0)}${f.low.length ? `, dont ${f.low.length} au plus bas prix connu` : ""}.`, path: c.path, img: `marque-${c.slug}` }), robots: { index: c.ok, follow: true } });
 }
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const c = get((await params).slug); if (!c) notFound();

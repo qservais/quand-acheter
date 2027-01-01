@@ -21,7 +21,7 @@ import { FAMILIES } from "../../../../config/families.mjs";
 import { families, type Family } from "@/lib/families";
 import { SILO } from "@/lib/consoles-silo";
 import { indexee } from "@/lib/indexee";
-import { page as share } from "@/lib/share";
+import { coherent, page as share } from "@/lib/share";
 import { notFound } from "next/navigation";
 import { GUIDES } from "@/lib/guides";
 import ProductCard from "@/components/ProductCard";
@@ -54,7 +54,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   // Guide du silo TV sans données suffisantes (lib/guides-silos, guideOk) : en ligne, hors index et hors plan du site.
   // La version Markdown du guide (/md/guides/<slug>.md) est annoncée aux assistants par <link rel="alternate" type="text/markdown">.
   const m = share({ title: g.title, description: g.description, path: `/guides/${g.slug}/`, img: `guide-${g.slug}` });
-  return { ...m, alternates: { ...m.alternates, types: { "text/markdown": `/md/guides/${g.slug}.md` } }, ...(guideOk(g) ? {} : { robots: { index: false, follow: true } }) };
+  return coherent({ ...m, alternates: { ...m.alternates, types: { "text/markdown": `/md/guides/${g.slug}.md` } }, ...(guideOk(g) ? {} : { robots: { index: false, follow: true } }) });
 }
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const g = get((await params).slug); if (!g) notFound();

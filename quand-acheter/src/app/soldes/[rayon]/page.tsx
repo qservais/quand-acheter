@@ -8,7 +8,7 @@ import { notFound } from "next/navigation";
 import { category, eur, meta, rond } from "@/lib/data";
 import { nextSales } from "@/lib/events";
 import { crumbs, date, ldJson } from "@/lib/market";
-import { page as share } from "@/lib/share";
+import { coherent, page as share } from "@/lib/share";
 import Remises from "@/components/Remises";
 import { enSoldes, promos, rayonsSoldes, soldesRayon, suivis } from "@/lib/soldes";
 import { brief } from "@/lib/title";
@@ -37,7 +37,7 @@ export async function generateMetadata({ params }: { params: Promise<{ rayon: st
   const m = share({ title, absolute: sansMarque(title, SITE_NAME), description: tenir([ref, `${s.name} ${year} du ${date(s.from)} au ${date(s.to)}.`,
     [`${c.name} en Belgique : le prix du jour comparé au plus bas relevé des 30 jours précédents.`, `${c.name} : prix du jour comparé au plus bas des 30 jours précédents.`]]), path: `/soldes/${c.slug}/`, img: `soldes-${c.slug}` });
   // wanneerkopen.com, déclassé pendant la mise à jour anti-spam de Google des 8-9 décembre 2026 : les gabarits néerlandais les plus minces (soldes par rayon, sélections) restent en ligne mais fermés aux moteurs.
-  return (LANGUE as string) === "nl" ? { ...m, robots: { index: false, follow: true } } : m;
+  return (LANGUE as string) === "nl" ? coherent({ ...m, robots: { index: false, follow: true } }) : m;
 }
 export default async function Page({ params }: { params: Promise<{ rayon: string }> }) {
   const c = category((await params).rayon); if (!c || !rayonsSoldes().some((x) => x.slug === c.slug)) notFound();

@@ -11,7 +11,7 @@ import { eur, meta } from "@/lib/data";
 import { nextSales } from "@/lib/events";
 import { magasinBF } from "@/lib/black-friday";
 import { crumbs, ldJson } from "@/lib/market";
-import { page as share } from "@/lib/share";
+import { coherent, page as share } from "@/lib/share";
 import { fenetreCourte, jourLong, le, saison, soldesMagasin, soldesMagasins, stats30, vraiesPromosOk } from "@/lib/soldes-silo";
 import { brief } from "@/lib/title";
 // Fille du silo soldes : les soldes d'un magasin suivi (lib/soldes-silo), calquée sur /black-friday/<magasin>/.
@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const x = soldesMagasin((await params).slug); if (!x) return {};
   const m = x.m, pr = x.baisses[0], title = [`Soldes ${m.name} ${y} : vraies remises et prix à viser`, `Soldes ${m.name} ${y} : vraies remises`].find((t) => t.length <= 60) ?? `Soldes ${m.name} ${y}`;
   const ref = pr ? `En promo aujourd’hui : ${brief(pr.p.name, 40)}, −${Math.round(pr.off * 100)} % sous son plus bas des 30 jours (${eur(pr.bas)}). ` : "";
-  return { ...share({ title, description: `${ref}Soldes ${sa} ${y} chez ${m.name} du ${le(s.from)} au ${le(s.to)} : ${x.suivis.length} produit${x.suivis.length > 1 ? "s" : ""} suivi${x.suivis.length > 1 ? "s" : ""} chaque jour, comparés à leur plus bas récent.`, path: x.path, img: `magasin-${m.slug}` }), robots: { index: x.ok, follow: true } };
+  return coherent({ ...share({ title, description: `${ref}Soldes ${sa} ${y} chez ${m.name} du ${le(s.from)} au ${le(s.to)} : ${x.suivis.length} produit${x.suivis.length > 1 ? "s" : ""} suivi${x.suivis.length > 1 ? "s" : ""} chaque jour, comparés à leur plus bas récent.`, path: x.path, img: `magasin-${m.slug}` }), robots: { index: x.ok, follow: true } });
 }
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const x = soldesMagasin((await params).slug); if (!x) notFound();

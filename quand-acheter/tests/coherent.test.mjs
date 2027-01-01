@@ -1,0 +1,19 @@
+// Page fermée aux moteurs : pas de hreflang, mais le visiteur garde l'adresse de la page dans l'autre langue (src/lib/coherent.ts).
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import { execSync } from "node:child_process";
+import { coherent } from "../src/lib/coherent.ts";
+const L = { "fr-BE": "https://quandacheter.com/marque/x/", nl: "https://wanneerkopen.com/merk/x/", "x-default": "https://quandacheter.com/marque/x/" };
+test("page fermée : hreflang retirés, adresses gardées pour le changement de langue", () => {
+  const m = coherent({ title: "x", alternates: { canonical: "/marque/x/", languages: L, types: { a: "b" } }, robots: { index: false, follow: true } });
+  assert.deepEqual(m.alternates, { canonical: "/marque/x/", types: { a: "b" } });
+  assert.deepEqual(m.other, { "page-fr-BE": L["fr-BE"], "page-nl": L.nl }); });
+test("page ouverte ou sans jumelle : rien ne change", () => {
+  for (const m of [{ alternates: { languages: L }, robots: { index: true, follow: true } }, { alternates: { languages: L } }, { alternates: {}, robots: { index: false, follow: true } }]) assert.equal(coherent(m), m); });
+test("les scripts du visiteur lisent ces adresses", () => {
+  assert.match(fs.readFileSync("src/app/layout.tsx", "utf8"), /meta\[name="page-\$\{LANGUE === "fr" \? "nl" : "fr-BE"\}"\]/);
+  assert.match(fs.readFileSync("public/france.js", "utf8"), /meta\[name="page-fr-FR"\]/); });
+test("toute page partagée qui peut se fermer passe par coherent", () => {
+  const f = execSync("grep -rlE 'robots: \\{ index' src/app", { encoding: "utf8" }).trim().split("\n").filter((p) => /as share/.test(fs.readFileSync(p, "utf8")));
+  assert.ok(f.length > 10); for (const p of f) assert.match(fs.readFileSync(p, "utf8"), /return .*coherent\(|= coherent\(/, p); });

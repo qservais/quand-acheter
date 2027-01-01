@@ -14,4 +14,6 @@ let noms: { p: Record<string, [string | null, string]> } | null = null;
 const nomsNl = () => noms ??= (() => { try { return JSON.parse(fs.readFileSync(path.join(process.cwd(), "data", "nl.json"), "utf8")); } catch { return { p: {} }; } })()!;
 const nomNeerlandais = (p: Product) => enNeerlandais(p, nomsNl()) && nomsNl().p[p.id]?.[0] !== null;
 export const utileNl = (p: Product) => new Set(p.history.map((h) => h.p)).size > 1 && offers(p).filter((o) => o.stock).length > 1;
+// Fiche du site belge ouverte aux moteurs (lib/fiche-ouverte) ; lue aussi pour sa jumelle France (lib/fiche-pays, indexableFr).
+export const ouverteBe = (p: Product) => !stale(p) && utileNl(p);
 export const ouverteNl = (p: Product) => !stale(p) && new Set(p.history.map((h) => h.d)).size >= JOURS_NL && nomNeerlandais(p) && utileNl(p);

@@ -1,6 +1,10 @@
 // Fiches mal rangées, corrigées une par une : identifiant -> bon rayon, ou null pour un accessoire qui n'a pas sa place sur le site (audit V3, 1/01/2027).
 // Appliqué une fois par scripts/ranger-fiches.mjs, puis respecté par les relevés (garder.mjs, collect.mjs, tri-catalogue.mjs) : une fiche corrigée
 // ne retourne pas dans son ancien rayon, un accessoire retiré ne revient pas. Les familles entières se règlent dans categories-flux.mjs et listes.mjs.
+// Codes-barres que bol a attachés à l'annonce d'un autre produit (scripts/autre-produit.mjs ; adresses lues une à une le 1/01/2027) : pulls Penn Ink sous
+// quatre batteries Fresh 'n Rebel, téléviseur Samsung sous un MacBook, chandelles de garage sous une plaque, canapé sous un matelas, taque au gaz sous un
+// congélateur. La fiche bol est retirée, et bol n'est plus interrogé par ce code sur les fiches des autres magasins (api/fiches, market.ts).
+export const CODES_BOL_FAUX = ["8720249811671", "8720249811688", "8720249811695", "8720249811701", "0194252056196", "5407006730835", "4255914400620", "8717202125289"];
 const M = (rayon, ...ids) => ids.map((id) => [id, rayon]);
 export const RANGEMENT = Object.fromEntries([
   // Claviers d'iPad et tablettes graphiques à brancher, rangés dans les tablettes. Le Wacom MovinkPad 11 (Android, autonome) y reste.
@@ -49,11 +53,17 @@ export const RANGEMENT = Object.fromEntries([
   // Deux annonces bol sous un code-barres : la fiche « iPhone 17 256 Go Sage » portait le code du 512 Go Blanc (Vanden Borre, Coolblue et Joybuy d'accord),
   // et son prix passait de 908 à 1 370 €. Le 512 Go Blanc renaît du flux Vanden Borre, le 256 Go Sage a déjà sa fiche.
   ...M(null, "bol-0195950644784"),
+  ...M(null, ...CODES_BOL_FAUX.map((e) => `bol-${e}`)),
 ]);
 // Fiche retirée qui a un remplaçant exact : son adresse mène à cette fiche plutôt qu'à son rayon.
-export const REMPLACANTS = { "bol-0195950644784": "coolblue-969425" };
+export const REMPLACANTS = {
+  "bol-0195950644784": "coolblue-969425",
+  // Batteries vendues par Vanden Borre : sa fiche reprend l'adresse de la fiche bol.
+  ...Object.fromEntries(["8720249811671", "8720249811688", "8720249811695", "8720249811701"].map((e) => [`bol-${e}`, `vandenborre-${e}`])),
+};
 // Listes bol : un écran ou un portable y passe parmi les smartphones. Le type écrit en tête du nom l'emporte sur la liste.
 const TETES = [[/^moniteur d[’']ordinateur\b/i, "ecrans"], [/^ordinateur portable\b/i, "ordinateurs-portables"]];
 export const rayonBol = (id, nom, liste) => RANGEMENT[id] ?? TETES.find(([re]) => re.test(nom))?.[1] ?? liste;
-// Nom bol réduit à la console : le jeu A.O.T. 3 s'affichait « Nintendo Switch 2 » à 62,19 €. Nom lu dans l'adresse de la page bol.
-export const NOMS = { "bol-5060327538520": "A.O.T. 3, Nintendo Switch 2" };
+// Noms bol faux, remplacés par celui lu dans l'adresse de la page bol : le jeu A.O.T. 3 s'affichait « Nintendo Switch 2 » à 62,19 €, et la balance
+// Soehnle s'appelait « Michelino Marmite à soupe ».
+export const NOMS = { "bol-5060327538520": "A.O.T. 3, Nintendo Switch 2", "bol-4006501615152": "Soehnle Page Compact 300 balance de cuisine électronique, noir" };

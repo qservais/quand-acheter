@@ -70,3 +70,15 @@ test("page néerlandaise du flux : gardée sur l'offre, et sur la fiche Vanden B
   const o = lire("offers.json").offers["coolblue-2"].dreamland; assert.equal(o.u, "https://www.dreamland.be/fr/produits/y/1"); assert.equal(o.n, "https://www.dreamland.be/nl/producten/y/1");
   assert.deepEqual(lire("nl.json").p["vandenborre-5000000000032"], [null, "tv/v"]);
 });
+
+test("code-barres attaché par bol à une autre annonce : ni prix sur la fiche bol, ni offre ailleurs", () => {
+  const { data, lancer, lire } = monter(), F = path.join(path.dirname(data), "flux", "bol-flux.json"), x = JSON.parse(fs.readFileSync(F, "utf8")), pull = "https://www.bol.com/be/nl/p/penn-ink-sweater-bruin-dames-maat-s/9300000000000/";
+  const fiche = (id, merchant, gtin) => fs.writeFileSync(path.join(data, "products", `${id}.json`), JSON.stringify({ id, slug: id, merchant, url: "https://www.bol.com/be/fr/p/penn-ink-pull-marron/9300000000000/", category: "powerbanks", name: "Fresh 'N Rebel 5000 Magn Dreamy Lilac", gtin, firstSeen: HIER, history: [{ d: HIER, p: 30, s: 1 }], lastSeen: HIER }));
+  fiche("bol-5000000000049", "bol", "5000000000049"); fiche("vandenborre-5000000000056", "vandenborre", "5000000000056");
+  const o = lire("offers.json"); o.offers["vandenborre-5000000000056"] = { bol: { u: pull, p: 29, s: 1, d: HIER, h: [[HIER, 29]] } }; fs.writeFileSync(path.join(data, "offers.json"), JSON.stringify(o));
+  x.p["5000000000049"] = [29.99, "P", pull]; x.p["5000000000056"] = [34.99, "B", pull]; fs.writeFileSync(F, JSON.stringify(x));
+  const r = lancer(); assert.equal(r.status, 0, r.stderr);
+  assert.deepEqual(lire("products/bol-5000000000049.json").history, [{ d: HIER, p: 30, s: 1 }]);
+  assert.equal(lire("offers.json").offers["vandenborre-5000000000056"].bol, undefined); assert.equal(lire("bol.json")["vandenborre-5000000000056"], undefined);
+  assert.match(r.stdout, /2 codes-barres attachés par bol à un autre produit/);
+});

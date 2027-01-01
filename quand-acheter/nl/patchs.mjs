@@ -34,7 +34,7 @@ export const PATCHS = [
   ["src/lib/data.ts", "lienRemunere(p.merchant, offreFr(p.url))", "lienRemunere(p.merchant, p.url)"],
   ["src/lib/data.ts", "import { offreFr } from \"../../config/langues.mjs\";\n", ""],
   ["src/lib/offers.ts", "import { offreFr } from", "import { offreNl } from"],
-  ["src/app/api/fiches/[k]/route.ts", "[p.slug, p.gtin ? [p.name, p.history.at(-1)!.p, p.gtin] : [p.name, p.history.at(-1)!.p]]", "[p.slug, p.fr]"],
+  ["src/app/api/fiches/[k]/route.ts", "[p.slug, p.gtin && bolJuste(p.gtin) ? [p.name, p.history.at(-1)!.p, p.gtin] : [p.name, p.history.at(-1)!.p]]", "[p.slug, p.fr]"],
   ["src/app/layout.tsx", "preferences/source?q=quandacheter.com", "preferences/source?q=wanneerkopen.com"],
   ["src/app/rappel/[file]/route.ts", "@quandacheter.com", "@wanneerkopen.com"],
   ["src/app/rappel/[file]/route.ts", "//QuandAcheter//Rappel//FR", "//WanneerKopen//Herinnering//NL"],

@@ -5,7 +5,7 @@
 (function () {
   var d = document, TAG = "quandachete0c-21", AMAZON = true, // Amazon.fr actif (compte Partenaires français) ; false le masque. Amazon.com.be reste masqué (config/merchants.mjs, AMAZON_MASQUE)
     FR = /^(FR|MC|RE|GP|MQ|GF|YT)$/;
-  var LIVRE = /^(Gomibo|Lotana|Valhalla|Steam|Costway|Amazon\.fr)$/; // magasins suivis qui livrent la France (config/merchants.mjs, livre)
+  var LIVRE = /^(Gomibo|Lotana|Valhalla|Steam|Costway|Brickworld|Amazon\.fr)$/; // magasins suivis qui livrent la France (config/merchants.mjs, livre)
   if (d.documentElement.lang !== "fr-BE" || location.pathname.indexOf("/fr/") === 0) return;
   function appliquer(p) {
     if (!FR.test(p)) return;
@@ -31,12 +31,22 @@
     d.querySelectorAll('.pp-else a[data-m="MediaMarkt"], .pp-else a[data-m="Alternate"], .pp-else a[data-m="Bol"]').forEach(function (a) { a.parentNode.hidden = true; });
     d.documentElement.dataset.pays = "fr";
     // Pages « Quand acheter » : un bouton vers un magasin qui ne livre pas la France devient une recherche du modèle sur Amazon.fr ; le prix affiché reste belge, on le dit.
-    d.querySelectorAll(".qa-3 a.qa-go").forEach(function (a) {
+    // Le bouton principal (.qa-dec) compte autant que ceux de la colonne (.qa-3) : il restait sur un magasin belge jusqu'au 1/01/2027.
+    function versAmazon(a, nom) {
+      a.href = "https://www.amazon.fr/s?k=" + encodeURIComponent(nom) + "&tag=" + TAG;
+      a.rel = "sponsored nofollow noopener"; a.dataset.m = "Amazon.fr"; a.setAttribute("aria-label", "Chercher " + nom + " chez Amazon.fr");
+    }
+    d.querySelectorAll(".qa-3 a.qa-go, .qa-dec a.qa-go").forEach(function (a) {
       var nom = a.parentNode.querySelector("b"), prix = a.parentNode.querySelector("small");
       if (!AMAZON || !nom || LIVRE.test(a.dataset.m)) return;
-      a.href = "https://www.amazon.fr/s?k=" + encodeURIComponent(nom.textContent) + "&tag=" + TAG;
-      a.rel = "sponsored nofollow noopener"; a.dataset.m = "Amazon.fr"; a.textContent = "Amazon.fr ↗"; a.setAttribute("aria-label", "Chercher " + nom.textContent + " chez Amazon.fr");
+      versAmazon(a, nom.textContent); a.textContent = a.closest(".qa-dec") ? "Chercher chez Amazon.fr ↗" : "Amazon.fr ↗";
       if (prix) prix.append(" en Belgique");
+    });
+    // Boutons sous les cartes des baisses, des soldes, des guides et des duels (src/components/VoirMagasin.tsx) : le nom du produit est dans le libellé.
+    d.querySelectorAll("a.voir-mag").forEach(function (a) {
+      var m = /^Voir chez .+? : (.+) \(nouvel onglet\)$/.exec(a.getAttribute("aria-label") || "") || /^Voir (.+) chez /.exec(a.textContent);
+      if (!AMAZON || !m || LIVRE.test(a.dataset.m)) return;
+      versAmazon(a, m[1]); a.textContent = "Chercher chez Amazon.fr ↗";
     });
     // Fiches : Amazon.fr juste avant la liste des magasins belges, et dans la barre d'achat (fixe au téléphone, .buybar ; sous le titre à l'ordinateur, .pp-achat).
     // Éléments ajoutés à côté de ceux de React, jamais modifiés dedans.

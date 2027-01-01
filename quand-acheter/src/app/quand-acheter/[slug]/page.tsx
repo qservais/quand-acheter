@@ -21,7 +21,7 @@ import QuandSilo from "@/components/QuandSilo";
 import { estApple, HUB, PARENT, suivies } from "@/lib/apple";
 import { estTv } from "@/lib/tv-silo";
 // offreFiable reçoit toujours l’offre affichée par la page (variante France : offres livrables en France, france/patchs.mjs).
-import { auPlusBas, offreFiable } from "@/lib/prix-fiable";
+import { auPlusBas, offreFiable, statutDe } from "@/lib/prix-fiable";
 import { pouces } from "@/lib/facings/tech/lire";
 import { LANGUE } from "@/lib/langue";
 import { PAYS } from "@/lib/pays-site";
@@ -65,7 +65,7 @@ const accroche = (all: ReturnType<typeof rows>, connues = false) => { const neuf
 // Une annonce isolée d'un vendeur tiers de bol (un iPad de 2014 « neuf » à 130 €) ne passe plus devant ; elle complète la liste s'il manque des modèles.
 // Seul bol a des vendeurs tiers : l'offre unique d'un magasin en direct (DreamLand, Coolblue, LG…) n'est pas « isolée ». Sinon la page PS5 annonçait 1 089 € chez bol au-dessus d'un tableau à 499,99 € chez DreamLand.
 const entrees = (tete: Row[]) => tete.map((x) => ({ p: x.p, o: best(x.p) })).filter((y) => y.o.stock && offreFiable(y.p, y.o) && !USAGE.test(y.p.name))
-  .map((y) => ({ ...y, n: offers(y.p).length > 1 || y.o.id !== "bol" ? 0 : 1 })).sort((a, b) => a.n - b.n || a.o.price - b.o.price);
+  .map((y) => ({ ...y, n: 0 })).sort((a, b) => a.n - b.n || a.o.price - b.o.price);
 // Le « dès … » (titre, description, fourchette « Prix ») : la première offre d'entrée, celle de la phrase-réponse, avec sa date, si elle peut porter une accroche
 // (accroche : pas plus de 1,5 fois le plus bas connu ; silo Galaxy S, fiche connue) ; sinon la page ne donne aucun « dès … ».
 const entreeDes = (tete: Row[], connues: boolean) => { const e = entrees(tete)[0]; return e && accroche(tete, connues).some((x) => x.p.id === e.p.id) ? e : undefined; };
@@ -122,8 +122,8 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const suivisDabord = entrees(tete);
   const moins = suivisDabord[0];
   // Une annonce isolée moins chère existe : on le dit (FAQ et sous le bloc), sans la mettre en avant.
-  const isolee = moins && moins.n === 0 ? suivisDabord.filter((y) => y.n === 1 && y.o.price < moins.o.price).sort((a, b) => a.o.price - b.o.price)[0] : undefined;
-  const noteIsolee = isolee ? ` Une annonce isolée, chez un seul magasin, démarre à ${eur(isolee.o.price)} chez ${isolee.o.name} : vérifiez le modèle avant d’acheter.` : "";
+  const isolee = moins ? tete.map((x) => ({ p: x.p, o: best(x.p), n: 1 })).filter((y) => y.o.stock && !USAGE.test(y.p.name) && y.o.price < moins.o.price && statutDe(y.p, y.o).statut === "a-confirmer" && statutDe(y.p, y.o).raison !== "ancien").sort((a, b) => a.o.price - b.o.price)[0] : undefined; // prix à confirmer (lib/statut-prix) : montré à part, jamais caché, quel que soit le magasin
+  const noteIsolee = isolee ? ` Un prix moins cher, relevé depuis trop peu de jours pour être confirmé, démarre à ${eur(isolee.o.price)} chez ${isolee.o.name} : vérifiez le modèle avant d’acheter.` : "";
   // Phrase-réponse (lib/reponse-prix) : l'offre de « Les moins chers en stock » et de la FAQ, le plus bas de la famille ; sans offre fiable, le dernier prix relevé.
   const der = moins ? undefined : tete.filter((x) => !USAGE.test(x.p.name)).map((x) => ({ x, h: x.p.history.at(-1)! })).sort((a, b) => b.h.d.localeCompare(a.h.d) || a.h.p - b.h.p)[0];
   const rep = reponse({ un: f.one, jour: date(moins ? moins.o.date : day), offre: moins && { prix: eur(moins.o.price), magasin: moins.o.name, modele: modeleCourt(moins.p.name) }, isolee: isolee && { prix: eur(isolee.o.price), magasin: isolee.o.name },
@@ -159,7 +159,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const trois = (() => { const vus = new Set<string>(); return suivisDabord.filter((y) => y.p.image)
     .filter((y) => { const k = split(y.p.name, y.p.brand).base.toLowerCase(); return !vus.has(k) && !!vus.add(k); }).slice(0, 12); })();
   // Bloc de décision : le moins cher en neuf (moins), comparé à son propre plus bas ; le plus bas d'un autre modèle de la famille reste un repère, jamais un écart.
-  const cle = (p: Row["p"]) => split(p.name, p.brand).base.toLowerCase(), autres = moins ? trois.filter((y) => cle(y.p) !== cle(moins.p) && !(y.n === 1 && y.o.price < moins.o.price)).slice(0, 3) : [];
+  const cle = (p: Row["p"]) => split(p.name, p.brand).base.toLowerCase(), autres = moins ? trois.filter((y) => cle(y.p) !== cle(moins.p) ).slice(0, 3) : [];
   const suivi = (p: Row["p"], o: ReturnType<typeof best>) => { const x = all.find((y) => y.p.id === p.id), b = plusBas(p, o); return x?.known && !b.jour ? { ...b, k: o.price / b.p - 1 } : undefined; };
   const sm = moins && suivi(moins.p, moins.o);
   const sib = families.filter((x) => x.cat === f.cat && x.slug !== f.slug && indexee(x)), guides = GUIDES.filter((g) => g.cat === f.cat && guideOk(g)).slice(0, 4);
@@ -172,12 +172,12 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     <div className="qa-top"><div className="qa-l">
     <h1 className="qa-h1">Quand acheter {f.one}{"\u00a0"}?</h1>
     {moins ? <section id="qa-prix" className="qa-dec" aria-label="Prix du jour">
-      <p className="qa-px"><small>{isolee ? "Meilleur prix neuf hors annonce isolée, relevé le" : "Meilleur prix neuf, relevé le"} <time dateTime={moins.o.date}>{date(moins.o.date)}</time></small><strong>{eur(moins.o.price)}</strong></p>
+      <p className="qa-px"><small>{isolee ? "Meilleur prix neuf confirmé, relevé le" : "Meilleur prix neuf, relevé le"} <time dateTime={moins.o.date}>{date(moins.o.date)}</time></small><strong>{eur(moins.o.price)}</strong></p>
       <a className="qa-mod" href={`/produit/${moins.p.slug}/`}>{moins.p.image && <img src={moins.p.image} srcSet={set(moins.p.image)} sizes="72px" alt="" width={72} height={72} />}<span><b>{brief(moins.p.name, 64)}</b><small>chez {moins.o.name}</small></span></a>
       {moins.o.url && <a className="qa-go" href={moins.o.url} rel={`${moins.o.aff ? "sponsored " : ""}nofollow noopener`} target="_blank" data-m={moins.o.name} data-z="quand">Voir chez {moins.o.name} ↗</a>}
       <dl><div><dt>Plus bas de ce modèle</dt><dd>{sm ? <><b>{eur(sm.p)}</b> <small>le {date(sm.d)}, chez {merchant(moins.p.merchant).name}</small> <em>{sm.k < 0.005 ? "prix du jour au même niveau" : `+${Math.round(sm.k * 100)} % aujourd’hui`}</em></> : <small>Historique trop court pour comparer, suivi depuis le {date(moins.p.history[0].d)}</small>}</dd></div>
         {floor && floor.p.id !== moins.p.id && <div><dt>Plus bas de la famille</dt><dd><b>{eur(floor.lo)}</b> <small>le {date(floor.low.d)}, pour un autre modèle : {brief(floor.p.name, 48)}{all.some((x) => x.lo < floor.lo) && ", parmi les modèles suivis depuis deux semaines"}</small></dd></div>}
-        {isolee && <div><dt>Annonce isolée, à vérifier</dt><dd><b>{eur(isolee.o.price)}</b> <small>chez {isolee.o.name}, un seul magasin : {brief(isolee.p.name, 48)}</small></dd></div>}</dl>
+        {isolee && <div><dt>Prix à confirmer</dt><dd><b>{eur(isolee.o.price)}</b> <small>chez {isolee.o.name}, relevé depuis peu : {brief(isolee.p.name, 48)}</small></dd></div>}</dl>
       {[moins, ...autres].some((x) => x.o.aff) && <p className="muted">Liens rémunérés : certains magasins nous versent une commission, sans changer votre prix.</p>}
     </section> : null}
     {v && <p className="qa-vd"><em className={v.bon ? undefined : "rz-att"}>{v.texte}</em> <small>(repère habituel)</small></p>}
@@ -191,7 +191,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       {/* Accès direct au magasin (data-z="quand" : clics comptés dans le pilote) ; la carte mène toujours à la fiche et à son historique. */}
       <ol role="list">{autres.map(({ p, o }) => { const h = suivi(p, o); return <li key={p.id}><a href={`/produit/${p.slug}/`}><img src={p.image!} srcSet={set(p.image!)} sizes="80px" alt="" width={80} height={80} /><span><b>{brief(p.name, 64)}</b><small><strong>{eur(o.price)}</strong> chez {o.name}</small><small>{h ? `Son plus bas : ${eur(h.p)}, le ${court(h.d)}` : `Suivi depuis le ${court(p.history[0].d)}`}</small></span></a>{o.url && <a className="qa-go" href={o.url} rel={`${o.aff ? "sponsored " : ""}nofollow noopener`} target="_blank" data-m={o.name} data-z="quand" aria-label={`Voir chez ${o.name}`}>Voir ↗</a>}</li>; })}</ol>
       <p className="muted">Prix du <time dateTime={day}>{date(day)}</time>, en neuf.</p>
-      {isolee && <p className="muted">D’abord les modèles vendus par plusieurs magasins.</p>}</aside>}
+      {isolee && <p className="muted">D’abord les prix confirmés par plusieurs relevés.</p>}</aside>}
     </div>
     <BlocSilos f={f} />
     <SmartphonesFille f={f} />

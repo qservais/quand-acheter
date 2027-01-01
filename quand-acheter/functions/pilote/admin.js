@@ -957,7 +957,7 @@ async function gscMatin() {
 }
 
 /* Revenus : une ligne par partenaire. Ce qui manque est dit (« à saisir », « pas encore branché »…), jamais compté à zéro. */
-function lignesRevenus(s, a, d, z, erreurs) {
+function lignesRevenus(s, a, d, z, f, erreurs) {
   const l = [], conv = (v, c) => (v != null && c ? pc(v, c) : null);
   for (const m of ["BE", "FR"]) {
     const r = z?.releves?.find((x) => x.magasin === m), nom = m === "FR" ? "Amazon.fr" : "Amazon.com.be";
@@ -980,7 +980,8 @@ function lignesRevenus(s, a, d, z, erreurs) {
     for (const q of p.values()) l.push({ ...q, conv: conv(q.ventes, q.clics) });
     if (!p.size) l.push({ nom: "Daisycon", sous: "Lotana, LEGO… : aucun programme accepté", clics: null, ventes: 0, com: 0 });
   } else l.push({ nom: "Daisycon", sous: "Lotana, LEGO…", note: d?.erreur ?? (d ? (d.configure === false ? "pas de clé" : "à connecter (onglet Ventes)") : "lecture impossible") });
-  l.push({ nom: "Costway", sous: "Effinity : seuls les flux produits sont lus", note: "pas encore branché" });
+  l.push(f?.configure && !f.erreur ? { nom: "Costway", sous: "Effinity", clics: f.clics, ventes: f.ventes, com: f.commission, conv: conv(f.ventes, f.clics) }
+    : { nom: "Costway", sous: "Effinity", note: f?.erreur ?? (f ? "pas de clé" : erreurs.effinity ?? "lecture impossible") });
   return l;
 }
 
@@ -988,8 +989,8 @@ async function apercu() {
   for (const id of ["#revenus", "#google", "#marchands", "#pages", "#sources"]) $(id).replaceChildren(...squelette(18, 4));
   $("#kpis").replaceChildren(...Array.from({ length: 4 }, () => el("div", { classe: "carte kpi" }, ...squelette(18, 2))));
   $("#courbe").replaceChildren(...squelette(18, 6));
-  const [st, aw, dc, am, gs] = await Promise.allSettled([source("/pilote/stats"), source("/pilote/awin"), source("/pilote/daisycon"), source("/pilote/amazon"), gscMatin()]);
-  const s = st.value, l = lignesRevenus(s, aw.value, dc.value, am.value, { awin: aw.reason?.message });
+  const [st, aw, dc, am, gs, ef] = await Promise.allSettled([source("/pilote/stats"), source("/pilote/awin"), source("/pilote/daisycon"), source("/pilote/amazon"), gscMatin(), source("/pilote/effinity")]);
+  const s = st.value, l = lignesRevenus(s, aw.value, dc.value, am.value, ef.value, { awin: aw.reason?.message, effinity: ef.reason?.message });
   const connues = l.filter((x) => x.com != null), manquent = l.filter((x) => x.com == null).map((x) => x.nom);
   const total = Math.round(connues.reduce((t, x) => t + (Number(x.com) || 0), 0) * 100) / 100, ventes = connues.reduce((t, x) => t + (Number(x.ventes) || 0), 0);
   const t = tableau([["Partenaire"], ["Clics", "n"], ["Ventes", "n"], ["Conv.", "n"], ["Commission", "n"]], l.map((x) => [

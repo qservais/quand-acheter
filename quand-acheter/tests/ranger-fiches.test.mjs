@@ -20,6 +20,8 @@ test("fiches rangées, accessoires retirés avec redirection, second passage san
   fiche("coolblue-917061", "tablettes", "Apple Magic Keyboard Folio iPad"); // d'après config/rangement.mjs
   fiche("coolblue-894008", "televiseurs", "Vogel's Comfort 3465 OLED"); // accessoire
   fiche("bol-0195950644784", "smartphones", "iPhone 17 256 Go Sage"); fiche("coolblue-969425", "smartphones", "Apple iPhone 17 256 Go Vert"); // retirée au profit de son remplaçant
+  // Le remplaçant reprend l'adresse de la fiche retirée : pas de redirection vers elle-même.
+  for (const [id, merchant] of [["bol-8720249811671", "bol"], ["vandenborre-8720249811671", "vandenborre"]]) fs.writeFileSync(path.join(data, "products", `${id}.json`), JSON.stringify({ id, slug: "batterie-9811671", merchant, url: "u", category: "powerbanks", name: "Batterie", gtin: "8720249811671", history: h, lastSeen: "2026-12-30" }));
   const u = path.join(data, "products", "coolblue-834911.json"); fs.writeFileSync(u, fs.readFileSync(u, "utf8").replace(`"gtin":null`, `"gtin":"205702018063705371"`));
   fiche("coolblue-4", "frigos-inconnu", "Hors du catalogue");
   for (const [f, v] of Object.entries({ offers: { seen: {}, map: {}, offers: { "coolblue-894008": { bol: {} } } }, anciens: {}, archives: { vu: {} }, bol: {}, nl: { rayons: {}, p: {} }, photos: {} })) fs.writeFileSync(path.join(data, `${f}.json`), JSON.stringify(v));
@@ -31,6 +33,7 @@ test("fiches rangées, accessoires retirés avec redirection, second passage san
   assert.equal(lire("data/products/coolblue-917061.json").category, "claviers-souris"); assert.equal(lire("data/products/coolblue-4.json").category, "frigos-inconnu");
   assert.ok(!fs.existsSync(path.join(data, "products", "coolblue-894008.json"))); assert.deepEqual(lire("data/offers.json").offers, {});
   const { fiches: F } = lire("worker/retires.json"); assert.equal(F.rayons[F.be["produit-coolblue-894008"]], "televiseurs"); assert.equal(F.be["produit-bol-0195950644784"], "produit-coolblue-969425"); assert.equal(F.be["tres-vieille"], F.be["produit-coolblue-894008"]);
+  assert.equal(F.be["batterie-9811671"], undefined); assert.ok(Object.entries({ ...F.be, ...F.nl }).every(([x, y]) => x !== y)); assert.ok(!fs.existsSync(path.join(data, "products", "bol-8720249811671.json")));
   assert.match(lancer(), /0 déplacées, 0 retirées/);
 });
 test("relevés : une fiche corrigée garde son rayon, un accessoire retiré ne revient pas", async () => {

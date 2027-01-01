@@ -1,4 +1,4 @@
-// Un robots.txt illisible doit dire pourquoi : refus du magasin (403) ou serveur qui ne répond pas. Sans motif, Vanden Borre est resté trois jours sans explication.
+// Un robots.txt illisible doit dire pourquoi : refus du magasin (403) ou serveur qui ne répond pas. Sans motif, une panne de trois jours est restée sans explication (Vanden Borre, 30/12/2026).
 import test from "node:test";
 import assert from "node:assert/strict";
 import http from "node:http";

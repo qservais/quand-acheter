@@ -24,3 +24,10 @@ test("unités et couleurs françaises restées dans un nom néerlandais", async 
   assert.equal(frNl("Samsung Galaxy Z Fold7 5G, 512 Go, Jet de jais"), "Samsung Galaxy Z Fold7 5G, 512GB, Jetzwart"); assert.equal(frNl("Smeg Jaren 50 Rose"), "Smeg Jaren 50 Roze");
   for (const x of ["Lenovo Legion Go S, Ryzen Z2 Go", "Apple Watch Rose Gold", "2 to 4 Spelers"]) assert.equal(frNl(x), x);
 });
+test("nom crié en capitales : l'écriture habituelle revient, les sigles et les références restent", async () => {
+  await import("../scripts/charge-ts.mjs"); const { casse } = await import("../src/lib/casse.ts");
+  assert.equal(casse("APPLE IPHONE 17 PRO 256 GO NOIR"), "Apple iPhone 17 Pro 256 Go Noir");
+  assert.equal(casse("APPLE IPAD AIR M4 (2026) 1TO"), "Apple iPad Air M4 (2026) 1To");
+  assert.equal(casse("SMEG KATE600CEX"), "Smeg KATE600CEX");
+  for (const t of ["ASUS ROG Strix XG27UCMG", "LG OLED AI ROG", "Smeg LVFABBL3", "LG OLED evo C5"]) assert.equal(casse(t), t);
+});

@@ -7,6 +7,7 @@ import { estRemunere, lienRemunere, MERCHANTS, PAS_EN_FRANCE, SEULS_FR } from ".
 import { SELLERS } from "../../config/sellers.mjs";
 import { SEULS_NL } from "../../config/langues.mjs";
 import { couleursFr, motsFr, propre, virguleTete } from "../../config/noms-nl.mjs";
+import { casse } from "./casse";
 import { verdict, type Ailleurs, type Verdict } from "./score";
 import { PAYS } from "./pays-site";
 import { uneParSlug } from "./doublons";
@@ -72,7 +73,7 @@ export function allProducts(): Product[] {
     .map(avecAnciens)
     // Costway interdit l'affichage de ses photos hors de son site (Cross-Origin-Resource-Policy: same-origin) : fiche traitée comme sans photo plutôt qu'une image cassée.
     .map((p) => (p.image && IMAGES_BLOQUEES.test(p.image) ? { ...p, image: null } : p))
-    .filter((p) => !SEULS_NL.has(p.merchant)).map((p) => calme(pending({ ...p, name: propre(p.merchant === "bol" ? nomBol(p) : p.name.replace(/\s+/g, " ")) })))
+    .filter((p) => !SEULS_NL.has(p.merchant)).map((p) => calme(pending({ ...p, name: casse(propre(p.merchant === "bol" ? nomBol(p) : p.name.replace(/\s+/g, " "))) })))
     .filter((p) => p.history?.length)
     .sort((a, b) => a.name.localeCompare(b.name, "fr"));
   // Un relevé peut recréer une seconde fiche pour une adresse déjà prise : une seule est publiée, sans arrêter la construction.

@@ -50,3 +50,7 @@ test("chaque expression de rayon vise un rayon qui existe", async () => {
   const { CATEGORIES } = await import("../config/categories.mjs"), s = new Set(CATEGORIES.map((c) => c.slug)); for (const [r] of MOTS_RAYON) assert.ok(s.has(r), r);
 });
 test("100 requêtes de référence au moins par langue", () => { for (const l of ["fr", "nl"]) assert.ok(readFileSync(new URL(`./recherche/${l}.txt`, import.meta.url), "utf8").split("\n").filter((x) => x && x[0] !== "#").length >= 100, l); });
+test("suite d'un grand rayon : jamais un « plus bas » au-dessus du prix affiché", async () => {
+  const { cartesRayon, DANS_LA_PAGE, suiteRayon } = await import("../src/lib/cartes-rayon.ts"), n = cartesRayon("refrigerateurs").cartes.length, l = suiteRayon("refrigerateurs");
+  assert.equal(l.length, Math.max(0, n - DANS_LA_PAGE + 3)); for (const x of l) assert.ok(x[10] < x[3], x[0]);
+});

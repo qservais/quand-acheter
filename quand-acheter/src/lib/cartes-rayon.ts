@@ -20,6 +20,8 @@ export function cartesRayon(cat: string) {
 // Trois de plus : les « Bon moment » remontés en tête de grille décalent la coupe. Le navigateur écarte ceux que la page montre déjà.
 export function suiteRayon(cat: string): Suite[] {
   const f = facing(cat);
-  return cartesRayon(cat).cartes.slice(DANS_LA_PAGE - 3).map((p): Suite => { const o = best(p), g = groupe(p);
-    return [p.slug, enListe(g ? g.base : p.name, cat).nom, (p.image ?? "").replace("/500x500/", "/300x300/"), o.stock ? o.price : p.v.current, marqueDe(p), !o.stock ? 0 : p.v.label === "Prix à confirmer" ? 2 : 1, Math.round((p.v.current / Math.max(...p.history.map((h) => h.p)) - 1) * 1000), f?.reperes ? etiquettes(f, cat, p) : "", o.stock ? o.name : "", g ? g.list.length : 1, p.v.minAll]; });
+  return cartesRayon(cat).cartes.slice(DANS_LA_PAGE - 3).map((p): Suite => { const o = best(p), g = groupe(p), prix = o.stock ? o.price : p.v.current, nom = enListe(g ? g.base : p.name, cat).nom;
+    // Même preuve que ProductCard : le plus bas relevé seulement s'il est sous le prix affiché ; sinon « au plus bas » (-1) ou « stable » (0).
+    const bas = Math.round(p.v.minAll * 100) < Math.round(prix * 100) ? p.v.minAll : p.history.every((h) => Math.abs(h.p / prix - 1) < 0.01) ? 0 : -1;
+    return [p.slug, nom, (p.image ?? "").replace("/500x500/", "/300x300/"), prix, marqueDe(p), !o.stock ? 0 : p.v.label === "Prix à confirmer" ? 2 : 1, Math.round((p.v.current / Math.max(...p.history.map((h) => h.p)) - 1) * 1000), f?.reperes ? etiquettes(f, cat, p) : "", o.stock ? o.name : "", g ? g.list.length : 1, bas, nom === p.name ? "" : p.name]; });
 }

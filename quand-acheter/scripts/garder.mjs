@@ -39,7 +39,7 @@ export async function ouvrir(marchands) {
     if (autre && autre !== x.id && P.get(autre)?.merchant !== merchant) { const l = (db.offers[autre] ||= {}), o = l[merchant], h = o?.h ?? []; l[merchant] = { u: x.url, ...(o?.n && o.u === x.url ? { n: o.n } : {}), p: x.price, s: x.inStock ? 1 : 0, d: today, h: h.length && h.at(-1)[1] === x.price ? h : [...h, [today, x.price]].slice(-120) }; n.compares++; return; }
     if (autre && autre !== x.id) return; // doublon chez le même marchand
     const rec = P.get(x.id); if (rec?.history.at(-1)?.d === today || (!rec && !neuve)) return;
-    const out = rec ?? { id: x.id, slug: x.slug ?? `${slugify(x.name)}-${x.id.split("-").slice(1).join("")}`, merchant, url: x.url, category, firstSeen: today, history: [] };
+    const out = rec ?? { id: x.id, slug: x.slug ?? `${slugify(x.name)}-${x.id.split("-").slice(1).join("")}`, merchant, url: x.url, category, firstSeen: today, history: x.avant ? [{ ...x.avant, s: 1 }] : [] }; // avant : prix du même flux noté la veille des soldes (scripts/prix-avant-soldes.mjs)
     // Une fiche nommée d'après ses seules cotes (« 177 x 221 x 137 cm », ancien défaut de nomBol) reprend une adresse lisible dès qu'elle a un vrai nom.
     if (rec && COTES_SEULES.test(rec.name) && !COTES_SEULES.test(x.name)) out.slug = `${slugify(x.name)}-${x.id.split("-").slice(1).join("")}`;
     Object.assign(out, { name: x.name, brand: x.brand, image: x.image, gtin: x.gtin, url: x.url, category });

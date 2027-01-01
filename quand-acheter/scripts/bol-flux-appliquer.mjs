@@ -115,6 +115,10 @@ if (ageC < 26) {
   const NLF = path.join(DATA, "nl.json"), nl = await lire(NLF, { rayons: {}, p: {} }), crees = {};
   // Plafond par jour (l'étape repasse dans la journée, flux-journee.yml) : les fiches de ces marchands nées aujourd'hui comptent déjà.
   const marchands = new Set(Object.values(PAR_MID)), deja = [...TOUT.values()].filter((r) => r.firstSeen === today && marchands.has(r.merchant)).length;
+  // Produits sans fiche qui ont baissé d'au moins 5 % depuis la veille des soldes (data/avant-soldes.json, scripts/prix-avant-soldes.mjs) : leurs fiches
+  // d'abord, hors du plafond du jour (FLUX_SOLDES en plus), avec ce prix comme premier relevé. Sans effet plus de 31 jours après cette veille.
+  const veille = await lire(path.join(DATA, "avant-soldes.json"), { d: "", p: {} }), enSoldes = today > veille.d && Date.parse(today) - Date.parse(veille.d || 0) <= 31 * 864e5, PLUS = Number(process.env.FLUX_SOLDES ?? 600);
+  const avant = (id, p) => enSoldes && veille.p[id] > 0 && p <= veille.p[id] * 0.95 ? { d: veille.d, p: veille.p[id] } : null;
   let relies = 0, codes = 0, prix = 0, total = 0, marques = 0, doublons = 0;
   for (const [mid, lignes] of Object.entries(cat.c)) {
     const m = MERCHANTS.find((x) => x.id === PAR_MID[mid]); if (!m || m.requestOnly || m.sansCreation && !m.creerDans || !m.productUrl) continue;
@@ -136,13 +140,14 @@ if (ageC < 26) {
         continue;
       }
       if (t.etat !== "candidat") continue;
-      (attente[t.rayon] ||= []).push({ id: t.id, name: nom, brand: marque || null, image: image.replace(/\/max\/\d+x\d+\//, "/500x500/"), gtin: t.g13 ?? t.ean, url, price: p, inStock: true, nl: cat.nl?.[brut] ?? null, ...(t.g13 ? { slug: `${slugify(nom)}-${t.g13.slice(-7)}` } : {}) });
+      (attente[t.rayon] ||= []).push({ id: t.id, name: nom, brand: marque || null, image: image.replace(/\/max\/\d+x\d+\//, "/500x500/"), gtin: t.g13 ?? t.ean, url, price: p, inStock: true, nl: cat.nl?.[brut] ?? null, avant: avant(t.id, p), ...(t.g13 ? { slug: `${slugify(nom)}-${t.g13.slice(-7)}` } : {}) });
     }
     // Un produit par rayon à tour de rôle : les créations du jour ne vont pas toutes au même rayon.
-    for (let tour = true; tour && deja + total < NB;) {
+    for (const l of Object.values(attente)) l.sort((a, b) => Number(!!b.avant) - Number(!!a.avant));
+    for (let tour = true; tour && deja + total < NB + PLUS;) {
       tour = false;
       for (const [k, l] of Object.entries(attente)) {
-        const cle = `${m.id}/${k}`; if (deja + total >= NB) break; if (!l.length || (parRayon[cle] ?? 0) >= (MAX[k] ?? 80)) continue;
+        const cle = `${m.id}/${k}`; if (deja + total >= (l[0]?.avant ? NB + PLUS : NB)) continue; if (!l.length || (parRayon[cle] ?? 0) >= (MAX[k] ?? 80)) continue;
         const x = l.shift(), avant = n.neufs; tour = true;
         await garder(x, m.id, k); if (n.neufs === avant) continue;
         total++; parRayon[cle] = (parRayon[cle] ?? 0) + 1; crees[k] = (crees[k] ?? 0) + 1; if (x.gtin) pris.set(code(x.gtin), x.id);

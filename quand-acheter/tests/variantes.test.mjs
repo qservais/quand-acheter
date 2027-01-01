@@ -30,6 +30,7 @@ test("couleurs des marchands : anglais, nuances et suffixes lus, pas de modèle 
   assert.equal(c("Apple iPhone 17 256 Go Sage"), c("APPLE IPHONE 17 256GO SAUGE"));
   assert.equal(c("Apple Watch Series 11 46 mm Noir de Jais", "montres-connectees"), "Noir de jais");
   assert.equal(k("SAMSUNG GALAXY S26 ULTRA 5G 512GB COBALT VIOLET", S), k("Samsung Galaxy S26 Ultra 256 Go Noir 5G", S));
+  assert.equal(k("Apple iPhone 16 Pro, 128GB, Desert Titanium", S), k("Apple iPhone 16 Pro, 128GB, Noir Titane", S)); assert.equal(k("Apple iPhone 17 256GB Mistblauw", S), k("Apple iPhone 17 256GB Noir", S));
   // Ce qui n'est pas une couleur reste dans le modèle.
   for (const [a, b] of [["Samsung Galaxy A57 128GB Gris 5G Enterprise Edition", "Samsung Galaxy A57 128GB Gris 5G"], ["Google Pixel 10 Pro XL 256 Go Gris 5G", "Google Pixel 10 Pro 256 Go Gris 5G"]]) assert.notEqual(k(a, S), k(b, S));
   assert.equal(lire("Brother LC-3217 Cartouche Cyan", "cartouches-encre").axes.Couleur, undefined);

@@ -19,7 +19,7 @@ import Gaps from "@/components/Gaps";
 import { gapList, gaps, kind } from "@/lib/collections";
 import { cyberMonday, nextSales } from "@/lib/events";
 import { duels } from "@/lib/versus";
-import { deals } from "@/lib/deals";
+import { deals, montrable } from "@/lib/deals";
 import { indexees } from "@/lib/indexee";
 // Liens de l’accueil : familles indexées seulement (lib/indexee, seuils de tous les silos).
 const families = indexees();
@@ -40,7 +40,7 @@ function Courbe({ pts }: { pts: { d: string; p: number }[] }) {
 export default function Home() {
   const ps = live().map(withVerdict), stock = ps.filter(inStock), m = new Date().getMonth() + 1;
   const rank = { good: 0, ok: 1, none: 2, wait: 3 };
-  const drops = stock.filter((p) => quote(p).change < 0).sort((a, b) => quote(a).changePct - quote(b).changePct);
+  const drops = stock.filter((p) => quote(p).change < 0 && montrable(p)).sort((a, b) => quote(a).changePct - quote(b).changePct);
   const good = partenairesDabord(uniques(deals.map((x) => x.p))).slice(0, 12);
   const cats = groups[0].list.toSorted((a, b) => Number(b.bestMonths.includes(m)) - Number(a.bestMonths.includes(m)));
   const of = (slug: string) => byCategory(slug).filter((p) => p.image).map(withVerdict).sort((a, b) => Number(inStock(b)) - Number(inStock(a)) || Number(partenaire(b.merchant)) - Number(partenaire(a.merchant)) || Number(PACK.test(a.name)) - Number(PACK.test(b.name)) || rank[a.v.tone] - rank[b.v.tone] || b.v.current - a.v.current);

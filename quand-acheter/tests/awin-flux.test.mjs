@@ -24,3 +24,17 @@ test("flux Awin : « in_stock » (Joybuy) compte comme en stock, « out_of_stock
   const { p } = JSON.parse(fs.readFileSync(path.join(d, "awin-flux.json"), "utf8"));
   assert.deepEqual(Object.fromEntries(Object.keys(CAS).map((s, i) => [s, p[ean(i)]["123930"][1]])), CAS);
 });
+
+test("flux d'un même magasin en deux langues : la page française et la page néerlandaise sont gardées, quel que soit l'ordre des flux", () => {
+  for (const ordre of [["F1", "F2"], ["F2", "F1"]]) {
+    const d = fs.mkdtempSync(path.join(os.tmpdir(), "qa-awin-")), ean = "4000000001000", L = { F1: "french", F2: "dutch" }, U = { F1: "fr/produits", F2: "nl/producten" };
+    fs.writeFileSync(path.join(d, "liste.csv"), "Advertiser ID,Advertiser Name,Feed Name,Language,Membership Status,Datafeed Format,Feed ID,Last Imported,Primary Region,No of products,URL\n" + ordre.map((f) => `16159,DreamLand,${f},${L[f]},active,Google,${f},2026-12-29,BE,1,https://flux.test/${f}`).join("\n") + "\n");
+    for (const f of ordre) fs.writeFileSync(path.join(d, `${f}.csv`), `advertiser_id,title,link,gtin,availability,price,condition\n16159,Produit,https://www.dreamland.be/${U[f]}/a/1,${ean},in_stock,10.00 EUR,new\n`);
+    fs.writeFileSync(path.join(d, "eans.txt"), ean);
+    fs.writeFileSync(path.join(d, "curl"), `#!/bin/sh\nread -r l\ncase "$l" in *feedList*) cat "${d}/liste.csv";; *flux.test/F1*) cat "${d}/F1.csv";; *flux.test/F2*) cat "${d}/F2.csv";; *) exit 22;; esac\n`, { mode: 0o755 });
+    fs.writeFileSync(path.join(d, "sans-reseau.mjs"), "globalThis.fetch = async () => { throw new Error(\"réseau coupé (essai)\"); };\n");
+    const r = spawnSync(process.execPath, ["--import", path.join(d, "sans-reseau.mjs"), SCRIPT], { cwd: d, env: { ...process.env, PATH: `${d}:${process.env.PATH}`, AWIN_FEED_KEY: "essai", AWIN_CACHE: "" }, encoding: "utf8" });
+    assert.equal(r.status, 0, r.stderr);
+    assert.deepEqual(JSON.parse(fs.readFileSync(path.join(d, "awin-flux.json"), "utf8")).p[ean]["16159"], [10, 1, "https://www.dreamland.be/fr/produits/a/1", "https://www.dreamland.be/nl/producten/a/1"]);
+  }
+});

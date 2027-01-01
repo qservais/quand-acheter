@@ -18,3 +18,9 @@ test("les noms à revoir restent rares sur tout le catalogue", () => {
   const { t, l } = audit(); // plafond large (2 %) : un relevé peut amener quelques noms nouveaux, pas une panne de traduction (11,5 % avant le 1/01/2027)
   for (const s of ["fr", "nl"]) assert.ok(l.filter((x) => x.site === s).length < t[s] * 0.02, `${s} : ${l.filter((x) => x.site === s).length} noms à revoir`);
 });
+
+test("unités et couleurs françaises restées dans un nom néerlandais", async () => {
+  const { frNl } = await import("../config/noms-nl.mjs");
+  assert.equal(frNl("Samsung Galaxy Z Fold7 5G, 512 Go, Jet de jais"), "Samsung Galaxy Z Fold7 5G, 512GB, Jetzwart"); assert.equal(frNl("Smeg Jaren 50 Rose"), "Smeg Jaren 50 Roze");
+  for (const x of ["Lenovo Legion Go S, Ryzen Z2 Go", "Apple Watch Rose Gold", "2 to 4 Spelers"]) assert.equal(frNl(x), x);
+});

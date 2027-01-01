@@ -1,3 +1,4 @@
+import { source } from "../types";
 import { byCategory, inStock, type Product } from "@/lib/data";
 import { best } from "@/lib/offers";
 import { lire, type Lu } from "./lire";
@@ -82,7 +83,9 @@ export const RAYONS: Record<string, Rayon> = {
 };
 // Une lecture par produit (le nom ne change pas pendant le rendu).
 const vu = new Map<string, Lu>();
-export const lu = (p: Product) => { let x = vu.get(p.id); if (!x) { x = lire(p); vu.set(p.id, x); } return x; };
+// Ce que la silhouette dit d'un appareil (« Combi », « Encastrable ») : sur la photo des cartes, et des modèles ajoutés par les filtres.
+export const puceTexte = (p: Product) => RAYONS[p.category]?.puce(lu(p))?.filter(Boolean).join(" · ") ?? "";
+export const lu = (p: Product) => { let x = vu.get(p.id); if (!x) { x = lire(source(p)); vu.set(p.id, x); } return x; };
 export const rayonDe = (cat: string) => RAYONS[cat];
 // Place de la case dans le rayon (les inconnus après les autres).
 export const caseDe = (p: Product) => { const r = RAYONS[p.category]; if (!r) return -1; const x = lu(p); return r.cases.findIndex((c) => c.t(x)); };

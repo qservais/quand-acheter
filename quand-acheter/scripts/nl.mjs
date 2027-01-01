@@ -11,7 +11,7 @@ const TEXTES = Object.assign({}, ...["textes.json", ...fs.readdirSync(path.join(
 const { PATCHS, FICHIERS } = await import("../nl/patchs.mjs");
 const SEG = new RegExp(`(?<=(?:^|[^\\\\a-z@.])\\\\?/)(${Object.keys(SEGMENTS).sort((a, b) => b.length - a.length).join("|")})(?=\\\\?/|\\.xml|[?#"\`]|$)`, "g");
 const adresse = (t) => { if (Object.hasOwn(RAYONS, t)) return RAYONS[t]; if (/\s/.test(t) && !t.includes("/")) return t; let x = t.replace(SEG, (s) => SEGMENTS[s]); if (!/\s/.test(x)) for (const [a, b] of MORCEAUX) x = x.replaceAll(a, b); return x; };
-const regex = (t) => t.replace(/\bGo\|To\|GB\|TB\b/g, "Go|To|GB|TB").replace(/\bGo\|To\b(?!\|GB)/g, "Go|To|GB|TB").replace(/\bgo\|to\b/g, "go|to|gb|tb").replace(/\bpouces\?/g, "(?:pouces?|inch)").replace(/\bpouces\b(?!\|)/g, "(?:pouces|inch)").replace(SEG, (s) => SEGMENTS[s]);
+const regex = (t) => t.replace(/\bGo\|To\|GB\|TB\b/g, "Go|To|GB|TB").replace(/\bGo\|To\b(?!\|GB)/g, "Go|To|GB|TB").replace(/\bgo\|to\b/g, "go|to|gb|tb").replace(/\bpouces\?/g, "(?:pouces?|inch)").replace(/\bpouces\b(?![|?])/g, "(?:pouces|inch)").replace(SEG, (s) => SEGMENTS[s]);
 const manque = new Map(), vus = new Set();
 const lettres = (t) => /[A-Za-zÀ-ÿ]{2}|à|^\d+ j$/.test(t.replace(/\{\d+\}/g, ""));
 // Un texte montré au visiteur : phrase, mot accentué ou mot à majuscule initiale. Le reste (classes, clés, codes) n'est pas traduit.

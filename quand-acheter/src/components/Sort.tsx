@@ -15,7 +15,7 @@ function Pick({ name, label, value, options, onChange }: { name: string; label: 
 // Repères propres à un rayon (format, âge, besoin…) : chaque fiche porte les siens dans data-f.
 export type Repere = { id: string; nom: string; opts: Opt[] };
 // Un modèle au-delà des 240 de la page (/api/rayon-suite/<rayon>.json). stock 2 : en stock, prix à confirmer (lib/statut-prix).
-export type Suite = [slug: string, nom: string, image: string, prix: number, marque: string, stock: 0 | 1 | 2, baisse: number, reperes: string, magasin: string, versions: number, plusBas: number, complet: string];
+export type Suite = [slug: string, nom: string, image: string, prix: number, marque: string, stock: 0 | 1 | 2, baisse: number, reperes: string, magasin: string, versions: number, plusBas: number, complet: string, type: string, puce: string];
 const EUR = new Intl.NumberFormat("fr-BE", { style: "currency", currency: "EUR" });
 // Tri et filtres d'un rayon. Sans JavaScript, la liste complète reste dans son ordre d'origine.
 // Les choix vivent dans l'adresse (?tri=prix&marque=Samsung&stock=1&max=300, plus un paramètre par repère) : un rayon filtré se partage,
@@ -90,11 +90,11 @@ export default function Sort({ brands, id, tri: premier, reperes = [], total, su
         <Pick name="f-budget" label="Budget" value={String(max)} onChange={(v) => setMax(Number(v))} options={budgets} />
         {brands.length > 1 && <Pick name="f-marque" label="Marque" value={brand} onChange={setBrand} options={marques} />}
       </div>
-      <div className="fp-end"><button type="button" className="fp-c" onClick={clear} disabled={!on}>Effacer</button><button type="button" className="btn" popoverTarget="filtres" popoverTargetAction="hide" aria-live="polite">{n ? `Voir ${n > 1 ? "les " : ""}${count}` : "Aucun produit"}</button></div>
+      <div className="fp-end"><button type="button" className="fp-c" onClick={clear} disabled={!on}>Effacer</button><button type="button" className="btn" popoverTarget="filtres" popoverTargetAction="hide" aria-live="polite">{n ? n > 1 ? `Voir les ${count}` : `Voir ${count}` : "Aucun produit"}</button></div>
     </div></div>
-    {grille && autres && createPortal(autres.map(([s, nom, img, p, m, st, d, f, mag, v, bas, complet]) => <a key={s} href={`/produit/${s}/`} className="product" title={complet || undefined} hidden data-p={p} data-b={m} data-s={st ? 1 : 0} data-d={d} data-f={f}>
-      <span className="shot">{img && <img src={img} alt="" loading="lazy" decoding="async" width={500} height={500} />}{!st && <span className="tag none">Indisponible</span>}{st === 2 && <span className="tag">Prix à confirmer</span>}</span>
-      <span className="line1"><Name name={nom} note={v > 1 ? `${v} versions` : undefined} /><b>{v > 1 && <small className="des">dès </small>}{EUR.format(p)}</b></span>
+    {grille && autres && createPortal(autres.map(([s, nom, img, p, m, st, d, f, mag, v, bas, complet, type, puce]) => <a key={s} href={`/produit/${s}/`} className="product" title={complet || undefined} hidden data-p={p} data-b={m} data-s={st ? 1 : 0} data-d={d} data-f={f}>
+      <span className="shot">{img && <img src={img} alt="" loading="lazy" decoding="async" width={500} height={500} />}{!st && <span className="tag none">Indisponible</span>}{st === 2 && <span className="tag">Prix à confirmer</span>}{puce && <span className="elg-pu"><b>{puce}</b></span>}</span>
+      <span className="line1"><Name type={type} name={nom} note={v > 1 ? `${v} versions` : undefined} /><b>{v > 1 && <small className="des">dès </small>}{EUR.format(p)}</b></span>
       <span className="pc-bas">{mag && <span className="pc-mag">{mag} · </span>}{bas > 0 ? <><span>Plus bas relevé</span> <b>{EUR.format(bas)}</b></> : <span>{bas ? "Au plus bas relevé" : "Prix stable"}</span>}</span></a>), grille)}
     {plus && n > lim && createPortal(<p className="all"><button type="button" className="btn" onClick={() => setLim(lim + PAS * 2)}>Voir plus <small>{Math.min(lim, n)} sur {n}</small></button></p>, plus)}</>);
 }

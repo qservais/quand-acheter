@@ -18,11 +18,13 @@ export function requetes(langue) {
 // Échantillon régulier, toujours le même pour un même catalogue.
 const pris = (l, n) => { const pas = Math.max(1, Math.floor(l.length / n)); return l.filter((_, i) => i % pas === 0).slice(0, n); };
 export async function moteur() {
-  const { GET } = await src("app/api/recherche.json/route.ts"), brut = await GET().text(), compact = JSON.parse(brut);
+  // Variante France : ses fichiers de recherche sont sous src/app/fr/api/ (lancer depuis .france, langue « fr »).
+  const api = existsSync(path.join(process.cwd(), "src/app/fr/api/recherche.json")) ? "app/fr/api" : "app/api";
+  const { GET } = await src(`${api}/recherche.json/route.ts`), brut = await GET().text(), compact = JSON.parse(brut);
   const { live } = await src("lib/data.ts"), ps = live(), bySlug = new Map(ps.map((p) => [p.slug, p]));
   let poids = { index: brut.length, indexBr: br(brut) }, chercher;
   if (existsSync(path.join(process.cwd(), "src/lib/resultats.ts"))) {
-    const r = await src("lib/resultats.ts"), cod = await (await src("app/api/codes.json/route.ts")).GET().text();
+    const r = await src("lib/resultats.ts"), cod = await (await src(`${api}/codes.json/route.ts`)).GET().text();
     poids = { ...poids, codes: cod.length, codesBr: br(cod) };
     const db = r.ouvrirIndex(compact), idx = r.preparer(db), codes = r.ouvrirCodes(JSON.parse(cod), db);
     chercher = (q) => { const x = r.chercher(q, db, idx, codes); return { list: x.list, exact: x.exact, pages: x.pages }; };

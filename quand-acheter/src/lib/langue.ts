@@ -22,6 +22,9 @@ const noms = () => db ??= (() => { try { return JSON.parse(fs.readFileSync(path.
 const fiche = (slug: string): string | null => { const p = product(slug) as (ReturnType<typeof allProducts>[number] & { fr?: string }) | undefined; if (!p || stale(p) || SEULS_NL.has(p.merchant) || !enNeerlandais(p, noms())) return null;
   // Pas de hreflang du site belge vers une fiche néerlandaise fermée aux moteurs (28 800 fiches pointaient vers une page en noindex).
   if (!nl() && !ouverteNl(p)) return null; return nl() ? p.fr ?? null : slugDe(p, noms()); };
+// Fiche néerlandaise fermée aux moteurs : pas de hreflang, mais le visiteur y va quand même (<meta name="page-nl">, lu par app/layout.tsx) au lieu de tomber sur l'accueil.
+export const ficheNlFermee = (slug: string): string | null => { const p = product(slug); if (nl() || !OUVERT || !p || stale(p) || !enNeerlandais(p, noms()) || ouverteNl(p)) return null;
+  const a = autrePage(`/produit/${slug}/`, true, { rayonOk, fiche: () => slugDe(p, noms()), soldesOk, tcgOk, trancheOk, duel, bfOk }); return a ? SITE_NL + a : null; };
 const rayonOk = (cat: string) => nl() || byCategory(cat).some((p) => enNeerlandais(p, noms()));
 // Page soldes d'un rayon : l'autre site l'a aussi s'il y compte au moins 8 de ces produits (même seuil que lib/soldes).
 const soldesOk = (cat: string) => suivis(cat).filter((p) => nl() ? !SEULS_NL.has(p.merchant) : enNeerlandais(p, noms())).length >= 8;

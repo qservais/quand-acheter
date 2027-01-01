@@ -18,3 +18,9 @@ test("les scripts du visiteur lisent ces adresses", () => {
 test("toute page partagée qui peut se fermer passe par coherent", () => {
   const f = execSync("grep -rlE 'robots: \\{ index' src/app", { encoding: "utf8" }).trim().split("\n").filter((p) => /as share/.test(fs.readFileSync(p, "utf8")));
   assert.ok(f.length > 10); for (const p of f) assert.match(fs.readFileSync(p, "utf8"), /return .*coherent\(|= coherent\(/, p); });
+test("fiche belge : la jumelle néerlandaise fermée reste atteignable par le changement de langue, sans hreflang", () => {
+  const l = fs.readFileSync("src/lib/langue.ts", "utf8"), f = fs.readFileSync("src/app/produit/[slug]/page.tsx", "utf8");
+  assert.match(l, /!nl\(\) && !ouverteNl\(p\)\) return null/); // hreflang : jamais vers une fiche fermée
+  assert.match(f, /nlFermee \? \{ "page-nl": nlFermee \}/);
+  const m = coherent({ alternates: { canonical: "/produit/x/" }, robots: { index: false, follow: true }, other: { "page-nl": "https://wanneerkopen.com/product/x/" } });
+  assert.equal(m.other["page-nl"], "https://wanneerkopen.com/product/x/"); assert.equal(m.alternates.languages, undefined); });

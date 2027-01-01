@@ -12,7 +12,8 @@ import { spawnSync } from "node:child_process";
 import { BORNES, code, prixFiche, vraisemblable } from "./garder.mjs";
 import { cleEan, codeProduit } from "./codes.mjs";
 import { ETATS, VOULUS, contredit, ranger, trier } from "./tri-catalogue.mjs";
-import { RANGEMENT } from "../config/rangement.mjs";
+import { autreProduit } from "./autre-produit.mjs";
+import { CODES_BOL_FAUX, RANGEMENT } from "../config/rangement.mjs";
 import { MERCHANTS, SEULS_FR } from "../config/merchants.mjs";
 import { SEULS_NL } from "../config/langues.mjs";
 /** Lignes du catalogue rangées par marchand, rayon et état ; la somme des lignes est celle du flux. */
@@ -57,6 +58,9 @@ function main() {
   const par = (f, l = fiches.values()) => [...Map.groupBy([...l].filter((r) => f(r)), f).values()].filter((l) => l.length > 1);
   for (const l of par((r) => belge(r) && code(r.gtin))) anomalie("code-barres-repete", 1, l[0], l.map((r) => r.id).join(" "), "vandenborre-doublons.mjs");
   for (const l of par((r) => r.slug)) anomalie("adresse-repetee", 1, l[0], l.map((r) => r.id).join(" "), "vandenborre-doublons.mjs");
+  // Offre bol d'un autre produit : toutes les adresses connues du code-barres (fiche, offre, flux bol) sont comparées au nom de la fiche.
+  const bolFlux = fs.existsSync(path.join(DB, "bol-flux.json")) ? new Map(Object.entries(lire(path.join(DB, "bol-flux.json")).p).map(([e, x]) => [code(e), x[2]])) : new Map();
+  for (const r of fiches.values()) if (belge(r) && r.gtin && Date.now() - Date.parse(r.lastSeen ?? 0) < 10 * 864e5 && !CODES_BOL_FAUX.includes(r.gtin)) { const l = [r.merchant === "bol" ? r.url : offres[r.id]?.bol?.u, bolFlux.get(code(r.gtin))]; if (autreProduit(r, l)) anomalie("bol-autre-produit", 1, r, l.filter(Boolean).at(-1), "CODES_BOL_FAUX (config/rangement.mjs)"); }
   for (const r of fiches.values()) if (r.gtin && !cleEan(r.gtin)) anomalie("code-barres-faux", 2, r, "clé de contrôle fausse", "retirer le code de la fiche");
   for (const [id, l] of Object.entries(offres)) {
     const r = fiches.get(id); if (!r) { A.push({ type: "offre-sans-fiche", gravite: 3, id, marchand: Object.keys(l).join(" "), preuve: "fiche absente", correction: "sans effet sur le site (jamais lue)" }); continue; }

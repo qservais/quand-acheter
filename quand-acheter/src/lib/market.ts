@@ -1,5 +1,6 @@
 import { SITE_URL } from "../../config/site.mjs";
 import { estSuivi } from "../../config/merchants.mjs";
+import { CODES_BOL_FAUX } from "../../config/rangement.mjs";
 import type { Product } from "./data";
 import { ean, liensBoutiques, nomCourt, sansBoutiques } from "./pays";
 import type { Verdict } from "./score";
@@ -11,9 +12,11 @@ export function quote(p: Product & { v: Verdict }): Quote {
 }
 // Le code-barres, quand il est connu, mène au bon modèle.
 // Liens de recherche chez des marchands partenaires (bol, Amazon, boutiques françaises affiliées).
+// Faux : bol a attaché ce code-barres à un autre produit, il y est cherché par son nom.
+export const bolJuste = (gtin?: string | null) => !CODES_BOL_FAUX.includes(gtin ?? "");
 export const sansBol = (cat: string) => cat === "jeux-pc";
 // livre : pays livrés (france/LISEZMOI.md). Amazon.com.be ne livre pas la France. Puis les boutiques françaises qui livrent la Belgique (src/lib/pays.ts).
-export const elsewhere = (name: string, gtin?: string | null, cat = "") => { if (sansBoutiques(cat)) return []; const q = encodeURIComponent(ean(gtin) ?? nomCourt(name)); return [
+export const elsewhere = (name: string, gtin?: string | null, cat = "") => { if (sansBoutiques(cat)) return []; const q = encodeURIComponent((bolJuste(gtin) && ean(gtin)) || nomCourt(name)); return [
   { name: "Bol", aff: true, url: `https://partner.bol.com/click/click?p=2&t=url&s=1565503&f=TXL&url=${encodeURIComponent(`https://www.bol.com/be/fr/s/?searchtext=${q}`)}&name=fiche`, livre: ["BE"] },
   { name: "Amazon.com.be", aff: true, url: `https://www.amazon.com.be/s?k=${encodeURIComponent(nomCourt(name))}&tag=quandacheter-21`, livre: ["BE"] },
   ...liensBoutiques(name, gtin, cat, "BE"),

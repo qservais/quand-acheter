@@ -7,6 +7,7 @@ import { ecrire, lire } from "./fichiers.mjs";
 import { SEULS_NL } from "../config/langues.mjs";
 import { SEULS_FR } from "../config/merchants.mjs";
 import { propre } from "../config/noms-nl.mjs";
+import { autreProduit } from "./autre-produit.mjs";
 const COTES_SEULES = /^([^,]{0,14}, )?\d+(?:[.,]\d+)? x \d+/;
 // QA_DONNEES : dossier de données fabriquées, pour les tests (tests/flux-appliquer.test.mjs).
 export const DATA = process.env.QA_DONNEES || path.join(path.resolve(path.dirname(new URL(import.meta.url).pathname), ".."), "data"), DIR = path.join(DATA, "products");
@@ -34,6 +35,7 @@ export async function ouvrir(marchands) {
     category = merchant === "bol" ? rayonBol(x.id, x.name, category) : RANGEMENT[x.id] ?? category; // fiche corrigée à la main (config/rangement.mjs)
     const autre = x.gtin && trouver(merchant, x.gtin);
     if (autre && autre !== x.id && P.get(autre)?.merchant !== merchant && !vraisemblable(x.price, prixFiche(P.get(autre)))) { delete db.offers[autre]?.[merchant]; n.ecartes++; return; }
+    if (merchant === "bol" && autre && autre !== x.id && P.get(autre)?.merchant !== "bol" && autreProduit(P.get(autre), [x.url])) { delete db.offers[autre]?.bol; return; } // bol a attaché le code-barres à un autre produit
     if (autre && autre !== x.id && P.get(autre)?.merchant !== merchant) { const l = (db.offers[autre] ||= {}), o = l[merchant], h = o?.h ?? []; l[merchant] = { u: x.url, ...(o?.n && o.u === x.url ? { n: o.n } : {}), p: x.price, s: x.inStock ? 1 : 0, d: today, h: h.length && h.at(-1)[1] === x.price ? h : [...h, [today, x.price]].slice(-120) }; n.compares++; return; }
     if (autre && autre !== x.id) return; // doublon chez le même marchand
     const rec = P.get(x.id); if (rec?.history.at(-1)?.d === today || (!rec && !neuve)) return;

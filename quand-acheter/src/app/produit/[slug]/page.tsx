@@ -130,7 +130,8 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   // Avis de la fiche : le score (lib/score) juge le prix sur l'historique du seul magasin de la fiche. Quand la courbe d'un autre magasin, montrée plus bas,
   // est déjà passée sous le prix actuel et sous cet historique, « Bon moment » ne peut plus dire « au plus bas » : la phrase cite ce prix, son magasin et sa date.
   // Le libellé et le score ne changent pas (les cartes et les listes gardent le même avis).
-  const vf = v.label === "Bon moment" && act.stock && G.bas.name !== m.name && G.bas.p < Math.min(lo, act.p) ? { ...v, reason: `Bon prix chez ${act.name}, mais pas le plus bas relevé : ${G.bas.name} l’affichait à ${eur(G.bas.p)} le ${date(G.bas.d)}.` } : v;
+  const vi = v; // « Prix à confirmer » vient de l'avis lui-même (lib/data, confirmer)
+  const vf = vi.label === "Bon moment" && act.stock && G.bas.name !== m.name && G.bas.p < Math.min(lo, act.p) ? { ...vi, reason: `Bon prix chez ${act.name}, mais pas le plus bas relevé : ${G.bas.name} l’affichait à ${eur(G.bas.p)} le ${date(G.bas.d)}.` } : vi;
   const vq = sansSuivi(vf, m.name, act, date(act.date)); // le même, en mots utiles quand le magasin de la fiche ne donne plus de prix
   const vues = photos(p);
   // Fiche technique (catalogue bol, même code-barres) : l'essentiel en haut de la fiche, le détail plus bas.

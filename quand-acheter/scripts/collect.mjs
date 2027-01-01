@@ -1,5 +1,7 @@
 // Collecteur autonome : lancé chaque jour par GitHub Actions (gratuit), écrit dans data/ puis commit.
 // Respecte robots.txt (Disallow simples), 1 requête / 1,5 s par domaine, ne lit que des prix publics.
+import { RANGEMENT } from "../config/rangement.mjs";
+import { codeProduit } from "./codes.mjs";
 import fs from "node:fs/promises";
 import { propre } from "../config/noms-nl.mjs";
 import path from "node:path";
@@ -220,10 +222,12 @@ async function main() {
         }
         const p = html && extractProduct(html);
         if (!p) { failed++; continue; }
-        const realCat = rec?.asked ? rec.category : categorize(p.name + " " + url, p.price);
+        // Fiche existante : elle garde son rayon (donné par le marchand, tri-catalogue.mjs, ou corrigé, rangement.mjs). Jusqu'au 1/01/2027 chaque relevé
+        // la rangeait de nouveau d'après son seul nom, et supprimait le fichier quand le nom ne disait rien.
+        const realCat = id in RANGEMENT ? RANGEMENT[id] : rec?.category ?? categorize(p.name + " " + url, p.price);
         if (!realCat) { rejected.add(url); t[cat] = t[cat].filter((u) => u !== url); await fs.rm(file, { force: true }); continue; } // accessoire : on arrête de suivre
         const out = rec || { id, slug: `${slugify(p.name)}-${id.split("-").pop()}`, merchant: m.id, url, category: cat, firstSeen: today, history: [] };
-        Object.assign(out, { name: p.name, brand: p.brand, image: p.image, gtin: p.gtin || out.gtin || null, mpn: p.mpn, category: realCat });
+        Object.assign(out, { name: p.name, brand: p.brand, image: p.image, gtin: codeProduit(p.gtin) ?? out.gtin ?? null, mpn: p.mpn, category: realCat });
         const neuf = noter(out, p);
         await fs.writeFile(file, JSON.stringify(out));
         if (!neuf) { console.log(`[doute] ${p.name} : ${out.history.filter((h) => !h.a).at(-1)?.p} -> ${p.price}`); continue; }

@@ -25,6 +25,10 @@ const LISTES = [`https://ui.awin.com/productdata-darwin-download/publisher/${EDI
 // de livraison, couleur, dimensions, caractéristiques, modèle, note) reprise par awin-infos.json.
 const COLONNES = "aw_product_id,merchant_id,merchant_name,product_name,merchant_deep_link,aw_deep_link,search_price,currency,in_stock,stock_status,ean,product_GTIN,upc,condition,brand_name,merchant_image_url,aw_image_url,large_image,alternate_image,merchant_category,description,delivery_time,delivery_cost,colour,dimensions,specifications,product_model,mpn,average_rating,reviews";
 const cle = (e) => String(e).replace(/\D/g, "").replace(/^0+/, "");
+// Code du carton (14 chiffres, Coolblue) ou code LEGO collé à d'autres chiffres : celui du produit. Même règle que codeProduit (scripts/codes.mjs), reprise ici
+// parce que le serveur ne reçoit que ce fichier.
+const controle = (s) => { let n = 0; for (let i = 0; i < s.length; i++) n += s[s.length - 1 - i] * (i % 2 ? 1 : 3); return String((10 - (n % 10)) % 10); };
+const produit = (e) => { const l = e.length > 14 ? e.match(/570201\d{7}/)?.[0] : null; if (l) return l; return /^[1-8]\d{13}$/.test(e) && controle(e.slice(0, 13)) === e[13] ? cle(e.slice(1, 13) + controle(e.slice(1, 13))) : e; };
 
 // L'adresse contient la clé : curl la lit dans sa configuration, sur l'entrée standard.
 function curl(url, extra = []) {
@@ -165,7 +169,7 @@ for (const f of actifs) {
       }
       lignes++;
       const v = (k) => col[k].map((i) => (l[i] ?? "").trim()).filter(Boolean);
-      const codes = [...new Set(v("codes").flatMap((x) => x.split(/[,;|\s]+/)).map(cle).filter((e) => e.length >= 8))], code = codes.find((e) => eans.has(e));
+      const codes = [...new Set(v("codes").flatMap((x) => x.split(/[,;|\s]+/)).map(cle).map(produit).filter((e) => e.length >= 8))], code = codes.find((e) => eans.has(e));
       if (!code && !belge(f)) return;
       const devise = v("devise")[0] || (v("prix").join(" ").match(/\b[A-Z]{3}\b/) ?? [])[0];
       if (devise && devise !== "EUR") return;

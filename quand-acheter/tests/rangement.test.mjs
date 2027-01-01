@@ -18,5 +18,6 @@ test("Vanden Borre : l'adresse donne le rayon, pas de fiche pour un accessoire",
   assert.equal(rayonAdresse(V + "tablette-multimedia/redmi-pad-2"), "tablettes");
   assert.equal(rayonAdresse(V + "lave-linge/x"), "lave-linge"); // tiré de LISTES
   assert.equal(rayonAdresse(V + "autres-accessoires-tv/fs22ta"), null);
-  assert.equal(rayonAdresse(V + "tv-lcd-led-oled/x"), undefined);
+  assert.equal(rayonAdresse(V + "tv-lcd-led-oled/x"), "televiseurs"); // 195 produits le 1/01/2027, tous des TV
+  assert.equal(rayonAdresse(V + "adresse-inconnue/x"), undefined);
 });

@@ -16,7 +16,7 @@ import { LANGUE } from "@/lib/langue";
 import { best, bolPts, listed, memeCode, offers, prixCache, shops } from "@/lib/offers";
 import { vitrine } from "@/lib/vitrine";
 import { all as models } from "@/lib/models";
-import { choix, groupe, uniques } from "@/lib/variantes";
+import { choix, groupe, meme, uniques } from "@/lib/variantes";
 import { AU_KILO, poids, parKilo, unite } from "@/lib/kilo";
 import { facing } from "@/lib/facings";
 import { duels } from "@/lib/versus";
@@ -145,7 +145,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const tech = nlSite || !brut ? null : ((d, g) => (d || g?.length ? { d, g, src: brut.src } : null))(neerlandais(desc) ? "" : desc, groupes);
   const kilo = AU_KILO.has(p.category), fc = facing(p.category);
   const parKg = (v: string, prix: number) => { const w = poids(v); return w ? `${eur(parKilo(prix, w))}/${unite(w)}` : ""; };
-  const model = models().find((m) => m.list.some((x) => x.id === p.id)), gr = groupe(p), opts = choix(p), vers = gr ? [] : (model?.list ?? []).filter((x) => x.id !== p.id).slice(0, 24);
+  const model = models().find((m) => m.list.some((x) => x.id === p.id)), gr = groupe(p), opts = choix(p), vers = gr ? meme(p).slice(0, 24) /* même version sous un autre code-barres : le même iPhone coûtait 140 € de moins chez Joybuy sans que la fiche Coolblue le montre */ : (model?.list ?? []).filter((x) => x.id !== p.id).slice(0, 24);
   const vs = model ? duels().filter((d) => d.a === model || d.b === model).slice(0, 6) : [], brand = kind("marque").find((x) => x.items.some((y) => y.id === p.id) || x.h1.toLowerCase() === (p.brand ?? marqueCode(p.gtin) ?? "").toLowerCase()), bud = kind("budget").find((x) => x.cat === p.category && cheap.stock && cheap.price <= x.max!);
   // Famille du modèle (lien « Quand acheter », FAQ, rappel) : la plus précise dans l'ordre de config/families.mjs, hors familles de taille d'écran
   // (la TV LG reste sous « TV LG », pas « TV 55 pouces ») et hors pages pas encore ouvertes aux moteurs.

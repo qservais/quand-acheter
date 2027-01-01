@@ -30,12 +30,34 @@ export const CATEGORIES_FLUX = {
     "tensiomètres": "tensiometres", "masques LED": "masques-led",
     "déshumidificateurs": "deshumidificateurs", "humidificateurs": "humidificateurs", "purificateurs d'air": "purificateurs-air",
     "chauffages électriques": "chauffages", "babyphones": "babyphones", "caméras IP": "cameras-surveillance",
-    "sonnettes": "securite-connectee", "ampoules connectées": "maison-connectee", "thermostats": "maison-connectee",
+    "sonnettes": "cameras-surveillance", "ampoules connectées": "maison-connectee", "thermostats": "maison-connectee",
     "perceuses": "perceuses-visseuses", "ponceuses": "scies-ponceuses", "scies à onglet": "scies-ponceuses", "scies sauteuses": "scies-ponceuses",
     "scies circulaires": "scies-ponceuses", "nettoyeurs à haute pression": "nettoyeurs-haute-pression", "tondeuses à gazon": "tondeuses-gazon",
     "robots-tondeuses": "tondeuses-gazon", "barbecues": "barbecues", "valises": "valises",
+    // Ajouts du 1/01/2027 (audit V3) : catégories de produits vendus dans un rayon du site, jusque-là perdues.
+    "aspirateurs": "aspirateurs-traineaux", "aspirateurs-balais": "aspirateurs-balais", "aspirateurs de chantier": "aspirateurs-eau", "nettoyeurs de vitres": "lave-vitres",
+    "action-cams": "appareils-photo", "caméras 360 degrés": "appareils-photo", "dashcams": "gps",
+    "enceintes hifi": "enceintes", "enceintes de studio": "enceintes", "enceintes PC": "enceintes", "enceintes portables": "enceintes", "subwoofers": "enceintes",
+    "récepteurs": "chaines-hifi", "amplificateurs": "chaines-hifi",
+    "casques de bureau": "ecouteurs-casques", "bouchons d'oreille pour dormir": "ecouteurs-casques",
+    "microphones de studio": "microphones", "microphones pour caméras": "microphones", "microphones de conférence": "microphones",
+    "disques durs internes HDD": "stockage", "clés USB": "cartes-memoire", "répéteurs wifi": "routeurs", "extensions pour routeurs": "routeurs", "chaines stéréos": "chaines-hifi", "adaptateurs CPL": "routeurs", "imprimantes 3D": "imprimantes", "imprimantes portables": "imprimantes-photo",
+    "tablettes graphiques": "claviers-souris",
+    "fers à repasser": "centrales-vapeur", "centrales vapeur": "centrales-vapeur", "défroisseurs vapeur": "centrales-vapeur",
+    "robots ménagers": "robots-cuisine", "multicuiseurs": "cuiseurs", "mijoteuses": "cuiseurs", "cuiseurs de riz": "cuiseurs", "hachoirs": "mixeurs", "hachoirs à viande": "mixeurs", "gaufriers": "crepieres-gaufriers",
+    "cafetières italiennes": "cafetieres", "appareils à gourmet": "grills", "extracteurs de jus": "presse-agrumes", "balances de cuisine": "balances-cuisine", "armoires de mise en température": "caves-a-vin",
+    "tondeuses à cheveux": "rasoirs", "tondeuses à barbe": "rasoirs", "tondeuses à nez": "rasoirs", "tondeuses pour le corps": "rasoirs", "multigrooms": "rasoirs", "rasoirs féminins": "rasoirs",
+    "brosses à boucler": "seche-cheveux", "fers à lisser": "seche-cheveux", "fers à boucler": "seche-cheveux",
+    "appareils de massage portables": "massage", "appareils de massage pour les jambes": "massage", "thermomètres médicaux": "tensiometres",
+    "ventilateurs": "climatiseurs", "climatiseurs mobiles": "climatiseurs", "chauffages de terrasse": "chauffages",
+    "distributeurs automatiques de nourriture": "fontaines-distributeurs", "fontaines à eau": "fontaines-distributeurs", "litières automatiques pour chats": "bacs-litiere",
+    "visseuses": "perceuses-visseuses", "meuleuses d'angle": "scies-ponceuses", "scies sabres": "scies-ponceuses", "taille-haies": "outils-jardin", "coupe-bordures": "outils-jardin", "souffleurs de feuilles": "outils-jardin",
+    "détecteurs de fumée": "maison-connectee", "stations météo": "maison-connectee", "accessoires pour lampes connectées": "maison-connectee", "interrupteurs pour ampoules connectées": "maison-connectee",
+    "systèmes d'alarme": "securite-connectee", "capteurs à contact magnétique": "securite-connectee", "détecteurs de mouvement": "securite-connectee", "réveils": "radios",
   },
 };
 // Chez Coolblue, « robots de cuisine » désigne les robots pâtissiers (Kenwood Chef, KitchenAid, Bosch MUM).
 // Lots et doubles (« 2x Dell U2422H », « Lot de 2 », « iPhone 16 + coque ») : un prix de lot fausserait l'historique du modèle.
 export const LOT_FLUX = /(^|\s)\d+ ?x\s|\blot de \d|\bpack de \d| \+ /i;
+// Catégories du marchand à cheval sur deux rayons du site : le nom tranche, le rayon ci-dessus sert par défaut.
+export const MIXTES_FLUX = { coolblue: new Set(["aspirateurs", "multicuiseurs", "bouchons d'oreille pour dormir"]) };

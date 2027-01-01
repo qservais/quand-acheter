@@ -60,3 +60,13 @@ test("offers.json abîmé : arrêt, le fichier n'est pas réécrit", () => {
   assert.notEqual(r.status, 0); assert.match(r.stderr, /offers\.json est illisible/);
   assert.equal(fs.readFileSync(f, "utf8"), '{"seen":{},"offers":{"zooplus-1":{"lego":'); assert.equal(fs.existsSync(`${f}.tmp`), false);
 });
+
+test("page néerlandaise du flux : gardée sur l'offre, et sur la fiche Vanden Borre qui n'en avait pas", () => {
+  const { data, lancer, lire } = monter(), F = path.join(path.dirname(data), "flux", "awin-flux.json"), x = JSON.parse(fs.readFileSync(F, "utf8"));
+  fs.writeFileSync(path.join(data, "products", "vandenborre-5000000000032.json"), JSON.stringify({ id: "vandenborre-5000000000032", slug: "v", merchant: "vandenborre", url: "https://www.vandenborre.be/fr/tv/v", category: "enceintes", name: "v", gtin: "5000000000032", firstSeen: HIER, history: [{ d: HIER, p: 50, s: 1 }], lastSeen: HIER }));
+  x.p["5000000000025"] = { [awin("dreamland")]: [95, 1, "https://www.dreamland.be/fr/produits/y/1", "https://www.dreamland.be/nl/producten/y/1"] }; delete x.p["05000000000025"];
+  x.p["5000000000032"] = { [awin("vandenborre")]: [50, 1, "https://www.vandenborre.be/fr/tv/v", "https://www.vandenborre.be/tv/v?x=1"] };
+  fs.writeFileSync(F, JSON.stringify(x)); const r = lancer(); assert.equal(r.status, 0, r.stderr);
+  const o = lire("offers.json").offers["coolblue-2"].dreamland; assert.equal(o.u, "https://www.dreamland.be/fr/produits/y/1"); assert.equal(o.n, "https://www.dreamland.be/nl/producten/y/1");
+  assert.deepEqual(lire("nl.json").p["vandenborre-5000000000032"], [null, "tv/v"]);
+});

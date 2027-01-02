@@ -1,3 +1,4 @@
+import { plus } from "./axes";
 import { live, withVerdict } from "./data";
 import { LANGUE } from "./langue";
 import { best } from "./offers";
@@ -23,17 +24,19 @@ const sansAn = (b: string) => b.replace(/\s*\(20\d\d[^)]*\)/g, "");
 // chez une marque connue, sinon la marque que son nom porte en tête : « Apple iPhone 16 » sans marque, c'est l'iPhone 16 d'Apple.
 // Avant, deux pages comparaient l'iPhone 17 et l'iPhone 16 avec des prix différents. Aussi lue par lib/langue, avec les noms de l'autre site.
 export function clesModeles(l: { category: string; brand?: string | null; name: string }[]): string[] {
-  const cle = (p: { category: string }, marque: string, base: string) => `${p.category}|${marque.toLowerCase()}|${sansAn(base).toLowerCase()}`;
+  const cle = (p: { category: string }, marque: string, base: string) => `${p.category}|${marque.toLowerCase()}|${plus(p.category, sansAn(base).toLowerCase())}`;
   const sures = new Set(l.flatMap((p) => p.brand ? [cle(p, p.brand, split(p.name, p.brand).base)] : [])), marques = [...new Set(l.flatMap((p) => p.brand ? [p.brand] : []))];
   return l.map((p) => { if (p.brand) return cle(p, p.brand, split(p.name, p.brand).base);
     const n = p.name.toLowerCase(), nu = split(p.name).base, tete = marques.filter((b) => n.startsWith(`${b.toLowerCase()} `)).map((b) => cle(p, b, split(p.name, b).base));
     return tete.find((k) => sures.has(k)) ?? marques.map((b) => cle(p, b, nu)).find((k) => sures.has(k)) ?? tete[0] ?? cle(p, "", nu); });
 }
+// « S26+ » chez bol, « S26 Plus » chez Coolblue : le nom (et l'adresse des duels, déjà connue de Google) reste « S26 Plus » dès qu'un magasin l'écrit ainsi.
+const nomPlus = (l: P[], marque?: string) => l.some((p) => /\d\+/.test(p.name)) ? l.map((p) => sansAn(split(p.name, marque).base)).find((b) => plus(l[0].category, b.toLowerCase()) !== b.toLowerCase()) : undefined;
 let cache: Model[] | null = null;
 export const all = (): Model[] => cache ??= (() => {
   const l = live().map(withVerdict).filter((p) => SAFE.has(p.category)), cles = clesModeles(l), m = new Map<string, P[]>(), noms = new Map(l.flatMap((p) => p.brand ? [[p.brand.toLowerCase(), p.brand] as const] : []));
   l.forEach((p, i) => m.set(cles[i], [...(m.get(cles[i]) ?? []), p]));
-  return [...m].map(([cle, l]) => { const s = l.toSorted(ordre), lead = s.find((p) => p.image) ?? s[0], marque = noms.get(cle.split("|")[1]), base = sansAn(split(lead.name, marque).base), brand = (marque ?? "").replace(/^Soundcore by Anker$/i, "Soundcore"), pts = l.flatMap((p) => p.history.map((h) => ({ ...h, de: p }))), lp = pts.reduce((a, b) => (b.p < a.p ? b : a)), jour = best(s[0]).stock && best(s[0]).price < lp.p;
+  return [...m].map(([cle, l]) => { const s = l.toSorted(ordre), lead = s.find((p) => p.image) ?? s[0], marque = noms.get(cle.split("|")[1]), base = nomPlus(l, marque) ?? sansAn(split(lead.name, marque).base), brand = (marque ?? "").replace(/^Soundcore by Anker$/i, "Soundcore"), pts = l.flatMap((p) => p.history.map((h) => ({ ...h, de: p }))), lp = pts.reduce((a, b) => (b.p < a.p ? b : a)), jour = best(s[0]).stock && best(s[0]).price < lp.p;
     const caps = new Map<string, P>(); for (const p of s.filter((x) => best(x).stock)) { const c = capOf(p); if (c && !caps.has(c)) caps.set(c, p); }
     return { cat: lead.category, cle, brand, base, full: base.toLowerCase().startsWith(brand.toLowerCase().split(" ")[0]) || /^(redmi|poco|iphone|ipad|macbook|airpods|galaxy|pixel)/i.test(base) ? base : `${brand} ${base}`, list: s, on: best(s[0]).stock, min: best(s[0]).price, low: best(s[0]).stock && best(s[0]).price < lp.p ? best(s[0]).price : lp.p, lowDate: best(s[0]).stock && best(s[0]).price < lp.p ? best(s[0]).date : lp.d, lead, caps: [...caps].map(([name, p]) => ({ name, p, min: best(p).price, isolee: !offreFiable(p) })).sort((a, b) => a.min - b.min), lowNom: split((jour ? s[0] : lp.de).name, (jour ? s[0] : lp.de).brand).specs.slice(0, 2).join(", "), lowArchive: !jour && !!lp.a }; });
 })();

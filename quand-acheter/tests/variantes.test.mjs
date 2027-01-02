@@ -58,3 +58,20 @@ test("« + » collé au nom : un modèle à part (Galaxy S26 et S26+ partageaien
   assert.equal(k("Samsung Galaxy S26+, 256GB, Cobalt Violet", S), k("Samsung Galaxy S26+ 512 Go Noir 5G", S));
   assert.notEqual(k("Samsung Galaxy Tab A11+ 5G, 128 GB, Argent", "tablettes"), k("Samsung Galaxy Tab A11 8,7 Pouces 128 Go Wifi Argent", "tablettes"));
 });
+test("« S26 Plus » et « S26+ » : le même téléphone (deux cartes en Belgique le 2/01/2027)", () => {
+  const S = "smartphones";
+  assert.equal(k("Samsung Galaxy S26 Plus 256 Go Blanc 5G", S), k("Samsung Galaxy S26+, 256GB, Cobalt Violet", S));
+  assert.equal(k("Samsung Galaxy S26+, Téléphone mobile, 6,7 pouces, 256 GB 12 GB RAM", S), k("Samsung Galaxy S26 Plus 256 Go Blanc 5G", S));
+  assert.equal(k("Samsung Galaxy S26 Plus 5G 12GB 512GB 6.7\" Violeta Cobalto", S), k("Samsung Galaxy S26 Plus 256 Go Blanc 5G", S));
+  assert.equal(lire("Samsung Galaxy S26 Plus 5G 12GB 512GB 6.7\" Violeta Cobalto", S).axes.Stockage, "512 Go");
+  assert.equal(k("Apple iPhone 16 Plus 128 Go Noir", S), k("Apple iPhone 16 Plus 256 Go Noir", S));
+  assert.notEqual(k("Samsung Galaxy S26 Plus 256 Go Blanc 5G", S), k("Samsung Galaxy S26 256 Go Blanc 5G", S));
+  assert.notEqual(k("Samsung Galaxy S26 Plus 256 Go Blanc 5G", S), k("Samsung Galaxy S26 Ultra 256 Go Blanc 5G", S));
+  // Des caractéristiques sans nom de modèle : deux téléphones différents, jamais réunis.
+  assert.notEqual(k("6.2'' FHD+ Dynamic AMOLED 2X, 8Go RAM, 256Go ROM, 50MP", S), k("6.7'' FHD+ Dynamic AMOLED 2X, 12Go RAM, 512Go ROM, 50MP", S));
+});
+test("duels et pages « Quand acheter » : « S26 Plus » et « S26+ » ont la même clé de modèle", async () => {
+  await import("../scripts/charge-ts.mjs"); const { clesModeles } = await import("../src/lib/models.ts");
+  const [a, b, c] = clesModeles(["Samsung Galaxy S26 Plus 256 Go Blanc 5G", "Samsung Galaxy S26+, 256GB, Cobalt Violet", "Samsung Galaxy S26 256 Go Noir 5G"].map((name) => ({ name, category: "smartphones", brand: "Samsung" })));
+  assert.equal(a, b); assert.notEqual(a, c);
+});

@@ -11,11 +11,11 @@ export function enCapitales(t: string): boolean {
 }
 const lire = () => table ??= (() => { try { return JSON.parse(fs.readFileSync(path.join(process.cwd(), "config", "casse-noms.json"), "utf8")) as Record<string, string>; } catch { return {}; } })();
 // Sigles écrits comme des mots par un vendeur (« Ssd », « Usb-c »), dans tous les noms.
-const sigles = (t: string) => t.replace(/(?<![\p{L}\d-])Usb(-c)?(?![\p{L}\d])/gu, (_, c?: string) => `USB${c ? "-C" : ""}`).replace(/(?<![\p{L}\d-])(?:Ssd|Gps)(?![\p{L}\d-])/gu, (m) => m.toUpperCase());
+const sigles = (t: string) => t.replace(/(?<![\p{L}\d-])Usb(-c)?(?![\p{L}\d])/gu, (_, c?: string) => `USB${c ? "-C" : ""}`).replace(/(?<![\p{L}\d-])(?:Ssd|Gps)(?![\p{L}\d-])/gu, (m) => m.toUpperCase()).replace(/(?<![\p{L}\d-])Led(?= \d)/gu, "LED");
 export function casse(nom: string): string {
   const t = sigles(nom);
   // La marque seule en capitales devant un nom bien écrit : « APPLE iPad Mini », « HUGO BOSS Hugo Man ».
-  if (!enCapitales(t)) return t.replace(/^(?:\p{Lu}{4,}\s)+/u, (d) => d.replace(/\p{Lu}+/gu, (w) => (Object.hasOwn(lire(), w) ? lire()[w] : w)));
+  if (!enCapitales(t)) return t.replace(/^(?:\p{Lu}{4,},?\s)+/u, (d) => d.replace(/\p{Lu}+/gu, (w) => (Object.hasOwn(lire(), w) ? lire()[w] : w)));
   const mots = lire();
   const x = t.replace(/(\d\s?)(GO|TO)(?![\p{L}\d-])/gu, (_, n: string, u: string) => n + u[0] + "o")
     .replace(/(?<![\p{L}\d-])\p{Lu}{2,}(?:-\p{Lu}{2,})?(?![\p{L}\d-])/gu, (w, i: number) => (i && PETITS[w]) || (Object.hasOwn(mots, w) ? mots[w] : w));

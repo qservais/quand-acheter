@@ -61,6 +61,11 @@ let titresNl: Record<string, [string | null, string]> | null = null;
 // Pour trouver les nouveaux : node scripts/noms-neerlandais.mjs
 let nomsFr: Record<string, [string, string]> | null = null;
 const LOT = /\b(?:bundel|bundle)\b/i, DIT_LOT = /\b(?:pack|lot|bundle|bundel|coffret|ensemble|avec|kit)\b|\+/i;
+// Mauvaise traduction du magasin lui-même (« Ruine de Clydesdale » pour un cheval hongre, « ruin » en néerlandais) : même fichier, même garde-fou.
+function nomVu(p: Product): string {
+  nomsFr ??= lireJson<Record<string, [string, string]>>(path.join(process.cwd(), "config", "noms-fr.json"), {});
+  const n = p.name.replace(/\s+/g, " "), tr = nomsFr![p.id]; return tr && tr[0] === n ? tr[1] : n;
+}
 function nomBol(p: Product): string {
   titresNl ??= lireJson<{ p?: Record<string, [string | null, string]> }>(path.join(process.cwd(), "data", "nl.json"), {}).p ?? {};
   nomsFr ??= lireJson<Record<string, [string, string]>>(path.join(process.cwd(), "config", "noms-fr.json"), {});
@@ -83,7 +88,7 @@ export function allProducts(): Product[] {
     .map(avecAnciens)
     // Costway interdit l'affichage de ses photos hors de son site (Cross-Origin-Resource-Policy: same-origin) : fiche traitée comme sans photo plutôt qu'une image cassée.
     .map((p) => (p.image && IMAGES_BLOQUEES.test(p.image) ? { ...p, image: null } : p))
-    .filter((p) => !SEULS_NL.has(p.merchant)).map((p) => calme(pending({ ...p, name: casse(propre(p.merchant === "bol" ? nomBol(p) : p.name.replace(/\s+/g, " "))) })))
+    .filter((p) => !SEULS_NL.has(p.merchant)).map((p) => calme(pending({ ...p, name: casse(propre(p.merchant === "bol" ? nomBol(p) : nomVu(p))) })))
     .filter((p) => p.history?.length).map((p) => reprendre(p, offresBrutes[p.id], Date.now(), repreneurPermis, (o) => "urlFr" in p ? offreNl(o.u, o.n) : o.u))
     .sort((a, b) => a.name.localeCompare(b.name, "fr"));
   // Un relevé peut recréer une seconde fiche pour une adresse déjà prise : une seule est publiée, sans arrêter la construction.

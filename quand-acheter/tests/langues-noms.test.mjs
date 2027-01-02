@@ -30,6 +30,13 @@ test("nom crié en capitales : l'écriture habituelle revient, les sigles et les
   assert.equal(casse("APPLE IPAD AIR M4 (2026) 1TO"), "Apple iPad Air M4 (2026) 1To");
   assert.equal(casse("APPLE iPad Mini (2026)"), "Apple iPad Mini (2026)"); assert.equal(casse("Lacie Rugged Usb-c 5TB"), "Lacie Rugged USB-C 5TB");
   assert.equal(casse("APPLE IPAD PRO 11 NOIR SIDERAL | VERRE NANO-TEXTURÉ"), "Apple iPad Pro 11 Noir Sidéral | verre nano-texturé");
+  assert.equal(casse("APPLE, iPad Pro M5, 11 inch"), "Apple, iPad Pro M5, 11 inch"); assert.equal(casse("Samsung Led 98\" U9070H"), "Samsung LED 98\" U9070H");
+  assert.equal(casse("ACER ASPIRE INTEL CELERON"), "Acer Aspire Intel Celeron"); // perdu quand la table a été refaite sur des noms déjà corrigés
   assert.equal(casse("SMEG KATE600CEX"), "Smeg KATE600CEX");
   for (const t of ["ASUS ROG Strix XG27UCMG", "LG OLED AI ROG", "Smeg LVFABBL3", "LG OLED evo C5"]) assert.equal(casse(t), t);
+});
+test("caractéristiques : « 16 Go RAM » reste en un morceau", async () => {
+  await import("../scripts/charge-ts.mjs"); const { split } = await import("../src/lib/title.ts");
+  assert.deepEqual(split("Acer Aspire 17, ordinateur portable, 32 Go RAM, 1 To SSD", "Acer").specs, ["32 Go RAM", "1 To SSD"]);
+  assert.deepEqual(split("Apple iPhone 17 256 Go Noir", "Apple").specs, ["256 Go", "Noir"]);
 });

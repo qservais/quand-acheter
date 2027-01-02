@@ -1,6 +1,6 @@
 {
  "jour": "2027-01-01",
- "genere": "2027-01-02T05:50:45.586Z",
+ "genere": "2027-01-02T12:26:27.527Z",
  "visites": {
   "total": 135,
   "belgique": 75,
@@ -1118,56 +1118,65 @@
    "enAttente": 0,
    "acceptees": 0,
    "refusees": 0,
-   "parProgramme": {}
+   "parProgramme": {},
+   "parOrigine": null
   }
  },
  "couverture": {
+  "acer": {
+   "fiches": 116,
+   "fichesAJour": 116,
+   "offres": 11,
+   "offresAJour": 10,
+   "offresEnStock": 10,
+   "liensARevoir": 1
+  },
   "bol": {
-   "fiches": 33939,
-   "fichesAJour": 31701,
-   "offres": 3069,
-   "offresAJour": 3069,
-   "offresEnStock": 3069,
+   "fiches": 33977,
+   "fichesAJour": 31767,
+   "offres": 3253,
+   "offresAJour": 3253,
+   "offresEnStock": 3253,
    "liensARevoir": 0
   },
   "vandenborre": {
-   "fiches": 4046,
-   "fichesAJour": 3959,
-   "offres": 5191,
-   "offresAJour": 5140,
-   "offresEnStock": 5008,
-   "liensARevoir": 313
+   "fiches": 4324,
+   "fichesAJour": 4237,
+   "offres": 5194,
+   "offresAJour": 5143,
+   "offresEnStock": 5011,
+   "liensARevoir": 527
   },
   "coolblue": {
-   "fiches": 5461,
-   "fichesAJour": 4929,
-   "offres": 3639,
-   "offresAJour": 3208,
-   "offresEnStock": 3188,
+   "fiches": 6675,
+   "fichesAJour": 6144,
+   "offres": 3644,
+   "offresAJour": 3213,
+   "offresEnStock": 3192,
    "liensARevoir": 0
   },
   "joybuy": {
    "fiches": 46,
    "fichesAJour": 46,
-   "offres": 2192,
-   "offresAJour": 1932,
-   "offresEnStock": 1807,
+   "offres": 2216,
+   "offresAJour": 1956,
+   "offresEnStock": 1829,
    "liensARevoir": 0
   },
   "conrad": {
    "fiches": 0,
    "fichesAJour": 0,
-   "offres": 2514,
-   "offresAJour": 2463,
-   "offresEnStock": 1936,
+   "offres": 2556,
+   "offresAJour": 2505,
+   "offresEnStock": 1965,
    "liensARevoir": 0
   },
   "dreamland": {
-   "fiches": 27,
-   "fichesAJour": 27,
-   "offres": 1398,
-   "offresAJour": 1394,
-   "offresEnStock": 1259,
+   "fiches": 6414,
+   "fichesAJour": 6414,
+   "offres": 1412,
+   "offresAJour": 1408,
+   "offresEnStock": 1273,
    "liensARevoir": 282
   },
   "valhalla": {
@@ -1181,9 +1190,9 @@
   "tink": {
    "fiches": 0,
    "fichesAJour": 0,
-   "offres": 214,
-   "offresAJour": 213,
-   "offresEnStock": 213,
+   "offres": 223,
+   "offresAJour": 222,
+   "offresEnStock": 222,
    "liensARevoir": 0
   },
   "lotana": {
@@ -1191,23 +1200,15 @@
    "fichesAJour": 0,
    "offres": 316,
    "offresAJour": 316,
-   "offresEnStock": 274,
+   "offresEnStock": 273,
    "liensARevoir": 0
-  },
-  "acer": {
-   "fiches": 0,
-   "fichesAJour": 0,
-   "offres": 10,
-   "offresAJour": 9,
-   "offresEnStock": 9,
-   "liensARevoir": 1
   },
   "lego": {
    "fiches": 0,
    "fichesAJour": 0,
-   "offres": 334,
-   "offresAJour": 334,
-   "offresEnStock": 265,
+   "offres": 342,
+   "offresAJour": 342,
+   "offresEnStock": 272,
    "liensARevoir": 0
   },
   "brickworld": {
@@ -1219,11 +1220,11 @@
    "liensARevoir": 0
   },
   "lg": {
-   "fiches": 0,
-   "fichesAJour": 0,
-   "offres": 125,
-   "offresAJour": 125,
-   "offresEnStock": 125,
+   "fiches": 36,
+   "fichesAJour": 36,
+   "offres": 126,
+   "offresAJour": 126,
+   "offresEnStock": 126,
    "liensARevoir": 3
   },
   "costway": {
@@ -1271,11 +1272,174 @@
    "parZone": {},
    "inconnue": 4
   },
-  "dernierImport": "2027-01-01T21:55:33.196Z",
+  "dernierImport": "2027-01-02T11:36:04.272Z",
   "synchro": {
-   "quand": "2027-01-01T21:55:33.196Z",
+   "quand": "2027-01-02T11:36:04.272Z",
    "etat": "ok",
    "lignes": 25
   }
+ },
+ "effinity": {
+  "periode": [
+   "2026-12-22",
+   "2027-01-01"
+  ],
+  "clics": 0,
+  "ventes": {
+   "total": 0,
+   "enAttente": 0,
+   "acceptees": 0,
+   "refusees": 0,
+   "parMagasin": {},
+   "parOrigine": {
+    "parVersion": {},
+    "parZone": {},
+    "inconnue": 0
+   }
+  }
+ },
+ "suivi": {
+  "periode": [
+   "2026-12-22",
+   "2027-01-01"
+  ],
+  "magasins": [
+   {
+    "magasin": "DreamLand",
+    "reseau": "Awin",
+    "clicsSite": 114,
+    "clicsReseau": 121,
+    "ventes": 1,
+    "etat": "ok"
+   },
+   {
+    "magasin": "Bol",
+    "reseau": "bol",
+    "clicsSite": 70,
+    "clicsReseau": null,
+    "ventes": 6,
+    "etat": "non lu"
+   },
+   {
+    "magasin": "Amazon.fr",
+    "reseau": "Amazon",
+    "clicsSite": 54,
+    "clicsReseau": null,
+    "ventes": null,
+    "etat": "non lu"
+   },
+   {
+    "magasin": "Coolblue",
+    "reseau": "Awin",
+    "clicsSite": 29,
+    "clicsReseau": 61,
+    "ventes": 3,
+    "etat": "ok"
+   },
+   {
+    "magasin": "Vanden Borre",
+    "reseau": "Awin",
+    "clicsSite": 6,
+    "clicsReseau": 19,
+    "ventes": 0,
+    "etat": "peu de clics"
+   },
+   {
+    "magasin": "Joybuy",
+    "reseau": "Awin",
+    "clicsSite": 3,
+    "clicsReseau": 6,
+    "ventes": 0,
+    "etat": "peu de clics"
+   },
+   {
+    "magasin": "Acer",
+    "reseau": "Awin",
+    "clicsSite": 0,
+    "clicsReseau": 2,
+    "ventes": 0,
+    "etat": "peu de clics"
+   },
+   {
+    "magasin": "Conrad",
+    "reseau": "Awin",
+    "clicsSite": 0,
+    "clicsReseau": 49,
+    "ventes": 0,
+    "etat": "peu de clics"
+   },
+   {
+    "magasin": "Costway",
+    "reseau": "Effinity",
+    "clicsSite": 0,
+    "clicsReseau": 0,
+    "ventes": 0,
+    "etat": "peu de clics"
+   },
+   {
+    "magasin": "Figo",
+    "reseau": "Awin",
+    "clicsSite": 0,
+    "clicsReseau": 17,
+    "ventes": 0,
+    "etat": "peu de clics"
+   },
+   {
+    "magasin": "LEGO.com",
+    "reseau": "Daisycon",
+    "clicsSite": 0,
+    "clicsReseau": 628,
+    "ventes": 0,
+    "etat": "peu de clics"
+   },
+   {
+    "magasin": "LG",
+    "reseau": "Awin",
+    "clicsSite": 0,
+    "clicsReseau": 4,
+    "ventes": 0,
+    "etat": "peu de clics"
+   },
+   {
+    "magasin": "Lotana",
+    "reseau": "Daisycon",
+    "clicsSite": 0,
+    "clicsReseau": 334,
+    "ventes": 0,
+    "etat": "peu de clics"
+   },
+   {
+    "magasin": "Prime Video",
+    "reseau": "Daisycon",
+    "clicsSite": 0,
+    "clicsReseau": 10,
+    "ventes": 0,
+    "etat": "peu de clics"
+   },
+   {
+    "magasin": "Simbye",
+    "reseau": "Awin",
+    "clicsSite": 0,
+    "clicsReseau": 2,
+    "ventes": 0,
+    "etat": "peu de clics"
+   },
+   {
+    "magasin": "tink",
+    "reseau": "Awin",
+    "clicsSite": 0,
+    "clicsReseau": 0,
+    "ventes": 0,
+    "etat": "peu de clics"
+   },
+   {
+    "magasin": "Valhalla",
+    "reseau": "Daisycon",
+    "clicsSite": 0,
+    "clicsReseau": 270,
+    "ventes": 0,
+    "etat": "peu de clics"
+   }
+  ]
  }
 }

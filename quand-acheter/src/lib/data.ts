@@ -1,7 +1,9 @@
 import { offreFr } from "../../config/langues.mjs";
+import { offreNl } from "../../config/langues.mjs";
 import fs from "node:fs";
 import { statutDe } from "./prix-fiable";
-import { shops } from "./offers";
+import { best, offers, shops } from "./offers";
+import { modele, repere, type Reference } from "./console-modele";
 import path from "node:path";
 import { CATEGORIES } from "../../config/categories.mjs";
 import { estRemunere, lienRemunere, MERCHANTS, PAS_EN_FRANCE, SEULS_FR } from "../../config/merchants.mjs";
@@ -9,15 +11,16 @@ import { SELLERS } from "../../config/sellers.mjs";
 import { SEULS_NL } from "../../config/langues.mjs";
 import { couleursFr, motsFr, propre, virguleTete } from "../../config/noms-nl.mjs";
 import { casse } from "./casse";
-import { verdict, type Ailleurs, type Verdict } from "./score";
+import { horsMarche, verdict, type Ailleurs, type Verdict } from "./score";
 import { PAYS } from "./pays-site";
 import { uneParSlug } from "./doublons";
 import { lireJson } from "./lire-json";
+import { reprendre, type Avant, type OffreBrute } from "./reprise";
 
 export type Point = { d: string; p: number; s: number; a?: 1 }; // a: prix archivé
 export type Product = {
   id: string; slug: string; merchant: string; url: string; category: string; name: string;
-  brand: string | null; image: string | null; gtin: string | null; mpn?: string; firstSeen: string; lastSeen: string; history: Point[]; seenAt?: string; doubt?: number; doubtDay?: string;
+  brand: string | null; image: string | null; gtin: string | null; mpn?: string; firstSeen: string; lastSeen: string; history: Point[]; seenAt?: string; doubt?: number; doubtDay?: string; avant?: Avant;
 };
 export type Category = { slug: string; name: string; one: string; plur?: string; bestMonths: number[]; why: string; minPrice: number };
 // « des … » dans une phrase : le nom du rayon, sauf quand il n'est pas un pluriel (« Maison connectée » → « objets connectés »).
@@ -64,8 +67,11 @@ function nomBol(p: Product): string {
   const brut = virguleTete(couleursFr(p.name)), tr = nomsFr![p.id], n = tr && tr[0] === propre(brut) ? tr[1] : motsFr(propre(brut)), nl = titresNl![p.id]?.[0];
   return nl && LOT.test(nl) && !DIT_LOT.test(n) ? `Pack ${n}` : n;
 }
+// Magasin qui peut reprendre la fiche d'un autre (lib/reprise) : affilié, présent sur ce site, et qui livre la France sur la variante France.
+const repreneurPermis = (id: string) => { const m = (MERCHANTS as { id: string; livre?: string[] }[]).find((x) => x.id === id); return !!m && surCeSite(id) && estRemunere(id) && (PAYS !== "FR" || !!m.livre?.includes("FR")); };
 export function allProducts(): Product[] {
   if (cache) return cache;
+  const offresBrutes = lireJson<{ offers?: Record<string, Record<string, OffreBrute>> }>(path.join(process.cwd(), "data", "offers.json"), {}).offers ?? {};
   const files = fs.existsSync(DIR) ? fs.readdirSync(DIR).filter((f) => f.endsWith(".json")) : [];
   // QA_LIMITE (vérification locale seulement, jamais en CI) : échantillon = tous les produits des rayons QA_RAYONS, plus un produit sur n ailleurs.
   const lim = Number(process.env.QA_LIMITE) || 0, pas = Math.max(1, Math.floor(files.length / (lim || 1))), qa = new Set((process.env.QA_RAYONS ?? "smartphones,consoles,jeux-video").split(","));
@@ -75,7 +81,7 @@ export function allProducts(): Product[] {
     // Costway interdit l'affichage de ses photos hors de son site (Cross-Origin-Resource-Policy: same-origin) : fiche traitée comme sans photo plutôt qu'une image cassée.
     .map((p) => (p.image && IMAGES_BLOQUEES.test(p.image) ? { ...p, image: null } : p))
     .filter((p) => !SEULS_NL.has(p.merchant)).map((p) => calme(pending({ ...p, name: casse(propre(p.merchant === "bol" ? nomBol(p) : p.name.replace(/\s+/g, " "))) })))
-    .filter((p) => p.history?.length)
+    .filter((p) => p.history?.length).map((p) => reprendre(p, offresBrutes[p.id], Date.now(), repreneurPermis, (o) => "urlFr" in p ? offreNl(o.u, o.n) : o.u))
     .sort((a, b) => a.name.localeCompare(b.name, "fr"));
   // Un relevé peut recréer une seconde fiche pour une adresse déjà prise : une seule est publiée, sans arrêter la construction.
   const { gardees, ecartees } = uneParSlug(cache);
@@ -189,7 +195,10 @@ const avis = new WeakMap<Product, Product & { v: Verdict }>();
 // Prix à confirmer (lib/statut-prix : vu depuis trop peu de jours, plus revu, ou tombé d'un coup la veille) : jamais d'avis favorable, partout à la fois
 // (carte, fiche, rayon, recherche, tri « Bon moment d'abord »). Le critère ne regarde pas le magasin.
 const RAISONS = { "chute-recente": "Ce prix est tombé d’un coup et n’a pas encore été relevé trois jours de suite : nous attendons de le revoir avant de dire que c’est le bon moment.", "peu-de-releves": "Ce prix est relevé depuis trop peu de jours pour dire que c’est le bon moment.", ancien: "Ce prix n’a plus été relevé depuis plusieurs jours : vérifiez-le chez le magasin." };
-function confirmer(x: Product & { v: Verdict }): Product & { v: Verdict } { if (x.v.tone !== "good") return x; const s = statutDe(x); return s.statut === "a-confirmer" && s.raison ? { ...x, v: { ...x.v, label: "Prix à confirmer", tone: "none", reason: RAISONS[s.raison] } } : x; }
+// Prix de chaque modèle de console en stock hors bol (lib/console-modele), lus une fois : chez bol, un revendeur à son plus bas peut rester 60 % au-dessus du marché.
+let consoles: Reference[] | null = null;
+const reperes = () => consoles ??= live().filter((p) => p.category === "consoles").flatMap((p) => { const m = modele(p.name); return m ? offers(p).filter((o) => o.stock && o.id !== "bol").map((o) => ({ modele: m, prix: o.price, chez: o.name })) : []; });
+function confirmer(x: Product & { v: Verdict }): Product & { v: Verdict } { if (x.v.tone !== "good") return x; const r = x.category === "consoles" ? repere(x.name, best(x).price, reperes()) : null; if (r) return { ...x, v: horsMarche(x.v, r) }; const s = statutDe(x); return s.statut === "a-confirmer" && s.raison ? { ...x, v: { ...x.v, label: "Prix à confirmer", tone: "none", reason: RAISONS[s.raison] } } : x; }
 export function withVerdict(p: Product): Product & { v: Verdict } { let x = avis.get(p); if (!x) { x = confirmer(juger(p)); avis.set(p, x); avis.set(x, x); } return x; }
 // Avis sur le prix qu'on peut payer aujourd'hui sur ce site : celui du magasin de la fiche, ou l'offre en stock moins chère d'un autre magasin
 // (celle que la fiche affiche « Le moins cher »). Historique complet, archives comprises, comme la jauge et la courbe de la fiche.

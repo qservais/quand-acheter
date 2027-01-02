@@ -5,7 +5,7 @@ import { idOf, slugify } from "./collect.mjs";
 import { code } from "./garder.mjs";
 import { codeProduit } from "./codes.mjs";
 import { CATEGORIES, PATISSIER, categorize } from "../config/categories.mjs";
-import { CATEGORIES_FLUX, LOT_FLUX, MIXTES_FLUX } from "../config/categories-flux.mjs";
+import { CATEGORIES_FLUX, LOT_FLUX, MIXTES_FLUX, RAYONS_SURS } from "../config/categories-flux.mjs";
 import { RANGEMENT } from "../config/rangement.mjs";
 import { ADRESSES_MIXTES, adresse, rayonAdresse } from "../config/listes.mjs";
 const MIN = Object.fromEntries(CATEGORIES.map((c) => [c.slug, c.minPrice ?? 0]));
@@ -31,7 +31,8 @@ export function ranger(m, nom, url, catFlux, p) {
     const k = table[catFlux]; if (!k) return { etat: "hors-rayon" };
     return { k: MIXTES_FLUX[m.id]?.has(catFlux) ? parNom() ?? k : k, sur: true };
   }
-  const k = parNom(); return k ? { k, sur: false } : { etat: "hors-rayon" };
+  const s = RAYONS_SURS[m.id], [sr, dit] = s?.cats[catFlux] ?? []; if (sr) return dit.test(nom) ? { k: sr, sur: true } : { etat: "hors-rayon" };
+  const k = parNom(); return k && !s?.fermes.has(k) ? { k, sur: false } : { etat: "hors-rayon" };
 }
 // « 12Go + 512Go » et « Wi-Fi + 5G » décrivent un produit, pas un lot.
 const SANS_PLUS = (nom) => nom.replace(/(\d+ ?(?:go|gb|to|tb)) ?\+ ?(?=\d)/gi, "$1/").replace(/(wi-?fi) ?\+ ?(?=(?:[45]g|cell|lte))/gi, "$1 ");
@@ -48,7 +49,7 @@ export function estLot(nom0, k, sur) {
 }
 // Caractéristiques lues dans deux noms d'un même code-barres ; null si rien ne se contredit. Écart de 3 % permis (« 258 Go » pour 256, 1 To pour 1 024 Go).
 const go = (s) => [...s.matchAll(/(?<![\d.,])(\d+(?:[.,]\d+)?) ?(go|gb|to|tb)\b/gi)].map((x) => parseFloat(x[1].replace(",", ".")) * (/^t/i.test(x[2]) ? 1000 : 1)).filter((x) => x >= 32);
-const pouces = (s) => [...s.matchAll(/(?<![\d.,])(\d{2,3}) ?(?:pouces?\b|"|”|'')/gi)].map((x) => +x[1]);
+const pouces = (s) => [...s.matchAll(/(?<![\d.,])(\d{2,3}) ?(?:pouces?\b|inch\b|"|”|'')/gi)].map((x) => +x[1]);
 const encre = (s) => /\bHP\b/.test(s) && /cartouche|encre/i.test(s) ? [...s.matchAll(/\b(\d{3})(?= ?(?:XL)?\b)/g)].map((x) => +x[1]) : [];
 export function contredit(a, b) {
   for (const [nom, f] of [["stockage", go], ["écran", pouces], ["cartouche", encre]]) { const x = f(a), y = f(b); if (x.length && y.length && !x.some((v) => y.some((w) => Math.abs(v - w) <= (f === encre ? 0 : 0.03) * Math.max(v, w)))) return `${nom} ${x.join("+")} / ${y.join("+")}`; }
@@ -63,7 +64,7 @@ export function trier(m, [brut, nom, , p, url, image, catFlux, stock], { fiches,
   if (!m || m.requestOnly) return { etat: "non-branche" };
   if (!m.productUrl?.test(url)) return { etat: "adresse" };
   if (!(p > 0)) return { etat: "prix" };
-  // Vanden Borre : ses adresses n'ont pas de numéro, fiche au code-barres (comme scripts/listes.mjs).
+  // Vanden Borre : ses adresses n'ont pas de numéro, fiche au code-barres (nom et code-barres).
   const g13 = m.id === "vandenborre" ? String(brut ?? "").padStart(13, "0") : undefined; if (g13 && !/^\d{8,13}$/.test(brut)) return { etat: "code-barres" };
   const ean = codeProduit(brut), id = g13 ? `vandenborre-${g13}` : idOf(m, url);
   if (fiches.has(id)) return { etat: "fiche", id, g13, ean };

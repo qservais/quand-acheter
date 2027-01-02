@@ -3,6 +3,7 @@
 import { category, live, withVerdict, type Category } from "./data";
 import { best } from "./offers";
 import { buyable, nomMarque, off, order, price, solo, type Item } from "./collections";
+import { murie } from "./murie";
 
 // Bornes des fourchettes, d'après la répartition des prix en stock de chaque rayon.
 const BORNES: Record<string, number[]> = {
@@ -43,7 +44,7 @@ export const fourchettes = (ps: Item[]): Tranche[] => {
   const out: Tranche[] = [];
   for (const [cat, l] of Object.entries(BORNES)) { const c = category(cat); if (!c) continue; const mine = ps.filter((p) => p.category === cat && buyable(p)), g = accord(c);
     for (let i = 1; i < l.length; i++) { const a = l[i - 1], b = l[i], items = solo(mine.filter((p) => price(p) >= a && price(p) <= b).sort(order)); if (items.length < 4) continue;
-      out.push({ slug: `${cat}-entre-${a}-et-${b}-euros`, path: `/meilleur/${cat}-entre-${a}-et-${b}-euros/`, cat, c, a, b, items, ok: items.length >= 4,
+      out.push({ slug: `${cat}-entre-${a}-et-${b}-euros`, path: `/meilleur/${cat}-entre-${a}-et-${b}-euros/`, cat, c, a, b, items, ok: items.filter(murie).length >= 4,
         title: `${g.meilleur} ${g.nom} entre ${euros(a)} et ${euros(b)} € (Belgique) : prix du jour`, h1: `${g.meilleur} ${g.nom} entre ${euros(a)} et ${euros(b)} €`, short: `${euros(a)} à ${euros(b)} €`, q: `${g.quel} ${g.nom} entre ${euros(a)} et ${euros(b)} € ?` }); } }
   return out;
 };

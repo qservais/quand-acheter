@@ -10,10 +10,14 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..")
 const UA = "QuandAcheterBot/1.0 (+https://quandacheter.com/robot; suivi d'historique de prix)";
 const DELAY = Number(process.env.DELAY_MS || 1500), MAX = Number(process.env.OFFER_MINUTES || 40), started = Date.now(), today = new Date().toISOString().slice(0, 10);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms)), json = async (f, d) => { try { return JSON.parse(await fs.readFile(f, "utf8")); } catch { return d; } };
+// Pourquoi la dernière lecture d'un site a échoué : réponse du site, ou erreur réseau (UND_ERR_CONNECT_TIMEOUT : il ne répond pas du tout).
+const motifs = new Map(); export const motif = (origin) => motifs.get(origin) ?? "";
 async function get(u) {
+  const o = new URL(u).origin; motifs.delete(o);
   for (let i = 0; i < 2; i++) { try { const r = await fetch(u, { headers: { "User-Agent": UA, "Accept-Language": "fr-BE,fr;q=0.9" }, signal: AbortSignal.timeout(25000) });
-    if (r.ok) { let b = Buffer.from(await r.arrayBuffer()); if (b[0] === 0x1f && b[1] === 0x8b) b = zlib.gunzipSync(b); return b.toString("utf8"); }
-    if ([401, 403, 429].includes(r.status)) return { blocked: r.status }; if (r.status === 404 || r.status === 410) return { gone: r.status }; } catch {} await sleep(4000); }
+    if (r.ok) { motifs.delete(o); let b = Buffer.from(await r.arrayBuffer()); if (b[0] === 0x1f && b[1] === 0x8b) b = zlib.gunzipSync(b); return b.toString("utf8"); }
+    motifs.set(o, `réponse ${r.status}`);
+    if ([401, 403, 429].includes(r.status)) return { blocked: r.status }; if (r.status === 404 || r.status === 410) return { gone: r.status }; } catch (e) { motifs.set(o, e.cause?.code ?? e.name); } await sleep(4000); }
   return null; // panne : délai dépassé, erreur 500, réseau
 }
 // Offres sans prix valide aujourd'hui alors que toutes leurs pages ont répondu (produit retiré, page supprimée) : retirées.
@@ -22,7 +26,7 @@ export const retraits = (perdues, lues) => perdues.length >= 5 && !lues ? [] : p
 const flat = (t) => t.normalize("NFD").replace(/[^a-z0-9]/gi, "").toLowerCase();
 const locs = (x) => [...x.matchAll(/<loc>\s*(?:<!\[CDATA\[)?\s*([^<\]\s]+)/g)].map((m) => m[1].replace(/&amp;/g, "&"));
 export async function rules(origin) {
-  const t = await get(origin + "/robots.txt"); if (typeof t !== "string" || /<html/i.test(t)) return null;
+  const t = await get(origin + "/robots.txt"); if (typeof t === "string" && /<html/i.test(t)) motifs.set(origin, "page HTML reçue"); if (typeof t !== "string" || motifs.has(origin)) return null;
   const out = []; let on = false, agents = false;
   for (const raw of t.split("\n")) { const l = raw.replace(/#.*/, "").trim(), i = l.indexOf(":"); if (i < 0) continue; const k = l.slice(0, i).trim().toLowerCase(), v = l.slice(i + 1).trim();
     if (k === "user-agent") { const me = v === "*" || /quandacheter/i.test(v); on = agents ? on || me : me; agents = true; continue; } agents = false; if (on && k === "disallow" && v) out.push(new RegExp("^" + v.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, ".*").replace(/\\\$$/, "$"))); }
@@ -44,7 +48,7 @@ async function main() {
   // Index par marque pour éviter de comparer chaque adresse à chaque produit.
   const by = {}; for (const p of P) for (const k of new Set([toks(p.name)[0], toks(p.brand)[0]].filter(Boolean))) (by[k] ||= []).push(p);
   for (const s of SELLERS) {
-    const ok = await rules(s.origin); if (!ok) { console.log(`[${s.id}] robots.txt illisible, ignoré.`); continue; }
+    const ok = await rules(s.origin); if (!ok) { console.log(`[${s.id}] robots.txt illisible (${motif(s.origin)}), ignoré.`); continue; }
     const map = (db.map[s.id] ||= {}), age = (Date.now() - Date.parse(db.seen[s.id] ?? 0)) / 864e5;
     if (age >= 6.5 || process.env.DISCOVER === "1") {
       const idx = await get(s.sitemap); await sleep(500); if (typeof idx !== "string") { console.log(`[${s.id}] plan du site refusé :`, idx?.blocked ?? "illisible"); continue; }

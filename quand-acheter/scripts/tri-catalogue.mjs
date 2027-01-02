@@ -62,6 +62,10 @@ export function contredit(a, b) {
 const PRIX_FOU = 50000;
 const numeroSet = (nom) => { const n = new Set(String(nom ?? "").match(/\b\d{5}\b/g)); return n.size === 1 ? [...n][0] : undefined; }, SETS_LUS = new WeakMap();
 const setsSansCode = (fiches) => { if (!SETS_LUS.has(fiches)) SETS_LUS.set(fiches, new Map([...fiches.values()].filter((r) => r.category === "lego" && !r.gtin && numeroSet(r.name)).map((r) => [numeroSet(r.name), r.id]))); return SETS_LUS.get(fiches); };
+// DreamLand met le numéro de set dans l'adresse (« /71418-lego-super-mario/01700503 »), et LEGO et Playmobil partagent des numéros : le dernier nombre de
+// l'adresse, lui, est unique. Les 1 126 fiches nées le 2/01/2027 sous l'autre numéro le gardent (leur adresse est publiée).
+const fin = (url) => /\/(\d{4,}(?:_\d+)?)\/?(?:[?#]|$)/.exec(url)?.[1];
+const idUrl = (m, url, fiches) => { const id = idOf(m, url), f = m.id === "dreamland" && fin(url); return !f || fin(fiches.get(id)?.url ?? "") === f ? id : `${m.id}-${f.replace("_", "-")}`; };
 /**
  * @param m marchand de config/merchants.mjs (undefined : flux non branché) ; ligne : [ean, nom, marque, prix, url, image, catégorie, stock]
  * @param ctx fiches : Map id -> fiche ; pris : Map code-barres sans zéros -> id de la fiche belge ; rejet : Set d'adresses
@@ -74,7 +78,7 @@ export function trier(m, [brut, nom, , p, url, image, catFlux, stock], { fiches,
   // Vanden Borre : ses adresses n'ont pas de numéro, fiche au code-barres (nom et code-barres).
   // LG et Acer : leurs adresses n'ont pas de numéro non plus (ficheParCode, config/merchants.mjs).
   const g13 = m.id === "vandenborre" || m.ficheParCode ? String(brut ?? "").padStart(13, "0") : undefined; if (g13 && !/^\d{8,13}$/.test(brut)) return { etat: "code-barres" };
-  const ean = codeProduit(brut), id = g13 ? `${m.id}-${g13}` : idOf(m, url);
+  const ean = codeProduit(brut), id = g13 ? `${m.id}-${g13}` : idUrl(m, url, fiches);
   if (fiches.has(id)) return { etat: "fiche", id, g13, ean };
   const autre = ean && pris.get(code(ean)); if (autre) return { etat: contredit(fiches.get(autre)?.name ?? "", nom) ? "autre-version" : "offre", id, g13, ean, detail: autre };
   if (m.sansCreation && !m.creerDans) return { etat: "sans-creation" };

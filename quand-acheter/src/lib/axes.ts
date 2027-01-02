@@ -7,9 +7,9 @@ const C2 = "lumière stellaire|bleu nuit|noir absolu|gris sidéral|vert d[´'’
 const C3 = "sidéral|clair|claire|foncé|foncée|sombre|naturel|nuit|mat|matte|brillant|stellaire|pastel|poudré|cosmique|glacé|ciel|minéral|royal|profond|marine|somptueux|brilliant|aluminium|menthe|rosé|toscane|champagne|métal|métallisé|chaud|lumière";
 // Couleurs des noms de marchands absentes de la première liste (relevé du 1/01/2027 sur tout le catalogue) : « iPhone 17 Sage », « Black PXM », « Cobalt Violet »
 // étaient lus comme des modèles à part. AVANT : nuance anglaise placée devant la couleur.
-const C4 = /^(?:sage|sauge|salie|marron|charcoal|creme|brown|starlight|lila|lavender|lavanda|midnight|burgundy|brume|walnut|lavendel|mistblauw)$/i, AVANT = /^(?:cosmic|kosmisch|donker|licht|diep|zacht|mist|desert|natural|dark|light|soft|deep|space|sky|cobalt|crimson|pearl|nordic|bone|petrol|shadow|orient|sapphire)$/i;
+const C4 = /^(?:sage|sauge|salie|marron|charcoal|creme|brown|starlight|lila|lavender|lavanda|midnight|burgundy|brume|walnut|lavendel|mistblauw|violeta|cobalto|pistacho|pistache)$/i, AVANT = /^(?:cosmic|kosmisch|donker|licht|diep|zacht|mist|desert|natural|dark|light|soft|deep|space|sky|cobalt|crimson|pearl|nordic|bone|petrol|shadow|orient|sapphire)$/i;
 const COUL = { test: (x: string) => BASE.test(x) || C4.test(x) }, BASE = new RegExp(`^(?:${C2}|${C1})$`, "i"), SUITE = new RegExp(`^(?:${C3}|${C1}|sideral|désert|desert|natural|jais|pêche)$`, "i");
-const SYN: Record<string, string> = { sage: "sauge", starlight: "stellaire", midnight: "minuit", burgundy: "bordeaux", brown: "brun", lavender: "lavande", lavanda: "lavande", lila: "lilas", creme: "crème", sideral: "sidéral", jet: "noir" };
+const SYN: Record<string, string> = { sage: "sauge", starlight: "stellaire", midnight: "minuit", burgundy: "bordeaux", brown: "brun", lavender: "lavande", lavanda: "lavande", lila: "lilas", violeta: "violet", cobalto: "cobalt", pistacho: "pistache", creme: "crème", sideral: "sidéral", jet: "noir" };
 const FR: Record<string, string> = { black: "noir", white: "blanc", grey: "gris", gray: "gris", silver: "argent", blue: "bleu", green: "vert", gold: "or", red: "rouge", pink: "rose", cream: "crème", mint: "menthe", navy: "marine", purple: "violet", yellow: "jaune", sand: "sable", copper: "cuivre", zwart: "noir", wit: "blanc", grijs: "gris", titanium: "titane" };
 const CODE = /^(?=.*\d)[A-Z0-9][A-Z0-9./-]{4,}$/;
 const MODE: Record<string, string[]> = { // rayon -> lectures permises
@@ -19,7 +19,7 @@ const MODE: Record<string, string[]> = { // rayon -> lectures permises
 // « S26+ » garde son « + » : c'est un autre modèle que le S26.
 const net = (t: string) => t.replace(/(?:\s\|)+(?=\s\||\s*$)/g, "").replace(/\s+/g, " ").replace(/\s+([,)])/g, "$1").replace(/\(\s*\)/g, " ").replace(/^[\s,/+–-]+|(?:[\s,/–-]|(?<![a-z0-9])\+)+$/gi, "").trim();
 export function lire(name: string, cat: string): Lu {
-  const m = MODE[cat] ?? [], axes: Lu["axes"] = {}; let t = name.replace(/\s+/g, " ").replace(/ PXM\b/, "").replace(/\b(noir|jet) de jais\b/i, "$1 jais").trim();
+  const m = MODE[cat] ?? [], axes: Lu["axes"] = {}; let t = name.replace(/\s+/g, " ").replace(/ PXM\b/, "").replace(/\u00edndigo/gi, "indigo").replace(/\b(noir|jet) de jais\b/i, "$1 jais").trim();
   if (m.includes("rien")) return { base: t, axes };
   const prend = (a: Axe, re: RegExp, f: (x: RegExpMatchArray) => string) => { const x = t.match(re); if (!x) return false; axes[a] = f(x); t = net(t.replace(re, " ")); return true; };
   if (m.includes("mm")) prend("Taille", /\b(\d{2}) ?mm\b/i, (x) => `${x[1]} mm`);
@@ -31,6 +31,12 @@ export function lire(name: string, cat: string): Lu {
   if (m.includes("co") && cat !== "montres-connectees") {
     if (cat === "tablettes") { prend("Connexion", /\bWi-?fi \+ (?:4G|5G|Cellular)\b|\b(?:4G|5G|Cellular)\b/i, () => "Wifi et 5G") || prend("Connexion", /\bWi-?fi\b/i, () => "Wifi"); axes.Connexion ??= "Wifi"; }
     else { prend("Connexion", /\b5G\b/, () => "5G") || prend("Connexion", /\b4G\b/, () => "4G"); axes.Connexion ??= "4G"; }
+  }
+  // Noms bol : « S26 Plus 5G 12GB 512GB 6.7" », « S26+, Téléphone mobile, 6,7 pouces, 256 GB 12 GB RAM ». La mémoire vive n'est pas le stockage ; écran et genre ne changent pas de modèle.
+  // Un nom qui commence par l'écran ne dit pas quel téléphone c'est : on n'y touche pas.
+  if (cat === "smartphones" && !/^[\d.,]+ ?(?:pouces?|''|")/i.test(t)) {
+    if (/\b(?:32|64|128|256|512) ?(?:Go|GB)\b|\b[12] ?(?:To|TB)\b/i.test(t)) t = net(t.replace(/(?<![\/+] ?)\b(?:[2-9]|1[0-8]|24) ?(?:Go|GB)(?: ?RAM)?\b(?! ?[\/+])/i, " "));
+    t = net(t.replace(/,? ?\bTéléphone mobile\b/i, " ").replace(/,? ?\b[4-8][.,]\d{1,2} ?(?:pouces?\b|''|")/i, " ").replace(/(?:\s,)+(?=\s|,|$)/g, ","));
   }
   if (m.includes("go")) prend("Stockage", /\b(\d+) ?(Go|To|GB|TB)(?: ?\/ ?(\d+) ?(Go|To|GB|TB))?(?: (?:SSD|RAM))?\b/i, (x) => { const u = (s0: string) => { const s = s0[0] + s0.slice(1).toLowerCase(); /* « 2 TO » et « 2 To » : un seul choix de stockage */ return s.replace(/B$/i, "o").replace(/^g/, "G").replace(/^t/, "T"); }; return `${x[1]} ${u(x[2])}${x[3] ? ` / ${x[3]} ${u(x[4])}` : ""}`; });
   if (m.includes("po")) prend("Écran", /\b(\d{1,2}(?:[.,]\d)?) ?(?:pouces?\b|''|")/i, (x) => `${x[1]}"`);
@@ -51,7 +57,9 @@ export function lire(name: string, cat: string): Lu {
   }
   return { base: net(t), axes };
 }
-export const cle = (cat: string, brand: string | null | undefined, l: Lu) => `${cat}|${(brand ?? "").toLowerCase().replace(/ by anker/, "")}|${l.base.toLowerCase().normalize("NFD").replace(/[^a-z0-9"+]+/g, " ").trim()}`;
+// « S26 Plus » chez Coolblue, « S26+ » chez bol : un seul modèle.
+export const plus = (cat: string, b: string) => cat === "smartphones" || cat === "tablettes" ? b.replace(/(?<=\b[a-z]{0,2}\d{1,3}) plus\b/, "+") : b;
+export const cle = (cat: string, brand: string | null | undefined, l: Lu) => `${cat}|${(brand ?? "").toLowerCase().replace(/ by anker/, "")}|${plus(cat, l.base.toLowerCase()).normalize("NFD").replace(/[^a-z0-9"+]+/g, " ").trim()}`;
 // Fiches dont le nom complet est le même et dont rien ne dit ce qui change (bol : couleur ou taille absente du nom). Une seule carte pour elles : 556 modèles
 // occupaient 1 318 cartes identiques le 1/01/2027. Le nom doit désigner un vrai modèle : un chiffre, et 30 caractères ou deux magasins ; les prix restent à 30 % près (au-delà : une batterie ou deux, un coffret).
 export const jumelles = (l: { name: string; price: number; merchant: string }[]) => { const ps = l.map((x) => x.price); return l.every((x) => /\d/.test(x.name) && (x.name.length >= 30 || new Set(l.map((y) => y.merchant)).size > 1)) && Math.max(...ps) <= 1.3 * Math.min(...ps); };

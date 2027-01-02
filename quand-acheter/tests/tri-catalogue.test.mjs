@@ -113,3 +113,11 @@ test("Acer : portables, PC et écrans ; ni garantie, ni accessoire, ni lot", () 
   range(ac("Acer KG0, KG270U P1, Écran gamer 27 pouces", "Monitors", 199), "ecrans");
   assert.notEqual(ac("4 ans Réparation en retour atelier | Écrans Gaming", "Accessories", 39).etat, "candidat"); assert.notEqual(ac("Acer Swift Air 14 Ordinateur portable", "AI PC Bundle").etat, "candidat");
 });
+// 2/01/2027 : LEGO 71453 et Playmobil 71453 se disputaient la fiche « dreamland-71453 ». 61 produits n'avaient pas de fiche, et le prix de l'un pouvait passer chez l'autre.
+test("DreamLand : deux produits au même numéro de set ont chacun leur fiche, et une fiche créée garde son identifiant", () => {
+  const L = (ean, nom, marque, fin) => [ean, nom, marque, 40, `https://www.dreamland.be/fr/produits/${fin}`, "https://i.test/a.jpg", "Categorie > Jeux de construction > Kits de construction", 1];
+  const lego = L("5702017419237", "71453 LEGO Dreamzzz Izzie et Bunchu le lapin", "Lego", "71453-lego-dreamzzz/01700503"), playmo = L("4008789714534", "71453 Playmobil My Life Vacanciers", "PLAYMOBIL", "71453-playmobil-my-life/01764963");
+  const fiches = new Map([["dreamland-71453", { id: "dreamland-71453", merchant: "dreamland", name: "Playmobil My Life Vacanciers 71453", category: "coffrets-de-jeu", gtin: "4008789714534", url: playmo[4] }]]);
+  const a = trier(M.dreamland, playmo, ctx({ fiches })); assert.equal(a.etat, "fiche"); assert.equal(a.id, "dreamland-71453");
+  const b = trier(M.dreamland, lego, ctx({ fiches })); assert.equal(b.etat, "candidat"); assert.equal(b.id, "dreamland-01700503");
+});

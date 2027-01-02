@@ -36,6 +36,8 @@ export function nomNl(nom, marchand = "coolblue") {
 // Mots courants restés en néerlandais dans les titres français de bol (« koelkast américain », « Pokémon Kaarten », « Babyfoon avec caméra ») : appliqués après
 // couleursFr et propre, quand la fiche n'a pas de nom traduit à la main (config/noms-fr.json). Jamais sur wanneerkopen.com.
 const MOTS_FR = [
+  // « Verlichting » et « powerbank » traduits à la lettre par bol.
+  [/(?<=,\s)Si[èe]cle des Lumi[èe]res/gi, "Éclairage"], [/Si[èe]cle des Lumi[èe]res/gi, "=éclairage"], [/Banque (?:d['’](?:alimentation(?: [ée]lectrique)?|[ée]nergie)|Power)(?![\p{L}])/giu, "Batterie externe"],
   [/Pok[ée]mon Kaarten/gi, "Cartes Pokémon"], [/(\d+) kaarten per pakje/gi, "$1 cartes par paquet"], [/(\d+) pakje (\d+) kaarten/gi, "$1 paquets, $2 cartes"], [/kaarten/gi, "cartes"], [/Scarlet en Violet/g, "Scarlet et Violet"],
   [/kleureninkjetprinter/gi, "imprimante jet d’encre couleur"], [/cadeaubundel/gi, "coffret cadeau"], [/koelkast/gi, "réfrigérateur"],
   [/(?:zorgmatras) abordables/gi, "matelas médical abordable"], [/zorgmatras/gi, "matelas médical"], [/matras de luxe Kinder|matras Kinder de luxe/gi, "matelas enfant de luxe"], [/matras/gi, "matelas"],

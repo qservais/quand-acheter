@@ -26,6 +26,7 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           AWIN_API_TOKEN: ${{ secrets.AWIN_API_TOKEN }}
+          EFFINITY_API_KEY: ${{ secrets.EFFINITY_API_KEY }}
           PILOTE_MOT_DE_PASSE: ${{ secrets.PILOTE_MOT_DE_PASSE }}
       - name: Usage du site (rebond, défilement, carte de chaleur)
         run: node pilote/usage-jour.mjs "$JOUR"

@@ -6,6 +6,7 @@
 //   GET ?connecter=1          → part chez Daisycon pour autoriser l'accès (bouton de l’admin, onglet Ventes)
 //   GET ?code=…&state=…       → retour de Daisycon : échange le code contre les jetons, puis revient au pilote
 //   GET (sans paramètre)      → programmes et ventes des 30 derniers jours (JSON, gardé 30 minutes ; ?frais=1 pour relire)
+import { origines } from "../../pilote/origines.mjs";
 const EDITEUR = 501549, MEDIA = 458049;
 const AUTORISER = "https://login.daisycon.com/oauth/authorize", JETON = "https://login.daisycon.com/oauth/access-token";
 const API = `https://services.daisycon.com/publishers/${EDITEUR}`;
@@ -96,11 +97,13 @@ async function releve(jeton) {
       for (const x of [total, p]) { x.n++; x.commission += c; x[cle].n++; x[cle].commission += c; }
     }
   }
+  // Provenance posée au clic (public/clics.js, paramètre ws), rendue dans « subid ».
+  const parOrigine = origines(transactions.flatMap((t) => (t.parts ?? []).map((x) => [x.subid || t.subid, 1])));
   const net = (x) => ({ ...x, commission: arrondi(x.commission), enAttente: { ...x.enAttente, commission: arrondi(x.enAttente.commission) },
     acceptees: { ...x.acceptees, commission: arrondi(x.acceptees.commission) }, refusees: { ...x.refusees, commission: arrondi(x.refusees.commission) } });
   return {
     connecte: true, maj: fin.toISOString(), media: MEDIA, programmes, clics,
-    ventes: { jours: JOURS, debut: debut.toISOString().slice(0, 10), fin: fin.toISOString().slice(0, 10), ...net(total),
+    ventes: { jours: JOURS, debut: debut.toISOString().slice(0, 10), fin: fin.toISOString().slice(0, 10), ...net(total), parOrigine,
       parProgramme: [...parProg.values()].map(net).sort((a, b) => b.commission - a.commission) },
   };
 }

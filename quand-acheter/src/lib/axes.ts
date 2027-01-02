@@ -19,7 +19,7 @@ const MODE: Record<string, string[]> = { // rayon -> lectures permises
 // « S26+ » garde son « + » : c'est un autre modèle que le S26.
 const net = (t: string) => t.replace(/(?:\s\|)+(?=\s\||\s*$)/g, "").replace(/\s+/g, " ").replace(/\s+([,)])/g, "$1").replace(/\(\s*\)/g, " ").replace(/^[\s,/+–-]+|(?:[\s,/–-]|(?<![a-z0-9])\+)+$/gi, "").trim();
 export function lire(name: string, cat: string): Lu {
-  const m = MODE[cat] ?? [], axes: Lu["axes"] = {}; let t = name.replace(/\s+/g, " ").replace(/ PXM\b/, "").replace(/\u00edndigo/gi, "indigo").replace(/\bvioleta cobalto\b/i, "cobalt violet").replace(/\b(noir|jet) de jais\b/i, "$1 jais").trim();
+  const m = MODE[cat] ?? [], axes: Lu["axes"] = {}; let t = name.replace(/\s+/g, " ").replace(/ PXM\b/, "").replace(/\u00edndigo/gi, "indigo").replace(/\b(viole)ta (cobalt)o\b/i, "$2 $1t").replace(/\b(noir|jet) de jais\b/i, "$1 jais").trim();
   if (m.includes("rien")) return { base: t, axes };
   const prend = (a: Axe, re: RegExp, f: (x: RegExpMatchArray) => string) => { const x = t.match(re); if (!x) return false; axes[a] = f(x); t = net(t.replace(re, " ")); return true; };
   if (m.includes("mm")) prend("Taille", /\b(\d{2}) ?mm\b/i, (x) => `${x[1]} mm`);

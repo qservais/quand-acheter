@@ -8,6 +8,8 @@ export default function Name({ name, brand, note, marque, type }: { type?: strin
   const b0 = coupe ? x.base.slice(0, v) : x.base, s = coupe ? [x.base.slice(v + 2), ...x.specs] : x.specs, specs = note ? [...s, note] : s;
   // Comparaison sans accents ni casse : « Pokemon » (marque du flux) et « Pokémon - 30e Anniversaire » sont la même marque.
   const plat = (t: string) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-  const base = marque && brand && !plat(b0).startsWith(plat(brand)) ? `${brand} ${b0}` : b0;
+  // La marque telle que le nom l'écrit (« LEGO Icones »), pas celle du flux (« Lego »).
+  const ecrite = brand && name.toLowerCase().startsWith(`${brand.toLowerCase()} `) ? name.slice(0, brand.length) : brand;
+  const base = marque && brand && !plat(b0).startsWith(plat(brand)) ? `${ecrite} ${b0}` : b0;
   return (<span className="nm"><span className="nm-b">{type ? `${type} ${base}` : base}</span>{specs.length > 0 && <>{" "}<small>{specs.join(", ")}</small></>}</span>);
 }

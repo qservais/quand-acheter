@@ -22,7 +22,7 @@ export type Product = {
   id: string; slug: string; merchant: string; url: string; category: string; name: string;
   brand: string | null; image: string | null; gtin: string | null; mpn?: string; firstSeen: string; lastSeen: string; history: Point[]; seenAt?: string; doubt?: number; doubtDay?: string; avant?: Avant;
 };
-export type Category = { slug: string; name: string; one: string; plur?: string; bestMonths: number[]; why: string; minPrice: number };
+export type Category = { slug: string; name: string; one: string; plur?: string; bestMonths: number[]; why: string; minPrice: number; ferme?: boolean };
 // « des … » dans une phrase : le nom du rayon, sauf quand il n'est pas un pluriel (« Maison connectée » → « objets connectés »).
 export const pluriel = (c: Category) => c.plur ?? c.name.toLowerCase();
 
@@ -68,6 +68,9 @@ function nomBol(p: Product): string {
   return nl && LOT.test(nl) && !DIT_LOT.test(n) ? `Pack ${n}` : n;
 }
 // Magasin qui peut reprendre la fiche d'un autre (lib/reprise) : affilié, présent sur ce site, et qui livre la France sur la variante France.
+// Import complet des flux de DreamLand, LG et Acer (creerDans), qui ne livrent pas la France : ces fiches n'y vont que si un autre magasin y livre le produit.
+const belgeSeulement = (p: { merchant: string; firstSeen: string }, o?: Record<string, unknown>) => { const m = (MERCHANTS as { id: string; livre?: string[]; creerDans?: RegExp }[]).find((x) => x.id === p.merchant);
+  return PAYS === "FR" && p.firstSeen >= "2027-01-02" && !!m?.creerDans && !m.livre?.includes("FR") && !Object.keys(o ?? {}).some(repreneurPermis); };
 const repreneurPermis = (id: string) => { const m = (MERCHANTS as { id: string; livre?: string[] }[]).find((x) => x.id === id); return !!m && surCeSite(id) && estRemunere(id) && (PAYS !== "FR" || !!m.livre?.includes("FR")); };
 export function allProducts(): Product[] {
   if (cache) return cache;
@@ -76,7 +79,7 @@ export function allProducts(): Product[] {
   // QA_LIMITE (vérification locale seulement, jamais en CI) : échantillon = tous les produits des rayons QA_RAYONS, plus un produit sur n ailleurs.
   const lim = Number(process.env.QA_LIMITE) || 0, pas = Math.max(1, Math.floor(files.length / (lim || 1))), qa = new Set((process.env.QA_RAYONS ?? "smartphones,consoles,jeux-video").split(","));
   const garde = (p: Product, i: number) => !lim || qa.has(p.category) || i % pas === 0;
-  cache = files.map((f) => JSON.parse(fs.readFileSync(path.join(DIR, f), "utf8")) as Product).filter(garde).filter((p) => surCeSite(p.merchant))
+  cache = files.map((f) => JSON.parse(fs.readFileSync(path.join(DIR, f), "utf8")) as Product).filter(garde).filter((p) => surCeSite(p.merchant) && !belgeSeulement(p, offresBrutes[p.id]))
     .map(avecAnciens)
     // Costway interdit l'affichage de ses photos hors de son site (Cross-Origin-Resource-Policy: same-origin) : fiche traitée comme sans photo plutôt qu'une image cassée.
     .map((p) => (p.image && IMAGES_BLOQUEES.test(p.image) ? { ...p, image: null } : p))
@@ -113,7 +116,7 @@ export const navCategories = categories.filter((c) => rayon(c.slug).length >= 4)
 const MAISON = new Set(["coffrets-gourmands", "machines-a-cafe", "friteuses-air", "robots-cuisine", "robots-patissiers", "blenders", "aspirateurs-robots", "aspirateurs-balais", "aspirateurs-traineaux", "nettoyeurs-sol", "centrales-vapeur", "climatiseurs", "deshumidificateurs", "purificateurs-air", "bouilloires", "grille-pain", "grills", "sorbetieres", "machines-eau-petillante", "cafetieres", "chauffages", "nettoyeurs-vapeur", "aspirateurs-main", "mixeurs", "machines-a-pain", "cuiseurs", "crepieres-gaufriers", "trancheuses", "balances-cuisine", "machines-a-coudre", "planches-repasser", "humidificateurs", "couvertures-chauffantes", "poeles", "sacs-aspirateur", "filtres-a-eau", "presse-agrumes", "lave-vitres", "poeles-casseroles"]), BRICO = new Set(["perceuses-visseuses", "scies-ponceuses", "compresseurs", "nettoyeurs-haute-pression", "echelles", "tondeuses-gazon", "outils-jardin", "barbecues", "piscines", "aspirateurs-eau"]), ANIMAUX = new Set(["litieres-chat", "bacs-litiere", "fontaines-distributeurs", "arbres-chat", "croquettes-chat", "croquettes-chien", "patees-chat", "couchages-animaux", "transport-animaux"]), SOIN = new Set(["brosses-a-dents", "rasoirs", "seche-cheveux", "epilateurs", "pese-personnes", "masques-led", "massage", "tensiometres", "soin-visage", "parfums", "coffrets-parfum", "coffrets-beaute"]);
 const MEUBLES = new Set(["armoires-dressings", "canapes", "matelas", "lits", "bureaux", "dessertes"]);
 const MODE = new Set(["montres", "valises"]), LOISIRS = new Set(["pianos-numeriques", "fitness"]), BEBE = new Set(["poussettes", "sieges-auto", "babyphones"]);
-const JOUETS = new Set(["lego", "jeux-de-societe", "puzzles", "coffrets-de-jeu"]);
+const JOUETS = new Set(["lego", "jeux-de-societe", "puzzles", "coffrets-de-jeu", "figurines", "poupees", "peluches", "vehicules-jouets", "jouets-eveil"]);
 const TCG = new Set(["cartes-pokemon", "cartes-magic", "cartes-lorcana", "cartes-yu-gi-oh", "cartes-dragon-ball", "cartes-one-piece", "cartes-star-wars"]);
 const GROS = new Set(["lave-linge", "seche-linge", "lave-linge-sechants", "lave-vaisselle", "refrigerateurs", "congelateurs", "fours", "micro-ondes", "cuisinieres", "taques", "hottes", "caves-a-vin"]);
 const GROUPES = [["High-tech", (c: Category) => !MAISON.has(c.slug) && !GROS.has(c.slug) && !SOIN.has(c.slug) && !ANIMAUX.has(c.slug) && !BRICO.has(c.slug) && !MEUBLES.has(c.slug) && !JOUETS.has(c.slug) && !TCG.has(c.slug) && !MODE.has(c.slug) && !LOISIRS.has(c.slug) && !BEBE.has(c.slug)], ["Gros électroménager", (c: Category) => GROS.has(c.slug)], ["Maison et cuisine", (c: Category) => MAISON.has(c.slug)], ["Meubles", (c: Category) => MEUBLES.has(c.slug)], ["Soin et beauté", (c: Category) => SOIN.has(c.slug)], ["Bricolage et jardin", (c: Category) => BRICO.has(c.slug)], ["Animaux", (c: Category) => ANIMAUX.has(c.slug)], ["Jouets", (c: Category) => JOUETS.has(c.slug)], ["Cartes à collectionner (TCG)", (c: Category) => TCG.has(c.slug)], ["Bébé", (c: Category) => BEBE.has(c.slug)], ["Mode et accessoires", (c: Category) => MODE.has(c.slug)], ["Sport et loisirs", (c: Category) => LOISIRS.has(c.slug)]] as [string, (c: Category) => boolean][];

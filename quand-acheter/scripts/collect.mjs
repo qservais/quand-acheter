@@ -173,7 +173,7 @@ async function repasser() {
   if (rates > lus) process.exitCode = 2;
   console.log(`Second passage : ${lus} fiches relues sur ${L.length}, ${changes} changements, ${rates} échecs.`);
 }
-export const idOf = (m, url) => m.requestOnly ? parseLink(url).id ?? `${m.id}-${slugify(url)}` : `${m.id}-${(url.match(/\/(\d{4,})\b/) || [, slugify(url)])[1]}`;
+export const idOf = (m, url) => m.requestOnly ? parseLink(url).id ?? `${m.id}-${slugify(url)}` : `${m.id}-${(url.match(/\/(\d{4,}(?:_\d+)?)\b/) || [, slugify(url)])[1].replace("_", "-")}`; // « /02392011_001 » : déclinaison DreamLand, une fiche chacune
 
 async function main() {
   await fs.mkdir(path.join(DATA, "products"), { recursive: true });

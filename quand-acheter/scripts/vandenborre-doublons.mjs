@@ -15,7 +15,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { idOf, slugify } from "./collect.mjs";
 import { prixFiche, vraisemblable } from "./garder.mjs";
-import { MARCHANDS_NL, SEULS_NL, slugDe } from "../config/langues.mjs";
+import { SEULS_NL, slugDe, surSiteNl } from "../config/langues.mjs";
 import { MERCHANTS, SEULS_FR } from "../config/merchants.mjs";
 // QA_DONNEES : dossier data/ fabriqué pour les tests (tests/doublons-codes.test.mjs), avec worker/retires.json à côté.
 const RACINE = process.env.QA_DONNEES ? path.dirname(process.env.QA_DONNEES) : path.resolve(path.dirname(new URL(import.meta.url).pathname), ".."), DATA = path.join(RACINE, "data"), DIR = path.join(DATA, "products");
@@ -35,7 +35,7 @@ const parJour = (...l) => [...new Map(l.flat().toReversed().map((x) => [x[0], x]
 const changements = (pts) => pts.filter((x, i, t) => i === 0 || x[1] !== t[i - 1][1]).map(([d, p]) => [d, p]);
 const galerie = (id) => Array.isArray(ph[id]) && ph[id].length > 0;
 // Adresse de la fiche sur wanneerkopen.com, ou null si elle n'y est pas : mêmes règles que nl/patchs.mjs (src/lib/data.ts du site néerlandais).
-const slugNl = (r) => MARCHANDS_NL.has(r.merchant) && (r.merchant !== "maxizoo" || nl.p[r.id]) ? slugDe({ ...r, name: r.name.replace(/\s+/g, " ") }, nl) : null;
+const slugNl = (r) => surSiteNl(r, nl) ? slugDe({ ...r, name: r.name.replace(/\s+/g, " ") }, nl) : null;
 // Ancienne adresse -> adresse de la fiche qui reste (worker/index.js : texte = slug de la fiche). La variante France suit la liste belge.
 function rediriger(vieux, y) {
   if (vieux.slug !== y.slug) { W.fiches.be[vieux.slug] = y.slug; n.redirections++; }

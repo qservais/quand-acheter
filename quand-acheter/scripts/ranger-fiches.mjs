@@ -12,7 +12,7 @@ import { RANGEMENT, REMPLACANTS } from "../config/rangement.mjs";
 import { MIXTES_FLUX } from "../config/categories-flux.mjs";
 import { ADRESSES_MIXTES, adresse } from "../config/listes.mjs";
 import { MERCHANTS, SEULS_FR } from "../config/merchants.mjs";
-import { MARCHANDS_NL, slugDe } from "../config/langues.mjs";
+import { slugDe, surSiteNl } from "../config/langues.mjs";
 import { RAYONS } from "../config/adresses-nl.mjs";
 const RACINE = process.env.QA_DONNEES ? path.dirname(process.env.QA_DONNEES) : path.resolve(path.dirname(new URL(import.meta.url).pathname), ".."), DATA = path.join(RACINE, "data"), DIR = path.join(DATA, "products");
 const args = process.argv.slice(2), DRY = args.includes("--dry"), FLUX = args.find((a) => !a.startsWith("--"));
@@ -31,8 +31,8 @@ const deplacees = [], retirees = [];
 for (const [id, k] of rayons) {
   const r = P.get(id); if (!r || r.category === k) continue;
   if (k) { deplacees.push([r, r.category, k]); r.category = k; continue; }
-  const neuf = MARCHANDS_NL.has(r.merchant) ? slugDe({ ...r, name: r.name.replace(/\s+/g, " ") }, nl) : null;
-  const y = P.get(REMPLACANTS[id]), versNl = y && MARCHANDS_NL.has(y.merchant) ? slugDe({ ...y, name: y.name.replace(/\s+/g, " ") }, nl) : null;
+  const neuf = surSiteNl(r, nl) ? slugDe({ ...r, name: r.name.replace(/\s+/g, " ") }, nl) : null;
+  const y = P.get(REMPLACANTS[id]), versNl = y && surSiteNl(y, nl) ? slugDe({ ...y, name: y.name.replace(/\s+/g, " ") }, nl) : null;
   // Remplaçant à la même adresse : la page continue, rien à rediriger.
   if (!SEULS_FR.has(r.merchant) && y?.slug !== r.slug) { T.be[r.slug] = y?.slug ?? rang(r.category); for (const a of Object.keys(T.be)) if (T.be[a] === r.slug) T.be[a] = T.be[r.slug]; }
   if (neuf && versNl !== neuf) { T.nl[neuf] = versNl ?? rang(r.category); for (const a of Object.keys(T.nl)) if (T.nl[a] === neuf) T.nl[a] = T.nl[neuf]; }

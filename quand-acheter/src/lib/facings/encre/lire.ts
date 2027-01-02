@@ -13,7 +13,7 @@ const mot = (t: string, re: RegExp) => re.test(t);
 
 // Pièce d'usure (tambour, courroie, récupérateur) ou kit photo : pas d'encre à comparer.
 const PIECE = /\b(drum|drumunit|tambour|waste|imag\.?\s?uni)|\bBU ?\d|\bBU\d|\bDR ?\d|\bWT ?\d|MLT-R\d|CE314A|\bTZE|\bKP\d|\bRP-\d|\bkit\b/i;
-const TONER = /toner|\bTN[- ]?\d|CLT-[CMYK]|MLT-D|\b\d{2,3}[AXH]\b|\b(?:C[BEF]|Q|W)\d{3,4}[AX]\b|\bHP\d{2,3}[AX]\b|\b\d{3} A\b|Canon (?:0\d\d|7\d\d)/i;
+const TONER = /toner|\bTN[- ]?\d|CLT-[CMYKP]|MLT-D|\b\d{2,3}[AXH]\b|\b(?:C[BEF]|Q|W)\d{3,4}[AX]\b|\bHP\d{2,3}[AX]\b|\b\d{3} A\b|Canon (?:0\d\d|7\d\d)/i;
 const BOUTEILLE = /ecotank|bottle|refill|smart tank|\bGI-?\d/i;
 
 // Une lecture par nom : les filtres, la carte et le bloc du haut la demandent plusieurs fois.
@@ -40,7 +40,7 @@ function lu(name: string, brand?: string | null): Cartouche {
   if (mot(t, /\byellow\b|\d{3}Y\b|CLT-Y|\bY yellow/i)) s.push("Y");
   if (mot(t, /\bgr[ea]y\b|\bGY\b/i)) s.push("G");
   if (mot(t, /\bred\b/i)) s.push("R");
-  if (/CMYK/i.test(t)) s.splice(0, s.length, ...t4(genre));
+  if (/CMYK|CLT-P\d/i.test(t)) s.splice(0, s.length, ...t4(genre));
   else if (troisC && !s.some((x) => x === "C" || x === "M" || x === "Y")) s.push(...(tri ? ["CMY" as const] : ["C" as const, "M" as const, "Y" as const]));
   // Nombre annoncé : « Pack X4 », « 5 Pack », « 2PACK », « Twinpack », « 4 Colors », « 3 Pack ».
   const dit = t.match(/\bpack ?x ?(\d)\b|\b(\d) ?pack\b|\bx ?(\d)\b|\b(\d)x\b|\((\d) pack\)|pack (\d) colou?rs|\b(4) cl\b/i);
@@ -68,7 +68,7 @@ function lu(name: string, brand?: string | null): Cartouche {
 const EPSON_SERIE: Record<string, string> = { "12": "12", "16": "16", "18": "18", "24": "24", "26": "26", "29": "29", "33": "33" };
 export function reference(name: string, imprimante: string, genre: Genre): string | null {
   const t = name.replace(/^inkline\s*/i, "").replace(/\s+/g, " ");
-  if (/\b(?:CLT|MLT)-/i.test(t)) { const s = t.match(/\b(CLT|MLT)-([CMYKWDR])?(\d{3,4})/i)!; return `Samsung ${s[1].toUpperCase()}-${s[3]}`; }
+  if (/\b(?:CLT|MLT)-/i.test(t)) { const s = t.match(/\b(CLT|MLT)-([CMYKPWDR])?(\d{3,4})/i); return s ? `Samsung ${s[1].toUpperCase()}-${s[3]}` : null; }
   if (genre === "piece" && !/drum|tambour|\bDR|\bBU|\bWT|waste/i.test(t)) return null;
   if (imprimante === "HP") {
     const code = t.match(/\bN\.?\s?(?:HP)?(\d{2,3}[AX]?)\b|\bHP ?(\d{2,3}[AX]?)\b(?! ?\/ ?\d)|^HP (?:Pack |Toner )?(\d{2,3}(?:\/\d{3})?)(?=XL\b|[AX]?\b| XL)/i);

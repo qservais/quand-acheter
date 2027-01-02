@@ -1,13 +1,13 @@
 {
- "genere": "2027-01-01T13:49:36.743Z",
+ "genere": "2027-01-02T05:50:45.586Z",
  "debut": "2026-11-29",
- "fin": "2026-12-31",
+ "fin": "2027-01-01",
  "total": {
-  "jours": 33,
-  "visites": 12586,
-  "belgique": 2109,
-  "clics": 1550,
-  "payes": 1264
+  "jours": 34,
+  "visites": 12721,
+  "belgique": 2184,
+  "clics": 1561,
+  "payes": 1275
  },
  "mois": {
   "2026-11": {
@@ -23,16 +23,23 @@
    "belgique": 2074,
    "clics": 1550,
    "payes": 1264
+  },
+  "2027-01": {
+   "jours": 1,
+   "visites": 135,
+   "belgique": 75,
+   "clics": 11,
+   "payes": 11
   }
  },
  "sourcesBE": [
   {
    "source": "(direct)",
-   "visites": 1756
+   "visites": 1827
   },
   {
    "source": "www.google.com",
-   "visites": 89
+   "visites": 90
   },
   {
    "source": "chatgpt.com",
@@ -40,7 +47,7 @@
   },
   {
    "source": "wanneerkopen.com",
-   "visites": 52
+   "visites": 53
   },
   {
    "source": "quandacheter.com",
@@ -48,7 +55,7 @@
   },
   {
    "source": "jecuisinequoi.com",
-   "visites": 10
+   "visites": 11
   },
   {
    "source": "search.google.com",
@@ -56,6 +63,10 @@
   },
   {
    "source": "gemini.google.com",
+   "visites": 2
+  },
+  {
+   "source": "www.perplexity.ai",
    "visites": 2
   },
   {
@@ -68,10 +79,6 @@
   },
   {
    "source": "www.google.be",
-   "visites": 1
-  },
-  {
-   "source": "www.perplexity.ai",
    "visites": 1
   }
  ]

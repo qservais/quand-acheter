@@ -26,7 +26,7 @@ export const RANGEMENT = Object.fromEntries([
   // Rangées par la liste bol où elles ont été lues, vues le 1/01/2027 en comparant le début du nom au rayon.
   ...M("ecrans", "bol-0198158136709", "bol-0198158745215"),
   ...M("ordinateurs-portables", "bol-0195697845932", "bol-5397184508626", "bol-0198158683012", "bol-0199271053874", "bol-0199275385469", "bol-0199275607202"),
-  ...M("claviers-souris", "bol-6152601464485", "bol-8806099005795", "bol-6153107789799", "bol-6153109371305"),
+  ...M("claviers-souris", "bol-6152601464485", "bol-6152601477416", "bol-8806099005795", "bol-6153107789799", "bol-6153109371305"),
   ...M("aspirateurs-main", "bol-6154513755767"),
   ...M("barres-de-son", "bol-8721122417645"),
   ...M("casques-gaming", "bol-8887910060711"),

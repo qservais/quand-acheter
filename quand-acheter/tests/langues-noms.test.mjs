@@ -38,5 +38,15 @@ test("nom crié en capitales : l'écriture habituelle revient, les sigles et les
 test("caractéristiques : « 16 Go RAM » reste en un morceau", async () => {
   await import("../scripts/charge-ts.mjs"); const { split } = await import("../src/lib/title.ts");
   assert.deepEqual(split("Acer Aspire 17, ordinateur portable, 32 Go RAM, 1 To SSD", "Acer").specs, ["32 Go RAM", "1 To SSD"]);
+  assert.deepEqual(split("Acer XC-1715, desktop, 16 GB DDR4-SDRAM, 512 GB SSD", "Acer").specs, ["16 GB DDR4-SDRAM", "512 GB SSD"]);
   assert.deepEqual(split("Apple iPhone 17 256 Go Noir", "Apple").specs, ["256 Go", "Noir"]);
+});
+test("noms : sigle LED, capitales entre parenthèses, mots traduits à la lettre par bol", async () => {
+  await import("../scripts/charge-ts.mjs"); const { casse } = await import("../src/lib/casse.ts"), { motsFr } = await import("../config/noms-nl.mjs");
+  assert.equal(casse("Sony Bravia 3 55\" 4K Led (2025)"), "Sony Bravia 3 55\" 4K LED (2025)");
+  for (const t of ["Led Zeppelin IV", "Led-masker", "Masque (LVFABBL3)"]) assert.equal(casse(t), t);
+  assert.equal(casse("DJI Neo 2 Fly More Combo (RADIOCOMMANDE RC-N3)"), "DJI Neo 2 Fly More Combo (Radiocommande RC-N3)");
+  assert.equal(motsFr("Trust GXT 833W Thado, Clavier Gaming, TKL (tenkeyless), Siècle des Lumières"), "Trust GXT 833W Thado, Clavier Gaming, TKL (tenkeyless), Éclairage");
+  assert.equal(motsFr("Bureau de Gaming avec Siècle des Lumières LED"), "Bureau de Gaming avec éclairage LED");
+  assert.equal(motsFr("Banque d'alimentation Anker Prime"), "Batterie externe Anker Prime");
 });

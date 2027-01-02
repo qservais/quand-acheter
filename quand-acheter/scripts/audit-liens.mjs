@@ -1,20 +1,29 @@
 // Contrôle de tous les liens sortants du catalogue, sans réseau et sans rien écrire (aucun lien payé n'est ouvert) : node scripts/audit-liens.mjs [--csv fichier]
 // Pour chaque version (be, fr, nl), la page du magasin est calculée par les mêmes règles que le site (lienRemunere, offreFr, offreNl, urlDe), puis vérifiée :
+//   autreCompte, autreAnnonceur  lien de suivi, mais pas à notre nom ou pas pour ce magasin
 //   nonPaye  le lien n'est pas un lien de suivi · domaine  la page n'est pas chez ce magasin · recherche  ce n'est pas une page produit
 //   langue   page française sur wanneerkopen.com, ou néerlandaise sur les versions françaises alors que le magasin a les deux · perime  prix de plus de 8 jours (offre non montrée)
-// Magasins d'une seule langue : UNE_LANGUE, comptés à part (uneLangue). Une erreur grave (nonPaye, domaine, recherche) fait sortir avec le code 1.
+// Magasins d'une seule langue : UNE_LANGUE, comptés à part (uneLangue). Une erreur grave (toutes sauf langue et perime) fait sortir avec le code 1.
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { MERCHANTS, PAS_EN_FRANCE, SEULS_FR, estRemunere, estSuivi, lienRemunere } from "../config/merchants.mjs";
 import { enNeerlandais, offreFr, offreNl, urlDe } from "../config/langues.mjs";
 export const UNE_LANGUE = new Set(["conrad", "tink", "valhalla", "joybuy", "costway"]);
+// Nos identifiants chez chaque réseau : un lien bien formé mais au nom d'un autre compte ne rapporte rien.
+export const ANNONCEURS_AWIN = { coolblue: "85165" };
+export const notreCompte = (u) => { let q; try { q = new URL(u); } catch { return false; } const g = (k) => q.searchParams.get(k);
+  if (q.hostname === "www.awin1.com") return (g("awinaffid") ?? g("r")) === "3171293"; if (q.hostname === "partner.bol.com") return g("s") === "1565503";
+  if (q.pathname === "/c/") return g("wi") === "458049" && !!g("li"); if (q.hostname === "track.effiliation.com") return ["23355714", "23355711"].includes(g("id_compteur"));
+  if (q.hostname === "www.amazon.fr") return g("tag") === "quandachete0c-21"; return q.hostname === "sovrn.co"; };
 const HOTES = { lego: "www.lego.com" }, parId = new Map(MERCHANTS.map((m) => [m.id, m]));
 const decode = (u) => { let x = u; for (let i = 0; i < 3; i++) try { const y = decodeURIComponent(x); if (y === x) break; x = y; } catch { break; } return x; };
 export const langueDe = (u) => { const x = decode(u); return /[/_](?:nl)(?:-be)?\/|\/\/www\.alternate\.be|be_nl|\/nl-be\//.test(x) ? "nl" : /\/fr(?:-be)?\/|be_fr|\/\/fr\.|\/fr-be\//.test(x) ? "fr" : /\/\/brickworld\.be\//.test(x) ? "nl" : null; };
 export function controler(id, page, version) {
   const m = parId.get(id), lien = lienRemunere(id, page), e = [];
   if (!estSuivi(lien)) e.push("nonPaye");
+  else if (!notreCompte(lien)) e.push("autreCompte");
+  const mid = m.awin && !/^d/.test(m.awin) ? m.awin : ANNONCEURS_AWIN[id]; if (mid && lien && /awin1/.test(lien) && new URL(lien).searchParams.get("awinmid") !== String(mid)) e.push("autreAnnonceur");
   const nu = decode(page), hote = (HOTES[id] ?? new URL(m.origin).hostname).replace(/^(www|fr)\./, "");
   if (!new RegExp(`https?://(?:[a-z]+\\.)?${hote.replace(/\./g, "\\.")}/`).test(nu)) e.push("domaine");
   if (/[?&](?:q|query|searchtext|search)=|\/(?:search|zoeken|recherche)(?:[/?]|$)/i.test(nu) || /^https?:\/\/[^/]+\/?(?:fr|nl)?\/?$/.test(nu)) e.push("recherche");

@@ -75,3 +75,7 @@ test("duels et pages « Quand acheter » : « S26 Plus » et « S26+ » ont la m
   const [a, b, c] = clesModeles(["Samsung Galaxy S26 Plus 256 Go Blanc 5G", "Samsung Galaxy S26+, 256GB, Cobalt Violet", "Samsung Galaxy S26 256 Go Noir 5G"].map((name) => ({ name, category: "smartphones", brand: "Samsung" })));
   assert.equal(a, b); assert.notEqual(a, c);
 });
+test("« Violeta Cobalto » et « Cobalt Violet » : une seule couleur proposée", () => {
+  const c = (n) => lire(n, "smartphones").axes.Couleur;
+  assert.equal(c("Samsung Galaxy S26 Plus 5G 12GB 512GB 6.7\" Violeta Cobalto"), c("Samsung Galaxy S26+, 256GB, Cobalt Violet"));
+});

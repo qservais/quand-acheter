@@ -20,12 +20,13 @@ import * as ventesBol from "../functions/pilote/bol.js";
 import * as usagePilote from "../functions/pilote/usage.js";
 import * as daisycon from "../functions/pilote/daisycon.js";
 import * as awinPilote from "../functions/pilote/awin.js";
+import * as effinityPilote from "../functions/pilote/effinity.js";
 import * as abonnesPilote from "../functions/pilote/abonnes.js";
 import * as amazonPilote from "../functions/pilote/amazon.js";
 import * as message from "../functions/pilote/message.js";
 import retires from "./retires.json";
 
-const ROUTES = { "/api/alerte": alerte, "/api/assistant-ia": assistantIa, "/api/clic": clic, "/api/bol": bol, "/api/demande": demande, "/api/newsletter": newsletter, "/api/rappel": rappel, "/api/usage": usage, "/api/push": push, "/api/push/lot": pushLot, "/pilote": pilote, "/pilote/stats": stats, "/pilote/admin": admin, "/pilote/awin": awinPilote, "/pilote/abonnes": abonnesPilote, "/pilote/amazon": amazonPilote, "/pilote/decision": decision, "/pilote/bol": ventesBol, "/pilote/usage": usagePilote, "/pilote/daisycon": daisycon, "/pilote/message": message };
+const ROUTES = { "/api/alerte": alerte, "/api/assistant-ia": assistantIa, "/api/clic": clic, "/api/bol": bol, "/api/demande": demande, "/api/newsletter": newsletter, "/api/rappel": rappel, "/api/usage": usage, "/api/push": push, "/api/push/lot": pushLot, "/pilote": pilote, "/pilote/stats": stats, "/pilote/admin": admin, "/pilote/awin": awinPilote, "/pilote/effinity": effinityPilote, "/pilote/abonnes": abonnesPilote, "/pilote/amazon": amazonPilote, "/pilote/decision": decision, "/pilote/bol": ventesBol, "/pilote/usage": usagePilote, "/pilote/daisycon": daisycon, "/pilote/message": message };
 // Comme Pages Functions : onRequestGet, onRequestPost… sinon onRequest ; HEAD se sert du GET.
 // Fiches retirées (worker/retires.json) : redirection permanente, dans la langue et la variante du site. Seules les adresses sans fichier arrivent ici.
 // - slugs : les jeux PC Steam (Steam ne rémunère pas les liens) et leur ancien rayon, vers le rayon jeux vidéo ;

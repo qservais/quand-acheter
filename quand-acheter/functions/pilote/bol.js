@@ -43,6 +43,14 @@ function ligne(l) {
     Number.isFinite(q) && q > 0 && q < 1000 ? q : 1, nombre(l.prixHt), nombre(l.prixTtc), nombre(l.taux), nombre(l.commission), texte(l.statut, 40), bit(l.final), bit(l.approuve)];
 }
 
+// Clics vus par bol, par jour et par provenance (rapport « promotion ») : comparés à ceux du site par pilote/suivi.mjs. Aucun montant gardé ici.
+export const TABLE_CLICS_BOL = "CREATE TABLE IF NOT EXISTS bol_clics (jour TEXT NOT NULL, lien TEXT NOT NULL, clics INTEGER NOT NULL, PRIMARY KEY (jour, lien))";
+export function clicsBol(items) {
+  const m = new Map();
+  for (const x of items ?? []) { const jour = String(x.date ?? "").slice(0, 10), n = Math.round(Number(x.clicks)) || 0; if (!/^\d{4}-\d{2}-\d{2}$/.test(jour) || n <= 0) continue;
+    const k = `${jour}|${texte(x.subId || x.name, 80)}`; m.set(k, (m.get(k) ?? 0) + n); }
+  return [...m].map(([k, n]) => [k.slice(0, 10), k.slice(11), n]);
+}
 const TABLE_SYNCHRO = "CREATE TABLE IF NOT EXISTS bol_synchro (id INTEGER PRIMARY KEY CHECK (id = 1), quand TEXT NOT NULL, etat TEXT NOT NULL, lignes INTEGER NOT NULL DEFAULT 0)";
 const INSERER = `INSERT INTO ventes_bol (item, commande, jour, heure, produit, produit_id, categorie, lien, quantite, prix_ht, prix_ttc, taux, commission, statut, final, approuve, importe)
     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
@@ -65,6 +73,15 @@ export async function synchroBol(env) {
       prixTtc: x.priceInclVat, taux: x.commissionPercentage, commission: x.commission, statut: x.status, final: x.statusFinal, approuve: x.approvedForPayment })).filter(Boolean);
     for (let i = 0; i < lignes.length; i += 50) await db.batch(lignes.slice(i, i + 50).map((l) => db.prepare(INSERER).bind(...l, maintenant)));
     n = lignes.length;
+    // Une panne du rapport des clics ne change pas l'état des ventes.
+    try {
+      const c = await fetch(`https://api.bol.com/marketing/affiliate/reports/v2/promotion-report?startDate=${j(30)}&endDate=${j(0)}`,
+        { headers: { Authorization: `Bearer ${await token(env)}`, Accept: "application/json", "Accept-Language": "nl" } });
+      if (!c.ok) throw new Error(`HTTP ${c.status}`);
+      const l = clicsBol((await c.json())?.items); await db.prepare(TABLE_CLICS_BOL).run();
+      const poser = db.prepare("INSERT INTO bol_clics (jour, lien, clics) VALUES (?, ?, ?) ON CONFLICT(jour, lien) DO UPDATE SET clics = excluded.clics");
+      for (let i = 0; i < l.length; i += 50) await db.batch(l.slice(i, i + 50).map((x) => poser.bind(...x)));
+    } catch (e) { console.error(JSON.stringify({ m: "bol clics", e: String(e?.message ?? e) })); }
   } catch (e) { etat = String(e?.message ?? e).slice(0, 120); }
   await db.prepare("INSERT INTO bol_synchro (id, quand, etat, lignes) VALUES (1, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET quand = excluded.quand, etat = excluded.etat, lignes = excluded.lignes").bind(maintenant, etat, n).run();
   return { etat, lignes: n };

@@ -56,6 +56,9 @@ const BATT: Cle = ["Batterie", /(capacite (de la )?batterie|batterijcapaciteit|a
 const AUTO: Cle = ["Autonomie", /(autonomie|gebruiksduur|batterijduur|accuduur|speeltijd|looptijd)/, /veille|stand-?by|charge|opladen/];
 const STOCK: Cle = ["Stockage", /^(capacite (de )?(stockage|memoire interne)|memoire interne|stockage|opslagcapaciteit|intern geheugen|totale opslagcapaciteit|capaciteit ssd|ssd capaciteit|capacite ssd)/];
 const RAM: Cle = ["Mémoire vive", /^(memoire vive|memoire ram|ram|werkgeheugen|intern werkgeheugen|geheugen \(ram\)|ram-geheugen|capacite (de la )?ram)/];
+// « Mémoire interne » : le stockage d'un téléphone, mais la mémoire vive d'un ordinateur (16 GB à côté d'un SSD de 512 GB).
+const DISQUE: Cle = ["Stockage", /^(capacite (totale )?(de )?stockage|stockage|opslagcapaciteit|totale opslagcapaciteit|capaciteit ssd|ssd capaciteit|capacite ssd)/];
+const RAM_PC: Cle = ["Mémoire vive", /^(memoire interne|intern geheugen)$/];
 const PROC: Cle = ["Processeur", /^(processeur|modele (du )?processeur|processor|processormodel|type processor|chipset)$/];
 const OS: Cle = ["Système", /^(systeme d'exploitation|systeme d’exploitation|besturingssysteem|os)$/];
 const POIDS: Cle = ["Poids", /^(poids( du produit| net)?|gewicht( van het product)?|productgewicht)$/];
@@ -76,9 +79,9 @@ const GPU: Cle = ["Carte graphique", /^(carte graphique|modele (de la )?carte gr
 const EAU: Cle = ["Résistance à l'eau", /(etanch|waterbesten|waterdicht|indice ip|ip-?(klasse|code))/];
 const PAR: Record<string, Cle[]> = {
   smartphones: [STOCK, RAM, ECRAN, BATT, PHOTO, PROC, OS, RECH, POIDS],
-  tablettes: [STOCK, RAM, ECRAN, RESOL, BATT, PROC, OS, POIDS],
-  "ordinateurs-portables": [PROC, RAM, STOCK, ECRAN, RESOL, GPU, AUTO, OS, POIDS],
-  "pc-bureau": [PROC, RAM, STOCK, GPU, OS],
+  tablettes: [DISQUE, STOCK, RAM, ECRAN, RESOL, BATT, PROC, OS, POIDS],
+  "ordinateurs-portables": [PROC, RAM, RAM_PC, DISQUE, ECRAN, RESOL, GPU, AUTO, OS, POIDS],
+  "pc-bureau": [PROC, RAM, RAM_PC, DISQUE, GPU, OS],
   televiseurs: [ECRAN, RESOL, DALLE, HZ, ["HDR", /^(hdr|formats? hdr|hdr-formaat)/], ["Smart TV", /^(systeme smart tv|smart tv-platform|smart tv)/], ENERGIE],
   ecrans: [ECRAN, RESOL, DALLE, HZ, ["Temps de réponse", /(temps de reponse|reactietijd|responstijd)/], CONNEX],
   "ecouteurs-casques": [ANC, AUTO, CONNEX, EAU, POIDS, COUL],
@@ -148,3 +151,6 @@ export function mesure(p: Pick<Product, "gtin" | "category">, lib: "Stockage" | 
   if (lib === "Batterie") return u === "mah" || (!u && n >= 500) ? n : null;
   return u === "to" || u === "tb" ? n * 1024 : u === "go" || u === "gb" ? n : null;
 }
+
+// Code-barres pour les données lues par Google : treize chiffres. Les flux perdent les zéros de tête (« 45496337506 »).
+export const gtin13 = (g?: string | null): string | undefined => g && /^\d{8,13}$/.test(g) ? g.padStart(13, "0") : undefined;

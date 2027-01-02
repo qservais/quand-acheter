@@ -8,6 +8,10 @@ import { writeFileSync, mkdirSync, readdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { couvertureParPartenaire, lireCatalogue } from "../scripts/audit-liens.mjs";
 import { origines } from "./origines.mjs";
+import { DEBUT_FIABLE, suivi } from "./suivi.mjs";
+import { rapportAwin } from "../functions/pilote/awin.js";
+import { releveEffinity } from "../functions/pilote/effinity.js";
+import { MERCHANTS } from "../config/merchants.mjs";
 import { SECTIONS, sectionDe } from "../config/sections-suivies.mjs";
 
 const jour = process.argv[2] || new Date(Date.now() - 864e5).toISOString().slice(0, 10);
@@ -171,15 +175,41 @@ async function daisycon() {
   if (d.configure === false) { sortie.manque.push("DAISYCON_CLIENT_ID et DAISYCON_CLIENT_SECRET (secrets des Workers)"); return null; }
   if (!d.connecte) { sortie.manque.push("connexion Daisycon (bouton « Connecter Daisycon » sur la page pilote)"); return null; }
   if (d.erreur) throw new Error(d.erreur);
+  clicsDaisycon = d.clics?.parProgramme ?? null;
   const v = d.ventes, par = (statut) => d.programmes.filter((p) => p.statut === statut).map((p) => p.nom);
   const acceptes = d.programmes.filter((p) => p.statut === "approved" && p.lien).map(({ id, nom, lien, liensProfonds }) => ({ id, nom, lien, liensProfonds }));
   writeFileSync(new URL("../data/daisycon.json", import.meta.url), JSON.stringify({ maj: d.maj.slice(0, 10), media: d.media, acceptes }, null, 1) + "\n");
   return {
     publics: { acceptes: par("approved"), enAttente: par("open").length, refuses: par("disapproved").length,
-      ventes30j: { total: v.n, enAttente: v.enAttente.n, acceptees: v.acceptees.n, refusees: v.refusees.n, parProgramme: Object.fromEntries(v.parProgramme.map((x) => [x.nom, x.n])) } },
+      ventes30j: { total: v.n, enAttente: v.enAttente.n, acceptees: v.acceptees.n, refusees: v.refusees.n, parProgramme: Object.fromEntries(v.parProgramme.map((x) => [x.nom, x.n])), parOrigine: v.parOrigine ?? null } },
     revenus: { periode: [v.debut, v.fin], commission: v.commission, enAttente: v.enAttente.commission, acceptees: v.acceptees.commission, refusees: v.refusees.commission,
       parProgramme: Object.fromEntries(v.parProgramme.map((x) => [x.nom, x.commission])) },
   };
+}
+
+// Costway, par l'API Effinity. Public : des nombres ; montants à part.
+const ilya30 = new Date(Date.parse(jour) - 29 * 864e5).toISOString().slice(0, 10), debutSuivi = ilya30 > DEBUT_FIABLE ? ilya30 : DEBUT_FIABLE;
+async function effinity() {
+  const v = await releveEffinity(process.env.EFFINITY_API_KEY, debutSuivi, jour);
+  if (v.erreurClics) sortie.erreurs.push(v.erreurClics);
+  return { publics: { periode: [v.debut, v.fin], clics: v.clics, ventes: { total: v.ventes, enAttente: v.enAttente.n, acceptees: v.acceptees.n, refusees: v.refusees.n, parMagasin: v.parMagasin, parOrigine: v.parOrigine } },
+    revenus: { periode: [v.debut, v.fin], commission: v.commission, enAttente: v.enAttente.commission, acceptees: v.acceptees.commission, refusees: v.refusees.commission } };
+}
+// Chaque réseau voit-il nos clics ? (pilote/suivi.mjs). Un réseau non lu est dit « non lu », jamais compté à zéro. Daisycon : ses 30 derniers jours.
+let clicsDaisycon = null;
+async function suiviLiens() {
+  const P = [debutSuivi, jour], site = await sql("SELECT marchand, COUNT(*) AS n FROM clics WHERE jour BETWEEN ? AND ? GROUP BY 1", P), l = [];
+  const a = AWIN ? await rapportAwin(AWIN, ...P) : { erreur: "pas de clé" }; if (a.erreur) sortie.erreurs.push(`suivi : ${a.erreur}`); if (a.regionsMuettes?.length) sortie.erreurs.push(`suivi : Awin muet pour ${a.regionsMuettes.join(", ")}`);
+  const rendu = new Map((a.lignes ?? []).map((x) => [String(x.advertiserId), x])), AUTRES = [{ awin: "40178", name: "Figo" }, { awin: "107814", name: "Simbye" }];
+  const coolblue = [...rendu.values()].find((x) => /^coolblue be/i.test(x.advertiserName ?? "")); if (coolblue) AUTRES.push({ awin: String(coolblue.advertiserId), name: "Coolblue" });
+  for (const m of [...MERCHANTS.filter((x) => /^\d+$/.test(x.awin ?? "") && !x.disabled && x.id !== "coolblue"), ...AUTRES]) { const x = rendu.get(m.awin); l.push({ magasin: m.name, reseau: "Awin", clics: a.erreur ? null : Number(x?.clicks) || 0, ventes: a.erreur ? null : Number(x?.totalNo) || 0 }); }
+  const DC = [["Lotana", 17333], ["Valhalla", 16834], ["LEGO.com", 18488], ["Prime Video", 20280]], d = sortie.daisycon;
+  for (const [magasin, id] of DC) l.push({ magasin, reseau: "Daisycon", clics: clicsDaisycon ? clicsDaisycon.find((x) => x.id === id)?.bruts ?? 0 : null, ventes: d ? Object.entries(d.ventes30j.parProgramme).filter(([n]) => n.toLowerCase().startsWith(magasin === "Prime Video" ? "amazon prime" : magasin.split(".")[0].toLowerCase())).reduce((t, [, n]) => t + n, 0) : null });
+  const e = sortie.effinity; l.push({ magasin: "Costway", reseau: "Effinity", clics: e?.clics ?? null, ventes: e?.ventes.total ?? null });
+  const b = await sql("SELECT SUM(clics) AS n FROM bol_clics WHERE jour BETWEEN ? AND ?", P).catch(() => null), v = await sql("SELECT SUM(quantite) AS n FROM ventes_bol WHERE jour BETWEEN ? AND ?", P).catch(() => null);
+  l.push({ magasin: "Bol", reseau: "bol", clics: b ? b[0]?.n ?? 0 : null, ventes: v ? v[0]?.n ?? 0 : null });
+  l.push({ magasin: "Amazon.fr", reseau: "Amazon", clics: null, ventes: null });
+  return { periode: P, magasins: suivi(site, l) };
 }
 
 const essai = async (nom, f) => { try { return await f(); } catch (e) { sortie.erreurs.push(`${nom} : ${e.message}`); return null; } };
@@ -206,6 +236,12 @@ else {
   if (d) { sortie.daisycon = d.publics; revenus = { ...(revenus ?? {}), daisycon: d.revenus }; }
 }
 
+if (!process.env.EFFINITY_API_KEY) sortie.manque.push("EFFINITY_API_KEY (ventes Costway)");
+else {
+  const e = await essai("effinity", effinity);
+  if (e) { sortie.effinity = e.publics; revenus = { ...(revenus ?? {}), effinity: e.revenus }; }
+}
+if (CF && ACC) sortie.suivi = await essai("suivi", suiviLiens);
 sortie.couverture = await essai("couverture", async () => couverture());
 writeFileSync(new URL(`${jour}.json`, dir), JSON.stringify(sortie, null, 1) + "\n");
 if (revenus) writeFileSync(new URL(`${jour}.revenus.json`, dir), JSON.stringify(revenus) + "\n");

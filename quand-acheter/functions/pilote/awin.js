@@ -9,25 +9,31 @@ const H = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": 
 const json = (status, o) => new Response(JSON.stringify(o), { status, headers: H });
 const r2 = (x) => Math.round((Number(x) || 0) * 100) / 100;
 
-export async function onRequestGet({ request, env }) {
-  if (!env.AWIN_API_TOKEN) return json(200, { configure: false });
-  const frais = new URL(request.url).searchParams.has("frais"), c = caches.default, cle = new Request("https://cache.local/pilote/awin");
-  if (!frais) { const hit = await c.match(cle); if (hit) return new Response(hit.body, { headers: H }); }
-  const fin = new Date(), debut = new Date(fin.getTime() - (JOURS - 1) * 864e5), j = (d) => d.toISOString().slice(0, 10);
-  const lire = (region) => fetch(`https://api.awin.com/publishers/${EDITEUR}/reports/advertiser?startDate=${j(debut)}&endDate=${j(fin)}&region=${region}&timezone=UTC`,
-    { headers: { Authorization: `Bearer ${env.AWIN_API_TOKEN}` } }).catch(() => null);
-  const reps = await Promise.all(REGIONS.map(lire)), r = reps[0];
-  if (!r?.ok) {
-    const err = new Response(JSON.stringify({ configure: true, erreur: r ? `Awin ${r.status}` : "Awin injoignable" }), { headers: { ...H, "Cache-Control": `max-age=${CACHE_ERREUR_S}` } });
-    await c.put(cle, err.clone()); return new Response(err.body, { headers: H });
-  }
+// Rapport par annonceur, toutes régions : { lignes (réponse brute d'Awin), regionsMuettes } ou { erreur } si la Belgique ne répond pas.
+export async function rapportAwin(jetonAwin, debut, fin) {
+  const reps = await Promise.all(REGIONS.map((region) => fetch(`https://api.awin.com/publishers/${EDITEUR}/reports/advertiser?startDate=${debut}&endDate=${fin}&region=${region}&timezone=UTC`,
+    { headers: { Authorization: `Bearer ${jetonAwin}` } }).catch(() => null))), r = reps[0];
+  if (!r?.ok) return { erreur: r ? `Awin ${r.status}` : "Awin injoignable" };
   const vus = new Map(), regionsMuettes = [];
   for (const [i, x] of reps.entries()) {
     const l = x?.ok ? await x.json().catch(() => null) : null;
     if (!Array.isArray(l)) { regionsMuettes.push(REGIONS[i]); continue; }
     for (const a of l) if (!vus.has(a.advertiserId)) vus.set(a.advertiserId, a); // un annonceur rendu par deux régions ne compte qu'une fois
   }
-  const lignes = [...vus.values()].map((x) => ({ nom: String(x.advertiserName ?? x.advertiserId), clics: Number(x.clicks) || 0, ventes: Number(x.totalNo) || 0,
+  return { lignes: [...vus.values()], regionsMuettes };
+}
+
+export async function onRequestGet({ request, env }) {
+  if (!env.AWIN_API_TOKEN) return json(200, { configure: false });
+  const frais = new URL(request.url).searchParams.has("frais"), c = caches.default, cle = new Request("https://cache.local/pilote/awin");
+  if (!frais) { const hit = await c.match(cle); if (hit) return new Response(hit.body, { headers: H }); }
+  const fin = new Date(), debut = new Date(fin.getTime() - (JOURS - 1) * 864e5), j = (d) => d.toISOString().slice(0, 10);
+  const { lignes: brutes, regionsMuettes, erreur } = await rapportAwin(env.AWIN_API_TOKEN, j(debut), j(fin));
+  if (erreur) {
+    const err = new Response(JSON.stringify({ configure: true, erreur }), { headers: { ...H, "Cache-Control": `max-age=${CACHE_ERREUR_S}` } });
+    await c.put(cle, err.clone()); return new Response(err.body, { headers: H });
+  }
+  const lignes = brutes.map((x) => ({ nom: String(x.advertiserName ?? x.advertiserId), clics: Number(x.clicks) || 0, ventes: Number(x.totalNo) || 0,
     enAttente: r2(x.pendingComm), acceptees: r2(x.confirmedComm), refusees: r2(x.declinedComm), commission: r2(x.totalComm), montant: r2(x.totalValue) }))
     .filter((x) => x.clics || x.ventes).sort((a, b) => b.commission - a.commission || b.clics - a.clics);
   const somme = (k) => r2(lignes.reduce((t, x) => t + x[k], 0));

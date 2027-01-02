@@ -7,9 +7,9 @@ const C2 = "lumière stellaire|bleu nuit|noir absolu|gris sidéral|vert d[´'’
 const C3 = "sidéral|clair|claire|foncé|foncée|sombre|naturel|nuit|mat|matte|brillant|stellaire|pastel|poudré|cosmique|glacé|ciel|minéral|royal|profond|marine|somptueux|brilliant|aluminium|menthe|rosé|toscane|champagne|métal|métallisé|chaud|lumière";
 // Couleurs des noms de marchands absentes de la première liste (relevé du 1/01/2027 sur tout le catalogue) : « iPhone 17 Sage », « Black PXM », « Cobalt Violet »
 // étaient lus comme des modèles à part. AVANT : nuance anglaise placée devant la couleur.
-const C4 = /^(?:sage|sauge|salie|marron|charcoal|creme|brown|starlight|lila|lavender|lavanda|midnight|burgundy|brume|walnut|lavendel|mistblauw|violeta|cobalto|\u00edndigo|pistacho|pistache)$/i, AVANT = /^(?:cosmic|kosmisch|donker|licht|diep|zacht|mist|desert|natural|dark|light|soft|deep|space|sky|cobalt|crimson|pearl|nordic|bone|petrol|shadow|orient|sapphire)$/i;
+const C4 = /^(?:sage|sauge|salie|marron|charcoal|creme|brown|starlight|lila|lavender|lavanda|midnight|burgundy|brume|walnut|lavendel|mistblauw|violeta|cobalto|pistacho|pistache)$/i, AVANT = /^(?:cosmic|kosmisch|donker|licht|diep|zacht|mist|desert|natural|dark|light|soft|deep|space|sky|cobalt|crimson|pearl|nordic|bone|petrol|shadow|orient|sapphire)$/i;
 const COUL = { test: (x: string) => BASE.test(x) || C4.test(x) }, BASE = new RegExp(`^(?:${C2}|${C1})$`, "i"), SUITE = new RegExp(`^(?:${C3}|${C1}|sideral|désert|desert|natural|jais|pêche)$`, "i");
-const SYN: Record<string, string> = { sage: "sauge", starlight: "stellaire", midnight: "minuit", burgundy: "bordeaux", brown: "brun", lavender: "lavande", lavanda: "lavande", lila: "lilas", violeta: "violet", cobalto: "cobalt", "\u00edndigo": "indigo", pistacho: "pistache", creme: "crème", sideral: "sidéral", jet: "noir" };
+const SYN: Record<string, string> = { sage: "sauge", starlight: "stellaire", midnight: "minuit", burgundy: "bordeaux", brown: "brun", lavender: "lavande", lavanda: "lavande", lila: "lilas", violeta: "violet", cobalto: "cobalt", pistacho: "pistache", creme: "crème", sideral: "sidéral", jet: "noir" };
 const FR: Record<string, string> = { black: "noir", white: "blanc", grey: "gris", gray: "gris", silver: "argent", blue: "bleu", green: "vert", gold: "or", red: "rouge", pink: "rose", cream: "crème", mint: "menthe", navy: "marine", purple: "violet", yellow: "jaune", sand: "sable", copper: "cuivre", zwart: "noir", wit: "blanc", grijs: "gris", titanium: "titane" };
 const CODE = /^(?=.*\d)[A-Z0-9][A-Z0-9./-]{4,}$/;
 const MODE: Record<string, string[]> = { // rayon -> lectures permises
@@ -19,7 +19,7 @@ const MODE: Record<string, string[]> = { // rayon -> lectures permises
 // « S26+ » garde son « + » : c'est un autre modèle que le S26.
 const net = (t: string) => t.replace(/(?:\s\|)+(?=\s\||\s*$)/g, "").replace(/\s+/g, " ").replace(/\s+([,)])/g, "$1").replace(/\(\s*\)/g, " ").replace(/^[\s,/+–-]+|(?:[\s,/–-]|(?<![a-z0-9])\+)+$/gi, "").trim();
 export function lire(name: string, cat: string): Lu {
-  const m = MODE[cat] ?? [], axes: Lu["axes"] = {}; let t = name.replace(/\s+/g, " ").replace(/ PXM\b/, "").replace(/\b(noir|jet) de jais\b/i, "$1 jais").trim();
+  const m = MODE[cat] ?? [], axes: Lu["axes"] = {}; let t = name.replace(/\s+/g, " ").replace(/ PXM\b/, "").replace(/\u00edndigo/gi, "Indigo").replace(/\b(noir|jet) de jais\b/i, "$1 jais").trim();
   if (m.includes("rien")) return { base: t, axes };
   const prend = (a: Axe, re: RegExp, f: (x: RegExpMatchArray) => string) => { const x = t.match(re); if (!x) return false; axes[a] = f(x); t = net(t.replace(re, " ")); return true; };
   if (m.includes("mm")) prend("Taille", /\b(\d{2}) ?mm\b/i, (x) => `${x[1]} mm`);

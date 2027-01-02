@@ -7,7 +7,7 @@ import Banniere, { pourGrille } from "@/components/Banniere";
 import EspacePub from "@/components/EspacePub";
 import CaseGrille from "@/components/CaseGrille";
 import Facts from "@/components/Facts";
-import { page as share } from "@/lib/share";
+import { coherent, page as share } from "@/lib/share";
 import type { Metadata } from "next";
 import { SITE_NAME, SITE_URL } from "../../../../config/site.mjs";
 import { kind } from "@/lib/collections";
@@ -59,6 +59,10 @@ import { EcouteursMere } from "@/components/EcouteursSilo";
 export const dynamicParams = false;
 export function generateStaticParams() { return categories.map((c) => ({ cat: c.slug })); }
 export async function generateMetadata({ params }: { params: Promise<{ cat: string }> }): Promise<Metadata> {
+  const c = category((await params).cat), m = await meta0(params); // rayon « ferme » (config/categories.mjs) : en ligne, hors de Google
+  return c?.ferme ? coherent({ ...(m as ReturnType<typeof share>), robots: { index: false, follow: true } }) : m;
+}
+async function meta0(params: Promise<{ cat: string }>): Promise<Metadata> {
   const c = category((await params).cat); if (!c) return {};
   // Descriptions : 155 signes au plus, par phrases entières (lib/reponse-prix, tenir) ; celle d'un facing est écrite d'un bloc, ses phrases sont gardées dans l'ordre tant qu'elles tiennent.
   const m = facing(c.slug)?.meta?.(c); if (m) return share({ ...m, description: tenir(enPhrases(m.description)), absolute: sansMarque(m.title, SITE_NAME), path: `/meilleur-moment-pour-acheter/${c.slug}/`, img: `rayon-${c.slug}` });

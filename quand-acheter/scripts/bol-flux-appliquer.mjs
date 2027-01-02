@@ -6,18 +6,18 @@
 //     (bolhist par la liste data/bol-flux-eans.json).
 //  2. Si awin-flux.json a moins de 26 heures : prix du jour des fiches des marchands Awin (Coolblue…) et leur prix sur les autres fiches.
 //  3. Si catalogue.json a moins de 26 heures (flux belges en français, tous produits) : les fiches du marchand y sont reliées par leur lien
-//     (prix du jour, code-barres manquant ajouté) et de nouvelles fiches sont créées, quelques-unes par jour et par rayon (FLUX_NOUVELLES).
+//     (prix du jour, code-barres manquant ajouté) et de nouvelles fiches sont créées, toutes au premier passage (garde-fou : FLUX_NOUVELLES).
 //  4. Écrit dans la copie la liste des codes-barres suivis (eans.txt) et la version des lecteurs que le serveur doit lancer.
 import fs from "node:fs/promises";
 import path from "node:path";
 import { noter, slugify } from "./collect.mjs";
 import { BORNES, DATA, DIR, code, json, ouvrir, prixFiche, today, vraisemblable } from "./garder.mjs";
 import { ecrire, lire } from "./fichiers.mjs";
-import { CATEGORIES } from "../config/categories.mjs";
 import { SEULS_NL } from "../config/langues.mjs";
 import { MERCHANTS, SEULS_FR } from "../config/merchants.mjs";
 import { cleEan, codeProduit } from "./codes.mjs";
 import { contredit, trier } from "./tri-catalogue.mjs";
+import { NOM_FICHE } from "../config/categories-flux.mjs";
 import { autreProduit } from "./autre-produit.mjs";
 import { CODES_BOL_FAUX } from "../config/rangement.mjs";
 import { JOYBUY_FICHES } from "../config/joybuy-fiches.mjs";
@@ -80,8 +80,9 @@ if (ageA < 26 && awin.v >= 2) {
     for (const [mid, [prix, stock, url, urlNl]] of Object.entries(lus.get(code(r.gtin)) ?? {})) {
       const m = PAR_MID[mid]; if (!m) continue;
       if (r.merchant === m) {
+        // DreamLand : la fiche n'entre sur wanneerkopen.com qu'avec son nom (posé à la création) et cette page (surSiteNl, config/langues.mjs).
         // Fiche Vanden Borre sans page néerlandaise connue : celle du flux (le nom et l'adresse publiée de la fiche ne changent pas), pour urlDe (config/langues.mjs).
-        const c = m === "vandenborre" && !nl.p?.[r.id]?.[1] && /^https:\/\/www\.vandenborre\.be\/((?!fr\/)[^?#]+)/.exec(urlNl ?? "")?.[1];
+        const PAGE = { vandenborre: /^https:\/\/www\.vandenborre\.be\/((?!fr\/)[^?#]+)/, dreamland: /^https:\/\/www\.dreamland\.be\/(nl\/[^?#]+)/ }[m], c = PAGE && !nl.p?.[r.id]?.[1] && (m !== "dreamland" || nl.p?.[r.id]?.[0]) && PAGE.exec(urlNl ?? "")?.[1];
         if (c) { (nl.p ??= {})[r.id] = [nl.p[r.id]?.[0] ?? null, c]; pagesNl++; }
         if (aJour(r, prix, stock ? 1 : 0, awin.genere)) continue;
         if (noter(r, { price: prix, inStock: !!stock })) fiches++;
@@ -101,26 +102,28 @@ if (ageA < 26 && awin.v >= 2) {
 } else console.log(awin ? `::warning::[flux awin] relevé ${ageA < 26 ? "lu avant le tri des flux d'occasion" : "trop ancien"} (${awin.genere}), ignoré` : "::warning::[flux awin] pas de relevé du serveur");
 if (ecartes.length) console.log(`[flux] ${ecartes.length} prix écartés, hors de ${BORNES[0]} à ${BORNES[1]} fois le prix de la fiche (les 10 premiers) :\n  ${ecartes.slice(0, 10).join("\n  ")}`);
 // Quelle ligne du catalogue devient une fiche, et dans quel rayon : scripts/tri-catalogue.mjs (même règle que l'audit).
-// Plafond de fiches d'un marchand dans un rayon, compté sur ses fiches encore relevées (src/lib/data.ts : 10 jours). Jusqu'au 1/01/2027 il était de deux
-// fois le rayon, fiches mortes comprises : 1 096 produits Coolblue en stock, dont 439 portables, n'avaient plus de place. Le budget du jour (FLUX_NOUVELLES) étale les arrivées.
-const PLAFOND_RAYON = 5, VIVE = (r) => Date.now() - Date.parse(r.lastSeen ?? 0) <= 10 * 864e5;
+// Tout produit en stock qui passe le tri reçoit sa fiche au premier passage (Quentin, 1/01/2027 : « tu dois tout récupérer ») : ni 400 par jour, ni plafond par rayon.
+// FLUX_NOUVELLES ne sert plus que de garde-fou contre un flux devenu fou ; une fiche neuve reste fermée à Google tant que src/lib/fiche-ouverte.ts ne l'ouvre pas.
 // Catalogue des flux belges. Une fiche créée ici n'entre pas dans tracked.json : seul le flux la relève (toutes les deux heures).
 // Elle reçoit tout de suite son nom néerlandais (flux en néerlandais) : son adresse sur wanneerkopen.com ne changera plus.
 // Les fiches existantes gardent le leur, pour ne pas déplacer des pages déjà publiées.
 if (ageC < 26) {
   const { P: TOUT, garder, fermer, n } = await ouvrir([]);
-  const NB = Number(process.env.FLUX_NOUVELLES ?? 400), MAX = Object.fromEntries(CATEGORIES.map((c) => [c.slug, PLAFOND_RAYON * (c.max ?? 40)]));
-  const pris = new Map([...TOUT.values()].filter((r) => r.gtin && !SEULS_FR.has(r.merchant)).map((r) => [code(r.gtin), r.id])), parRayon = {}, rejet = new Set(await lire(path.join(DATA, "rejected.json"), []));
-  for (const r of TOUT.values()) if (VIVE(r)) parRayon[`${r.merchant}/${r.category}`] = (parRayon[`${r.merchant}/${r.category}`] ?? 0) + 1;
+  const NB = Number(process.env.FLUX_NOUVELLES ?? 6000);
+  const pris = new Map([...TOUT.values()].filter((r) => r.gtin && !SEULS_FR.has(r.merchant)).map((r) => [code(r.gtin), r.id])), rejet = new Set(await lire(path.join(DATA, "rejected.json"), []));
   const NLF = path.join(DATA, "nl.json"), nl = await lire(NLF, { rayons: {}, p: {} }), crees = {};
   // Plafond par jour (l'étape repasse dans la journée, flux-journee.yml) : les fiches de ces marchands nées aujourd'hui comptent déjà.
-  const marchands = new Set(Object.values(PAR_MID)), deja = [...TOUT.values()].filter((r) => r.firstSeen === today && marchands.has(r.merchant)).length;
+  const marchands = new Set(Object.values(PAR_MID)), deja = [...TOUT.values()].filter((r) => r.firstSeen === today && marchands.has(r.merchant) && !MERCHANTS.find((x) => x.id === r.merchant)?.creerDans).length;
   // Produits sans fiche qui ont baissé d'au moins 5 % depuis la veille des soldes (data/avant-soldes.json, scripts/prix-avant-soldes.mjs) : leurs fiches
   // d'abord, hors du plafond du jour (FLUX_SOLDES en plus), avec ce prix comme premier relevé. Sans effet plus de 31 jours après cette veille.
   const veille = await lire(path.join(DATA, "avant-soldes.json"), { d: "", p: {} }), enSoldes = today > veille.d && Date.parse(today) - Date.parse(veille.d || 0) <= 31 * 864e5, PLUS = Number(process.env.FLUX_SOLDES ?? 600);
   const avant = (id, p) => enSoldes && veille.p[id] > 0 && p <= veille.p[id] * 0.95 ? { d: veille.d, p: veille.p[id] } : null;
-  let relies = 0, codes = 0, prix = 0, total = 0, marques = 0, doublons = 0;
-  for (const [mid, lignes] of Object.entries(cat.c)) {
+  let relies = 0, codes = 0, prix = 0, total = 0, communs = 0, marques = 0, doublons = 0;
+  // Un marchand qui n'ouvre que quelques rayons (creerDans : DreamLand, LG, Acer) passe d'abord, hors du garde-fou NB (Quentin, 1/01/2027 : tout récupérer ; FLUX_RARES pour lui en mettre un).
+  const RARES = Number(process.env.FLUX_RARES ?? Infinity), idsRares = new Set(MERCHANTS.filter((x) => x.creerDans).map((x) => x.id));
+  const nomNl = (m, nom) => nom && NOM_FICHE[m.id] ? NOM_FICHE[m.id](nom, true) : nom ?? null;
+  const rare = (mid) => MERCHANTS.find((x) => x.id === PAR_MID[mid])?.creerDans ? 0 : 1;
+  for (const [mid, lignes] of Object.entries(cat.c).sort(([a], [b]) => rare(a) - rare(b))) {
     const m = MERCHANTS.find((x) => x.id === PAR_MID[mid]); if (!m || m.requestOnly || m.sansCreation && !m.creerDans || !m.productUrl) continue;
     const attente = {};
     for (const ligne of lignes) {
@@ -140,18 +143,21 @@ if (ageC < 26) {
         continue;
       }
       if (t.etat !== "candidat") continue;
-      (attente[t.rayon] ||= []).push({ id: t.id, name: nom, brand: marque || null, image: image.replace(/\/max\/\d+x\d+\//, "/500x500/"), gtin: t.g13 ?? t.ean, url, price: p, inStock: true, nl: cat.nl?.[brut] ?? null, avant: avant(t.id, p), ...(t.g13 ? { slug: `${slugify(nom)}-${t.g13.slice(-7)}` } : {}) });
+      (attente[t.rayon] ||= []).push({ id: t.id, name: t.nom, brand: marque || (m.id === "acer" ? "Acer" : null), image: image.replace(/\/max\/\d+x\d+\//, "/500x500/"), gtin: t.g13 ?? t.ean, url, price: p, inStock: true, nl: nomNl(m, cat.nl?.[brut]), avant: avant(t.id, p), ...(t.g13 ? { slug: `${slugify(t.nom)}-${t.g13.slice(-7)}` } : {}) });
     }
     // Un produit par rayon à tour de rôle : les créations du jour ne vont pas toutes au même rayon.
     for (const l of Object.values(attente)) l.sort((a, b) => Number(!!b.avant) - Number(!!a.avant));
-    for (let tour = true; tour && deja + total < NB + PLUS;) {
+    // Ce qui est déjà créé aujourd'hui, et le plafond : ceux du marchand s'il est rare, sinon ceux, communs, des autres.
+    const estRare = idsRares.has(m.id), limite = estRare ? RARES : NB;
+    let faites = estRare ? [...TOUT.values()].filter((r) => r.firstSeen === today && r.merchant === m.id).length : deja + communs;
+    for (let tour = true; tour && faites < limite + PLUS;) {
       tour = false;
       for (const [k, l] of Object.entries(attente)) {
-        const cle = `${m.id}/${k}`; if (deja + total >= (l[0]?.avant ? NB + PLUS : NB)) continue; if (!l.length || (parRayon[cle] ?? 0) >= (MAX[k] ?? 80)) continue;
+        if (faites >= (l[0]?.avant ? limite + PLUS : limite)) continue; if (!l.length) continue;
         const x = l.shift(), avant = n.neufs; tour = true;
         await garder(x, m.id, k); if (n.neufs === avant) continue;
-        total++; parRayon[cle] = (parRayon[cle] ?? 0) + 1; crees[k] = (crees[k] ?? 0) + 1; if (x.gtin) pris.set(code(x.gtin), x.id);
-        if (x.nl && x.nl !== x.name) nl.p[x.id] ??= [x.nl, ""];
+        total++; faites++; if (!estRare) communs++; crees[k] = (crees[k] ?? 0) + 1; if (x.gtin) pris.set(code(x.gtin), x.id);
+        if (x.nl && (x.nl !== x.name || m.id === "dreamland")) nl.p[x.id] ??= [x.nl, ""];
       }
     }
   }

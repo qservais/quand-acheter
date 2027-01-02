@@ -27,7 +27,7 @@ import { brief, split } from "@/lib/title";
 import Galerie from "@/components/Galerie";
 import NoterVue from "@/components/NoterVue";
 import { photos } from "@/lib/photos";
-import { cles, couleur, joli, livraison, marqueCode, specs } from "@/lib/specs";
+import { cles, couleur, gtin13, joli, livraison, marqueCode, specs } from "@/lib/specs";
 import { previous } from "@/lib/previous";
 import Share from "@/components/Share";
 import ProductCard from "@/components/ProductCard";
@@ -186,7 +186,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const relevesChez = p.history.length < 2 ? "" : lo === hi ? `Depuis le ${date(first.d)}, le prix relevé chez ${m.name} n’a pas changé.` : `Depuis le ${date(first.d)}, les prix relevés chez ${m.name} vont de ${eur(lo)} à ${eur(hi)}.`;
   const releves = p.history.length < 2 ? "" : G.multi ? relevesChez : lo === hi ? `Depuis le ${date(first.d)}, le prix n’a pas changé.` : `Depuis le ${date(first.d)}, les prix vont de ${eur(lo)} à ${eur(hi)}.`;
   const enStock = act.stock, lead = enStock ? { verbe: "coûte", prix: act.p, nom: act.name, jour: date(act.date) } : { verbe: stale(p) ? "coûtait" : "était à", prix: latest.p, nom: m.name, jour: date(p.lastSeen) };
-  const mpn = (p as { mpn?: string | null }).mpn, ref = mpn ?? p.gtin ?? `${m.name} ${p.id.replace(`${p.merchant}-`, "")}`;
+  const mpn = (p as { mpn?: string | null }).mpn, ref = mpn ?? p.gtin ?? `${m.name} ${p.id.replace(/^[a-z]+-/, "")}`;
   // Résumé propre à ce produit, tiré de ses relevés : fourchette sur 30 et 90 jours, dernière baisse, magasins, place dans le rayon.
   const fin = +new Date(p.lastSeen), plage = (j: number) => { const l = own.filter((h) => fin - +new Date(h.d) <= j * 864e5).map((h) => h.p); return l.length < 2 ? "" : Math.min(...l) === Math.max(...l) ? `${eur(l[0])}, sans changement` : `de ${eur(Math.min(...l))} à ${eur(Math.max(...l))}`; };
   const baisse = own.findLast((h, i) => i > 0 && h.p < own[i - 1].p), med = medianeRayon(p.category), cur = inS[0]?.price;
@@ -206,7 +206,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     ["Dans le rayon", cur && med && !AUTRE_PAYS ? cur < med * 0.95 ? `sous le prix médian du rayon (${eur(med)})` : cur > med * 1.05 ? `au-dessus du prix médian du rayon (${eur(med)})` : `proche du prix médian du rayon (${eur(med)})` : ""]].filter((f) => f[1]);
   const ld = [
     { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Accueil", item: `${SITE_URL}/` }, { "@type": "ListItem", position: 2, name: c.name, item: `${SITE_URL}/meilleur-moment-pour-acheter/${c.slug}/` }, { "@type": "ListItem", position: 3, name: p.name }] },
-    ...(stale(p) ? [] : [{ "@context": "https://schema.org", "@type": "Product", name: p.name, image: vues.length ? vues : undefined, gtin13: p.gtin || undefined, mpn: mpn || undefined, category: c.name, url: `${SITE_URL}/produit/${p.slug}/`, description: `${p.name} : ${inS.length ? `${eur(inS[0].price)} chez ${inS[0].name}.` : "indisponible."}${inS[0]?.own ? ` ${sentence}` : ""} Plus bas prix connu : ${eur(Math.min(lo, G.bas.p))}.`,
+    ...(stale(p) ? [] : [{ "@context": "https://schema.org", "@type": "Product", name: p.name, image: vues.length ? vues : undefined, gtin13: gtin13(p.gtin), mpn: mpn || undefined, category: c.name, url: `${SITE_URL}/produit/${p.slug}/`, description: `${p.name} : ${inS.length ? `${eur(inS[0].price)} chez ${inS[0].name}.` : "indisponible."}${inS[0]?.own ? ` ${sentence}` : ""} Plus bas prix connu : ${eur(Math.min(lo, G.bas.p))}.`,
       brand: marque ? { "@type": "Brand", name: marque } : undefined,
       additionalProperty: tech?.g?.length ? tech.g.flatMap(([, l]) => l).slice(0, 40).map(([name, value]) => ({ "@type": "PropertyValue", name, value })) : undefined,
       // Les magasins qui l'ont en stock ; à défaut, le nôtre, indisponible. Toujours un AggregateOffer, même pour un seul magasin :

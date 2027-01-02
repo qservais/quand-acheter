@@ -60,3 +60,64 @@ test("un état et un seul par ligne : fiche, offre ailleurs, rupture, marchand s
   const sans = MERCHANTS.find((m) => m.sansCreation && !m.creerDans && m.productUrl && !m.disabled); if (sans) assert.equal(trier(sans, ["4000000000013", "x", "X", 5, "https://faux.test/", "i", "", 1], ctx()).etat, "adresse");
   assert.equal(trier(undefined, ["1", "x", "X", 5, "u", "i", "", 1], ctx()).etat, "non-branche");
 });
+test("DreamLand : ses consoles deviennent des fiches, ni manette, ni lecteur, ni jouet ; un casque va dans son rayon", () => {
+  const C = "Categorie > Jeux et multimédia > Consoles de jeux et accessoires > Consoles";
+  const d = (nom, cat, p) => trier(M.dreamland, ["4000000000013", nom, "X", p, "https://www.dreamland.be/fr/produits/x/02314143", "https://i.test/a.jpg", cat, 1], ctx());
+  range(d("PS5 Slim Console  Disc édition Slim - 1 TB", C, 649.99), "consoles");
+  range(d("Switch manette OLED Rouge/Bleu", C, 349.99), "consoles");
+  assert.notEqual(d("Playstation 5 Disc Drive", C, 79.99).etat, "candidat");
+  assert.notEqual(d("Console de jeu Gabby et la maison magique", C, 20.99).etat, "candidat");
+  assert.notEqual(d("Console Evercade VS home console - Premium Pack", C, 129).etat, "candidat");
+  assert.notEqual(d("Manette Nintendo Switch 2 Pro", "Categorie > Jeux et multimédia > Consoles de jeux et accessoires > Accessoires", 189).etat, "candidat");
+  range(d("Casque audio sans fil JBL Tune 530BT", "", 49), "ecouteurs-casques");
+});
+
+const dl = (nom, cat, p = 30, plus = {}) => trier(M.dreamland, ["4000000000013", nom, "X", p, "https://www.dreamland.be/fr/produits/x/02314143", "https://i.test/a.jpg", `Categorie > ${cat}`, 1], ctx(plus));
+test("DreamLand : LEGO, jeux PS5 et Switch, jeux de société et puzzles deviennent des fiches", () => {
+  const KITS = "Jeux de construction > Kits de construction", JV = "Jeux et multimédia > Jeux vidéo", PZ = "Jeux de société et puzzles > Puzzles > Puzzles pour adultes";
+  const l = dl("21028 LEGO Architecture New York", KITS); range(l, "lego"); assert.equal(l.nom, "LEGO Architecture New York 21028");
+  for (const n of ["Domino Express Amazing Looping Refresh", "LEGO Ninjago Cerf-volant GWP", "LEGO Classic value pack 10696+10698"]) assert.notEqual(dl(n, KITS).etat, "candidat", n);
+  const pm = dl("71457 Playmobil Junior & Disney Le château de Cendrillon", KITS); range(pm, "coffrets-de-jeu"); assert.equal(pm.nom, "Playmobil Junior & Disney Le château de Cendrillon 71457");
+  assert.notEqual(dl("71640 Playmobil Paardenset met stiften", KITS).etat, "candidat");
+  range(dl("JBL Haut-parleur Bluetooth Flip 6 noir", "Musique > Radios, haut-parleurs et lecteurs de musique", 99), "enceintes"); assert.notEqual(dl("JBL Écouteurs", "Musique > Casques et accessoires", 55).etat, "candidat");
+  range(dl("Nintendo Switch LEGO City Undercover NL/FR", JV), "jeux-video"); range(dl("PS5 Forspoken ANG/FR", JV), "jeux-video");
+  for (const n of ["PS4 FIFA 23 FR", "Switch V-Rally 4 NL/FR Code in Box", "Switch Life is Strange Code In The Box ANG/FR", "Xbox Series X Starfield"]) assert.notEqual(dl(n, JV).etat, "candidat", n);
+  range(dl("Dixit", "Jeux de société et puzzles > Jeux de société"), "jeux-de-societe");
+  range(dl("Puzzle Running horses 1000pc", PZ), "puzzles"); assert.equal(dl("Jumbo Puzzel, DESTINY 25", PZ).etat, "hors-rayon");
+});
+test("DreamLand : figurines, poupées, peluches, véhicules et éveil ; le nom passe avant la catégorie, sans masque, batterie ni nom néerlandais", () => {
+  const FIG = "Figurines et ensembles de jeux > Personnages et titres connus", POU = "Poupées, figurines et peluches > Poupées > Poupées de jeu", PEL = "Poupées, figurines et peluches > Peluches > Peluches célèbres", RC = "Véhicules et circuits de course > Voitures télécommandés et accessoires > Voitures RC", EV = "Jouets pour tout-petits > Jeux d'éveil";
+  range(dl("Figurine Dragon Ball Limit Breaker 30cm", FIG), "figurines"); range(dl("BABY Born Poupée Eva 43cm", POU), "poupees"); range(dl("Squishmallows Yeti bleu 30cm", PEL), "peluches");
+  range(dl("Exost RC Dust Storm", RC), "vehicules-jouets"); range(dl("Fisher Price Jouet pour bébé, Xylophone", EV), "jouets-eveil");
+  range(dl("Sonic Peluche Mega Sonic", FIG), "peluches"); range(dl("Funko POP Disney Snow White", POU), "figurines"); range(dl("Cars Véhicule miniature en métal", FIG), "vehicules-jouets");
+  for (const n of ["Spider-Man Feature Mask - Hulk", "Pokémon Power Bank Pikachu", "Minions transformatie kamer", "Houten boerderij"]) assert.notEqual(dl(n, FIG).etat, "candidat", n);
+  assert.equal(dl("Animagic - Let's Glo Puddles - 937238 - Num Bleu - 937238 - Num Blue", PEL).nom, "Animagic - Let's Glo Puddles - Num Bleu");
+  assert.equal(trier(M.dreamland, ["4000000000013", "Peluche Puddles", "X", 20, "https://www.dreamland.be/fr/produits/peluche-puddles/02392011_001", "https://i.test/a.jpg", `Categorie > ${PEL}`, 1], ctx()).id, "dreamland-02392011-001");
+  assert.equal(dl("Mattel Peluche Minecraft 20cm - JMG98 - Blub - JMG98 - Blub", PEL).nom, "Mattel Peluche Minecraft 20cm - Blub");
+});
+test("DreamLand : un set LEGO déjà suivi sous son numéro (Brickworld, sans code-barres) n'a pas de seconde fiche", () => {
+  const fiches = new Map([["brickworld-1", { id: "brickworld-1", category: "lego", name: "LEGO Le Colisée 10276" }]]);
+  const t = dl("10276 LEGO Creator Expert Colisée", "Jeux de construction > Kits de construction", 499, { fiches }); assert.equal(t.etat, "set"); assert.equal(t.detail, "brickworld-1");
+});
+test("LG : nom remis en ordre, ni lot, ni nom néerlandais, ni prix aberrant ; fiche au code-barres", () => {
+  const lg = (nom, cat, p = 999) => trier(M.lg, ["8806096000013", nom, "LG", p, "https://www.lg.com/be_fr/x/y/", "https://www.lg.com/a.jpg", cat, 1], ctx());
+  const TV = "MS>TV/Audio/Video>TV>OLED evo", t = lg("65 pouces (164 cm) | LG OLED evo AI C6 | 4K Smart TV | 2026 - OLED65C68LA | LG BE_FR", TV);
+  range(t, "televiseurs"); assert.equal(t.nom, "LG OLED65C68LA, 65 pouces (164 cm), OLED evo AI C6, 4K Smart TV, 2026"); assert.equal(t.id, "lg-8806096000013");
+  for (const [n, c] of [["LG OLED evo AI C6 55 pouces & Barre de son DSC9S - OLED55C68LA.DSC9S | LG BE_FR", TV], ["11kg Wasmachine Wit | AI DD™ | LG NL - F4X5011THB | LG BE_FR", "HS>Appliance>Washer & Dryer>Front Loading Washing Machine"], ["Sound Suite M5 pied pour enceinte FS-M51 - FS-M51 | LG BE_FR", "MS>TV/Audio/Video>Sound Suite>Sound Suite Accessory"]]) assert.notEqual(lg(n, c).etat, "candidat", n);
+  assert.equal(lg("Lave-linge 9 kg Blanc | Steam™ | LG BE - F4X5009THB | LG BE_FR", "HS>Appliance>Washer & Dryer>Front Loading Washing Machine", 949000).etat, "prix");
+});
+test("Acer : portables, PC et écrans ; ni garantie, ni accessoire, ni lot", () => {
+  const ac = (nom, cat, p = 999) => trier(M.acer, ["4711121000016", nom, "", p, "https://store.acer.com/fr-be/x", "https://static2-ecemea.acer.com/a.jpg", cat, 1], ctx());
+  const t = ac("Acer Aspire Go 15, AG15-72P, Ordinateur Portable, Intel Core 5, 16 Go RAM, 512 Go SSD, Intel Graphics, Windows 11 Home, Argent", "10% OFF PROMO"); range(t, "ordinateurs-portables");
+  assert.equal(t.nom, "Acer Aspire Go 15, AG15-72P, Ordinateur Portable, Intel Core 5, 16 Go RAM, 512 Go SSD, Intel Graphics");
+  range(ac("Acer KG0, KG270U P1, Écran gamer 27 pouces", "Monitors", 199), "ecrans");
+  assert.notEqual(ac("4 ans Réparation en retour atelier | Écrans Gaming", "Accessories", 39).etat, "candidat"); assert.notEqual(ac("Acer Swift Air 14 Ordinateur portable", "AI PC Bundle").etat, "candidat");
+});
+// 2/01/2027 : LEGO 71453 et Playmobil 71453 se disputaient la fiche « dreamland-71453 ». 61 produits n'avaient pas de fiche, et le prix de l'un pouvait passer chez l'autre.
+test("DreamLand : deux produits au même numéro de set ont chacun leur fiche, et une fiche créée garde son identifiant", () => {
+  const L = (ean, nom, marque, fin) => [ean, nom, marque, 40, `https://www.dreamland.be/fr/produits/${fin}`, "https://i.test/a.jpg", "Categorie > Jeux de construction > Kits de construction", 1];
+  const lego = L("5702017419237", "71453 LEGO Dreamzzz Izzie et Bunchu le lapin", "Lego", "71453-lego-dreamzzz/01700503"), playmo = L("4008789714534", "71453 Playmobil My Life Vacanciers", "PLAYMOBIL", "71453-playmobil-my-life/01764963");
+  const fiches = new Map([["dreamland-71453", { id: "dreamland-71453", merchant: "dreamland", name: "Playmobil My Life Vacanciers 71453", category: "coffrets-de-jeu", gtin: "4008789714534", url: playmo[4] }]]);
+  const a = trier(M.dreamland, playmo, ctx({ fiches })); assert.equal(a.etat, "fiche"); assert.equal(a.id, "dreamland-71453");
+  const b = trier(M.dreamland, lego, ctx({ fiches })); assert.equal(b.etat, "candidat"); assert.equal(b.id, "dreamland-01700503");
+});

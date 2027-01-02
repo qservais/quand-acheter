@@ -18,5 +18,6 @@ const nomsNl = () => noms ??= (() => { try { return JSON.parse(fs.readFileSync(p
 const nomNeerlandais = (p: Product) => enNeerlandais(p, nomsNl()) && nomsNl().p[p.id]?.[0] !== null && !nomsNl().p[p.id]?.[3];
 export const utileNl = (p: Product) => new Set(p.history.map((h) => h.p)).size > 1 && offers(p).filter((o) => o.stock).length > 1;
 // Fiche du site belge ouverte aux moteurs (lib/fiche-ouverte) ; lue aussi par la variante France (lib/france, versFr), qui a en plus des offres françaises : elles ne comptent pas ici.
-export const ouverteBe = (p: Product) => !stale(p) && utileNl(p) && offers(p).filter((o) => o.stock && livre(o.id, "BE")).length > 1;
-export const ouverteNl = (p: Product) => !stale(p) && new Set(p.history.map((h) => h.d)).size >= JOURS_NL && nomNeerlandais(p) && utileNl(p);
+// Fiche reprise par un autre magasin (lib/reprise) : elle revient dans les rayons mais reste fermée aux moteurs, 105 pages s'ouvriraient sinon le même jour.
+export const ouverteBe = (p: Product) => !stale(p) && !p.avant && utileNl(p) && offers(p).filter((o) => o.stock && livre(o.id, "BE")).length > 1;
+export const ouverteNl = (p: Product) => !stale(p) && !p.avant && new Set(p.history.map((h) => h.d)).size >= JOURS_NL && nomNeerlandais(p) && utileNl(p);

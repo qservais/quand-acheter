@@ -119,6 +119,8 @@ export const MOTS_RAYON = [
   ["compresseurs", /\b(?:compresseurs?|compressor(?:en|s)?)\b/], ["echelles", /\b(?:echelles?|escabeaux?|ladders?|trapladders?)\b/], ["piscines", /\b(?:piscines?|zwembad(?:en)?)\b/],
   ["croquettes-chien", /\b(?:croquettes?(?: pour)? chiens?|honden ?(?:brokken|voer|eten))\b/], ["croquettes-chat", /\b(?:croquettes?(?: pour)? chats?|katten ?(?:brokken|voer|eten|brokjes))\b/], ["patees-chat", /\b(?:patees?(?: pour)? chats?|natvoer(?: voor)?(?: katten)?)\b/],
   ["litieres-chat", /\b(?:litieres?(?: (?:pour )?chats?)?|kattenbak ?vulling|kattengrit)\b/], ["bacs-litiere", /\b(?:bacs? a litiere|maisons? de toilette|kattenbak(?:ken)?)\b/], ["arbres-chat", /\b(?:arbres? a chats?|krabpa(?:al|len))\b/],
+  ["figurines", /\b(?:figurines?|speelfigu(?:ur|ren)|funko)\b/], ["poupees", /\b(?:poupees?|poppen)\b/], ["peluches", /\b(?:peluches?|doudous?|knuffels?)\b/],
+  ["vehicules-jouets", /\b(?:voitures? telecommandees?|circuits? de (?:course|voitures?)|racebaan|speelgoedauto)\b/], ["jouets-eveil", /\b(?:jouets? (?:d ?)?eveil|babyspeelgoed)\b/],
   ["puzzles", /\b(?:puzzles?|puzzels?)\b/], ["jeux-de-societe", /\b(?:jeux? de (?:societe|plateau)|gezelschaps ?spel(?:len)?|bordspel(?:len)?)\b/], ["lego", /\blegos?\b/],
   ["cartes-pokemon", /\b(?:cartes? pokemon|pokemon ?kaart(?:en|jes)?)\b/], ["cartes-magic", /\b(?:cartes? magic|magic ?kaart(?:en|jes)?)\b/], ["cartes-yu-gi-oh", /\b(?:(?:cartes? )?yu ?gi ?oh(?: kaart(?:en|jes)?)?)\b/],
   ["cartes-lorcana", /\b(?:(?:cartes? )?lorcana(?: kaart(?:en|jes)?)?)\b/], ["cartes-one-piece", /\b(?:cartes? one piece|one piece kaart(?:en|jes)?)\b/], ["cartes-dragon-ball", /\b(?:cartes? dragon ball|dragon ball kaart(?:en|jes)?)\b/],

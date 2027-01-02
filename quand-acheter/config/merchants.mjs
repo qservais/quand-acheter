@@ -45,7 +45,8 @@ export const MERCHANTS = [
       return mid && aff ? `https://www.awin1.com/cread.php?awinmid=${mid}&awinaffid=${aff}&ued=${encodeURIComponent(url)}` : url;
     },
   },
-  // Vanden Borre (annonceur Awin 12677, invitation reçue le 21 décembre 2026) : lu par scripts/listes.mjs (pages de rayon), pas fiche par fiche.
+  // Vanden Borre (annonceur Awin 12677, invitation reçue le 21 décembre 2026) : seulement par son flux Awin, lu par le serveur OVH toutes les deux heures
+  // (le flux est renouvelé une fois par jour). Plus aucune lecture de son site depuis le 1/01/2027, choix de Quentin.
   { id: "vandenborre", livre: ["BE"], name: "Vanden Borre", country: "BE", origin: "https://www.vandenborre.be", listOnly: true, awin: "12677", productUrl: /vandenborre\.be\/fr\//,
     affiliate: (url) => `https://www.awin1.com/cread.php?awinmid=12677&awinaffid=${process.env.AWIN_AFFID || "3171293"}&ued=${encodeURIComponent(url)}` },
   // Suivis seulement à la demande d'un visiteur (pas de découverte de catalogue).
@@ -56,9 +57,10 @@ export const MERCHANTS = [
   { id: "bol", livre: ["BE"], name: "Bol", country: "BE", origin: "https://www.bol.com", listOnly: true, productUrl: /bol\.com\/be\/(fr|nl)\/p\//,
     affiliate: (u) => `https://partner.bol.com/click/click?p=2&t=url&s=1565503&f=TXL&url=${encodeURIComponent(u)}&name=fiche` },
   // DreamLand (jouets, annonceur Awin 16159, accepté le 8 décembre 2026) : seulement par son flux Awin (aucune lecture de son site).
-  // Ses prix s'ajoutent, par code-barres, aux fiches existantes (LEGO, jeux de société…) ; pas de nouvelles fiches (les rayons jouets viennent de bol),
-  // sauf dans les rayons de cartes à collectionner (creerDans) : boosters, coffrets et decks scellés en français, que bol vend peu.
-  { id: "dreamland", livre: ["BE"], name: "DreamLand", country: "BE", origin: "https://www.dreamland.be", listOnly: true, sansCreation: true, creerDans: /^cartes-(?!memoire)/, awin: "16159", productUrl: /dreamland\.be\/fr\/produits\//,
+  // Ses prix s'ajoutent, par code-barres, aux fiches existantes (LEGO, jeux de société…) ; de nouvelles fiches seulement
+  // (1/01/2027, config/categories-flux.mjs, RAYONS_SURS) pour LEGO, jeux PS5 et Switch, jeux de société et puzzles en stock sans fiche, et dans les rayons de cartes à collectionner (creerDans) : boosters, coffrets et decks scellés en français, que bol vend peu ; et ses consoles
+  // (sa catégorie « Consoles » seulement, config/categories-flux.mjs, RAYONS_SURS) : chez bol, la PS5 n'est vendue que par des revendeurs, à plus de 1 000 €.
+  { id: "dreamland", livre: ["BE"], name: "DreamLand", country: "BE", origin: "https://www.dreamland.be", listOnly: true, sansCreation: true, creerDans: /^(?:cartes-(?!memoire)|(?:consoles|jeux-video|lego|jeux-de-societe|puzzles|coffrets-de-jeu|figurines|poupees|peluches|vehicules-jouets|jouets-eveil|piscines|trottinettes|enceintes|ecouteurs-casques|casques-gaming|claviers-souris|tablettes|appareils-instantanes)$)/, awin: "16159", productUrl: /dreamland\.be\/fr\/produits\//,
     affiliate: (url) => `https://www.awin1.com/cread.php?awinmid=16159&awinaffid=${process.env.AWIN_AFFID || "3171293"}&ued=${encodeURIComponent(url)}` },
   // Lotana (jeux de société et puzzles, Daisycon 17333, accepté le 9 décembre 2026) : seulement par son flux Daisycon (scripts/awin-flux.mjs, « d17333 »).
   // Ses prix s'ajoutent, par code-barres, aux fiches existantes ; aucune fiche créée (flux en néerlandais seulement).
@@ -85,12 +87,14 @@ export const MERCHANTS = [
   { id: "conrad", livre: ["BE"], name: "Conrad", country: "BE", origin: "https://www.conrad.be", listOnly: true, sansCreation: true, awin: "127983", productUrl: /conrad\.be\/(fr|nl)\/p\//,
     affiliate: (url) => `https://www.awin1.com/cread.php?awinmid=127983&awinaffid=${process.env.AWIN_AFFID || "3171293"}&ued=${encodeURIComponent(url)}` },
   // LG BE (boutique en ligne de LG en Belgique, annonceur Awin 129095, accepté le 16 décembre 2026) : seulement par son flux Awin.
-  // Ses prix s'ajoutent, par code-barres, aux fiches existantes (téléviseurs, écrans, électroménager LG) ; aucune fiche créée.
-  { id: "lg", livre: ["BE"], name: "LG", country: "BE", origin: "https://www.lg.com", listOnly: true, sansCreation: true, awin: "129095", productUrl: /lg\.com\/be_(fr|nl)\//,
+  // Ses prix s'ajoutent, par code-barres, aux fiches existantes (téléviseurs, écrans, électroménager LG) ; fiches créées pour ses modèles absents
+  // du site (1/01/2027), au code-barres, dans les rayons de RAYONS_SURS (config/categories-flux.mjs).
+  { id: "lg", livre: ["BE"], name: "LG", country: "BE", origin: "https://www.lg.com", listOnly: true, sansCreation: true, creerDans: /./, ficheParCode: true, awin: "129095", productUrl: /lg\.com\/be_(fr|nl)\//,
     affiliate: (url) => `https://www.awin1.com/cread.php?awinmid=129095&awinaffid=${process.env.AWIN_AFFID || "3171293"}&ued=${encodeURIComponent(url)}` },
   // Acer BE (boutique en ligne d'Acer en Belgique, annonceur Awin 63342, accepté le 23 décembre 2026) : seulement par son flux Awin,
-  // son site coupe la connexion à notre robot (refus respecté, aucune lecture). Ses prix s'ajoutent, par code-barres, aux fiches existantes ; aucune fiche créée.
-  { id: "acer", livre: ["BE"], name: "Acer", country: "BE", origin: "https://store.acer.com", listOnly: true, sansCreation: true, awin: "63342", productUrl: /store\.acer\.com\/(fr|nl)-be\//,
+  // son site coupe la connexion à notre robot (refus respecté, aucune lecture). Ses prix s'ajoutent, par code-barres, aux fiches existantes ;
+  // fiches créées pour ses ordinateurs et écrans absents du site (1/01/2027), comme LG.
+  { id: "acer", livre: ["BE"], name: "Acer", country: "BE", origin: "https://store.acer.com", listOnly: true, sansCreation: true, creerDans: /./, ficheParCode: true, awin: "63342", productUrl: /store\.acer\.com\/(fr|nl)-be\//,
     affiliate: (url) => `https://www.awin1.com/cread.php?awinmid=63342&awinaffid=${process.env.AWIN_AFFID || "3171293"}&ued=${encodeURIComponent(url)}` },
   // tink BE (maison connectée, annonceur Awin 86417) : branché le 23 décembre 2026, seulement par son flux Awin, aucune lecture de son site.
   // Ses prix s'ajoutent, par code-barres, aux fiches existantes ; aucune fiche créée (site en néerlandais seulement).

@@ -1,13 +1,13 @@
 // Vanden Borre, une fiche par produit après son retour du 21/12/2026 (#464). Relançable : ne change rien quand il n'y a plus rien à faire.
 //  1. Fiches nées du flux Awin avec l'adresse dans l'id (« vandenborre-https-www-vandenborre-be-fr-… ») : renommées vandenborre-<ean13>,
-//     slug <nom>-<7 derniers chiffres> (comme scripts/listes.mjs), l'ancienne adresse redirige (worker/retires.json). Si une autre fiche porte
+//     slug <nom>-<7 derniers chiffres> (nom et code-barres), l'ancienne adresse redirige (worker/retires.json). Si une autre fiche porte
 //     déjà ce code-barres : fusion des historiques (même magasin) ou offre seulement (autre magasin).
 //  2. Même adresse pour une fiche Vanden Borre et sa reprise bol ou Coolblue du 15/12 : la reprise reste, sauf si elle est périmée
 //     (plus relevée depuis 10 jours, src/lib/data.ts) alors que Vanden Borre est en stock.
 //  3. Même code-barres sur plusieurs fiches belges, zéros de tête ignorés (« 0017817852470 » chez bol, « 17817852470 » chez Coolblue) : une seule
 //     reste. D'abord une fiche encore relevée (10 jours), puis l'historique le plus long, puis le relevé le plus récent. Les relevés ne recréent
 //     plus ces doublons : ils rapprochent les codes sans leurs zéros (code, scripts/garder.mjs).
-// La fiche supprimée devient une offre de la fiche gardée (data/offers.json, h plafonné à 120 comme listes.mjs). Une offre vue il y a plus de
+// La fiche supprimée devient une offre de la fiche gardée (data/offers.json, h plafonné à 120 comme garder.mjs). Une offre vue il y a plus de
 // 8 jours serait purgée par les relevés : ses prix vont alors dans data/anciens.json (« fiche|magasin », jamais purgé), avec ses prix d'archives.
 // node scripts/vandenborre-doublons.mjs [--dry] [copie de la branche donnees-bol]
 //   --dry : compte seulement. Avec le flux (catalogue.json), les prix d'un autre produit écrits sur une fiche à l'id tronqué sont retirés.
@@ -15,7 +15,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { idOf, slugify } from "./collect.mjs";
 import { prixFiche, vraisemblable } from "./garder.mjs";
-import { MARCHANDS_NL, SEULS_NL, slugDe } from "../config/langues.mjs";
+import { SEULS_NL, slugDe, surSiteNl } from "../config/langues.mjs";
 import { MERCHANTS, SEULS_FR } from "../config/merchants.mjs";
 // QA_DONNEES : dossier data/ fabriqué pour les tests (tests/doublons-codes.test.mjs), avec worker/retires.json à côté.
 const RACINE = process.env.QA_DONNEES ? path.dirname(process.env.QA_DONNEES) : path.resolve(path.dirname(new URL(import.meta.url).pathname), ".."), DATA = path.join(RACINE, "data"), DIR = path.join(DATA, "products");
@@ -31,11 +31,11 @@ const code = (g) => String(g ?? "").replace(/^0+/, ""), belge = (r) => !SEULS_NL
 const perime = (d, jours) => Date.now() - Date.parse(d) > jours * 864e5;
 // Points [jour, prix, …] : un par jour (le premier cité gagne), dans l'ordre des jours.
 const parJour = (...l) => [...new Map(l.flat().toReversed().map((x) => [x[0], x])).values()].sort((a, b) => a[0].localeCompare(b[0]));
-// Le h d'une offre ne garde que les changements de prix (listes.mjs, garder.mjs).
+// Le h d'une offre ne garde que les changements de prix (garder.mjs).
 const changements = (pts) => pts.filter((x, i, t) => i === 0 || x[1] !== t[i - 1][1]).map(([d, p]) => [d, p]);
 const galerie = (id) => Array.isArray(ph[id]) && ph[id].length > 0;
 // Adresse de la fiche sur wanneerkopen.com, ou null si elle n'y est pas : mêmes règles que nl/patchs.mjs (src/lib/data.ts du site néerlandais).
-const slugNl = (r) => MARCHANDS_NL.has(r.merchant) && (r.merchant !== "maxizoo" || nl.p[r.id]) ? slugDe({ ...r, name: r.name.replace(/\s+/g, " ") }, nl) : null;
+const slugNl = (r) => surSiteNl(r, nl) ? slugDe({ ...r, name: r.name.replace(/\s+/g, " ") }, nl) : null;
 // Ancienne adresse -> adresse de la fiche qui reste (worker/index.js : texte = slug de la fiche). La variante France suit la liste belge.
 function rediriger(vieux, y) {
   if (vieux.slug !== y.slug) { W.fiches.be[vieux.slug] = y.slug; n.redirections++; }
@@ -140,7 +140,7 @@ const ecrit = !DRY && (touchees.size > 0 || supprimees.size > 0);
 if (ecrit) {
   for (const id of touchees) if (P.has(id)) fs.writeFileSync(path.join(DIR, `${id}.json`), JSON.stringify(P.get(id)));
   for (const id of supprimees) if (!P.has(id)) fs.rmSync(path.join(DIR, `${id}.json`), { force: true });
-  // Mêmes écritures que les relevés (bol-flux-appliquer.mjs, noms-nl.mjs, photos.mjs, archives.mjs) : pas de différence de forme.
+  // Mêmes écritures que les relevés (bol-flux-appliquer.mjs, photos.mjs, archives.mjs) : pas de différence de forme.
   const trie = (o) => Object.fromEntries(Object.entries(o).sort(([a], [b]) => a.localeCompare(b)));
   fs.writeFileSync(F.offers, JSON.stringify(of)); fs.writeFileSync(F.anciens, JSON.stringify(an)); fs.writeFileSync(F.archives, JSON.stringify(ar)); fs.writeFileSync(F.bol, JSON.stringify(bol));
   fs.writeFileSync(F.nl, JSON.stringify({ ...nl, p: trie(nl.p) }, null, 0).replace(/(\],|\{)"(?=[a-z]+-)/g, '$1\n"') + "\n");

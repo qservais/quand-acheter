@@ -8,12 +8,16 @@ export const OUVERT = true;
 // Magasins qui vendent en néerlandais. Mr Bricolage n'a pas de boutique néerlandophone ; Zooplus a la sienne (zooplus.nl, qui livre en Belgique).
 // Brickworld : même boutique, en néerlandais sans « /fr/ » dans l'adresse ; nom néerlandais posé par son relevé (scripts/brickworld.mjs).
 // Joybuy : fiches Apple de config/joybuy-fiches.mjs, page du magasin déjà en néerlandais.
-export const MARCHANDS_NL = new Set(["coolblue", "vandenborre", "maxizoo", "steam", "zooplusnl", "ikea", "bol", "brickworld", "joybuy"]);
+export const MARCHANDS_NL = new Set(["coolblue", "vandenborre", "maxizoo", "steam", "zooplusnl", "ikea", "bol", "brickworld", "joybuy", "dreamland"]);
 // Fiches relevées seulement pour le site néerlandais (noms déjà en néerlandais).
 export const SEULS_NL = new Set(["zooplusnl"]);
 const slugify = (t) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/&/g, " ").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 80);
 // Maxi Zoo, IKEA, bol, Brickworld et Joybuy : seulement les fiches dont le nom néerlandais est connu.
-export const enNeerlandais = (p, db) => MARCHANDS_NL.has(p.merchant) && (!["maxizoo", "ikea", "bol", "brickworld", "joybuy"].includes(p.merchant) || !!db?.p?.[p.id]);
+// DreamLand : nom et page néerlandais donnés par ses flux, tous les deux ; rien n'est deviné. Tant que l'un manque, la fiche n'est pas sur wanneerkopen.com.
+const completNl = (p, db) => p.merchant !== "dreamland" || !!(db?.p?.[p.id]?.[0] && db.p[p.id][1]);
+// Fiche construite sur wanneerkopen.com.
+export const surSiteNl = (p, db) => MARCHANDS_NL.has(p.merchant) && (p.merchant !== "maxizoo" || !!db?.p?.[p.id]) && completNl(p, db);
+export const enNeerlandais = (p, db) => surSiteNl(p, db) && (!["maxizoo", "ikea", "bol", "brickworld", "joybuy"].includes(p.merchant) || !!db?.p?.[p.id]);
 // db : data/nl.json { p: { id: [nom publié ou null, chemin, adresse figée, origine du nom] } } ; les deux derniers seulement pour les noms retrouvés
 // par scripts/noms-bol.mjs : la fiche garde l'adresse qu'elle avait avant.
 // L'adresse se calcule sur le nom brut (une adresse publiée ne change pas) ; le nom affiché a une ponctuation propre.
@@ -27,6 +31,7 @@ export function urlDe(p, db) {
   if (p.merchant === "coolblue") return p.url.replace("/fr/produit/", "/nl/product/");
   if (p.merchant === "vandenborre" && c) return `https://www.vandenborre.be/${c}`;
   if (p.merchant === "maxizoo" && c) return `https://www.maxizoo.be/${c}`;
+  if (p.merchant === "dreamland" && c) return `https://www.dreamland.be/${c}`;
   if (p.merchant === "ikea" && c) return `https://www.ikea.com/${c}`;
   // bol sans adresse néerlandaise dans data/nl.json : même page en néerlandais (bol garde l'identifiant numérique et redirige le reste du chemin).
   if (p.merchant === "bol") return c ? `https://www.bol.com/${c}` : offreNl(p.url);

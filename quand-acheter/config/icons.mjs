@@ -153,6 +153,11 @@ export const ICONS = {
   "cartes-star-wars": [["M11 4h14v20H11zM7 8v20h14"], [["M21 8l-5.500 8.500M15.500 16.500l-1 1.500", "pop"]]],
   "jeux-de-societe": [["M6 6h20v20H6z"], [[dot(11, 11), "blink"], [dot(16, 16), "blink"], [dot(21, 21), "blink"]]],
   puzzles: [["M5 9h7a2.500 2.500 0 1 1 5 0h7v7a2.500 2.500 0 1 1 0 5v6H5v-6a2.500 2.500 0 1 0 0-5z"], [["M11 21h5", "draw"]]],
+  figurines: [["M11 14h10v8H11zM12 22v6M20 22v6M11 15l-4 5M21 15l4 5M16 4a4 4 0 1 0 .01 0"], [["M14 18h4", "draw"]]],
+  poupees: [["M16 4a5 5 0 1 0 .01 0M13 14l-6 14h18l-6-14z"], [["M11 22h10", "draw"], ["M11 6l-4-2M21 6l4-2", "pop"]]],
+  peluches: [["M16 8a10 10 0 1 0 .01 0M7.500 4a3.500 3.500 0 0 0-1 6.800M24.500 4a3.500 3.500 0 0 1 1 6.800"], [[dot(12.5, 16), "blink"], [dot(19.5, 16), "blink"], ["M13 21c2 2 4 2 6 0", "draw"]]],
+  "vehicules-jouets": [["M5.500 21H4v-5l5-1 3-5h9l3 5h4v6h-2.500M11.500 21h8"], [["M8.500 18a3 3 0 1 0 .01 0", "spin", "8.5px 21px"], ["M22.500 18a3 3 0 1 0 .01 0", "spin", "22.5px 21px"]]],
+  "jouets-eveil": [["M4 17h11v11H4zM17 17h11v11H17zM10.500 5h11v11h-11z"], [["M7.500 22.500h4", "draw"], ["M20.500 22.500h4", "draw"], ["M14 10.500h4", "draw"]]],
   "coffrets-de-jeu": [["M5 13h22v14H5zM5 13l3-5h16l3 5"], [["M16 17a2 2 0 1 0 .01 0M13.500 25v-3h5v3", "pop"]]],
   // Mode, loisirs, bébé
   parfums: [["M9 13h14v15H9zM13 9h6v4h-6z"], [[dot(24, 6), "blink"], [dot(27, 9), "blink"], [dot(27, 4), "blink"]]],

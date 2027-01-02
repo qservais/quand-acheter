@@ -135,7 +135,7 @@ async function reconcile(m, t, rejected) {
 export function noter(out, p, now = new Date()) {
   const day = now.toISOString().slice(0, 10), at = now.toISOString().slice(0, 16) + "Z", last = out.history.filter((h) => !h.a).at(-1);
   if (last && Math.abs(p.price - last.p) / last.p > 0.4) {
-    const vu = out.doubt && Math.abs(out.doubt - p.price) / p.price < 0.1 && now - Date.parse(out.doubtAt ?? `${out.doubtDay}T00:00Z`) > 2 * 36e5;
+    const vu = out.doubt && Math.abs(out.doubt - p.price) / p.price < 0.1 && now - Date.parse(out.doubtAt ?? `${out.doubtDay}T00:00Z`) > 1.5 * 36e5; // flux relus toutes les deux heures : le suivant confirme
     if (!vu) { const meme = out.doubt && Math.abs(out.doubt - p.price) / p.price < 0.1; out.doubt = p.price; if (!meme) { out.doubtDay = day; out.doubtAt = at; } out.lastSeen = day; if (p.price > last.p) out.seenAt = at; return false; }
   }
   for (const k of ["doubt", "doubtDay", "doubtAt", "miss", "missDay"]) delete out[k];
@@ -173,7 +173,7 @@ async function repasser() {
   if (rates > lus) process.exitCode = 2;
   console.log(`Second passage : ${lus} fiches relues sur ${L.length}, ${changes} changements, ${rates} échecs.`);
 }
-export const idOf = (m, url) => m.requestOnly ? parseLink(url).id ?? `${m.id}-${slugify(url)}` : `${m.id}-${(url.match(/\/(\d{4,})\b/) || [, slugify(url)])[1]}`;
+export const idOf = (m, url) => m.requestOnly ? parseLink(url).id ?? `${m.id}-${slugify(url)}` : `${m.id}-${(url.match(/\/(\d{4,}(?:_\d+)?)\b/) || [, slugify(url)])[1].replace("_", "-")}`; // « /02392011_001 » : déclinaison DreamLand, une fiche chacune
 
 async function main() {
   await fs.mkdir(path.join(DATA, "products"), { recursive: true });
@@ -244,7 +244,7 @@ async function main() {
   if (failed + updated > 20 && failed > updated) process.exitCode = 2;
   // Seuls les marchands dont on lit encore les pages comptent (Coolblue passe par son flux Awin).
   if (!updated && !doneToday && aSuivre) process.exitCode = 2;
-  // Sans fiche à lire page par page, « 0 prix relevés » ne dit rien du relevé : les prix viennent des flux et des pages de rayon (scripts/bilan-releve.mjs).
-  console.log(aSuivre ? `Terminé : ${updated} prix relevés, ${failed} échecs.` : "Terminé : aucune fiche à lire page par page (prix relevés par les flux et les pages de rayon).");
+  // Sans fiche à lire page par page, « 0 prix relevés » ne dit rien du relevé : les prix viennent des flux (scripts/bilan-releve.mjs).
+  console.log(aSuivre ? `Terminé : ${updated} prix relevés, ${failed} échecs.` : "Terminé : aucune fiche à lire page par page (prix relevés par les flux).");
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === new URL(import.meta.url).pathname) (process.env.REPASSE === "1" ? repasser : main)().catch((e) => { console.error(e); process.exit(1); });

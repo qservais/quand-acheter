@@ -13,13 +13,13 @@ const confirme = montrable;
 // Baisses vérifiables : prix au plus bas connu et nettement sous le prix habituel. Une couleur par modèle.
 const stem = (n: string) => n.split(" ").slice(0, 4).join(" ").toLowerCase();
 const baisses = live().filter((p) => p.image && inStock(p) && confirme(p)).map((p) => ({ p: withVerdict(p), d: deal(p, 2) }))
-  .filter((x): x is { p: ReturnType<typeof withVerdict>; d: Deal } => !!x.d && x.p.v.current <= x.d.low && x.d.off >= 0.05)
+  .filter((x): x is { p: ReturnType<typeof withVerdict>; d: Deal } => !!x.d && x.p.v.current <= x.d.low && x.d.off >= 0.05 && x.p.v.tone !== "wait") /* pas de promo « au plus bas connu » sur une fiche dont l'avis dit Attendre ou Prix haut (pack PS5 à 999 € : « Prix haut » et « −8 % » sur la même page) */
   .sort((a, b) => b.d.off - a.d.off).filter((x, i, all) => all.findIndex((y) => stem(y.p.name) === stem(x.p.name) && y.p.v.current === x.p.v.current) === i);
 const gardes = new Set(uniques(baisses.map((x) => x.p)).map((p) => p.id));
 export const deals = baisses.filter((x) => gardes.has(x.p.id));
 // Changements depuis le relevé précédent (lib/prix-regles, mouvement) : les nouveaux prix bas passent devant, les retours après une hausse le disent.
 export const moves = live().filter((p) => p.image && inStock(p) && confirme(p)).map((p) => ({ p: withVerdict(p), ...mouvement(p.history.filter((x) => !x.a)) }))
-  .filter((x) => x.from > 0 && x.to <= x.from * 0.97).sort((a, b) => Number(!!a.deja) - Number(!!b.deja) || a.to / a.from - b.to / b.from);
+  .filter((x) => x.from > 0 && x.to <= x.from * 0.97 && x.p.v.label !== "Prix haut").sort((a, b) => Number(!!a.deja) - Number(!!b.deja) || a.to / a.from - b.to / b.from);
 // Prix et magasin d'une même offre : la moins chère en stock (sinon le relevé du produit, sans magasin). Évite d'afficher le prix d'un magasin sous le nom d'un autre.
 export function offreBaisse(x: { p: Product & { v: { current: number } }; d: Deal }): { prix: number; mag?: string; off: number } {
   const o = offers(x.p).filter((y) => y.stock).sort((a, b) => a.price - b.price)[0];

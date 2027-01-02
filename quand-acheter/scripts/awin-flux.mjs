@@ -106,6 +106,7 @@ const lien = (f) => f.url || `https://productdata.awin.com/datafeed/download/api
 // Noms de colonnes des deux formats : Awin (ean, search_price, merchant_deep_link…) et Google (gtin, price « 12.95 EUR », link, availability).
 const NOMS = {
   codes: ["ean", "product_gtin", "gtin", "upc", "isbn", "mpn_ean", "g:gtin"],
+  promo: ["sale_price", "g:sale_price"], dates: ["sale_price_effective_date", "g:sale_price_effective_date"],
   prix: ["search_price", "sale_price", "price", "g:sale_price", "g:price"],
   devise: ["currency"], stock: ["in_stock", "stock_status", "availability", "g:availability"], etat: ["condition", "g:condition"],
   lien: ["merchant_deep_link", "link", "g:link", "aw_deep_link"], mid: ["merchant_id", "advertiser_id"],
@@ -127,7 +128,10 @@ async function source(f) {
   await fin(curl(lien(f), ["-o", `${fichier}.part`])); await fs.rename(`${fichier}.part`, fichier); await fs.writeFile(marque, f.maj);
   return { fichier };
 }
-const montant = (t) => { const m = String(t).replace(/\s/g, "").match(/(\d+(?:[.,]\d{3})*(?:[.,]\d{1,2})?)/); return m ? Number(m[1].replace(/[.,](?=\d{3}(\D|$))/g, "").replace(",", ".")) : NaN; };
+// Prix promotionnel du format Google (Joybuy) hors de ses dates, « début/fin » : il ne se paie pas encore, ou plus.
+const horsDates = (t, d = Date.now()) => { const [a, b] = String(t ?? "").split("/").map((x) => Date.parse(x.trim().replace(/([+-]\d{2})(\d{2})$/, "$1:$2"))); return a > d || b < d; };
+// « 949.000 » (LG) vaut 949 €, pas 949 000 : trois chiffres puis trois zéros, ce sont des décimales.
+const montant = (t0) => { const t = String(t0).replace(/\b([1-9]\d{2})[.,]000(?![\d.,])/, "$1"), m = String(t).replace(/\s/g, "").match(/(\d+(?:[.,]\d{3})*(?:[.,]\d{1,2})?)/); return m ? Number(m[1].replace(/[.,](?=\d{3}(\D|$))/g, "").replace(",", ".")) : NaN; };
 
 if (process.argv.includes("--colonnes")) {
   const f = actifs[0]; if (!f) { console.log("[flux awin] aucun flux actif"); process.exit(0); }
@@ -174,7 +178,8 @@ for (const f of actifs) {
       const devise = v("devise")[0] || (v("prix").join(" ").match(/\b[A-Z]{3}\b/) ?? [])[0];
       if (devise && devise !== "EUR") return;
       if (/used|second|refurb|occasion|reconditionn/i.test(v("etat")[0] ?? "")) return;
-      const prix = Math.min(...v("prix").map(montant).filter((x) => x > 0)); if (!(prix > 0 && prix < Infinity)) return;
+      const perimee = horsDates(v("dates")[0]) ? new Set(col.promo) : null;
+      const prix = Math.min(...(perimee ? col.prix.filter((i) => !perimee.has(i)).map((i) => (l[i] ?? "").trim()).filter(Boolean) : v("prix")).map(montant).filter((x) => x > 0)); if (!(prix > 0 && prix < Infinity)) return;
       // Format Google : « in stock » ou « in_stock » selon l'annonceur (Joybuy, Simbye).
       // Sans colonne de stock (flux Coolblue), le délai de livraison en tient lieu : « livré demain » oui, « Pre-order » non.
       const st = v("stock").join(" "), liv = v("livraison").join(" ");

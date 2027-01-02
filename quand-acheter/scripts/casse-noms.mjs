@@ -11,6 +11,7 @@ for (const p of live()) { const c = enCapitales(p.name); for (const w of p.name.
 const table = process.argv.includes("--ajouter") ? JSON.parse(readFileSync(SORTIE, "utf8")) : {};
 for (const [k, m] of vus) { const caps = m.get(k) ?? 0, [forme, n] = [...m].filter(([w]) => w !== k).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1))[0] ?? ["", 0];
   if (!table[k] && n >= (cries.has(k) ? 5 : 20) && n >= 3 * caps) table[k] = forme; }
+Object.assign(table, { "WI-FI": "Wi-Fi", "NANO-TEXTURÉ": "nano-texturé", SIDERAL: "Sidéral", LUMIERE: "Lumière" }); // mots composés ou sans accent
 table.AIR = "Air"; // nom de gamme (iPad Air, MacBook Air) : en capitales, ce n'est jamais l'air d'un compresseur
 writeFileSync(SORTIE, `${JSON.stringify(Object.fromEntries(Object.entries(table).sort(([a], [b]) => (a < b ? -1 : 1))), null, 0)}\n`);
 console.log(`[casse] ${Object.keys(table).length} mots`);

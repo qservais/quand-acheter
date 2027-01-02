@@ -28,6 +28,8 @@ test("nom crié en capitales : l'écriture habituelle revient, les sigles et les
   await import("../scripts/charge-ts.mjs"); const { casse } = await import("../src/lib/casse.ts");
   assert.equal(casse("APPLE IPHONE 17 PRO 256 GO NOIR"), "Apple iPhone 17 Pro 256 Go Noir");
   assert.equal(casse("APPLE IPAD AIR M4 (2026) 1TO"), "Apple iPad Air M4 (2026) 1To");
+  assert.equal(casse("APPLE iPad Mini (2026)"), "Apple iPad Mini (2026)"); assert.equal(casse("Lacie Rugged Usb-c 5TB"), "Lacie Rugged USB-C 5TB");
+  assert.equal(casse("APPLE IPAD PRO 11 NOIR SIDERAL | VERRE NANO-TEXTURÉ"), "Apple iPad Pro 11 Noir Sidéral | verre nano-texturé");
   assert.equal(casse("SMEG KATE600CEX"), "Smeg KATE600CEX");
   for (const t of ["ASUS ROG Strix XG27UCMG", "LG OLED AI ROG", "Smeg LVFABBL3", "LG OLED evo C5"]) assert.equal(casse(t), t);
 });

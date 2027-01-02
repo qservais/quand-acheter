@@ -54,3 +54,17 @@ test("flux d'un même magasin en deux langues : la page française et la page n�
     assert.deepEqual(JSON.parse(fs.readFileSync(path.join(d, "awin-flux.json"), "utf8")).p[ean]["16159"], [10, 1, "https://www.dreamland.be/fr/produits/a/1", "https://www.dreamland.be/nl/producten/a/1"]);
   }
 });
+
+test("prix promotionnel hors de ses dates ignoré (Joybuy), « 949.000 » lu 949 € (LG)", () => {
+  const d = fs.mkdtempSync(path.join(os.tmpdir(), "qa-awin-")), e = (i) => `400000000${1000 + i}`, j = (n) => new Date(Date.now() + n * 864e5).toISOString().slice(0, 16) + "+0000";
+  const L = [["100.00 EUR", "70.00 EUR", `${j(-1)}/${j(5)}`], ["100.00 EUR", "70.00 EUR", `${j(2)}/${j(5)}`], ["100.00 EUR", "70.00 EUR", `${j(-9)}/${j(-2)}`], ["100.00 EUR", "70.00 EUR", ""], ["949.000", "", ""], ["1.299,00 EUR", "", ""]];
+  fs.writeFileSync(path.join(d, "liste.csv"), "Advertiser ID,Advertiser Name,Feed Name,Language,Membership Status,Datafeed Format,Feed ID,Last Imported,Primary Region,No of products,URL\n123930,Joybuy BNL,Principal,english,active,Google,F1,2026-12-29,NL,9,https://flux.test/F1\n");
+  fs.writeFileSync(path.join(d, "flux.csv"), "advertiser_id,title,link,gtin,availability,price,sale_price,sale_price_effective_date,condition\n" + L.map(([p, s, q], i) => `123930,Produit ${i},https://www.joybuy.nl/dp/${i},${e(i)},in_stock,"${p}",${s},${q},new`).join("\n") + "\n");
+  fs.writeFileSync(path.join(d, "eans.txt"), L.map((_, i) => e(i)).join("\n"));
+  fs.writeFileSync(path.join(d, "curl"), `#!/bin/sh\nread -r l\ncase "$l" in *feedList*) cat "${d}/liste.csv";; *flux.test/F1*) cat "${d}/flux.csv";; *) exit 22;; esac\n`, { mode: 0o755 });
+  fs.writeFileSync(path.join(d, "sans-reseau.mjs"), "globalThis.fetch = async () => { throw new Error(\"réseau coupé (essai)\"); };\n");
+  const r = spawnSync(process.execPath, ["--import", path.join(d, "sans-reseau.mjs"), SCRIPT], { cwd: d, env: { ...process.env, PATH: `${d}:${process.env.PATH}`, AWIN_FEED_KEY: "essai", AWIN_CACHE: "" }, encoding: "utf8" });
+  assert.equal(r.status, 0, r.stderr);
+  const { p } = JSON.parse(fs.readFileSync(path.join(d, "awin-flux.json"), "utf8"));
+  assert.deepEqual(L.map((_, i) => p[e(i)]["123930"][0]), [70, 100, 100, 70, 949, 1299]);
+});

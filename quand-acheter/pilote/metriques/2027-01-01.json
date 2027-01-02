@@ -1,6 +1,6 @@
 {
  "jour": "2027-01-01",
- "genere": "2027-01-02T12:26:27.527Z",
+ "genere": "2027-01-02T14:12:28.878Z",
  "visites": {
   "total": 135,
   "belgique": 75,
@@ -1119,7 +1119,11 @@
    "acceptees": 0,
    "refusees": 0,
    "parProgramme": {},
-   "parOrigine": null
+   "parOrigine": {
+    "parVersion": {},
+    "parZone": {},
+    "inconnue": 0
+   }
   }
  },
  "couverture": {
@@ -1272,9 +1276,9 @@
    "parZone": {},
    "inconnue": 4
   },
-  "dernierImport": "2027-01-02T11:36:04.272Z",
+  "dernierImport": "2027-01-02T14:10:46.803Z",
   "synchro": {
-   "quand": "2027-01-02T11:36:04.272Z",
+   "quand": "2027-01-02T14:10:46.803Z",
    "etat": "ok",
    "lignes": 25
   }
@@ -1316,9 +1320,9 @@
     "magasin": "Bol",
     "reseau": "bol",
     "clicsSite": 70,
-    "clicsReseau": null,
+    "clicsReseau": 3200,
     "ventes": 6,
-    "etat": "non lu"
+    "etat": "ok"
    },
    {
     "magasin": "Amazon.fr",
@@ -1436,7 +1440,7 @@
     "magasin": "Valhalla",
     "reseau": "Daisycon",
     "clicsSite": 0,
-    "clicsReseau": 270,
+    "clicsReseau": 271,
     "ventes": 0,
     "etat": "peu de clics"
    }

@@ -1,6 +1,6 @@
 // Effinity (Costway) : clics, ventes et commissions, par l'API v3 (https://api.effinity.fr/apiv3/docs). Lu en direct par la page pilote (protégée par
 // _middleware.js) et chaque matin par pilote/metriques.mjs. La clé est dans l'adresse chez Effinity : aucune adresse ne va dans une erreur ou un journal.
-import { origines } from "../../pilote/origines.mjs";
+import { origines } from "../../config/origines.mjs";
 const BASE = "https://api.effinity.fr/apiv3", JOURS = 30, CACHE_S = 7200, CACHE_ERREUR_S = 900, MAX_PAGES = 20;
 const H = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" };
 const r2 = (x) => Math.round((Number(x) || 0) * 100) / 100;

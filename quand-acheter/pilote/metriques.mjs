@@ -7,7 +7,7 @@
 import { writeFileSync, mkdirSync, readdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { couvertureParPartenaire, lireCatalogue } from "../scripts/audit-liens.mjs";
-import { origines } from "./origines.mjs";
+import { origines } from "../config/origines.mjs";
 import { DEBUT_FIABLE, suivi } from "./suivi.mjs";
 import { rapportAwin } from "../functions/pilote/awin.js";
 import { releveEffinity } from "../functions/pilote/effinity.js";

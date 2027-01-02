@@ -6,7 +6,7 @@
 //   GET ?connecter=1          → part chez Daisycon pour autoriser l'accès (bouton de l’admin, onglet Ventes)
 //   GET ?code=…&state=…       → retour de Daisycon : échange le code contre les jetons, puis revient au pilote
 //   GET (sans paramètre)      → programmes et ventes des 30 derniers jours (JSON, gardé 30 minutes ; ?frais=1 pour relire)
-import { origines } from "../../pilote/origines.mjs";
+import { origines } from "../../config/origines.mjs";
 const EDITEUR = 501549, MEDIA = 458049;
 const AUTORISER = "https://login.daisycon.com/oauth/authorize", JETON = "https://login.daisycon.com/oauth/access-token";
 const API = `https://services.daisycon.com/publishers/${EDITEUR}`;

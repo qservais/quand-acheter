@@ -139,7 +139,7 @@ jobs:
         env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_DEPLOY_TOKEN }}", CLOUDFLARE_ACCOUNT_ID: "${{ secrets.CLOUDFLARE_ACCOUNT_ID }}", WRANGLER_SEND_METRICS: "false" }
         run: |
           rm -f /tmp/workers.code
-          ( cd worker && npx -y "$WRANGLER" deploy --env="" > /tmp/workers.log 2>&1; echo $? > /tmp/workers.code ) &
+          ( cd worker && npx -y "$WRANGLER" deploy --env="" > /tmp/workers.log 2>&1 && echo 0 > /tmp/workers.code || echo 1 > /tmp/workers.code ) &
       # Cartes plus utilisées depuis 2 jours retirées (une carte reprise voit sa date rafraîchie, src/app/partage/[file]/route.tsx) ; sauvegarde
       # seulement s'il y en a assez de nouvelles. 2 jours et non plus 7 : au-delà d'environ 123 000 fichiers dans ce dossier, actions/cache ne sait
       # plus le sauvegarder (« Maximum call stack size exceeded » : @actions/glob étale la liste du dossier en arguments d'un seul appel), et chaque
@@ -247,7 +247,7 @@ jobs:
         env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_DEPLOY_TOKEN }}", CLOUDFLARE_ACCOUNT_ID: "${{ secrets.CLOUDFLARE_ACCOUNT_ID }}", WRANGLER_SEND_METRICS: "false" }
         run: |
           rm -f /tmp/workers.code
-          ( cd .nl/worker && npx -y "$WRANGLER" deploy --env nl > /tmp/workers.log 2>&1; echo $? > /tmp/workers.code ) &
+          ( cd .nl/worker && npx -y "$WRANGLER" deploy --env nl > /tmp/workers.log 2>&1 && echo 0 > /tmp/workers.code || echo 1 > /tmp/workers.code ) &
       # Cartes plus utilisées depuis 2 jours retirées (une carte reprise voit sa date rafraîchie, src/app/partage/[file]/route.tsx) ; sauvegarde
       # seulement s'il y en a assez de nouvelles. 2 jours et non plus 7 : au-delà d'environ 123 000 fichiers dans ce dossier, actions/cache ne sait
       # plus le sauvegarder (« Maximum call stack size exceeded » : @actions/glob étale la liste du dossier en arguments d'un seul appel), et chaque
@@ -319,7 +319,8 @@ jobs:
       - name: Déposer sur Cloudflare Workers
         env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_DEPLOY_TOKEN }}", CLOUDFLARE_ACCOUNT_ID: "${{ secrets.CLOUDFLARE_ACCOUNT_ID }}", WRANGLER_SEND_METRICS: "false" }
         run: |
-          cd .france/worker && npx -y "$WRANGLER" deploy --env france > /tmp/workers.log 2>&1; C=$?
+          # « bash -e » s'arrête à la première erreur : sans « || », ni le code ni la cause ne seraient lus.
+          C=0; (cd .france/worker && npx -y "$WRANGLER" deploy --env france > /tmp/workers.log 2>&1) || C=$?
           grep -v "^Uploaded [0-9]* of" /tmp/workers.log || true
           [ "$C" = 0 ] || { echo "Dépôt de quandacheter.com/fr/ sur Workers raté."; exit 1; }
   # publication.json : le commit construit, lu par le job neuf au passage suivant.

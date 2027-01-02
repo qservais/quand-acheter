@@ -1,10 +1,10 @@
-// Provenance des clics : public/clics.js (posée sur le lien payé), pilote/origines.mjs (relue avec la vente). Aucun lien n'est ouvert.
+// Provenance des clics : public/clics.js (posée sur le lien payé), config/origines.mjs (relue avec la vente). Aucun lien n'est ouvert.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import vm from "node:vm";
 import { estSuivi, lienRemunere } from "../config/merchants.mjs";
-import { origine, origines } from "../pilote/origines.mjs";
+import { origine, origines } from "../config/origines.mjs";
 
 const SCRIPT = fs.readFileSync(new URL("../public/clics.js", import.meta.url), "utf8");
 function page(hote, chemin, nav = {}) {

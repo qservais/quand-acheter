@@ -8,17 +8,8 @@ import { families, members, type Family } from "./families";
 import { blackFriday, cyberMonday } from "./events";
 import { uniques } from "./variantes";
 import { offreFiable } from "./prix-fiable";
-export type Genre = "console" | "pack" | "flou" | "autre";
-const AUTRE = /\b(portal|lecteur à distance|remote player|manettes?|controller|casques?|headset|stick|lunettes)\b|predator atlas|\blegion (5|pro|t\d)\b|pc de bureau/i;
-const PACK = /\s\+\s|\binclut\b|\bcode in (a|the) box\b|\bpack\b\s*:?\s*(?!(sony|nintendo|microsoft|playstation|xbox)\b)[\p{L}\d]/iu;
-export const genre = (n: string): Genre => AUTRE.test(n) ? "autre" : PACK.test(n) ? "pack" : /\bpack\b/i.test(n) ? "flou" : "console";
-// Versions d'une même console, dans l'ordre où on les teste (la première qui reconnaît le nom l'emporte).
-const VERSIONS: Record<string, [string, RegExp][]> = {
-  ps5: [["PS5 Pro", /\bpro\b/i], ["PS5 numérique", /digital|num[ée]rique/i], ["PS5 avec lecteur", /./]],
-  "switch-2": [["Switch 2", /./]],
-  "nintendo-switch": [["Switch Lite", /\blite\b/i], ["Switch OLED", /\boled\b/i], ["Switch", /./]],
-  "xbox-series": [["Xbox Series X", /series x\b/i], ["Xbox Series S", /series s\b/i], ["Autre Xbox", /./]],
-};
+import { genre, VERSIONS, type Genre } from "./console-modele";
+export { genre, type Genre };
 export const SILO = Object.keys(VERSIONS);
 const version = (f: Family, n: string) => (VERSIONS[f.slug] ?? [[f.name, /./]]).find(([, re]) => re.test(n))![0];
 const own = (p: Product) => p.history.filter((h) => !h.a);

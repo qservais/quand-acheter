@@ -1,18 +1,20 @@
 import { inStock, live, navCategories, stale, withVerdict, type Category, type Product } from "./data";
 import { attente, sales } from "./events";
 import { uniques } from "./variantes";
-import { fenetre30 } from "./prix-regles";
+import { avantSoldes, fenetre30 } from "./prix-regles";
 // Soldes par rayon : la règle belge des annonces de réduction compare le prix du jour au plus bas prix des 30 jours précédents.
 const jours = (p: Product) => new Set(p.history.map((h) => h.d)).size;
 export const suivis = (slug: string) => live().filter((p) => p.category === slug && inStock(p) && jours(p) >= 14);
 // complet : la fenêtre de 30 jours est couverte (lib/prix-regles, fenetre30).
-export type Remise = { p: ReturnType<typeof withVerdict>; prix: number; bas: number; depuis: string; off: number; complet: boolean };
+export type Remise = { p: ReturnType<typeof withVerdict>; prix: number; bas: number; depuis: string; off: number; complet: boolean; soldes?: true; mag?: string }; // mag : autre magasin que celui de la fiche (lib/soldes-selection)
 // Deux cohortes, jamais mêlées sous un même titre : fenêtre de 30 jours couverte, ou historique plus court.
 export const cohortes = <T extends { complet: boolean }>(l: T[]) => ({ complets: l.filter((x) => x.complet), partiels: l.filter((x) => !x.complet) });
+// Veille des soldes en cours (aujourd'hui), ou null hors soldes.
+export const veilleSoldes = (now = new Date()) => { const s = autour(now).find((x) => iso(now) >= x.from && iso(now) <= x.to); return s ? iso(new Date(Date.parse(s.from) - 864e5)) : null; };
 // Prix du jour comparé au plus bas relevé dans les 30 jours qui précèdent (pas au prix le plus haut, pas à un prix barré).
 export function remise(p: Product): Remise | null {
   if (!p.history.at(-1)?.s) return null;
-  const r = fenetre30(p.history); return r && { p: withVerdict(p), ...r };
+  const v = veilleSoldes(), r = v ? avantSoldes(p.history, v) : fenetre30(p.history); return r && { p: withVerdict(p), ...r };
 }
 // Seuls les grands rayons avec au moins 8 produits en stock suivis depuis 14 jours ont une page.
 let ok: Category[] | null = null;
@@ -36,7 +38,7 @@ export function promo(p: Product, now = new Date()): Promo | null {
   if (stale(p) || !inStock(p) || withVerdict(p).v.fakePromo) return null;
   const cur = p.history.at(-1)!, lim = new Date(Date.parse(cur.d) - 30 * 864e5).toISOString().slice(0, 10), own = p.history.filter((h) => !h.a);
   if (!own.length || own[0].d > lim || new Set(own.filter((h) => h.d >= lim && h.d < cur.d).map((h) => h.d)).size < 14) return null;
-  const r = remise(p); if (!r || r.off < 0.05) return null;
+  const r = remise(p); if (!r || r.off < 0.05 || (r.soldes && !r.complet)) return null;
   if (enSoldes(now)) return { ...r, mot: "soldes" };
   return enAttente(now) && ATTENTE.has(p.category) ? null : { ...r, mot: "promo" };
 }

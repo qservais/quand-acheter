@@ -22,7 +22,7 @@ const memo = new WeakMap<Product, Offer[]>();
 export function offers(p: Product): Offer[] { let l = memo.get(p); if (!l) memo.set(p, l = calculer(p)); return [...l]; }
 function calculer(p: Product): Offer[] {
   const u = buyUrl(p) ?? "", mine: Offer = { id: p.merchant, name: merchant(p.merchant).name, url: u, price: p.history.at(-1)!.p, stock: inStock(p) && !stale(p), date: p.lastSeen, at: p.seenAt, own: true, aff: !!u };
-  const rest = Object.entries(load()[p.id] ?? {}).filter(([id, o]) => Date.now() - Date.parse(o.d) < 8 * 864e5 && surCeSite(id) && estRemunere(id)).map(([id, o]): Offer => ({ id, name: name(id), url: lien(id, offreFr(o.u)), price: o.p, stock: o.s === 1, store: o.s === 2, date: o.d, own: false, aff: !!lien(id, o.u), pts: parDate([...anciens(`${p.id}|${id}`).map(([d, x]): Pt => [d, x, 1]), ...(o.h?.length ? o.h : [[o.d, o.p] as Pt])]) }));
+  const rest = Object.entries(load()[p.id] ?? {}).filter(([id, o]) => id !== p.merchant && Date.now() - Date.parse(o.d) < 8 * 864e5 && surCeSite(id) && estRemunere(id)).map(([id, o]): Offer => ({ id, name: name(id), url: lien(id, offreFr(o.u)), price: o.p, stock: o.s === 1, store: o.s === 2, date: o.d, own: false, aff: !!lien(id, o.u), pts: parDate([...anciens(`${p.id}|${id}`).map(([d, x]): Pt => [d, x, 1]), ...(o.h?.length ? o.h : [[o.d, o.p] as Pt])]) }));
   return [mine, ...rest.filter((o) => o.aff)].sort((a, b) => Number(b.aff) - Number(a.aff) || Number(b.stock) - Number(a.stock) || Number(!!b.store) - Number(!!a.store) || a.price - b.price || Number(b.own) - Number(a.own));
 }
 // Plus bas prix en stock chez un magasin suivi mais non montré (non rémunéré) : tant qu'il est sous nos offres, la fiche ne dit pas « le moins cher ».
@@ -43,7 +43,7 @@ export const bolPts = (p: Product) => { bh ??= lireJson(path.join(process.cwd(),
 // Courbe de chaque autre magasin affiché dans « Où l'acheter ».
 // Plus bas relevé, tous magasins du graphique compris : la carte disait 589 € quand la fiche montrait 538 € chez un autre magasin.
 export const basTous = (p: Product & { v: { minAll: number } }) => Math.min(p.v.minAll, ...shops(p).filter((x) => x.stock || (x as { store?: boolean }).store).flatMap((x) => x.pts.map((y) => y[1])));
-export const shops = (p: Product) => { const l = offers(p).filter((o) => !o.own && o.pts).map((o) => ({ id: o.id, name: o.name, pts: o.pts!, d: o.date, stock: o.stock, store: o.store })); return [...l, ...memeCode(p, new Set([p.merchant, ...l.map((x) => x.id)]))]; };
+export const shops = (p: Product) => { const l = offers(p).filter((o) => !o.own && o.pts).map((o) => ({ id: o.id, name: o.name, pts: o.pts!, d: o.date, stock: o.stock, store: o.store })); const v = p.avant; if (v && !l.some((x) => x.id === v.merchant)) l.push({ id: v.merchant, name: name(v.merchant), pts: v.history.map((h): Pt => (h.a ? [h.d, h.p, 1] : [h.d, h.p])), d: v.lastSeen, stock: false, store: undefined }); /* ancien magasin de la fiche (lib/reprise) */ return [...l, ...memeCode(p, new Set([p.merchant, ...l.map((x) => x.id)]))]; };
 // Prix du marché : les fiches d'autres magasins qui portent le même code-barres (EAN). Courbes à part, au nom de leur magasin : jamais mêlées aux prix du marchand de la fiche.
 let parCode: Map<string, Product[]> | null = null;
 const code = (g: string | null) => (g && /^\d{8,14}$/.test(g) ? g.padStart(14, "0") : null);

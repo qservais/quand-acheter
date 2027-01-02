@@ -2,6 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { statut, chute } from "../src/lib/statut-prix.ts";
+import { annonce } from "../config/soldes-annonces.mjs";
 const jours = (n, p, debut = 1) => Array.from({ length: n }, (_, i) => ({ d: `2026-12-${String(debut + i).padStart(2, "0")}`, p }));
 const e = (x) => ({ stock: true, age: 0, jours: 20, prix: 100, offres: 1, historique: jours(20, 100), ...x });
 test("un seul magasin, historique stable : offre unique fiable", () => assert.deepEqual(statut(e({})), { statut: "unique", raison: null }));
@@ -14,3 +15,8 @@ test("petite baisse d'un jour : pas suspecte", () => assert.equal(statut(e({ pri
 test("indisponible", () => assert.equal(statut(e({ stock: false })).statut, "indisponible"));
 test("offre plus revue depuis trois jours : à confirmer", () => assert.deepEqual(statut(e({ age: 3 })), { statut: "a-confirmer", raison: "ancien" }));
 test("chute : jours au prix du jour et prix habituel d'avant", () => assert.deepEqual(chute(60, [...jours(5, 100), ...jours(2, 60, 6)]), { jours: 2, avant: 100 }));
+const chuteDuJour = { prix: 60, historique: [...jours(19, 100), ...jours(1, 60, 20)] };
+test("chute au prix annoncé par le marchand : confirmée dès le premier jour", () => assert.deepEqual(statut(e({ ...chuteDuJour, annonce: true })), { statut: "unique", raison: null }));
+test("annonce : prix différent ou hors dates, la chute reste à confirmer", () => { const l = [{ id: "a", prix: 60, du: "2026-12-10", au: "2026-12-20" }];
+  for (const [p, d] of [[65, "2026-12-15"], [60, "2026-12-21"]]) assert.equal(statut(e({ ...chuteDuJour, annonce: annonce("a", p, d, l) })).raison, "chute-recente"); });
+test("annonce : un prix ancien ou trop peu relevé reste à confirmer", () => { assert.equal(statut(e({ ...chuteDuJour, annonce: true, age: 3 })).raison, "ancien"); assert.equal(statut(e({ ...chuteDuJour, annonce: true, jours: 2 })).raison, "peu-de-releves"); });

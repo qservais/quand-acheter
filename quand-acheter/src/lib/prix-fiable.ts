@@ -7,6 +7,7 @@
 import { inStock, meta, type Product } from "./data";
 import { best, offers, type Offer } from "./offers";
 import { statut } from "./statut-prix";
+import { annonce } from "../../config/soldes-annonces.mjs";
 export const FRAIS_JOURS = 2, RELEVES_MIN = 3, SUIVI_JOURS = 14, BAISSE = 0.02;
 const J = 864e5, jour = (d: string) => Date.parse(d.slice(0, 10));
 // Dernier relevé du site (data/meta.json) : la fraîcheur se compte depuis lui, pas depuis l'heure de la publication.
@@ -23,7 +24,8 @@ export const frais = (p: Product) => dernier() - jour(p.lastSeen) <= FRAIS_JOURS
 // Offre d'un autre magasin : son historique ne garde que les changements de prix. Les jours où le dernier prix a été revu sans changer sont rendus (trois au plus).
 const ailleurs = (o: Offer) => { const l = (o.pts ?? []).filter((x) => !x[2]).map((x) => ({ d: x[0].slice(0, 10), p: x[1] })), f = l.at(-1); if (!f) return l;
   for (let k = 2; k >= 0; k--) { const d = new Date(jour(o.date) - k * J).toISOString().slice(0, 10); if (d > f.d) l.push({ d, p: f.p }); } return l; };
-export const statutDe = (p: Product, o: Offer = best(p)) => statut({ stock: o.stock, age: Math.round((dernier() - jour(o.date)) / J), jours: releves(p, o), prix: o.price, offres: offers(p).filter((x) => x.stock).length,
+// Forte chute au prix que le marchand a annoncé par écrit (config/soldes-annonces.mjs) : confirmée dès le premier relevé. Les autres critères restent.
+export const statutDe = (p: Product, o: Offer = best(p)) => statut({ annonce: o.own && annonce(p.id, o.price, o.date.slice(0, 10)), stock: o.stock, age: Math.round((dernier() - jour(o.date)) / J), jours: releves(p, o), prix: o.price, offres: offers(p).filter((x) => x.stock).length,
   historique: o.own ? propres(p).map((h) => ({ d: h.d, p: h.p })) : ailleurs(o) });
 export const offreFiable = (p: Product, o: Offer = best(p)) => { const x = statutDe(p, o).statut; return x === "unique" || x === "plusieurs"; };
 // Plus bas prix d'accroche d'une liste de fiches, ou null.

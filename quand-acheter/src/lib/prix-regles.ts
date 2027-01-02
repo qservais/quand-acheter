@@ -10,6 +10,18 @@ export function fenetre30(h: Pt[]): { prix: number; bas: number; depuis: string;
   const bas = Math.min(...l.map((x) => x.p));
   return { prix: cur.p, bas, depuis: l[0].d, off: 1 - cur.p / bas, complet: h[0].d <= lim && new Set(l.map((x) => x.d)).size >= 14 };
 }
+// Pendant les soldes, la référence est le mois d'avant, pas les 30 derniers jours : la fenêtre glissante avalait le prix soldé dès le lendemain
+// et toutes les remises disparaissaient des pages Soldes le 3 janvier. veille : dernier jour avant les soldes ; les magasins y passent déjà des prix soldés
+// (33 fiches Coolblue le 1/01/2027), elle ne compte donc comme référence que pour un produit sans relevé plus ancien.
+// changements : historique d'un autre magasin, qui ne garde que les changements de prix (le prix en vigueur au début de la fenêtre est celui du point d'avant).
+export function avantSoldes(h: Pt[], veille: string, changements = false): { prix: number; bas: number; depuis: string; off: number; complet: boolean; soldes: true } | null {
+  const cur = h.at(-1); if (!cur || cur.d < veille) return null;
+  const lim = avant(veille, 30); let l = h.filter((x) => x.d >= lim && x.d < veille); const anterieur = h.filter((x) => x.d < lim).at(-1);
+  if (changements && anterieur) l = [{ d: lim, p: anterieur.p }, ...l];
+  const mois = l.length > 0; if (!mois) l = h.slice(0, -1).filter((x) => x.d === veille); if (!l.length) return null;
+  const bas = Math.min(...l.map((x) => x.p));
+  return { prix: cur.p, bas, depuis: l[0].d, off: 1 - cur.p / bas, complet: mois && h[0].d <= lim && (changements || new Set(l.map((x) => x.d)).size >= 14), soldes: true };
+}
 // Changement depuis le relevé précédent. deja : le produit était déjà à ce prix (ou moins) dans les 30 jours d'avant ; la baisse est alors un retour après une hausse,
 // pas un nouveau prix bas (tapis de course à −56 % classé « Prix normal », 30/12/2026).
 export function mouvement(h: Pt[]): { from: number; to: number; deja: Pt | null } {

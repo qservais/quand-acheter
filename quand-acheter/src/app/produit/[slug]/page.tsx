@@ -186,7 +186,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const relevesChez = p.history.length < 2 ? "" : lo === hi ? `Depuis le ${date(first.d)}, le prix relevé chez ${m.name} n’a pas changé.` : `Depuis le ${date(first.d)}, les prix relevés chez ${m.name} vont de ${eur(lo)} à ${eur(hi)}.`;
   const releves = p.history.length < 2 ? "" : G.multi ? relevesChez : lo === hi ? `Depuis le ${date(first.d)}, le prix n’a pas changé.` : `Depuis le ${date(first.d)}, les prix vont de ${eur(lo)} à ${eur(hi)}.`;
   const enStock = act.stock, lead = enStock ? { verbe: "coûte", prix: act.p, nom: act.name, jour: date(act.date) } : { verbe: stale(p) ? "coûtait" : "était à", prix: latest.p, nom: m.name, jour: date(p.lastSeen) };
-  const mpn = (p as { mpn?: string | null }).mpn, ref = mpn ?? p.gtin ?? `${m.name} ${p.id.replace(`${p.merchant}-`, "")}`;
+  const mpn = (p as { mpn?: string | null }).mpn, ref = mpn ?? p.gtin ?? `${m.name} ${p.id.replace(/^[a-z]+-/, "")}`;
   // Résumé propre à ce produit, tiré de ses relevés : fourchette sur 30 et 90 jours, dernière baisse, magasins, place dans le rayon.
   const fin = +new Date(p.lastSeen), plage = (j: number) => { const l = own.filter((h) => fin - +new Date(h.d) <= j * 864e5).map((h) => h.p); return l.length < 2 ? "" : Math.min(...l) === Math.max(...l) ? `${eur(l[0])}, sans changement` : `de ${eur(Math.min(...l))} à ${eur(Math.max(...l))}`; };
   const baisse = own.findLast((h, i) => i > 0 && h.p < own[i - 1].p), med = medianeRayon(p.category), cur = inS[0]?.price;
@@ -239,7 +239,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         {populaire(p) && <p className="pp-pop" title="D’après les visites des 7 derniers jours sur le site">Parmi les plus regardés du rayon cette semaine</p>}
         <section aria-labelledby="ou"><h2 id="ou">Où l’acheter moins cher</h2>
           <p className="po-aff">{fine("Liens rémunérés : certains magasins nous versent une commission, sans changer votre prix.")}</p>
-          {pr && (pr.mot === "soldes" ? <p className="po-best">Soldes vérifiés chez <b>{m.name}</b> : −{Math.round(pr.off * 100)} % par rapport au plus bas des 30 jours précédents ({eur(pr.bas)}).</p> : <p className="po-best">Promo vérifiée chez <b>{m.name}</b> : −{Math.round(pr.off * 100)} % par rapport au plus bas des 30 jours précédents ({eur(pr.bas)}).</p>)}
+          {pr && (pr.mot === "soldes" ? <p className="po-best">Soldes vérifiés chez <b>{m.name}</b> : −{Math.round(pr.off * 100)} % par rapport au plus bas des 30 jours avant les soldes ({eur(pr.bas)}).</p> : <p className="po-best">Promo vérifiée chez <b>{m.name}</b> : −{Math.round(pr.off * 100)} % par rapport au plus bas des 30 jours précédents ({eur(pr.bas)}).</p>)}
           <Offres slug={p.slug} bol={autres.find((o) => o.name === "Bol")?.url} list={lignes} sous={sous}>
             {autres.some((o) => o.name !== "Bol") && <p className="po-t">Prix à vérifier chez le marchand</p>}
             {(() => { const a = autres.find((o) => /amazon/i.test(o.name)); return a ? <ul className="po pp-amz" aria-label="Amazon"><li><a href={a.url} rel={`${a.aff ? "sponsored " : ""}nofollow noopener`} target="_blank" data-m={a.name} data-z="amazon"><LogoMarchand nom={a.name} /><span className="po-n"><b>{a.name}</b><small>Prix affiché chez Amazon</small></span><span className="po-v">Voir le prix <span aria-hidden="true">↗</span></span></a></li></ul> : null; })()}

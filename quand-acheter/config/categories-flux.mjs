@@ -61,3 +61,6 @@ export const CATEGORIES_FLUX = {
 export const LOT_FLUX = /(^|\s)\d+ ?x\s|\blot de \d|\bpack de \d| \+ /i;
 // Catégories du marchand à cheval sur deux rayons du site : le nom tranche, le rayon ci-dessus sert par défaut.
 export const MIXTES_FLUX = { coolblue: new Set(["aspirateurs", "multicuiseurs", "bouchons d'oreille pour dormir"]) };
+// Marchands rangés par le nom du produit, sauf ces catégories, sûres. fermes : rayons où seule la catégorie fait entrer un produit (une manette porte aussi
+// le nom de la console). marque : ce que le nom doit dire, la catégorie « Consoles » de DreamLand contenant aussi Tamagotchi, Evercade et petits jeux d'arcade.
+export const RAYONS_SURS = { dreamland: { cats: { "Categorie > Jeux et multimédia > Consoles de jeux et accessoires > Consoles": ["consoles", /\b(?:ps5|playstation|switch|xbox)\b(?!.*disc drive)/i] }, fermes: new Set(["consoles"]) } };

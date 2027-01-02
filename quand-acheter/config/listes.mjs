@@ -1,7 +1,6 @@
-// Vanden Borre : ses pages de rayon publient nom, EAN, prix et stock (JSON-LD). robots.txt les autorise ; une lecture par jour.
+// Vanden Borre : rayon du site pour chaque page de rayon du magasin. Sert à ranger les produits de son flux ; les pages ne sont plus lues (1/01/2027).
 // [chemin, rayon, crée des fiches ?] : dans les rayons déjà suivis chez Coolblue on compare seulement ; ailleurs on suit tout.
 const S = (cat, ...paths) => paths.map((p) => [p, cat, true]), C = (...paths) => paths.map((p) => [p, null, false]);
-export const ORIGINE = "https://www.vandenborre.be";
 export const LISTES = [
   ...S("lave-linge", "lave-linge-seche-linge/lave-linge", "lave-linge-seche-linge/lave-linge-top"),
   ...S("seche-linge", "lave-linge-seche-linge/seche-linge"),

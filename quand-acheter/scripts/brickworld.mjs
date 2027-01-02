@@ -86,7 +86,7 @@ async function main() {
     await garder({ id, slug: `${slugify(x.name)}-${x.ref.slice(-7)}`, name: x.name, brand: "LEGO", image: x.image, url: x.url, price: x.price, inStock: true }, "brickworld", RAYON);
   }
   await fermer();
-  // Même mise en forme que scripts/noms-nl.mjs : une fiche par ligne.
+  // Même mise en forme que bol-flux-appliquer.mjs : une fiche par ligne.
   if (nommees) await ecrire(NL, JSON.stringify({ rayons: nl.rayons ?? {}, p: Object.fromEntries(Object.entries(nl.p).sort(([a], [b]) => a.localeCompare(b))) }, null, 0).replace(/(\],|\{)"(?=[a-z]+-)/g, '$1\n"') + "\n");
   console.log(`[brickworld] ${lus.length} produits lus, ${produits} sets : ${offres} prix sur d'autres fiches, ${prixDuJour} prix du jour, ${n.neufs} nouvelles fiches, ${nommees} noms néerlandais${ecartes ? `, ${ecartes} prix écartés (hors de ${BORNES[0]} à ${BORNES[1]} fois le prix de la fiche)` : ""}`);
 }

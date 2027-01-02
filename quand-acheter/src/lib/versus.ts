@@ -5,6 +5,7 @@ export type { Base };
 import { FAMILIES } from "../../config/families.mjs";
 import type { Family } from "./families";
 import { slugify } from "./collections";
+import { murie } from "./murie";
 export type Duel = { slug: string; a: Model; b: Model; kind: "generation" | "gamme" | "marques" };
 // Duels entre gammes de marques différentes (slugs de config/families.mjs). Une gamme non publiée fait sauter le duel.
 export const ENTRE_GAMMES: [string, string][] = [["kenwood-chef", "kitchenaid-artisan"], ["kenwood-chef", "bosch-mum"], ["kitchenaid-artisan", "smeg-robot"], ["kenwood-cooking-chef", "kitchenaid-artisan"], ["kenwood-kmix", "smeg-robot"], ["iphone", "samsung-galaxy"], ["iphone", "google-pixel"], ["samsung-galaxy", "google-pixel"], ["ps5", "xbox-series"], ["ps5", "switch-2"], ["switch-2", "xbox-series"], ["casque-sony", "bose"], ["airpods", "bose"], ["ipad", "galaxy-tab"], ["apple-watch", "galaxy-watch"], ["apple-watch", "garmin"], ["galaxy-watch", "garmin"], ["tv-lg", "tv-samsung"], ["tv-samsung", "tv-sony"], ["tv-lg", "tv-sony"], ["tv-samsung", "tv-tcl"], ["roborock", "roomba"], ["roborock", "dreame"], ["dreame", "roomba"], ["sonos", "bose"], ["sonos", "jbl"], ["nespresso", "delonghi"], ["delonghi", "jura"], ["canon", "nikon"], ["macbook", "chromebook"], ["ecran-samsung-odyssey", "ecran-lg-ultragear"]];
@@ -12,7 +13,7 @@ let cache: Duel[] | null = null;
 export const GEN = /(?<![\d"])(?<=[a-z\s-])(\d{1,2})(?=[a-z]?\b)(?![\s-]?(?:"|pouces|inch|mm|go|to|,\d))/g;
 // a : le plus récent ou le plus haut de gamme. L’adresse reste stable même en rupture.
 export const duels = (): Duel[] => cache ??= (() => {
-  const ms = allModels(), key = (m: Model) => `${m.cat}|${m.brand.toLowerCase()}|${m.base.toLowerCase()}`, idx = new Map(ms.map((m) => [key(m), m])), out: Duel[] = [], seen = new Set<string>();
+  const ms = allModels().filter((m) => m.list.some(murie)), key = (m: Model) => `${m.cat}|${m.brand.toLowerCase()}|${m.base.toLowerCase()}`, idx = new Map(ms.map((m) => [key(m), m])), out: Duel[] = [], seen = new Set<string>();
   const add = (a: Model, b: Model, kind: Duel["kind"]) => { const s = `${slugify(a.full)}-ou-${slugify(b.full)}`, r = `${slugify(b.full)}-ou-${slugify(a.full)}`; if (a === b || seen.has(s) || seen.has(r)) return; seen.add(s); out.push({ slug: s, a, b, kind }); };
   for (const a of ms) { const base = a.base.toLowerCase(), pre = `${a.cat}|${a.brand.toLowerCase()}|`;
     for (const m of base.matchAll(GEN)) { const n = Number(m[1]); let hit: Model | undefined; for (const d of [1, 2]) { if (n - d < 1) break; hit = idx.get(`${pre}${base.slice(0, m.index)}${n - d}${base.slice(m.index! + m[1].length)}`); if (hit) break; } if (hit) { add(a, hit, "generation"); break; } }

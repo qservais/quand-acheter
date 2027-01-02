@@ -9,7 +9,7 @@ export type Statut = "indisponible" | "a-confirmer" | "unique" | "plusieurs";
 export type Raison = "ancien" | "peu-de-releves" | "chute-recente" | null;
 export const FRAIS = 2, RELEVES = 3, CHUTE = 0.35;
 type Point = { d: string; p: number };
-export type Entree = { stock: boolean; age: number; jours: number; prix: number; offres: number; historique: Point[] };
+export type Entree = { stock: boolean; age: number; jours: number; prix: number; offres: number; historique: Point[]; annonce?: boolean };
 const mediane = (l: number[]) => { const s = l.toSorted((a, b) => a - b); return s.length ? s[Math.floor((s.length - 1) / 2)] : NaN; };
 // Jours distincts au prix du jour, en fin d'historique (à 0,5 % près) et prix habituel d'avant.
 export function chute(prix: number, h: Point[]): { jours: number; avant: number } {
@@ -21,6 +21,7 @@ export function statut(e: Entree): { statut: Statut; raison: Raison } {
   if (e.age > FRAIS) return { statut: "a-confirmer", raison: "ancien" };
   if (e.jours < RELEVES) return { statut: "a-confirmer", raison: "peu-de-releves" };
   const c = chute(e.prix, e.historique);
-  if (Number.isFinite(c.avant) && e.prix < c.avant * (1 - CHUTE) && c.jours < RELEVES) return { statut: "a-confirmer", raison: "chute-recente" };
+  // annonce : prix égal à celui que le marchand a annoncé par écrit, entre ses dates (config/soldes-annonces.mjs). Ne lève que cette raison.
+  if (!e.annonce && Number.isFinite(c.avant) && e.prix < c.avant * (1 - CHUTE) && c.jours < RELEVES) return { statut: "a-confirmer", raison: "chute-recente" };
   return { statut: e.offres > 1 ? "plusieurs" : "unique", raison: null };
 }

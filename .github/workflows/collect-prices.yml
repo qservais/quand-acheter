@@ -74,12 +74,6 @@ jobs:
         continue-on-error: true
         run: node scripts/collect.mjs
         env: { DISCOVER: "${{ inputs.decouverte && '1' || '' }}", PER_CATEGORY: "60", MAX_MINUTES: "105" }
-      - name: Vanden Borre (pages de rayon)
-        id: vandenborre
-        if: ${{ !inputs.offres_seules && !inputs.repasse && steps.fait.outputs.oui != '1' }}
-        continue-on-error: true
-        timeout-minutes: 85
-        run: node scripts/listes.mjs
       - name: Brickworld (sets LEGO, liste publique de la boutique)
         id: brickworld
         if: ${{ !inputs.offres_seules && !inputs.repasse && steps.fait.outputs.oui != '1' }}
@@ -142,13 +136,6 @@ jobs:
         timeout-minutes: 60
         run: node scripts/collect.mjs
         env: { REPASSE: "1", MAX_MINUTES: "45" }
-      - name: Noms néerlandais (wanneerkopen.com)
-        id: noms-nl
-        if: ${{ inputs.repasse }}
-        continue-on-error: true
-        timeout-minutes: 25
-        run: node scripts/noms-nl.mjs
-        env: { NL_MINUTES: "18" }
       - name: Prix maximum officiel du mazout (SPF Économie, Statbel)
         id: mazout
         if: ${{ steps.fait.outputs.oui != '1' }}
@@ -189,7 +176,7 @@ jobs:
           git add data worker/retires.json
           git diff --cached --quiet || (git commit -m "[CF-Pages-Skip] Relevé des prix $(date -u +%F)")
           # Un ajout manuel (bol-rayons.yml) peut tourner en même temps que le relevé : en cas de conflit sur un même fichier, on garde la version de ce passage.
-          for i in 1 2 3 4; do { git pull --rebase --autostash || { git rebase --abort 2>/dev/null; git pull --rebase -X theirs --autostash; }; } && git push && exit 0; sleep 15; done; exit 1
+          bash scripts/pousser.sh
       - name: Empêcher la mise en veille du planning (GitHub, 60 jours)
         if: always()
         continue-on-error: true

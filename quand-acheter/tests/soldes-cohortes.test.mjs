@@ -2,7 +2,7 @@
 // Règles de src/lib/prix-regles.ts, sur des historiques écrits à la main (aucun prix du site codé en dur dans le code).
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { fenetre30, mouvement } from "../src/lib/prix-regles.ts";
+import { avantSoldes, fenetre30, mouvement } from "../src/lib/prix-regles.ts";
 const jour = (n) => new Date(Date.UTC(2026, 11, 31) - n * 864e5).toISOString().slice(0, 10);
 test("suivi depuis 24 jours (mini projecteur du 31/12/2026) : remise dite, mais pas « 30 jours »", () => {
   const r = fenetre30([...Array.from({ length: 24 }, (_, i) => ({ d: jour(24 - i), p: 197 })), { d: jour(0), p: 99 }]);
@@ -21,4 +21,19 @@ test("baisse du jour : retour après une hausse, dit comme tel ; nouveau prix ba
   assert.equal(mouvement([{ d: jour(10), p: 899 }, { d: jour(2), p: 899 }, { d: jour(0), p: 399 }]).deja, null);
   // Un prix aussi bas vieux de plus de 30 jours ne fait pas un « retour ».
   assert.equal(mouvement([{ d: jour(50), p: 399 }, { d: jour(2), p: 899 }, { d: jour(0), p: 399 }]).deja, null);
+});
+const H = (...l) => l.flatMap(([a, b, p]) => { const r = []; for (let t = Date.parse(a); t <= Date.parse(b); t += 864e5) r.push({ d: new Date(t).toISOString().slice(0, 10), p }); return r; });
+test("soldes : la remise reste dite le dixième jour, contre le mois d'avant", () => {
+  const r = avantSoldes(H(["2026-11-20", "2027-01-01", 999], ["2027-01-02", "2027-01-12", 579]), "2027-01-01");
+  assert.deepEqual([r.prix, r.bas, r.complet, Math.round(r.off * 100)], [579, 999, true, 42]);
+});
+test("soldes : prix déjà soldé la veille, ou baisse de décembre", () => {
+  assert.equal(avantSoldes(H(["2026-11-20", "2026-12-31", 149], ["2027-01-01", "2027-01-03", 119]), "2027-01-01").bas, 149);
+  assert.equal(avantSoldes(H(["2026-11-20", "2026-12-29", 249], ["2026-12-30", "2027-01-01", 228], ["2027-01-02", "2027-01-02", 179]), "2027-01-01").bas, 228);
+});
+test("soldes : fiche née du prix noté la veille, autre magasin qui ne garde que les changements, rien avant", () => {
+  assert.deepEqual((({ bas, complet }) => [bas, complet])(avantSoldes([{ d: "2027-01-01", p: 100 }, { d: "2027-01-02", p: 80 }], "2027-01-01")), [100, false]);
+  assert.deepEqual((({ bas, complet }) => [bas, complet])(avantSoldes([{ d: "2026-11-10", p: 100 }, { d: "2026-12-20", p: 120 }, { d: "2027-01-02", p: 80 }], "2027-01-01", true)), [100, true]);
+  assert.equal(avantSoldes([{ d: "2027-01-02", p: 80 }], "2027-01-01"), null);
+  assert.equal(avantSoldes(H(["2026-11-20", "2026-12-20", 99]), "2027-01-01"), null);
 });

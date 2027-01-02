@@ -82,3 +82,33 @@ test("code-barres attaché par bol à une autre annonce : ni prix sur la fiche b
   assert.equal(lire("offers.json").offers["vandenborre-5000000000056"].bol, undefined); assert.equal(lire("bol.json")["vandenborre-5000000000056"], undefined);
   assert.match(r.stdout, /2 codes-barres attachés par bol à un autre produit/);
 });
+
+test("plafond du jour : les rares consoles de DreamLand passent avant les centaines de fiches Vanden Borre en attente", () => {
+  const { data, lancer } = monter(), i = "https://i.test/a.jpg", C = "Categorie > Jeux et multimédia > Consoles de jeux et accessoires > Consoles";
+  fs.writeFileSync(path.join(path.dirname(data), "flux", "catalogue.json"), JSON.stringify({ genere: iso(Date.now() - 36e5), c: {
+    [awin("vandenborre")]: [["4000000000013", "NOVY D 949", "Novy", 899, "https://www.vandenborre.be/fr/hotte/novy-d-949", i, "", 1]],
+    [awin("dreamland")]: [["0711719021247", "PS5 Slim Console  Disc édition Slim - 1 TB", "Sony", 649.99, "https://www.dreamland.be/fr/produits/ps5/02314143", i, C, 1]] } }));
+  process.env.FLUX_NOUVELLES = "1"; const r = lancer(); delete process.env.FLUX_NOUVELLES; assert.equal(r.status, 0, r.stderr);
+  const p = JSON.parse(fs.readFileSync(path.join(data, "products", "dreamland-02314143.json"), "utf8"));
+  assert.equal(p.category, "consoles"); assert.equal(p.name, "Sony PlayStation 5 Slim, Édition Disque, 1 To");
+  assert.equal(fs.existsSync(path.join(data, "products", "vandenborre-4000000000013.json")), false);
+});
+
+test("soldes : les produits sans fiche qui ont baissé depuis la veille passent d'abord, avec leur prix d'avant", () => {
+  const { data, lancer, lire } = monter(), flux = path.join(path.dirname(data), "flux"), u = (n) => `https://www.coolblue.be/fr/produit/${n}/x.html`;
+  const l = (n, ean, p) => [ean, `Sony WH-${n} Casque`, "Sony", p, u(n), "https://image.coolblue.be/max/2048x2048/products/1", "casques audios", 1];
+  fs.writeFileSync(path.join(flux, "catalogue.json"), JSON.stringify({ genere: iso(Date.now() - 36e5), c: { [awin("coolblue")]: [l(900001, "4548736132610", 200), l(900002, "4548736132580", 150)] }, nl: {} }));
+  fs.writeFileSync(path.join(data, "avant-soldes.json"), JSON.stringify({ d: HIER, p: { "coolblue-900001": 200, "coolblue-900002": 200 } }));
+  process.env.FLUX_NOUVELLES = "0"; const r = lancer(); delete process.env.FLUX_NOUVELLES; // plafond du jour atteint : seul le produit soldé passe
+  assert.equal(r.status, 0, r.stderr);
+  assert.deepEqual(lire("products/coolblue-900002.json").history, [{ d: HIER, p: 200, s: 1 }, { d: J, p: 150, s: 1 }]);
+  assert.equal(fs.existsSync(path.join(data, "products", "coolblue-900001.json")), false);
+});
+
+test("tout le catalogue entre en un passage : ni plafond du jour, ni plafond par rayon (demande de Quentin, 1/01/2027)", () => {
+  const { data, lancer } = monter(), flux = path.join(path.dirname(data), "flux"), N = 650;
+  const l = Array.from({ length: N }, (_, i) => [`40000${String(i).padStart(8, "0")}`, `Sony WH-${910000 + i} Casque`, "Sony", 200, `https://www.coolblue.be/fr/produit/${910000 + i}/x.html`, "https://image.coolblue.be/max/2048x2048/products/1", "casques audios", 1]);
+  fs.writeFileSync(path.join(flux, "catalogue.json"), JSON.stringify({ genere: iso(Date.now() - 36e5), c: { [awin("coolblue")]: l }, nl: {} }));
+  const r = lancer(); assert.equal(r.status, 0, r.stderr);
+  assert.equal(fs.readdirSync(path.join(data, "products")).filter((f) => f.startsWith("coolblue-91")).length, N);
+});

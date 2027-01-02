@@ -1,4 +1,11 @@
 {
+ "Soldes vérifiés chez {0} : −{1} % par rapport au plus bas des 30 jours avant les soldes ({2}).": "Gecontroleerde solden bij {0}: −{1} % tegenover de laagste prijs van de 30 dagen vóór de solden ({2}).",
+ "Moins chers qu’avant les soldes": "Goedkoper dan vóór de solden",
+ "Aussi en baisse dans les autres magasins": "Ook goedkoper in de andere winkels",
+ "Soldes Coolblue": "Solden bij Coolblue",
+ "Voir les {0} produits en baisse chez Coolblue": "Bekijk de {0} producten die goedkoper zijn bij Coolblue",
+ "son plus bas des 30 jours avant les soldes": "de laagste prijs van de 30 dagen vóór de solden",
+ "son plus bas relevé avant les soldes, depuis le {0}": "de laagste gemeten prijs vóór de solden, sinds {0}",
 "{0} : vraies remises des {1} {2}": "{0}: echte kortingen tijdens de {1} {2}",
 "{0} en Belgique : le prix du jour comparé au plus bas relevé des 30 jours précédents, comme le veut la règle belge des réductions. Soldes du {1} au {2}.": "{0} in België: de prijs van vandaag vergeleken met de laagste prijs van de 30 dagen ervoor, zoals de Belgische regel voor kortingen voorschrijft. Solden van {1} tot {2}.",
 "{0} : vraies remises": "{0}: echte kortingen",

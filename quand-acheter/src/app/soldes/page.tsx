@@ -14,6 +14,7 @@ import { sansMarque } from "@/lib/titres";
 import { SITE_NAME } from "../../../config/site.mjs";
 import { rayonsSoldes, soldesRayon } from "@/lib/soldes";
 import Remises from "@/components/Remises";
+import { selection, soldes, soldesChez } from "@/lib/soldes-selection";
 import { plage } from "@/lib/soldes-silo";
 import SoldesSilo from "@/components/SoldesSilo";
 import { LANGUE } from "@/lib/langue";
@@ -31,8 +32,12 @@ export const metadata = share({ title: titre, absolute: sansMarque(titre, SITE_N
 export default function Page() { const run = meta().lastRun?.slice(0, 10) ?? "";
   // Tout est recalculé à chaque publication (plusieurs fois par jour) : compte à rebours, période d'attente, prochaines soldes.
   // Les plus fortes vraies baisses de tous les rayons (mêmes chiffres que les pages /soldes/<rayon>/), deux par rayon au plus : la page mère avait les visites mais rien à acheter.
-  const parRayon = new Map<string, number>(), fortes = rayonsSoldes().flatMap((c) => soldesRayon(c.slug).baisses).filter((x) => x.off >= 0.05 && x.p.image).sort((a, b) => Number(b.complet) - Number(a.complet) || b.off - a.off).filter((x) => { const k = (parRayon.get(x.p.category) ?? 0) + 1; parRayon.set(x.p.category, k); return k <= 2; }).slice(0, 12);
-  const blocFortes = fortes.length >= 3 && <Remises l={fortes} titre={open ? "Les plus fortes vraies baisses du jour" : "Déjà sous leur plus bas des 30 jours"} lead={2} />;
+  // Pendant les soldes : Coolblue d'abord (le plus grand catalogue soldé de nos partenaires), puis les autres magasins. Rien n'est listé à la main (lib/soldes-selection).
+  const cb = soldesChez("coolblue"), choix = cb.length >= 3 ? selection(cb, 12) : [], pris = new Set(choix.map((x) => x.p.id));
+  const autres = selection(soldes().filter((x) => !pris.has(x.p.id) && (!choix.length || x.chez !== "coolblue")), 12);
+  const parRayon = new Map<string, number>(), fortes = rayonsSoldes().flatMap((c) => soldesRayon(c.slug).baisses).filter((x) => x.off >= 0.05 && x.p.image && !pris.has(x.p.id)).sort((a, b) => Number(b.complet) - Number(a.complet) || b.off - a.off).filter((x) => { const k = (parRayon.get(x.p.category) ?? 0) + 1; parRayon.set(x.p.category, k); return k <= 2; }).slice(0, 12);
+  const blocFortes = autres.length >= 3 ? <Remises l={autres} titre={choix.length ? "Aussi en baisse dans les autres magasins" : "Les plus fortes vraies baisses du jour"} lead={choix.length ? 0 : 2} ensemble />
+    : !choix.length && fortes.length >= 3 && <Remises l={fortes} titre={open ? "Les plus fortes vraies baisses du jour" : "Déjà sous leur plus bas des 30 jours"} lead={2} />;
   const avant = joursJusqua(s.from), reste = joursJusqua(s.to) + 1, at = attente(s), long = (d: string) => `${jour(d)} ${date(d)}`;
   const autre = [...sales(Number(year)), ...sales(Number(year) + 1)].find((x) => x.from > s.from)!, autreAn = autre.from.slice(0, 4);
   const etat = open ? (reste <= 1 ? "Dernier jour aujourd’hui." : `En cours : encore ${reste} jours, jusqu’au ${long(s.to)}.`)
@@ -70,6 +75,8 @@ export default function Page() { const run = meta().lastRun?.slice(0, 10) ?? "";
       <p className="lead">{reponse}{veille && ` C’est un jour plus tôt que d’habitude : le ${date(lendemain)} tombe un dimanche.`}{open && ` ${etat}`}</p></div>
     {/* Ce qu’on vient chercher d’abord : les rayons, puis les prix déjà bas. Les dates sont en haut ; les règles, plus bas, avec la question à laquelle elles répondent. */}
     {rayonsSoldes().length > 0 && <nav className="chips sd-r" aria-label="Soldes par rayon">{rayonsSoldes().slice(0, 8).map((c) => <a key={c.slug} href={`/soldes/${c.slug}/`}>{c.name}</a>)}<a href="#remises">Tous les rayons ↓</a></nav>}
+    {choix.length > 0 && <Remises l={choix} titre="Soldes Coolblue" lead={2} ensemble />}
+    {choix.length > 0 && cb.length > choix.length && <p className="all"><a href={LANGUE === "fr" ? "/soldes/magasins/coolblue/" : "/magasin/coolblue/"}>Voir les {cb.length} produits en baisse chez Coolblue</a></p>}
     {blocFortes}
     {conseils.length > 0 && <><h2>Attendre les soldes ou acheter maintenant ?</h2><p className="stat">Les mois où les prix de chaque rayon sont habituellement les plus bas, selon notre calendrier d’achat.</p>
       <div className="qa-wrap" tabIndex={0} role="group" aria-label="Attendre les soldes ou acheter maintenant"><table className="qa-table sd-c sd-t qa-et"><thead><tr><th scope="col">Rayon</th><th scope="col">Meilleurs mois</th><th scope="col">Notre conseil</th></tr></thead><tbody>

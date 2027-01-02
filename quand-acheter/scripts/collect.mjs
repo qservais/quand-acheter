@@ -135,7 +135,7 @@ async function reconcile(m, t, rejected) {
 export function noter(out, p, now = new Date()) {
   const day = now.toISOString().slice(0, 10), at = now.toISOString().slice(0, 16) + "Z", last = out.history.filter((h) => !h.a).at(-1);
   if (last && Math.abs(p.price - last.p) / last.p > 0.4) {
-    const vu = out.doubt && Math.abs(out.doubt - p.price) / p.price < 0.1 && now - Date.parse(out.doubtAt ?? `${out.doubtDay}T00:00Z`) > 2 * 36e5;
+    const vu = out.doubt && Math.abs(out.doubt - p.price) / p.price < 0.1 && now - Date.parse(out.doubtAt ?? `${out.doubtDay}T00:00Z`) > 1.5 * 36e5; // flux relus toutes les deux heures : le suivant confirme
     if (!vu) { const meme = out.doubt && Math.abs(out.doubt - p.price) / p.price < 0.1; out.doubt = p.price; if (!meme) { out.doubtDay = day; out.doubtAt = at; } out.lastSeen = day; if (p.price > last.p) out.seenAt = at; return false; }
   }
   for (const k of ["doubt", "doubtDay", "doubtAt", "miss", "missDay"]) delete out[k];
